@@ -62,6 +62,7 @@ const ONGLETS = {
   wishlist:   {label:'Wishlist',   sections:['secL','secJ'], liste:'achats'},
   collection: {label:'Collection', sections:['secC','secB'], liste:'collection'},
   deck:       {label:'Deck',       sections:['secE'],        liste:'deck'},
+  analyse:    {label:'Analyse',    sections:['secN'],        liste:null},
   graphe:     {label:'Graphe',     sections:['secD','secG'], liste:'graphe'},
   edhrec:     {label:'EDHREC',     sections:['secH'],        liste:'edhrec'},
   catalogue:  {label:'Catalogue',  sections:['secF'],        liste:'suggestions'},
@@ -195,7 +196,7 @@ const S = {
      La configuration d'un lot — quel deck, contre qui, combien de parties —
      est de la vue : elle se sauvegarde, mais reste sur l'appareil. */
   comportements: {},
-  simulation: {deck: '', nbJoueurs: 2, sieges: [], parties: 100, graine: 1, plafond: 25, forgeAuto: true, niveauIA: 'rapide'},
+  simulation: {deck: '', nbJoueurs: 2, sieges: [], parties: 100, graine: 1, plafond: 25, forgeAuto: true, niveauIA: 'rapide', grapheForge: true},
   /* La table interactive : la dernière table dressée (nom, deck, sièges,
      adresse publique de l'atelier) et les arrêts du joueur de cet appareil.
      De la vue, propre à l'appareil : ni l'une ni les autres ne voyagent.

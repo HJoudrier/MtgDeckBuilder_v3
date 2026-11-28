@@ -14,7 +14,7 @@ document.addEventListener('click', ev => {
 
   const act = b.dataset.act;
   [gestesDeckConfig, gestesDecks, gestesAcquisition, gestesVue, gestesReglages, gestesDeck, gestesDonnees, gestesNuage,
-    gestesSimulation, gestesTable, gestesForge, gestesGraphe].some(g => g(act, b));
+    gestesSimulation, gestesAnalyse, gestesTable, gestesForge, gestesGraphe].some(g => g(act, b));
 });
 
 /* L'appui long sur une carte de la table l'ouvre en grand, et le clic qui
@@ -34,6 +34,11 @@ document.addEventListener('pointerdown', bloqueDebut);
 document.addEventListener('pointermove', bloqueBouge, {passive: true});
 document.addEventListener('pointerup', bloqueFin);
 document.addEventListener('pointercancel', bloqueFin);
+/* Et la pile qu'on fait défiler d'un glissé vertical (js/tablePile.js). */
+document.addEventListener('pointerdown', pileDebut);
+document.addEventListener('pointermove', pileBouge, {passive: true});
+document.addEventListener('pointerup', pileFin);
+document.addEventListener('pointercancel', pileFin);
 document.addEventListener('contextmenu', ev => { if (loupeContextuelle(ev)) ev.preventDefault(); });
 document.addEventListener('scroll', defileTable, {capture: true, passive: true});
 
