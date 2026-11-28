@@ -138,7 +138,7 @@ const S = {
   colors: new Set(['W','U','B','R','G','C']),
   colorMode: 'identity',
   custom: {deckSize:100, commander:true, maxCopies:1, colorLimits:{}},
-  filtres: {nom:'', type:'', sets:'', texte:'', artiste:'', archetypes:'', roles:'', forceMin:'', forceMax:'', enduranceMin:'', enduranceMax:'', cmcMin:'', cmcMax:'', prixMin:'', prixMax:''},
+  filtres: {nom:'', type:'', sets:'', texte:'', artiste:'', raretes:'', archetypes:'', roles:'', forceMin:'', forceMax:'', enduranceMin:'', enduranceMax:'', cmcMin:'', cmcMax:'', prixMin:'', prixMax:''},
   /* Le rangement des six listes qui montrent des cartes : chacune garde
      son groupe et son tri. Les valeurs de départ reproduisent ce que les
      sections faisaient avant tout réglage — la collection triée par coût sans

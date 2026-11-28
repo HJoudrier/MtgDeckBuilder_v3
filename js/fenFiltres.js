@@ -94,6 +94,14 @@ function corpsFiltres() {
       ${ligneFiltre('prixMin', 'prixMax', 'Prix (€)', "Prix unitaire estimé, en euros.", 'any', 0)}
     </div>
     <div class="field">
+      <label class="lab">Rareté</label>
+      <div class="choix-ligne">
+        ${RARETES.map(([k, l]) => `<label class="choix"><input type="checkbox" data-act="toggleRarete" data-rarete="${k}" ${raretesFiltre().includes(k) ? 'checked' : ''}> ${l}</label>`).join('')}
+      </div>
+      <div class="small muted">Une carte est retenue si sa rareté est l'une de celles cochées — celle de l'impression que Scryfall retient pour la carte. Les cartes dont la rareté n'est pas connue sont écartées dès qu'une case est cochée.</div>
+      ${archiveSansRarete() ? `<div class="small muted"><b>L'archive chargée date d'avant ce filtre</b> : elle ne porte aucune rareté. Rechargez-la depuis les paramètres (section « Catalogue des cartes »).</div>` : ''}
+    </div>
+    <div class="field">
       <label class="lab" for="f_artiste">Illustrateur</label>
       <input type="text" id="f_artiste" data-filtre="artiste" value="${esc(S.filtres.artiste)}" placeholder="ex. John Avon, Rebecca Guay…" autocomplete="off">
     </div>

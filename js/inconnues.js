@@ -20,6 +20,7 @@ function habilleDepuisRec(c, rec) {
   if (rec[CH.FORCE] != null) c.force = rec[CH.FORCE];
   if (rec[CH.ENDURANCE] != null) c.endurance = rec[CH.ENDURANCE];
   if (rec[CH.ARTISTE]) c.artist = rec[CH.ARTISTE];
+  if (rec[CH.RARETE]) c.rarete = rec[CH.RARETE];
   if (rec[CH.MANA_PROD]) c.manaProduit = ordonneMana(String(rec[CH.MANA_PROD]).split(''));
   appliqueChampsJeu(c, champsJeuRec(rec));
   noterLegalArchive(c, rec);

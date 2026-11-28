@@ -55,13 +55,14 @@ function snapshot() {
   DB.forEach(c => {
     const base = BUILTIN.has(norm(c.name));
     if (base) {
-      if (c.img || c.cmUrl || c.artist || c.textFull || c.set || c.manaProduit || c.motsCles) enrich.push({n:c.name, p:c.price, g:c.img||'', G:c.imgN||'', L:c.imgL||'', u:c.cmUrl||'', a:c.artist||'', x:c.textFull ? c.text : '', ...(c.manaProduit ? {mp:c.manaProduit} : {}), ...impressionSnap(c), ...jeuSnap(c)});
+      if (c.img || c.cmUrl || c.artist || c.rarete || c.textFull || c.set || c.manaProduit || c.motsCles) enrich.push({n:c.name, p:c.price, g:c.img||'', G:c.imgN||'', L:c.imgL||'', u:c.cmUrl||'', a:c.artist||'', ...(c.rarete ? {ra:c.rarete} : {}), x:c.textFull ? c.text : '', ...(c.manaProduit ? {mp:c.manaProduit} : {}), ...impressionSnap(c), ...jeuSnap(c)});
     } else if (c.externe && !(S.collection.get(c.name) > 0) && !carteDansUnDeck(c.name)) {
       // vivier d'exploration : non conservé
     } else {
       cartes.push({
         n:c.name, c:c.cost||'—', t:c.type, p:c.price, x:c.text,
         i:(c.identity||[]).join(''), m:c.cmc, f:c.force, e:c.endurance, a:c.artist||'',
+        ...(c.rarete ? {ra:c.rarete} : {}),
         g:c.img||'', G:c.imgN||'', L:c.imgL||'', B:c.imgB||'', BL:c.imgBL||'',
         u:c.cmUrl||'', k:c.unknown?1:0, X:c.textFull?1:0,
         ...(c.manaProduit ? {mp:c.manaProduit} : {}),
@@ -169,6 +170,7 @@ function restore(d) {
     if (typeof o.f === 'number' && card.force !== o.f) { card.force = o.f; reanalyser(card); }
     if (typeof o.e === 'number') card.endurance = o.e;
     if (o.a) card.artist = o.a;
+    if (o.ra) card.rarete = o.ra;
     if (o.g) card.img = o.g;
     if (o.G) card.imgN = o.G;
     if (o.L) card.imgL = o.L;
@@ -196,6 +198,7 @@ function restore(d) {
     if (o.x) majTexteOracle(card, o.x);
     if (o.p) card.price = o.p;
     if (o.a) card.artist = o.a;
+    if (o.ra) card.rarete = o.ra;
     if (o.g) card.img = o.g;
     if (o.G) card.imgN = o.G;
     if (o.L) card.imgL = o.L;

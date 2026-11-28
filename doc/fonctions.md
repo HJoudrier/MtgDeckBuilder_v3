@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2181 fonctions**, 377 modules, 2656 Ko de JavaScript.
+**2186 fonctions**, 378 modules, 2660 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -30,10 +30,11 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`collectionDates.js`](#jscollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 153 |
 | [`decks.js`](#jsdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 200 |
 | [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 173 |
-| [`filtres.js`](#jsfiltresjs) | Les critères de la fenêtre « Filtres » | 14 | 157 |
+| [`rarete.js`](#jsraretejs) | La rareté d'une carte, et son filtre | 5 | 46 |
+| [`filtres.js`](#jsfiltresjs) | Les critères de la fenêtre « Filtres » | 14 | 162 |
 | [`restrictions.js`](#jsrestrictionsjs) | La restriction d'un deck | 12 | 128 |
-| [`retenue.js`](#jsretenuejs) | Ce qui reste après les filtres | 11 | 135 |
-| [`catalogueEtat.js`](#jscatalogueetatjs) | L'archive en mémoire, et les nœuds qu'elle touche | 5 | 71 |
+| [`retenue.js`](#jsretenuejs) | Ce qui reste après les filtres | 11 | 137 |
+| [`catalogueEtat.js`](#jscatalogueetatjs) | L'archive en mémoire, et les nœuds qu'elle touche | 5 | 72 |
 | [`groupes.js`](#jsgroupesjs) | Grouper et trier les listes de cartes | 7 | 241 |
 | [`barreGroupes.js`](#jsbarregroupesjs) | L'enveloppe d'un groupe, et la mise en page d'une liste | 8 | 118 |
 | [`marche.js`](#jsmarchejs) | Marché Cardmarket, estimations & panier d'achat | 5 | 69 |
@@ -238,11 +239,11 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`iaRecherche.js`](#jsiarecherchejs) | Essayer ses coups avant de les jouer | 4 | 95 |
 | [`symboles.js`](#jssymbolesjs) | Les symboles de mana | 7 | 72 |
 | [`champsJeu.js`](#jschampsjeujs) | Ce que le moteur de jeu demande à une carte | 7 | 91 |
-| [`scryfallApplique.js`](#jsscryfallappliquejs) | Verser une réponse de Scryfall dans une carte | 2 | 148 |
+| [`scryfallApplique.js`](#jsscryfallappliquejs) | Verser une réponse de Scryfall dans une carte | 2 | 150 |
 | [`scryfall.js`](#jsscryfalljs) | La file d'attente vers Scryfall | 7 | 181 |
 | [`recherches.js`](#jsrecherchesjs) | Les recherches nommées chez Scryfall | 10 | 210 |
 | [`decksStockage.js`](#jsdecksstockagejs) | Les dossiers de deck, rangés et relus | 4 | 125 |
-| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 297 |
+| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 300 |
 | [`fenSauvegarde.js`](#jsfensauvegardejs) | Les sections « Sauvegarde » et « Catalogue » des paramètres | 6 | 200 |
 | [`idb.js`](#jsidbjs) | Le magasin IndexedDB | 6 | 75 |
 | [`nuagePaquet.js`](#jsnuagepaquetjs) | Ce qui voyage d'un appareil à l'autre | 7 | 126 |
@@ -256,10 +257,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`edhrecThemes.js`](#jsedhrecthemesjs) | L'index des thèmes EDHREC | 10 | 179 |
 | [`sets.js`](#jssetsjs) | Les sets publiés par Scryfall | 8 | 156 |
 | [`gameChangers.js`](#jsgamechangersjs) | La liste des « Game Changers » | 4 | 77 |
-| [`archive.js`](#jsarchivejs) | Lire l'archive Scryfall | 11 | 226 |
+| [`archive.js`](#jsarchivejs) | Lire l'archive Scryfall | 11 | 229 |
 | [`catalogue.js`](#jscataloguejs) | Tenir le catalogue à jour | 10 | 232 |
-| [`candidats.js`](#jscandidatsjs) | Des enregistrements de l'archive aux cartes candidates | 14 | 248 |
-| [`inconnues.js`](#jsinconnuesjs) | Les cartes importées sans fiche, complétées par l'archive | 3 | 76 |
+| [`candidats.js`](#jscandidatsjs) | Des enregistrements de l'archive aux cartes candidates | 14 | 249 |
+| [`inconnues.js`](#jsinconnuesjs) | Les cartes importées sans fiche, complétées par l'archive | 3 | 77 |
 | [`graphe.js`](#jsgraphejs) | Visualisation circulaire interactive des capacités | 4 | 169 |
 | [`stats.js`](#jsstatsjs) | Statistiques, répartitions & courbes de mana | 5 | 113 |
 | [`notation.js`](#jsnotationjs) | La note d'une carte candidate | 5 | 239 |
@@ -331,7 +332,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenParametres.js`](#jsfenparametresjs) | Fenêtre « Paramètres » | 9 | 133 |
 | [`fenBudget.js`](#jsfenbudgetjs) | Fenêtre « Budget » | 6 | 107 |
 | [`fenDeck.js`](#jsfendeckjs) | Fenêtre « Configuration du deck » | 9 | 215 |
-| [`fenFiltres.js`](#jsfenfiltresjs) | Fenêtre « Filtres » | 10 | 207 |
+| [`fenFiltres.js`](#jsfenfiltresjs) | Fenêtre « Filtres » | 10 | 215 |
 | [`fenAffichage.js`](#jsfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 188 |
 | [`fenCibles.js`](#jsfenciblesjs) | Fenêtre « Objectifs par rôle » | 5 | 82 |
 | [`fenListes.js`](#jsfenlistesjs) | Les deux listes déroulantes des filtres | 6 | 125 |
@@ -386,7 +387,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableAnnuler.js`](#jstableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenArrets.js`](#jsfenarretsjs) | Les arrêts de la table | 5 | 55 |
 | [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 107 |
-| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 324 |
+| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 329 |
 | [`icones.js`](#jsiconesjs) |  | 0 | 21 |
 
 ## js/reglesEffets.js
@@ -773,9 +774,25 @@ Deux vocabulaires venus du dehors. *12 fonctions, 173 lignes, 7.7 Ko.*
 | `ARCH_BASE` | — |
 | `SETS_BASE` | — |
 
+## js/rarete.js
+
+La rareté d'une carte, et son filtre. *5 fonctions, 46 lignes, 1.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `codeRarete(brut)` | L'initiale d'une rareté de Scryfall, ou rien. |
+| `raretesFiltre(crit)` | Les raretés cochées, conservées comme les rôles : une chaîne séparée par des virgules, que `FILTRES_VIDE` connaît. |
+| `basculerRarete(code)` | — |
+| `libelleRarete(code)` | — |
+| `archiveSansRarete()` | Une archive tirée avant cette colonne ne dit la rareté d'aucune carte : la fenêtre le signale, plutôt que de laisser un filtre vider la liste sans un mot. |
+
+| Donnée | Rôle |
+|---|---|
+| `RARETES` | Les quatre cases de la fenêtre « Filtres », dans l'ordre des raretés. |
+
 ## js/filtres.js
 
-Les critères de la fenêtre « Filtres ». *14 fonctions, 157 lignes, 6.7 Ko.*
+Les critères de la fenêtre « Filtres ». *14 fonctions, 162 lignes, 6.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -819,7 +836,7 @@ La restriction d'un deck. *12 fonctions, 128 lignes, 5.4 Ko.*
 
 ## js/retenue.js
 
-Ce qui reste après les filtres. *11 fonctions, 135 lignes, 5.7 Ko.*
+Ce qui reste après les filtres. *11 fonctions, 137 lignes, 5.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -841,7 +858,7 @@ Ce qui reste après les filtres. *11 fonctions, 135 lignes, 5.7 Ko.*
 
 ## js/catalogueEtat.js
 
-L'archive en mémoire, et les nœuds qu'elle touche. *5 fonctions, 71 lignes, 3.1 Ko.*
+L'archive en mémoire, et les nœuds qu'elle touche. *5 fonctions, 72 lignes, 3.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3595,7 +3612,7 @@ Ce que le moteur de jeu demande à une carte. *7 fonctions, 91 lignes, 4 Ko.*
 
 ## js/scryfallApplique.js
 
-Verser une réponse de Scryfall dans une carte. *2 fonctions, 148 lignes, 6.8 Ko.*
+Verser une réponse de Scryfall dans une carte. *2 fonctions, 150 lignes, 7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3655,7 +3672,7 @@ Les dossiers de deck, rangés et relus. *4 fonctions, 125 lignes, 6.3 Ko.*
 
 ## js/stockage.js
 
-La sauvegarde locale. *9 fonctions, 297 lignes, 13 Ko.*
+La sauvegarde locale. *9 fonctions, 300 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3943,7 +3960,7 @@ La liste des « Game Changers ». *4 fonctions, 77 lignes, 2.9 Ko.*
 
 ## js/archive.js
 
-Lire l'archive Scryfall. *11 fonctions, 226 lignes, 10 Ko.*
+Lire l'archive Scryfall. *11 fonctions, 229 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3983,7 +4000,7 @@ Tenir le catalogue à jour. *10 fonctions, 232 lignes, 11 Ko.*
 
 ## js/candidats.js
 
-Des enregistrements de l'archive aux cartes candidates. *14 fonctions, 248 lignes, 11 Ko.*
+Des enregistrements de l'archive aux cartes candidates. *14 fonctions, 249 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4008,7 +4025,7 @@ Des enregistrements de l'archive aux cartes candidates. *14 fonctions, 248 ligne
 
 ## js/inconnues.js
 
-Les cartes importées sans fiche, complétées par l'archive. *3 fonctions, 76 lignes, 3.4 Ko.*
+Les cartes importées sans fiche, complétées par l'archive. *3 fonctions, 77 lignes, 3.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5182,7 +5199,7 @@ Fenêtre « Configuration du deck ». *9 fonctions, 215 lignes, 12 Ko.*
 
 ## js/fenFiltres.js
 
-Fenêtre « Filtres ». *10 fonctions, 207 lignes, 12 Ko.*
+Fenêtre « Filtres ». *10 fonctions, 215 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6123,7 +6140,7 @@ Les gestes de la table interactive. *6 fonctions, 107 lignes, 5.5 Ko.*
 
 ## js/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 324 lignes, 13 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 329 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|

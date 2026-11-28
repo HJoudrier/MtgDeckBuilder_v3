@@ -38,6 +38,7 @@ js/                 modules, chargés dans cet ordre :
   decks.js          les decks, et celui sur lequel on travaille
   archetypesSets.js deux vocabulaires venus du dehors, et leurs filtres
   filtres.js        les critères de la fenêtre « Filtres »
+  rarete.js         la rareté d'une carte (une lettre) et son filtre
   restrictions.js   le filtre que porte un deck, et qu'on n'efface pas d'une puce
   retenue.js        ce qui reste après les filtres : légalité, couleurs
   catalogueEtat.js  l'archive en mémoire, et les nœuds qu'elle touche

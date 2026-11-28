@@ -159,6 +159,11 @@ document.addEventListener('change', ev => {
     basculeTheme(t.checked);
     return;
   }
+  if (t.dataset.act === 'toggleRarete') {
+    modifieBrouillon(() => basculerRarete(t.dataset.rarete || ''));
+    apresReglage('Filtre par rareté modifié : les cartes retenues et les suggestions sont recalculées.');
+    return;
+  }
   if (t.dataset.act === 'filtreLegal') {
     modifieBrouillon(() => { S.filtreLegal = !!t.checked; });
     apresReglage('Filtre de légalité modifié : les cartes retenues et les suggestions sont recalculées.');

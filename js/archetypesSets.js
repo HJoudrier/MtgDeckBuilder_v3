@@ -17,7 +17,7 @@
    --------------------------------------------------------------------- */
 
 const FILTRES_VIDE = {
-  nom:'', type:'', sets:'', texte:'', artiste:'', archetypes:'', roles:'', forceMin:'', forceMax:'', enduranceMin:'', enduranceMax:'',
+  nom:'', type:'', sets:'', texte:'', artiste:'', raretes:'', archetypes:'', roles:'', forceMin:'', forceMax:'', enduranceMin:'', enduranceMax:'',
   cmcMin:'', cmcMax:'', prixMin:'', prixMax:''
 };
 

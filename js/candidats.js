@@ -31,6 +31,7 @@ function completeDepuisRec(c, rec) {
   }
   if (rec[CH.ENDURANCE] != null && c.endurance == null) c.endurance = rec[CH.ENDURANCE];
   if (rec[CH.ARTISTE] && !c.artist) c.artist = rec[CH.ARTISTE];
+  if (rec[CH.RARETE] && !c.rarete) c.rarete = rec[CH.RARETE];
   if (!c.price && rec[CH.PRIX] > 0) c.price = rec[CH.PRIX];
   if (!c.motsCles && !c.faces) appliqueChampsJeu(c, champsJeuRec(rec));
   noterSetsArchive(c, rec);
