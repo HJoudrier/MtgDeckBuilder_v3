@@ -141,25 +141,15 @@ function questionHTML(q, v) {
 }
 
 /* L'attente, la résolution, la priorité et le combat n'ont plus de bandeau :
-   le bouton de tour les porte. La priorité n'en garde un que pour le mana
-   qu'on engage à la main. */
+   le bouton de tour les porte. Le mana qu'on engage à la main non plus :
+   on touche le terrain, et la loupe dit ce qu'il produit quand il a le
+   choix ; le réglage du paiement est au menu de la table. */
 function questionCorpsHTML(q, v) {
   if (!q) return '';
   const s = selDe(q), err = TABLE.erreur ? `<div class="small tq-erreur">${esc(TABLE.erreur)}</div>` : '';
   const valider = (lib = 'Valider') => `<button type="button" class="btn pri" data-act="tValider">${lib}</button>`;
   switch (q.q) {
-    case 'priorite': {
-      /* Le mana qu'on engage à la main, et le réglage du paiement : le reste est sur la ligne de front. */
-      const vus = new Set();
-      const mana = q.options.map((a, i) => [a, i]).filter(([a]) => (a.k === 'mana' || a.k === 'manaFiltre') && !vus.has(a.label) && vus.add(a.label));
-      const reglage = q.options.map((a, i) => [a, i]).find(([a]) => a.k === 'reglage');
-      if (!mana.length) return '';
-      return `<div class="tq-titre"><b>Votre mana</b> <span class="muted">· engagez-le, puis lancez</span></div>
-        <div class="tq-actions tq-mana" data-defile="mana">${mana.map(([a, i]) =>
-          `<button type="button" class="btn sm" data-act="tAction" data-i="${i}">${a.k === 'mana' ? String(a.option).split('').map(l => symIcon(l, 'sm')).join('') + ' ' + esc(a.label) : texteOracleHTML(a.label)}</button>`).join('')}
-          ${reglage ? `<button type="button" class="btn sm" data-act="tAction" data-i="${reglage[1]}" title="Le réglage est aussi au menu de la table">${esc(reglage[0].label)}</button>` : ''}</div>`;
-    }
-    case 'attaquants': case 'bloqueurs': return '';
+    case 'priorite': case 'attaquants': case 'bloqueurs': return '';
     case 'mulligan': return `${err}<div class="tq-titre"><b>Votre main de départ</b>${q.mulligans ? ` — après ${q.mulligans} mulligan(s)` : ''}</div>
       <div class="row"><button type="button" class="btn pri" data-act="tUn" data-i="0">Garder</button>
         <button type="button" class="btn" data-act="tUn" data-i="1">Mulligan</button></div>`;

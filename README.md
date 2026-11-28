@@ -693,8 +693,9 @@ le pouce, un bouton rond dont le libellé dit ce qui va se passer — « Combat 
 (`actionTour()`). Des puces au-dessus portent le reste : « Toutes », « Aucune », l'adversaire visé,
 les blocages à défaire, « Jusqu'à mon tour », et ce qu'aucune carte visible ne porte (un flashback
 depuis le cimetière). Le bandeau des questions ne garde que les questions qui ne tiennent pas dans un
-bouton : une cible prise dans une liste, X, les modes, oui ou non, le mulligan, et le mana qu'on
-engage à la main. Un toucher sur une carte qui n'a qu'une façon de se jouer la **lève** au lieu de la
+bouton : une cible prise dans une liste, X, les modes, oui ou non, le mulligan. Le mana qu'on engage
+à la main n'a plus de bandeau : on touche le terrain, la loupe dit ce qu'il produit quand il a le
+choix. Un toucher sur une carte qui n'a qu'une façon de se jouer la **lève** au lieu de la
 jouer (`TABLE.leve`, valable pour la seule question où elle a été levée) : le bouton dit alors
 « Lancer », « Jouer », « Activer », et un second toucher ou le bouton la joue — on ne lance plus rien
 en parcourant sa main du doigt. Pousser une carte de la main vers le haut la joue d'un geste ; la
@@ -798,7 +799,8 @@ carte qui s'active à sa capacité, l'attaquant au joueur qu'il attaque, le bloq
 à ce qui est public (`refPublique()`). Ceux de la pile sont des **liens d'or** : le trait arrive puis
 s'enroule autour de la carte ou du cartouche visé, en **arc électrique** : deux éclairs se tordent
 autour du trajet lisse et se retordent sans cesse, des étincelles y courent (`js/tableEclairs.js`).
-Ils se gardent d'un tracé à l'autre, rangés par ce qu'ils relient, et ne se dessinent qu'à leur
+L'éclair rayonne du même flou que le halo des cartes et se calme autour de la carte visée, pour se
+fondre dans son halo. Ils se gardent d'un tracé à l'autre, rangés par ce qu'ils relient, et ne se dessinent qu'à leur
 naissance. Les flèches du combat sont fines et vivent sur un calque à part, sous la ligne de front :
 une pile pleine passe devant elles, et les liens d'or devant tout.
 
@@ -824,7 +826,7 @@ se propose que lorsque le mana engagé le paie. La bascule est elle-même une ac
 donc une réponse comme une autre : rangée avec les autres, elle laisse la partie rejouable à
 l'identique, ce qu'un réglage posé hors du moteur casserait. Le menu de la table (`S.table.paiementManuel`)
 dit comment *commence* le siège de l'hôte ; un invité commence à l'automatique et bascule depuis le
-menu de sa table, ou depuis le bandeau de son mana quand il paie déjà à la main. Un siège confié à l'automate revient d'abord à l'automatique (`reponseAutomate()`) : l'automate
+menu de sa table. Un siège confié à l'automate revient d'abord à l'automatique (`reponseAutomate()`) : l'automate
 n'engage aucune source. Les capacités de mana qui coûtent elles-mêmes du mana (Selvala, Signets,
 terrains-filtres, Cabal Coffers) sont des actions `{k: 'manaFiltre'}` : le coût se paie **sur la
 réserve** — on engage d'abord une source pour lui, le solveur n'étant plus là —, puis le permanent

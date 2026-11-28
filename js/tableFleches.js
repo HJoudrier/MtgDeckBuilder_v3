@@ -139,8 +139,8 @@ function creeTrait(calques, genre) {
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   const dore = genre === 'cible' || genre === 'active';
   g.setAttribute('class', `${dore ? 'tf-lien' : 'fl'} ${genre}${mouvementsActifs() ? ' neuf' : ''}`);
-  g.innerHTML = dore ? '<path class="lien-halo"/><path class="lien-fond" pathLength="1"/><path class="lien-arc" pathLength="1"/>'
-      + '<path class="lien-arc2" pathLength="1"/><path class="lien-branches"/><path class="lien-flux"/>'
+  g.innerHTML = dore ? '<path class="lien-halo" filter="url(#tf-voile)"/><path class="lien-fond" pathLength="1"/><g class="lien-eclair" filter="url(#tf-lueur)">'
+      + '<path class="lien-arc" pathLength="1"/><path class="lien-arc2" pathLength="1"/><path class="lien-branches"/></g><path class="lien-flux"/>'
     : `<path class="tf-fond"/><path class="${genre}" marker-end="url(#tf-${genre})"/><circle class="${genre}" r="2.4"/>`;
   (dore ? calques.or : calques.combat).appendChild(g);
   const chemins = [...g.querySelectorAll(dore ? '.lien-halo, .lien-fond, .lien-flux' : 'path')];
@@ -152,7 +152,7 @@ function traceFleches() {
   const calques = t0 && {or: t0.querySelector('.tf-or'), combat: t0.querySelector('.tf-combat')};
   const v = TABLE.vue;
   if (!calques || !calques.or || !calques.combat || !v) return;
-  if (!calques.combat.querySelector('defs')) { calques.combat.innerHTML = `<defs>${MARQUES_FLECHES}</defs>`; calques.or.innerHTML = ''; TRAITS.clear(); }
+  if (!calques.combat.querySelector('defs')) { calques.combat.innerHTML = `<defs>${MARQUES_FLECHES}</defs>`; calques.or.innerHTML = `<defs>${LUEURS_ECLAIR}</defs>`; TRAITS.clear(); }
   const vus = new Set(), autour = new Map();
   liensTable(v).forEach(l => {
     const a = ancreDe(l.de, v), b = ancreDe(l.a, v);

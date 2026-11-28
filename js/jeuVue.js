@@ -75,6 +75,39 @@ function vue(P, j) {
     fin: P.fin ? {gagnant: P.fin.gagnant, nulle: !!P.fin.nulle, raison: P.fin.raison} : null, cartes};
 }
 
+/* Les façons de lancer qui se nomment d'un mot. Deux boutons « Lancer
+   Cyclonic Rift » ne disent pas lequel surcharge : chaque variante que
+   produit un `essaie()` des fichiers de lancement a ici son nom. */
+const NOMS_VARIANTES = {kicker: 'kicker', rachat: 'rachat', evocation: 'évocation', folie: 'folie', suspension: 'suspension',
+  morph: 'face cachée', dash: 'dash', spectacle: 'spectacle', surge: 'surge', escape: 'escape', retrace: 'retrace',
+  jumpstart: 'jump-start', disturb: 'disturb', aftermath: 'aftermath', prototype: 'prototype', fuse: 'fuse',
+  entwine: 'entwine', casualty: 'casualty', offspring: 'offspring', blitz: 'blitz', warp: 'warp', optionnel: 'coût facultatif',
+  surcharge: 'overload', eveil: 'awaken', sneak: 'sneak', gift: 'gift', bargain: 'bargain', conspire: 'conspire',
+  mayhem: 'mayhem', harmonie: 'harmonize', toile: 'web-slinging', courseLibre: 'freerunning', imminence: 'impending',
+  prowl: 'prowl', cleave: 'cleave', bestow: 'bestow', airbend: 'airbend', gratuit: 'sans payer son coût',
+  convertie: 'convertie', complot: 'complot'};
+
+/* Ce qu'ajoute au nom d'un sort la façon de le lancer : la zone d'où il
+   part, puis la variante. Une variante sans nom connu se nomme d'après sa
+   clé plutôt que de laisser deux boutons jumeaux. */
+function suffixeLancer(P, o, a) {
+  const v = a.variante || '', d = o && o.def, dos = d && d.dos ? d.dos.nom : '';
+  const zone = a.depuis === 'commandement' ? ' (commandant)' : a.depuis === 'cimetiere' && !v ? ' (flashback)'
+    : v === 'permis' ? ` (depuis ${ZONES_DEPUIS[a.depuis]})`
+    : a.depuis === 'exil' && !NOMS_VARIANTES[v] ? (o && o.warpTour != null ? ' (warp)' : ' (présage)') : '';
+  if (!v || v === 'permis') return zone;
+  const n = /\d+$/.exec(v), base = n ? v.slice(0, n.index) : v;
+  const nomV = (v === 'choixA' || v === 'choixB') && d && d.coutsAuChoix ? d.coutsAuChoix[v === 'choixA' ? 0 : 1].texte
+    : v === 'omen' || v === 'dos' || v === 'aventure' ? dos
+    : v === 'prepare' ? (dos ? dos + ', préparé' : 'préparé')
+    : /^(replicate|squad|multikicker)$/.test(base) && n ? `${base} ×${n[0]}`
+    : base === 'alt' || base === 'altX' ? 'coût alternatif'
+    : base === 'exile' && n ? `en exilant ${n[0]} carte${n[0] > 1 ? 's' : ''} bleue${n[0] > 1 ? 's' : ''}`
+    : base === 'emerge' && n && obj(P, +n[0]) ? `emerge, en sacrifiant ${obj(P, +n[0]).def.nom}`
+    : NOMS_VARIANTES[v] || v;
+  return zone + (nomV ? ` (${nomV})` : '');
+}
+
 /* Le libellé d'une action de priorité. */
 function libelleAction(P, a) {
   if (a.k === 'passer') return 'Passer';
@@ -89,14 +122,7 @@ function libelleAction(P, a) {
   if (a.k === 'presager') return 'Présager ' + nom;
   if (a.k === 'comploter') return 'Comploter ' + nom;
   if (a.k === 'suspendre') return 'Suspendre ' + nom;
-  if (a.k === 'lancer') return 'Lancer ' + nom + (a.depuis === 'commandement' ? ' (commandant)' : a.depuis === 'cimetiere' && !a.variante ? ' (flashback)' :
-    a.variante === 'permis' ? ` (depuis ${ZONES_DEPUIS[a.depuis]})` : a.depuis === 'exil' ? (a.variante === 'complot' ? ' (complot)' : o && o.warpTour != null ? ' (warp)' : ' (présage)') : '') + (({kicker: ' (kicker)', rachat: ' (rachat)', evocation: ' (évocation)', folie: ' (folie)', suspension: ' (suspension)',
-      choixA: o && o.def.coutsAuChoix ? ` (${o.def.coutsAuChoix[0].texte})` : '', choixB: o && o.def.coutsAuChoix ? ` (${o.def.coutsAuChoix[1].texte})` : '',
-      morph: ' (face cachée)', dash: ' (dash)', spectacle: ' (spectacle)', surge: ' (surge)', escape: ' (escape)', retrace: ' (retrace)',
-      jumpstart: ' (jump-start)', disturb: ' (disturb)', aftermath: ' (aftermath)', prototype: ' (prototype)', fuse: ' (fuse)',
-      omen: o && o.def.dos ? ` (${o.def.dos.nom})` : '', entwine: ' (entwine)', casualty: ' (casualty)', offspring: ' (offspring)',
-      blitz: ' (blitz)', warp: ' (warp)', optionnel: ' (coût facultatif)',
-      prepare: o && o.def.dos ? ` (${o.def.dos.nom}, préparé)` : ''}[a.variante] || (/^(replicate|squad)\d$/.test(a.variante || '') ? ` (${a.variante.slice(0, -1)} ×${a.variante.slice(-1)})` : '') || (/^alt\d+$/.test(a.variante || '') ? ' (coût alternatif)' : '') || (a.variante === 'dos' || a.variante === 'aventure' ? ` (${o.def.dos.nom})` : '')));
+  if (a.k === 'lancer') return 'Lancer ' + nom + suffixeLancer(P, o, a);
   const k = o && capacitesDe(P, o)[a.i];
   return nom + ' — ' + ((k && k.texte) || 'capacité');
 }
