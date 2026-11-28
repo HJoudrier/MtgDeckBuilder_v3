@@ -155,7 +155,10 @@ let SUG_MEMO = {sig:null, liste:null};
    section et la boîte de recalcul, pour ne pas annoncer un travail qui n'a
    pas lieu d'être. */
 function suggestionsAJour() {
-  return !!SUG_MEMO.liste && SUG_MEMO.sig === signatureSuggestions();
+  if (!SUG_MEMO.liste) return false;
+  /* Un ajout au deck dont on demande encore s'il faut renoter : la sélection
+     vaut pour ce qu'elle est, et le bandeau de js/sugAttente.js pose la question. */
+  return SUG_MEMO.sig === signatureSuggestions() || suggestionsEnAttente();
 }
 
 function currentSuggestions() {
@@ -174,7 +177,7 @@ function currentSuggestions() {
   /* L'empreinte est relevée après coup, jamais avant : bâtir le vivier
      enrôle des cartes du catalogue dans la base, et une empreinte prise
      avant naîtrait donc périmée — chaque rendu renoterait tout. */
-  SUG_MEMO = {sig:signatureSuggestions(), liste:ordonneSuggestions(res)};
+  SUG_MEMO = {sig:signatureSuggestions(), base:signatureCandidats(), liste:ordonneSuggestions(res)};
   return SUG_MEMO.liste;
 }
 
@@ -198,6 +201,6 @@ async function prepareSuggestions(onProgress) {
   }
   /* Ici encore, l'empreinte est relevée après coup — le calcul a rendu la
      main entre les tranches, et le vivier a pu enrôler des cartes. */
-  SUG_MEMO = {sig:signatureSuggestions(), liste:ordonneSuggestions(res)};
+  SUG_MEMO = {sig:signatureSuggestions(), base:signatureCandidats(), liste:ordonneSuggestions(res)};
   return SUG_MEMO.liste.length;
 }

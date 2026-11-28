@@ -11,6 +11,7 @@
 
 function blocEdhrec(sel) {
   const f = fmt();
+  const attente = bandeauAttente();
   if (!f.commander)
     return `<div class="empty">Ce format n'a pas de commandant : EDHREC ne recense que les decks Commander.
       Les suggestions de l'atelier restent dans <button type="button" class="btn sm" data-onglet="catalogue">l'onglet Catalogue</button>.</div>`;
@@ -45,6 +46,7 @@ function blocEdhrec(sel) {
   return `<div class="row" style="margin-bottom:10px">
       <span class="small muted">${total} recommandation(s)${noteMultiple(mode)} · ${budInfo}</span>
     </div>
+    ${attente}
     ${plat ? '' : `<div class="small muted" style="margin-bottom:8px">${titreEDH}</div>`}
     ${listesSug('edhrec', groupes, mode, titreEDH, 'var(--edh-d)')}
     ${renvoiCatalogue('Ces cartes portent l\'étiquette <b>edhrec</b> partout où elles paraissent.')}`;

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**1965 fonctions**, 350 modules, 2439 Ko de JavaScript.
+**1970 fonctions**, 351 modules, 2442 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -257,13 +257,14 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`graphe.js`](#jsgraphejs) | Visualisation circulaire interactive des capacités | 4 | 169 |
 | [`stats.js`](#jsstatsjs) | Statistiques, répartitions & courbes de mana | 5 | 113 |
 | [`notation.js`](#jsnotationjs) | La note d'une carte candidate | 5 | 239 |
-| [`vivier.js`](#jsvivierjs) | Le vivier des candidates, et son empreinte | 9 | 204 |
+| [`vivier.js`](#jsvivierjs) | Le vivier des candidates, et son empreinte | 9 | 207 |
 | [`sugOrdre.js`](#jssugordrejs) | L'ordre gelé des propositions | 6 | 80 |
+| [`sugAttente.js`](#jssugattentejs) | Un ajout au deck ne renote pas sans qu'on le demande | 5 | 56 |
 | [`sugCommandants.js`](#jssugcommandantsjs) | Les commandants du deck, en tête de l'onglet EDHREC | 4 | 139 |
 | [`sugListes.js`](#jssuglistesjs) | Le fond commun des trois listes de propositions | 11 | 142 |
-| [`sugGraphe.js`](#jssuggraphejs) | La section du graphe : ce qui se branche sur les nœuds | 1 | 41 |
-| [`sugEdhrec.js`](#jssugedhrecjs) | La section EDHREC : ce que les decks recensés recommandent | 1 | 52 |
-| [`sugCatalogue.js`](#jssugcataloguejs) | La section du catalogue : tout le classement | 1 | 34 |
+| [`sugGraphe.js`](#jssuggraphejs) | La section du graphe : ce qui se branche sur les nœuds | 1 | 42 |
+| [`sugEdhrec.js`](#jssugedhrecjs) | La section EDHREC : ce que les decks recensés recommandent | 1 | 54 |
+| [`sugCatalogue.js`](#jssugcataloguejs) | La section du catalogue : tout le classement | 1 | 35 |
 | [`suggestions.js`](#jssuggestionsjs) | Les trois sections des propositions | 13 | 252 |
 | [`decksSection.js`](#jsdeckssectionjs) | Les sections « Mes decks » et « Decks externes » | 5 | 130 |
 | [`wishlistSection.js`](#jswishlistsectionjs) | La section « Liste d'achats » | 5 | 122 |
@@ -300,7 +301,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tuiles.js`](#jstuilesjs) | Les rendus d'une carte dans une liste | 12 | 253 |
 | [`ancre.js`](#jsancrejs) | L'ancre de défilement | 3 | 57 |
 | [`differe.js`](#jsdifferejs) | Les propositions ne se notent que sous les yeux | 4 | 74 |
-| [`recalcul.js`](#jsrecalculjs) | Les recalculs annoncés | 8 | 200 |
+| [`recalcul.js`](#jsrecalculjs) | Les recalculs annoncés | 8 | 202 |
 | [`entete.js`](#jsentetejs) | L'en-tête et la barre des onglets | 8 | 255 |
 | [`rendu.js`](#jsrendujs) | Le rendu d'ensemble | 2 | 38 |
 | [`fenFormat.js`](#jsfenformatjs) | Fenêtre « Format » | 5 | 63 |
@@ -320,7 +321,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`gestesAcquisition.js`](#jsgestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
 | [`gestesVue.js`](#jsgestesvuejs) | Les gestes qui règlent la vue | 1 | 112 |
 | [`gestesReglages.js`](#jsgestesreglagesjs) | Les fenêtres de réglage et leurs boutons | 1 | 140 |
-| [`gestesDeck.js`](#jsgestesdeckjs) | Les gestes du deck, de ses annexes et de la fiche | 1 | 198 |
+| [`gestesDeck.js`](#jsgestesdeckjs) | Les gestes du deck, de ses annexes et de la fiche | 1 | 206 |
 | [`gestesDonnees.js`](#jsgestesdonneesjs) | Les gestes qui touchent aux données | 1 | 152 |
 | [`gestesNuage.js`](#jsgestesnuagejs) | Les gestes de la synchronisation | 2 | 91 |
 | [`gestesGraphe.js`](#jsgestesgraphejs) | Les gestes du graphe et des listes | 1 | 108 |
@@ -3895,7 +3896,7 @@ La note d'une carte candidate. *5 fonctions, 239 lignes, 11 Ko.*
 
 ## js/vivier.js
 
-Le vivier des candidates, et son empreinte. *9 fonctions, 204 lignes, 8.7 Ko.*
+Le vivier des candidates, et son empreinte. *9 fonctions, 207 lignes, 9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3929,6 +3930,22 @@ L'ordre gelé des propositions. *6 fonctions, 80 lignes, 3.7 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `SUG_ORDRE` | — |
+
+## js/sugAttente.js
+
+Un ajout au deck ne renote pas sans qu'on le demande. *5 fonctions, 56 lignes, 2.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `ongletAParcourir()` | La liste qu'on parcourt est-elle de celles qu'un ajout ne doit pas bousculer ? Le graphe, lui, reste renoté sur-le-champ : il se dessine d'après le deck. |
+| `deckChange(raison)` | Le deck vient de changer : renoter tout de suite, ou demander. |
+| `suggestionsEnAttente()` | La question est-elle encore à poser ? Elle tombe d'elle-même si la notation a rattrapé le deck entre-temps, ou si autre chose que le deck a changé. |
+| `renoteSuggestions()` | Un recalcul répond à la question, quelle qu'en soit la cause. |
+| `bandeauAttente()` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `SUG_ATTENTE` | Une question reste posée. C'est le fil d'une séance, pas un réglage : rien n'en va dans `snapshot()`. |
 
 ## js/sugCommandants.js
 
@@ -3965,7 +3982,7 @@ Le fond commun des trois listes de propositions. *11 fonctions, 142 lignes, 6.8 
 
 ## js/sugGraphe.js
 
-La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 41 lignes, 2.1 Ko.*
+La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 42 lignes, 2.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3973,7 +3990,7 @@ La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 41 lignes
 
 ## js/sugEdhrec.js
 
-La section EDHREC : ce que les decks recensés recommandent. *1 fonctions, 52 lignes, 2.8 Ko.*
+La section EDHREC : ce que les decks recensés recommandent. *1 fonctions, 54 lignes, 2.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3981,7 +3998,7 @@ La section EDHREC : ce que les decks recensés recommandent. *1 fonctions, 52 li
 
 ## js/sugCatalogue.js
 
-La section du catalogue : tout le classement. *1 fonctions, 34 lignes, 2.2 Ko.*
+La section du catalogue : tout le classement. *1 fonctions, 35 lignes, 2.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4138,7 +4155,7 @@ La réserve et l'étude. *9 fonctions, 117 lignes, 5 Ko.*
 
 ## js/deck.js
 
-Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 115 lignes, 4.9 Ko.*
+Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 115 lignes, 4.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4615,7 +4632,7 @@ Les propositions ne se notent que sous les yeux. *4 fonctions, 74 lignes, 3.6 Ko
 
 ## js/recalcul.js
 
-Les recalculs annoncés. *8 fonctions, 200 lignes, 8.7 Ko.*
+Les recalculs annoncés. *8 fonctions, 202 lignes, 8.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4911,7 +4928,7 @@ Les fenêtres de réglage et leurs boutons. *1 fonctions, 140 lignes, 4.6 Ko.*
 
 ## js/gestesDeck.js
 
-Les gestes du deck, de ses annexes et de la fiche. *1 fonctions, 198 lignes, 7.7 Ko.*
+Les gestes du deck, de ses annexes et de la fiche. *1 fonctions, 206 lignes, 8.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|

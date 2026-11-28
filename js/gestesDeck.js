@@ -125,6 +125,14 @@ function gestesDeck(act, b) {
     return true;
   }
 
+  if (act === 'majScores') {
+    /* L'ordre affiché est gelé d'abord : les scores se reprennent, les
+       vignettes gardent leur case, et le bandeau « Reclasser » offre la suite. */
+    geleSuggestions();
+    recalculerAvecProgression('Les scores et les recommandations sont repris d\'après le deck qui a changé.');
+    return true;
+  }
+
   if (act === 'reclasser') {
     /* Les scores sont déjà à jour : seul l'ordre affiché change, et le rendu
        est immédiat. Le défilement n'est pas rattrapé — c'est un nouveau

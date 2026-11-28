@@ -271,6 +271,7 @@ js/                 modules, chargés dans cet ordre :
   notation.js       la note d'une carte candidate
   vivier.js         le vivier des candidates, et son empreinte
   sugOrdre.js       l'ordre gelé des propositions
+  sugAttente.js     un ajout au deck ne renote pas sans qu'on le demande
   sugCommandants.js les commandants du deck, en tête de l'onglet EDHREC
   sugListes.js      le fond commun des trois listes de propositions
   sugGraphe.js      la section du graphe : ce qui se branche sur les nœuds
@@ -452,6 +453,13 @@ qu'une donnée qui arrive — d'EDHREC, du catalogue, de Scryfall — met les tr
 coup. Chacune garde son enveloppe et ne réécrit que ses listes (`poseCorps()`) : le
 rafraîchissement est en place par construction, et le lecteur qui parcourait le milieu d'une liste
 de trois cents vignettes n'est jamais renvoyé au début.
+
+**Ajouter une carte depuis EDHREC ou le catalogue ne renote pas.** Renoter à chaque vignette montée coûte des
+secondes et réarrange la liste qu'on parcourt. `deckChange()` (`js/sugAttente.js`) garde donc la sélection telle
+quelle, repeint le reste de l'atelier, et un bandeau propose « Mettre à jour » ; le bouton gèle l'ordre puis
+renote, si bien que le bandeau « Reclasser » prend la suite. La question tombe d'elle-même au premier recalcul
+venu (un filtre, une couleur, un format), et ne se pose pas quand l'ajout désigne un commandant — l'identité, donc
+tout le vivier, change alors. Ailleurs qu'en ces deux onglets, un geste sur le deck renote comme avant.
 
 L'atelier a deux teintes. Le dessin d'origine — le laiton sur fond d'encre — est conservé entier et
 devient le **mode sombre**, que coche la section « Apparence » de la fenêtre des paramètres ; le
