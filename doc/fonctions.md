@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2187 fonctions**, 378 modules, 2661 Ko de JavaScript.
+**2192 fonctions**, 379 modules, 2665 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -367,8 +367,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableDispositions.js`](#jstabledispositionsjs) | Trois façons de disposer la table | 14 | 145 |
 | [`tableLoupe.js`](#jstableloupejs) | Voir une carte en grand | 13 | 150 |
 | [`tablePhases.js`](#jstablephasesjs) | Où en est le tour, et qui a la main | 2 | 51 |
-| [`tableFleches.js`](#jstableflechesjs) | Ce qui vise quoi : des liens d'or, des flèches | 13 | 190 |
-| [`tableRendu.js`](#jstablerendujs) | La table, peinte depuis une vue | 10 | 163 |
+| [`tableFleches.js`](#jstableflechesjs) | Ce qui vise quoi : des liens d'or, des flèches | 13 | 199 |
+| [`tableEclairs.js`](#jstableeclairsjs) | Les liens d'or, en arcs électriques | 5 | 93 |
+| [`tableRendu.js`](#jstablerendujs) | La table, peinte depuis une vue | 10 | 164 |
 | [`tableQuestions.js`](#jstablequestionsjs) | Répondre à une question du moteur, à la main | 14 | 179 |
 | [`tableCombat.js`](#jstablecombatjs) | Attaquer et bloquer, au doigt | 4 | 49 |
 | [`tableBloque.js`](#jstablebloquejs) | Bloquer en glissant une créature sur son attaquant | 9 | 129 |
@@ -5734,7 +5735,7 @@ Où en est le tour, et qui a la main. *2 fonctions, 51 lignes, 3.4 Ko.*
 
 ## js/tableFleches.js
 
-Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 190 lignes, 9.5 Ko.*
+Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 199 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5747,7 +5748,7 @@ Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 190 lignes, 9.5 
 | `tourDe(E, rr, px, py)` | Le tour d'un rectangle arrondi, dans le sens des aiguilles, en partant du point de son bord où le lien arrive et en y revenant. |
 | `cheminLien(a, b, marge, rang, pilule)` | Un lien d'or : de l'objet de la pile `a` jusqu'au bord de `b`, élargi de `marge` — un deuxième lien vers la même carte l'entoure d'un peu plus loin —, puis le tour de `b`. |
 | `cleRefTrait(r)` | — |
-| `creeTrait(svg, genre)` | — |
+| `creeTrait(calques, genre)` | Un trait neuf, sur son calque. Les chemins lisses reçoivent le tracé ; les éclairs d'un lien d'or se tordent à part (js/tableEclairs.js). |
 | `traceFleches()` | — |
 | `planifieFleches()` | — |
 | `suisFleches(ms)` | — |
@@ -5759,9 +5760,26 @@ Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 190 lignes, 9.5 
 | `flechesPrevues` | Un défilement ou un changement de taille : un seul tracé par image. |
 | `flechesJusqua` | Pendant qu'une carte glisse — le tunnel qui change de cran, une carte qui voyage —, les liens la suivent image par image. |
 
+## js/tableEclairs.js
+
+Les liens d'or, en arcs électriques. *5 fonctions, 93 lignes, 3.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `eclairBase(t, d)` | Le trajet lisse relevé en points serrés, seulement s'il a changé : la lueur, qui ne porte pas de pathLength, se mesure en vraie longueur. |
+| `zebre(pts, amp)` | Un éclair le long des points : chaque coude s'écarte au hasard de la normale, d'autant moins qu'il est près du départ — l'arc jaillit de la carte de la pile, il ne la frôle pas. |
+| `ramifications(coudes)` | Deux ou trois ramifications : de courts zigzags qui partent d'un coude de l'éclair et meurent dans le vide, d'un côté ou de l'autre. |
+| `zebreLien(t)` | Retord un lien : ses deux éclairs, ses ramifications. |
+| `crepiteEclairs()` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `PAS_ECLAIR` | L'écart entre deux coudes de l'éclair, en pixels du trajet. |
+| `crepitement` | Le crépitement : tant que la table est ouverte et qu'un lien d'or s'y voit, chaque éclair se retord, à un rythme un peu irrégulier pour ne pas battre comme une horloge. |
+
 ## js/tableRendu.js
 
-La table, peinte depuis une vue. *10 fonctions, 163 lignes, 8.4 Ko.*
+La table, peinte depuis une vue. *10 fonctions, 164 lignes, 8.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|

@@ -8,27 +8,40 @@
    clair et le laiton clair du sombre s'en éclairent tous deux.
    ===================================================================== */
 
-/* Le calque des traits, sur toute la table, qui ne prend aucun toucher. */
+/* Les calques des traits, sur toute la table, qui ne prennent aucun toucher :
+   celui du combat passe sous la ligne de front, celui de la pile au-dessus. */
 .tf{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;overflow:visible}
+.tf.tf-combat{z-index:20}
 
-/* Les liens d'or : le trait arrive, s'enroule autour de ce qu'il vise, et
-   une lueur y circule. Ceux d'un objet qu'on ne regarde pas pâlissent. */
+/* Les liens d'or, en arcs électriques (js/tableEclairs.js) : une lueur suit
+   le trajet lisse, deux éclairs se tordent autour, des ramifications en
+   jaillissent, des étincelles y courent. Ceux d'un objet qu'on ne regarde
+   pas pâlissent. */
 .tf .tf-lien{transition:opacity .3s ease}
 .tf .tf-lien path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tf .lien-fond{stroke:var(--bg);stroke-width:7;opacity:.8}
-.tf .lien-trait{stroke:var(--brass);stroke-width:2.6}
-.tf .lien-flux{stroke:color-mix(in srgb,var(--brass) 30%,white);stroke-width:1.5;stroke-dasharray:3 15;animation:lien-coule .9s linear infinite}
-.tf .tf-lien.active .lien-trait{stroke-width:1.8}
+.tf .lien-halo{stroke:var(--brass);stroke-width:9;opacity:.16}
+.tf .lien-fond{stroke:var(--bg);stroke-width:4.5;opacity:.5}
+.tf .lien-arc{stroke:var(--brass);stroke-width:2}
+.tf .lien-arc2{stroke:color-mix(in srgb,var(--brass) 35%,white);stroke-width:1.1;opacity:.9}
+.tf .lien-branches{stroke:color-mix(in srgb,var(--brass) 55%,white);stroke-width:1;opacity:.75}
+.tf .lien-flux{stroke:color-mix(in srgb,var(--brass) 15%,white);stroke-width:2.6;stroke-dasharray:0 26;animation:lien-coule 1.1s linear infinite}
+.tf .tf-lien.active .lien-arc{stroke-width:1.5}
+.tf .tf-lien.active .lien-halo{stroke-width:6}
 .tf .tf-lien.faible{opacity:.22}
-.tf .tf-lien.neuf .lien-fond,.tf .tf-lien.neuf .lien-trait{stroke-dasharray:1;stroke-dashoffset:1;animation:lien-trace .7s cubic-bezier(.3,.7,.2,1) forwards}
-.tf .tf-lien.neuf .lien-flux{opacity:0;animation:lien-apparait .3s .6s forwards,lien-coule .9s linear infinite}
+.tf .tf-lien.neuf :is(.lien-halo,.lien-fond,.lien-arc,.lien-arc2){stroke-dasharray:1;stroke-dashoffset:1;animation:lien-trace .7s cubic-bezier(.3,.7,.2,1) forwards}
+.tf .tf-lien.neuf .lien-halo{stroke-dasharray:none;stroke-dashoffset:0;opacity:0;animation:lien-halo .4s .45s forwards}
+.tf .tf-lien.neuf :is(.lien-flux,.lien-branches){opacity:0;animation:lien-apparait .3s .6s forwards}
+.tf .tf-lien.neuf .lien-flux{animation:lien-apparait .3s .6s forwards,lien-coule 1.1s linear infinite}
 @keyframes lien-trace{to{stroke-dashoffset:0}}
-@keyframes lien-coule{to{stroke-dashoffset:-18}}
+@keyframes lien-coule{to{stroke-dashoffset:-26}}
 @keyframes lien-apparait{to{opacity:1}}
+@keyframes lien-halo{to{opacity:.16}}
 
-/* Les flèches du combat. */
-.tf path.tf-fond{fill:none;stroke:var(--bg);stroke-width:7;opacity:.85;stroke-linecap:round}
-.tf .fl path{fill:none;stroke-width:3;stroke-linecap:round}
+/* Les flèches du combat : un trait fin, qui laisse voir les cartes qu'il
+   traverse. */
+.tf .fl path.tf-fond{fill:none;stroke:var(--bg);stroke-width:3.5;opacity:.45;stroke-linecap:round}
+.tf .fl path{fill:none;stroke-width:1.6;stroke-linecap:round}
+.tf .fl{opacity:.9}
 .tf path.attaque{stroke:var(--bad)} .tf path.bloque{stroke:var(--U)}
 .tf marker path,.tf circle{stroke:none}
 .tf .attaque path,.tf circle.attaque{fill:var(--bad)} .tf .bloque path,.tf circle.bloque{fill:var(--U)}
@@ -64,6 +77,7 @@
 
 @media (prefers-reduced-motion: reduce){
   .tf .lien-flux,.tf .tf-lien.neuf .lien-flux{animation:none;opacity:.9}
-  .tf .tf-lien.neuf .lien-fond,.tf .tf-lien.neuf .lien-trait{animation:none;stroke-dashoffset:0}
+  .tf .tf-lien.neuf :is(.lien-halo,.lien-fond,.lien-arc,.lien-arc2,.lien-branches){animation:none;stroke-dashoffset:0}
+  .tf .tf-lien.neuf .lien-halo{opacity:.16} .tf .tf-lien.neuf .lien-branches{opacity:.75}
   .tc.active .tc-corps,.tc.ciblee .tc-corps{animation:none;box-shadow:0 0 0 2px var(--brass),0 0 12px 3px color-mix(in srgb,var(--brass) 55%,transparent)}
 }

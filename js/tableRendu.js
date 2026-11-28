@@ -34,7 +34,8 @@ function charpentePartie() {
     <div class="tr" data-region="moi"></div>
     <div class="tr" data-region="main"></div>
     <div class="tr" data-region="fin"></div>
-    <svg class="tf" aria-hidden="true"></svg>
+    <svg class="tf tf-combat" aria-hidden="true"></svg>
+    <svg class="tf tf-or" aria-hidden="true"></svg>
     <div class="tmv" aria-hidden="true"></div>
     <div class="tr" data-region="couche"></div>`;
 }

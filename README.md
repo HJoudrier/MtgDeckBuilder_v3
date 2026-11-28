@@ -386,6 +386,7 @@ js/                 modules, chargés dans cet ordre :
   tableLoupe.js     voir une carte en grand, d'un appui long
   tablePhases.js    les phases du tour en points, et qui a la priorité
   tableFleches.js   ce qui vise quoi : les liens d'or de la pile, les flèches du combat
+  tableEclairs.js   les liens d'or en arcs électriques, qui crépitent
   tableRendu.js     la table, peinte depuis une vue, région par région
   tableQuestions.js répondre à une question du moteur, à la main
   tableCombat.js    attaquer au doigt ; l'état d'une carte pendant un combat
@@ -795,8 +796,11 @@ les **phases** du tour en points, de l'entretien à la fin, et écrit en entier 
 carte qui s'active à sa capacité, l'attaquant au joueur qu'il attaque, le bloqueur à l'attaquant
 (`js/tableFleches.js`) ; pour les tracer, la vue de la pile porte ses cibles et sa source, réduites
 à ce qui est public (`refPublique()`). Ceux de la pile sont des **liens d'or** : le trait arrive puis
-s'enroule autour de la carte ou du cartouche visé, une lueur y circule. Ils se gardent d'un tracé à
-l'autre, rangés par ce qu'ils relient, et ne se dessinent qu'à leur naissance.
+s'enroule autour de la carte ou du cartouche visé, en **arc électrique** : deux éclairs se tordent
+autour du trajet lisse et se retordent sans cesse, des étincelles y courent (`js/tableEclairs.js`).
+Ils se gardent d'un tracé à l'autre, rangés par ce qu'ils relient, et ne se dessinent qu'à leur
+naissance. Les flèches du combat sont fines et vivent sur un calque à part, sous la ligne de front :
+une pile pleine passe devant elles, et les liens d'or devant tout.
 
 **La pile en profondeur** (`js/tablePile.js`). Au centre de la ligne de front, un tunnel : l'objet de
 devant en grand, ceux du dessous qui reculent et montent derrière lui, leur nom dépassant ; l'objet qu'on
