@@ -51,6 +51,8 @@ function coutForge(txt) {
     switch (k[1]) {
       case 'Sac':
         if (soi) cout.sacSoi = true;
+        /* `Sac<All/Land>` (Tomb of Urami) : tout ce qui répond au filtre. */
+        else if (n === 'All' && type) cout.sac = {desc: descForge(type), n: 0, tout: true};
         else if (nx) cout.sac = {desc: descForge(type), n};
         else return null;
         break;
@@ -58,6 +60,8 @@ function coutForge(txt) {
       case 'Discard':
         if (!nx) return null;
         if (soi) { if (n !== 1) return null; cout.defausseSoi = true; break; }
+        /* `Discard<0/Hand>` : toute la main (Lion's Eye Diamond). */
+        if (n === 0 && type === 'Hand') { cout.defausseTout = true; break; }
         cout.defausse = type === 'Card' || !type ? {n} : {n, desc: {...descForge(type), genre: 'carte', zone: 'main'}};
         break;
       /* Exiler une carte de sa main (Force of Will) : comme une défausse,
@@ -91,6 +95,11 @@ function coutForge(txt) {
       case 'tapXType':
         if (!nx) return null;
         cout.engageAutres = {n, desc: descForge(type)};
+        break;
+      /* Dégager des permanents qu'on contrôle, engagés, pour payer (Halo Fountain). */
+      case 'untapYType':
+        if (typeof n !== 'number') return null;
+        cout.degageAutres = {n, desc: descForge(type)};
         break;
       /* Exiler la carte, ou un permanent qu'on contrôle (« exile a creature you control »). */
       case 'Exile':
@@ -131,7 +140,7 @@ const X_COUTS_B = ['RemoveAnyCounter', 'Blight', 'CollectEvidence', 'Waterbend',
 
 /* `Y`, `Z`, `N` : un « unless … pays » calculé (js/jeuCoutsX.js `coutUnless()`). */
 forgeSait('cout', 'Y', 'Z', 'N');
-forgeSait('cout', 'T', 'Q', 'Sac', 'PayLife', 'Discard', 'ExileFromHand', 'Mandatory', 'XMin1', 'Forage', ...Object.keys(COUTS_B), 'SubCounter', 'AddCounter', 'tapXType', 'Exile', 'ExileFromGrave',
+forgeSait('cout', 'T', 'Q', 'Sac', 'PayLife', 'Discard', 'ExileFromHand', 'Mandatory', 'XMin1', 'Forage', ...Object.keys(COUTS_B), 'SubCounter', 'AddCounter', 'tapXType', 'untapYType', 'Exile', 'ExileFromGrave',
   'Return', 'Reveal', 'PayEnergy', 'Draw');
 
 /* Le mana reflété (js/jeuMana.js `manaReflete()`), et le déclencheur de

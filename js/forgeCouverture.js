@@ -23,8 +23,13 @@ const FORGE_SAIT = {api: new Set(), trig: new Set(), stat: new Set(), repl: new 
 /* Les paramètres dont la valeur est un filtre (js/forgeValide.js), et ceux
    qui désignent (js/forgeDefini.js) : leurs propriétés et leurs valeurs
    comptent dans la couverture comme des éléments à part entière. */
-const FORGE_CLES_FILTRE = /^(ValidTgts|ValidCards?|Affected|ChangeType|ChangeValid|SacValid|ValidTarget|ValidSource|ValidPlayers?|ValidActivatingPlayer|ValidAttacker|ValidBlocker|IsPresent|ValidDefender)$/;
-const FORGE_CLES_DEFINI = /^(Defined(Player|Cards)?|RememberObjects|ForgetDefined|AttachedTo|TokenOwner|NewController|DamageSource|Controller)$/;
+const FORGE_CLES_FILTRE = /^(ValidTgts|ValidCards?|Affected|ChangeType|ChangeValid|SacValid|ValidTarget|ValidSource|ValidPlayers?|ValidActivatingPlayer|ValidAttacker|ValidBlocker|IsPresent|IsPresent2|ValidDefender|Valid|ConditionPresent|ValidCause)$/;
+const FORGE_CLES_DEFINI = /^(Defined(Player|Cards)?|RememberObjects|ForgetDefined|AttachedTo|TokenOwner|NewController|DamageSource|Controller|AffectedDefined|ConditionDefined|ChooseFromDefined|Object|PresentDefined)$/;
+
+/* Les paramètres qu'on ne lit que pour certaines valeurs : `forgeValeurs('ChangeZone.Activator', ['You.!Active'])`. */
+const FORGE_VALEURS = {};
+/* `valeurs` : une liste, ou une fonction qui dit si la valeur est lue. */
+function forgeValeurs(nom, valeurs) { FORGE_VALEURS[nom] = valeurs; }
 
 /* Inscrire ce qu'un module du moteur sait faire. */
 function forgeSait(genre, ...noms) { noms.forEach(n => FORGE_SAIT[genre].add(n)); }
@@ -47,7 +52,7 @@ const FORGE_COMMUNS = new Set(['Cost', 'SubAbility', 'ValidTgts', 'TargetMin', '
   'ConditionCompare', 'ConditionCheckSVar', 'ConditionSVarCompare', 'ConditionZone', 'ConditionPlayerTurn', 'Condition',
   'RememberObjects', 'RememberTargets', 'SorcerySpeed', 'ActivationLimit', 'Planeswalker', 'Execute', 'TriggerZones', 'ActivationPhases',
   'ForgetOtherRemembered', 'ForgetOtherTargets', 'TargetsWithSameController', 'TargetsWithDifferentControllers', 'DifferentNames', 'TargetsForEachPlayer',
-  'CheckSVar', 'SVarCompare', 'IsPresent', 'PresentCompare', 'PresentZone', 'PlayerTurn', 'TargetUnique', 'Mandatory',
+  'CheckSVar', 'SVarCompare', 'IsPresent', 'PresentCompare', 'PresentZone', 'IsPresent2', 'PresentCompare2', 'PresentZone2', 'PlayerTurn', 'TargetUnique', 'Mandatory',
   'ActivationZone']);
 
 /* Les paramètres dont la valeur nomme une autre SVar à suivre. */
@@ -64,14 +69,26 @@ function morceauxCout(cout) {
 }
 
 /* Les expressions d'une valeur de SVar : `Count$Valid Creature.YouCtrl` →
-   `expr:Count$Valid`. */
-function expressionsDe(v) {
+   `expr:Count$Valid`, et les propriétés de son filtre (`filtre:YouCtrl`) : un
+   filtre mal lu dans un compte rend la carte fausse sans qu'on le voie.
+   `Count$Compare X EQ0.1.0` suit la SVar `X`. */
+function expressionsDe(v, face, vus) {
   const s = String(v || '').trim();
-  const m = /^([A-Za-z]+)\$([A-Za-z]+)/.exec(s);
+  /* `CastSA>Count$Adamant_2…` : une quantité lue sur le sort lancé ; le préfixe fait partie de la famille. */
+  const m = /^([A-Za-z]+(?:>[A-Za-z]+)?)\$([A-Za-z]+)/.exec(s);
   if (!m) return [];
+  /* `SVar$Name` renvoie à une autre SVar : on la suit, son nom n'est pas une famille. */
+  if (m[1] === 'SVar') return face && face.svars[m[2] + (s.slice(m[0].length).match(/^\w*/)[0])] != null && !(vus && vus.has('s:' + m[2])) ? (vus && vus.add('s:' + m[2]), expressionsDe(face.svars[m[2] + s.slice(m[0].length).match(/^\w*/)[0]], face, vus)) : [];
   const r = ['expr:' + m[1] + '$' + m[2]];
   const agg = /^Count\$Valid\w* [^$]+\$(\w+)/.exec(s);
   if (agg) r.push('expr:$' + agg[1]);
+  const f = /^Count\$Valid\w* ([^$\s/]+)/.exec(s);
+  if (f && typeof famillesFiltre === 'function') r.push(...famillesFiltre(f[1]));
+  const c = /^Count\$Compare (\w+) /.exec(s);
+  if (c && face && face.svars[c[1]] != null && !(vus && vus.has('c:' + c[1]))) {
+    if (vus) vus.add('c:' + c[1]);
+    r.push(...expressionsDe(face.svars[c[1]], face, vus));
+  }
   return r;
 }
 
@@ -83,10 +100,17 @@ function elementsTable(face, t, genre, out, vus) {
     if (k === 'SP' || k === 'AB' || k === 'DB') out.add('api:' + t[k]);
     else if ((k === 'Mode' || k === 'Event') && !forgeApi(t)) { if (!genre) out.add('trig:' + t[k]); }
     else if (k === 'Cost' || k === 'UnlessCost') morceauxCout(t[k]).forEach(c => out.add(c));
-    else if (!FORGE_DESCRIPTIFS.test(k)) out.add('param:' + (FORGE_COMMUNS.has(k) || !famille ? k : famille + '.' + k));
+    else if (!FORGE_DESCRIPTIFS.test(k)) {
+      const nom = FORGE_COMMUNS.has(k) || !famille ? k : famille + '.' + k;
+      /* Un paramètre lu pour certaines valeurs seulement : une autre reste inconnue. */
+      const vs = FORGE_VALEURS[nom], bon = !vs || (typeof vs === 'function' ? vs(t[k]) : vs.includes(t[k]));
+      out.add('param:' + (bon ? nom : nom + '=' + t[k]));
+    }
     /* Les mots-clés d'une pompe : chacun est une valeur à reconnaître. */
     if (k === 'KW') String(t[k]).split('&').map(x => x.trim().toLowerCase()).filter(Boolean).forEach(x => out.add('kwval:' + x));
     if (FORGE_CLES_FILTRE.test(k) && typeof famillesFiltre === 'function') famillesFiltre(t[k]).forEach(e => out.add(e));
+    /* `Choices$` : des SVars (un mode à choisir) ou un filtre de cartes (« Creature.YouCtrl »). */
+    if (k === 'Choices' && typeof famillesFiltre === 'function' && String(t[k]).split(',').every(n => face.svars[n.trim()] == null)) famillesFiltre(t[k]).forEach(e => out.add(e));
     if (FORGE_CLES_DEFINI.test(k)) String(t[k]).split(' & ').forEach(d => out.add('defini:' + d.trim().split(' ')[0]));
     if (FORGE_RENVOIS.includes(k)) String(t[k]).split(',').forEach(nom => {
       const n = nom.trim();
@@ -100,11 +124,11 @@ function elementsTable(face, t, genre, out, vus) {
     const val = String(t[k]);
     if (/^[A-Z][A-Za-z0-9]*$/.test(val) && face.svars[val] != null && !vus.has(val)) {
       vus.add(val);
-      expressionsDe(face.svars[val]).forEach(e => out.add(e));
+      expressionsDe(face.svars[val], face, vus).forEach(e => out.add(e));
     }
     /* Une expression écrite en place (`ConditionCheckSVar$ Count$Presence_Dragon.1.0`)
        compte comme celle d'une SVar. */
-    else if (/^[A-Za-z]+\$[A-Za-z]/.test(val) && !FORGE_DESCRIPTIFS.test(k)) expressionsDe(val).forEach(e => out.add(e));
+    else if (/^[A-Za-z]+\$[A-Za-z]/.test(val) && !FORGE_DESCRIPTIFS.test(k)) expressionsDe(val, face, vus).forEach(e => out.add(e));
   });
   out.delete('x');
   return out;

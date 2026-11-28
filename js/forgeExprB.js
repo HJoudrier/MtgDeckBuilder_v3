@@ -33,7 +33,8 @@ function exprEtendue(P, tete, q, env) {
   if (tete === 'Remembered' || tete === 'RememberedLKI') {
     const l = (ctx.memo || []).map(id => passeOuPresent(P, id)).filter(Boolean);
     if ((k = /^Valid ([^$]+)(?:\$(\w+))?$/.exec(q))) return agregeForge(P, l.filter(o => forgeValideObjet(P, o, k[1], env.src, env.ctrl, env)), k[2]);
-    if (tete === 'RememberedLKI') return caracForge(P, l[0], q);
+    /* Plusieurs cartes retenues : le total (« damage equal to their total power », Angrath). */
+    if (tete === 'RememberedLKI') return l.length > 1 && /^Card(Power|Toughness|ManaCost)$/.test(q) ? l.reduce((s, o) => s + caracForge(P, o, q), 0) : caracForge(P, l[0], q);
     return undefined;
   }
   if (tete === 'Targeted' && (k = /^Valid ([^$]+)$/.exec(q))) {
@@ -90,7 +91,11 @@ function compteDuTour(P, q, env) {
     const m = manaDepenseDe(src) || {};
     return q === 'Converge' ? ['W', 'U', 'B', 'R', 'G'].filter(c => m[c] > 0).length : Object.values(m).reduce((s, n) => s + n, 0);
   }
-  if ((k = /^Adamant_\d+\.(\w+)\.(.+)$/.exec(q))) { const m = manaDepenseDe(src) || {}; return siAlors(P, 'x.' + k[2], (m[COULEURS_FORGE_LETTRE[k[1]]] || 0) >= 3, env); }
+  /* « Adamant » : trois mana de la couleur ; `Adamant_2` en demande deux (les Incarnations d'Évoque : « if {G}{G} was spent »). */
+  if ((k = /^Adamant(?:_(\d+))?\.(\w+)\.(.+)$/.exec(q))) {
+    const m = manaDepenseDe(src) || {}, lettre = k[2] === 'Colorless' ? 'C' : COULEURS_FORGE_LETTRE[k[2]];
+    return siAlors(P, 'x.' + k[3], (m[lettre] || 0) >= (k[1] ? +k[1] : 3), env);
+  }
   if (q === 'YouDrewThisTurn') return J.piochesTour || 0;
   /* Evolve : la créature qui entre a-t-elle plus de force ou d'endurance ? */
   if (q === 'EvolveTest') {
@@ -107,6 +112,8 @@ function compteDuTour(P, q, env) {
   if ((k = /^Delirium\.(.+)$/.exec(q))) return siAlors(P, q, new Set([].concat(...J.cimetiere.map(id => obj(P, id).def.types))).size >= 4, env);
   if ((k = /^Threshold\.(.+)$/.exec(q))) return siAlors(P, q, J.cimetiere.length >= 7, env);
   if ((k = /^Void\.(.+)$/.exec(q))) return siAlors(P, q, h.vide, env);
+  /* Les trois terrains d'Urza : `Count$UrzaLands.3.1`, trois ensemble, un seul sinon. */
+  if ((k = /^UrzaLands\.(.+)$/.exec(q))) return siAlors(P, q, ["Urza's Mine", "Urza's Power Plant", "Urza's Tower"].every(n => champDe(P, j).some(o => o.def.nom === n)), env);
   if ((k = /^LeftGraveyardThisTurn (.+)$/.exec(q))) return h.quitteCimetiere.filter(o => o && forgeValideObjet(P, o, k[1], src, j, env, true)).length;
   if ((k = /^ValidBattlefield (.+)$/.exec(q))) return objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, k[1], src, j, env)).length;
   if ((k = /^MostProminentCreatureType (.+)$/.exec(q))) {
@@ -124,8 +131,13 @@ function compteJoueurs(P, tete, q, env) {
   let k;
   if (q === 'Amount') return qui.length;
   const max = f => Math.max(0, ...qui.map(f)), min = f => Math.min(...qui.map(f));
-  if ((k = /^HighestValid(Graveyard)? (.+)$/.exec(q))) {
-    return max(i => objetsZone(P, k[1] ? 'cimetiere' : 'champ').filter(o => forgeValideObjet(P, o, k[2], env.src, i, env)).length);
+  /* `HighestValidGraveyard,Library,Exile Card.IsRemembered+YouOwn` (Windfall) :
+     les zones se comptent ensemble, pour chaque joueur. */
+  if ((k = /^(Highest|Lowest)Valid((?:Graveyard|Hand|Library|Exile)(?:,(?:Graveyard|Hand|Library|Exile))*)? (.+)$/.exec(q))) {
+    const zones = k[2] ? k[2].split(',').map(z => ZONES_FORGE[z]) : ['champ'];
+    const compte = i => zones.reduce((n, z) => n + objetsZone(P, z).filter(o => forgeValideObjet(P, o, k[3], env.src, i, env)).length, 0);
+    /* « Lowest » : la plus petite bibliothèque de la table (Shelldock Isle). */
+    return k[1] === 'Lowest' ? min(compte) : max(compte);
   }
   if ((k = /^HighestCounters\.(\w+)$/.exec(q))) return max(i => k[1] === 'Poison' ? P.joueurs[i].poison : 0);
   if (q === 'HighestCardsInGraveyard') return max(i => P.joueurs[i].cimetiere.length);
@@ -138,8 +150,8 @@ function compteJoueurs(P, tete, q, env) {
 forgeSait('expr', 'Count$Devotion', 'Count$DevotionDual', 'Count$Party', 'Count$Converge', 'Count$CastTotalManaSpent', 'Count$Adamant',
   'Count$YouDrewThisTurn', 'Count$LifeOppsLostThisTurn', 'Count$ResolvedThisTurn', 'Count$CountersAddedThisTurn', 'Count$Delirium',
   'Count$Threshold', 'Count$Void', 'Count$LeftGraveyardThisTurn', 'Count$ValidBattlefield', 'Count$MostProminentCreatureType',
-  'PlayerCountOpponents$HighestValid', 'PlayerCountOpponents$HighestValidGraveyard', 'PlayerCountOpponents$HighestCounters',
-  'PlayerCountOpponents$HighestCardsInGraveyard', 'PlayerCountPlayers$Amount', 'PlayerCountPlayers$LowestLifeTotal',
+  'PlayerCountOpponents$HighestValid', 'PlayerCountOpponents$HighestValidGraveyard', 'PlayerCountPlayers$HighestValidGraveyard', 'Count$UrzaLands', 'PlayerCountOpponents$HighestCounters',
+  'PlayerCountOpponents$HighestCardsInGraveyard', 'PlayerCountPlayers$Amount', 'PlayerCountPlayers$LowestLifeTotal', 'PlayerCountPlayers$LowestValidLibrary', '$CreatureType',
   'PlayerCountPlayers$HighestLifeTotal', 'PlayerCountOpponents$HighestLifeTotal', 'PlayerCountOpponents$HighestCardsInHand',
   'PlayerCountPropertyYou$SacrificedThisTurn', 'PlayerCountPropertyYou$CardsDiscardedThisTurn', 'TriggeredCard$CastTotalManaSpent',
   '$GreatestCardPower', '$GreatestCardToughness', '$GreatestCardManaCost', '$DifferentCardPower', '$DifferentCardToughness',

@@ -79,7 +79,9 @@ function hotePart(P, id) {
    cesse. */
 function suiviPart(P, id, depuis) {
   const n = P.effets.length;
-  P.effets = P.effets.filter(e => !(e.finSiQuitte === depuis && e.memo.includes(id)));
+  P.effets = P.effets.filter(e => !(e.finSiQuitte && e.finSiQuitte.includes(depuis) && e.memo.includes(id)));
+  /* « ForgetOnMoved » : l'effet reste, sans cet objet. */
+  P.effets.forEach(e => { if (e.oubliSiQuitte && e.oubliSiQuitte.includes(depuis) && e.memo.includes(id)) { e.memo = e.memo.filter(x => x !== id); P.ver++; } });
   if (P.effets.length !== n) P.ver++;
 }
 
@@ -94,9 +96,11 @@ function collecteRetardes(P, e) {
   if (!P.retardes || !P.retardes.length) return;
   P.retardes = P.retardes.filter(r => {
     if (r.apresTour != null && P.tour <= r.apresTour) return true;
+    /* Un déclencheur retardé qui n'écoute que le tour d'un joueur (`DelayedTriggerDefinedPlayer$`, Gideon Jura). */
+    if (r.joueurCible != null && e.actif !== r.joueurCible) return true;
     const s = obj(P, r.src) || r.lki || {id: r.src, ctrl: r.ctrl, def: {nom: r.nom, couleurs: []}, marq: {}};
     if (!forgeDeclenche(P, {t: r.t, face: r.face}, e, {...s, ctrl: r.ctrl})) return true;
-    P.enAttente.push({src: r.src, lki: obj(P, r.src) ? null : r.lki, ctrl: r.ctrl, evt: e, memo: r.memo, memoJ: r.memoJ, nombre: r.nombre,
+    P.enAttente.push({src: r.src, lki: obj(P, r.src) ? null : r.lki, ctrl: r.ctrl, evt: e, memo: r.memo, memoJ: r.memoJ, nombre: r.nombre, spawner: r.spawner || null,
       cap: {genre: 'declenchee', effet: r.effet, texte: r.texte, statique: !!r.statique}});
     return false;
   });

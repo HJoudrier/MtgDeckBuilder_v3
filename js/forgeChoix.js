@@ -43,14 +43,32 @@ function typesFrequents(P, j) {
 
 const majuscule = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-forgeEffet('ChooseColor', [], function* (P, t, env) {
+forgeEffet('ChooseColor', ['Exclude', 'Random', 'InstantSpeed', 'TwoColors', 'UpTo', 'ColorsFrom'], function* (P, t, env) {
   const j = joueursForge(P, t, env)[0];
   if (j == null) return;
+  /* « Choose up to two colors from among cards in your hand » (Desert Cenote) : jusqu'à deux couleurs que la main porte. */
+  if (t.TwoColors === 'True') {
+    const J = P.joueurs[j], dans = c => J.main.some(id => (obj(P, id).def.couleurs || []).includes(c));
+    const choisies = [];
+    for (let k = 0; k < 2; k++) {
+      const dispo = ['W', 'U', 'B', 'R', 'G'].filter(c => !choisies.includes(c) && dans(c));
+      if (!dispo.length) break;
+      const i = yield* choisitUn(P, j, [...dispo.map(c => NOMS_COULEURS[c]), 'Aucune de plus'], 'Choisir une couleur de votre main', 0, env.ctx.source);
+      if (i >= dispo.length) break;
+      choisies.push(dispo[i]);
+    }
+    const c = choixDe(P, env.src); c.couleurs = choisies; c.couleur = choisies[0];
+    return;
+  }
+  /* « Choose a color at random » (Gem Bazaar) : le hasard décide, pas le joueur. */
+  if (t.Random === 'True') { choixDe(P, env.src).couleur = ['W', 'U', 'B', 'R', 'G'][entierHasard(P.rng, 5)]; return; }
   /* « MostProminentAttackers » : la couleur de qui attaque, l'adversaire. */
   const pourAdv = /Human|Opp|Attackers/.test(t.AILogic || '');
   const ordre = couleursFrequentes(P, pourAdv ? adversaires(P, j) : [j]);
-  const options = ['W', 'U', 'B', 'R', 'G'];
-  const i = yield* choisitUn(P, j, options.map(c => NOMS_COULEURS[c]), 'Choisir une couleur', options.indexOf(ordre[0]), env.ctx.source);
+  /* « Choose a color other than green » (les terrains Thriving) : `Exclude$`. */
+  const exclus = String(t.Exclude || '').split(',').map(c => FORGE_COULEURS[majuscule(c.trim())]).filter(Boolean);
+  const options = ['W', 'U', 'B', 'R', 'G'].filter(c => !exclus.includes(c));
+  const i = yield* choisitUn(P, j, options.map(c => NOMS_COULEURS[c]), 'Choisir une couleur', Math.max(0, options.indexOf(ordre.find(c => options.includes(c)))), env.ctx.source);
   choixDe(P, env.src).couleur = options[i];
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
@@ -91,13 +109,15 @@ forgeEffet('ChooseNumber', ['Max', 'Min'], function* (P, t, env) {
   choixDe(P, env.src).nombre = min + (yield* choisitUn(P, j, options, 'Choisir un nombre', options.length - 1, env.ctx.source));
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
-forgeEffet('ChooseCard', ['Choices', 'ChoiceZone', 'Amount', 'Mandatory', 'RememberChosen'], function* (P, t, env) {
+forgeEffet('ChooseCard', ['Choices', 'ChoiceZone', 'Amount', 'Mandatory', 'RememberChosen', 'MinAmount'], function* (P, t, env) {
   const j = joueursForge(P, t, env)[0];
   if (j == null) return;
   const zone = ZONES_FORGE[t.ChoiceZone] || 'champ';
   const ids = objetsZone(P, zone).filter(o => forgeValideObjet(P, o, t.Choices || 'Card', env.src, env.ctrl, env)).map(o => o.id);
   const n = forgeNombre(P, t.Amount || 1, env);
-  const pris = yield* choisitCartes(P, j, ids, n, 'Choisir', 'cartes', n);
+  /* `MinAmount$ 0` : « jusqu'à N » — on peut en choisir moins. */
+  const min = t.MinAmount != null ? Math.min(n, forgeNombre(P, t.MinAmount, env)) : n;
+  const pris = yield* choisitCartes(P, j, ids, n, 'Choisir', 'cartes', min);
   choixDe(P, env.src).cartes = pris;
   if (t.RememberChosen === 'True') pris.forEach(id => retiensForge(env.ctx, id));
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });

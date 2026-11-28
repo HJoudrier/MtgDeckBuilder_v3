@@ -100,6 +100,7 @@ forgeEffet('RollDice', ['Sides', 'Amount', 'Modifier', 'ResultSVar', 'ResultSubA
   const faces = forgeNombre(P, t.Sides || 20, env), n = forgeNombre(P, t.Amount || 1, env);
   let total = forgeNombre(P, t.Modifier || 0, env);
   for (let k = 0; k < n; k++) total += 1 + entierHasard(P.rng, faces);
+  if (n === 1) total = yield* modifieJet(P, env.ctrl, total, faces);
   jn(P, `${P.joueurs[env.ctrl].nom} lance un dé : ${total}`);
   if (t.ResultSVar) varsDe(env.ctx)[t.ResultSVar] = total;
   emet(P, {t: 'de', joueur: env.ctrl, n: total});
@@ -118,7 +119,7 @@ forgeEffet('FlipCoin', ['WinSubAbility', 'LoseSubAbility', 'HeadsSubAbility', 'T
 
 forgeEffet('BecomeMonarch', [], function* (P, t, env) {
   const j = joueursForge(P, t, env)[0];
-  if (j != null) { P.monarque = j; jn(P, `${P.joueurs[j].nom} devient le monarque`); }
+  if (j != null) { const avant = P.monarque; P.monarque = j; jn(P, `${P.joueurs[j].nom} devient le monarque`); if (avant !== j) emet(P, {t: 'monarque', joueur: j, avant}); }
 }, (t, op) => { op.op = 'pioche'; op.n = 1; op.qui = {vous: 1}; op.hostile = false; });
 
 /* Le monarque pioche à son étape de fin (js/jeuTour.js). */
@@ -149,12 +150,14 @@ forgeEffet('SetLife', ['LifeAmount'], function* (P, t, env) {
 /* Goad : jusqu'au prochain tour de qui l'a incitée, la créature attaque à
    chaque combat, et un autre joueur que lui si elle le peut. */
 forgeEffet('Goad', ['Duration'], function* (P, t, env) {
-  objetsForge(P, t, env, 'Targeted').filter(o => o.zone === 'champ' && !o.lki).forEach(o => { o.goad = {par: env.ctrl, tour: P.tour}; P.ver++; });
-}, (t, op) => { op.op = 'forge'; op.hostile = true; }, {prepare: t => !t.Duration || t.Duration === 'UntilYourNextTurn'});
+  objetsForge(P, t, env, 'Targeted').filter(o => o.zone === 'champ' && !o.lki).forEach(o => { o.goad = {par: env.ctrl, tour: P.tour, permanent: t.Duration === 'Permanent'}; P.ver++; });
+}, (t, op) => { op.op = 'forge'; op.hostile = true; }, {prepare: t => !t.Duration || /^(UntilYourNextTurn|Permanent)$/.test(t.Duration)});
 /* Ce que la protection gagnée sait lire : des couleurs, nommées ou au
    choix ; pas encore « protection from artifacts ». */
-function gainsProtection(t) { return /^(Choice|ChosenColor)$/.test(t.Gains || '') || String(t.Gains || '').split(',').every(c => FORGE_COULEURS[majuscule(c.trim())]); }
-function goadActif(P, o) { return !!o.goad && !(P.actif === o.goad.par && P.tour > o.goad.tour); }
+function gainsProtection(t) { return /^(Choice|ChosenColor)$/.test(t.Gains || '') || String(t.Gains || '').split(',').every(c => FORGE_COULEURS[majuscule(c.trim())] || typeProtege(c)); }
+/* « Protection from artifacts » (Tower of the Magistrate) : un type de carte, jugé comme un filtre sur la source. */
+const typeProtege = c => !!FORGE_TYPES_CARTE[majuscule(c.trim())];
+function goadActif(P, o) { return !!o.goad && (o.goad.permanent || !(P.actif === o.goad.par && P.tour > o.goad.tour)); }
 
 /* Les couleurs d'une protection gagnée : nommées (`Gains$ Red,Blue`), ou
    une au choix — l'IA prend celle que l'adversaire joue le plus. */
@@ -173,36 +176,17 @@ function* couleursProtection(P, t, env) {
 forgeEffet('Protection', ['Gains', 'Choices'], function* (P, t, env) {
   const objets = objetsForge(P, t, env).filter(o => o.zone === 'champ' && !o.lki);
   const couleurs = yield* couleursProtection(P, t, env);
-  objets.forEach(o => { o.protTemp = [...(o.protTemp || []), ...couleurs]; P.ver++; });
+  const types = /^(Choice|ChosenColor)$/.test(t.Gains || '') ? [] : String(t.Gains || '').split(',').map(c => majuscule(c.trim())).filter(typeProtege);
+  objets.forEach(o => { o.protTemp = [...(o.protTemp || []), ...couleurs]; if (types.length) o.protFiltresTemp = [...(o.protFiltresTemp || []), ...types]; P.ver++; });
 }, (t, op) => { op.op = 'pompe'; op.f = 0; op.e = 0; op.a = op.slot != null ? {cible: op.slot} : {soi: 1}; op.hostile = false; },
 {prepare: t => !t.Duration && !t.Radiance && gainsProtection(t)});
 
-forgeEffet('Debuff', ['Keywords'], function* (P, t, env) {
+forgeEffet('Debuff', ['Keywords', 'AllSuffixKeywords'], function* (P, t, env) {
   const m = motsForge(t.Keywords);
-  objetsForge(P, t, env, 'Targeted').filter(o => o.zone === 'champ' && !o.lki).forEach(o => { o.mods.push({f: 0, e: 0, mots: 0, retire: m, fin: 'tour'}); P.ver++; });
-}, (t, op) => { op.op = 'forge'; op.hostile = true; }, {prepare: t => !t.Duration});
-
-/* Le phasing : hors du champ sans le quitter — ni départ ni entrée — et
-   de retour au prochain dégagement de son contrôleur. */
-forgeEffet('Phases', ['AllValid'], function* (P, t, env) {
-  const l = t.AllValid ? objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.AllValid, env.src, env.ctrl, env)) : objetsForge(P, t, env, 'Targeted');
-  for (const o of l.filter(x => x.zone === 'champ' && !x.lki)) {
-    const avec = [o, ...P.champ.map(id => obj(P, id)).filter(a => a.att === o.id)];
-    avec.forEach(a => {
-      retireDe(P.champ, a.id);
-      P.horsPhase = P.horsPhase || [];
-      if (!P.horsPhase.some(x => x.id === a.id)) P.horsPhase.push({id: a.id, ctrl: a.ctrl});
-    });
-    P.ver++;
-  }
-}, (t, op) => { op.op = 'exile'; op.a = op.slot != null ? {cible: op.slot} : {soi: 1}; op.hostile = op.slot != null; }, {prepare: t => !t.PhaseInOrOut && !t.WontPhaseInNormal});
-function phasesEntrent(P) {
-  if (!P.horsPhase || !P.horsPhase.length) return;
-  /* Un permanent revient une fois, et seulement s'il n'est pas déjà là. */
-  P.horsPhase.filter(x => x.ctrl === P.actif).forEach(x => { if (obj(P, x.id) && !P.champ.includes(x.id)) P.champ.push(x.id); });
-  P.horsPhase = P.horsPhase.filter(x => x.ctrl !== P.actif);
-  P.ver++;
-}
+  /* « Loses all landwalk abilities » (Hammerheim) : la traversée est un paramètre, pas un mot-clé. */
+  const marche = t.AllSuffixKeywords === 'walk';
+  objetsForge(P, t, env, 'Targeted').filter(o => o.zone === 'champ' && !o.lki).forEach(o => { o.mods.push({f: 0, e: 0, mots: 0, retire: m, ...(marche ? {sansPassage: true} : {}), fin: 'tour'}); P.ver++; });
+}, (t, op) => { op.op = 'forge'; op.hostile = true; }, {prepare: t => !t.Duration && (!t.AllSuffixKeywords || t.AllSuffixKeywords === 'walk')});
 
 /* L'armée : des marqueurs sur l'armée qu'on contrôle, ou une armée 0/0
    créée pour les recevoir. */
@@ -272,8 +256,11 @@ forgeEffet('RingTemptsYou', [], function* (P, t, env) {
   if (!l.length) return;
   const pref = l.map(o => o.id).sort((a, b) => car(P, obj(P, b)).force - car(P, obj(P, a)).force)[0];
   const pris = yield* choisitCartes(P, env.ctrl, l.map(o => o.id), 1, 'Porteur de l’Anneau', 'cartes', 1);
-  obj(P, pris[0] != null ? pris[0] : pref).porteAnneau = true;
+  const porteur = pris[0] != null ? pris[0] : pref;
+  obj(P, porteur).porteAnneau = true;
   P.ver++;
+  poseNiveauAnneau(P, env.ctrl, J.anneau);
+  emet(P, {t: 'anneau', joueur: env.ctrl, id: porteur});
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 /* Un donjon simplifié : quatre salles — regard (scry 1), saignée (chaque

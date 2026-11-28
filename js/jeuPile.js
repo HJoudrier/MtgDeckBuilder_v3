@@ -23,9 +23,10 @@ function retireDeLaPile(P, id) {
 function* prepareDeclencheur(P, t) {
   const src = obj(P, t.src) || t.lki || null;
   const effets = yield* prepareEffets(P, t.ctrl, src, t.cap.effet, src ? src.def.couleurs : [], {declencheur: true, evt: t.evt});
-  if (!effets) return null;
+  /* Sans cible légale, la capacité est retirée de la pile : on le dit, sinon on croit qu'elle ne s'est pas déclenchée. */
+  if (!effets) { jn(P, `${src ? src.def.nom : 'Une capacité'} : aucune cible légale, la capacité déclenchée est retirée`); return null; }
   return {id: P.prochainId++, capacite: true, source: t.src, lki: t.lki, ctrl: t.ctrl, effets, x: 0, evt: t.evt,
-    nom: src ? src.def.nom : '?', memo: t.memo, memoJ: t.memoJ, nombre: t.nombre, declencheur: t.cap};
+    nom: src ? src.def.nom : '?', memo: t.memo, memoJ: t.memoJ, nombre: t.nombre, spawner: t.spawner || null, declencheur: t.cap};
 }
 
 /* Stabiliser avant une priorité (règle 117.5). */
@@ -78,19 +79,21 @@ function* resoudre(P, item) {
   if (item.sort && item.def.types.some(t => TYPES_PERMANENTS.includes(t))) {
     const aura = item.effets[0] && item.effets[0].aura ? item.effets[0].cibles[0][0] : null;
     jn(P, `${item.def.nom} arrive`);
-    const k = obj(P, item.id) && P.cartes[obj(P, item.id).cid], lance = obj(P, item.id) && obj(P, item.id).lance, motsPortes = obj(P, item.id) && obj(P, item.id).motsPortes;
+    const k = obj(P, item.id) && P.cartes[obj(P, item.id).cid], lance = obj(P, item.id) && obj(P, item.id).lance, motsPortes = obj(P, item.id) && obj(P, item.id).motsPortes, marqPortes = obj(P, item.id) && obj(P, item.id).marqPortes, motsPerm = obj(P, item.id) && obj(P, item.id).motsPermanents, motsPar = obj(P, item.id) && obj(P, item.id).motsJusquauProchain;
     const n = yield* metEnJeu(P, item.id, item.ctrl, {attache: aura, kicked: item.kicked, evoque: item.evoque, suspendu: item.suspendu, escaped: item.variante === 'escape', variante: item.variante,
       face: k && item.def !== k.def ? item.def : null, faceCachee: item.variante === 'morph'});
     if (n != null && obj(P, n) && lance) obj(P, n).lance = lance;
     /* Le mot-clé que le mana a donné au sort (Carnelian Orb) : jusqu'à la fin du tour. */
-    if (n != null && obj(P, n) && motsPortes) { obj(P, n).mods.push({f: 0, e: 0, mots: motsPortes, fin: 'tour'}); P.ver++; }
+    if (n != null && obj(P, n) && motsPortes) { obj(P, n).mods.push({f: 0, e: 0, mots: motsPortes, ...(motsPar != null ? {fin: 'prochainTour', par: motsPar} : {fin: motsPerm ? 'jamais' : 'tour'})}); P.ver++; }
+    /* Les marqueurs que le mana a donnés (Biophagus) : il entre avec. */
+    if (n != null && obj(P, n) && marqPortes) marqPortes.forEach(m => poseMarqueurs(P, obj(P, n), m.genre, m.n, obj(P, n)));
     if (n != null && item.variante === 'dash') apresDash(P, obj(P, n));
     else if (n != null && item.variante) apresVariante(P, obj(P, n), item.variante);
     return;
   }
   const ctx = {source: item.sort ? item.id : item.source, lki: item.lki, ctrl: item.ctrl, x: item.x,
     evt: item.evt, cibles: [], trouves: [], fait: undefined, kicked: !!item.kicked, memo: item.memo, memoJ: item.memoJ, nombre: item.nombre || 0,
-    optionnel: item.variante === 'optionnel', retires: item.retires || 0, engages: item.engages || null, variante: item.variante || null};
+    optionnel: item.variante === 'optionnel', retires: item.retires || 0, engages: item.engages || null, coutPaye: item.coutPaye || null, manaDepense: item.manaDepense || null, spawner: item.spawner || null, variante: item.variante || null};
   /* Le cadeau promis se donne avant le reste du sort (js/forgeMotsClesE.js). */
   if (item.sort && item.variante === 'gift') yield* donneCadeau(P, item.def, item.id, ctx);
   for (const ef of item.effets) {
@@ -109,7 +112,7 @@ function* resoudre(P, item) {
     obj(P, item.id).resolu = true;
     yield* remplacementsOptionnels(P, obj(P, item.id));
     const n = deplace(P, item.id, flashback || item.variante === 'aventure' ? 'exil' : item.rachat ? 'main' : 'cimetiere');
-    if (item.depuis === 'main' && item.def.rebond && obj(P, n) && obj(P, n).zone === 'exil') obj(P, n).rebond = {tour: P.tour};
+    if (item.depuis === 'main' && (item.def.rebond || item.rebondTemp) && obj(P, n) && obj(P, n).zone === 'exil') obj(P, n).rebond = {tour: P.tour};
     if (item.def.paradigme && obj(P, n) && obj(P, n).zone === 'exil') obj(P, n).paradigme = true;
     if (item.variante === 'aventure' && obj(P, n)) obj(P, n).aventure = true;
   }

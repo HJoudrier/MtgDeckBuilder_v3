@@ -14,7 +14,7 @@
    cinq dernières servent au moteur de jeu et suivent la même voie
    (`colonnesJeu()`, js/champsJeu.js). */
 const CH = {NOM:0, COUT:1, TYPE:2, TEXTE:3, CMC:4, ID_COUL:5, FORCE:6, PRIX:7, ID:8, RANG:9, LEGAL:10, IMG:11, VERSO:12, ENDURANCE:13, ARTISTE:14, SET:15, NUMERIQUE:16, MANA_PROD:17,
-            MOTS_CLES:18, LOYAUTE:19, LAYOUT:20, FACES:21, PT_BRUT:22};
+            MOTS_CLES:18, LOYAUTE:19, LAYOUT:20, FACES:21, PT_BRUT:22, RARETE:23};
 
 const CAT = {
   etat:'', cartes:[], maj:null, source:'', octets:0, date:null, detail:'', partiel:false,
@@ -57,6 +57,7 @@ function getCardOrAnalyzedRec(rec) {
   if (rec[CH.FORCE] != null) card.force = rec[CH.FORCE];
   if (rec[CH.ENDURANCE] != null) card.endurance = rec[CH.ENDURANCE];
   if (rec[CH.ARTISTE]) card.artist = rec[CH.ARTISTE];
+  if (rec[CH.RARETE]) card.rarete = rec[CH.RARETE];
   if (rec[CH.MANA_PROD]) card.manaProduit = ordonneMana(String(rec[CH.MANA_PROD]).split(''));
   appliqueChampsJeu(card, champsJeuRec(rec));
   rec._card = card;

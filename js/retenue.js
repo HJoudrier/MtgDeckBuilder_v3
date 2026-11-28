@@ -79,6 +79,7 @@ function valeursCarte(card) {
     type: () => card.type + ' ' + mainType(card),
     text: card.text || '',
     artist: card.artist || '',
+    rarete: card.rarete || '',
     sets: () => setsCarte(card),
     archetypes: () => archetypesCarte(card),
     force: card.force, endurance: card.endurance, cmc: card.cmc, price: card.price
@@ -121,6 +122,7 @@ function valeursRec(rec) {
     type: () => (rec[CH.TYPE] || '') + ' ' + mainType({type: rec[CH.TYPE] || '', isToken: false}),
     text: rec[CH.TEXTE] || '',
     artist: rec[CH.ARTISTE] || '',
+    rarete: rec[CH.RARETE] || '',
     sets: () => setsRec(rec),
     archetypes: () => {
       if (!ARCH_BASE.index.size) return [];

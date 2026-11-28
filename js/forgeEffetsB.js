@@ -9,7 +9,7 @@
    ===================================================================== */
 
 forgeEffet('Dig', ['DigNum', 'ChangeNum', 'ChangeValid', 'DestinationZone', 'DestinationZone2', 'LibraryPosition',
-  'LibraryPosition2', 'DefinedPlayer', 'AnyNumber', 'Optional', 'RememberChanged'], function* (P, t, env) {
+  'LibraryPosition2', 'DefinedPlayer', 'AnyNumber', 'Optional', 'RememberChanged', 'RevealOptional', 'WithCounters', 'Choser', 'ExileWithCounters'], function* (P, t, env) {
   /* La bibliothèque de chaque joueur désigné (`Defined$ Player` : de tous),
      ou ciblé. */
   const qui = t.DefinedPlayer ? [...new Set(forgeDefinis(P, t.DefinedPlayer, env).map(x => joueurDe(x)).filter(j => j != null))]
@@ -26,16 +26,20 @@ function* fouilleForge(P, t, env, j) {
   const ok = dessus.filter(id => !t.ChangeValid || forgeValideObjet(P, obj(P, id), t.ChangeValid, env.src, env.ctrl, env));
   const k = t.ChangeNum === 'All' ? ok.length : forgeNombre(P, t.ChangeNum || 1, env);
   const libre = t.AnyNumber === 'True' || t.Optional === 'True';
-  const pris = yield* choisitCartes(P, env.ctrl, ok, k, 'Prendre', 'cartes', libre ? 0 : k);
+  /* « An opponent chooses one of them » (`Choser$ Player.Opponent`, Karn, Scion of Urza). */
+  const chooser = t.Choser ? joueurDe(forgeDefinis(P, t.Choser, env)[0]) : null;
+  const pris = yield* choisitCartes(P, chooser != null ? chooser : env.ctrl, ok, k, 'Prendre', 'cartes', libre ? 0 : k);
   const d1 = zoneForge(t.DestinationZone) || 'main', d2 = zoneForge(t.DestinationZone2) || 'bibliotheque';
   for (const id of pris) {
-    const nid = yield* deplaceForge(P, obj(P, id), d1, env, {dessous: t.LibraryPosition === '-1'});
+    const nid = yield* deplaceForge(P, obj(P, id), d1, env, {dessous: t.LibraryPosition === '-1', marqueurs: t.WithCounters ? {[genreMarqueur(t.WithCounters)]: 1} : null});
     if (nid != null && t.RememberChanged === 'True') retiensForge(env.ctx, nid);
     if (nid != null && t.Imprint === 'True') retiensEmpreinte(empreinteDe(P, env.ctx, env.src), nid);
   }
   for (const id of dessus.filter(x => !pris.includes(x))) {
+    /* `DestZone2Optional$` : l'autre destination n'est qu'une permission (« otherwise, you may put it into your graveyard »). */
+    if (t.DestZone2Optional === 'True' && d2 !== 'bibliotheque' && (yield question(P, env.ctrl, 'oui', ['non', 'oui'], {texte: `Mettre ${obj(P, id).def.nom} dans ${d2 === 'cimetiere' ? 'le cimetière' : 'l\'autre zone'} ?`, source: env.ctx.source})) !== 1) continue;
     if (d2 === 'bibliotheque') { if (t.LibraryPosition2 !== '0') { retireDe(B, id); B.unshift(id); } }
-    else yield* deplaceForge(P, obj(P, id), d2, env, {});
+    else yield* deplaceForge(P, obj(P, id), d2, env, {marqueurs: t.ExileWithCounters ? {[genreMarqueur(t.ExileWithCounters)]: 1} : null});
   }
 }
 
@@ -45,15 +49,22 @@ function* regardeForge(P, j, n, cimetiere) {
   const B = P.joueurs[j].bibliotheque, dessus = B.slice(-n).reverse();
   if (!dessus.length) return;
   const partent = yield* choisitCartes(P, j, dessus, dessus.length, cimetiere ? 'Surveiller' : 'Regard', 'scrute', 0);
-  partent.forEach(id => { if (cimetiere) deplace(P, id, 'cimetiere'); else { retireDe(B, id); B.unshift(id); } });
+  const deplaces = [];
+  partent.forEach(id => { if (cimetiere) { const n = deplace(P, id, 'cimetiere'); if (n != null) deplaces.push(n); } else { retireDe(B, id); B.unshift(id); } });
+  return deplaces;
 }
 
 forgeEffet('Scry', ['ScryNum'], function* (P, t, env) {
   for (const j of joueursForge(P, t, env)) { const n = forgeNombre(P, t.ScryNum || 1, env); yield* regardeForge(P, j, n, false); emet(P, {t: 'scry', joueur: j, n}); }
 }, (t, op) => { op.op = 'scrute'; op.n = nombreIA(t.ScryNum || 1); op.hostile = false; });
 
-forgeEffet('Surveil', ['Amount'], function* (P, t, env) {
-  for (const j of joueursForge(P, t, env)) { const n = forgeNombre(P, t.Amount || 1, env); yield* regardeForge(P, j, n, true); emet(P, {t: 'surveil', joueur: j, n}); }
+forgeEffet('Surveil', ['Amount', 'RememberMoved'], function* (P, t, env) {
+  for (const j of joueursForge(P, t, env)) {
+    const n = forgeNombre(P, t.Amount || 1, env), deplaces = yield* regardeForge(P, j, n, true);
+    /* « If you put a noncreature, nonland card into your graveyard this way » : ce qui est parti au cimetière. */
+    if (t.RememberMoved === 'True') (deplaces || []).forEach(id => retiensForge(env.ctx, id));
+    emet(P, {t: 'surveil', joueur: j, n});
+  }
 }, (t, op) => { op.op = 'scrute'; op.cimetiere = true; op.n = nombreIA(t.Amount || 1); op.hostile = false; });
 
 /* La source des dégâts : `DamageSource$`, sinon la source de la capacité. */
@@ -73,12 +84,20 @@ function letalPour(P, c) {
    la somme dans la variable que lira `ConditionCheckSVar$ Excess`
    (« if excess damage was dealt this way »). */
 function infligeAvecExces(P, t, env, src, c, n) {
-  const letal = letalPour(P, c), fait = infligeDegats(P, src, c, n, false);
+  const letal = letalPour(P, c);
+  /* `ExcessDamage$ TargetedController` : la créature ne reçoit que de quoi la tuer, le reste va à son contrôleur. */
+  if (t.ExcessDamage === 'TargetedController' && c.j == null && c.zone === 'champ') {
+    const part = Math.min(n, letal), exces = n - part, fait = part > 0 ? infligeDegats(P, src, c, part, false) : 0;
+    if (exces > 0) infligeDegats(P, src, {j: c.ctrl}, exces, false);
+    if (t.ExcessSVar) { const v = varsDe(env.ctx); v[t.ExcessSVar] = (v[t.ExcessSVar] || 0) + exces; }
+    return fait + exces;
+  }
+  const fait = infligeDegats(P, src, c, n, false);
   if (t.ExcessSVar) { const v = varsDe(env.ctx); v[t.ExcessSVar] = (v[t.ExcessSVar] || 0) + Math.max(0, fait - letal); }
   return fait;
 }
 
-forgeEffet('DealDamage', ['NumDmg', 'DamageSource', 'DividedAsYouChoose', 'ExcessSVar'], function* (P, t, env) {
+forgeEffet('DealDamage', ['NumDmg', 'DamageSource', 'DividedAsYouChoose', 'ExcessSVar', 'ExcessDamage', 'ExcessSVarCondition'], function* (P, t, env) {
   const n = forgeNombre(P, t.NumDmg || 0, env), src = sourceDegats(P, t, env);
   if (t.ExcessSVar) varsDe(env.ctx)[t.ExcessSVar] = 0;
   const cibles = env.op.slot != null ? ciblesForge(P, env, false) : forgeDefinis(P, t.Defined || 'Targeted', env);
@@ -99,7 +118,7 @@ forgeEffet('DealDamage', ['NumDmg', 'DamageSource', 'DividedAsYouChoose', 'Exces
     return;
   }
   for (const c of cibles) infligeAvecExces(P, t, env, src, c, n);
-}, (t, op) => { op.op = 'degats'; op.n = nombreIA(t.NumDmg || 0); op.a = op.slot != null ? {cible: op.slot} : null; op.hostile = op.slot != null || /Opponent/.test(t.Defined || ''); });
+}, (t, op) => { op.op = 'degats'; op.n = nombreIA(t.NumDmg || 0); op.a = op.slot != null ? {cible: op.slot} : null; op.hostile = op.slot != null || /Opponent/.test(t.Defined || ''); op.soi = t.Defined === 'You'; });
 
 forgeEffet('DamageAll', ['NumDmg', 'ValidCards', 'ValidPlayers', 'DamageSource'], function* (P, t, env) {
   const n = forgeNombre(P, t.NumDmg || 0, env), src = sourceDegats(P, t, env);
@@ -168,6 +187,7 @@ forgeEffet('Counter', ['Destination'], function* (P, t, env) {
       caps: null, manaSort: o.manaSort, manaDe: o.manaDe, lance: o.lance, x: o.x || 0});
     retireDeLaPile(P, o.id);
     deplace(P, o.id, dest === 'bibliotheque' ? 'dessus' : dest);
+    emet(P, {t: 'contre', joueur: o.ctrl, cause: env.ctrl, lki: P.lkis.get(o.id)});
     jn(P, `${o.def.nom} est contrecarré`);
   }
 }, (t, op) => { op.op = 'contre'; op.a = op.slot != null ? {cible: op.slot} : null; op.hostile = true; });
@@ -225,9 +245,13 @@ forgeEffet('RemoveCounter', ['CounterType', 'CounterNum'], function* (P, t, env)
   const g = genreMarqueur(t.CounterType);
   objetsForge(P, t, env).filter(o => o.zone === 'champ' && !o.lki).forEach(o => {
     const n = t.CounterNum === 'All' ? (o.marq[g] || 0) : forgeNombre(P, t.CounterNum || 1, env);
-    o.marq[g] = Math.max(0, (o.marq[g] || 0) - n); P.ver++;
+    const avant = o.marq[g] || 0;
+    o.marq[g] = Math.max(0, avant - n); P.ver++;
+    if (avant > o.marq[g]) emet(P, {t: 'marqueurRetire', id: o.id, genre: g, n: avant - o.marq[g]});
   });
 }, (t, op) => { op.op = 'forge'; op.hostile = op.slot != null; });
 
-forgeEffet('Proliferate', [], function* (P, t, env) { yield* OPS.prolifere(P, {}, env.ctx); },
+forgeEffet('Proliferate', ['Amount'], function* (P, t, env) {
+  for (let k = forgeNombre(P, t.Amount || 1, env); k > 0; k--) yield* OPS.prolifere(P, {}, env.ctx);
+},
   (t, op) => { op.op = 'prolifere'; op.hostile = false; });

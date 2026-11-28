@@ -109,13 +109,16 @@ function infligeUnePart(P, src, cible, n, combat) {
     if (combat && src.cmd) J.degatsCmd[src.cid] = (J.degatsCmd[src.cid] || 0) + n;
     if (P.joueurs[ctrl]) P.joueurs[ctrl].stats.degats += n;
     emet(P, {t: 'degatsJoueur', source: src.id, joueur: cible.j, n, combat, ctrl});
-    if (combat && src.def && src.def.params && src.def.params.toxique) P.joueurs[cible.j].poison += src.def.params.toxique;
+    /* Le toxique imprimé, et celui qu'une altération du tour accorde (Skrelv, js/forgeArtefactsG.js). */
+    const tox = ((src.def && src.def.params && src.def.params.toxique) || 0) + (src.mods || []).reduce((t, m) => t + (m.toxique || 0), 0);
+    if (combat && tox) P.joueurs[cible.j].poison += tox;
   } else {
     const o = cible;
     if (!o || o.zone !== 'champ') return 0;
     if ((car(P, o).mots & MOT.PROTECTION) && protectionsDe(o).some(k => cs.couleurs.includes(k))) return 0;
     if (protegeFiltre(P, o, src)) return 0;
     if (estType(o, 'planeswalker') && !estCreature(o)) { o.marq.loyaute = (o.marq.loyaute || 0) - n; P.ver++; }
+    else if (estType(o, 'battle') && !estCreature(o)) { o.marq.defense = Math.max(0, (o.marq.defense || 0) - n); P.ver++; }
     else if ((mots & MOT.INFECTION) || (src.def && src.def.params && src.def.params.fletri)) poseMarqueurs(P, o, '-1/-1', n, src);
     else { o.bless += n; if (mots & MOT.CONTACT) o.toucheMortel = true; }
     emet(P, {t: 'degatsObjet', source: src.id, id: o.id, n, combat, ctrl});
@@ -133,7 +136,8 @@ function* choisitCartes(P, j, ids, n, texte, q = 'cartes', min) {
   const hi = Math.min(n, ids.length);
   if (!ids.length || hi === 0) return [];
   if (lo === ids.length) return ids.slice();
-  const r = yield question(P, j, q, ids, {min: lo, max: hi, multi: true, texte});
+  const rev = revelationPour(P, ids);
+  const r = yield question(P, j, q, ids, {min: lo, max: hi, multi: true, texte, ...(rev ? {extra: {revelees: rev}} : {})});
   return (Array.isArray(r) ? r : [r]).map(i => ids[i]).filter(x => x != null);
 }
 
@@ -159,7 +163,7 @@ OPS.meule = function* (P, op, ctx) {
   const n = valeur(P, op.n, ctx);
   for (const j of joueursDe(P, op.qui, ctx)) {
     const B = P.joueurs[j].bibliotheque;
-    for (let k = 0; k < n && B.length; k++) deplace(P, B[B.length - 1], 'cimetiere');
+    for (let k = 0; k < n && B.length; k++) deplace(P, B[B.length - 1], 'cimetiere', {meule: true});
   }
 };
 OPS.defausse = function* (P, op, ctx) {
@@ -186,6 +190,7 @@ OPS.contre = function* (P, op, ctx) {
     retireDeLaPile(P, o.id);
     deplace(P, o.id, 'cimetiere');
     jn(P, `${o.def.nom} est contrecarré`);
+    emet(P, {t: 'contre', joueur: o.ctrl, cause: ctx.ctrl, lki: o});
   });
 };
 OPS.sacrifie = function* (P, op, ctx) {

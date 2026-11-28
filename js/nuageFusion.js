@@ -115,7 +115,7 @@ function fusionneCache(local, distant) {
    suppression n'est donc nécessaire — c'est précisément ce pour quoi cette
    base existe, et sans elle un deck créé là-bas serait indiscernable d'un
    deck supprimé ici. */
-const DECK_CHAMPS_SIMPLES = ['nom', 'format', 'statut', 'commander', 'budget',
+const DECK_CHAMPS_SIMPLES = ['nom', 'format', 'statut', 'externe', 'commander', 'budget',
                              'exemplairesPropres', 'restrictions', 'ciblesRoles'];
 
 function indexDecks(liste) {
@@ -181,6 +181,7 @@ function empreinteFond(fond) {
     [...(fond[k] || [])].map(([n, q]) => n + '=' + q).sort().join(',')));
   NUAGE_ENSEMBLES.forEach(k => parts.push(k + ':' + [...(fond[k] || [])].sort().join(',')));
   [...NUAGE_SCALAIRES, ...NUAGE_OBJETS].forEach(k => parts.push(k + ':' + nuageStable(fond[k])));
+  parts.push('dates:' + nuageStable([...(fond.collectionDates || [])].sort((a, b) => a[0] < b[0] ? -1 : 1)));
   parts.push('decks:' + (fond.decks || []).map(empreinteDeck).sort().join(';'));
   return parts.join('|');
 }
@@ -190,13 +191,14 @@ function empreinteFond(fond) {
    alors sur une fusion à deux côtés — tout changement est réputé venir des
    deux, donc chaque divergence est un conflit signalé plutôt qu'un arbitrage
    silencieux. */
-function fusionnePaquets(base, local, distant) {
+function fusionnePaquets(base, local, distant, distantDejaVu) {
   const fond = {}, conflits = [];
   NUAGE_QTES.forEach(k => {
     const r = fusionneQuantites(base && base[k], local.fond[k], distant.fond[k]);
     fond[k] = r.valeurs;
     r.conflits.forEach(c => conflits.push({...c, liste: k}));
   });
+  fond.collectionDates = fusionneDates(local.fond.collectionDates, distant.fond.collectionDates, fond.collection);
   NUAGE_ENSEMBLES.forEach(k => {
     fond[k] = fusionneEnsemble(base && base[k], local.fond[k], distant.fond[k]);
   });
@@ -223,11 +225,13 @@ function fusionnePaquets(base, local, distant) {
     },
     conflits,
     /* Y a-t-il quelque chose à verser ici : le fond a bougé, ou le distant
-       connaissait des cartes que nous ignorions. */
-    changeIci: eFusion !== empreinteFond(local.fond) || cartes.venu > 0 || enrich.venu > 0,
+       connaissait des cartes que nous ignorions. Un distant dont la révision est celle de notre
+       dernier accord n'a rien de neuf : ce qu'il porte en plus d'une carte que `restore()` n'a pas
+       su recopier ne s'est pas « reçu » une fois de plus. */
+    changeIci: eFusion !== empreinteFond(local.fond) || (!distantDejaVu && (cartes.venu > 0 || enrich.venu > 0)),
     /* Et quelque chose à pousser là-bas. */
     changeLaBas: eFusion !== empreinteFond(distant.fond) || cartes.manque > 0 || enrich.manque > 0,
-    venu: cartes.venu + enrich.venu,
+    venu: distantDejaVu ? 0 : cartes.venu + enrich.venu,
     donne: cartes.manque + enrich.manque
   };
 }

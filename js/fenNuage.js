@@ -24,7 +24,7 @@ function nuageQuand(t) {
   return aujourdhui ? `aujourd'hui à ${heure}` : `le ${d.toLocaleDateString('fr-FR')} à ${heure}`;
 }
 
-const NUAGE_LISTES = {collection: 'collection', deck: 'deck', sideboard: 'réserve', considering: 'étude'};
+const NUAGE_LISTES = {collection: 'collection', enCours: 'acquisitions en cours', deck: 'deck', sideboard: 'réserve', considering: 'étude'};
 const NUAGE_CHAMPS = {commander: 'commandant', format: 'format', custom: 'format personnalisé',
   budget: 'budget', ciblesRoles: 'objectifs par rôle', achats: 'préférences d\'achat',
   nom: 'nom du deck', statut: 'avancement', restrictions: 'restrictions',
@@ -105,7 +105,8 @@ function nuageCorpsDeconnecte() {
              placeholder="abcdef1234567890" autocomplete="off" spellcheck="false">
       <div class="small muted">À créer une fois sur <code>dropbox.com/developers/apps</code> :
         « Create app » → API « Scoped access » → accès « App folder » → un nom. Dans l'onglet
-        « Permissions », cocher <code>files.content.read</code> et <code>files.content.write</code>.
+        « Permissions », cocher <code>files.content.read</code>, <code>files.content.write</code> et
+        <code>files.metadata.read</code> (cette dernière pour lister les versions antérieures).
         Dans « Settings », ajouter comme <i>Redirect URI</i> exactement :
         <code>${esc(location.origin + location.pathname.replace(/index\.html$/, ''))}</code>.
         La clé (« App key ») n'est pas un secret : le flux employé n'en utilise aucun.</div>
@@ -135,17 +136,21 @@ function nuageCorpsConnecte() {
     ${nuageConflits()}
     <label class="row small" style="gap:8px;margin-top:6px">
       <input type="checkbox" id="nuageAuto" ${NUAGE.auto ? 'checked' : ''} data-act="nuageAuto">
-      Synchroniser toute seule
+      Synchroniser à l'ouverture
     </label>
-    <div class="small muted">À l'ouverture, au retour sur l'onglet, et au plus une fois toutes les
-      quinze secondes après un changement. Décochée, seul le bouton ci-dessous agit.</div>
+    <div class="small muted">Un seul tour automatique, au démarrage de l'atelier ; ensuite, rien ne part
+      chez Dropbox sans que vous le demandiez. Décochée, seul le bouton ci-dessous agit.</div>
     <div class="row" style="gap:6px;margin-top:6px">
       <button type="button" class="btn sm pri" data-act="nuageMaintenant"
         ${NUAGE.enCours ? 'disabled' : ''}>Synchroniser maintenant</button>
+      <button type="button" class="btn sm" data-act="nuageVersions"
+        ${NUAGE.enCours ? 'disabled' : ''}>Versions antérieures…</button>
       <button type="button" class="btn sm" data-act="nuageTester"
         ${NUAGE.enCours ? 'disabled' : ''}>Tester la connexion</button>
       <button type="button" class="btn sm danger" data-act="nuageDeconnecter">Déconnecter</button>
     </div>
+    <div class="small muted">« Versions antérieures » liste les dates auxquelles Dropbox a gardé le fichier, et
+      permet de revenir à l'une d'elles.</div>
     <div class="small muted">« Tester » éprouve le jeton, le compte, la lecture puis l'écriture, et
       s'arrête au premier refus en rendant la réponse entière de Dropbox — un échec de synchronisation
       ne dit pas, à lui seul, laquelle des quatre a cédé.</div>

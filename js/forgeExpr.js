@@ -29,13 +29,16 @@ function forgeNombre(P, v, env) {
 }
 
 /* L'opérande est un nombre, ou le nom d'une SVar (`SVar$X/Times.Y`). */
-const FORGE_MATHS = /\/(Plus|Minus|Times|Twice|HalfUp|HalfDown|Negative|LimitMax|LimitMin|Double)(?:\.(\w+))?$/;
+const FORGE_MATHS = /\/(Plus|Minus|Times|Twice|Thrice|HalfUp|HalfDown|Negative|LimitMax|LimitMin|Double|DivideEvenlyDown|NMinus|Abs)(?:\.(\w+))?$/;
 
 /* Appliquer l'opération qui suit une expression. */
 function mathForge(n, op, k) {
   switch (op) {
     case 'Plus': return n + k; case 'Minus': return n - k; case 'Times': return n * k;
-    case 'Twice': case 'Double': return n * 2; case 'HalfUp': return Math.ceil(n / 2); case 'HalfDown': return Math.floor(n / 2);
+    case 'Twice': case 'Double': return n * 2; case 'Thrice': return n * 3; case 'HalfUp': return Math.ceil(n / 2); case 'HalfDown': return Math.floor(n / 2);
+    case 'DivideEvenlyDown': return k ? Math.floor(n / k) : 0;
+    case 'NMinus': return k - n;
+    case 'Abs': return Math.abs(n);
     case 'Negative': return -n; case 'LimitMax': return Math.min(n, k); case 'LimitMin': return Math.max(n, k);
   }
   return n;
@@ -92,6 +95,8 @@ function agregeForge(P, l, agg) {
   let m;
   if ((m = /^Greatest(Card\w+)$/.exec(agg))) return l.reduce((s, o) => Math.max(s, caracForge(P, o, m[1])), 0);
   if ((m = /^Different(Card\w+)$/.exec(agg))) return new Set(l.map(o => m[1] === 'CardNames' ? o.def.nom : caracForge(P, o, m[1]))).size;
+  /* Le nombre de types de créature réunis (Starfleet Academy). */
+  if (agg === 'CreatureType') return new Set([].concat(...l.map(o => sousTypesCreature(o.zone === 'champ' ? car(P, o) : o.def)))).size;
   if (agg === 'DifferentCardNames') return new Set(l.map(o => o.def.nom)).size;
   if (agg === 'Colors') return new Set([].concat(...l.map(o => (o.lki ? o.couleurs : o.zone === 'champ' ? car(P, o).couleurs : o.def.couleurs) || []))).size;
   return 0;
@@ -115,7 +120,7 @@ function forgeExpression(P, expr, env, prof) {
   if (tete === 'Number') return +q || 0;
   if (tete === 'SVar' && ctx.vars && ctx.vars[q] != null) return ctx.vars[q];
   if (tete === 'SVar') return prof < 4 ? forgeExpression(P, env.face.svars[q] || '0', env, prof + 1) : 0;
-  if (tete === 'TriggerCount') return q === 'DamageAmount' || q === 'Amount' ? (ctx.evt && ctx.evt.n) || 0 : 0;
+  if (tete === 'TriggerCount') return q === 'DamageAmount' || q === 'Amount' || q === 'Result' ? (ctx.evt && ctx.evt.n) || 0 : 0;
   if (tete === 'TriggeredCard') return caracForge(P, objetEvt(P, ctx), q);
   if (tete === 'Targeted' || tete === 'ParentTargeted') return caracForge(P, cibleForge(P, env, tete === 'ParentTargeted'), q);
   if (tete === 'Remembered') return q === 'Amount' ? (ctx.memo || []).length : caracForge(P, passeOuPresent(P, (ctx.memo || [])[0]), q);
@@ -123,8 +128,8 @@ function forgeExpression(P, expr, env, prof) {
   if (tete === 'PlayerCountOpponents') return adversaires(P, ctrl).length;
   if (tete !== 'Count') return 0;
   let k;
-  if (q === 'xPaid') return ctx.x || 0;
-  if ((k = /^Valid(Graveyard|Hand|Exile|Library)? ([^$]+)(?:\$(\w+))?$/.exec(q))) {
+  if (q === 'xPaid') return ctx.x || (src && src.xAnnonce) || 0;
+  if ((k = /^Valid(Graveyard|Hand|Exile|Library|All)? ([^$]+)(?:\$(\w+))?$/.exec(q))) {
     const zone = {Graveyard: 'cimetiere', Hand: 'main', Exile: 'exil', Library: 'bibliotheque'}[k[1]] || 'champ';
     const l = objetsZone(P, zone).filter(o => forgeValideObjet(P, o, k[2], src, ctrl, env));
     return agregeForge(P, l, k[3]);
@@ -159,10 +164,10 @@ function forgeExpression(P, expr, env, prof) {
   return 0;
 }
 
-forgeSait('expr', 'Count$xPaid', 'Count$Valid', 'Count$ValidGraveyard', 'Count$ValidHand', 'Count$ValidExile',
+forgeSait('expr', 'Count$xPaid', 'Count$Valid', 'Count$ValidAll', 'Count$ValidGraveyard', 'Count$ValidHand', 'Count$ValidExile',
   'Count$ValidLibrary', 'Count$CardCounters', 'Count$CardPower', 'Count$CardToughness', 'Count$CardManaCost',
   'Count$YourLifeTotal', 'Count$CardsInYourHand', 'Count$InYourHand', 'Count$InYourGraveyard', 'TriggerCount$DamageAmount',
-  'TriggerCount$Amount', 'TriggeredCard$CardPower', 'TriggeredCard$CardToughness', 'TriggeredCard$CardManaCost',
+  'TriggerCount$Amount', 'TriggerCount$Result', 'TriggeredCard$CardPower', 'TriggeredCard$CardToughness', 'TriggeredCard$CardManaCost',
   'Targeted$CardPower', 'Targeted$CardToughness', 'Targeted$CardManaCost', 'Targeted$CastTotalManaSpent', 'ParentTargeted$CastTotalManaSpent', 'ParentTargeted$CardPower',
   'ParentTargeted$CardToughness', 'ParentTargeted$CardManaCost', 'Remembered$Amount', 'Remembered$CardPower',
   'Remembered$CardManaCost', 'Remembered$CardToughness', 'Sacrificed$CardPower', 'Sacrificed$CardToughness',

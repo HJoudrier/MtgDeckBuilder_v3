@@ -132,6 +132,8 @@ let recalculSuivant = null;
    affiché : il se signale d'un liseré et garde la liste en place. */
 async function recalculerAvecProgression(raison, opts) {
   const fond = !!(opts && opts.fond);
+  /* Renoter, c'est répondre à la question que le bandeau posait. */
+  renoteSuggestions();
   if (recalculEnCours) {
     /* Un geste arrivé pendant un recalcul de fond l'emporte : la reprise se
        fera à découvert, avec sa boîte et sa raison. */

@@ -69,14 +69,22 @@ function* executeForge(P, op, ctx) {
     }
     /* Le X du mana se paie par `paieMana()` lui-même : le coût garde son X. */
     if (r !== 1 || !paieMana(P, ctx.ctrl, c.cout.mana, payeX ? ctx.x : 0)) { ctx.coupe = op.chaine; return; }
+    P.coutPaye = null;
     if (autre) yield* paieAutre(P, ctx.ctrl, porteur, autre);
+    /* Ce que le coût interne a sacrifié ou défaussé se lit ensuite (`Sacrificed`, `Discarded`). */
+    if (P.coutPaye && P.coutPaye.sacrifies) ctx.sacrifies = [...(ctx.sacrifies || []), ...P.coutPaye.sacrifies];
+    if (P.coutPaye) ctx.coutPaye = {...(ctx.coutPaye || {}), ...P.coutPaye};
+    P.coutPaye = null;
     if (decl) deplace(P, decl.id, 'exil');
   }
-  if ((t.Optional === 'True' || t.OptionalDecider) && !api.optionnel) {
+  /* Le joueur choisi décide lui-même, par sa propre question (js/forgeChoisisseur.js). */
+  if ((t.Optional === 'True' || t.OptionalDecider) && !api.optionnel && t.Chooser !== 'ChosenPlayer') {
     /* Celui qui décide est nommé, jamais déduit des cibles. */
     const j = t.OptionalDecider ? forgeDefinis(P, t.OptionalDecider, env).map(x => joueurDe(x)).find(x => x != null) : ctx.ctrl;
     if (j == null) return;
-    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: op.texte || 'Le faire ?', source: ctx.source, extra: {ops: [op]}});
+    /* Ce qu'on a révélé juste avant (Etali : les cartes exilées) se montre avec la question (js/jeuRevelations.js). */
+    const rev = revelationPour(P, null);
+    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: op.texte || 'Le faire ?', source: ctx.source, extra: {ops: [op], ...(rev ? {revelees: rev} : {})}});
     if (r !== 1) return;
   }
   if (t.UnlessCost) {
@@ -87,7 +95,8 @@ function* executeForge(P, op, ctx) {
     if (paye === (t.UnlessSwitched !== 'True')) return;
   }
   /* Oublier avant de retenir : « forget all other remembered ». */
-  if (t.ForgetOtherRemembered === 'True' || t.ForgetOtherTargets === 'True') { ctx.memo.length = 0; ctx.memoJ.length = 0; }
+  /* Un effet de masse qui filtre sur la mémoire (`Card.IsRemembered`) l'oublie lui-même, une fois ses objets trouvés (js/forgeInstantsE.js). */
+  if ((t.ForgetOtherRemembered === 'True' || t.ForgetOtherTargets === 'True') && !(api.oubliApres && /IsRemembered/.test(t.ChangeType || ''))) { ctx.memo.length = 0; ctx.memoJ.length = 0; }
   if (t.RememberObjects) forgeDefinis(P, t.RememberObjects, env).forEach(x => retiensForge(ctx, x));
   if (t.RememberTargets) ciblesForge(P, env, false).forEach(x => retiensForge(ctx, x));
   /* « Remember the destroyed / the damaged / the countered » : ce qui a

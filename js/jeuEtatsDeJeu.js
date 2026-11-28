@@ -15,6 +15,7 @@ function elimine(P, j, raison) {
   if (J.elimine) return;
   J.elimine = true; J.raison = raison; J.tourElimine = P.tour;
   jn(P, `${J.nom} perd (${raison})`);
+  emet(P, {t: 'perdPartie', joueur: j});
   P.pile = P.pile.filter(it => {
     if (it.ctrl !== j) return true;
     if (it.sort) P.objets.delete(it.id);
@@ -51,7 +52,7 @@ function appliqueSBA(P) {
      suit juge les permanents tels qu'elles les font. */
   if (couchesStatiques(P)) change = true;
   if (couchesHorsChamp(P)) change = true;
-  const auCimetiere = new Set(), detruits = new Set(), legendes = new Map();
+  const vaincus = new Set(), auCimetiere = new Set(), detruits = new Set(), legendes = new Map();
   for (const id of P.champ) {
     const o = obj(P, id), c = car(P, o);
     if (estCreature(o)) {
@@ -59,6 +60,7 @@ function appliqueSBA(P) {
       else if ((o.bless >= c.endurance || (o.toucheMortel && o.bless > 0)) && !(c.mots & MOT.INDESTRUCTIBLE)) detruits.add(id);
     }
     if (estType(o, 'planeswalker') && (o.marq.loyaute || 0) <= 0) auCimetiere.add(id);
+    if (estType(o, 'battle') && o.marq.defense != null && o.marq.defense <= 0) vaincus.add(id);
     if (o.def.aura) { if (auraOrpheline(P, o)) auCimetiere.add(id); }
     else if (o.att != null) {
       const h = obj(P, o.att);
@@ -68,7 +70,7 @@ function appliqueSBA(P) {
       const m = Math.min(o.marq['+1/+1'], o.marq['-1/-1']);
       o.marq['+1/+1'] -= m; o.marq['-1/-1'] -= m; P.ver++; change = true;
     }
-    if (c.supers.includes('legendary')) {
+    if (c.supers.includes('legendary') && !legendeIgnoree(P, o)) {
       const cle = o.ctrl + '|' + o.def.nom;
       const autre = legendes.get(cle);
       if (autre) auCimetiere.add(obj(P, autre).ts < o.ts ? autre : id);
@@ -76,6 +78,7 @@ function appliqueSBA(P) {
     }
   }
   sagasFinies(P).forEach(id => auCimetiere.add(id));
+  vaincus.forEach(id => { if (vaincBataille(P, id)) change = true; });
   for (const id of auCimetiere) {
     if (obj(P, id) && obj(P, id).zone === 'champ') { deplace(P, id, 'cimetiere'); change = true; }
   }

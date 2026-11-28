@@ -28,6 +28,11 @@ function statiquesEnJeu(P) {
     const o = obj(P, id);
     if (o && o.def.statiques.length) o.def.statiques.forEach(s => { if (s.s === 'forge' && s.t.EffectZone === 'Graveyard' && s.t.Mode === 'Continuous' && !s.t.MayPlay) r.push({src: o, s}); });
   }
+  /* Les statiques de l'« eminence » (`EffectZone$ Battlefield,Command`) : un commandant agit aussi depuis sa zone. */
+  for (const J of P.joueurs) for (const id of J.commandement) {
+    const o = obj(P, id);
+    if (o && o.def.statiques.length) o.def.statiques.forEach(s => { if (s.s === 'forge' && s.t.EffectZone === 'Battlefield,Command') r.push({src: o, s}); });
+  }
   P._statV = P.ver; P._stat = r;
   /* Les statiques accordées par une statique : la liste est déjà posée,
      si bien que juger qui elles visent ne la recalcule pas. */
@@ -73,16 +78,33 @@ function car(P, o) {
     }
     const p = (o.marq['+1/+1'] || 0) - (o.marq['-1/-1'] || 0);
     force += p; endurance += p;
+    /* Les marqueurs de force et d'endurance d'autres sortes (-0/-1, +1/+0, +2/+2…). */
+    for (const k in o.marq) {
+      const m = o.marq[k] > 0 && /^([pm])(\d+)([pm])(\d+)$/.exec(k);
+      if (m) { force += (m[1] === 'p' ? 1 : -1) * +m[2] * o.marq[k]; endurance += (m[3] === 'p' ? 1 : -1) * +m[4] * o.marq[k]; }
+    }
+    /* Un marqueur de mot-clé (flying, reach, deathtouch…) donne ce mot-clé. */
+    for (const k in o.marq) if (o.marq[k] > 0 && MOTS_ANGLAIS[k.replace(/_/g, ' ')] != null) mots |= MOTS_ANGLAIS[k.replace(/_/g, ' ')];
     for (const {src, s} of statiquesEnJeu(P)) {
       if (s.s !== 'bonus' && s.s !== 'interdit') continue;
       if (!statiqueVise(P, src, s, o)) continue;
       if (s.s === 'bonus') { force += s.f; endurance += s.e; mots |= s.mots; }
       else { if (s.attaque) nePeutAttaquer = true; if (s.blocage) nePeutBloquer = true; }
     }
-    for (const m of o.mods) { force += m.f || 0; endurance += m.e || 0; mots |= m.mots || 0; }
+    for (const m of o.mods) {
+      force += m.f || 0; endurance += m.e || 0; mots |= m.mots || 0;
+      if (m.nePeutAttaquer) nePeutAttaquer = true;
+      if (m.nePeutBloquer) nePeutBloquer = true;
+    }
+    /* « Power and toughness are switched » : après tous les bonus (couche 7e). */
+    if (o.mods.some(m => m.echange)) [force, endurance] = [endurance, force];
+    if (d.params && d.params.interditAttaque) nePeutAttaquer = true;
+    if (d.params && d.params.interditBlocage) nePeutBloquer = true;
     /* Ce qu'un effet retire (« loses flying until end of turn »), après ce
        qu'on ajoute ; la protection gagnée compte comme un mot-clé. */
     for (const m of o.mods) if (m.retire) mots &= ~m.retire;
+    /* « Can't have hexproof » : rien ne le rend, ni avant ni après (Arcane Lighthouse). */
+    if (a.interdits) mots &= ~a.interdits;
     if (o.protTemp && o.protTemp.length) mots |= MOT.PROTECTION;
     if (o.suspect) { mots |= MOT.MENACE; nePeutBloquer = true; }
     if (d.params && d.params.dechaine && (o.marq['+1/+1'] || 0) > 0) nePeutBloquer = true;
@@ -115,10 +137,13 @@ function animation(o) {
     if (a.changelin) r.changelin = true;
     if (a.perdTout) r.mots = 0;
     if (a.retireMots) r.mots &= ~a.retireMots;
+    if (a.interdits) r.interdits = (r.interdits || 0) | a.interdits;
     if (a.force != null) r.force = a.force;
     if (a.endurance != null) r.endurance = a.endurance;
     if (a.retireSousTypes) r.sousTypes = [];
     if (a.retireTerrains) r.sousTypes = r.sousTypes.filter(s => !TYPES_TERRAIN.has(s));
+    /* « Loses all other card types » et les sous-types d'artefact avec : l'Aura de Swift Reconfiguration. */
+    if (a.retireArtefacts) r.sousTypes = r.sousTypes.filter(s => !SOUSTYPES_ARTEFACT.has(s));
     (a.types || []).forEach(t => { if (!r.types.includes(t)) r.types.push(t); });
     (a.sousTypes || []).forEach(t => { if (!r.sousTypes.includes(t)) r.sousTypes.push(t); });
     if (a.couleurs) r.couleurs = a.ecrase ? a.couleurs : [...new Set([...r.couleurs, ...a.couleurs])];

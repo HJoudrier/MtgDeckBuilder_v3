@@ -42,7 +42,10 @@ function compacte(sc) {
     (sc.produced_mana || []).join(''),
     /* Ce que le moteur de jeu lit en plus : mots-clés, loyauté, layout,
        faces, force non numérique (js/champsJeu.js). */
-    ...colonnesJeu(sc)
+    ...colonnesJeu(sc),
+    /* La rareté, en une lettre (js/rarete.js) : le filtre de la fenêtre
+       « Filtres » la lit, et seul Scryfall la connaît. */
+    codeRarete(sc.rarity)
   ];
 }
 

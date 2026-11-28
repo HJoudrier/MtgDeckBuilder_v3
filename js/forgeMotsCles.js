@@ -10,7 +10,7 @@
    ===================================================================== */
 
 const FORGE_MOTS_PARAMETRES = ['Protection', 'Ward', 'Equip', 'Enchant', 'Flashback', 'etbCounter', 'Devoid', 'Landwalk',
-  'Cycling', 'TypeCycling', 'Kicker', 'Buyback', 'Evoke', 'Echo', 'Foretell', 'Convoke', 'Delve', 'Affinity', 'Unearth', 'Madness',
+  'Cycling', 'TypeCycling', 'Kicker', 'Buyback', 'Evoke', 'Echo', 'Foretell', 'Convoke', 'MayFlashCost', 'Delve', 'Affinity', 'Unearth', 'Madness',
   'Suspend', 'AlternateAdditionalCost', 'Partner', 'Chapter', 'Crew', 'Morph', 'Megamorph', 'Disguise', 'ETBReplacement', 'Changeling', 'Cumulative upkeep'];
 
 /* Le cycle : défausser la carte depuis la main, pour piocher — ou, pour un
@@ -83,14 +83,18 @@ function motCleForge(def, k, face, jetons) {
     }
     case 'Equip': {
       const c = coutForge(reste[0]);
-      if (!c || Object.keys(c.cout).some(x => x !== 'mana')) return false;
-      def.equipe = c.cout.mana; return true;
+      if (!c) return false;
+      def.equipe = c.cout.mana;
+      /* Le reste du coût (« Equip—Discard a card », « {2}, pay 2 life ») se paie avec le mana (js/jeuActions.js `equipe()`). */
+      const autre = autresCout(c.cout);
+      if (autre) def.equipeAutre = autre;
+      return true;
     }
     /* « Flashback—Sacrifice three creatures », « {1}{U}, Pay 3 life » : le
        reste du coût se paie avec le mana (js/jeuVariantes.js). */
     case 'Flashback': {
       const c = coutForge(reste[0]), autre = c && autresCout(c.cout);
-      if (!c || (autre && Object.keys(autre).some(k => !/^(sac|vie|defausse)$/.test(k)))) return false;
+      if (!c || (autre && Object.keys(autre).some(k => !/^(sac|vie|defausse|engageAutres|contemple|exileCimetiere)$/.test(k)))) return false;
       def.flashback = c.cout.mana;
       if (autre) def.flashbackAutre = autre;
       return true;
@@ -137,6 +141,8 @@ function motCleForge(def, k, face, jetons) {
       def.suspension = {n: +reste[0], cout: c.mana}; return true;
     }
     case 'Convoke': def.params.convocation = true; return !reste.length;
+    /* « You may cast this spell as though it had flash if you pay {2} more » : un coût de plus pour la vitesse d'un éphémère (js/forgeRituels.js). */
+    case 'MayFlashCost': { const c = reste.length === 1 ? coutForge(reste[0]) : null; if (!c) return false; def.mayFlashCost = c.cout; return true; }
     /* Deux coûts additionnels, l'un ou l'autre (js/jeuVariantes.js). */
     case 'AlternateAdditionalCost': {
       const cs = reste.slice(0, 2).map(x => coutForge(x));
@@ -150,6 +156,12 @@ function motCleForge(def, k, face, jetons) {
     /* L'entretien cumulatif : du mana, ou des points de vie, un sacrifice
        (`PayLife<1>:Pay 1 life.`), payés une fois par marqueur d'âge. */
     case 'Cumulative upkeep': {
+      /* Un adversaire gagne de la vie, ou on ajoute du mana : un coût qui ne se refuse jamais, jugé dans `OPS.cumul`. */
+      const sp = reste.length >= 1 && reste.length <= 2 ? /^(GainLife|AddMana)<(\d+)\/(Player\.Opponent|[WUBRG])>$/.exec(reste[0]) : null;
+      if (sp && (sp[1] === 'GainLife') === (sp[3] === 'Player.Opponent')) {
+        def.cumulFx = {genre: sp[1] === 'GainLife' ? 'viePourAdv' : 'mana', n: +sp[2], couleur: sp[3]};
+        def.capacites.push(CAP_CUMUL); return true;
+      }
       const c = reste.length >= 1 && reste.length <= 2 ? coutForge(reste[0]) : null, autre = c && autresCout(c.cout);
       if (!c || (autre && (c.cout.mana.total || Object.keys(autre).some(k => !/^(vie|sac)$/.test(k))))) return false;
       if (autre) def.cumulAutre = autre; else def.cumul = c.cout.mana;

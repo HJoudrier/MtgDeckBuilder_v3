@@ -106,7 +106,7 @@ function variantesSort(P, j, o, depuis) {
     r.push({variante, mana, autre, def: def || null});
   };
   /* Lancée par un effet (js/forgeEffetsE.js) : gratuitement, ou à son coût. */
-  if (o.lanceEffet) { essaie(o.lanceEffet.gratuit ? 'gratuit' : 'permis', o.lanceEffet.gratuit ? coutManaVide() : coutSort(P, j, o, depuis, o.lanceEffet.mana), d.coutSup || null); return r; }
+  if (o.lanceEffet) { essaie(o.lanceEffet.gratuit ? 'gratuit' : 'permis', o.lanceEffet.gratuit ? coutManaVide() : coutSort(P, j, o, depuis, o.lanceEffet.mana), d.coutSup || null, o.lanceEffet.dos ? d.dos : null); return r; }
   /* Défaussée avec la folie, ou au bout de sa suspension : une seule façon. */
   /* Comploté, ou exilé par warp (js/forgeMotsClesC.js). */
   if (depuis === 'exil' && variantesExilLancement(P, j, o, essaie)) return r;
@@ -116,7 +116,7 @@ function variantesSort(P, j, o, depuis) {
   /* Une permission de jouer d'ailleurs, ou de lancer gratuitement depuis
      la main (js/jeuPermis.js). */
   const px = depuis !== 'commandement' && (depuis !== 'main' || statiquesPermis(P).length) ? permisDeJouer(P, j, o) : null;
-  if (px && (depuis !== 'main' || px.s.t.MayPlayWithoutManaCost === 'True')) essaie('permis', coutPermis(P, j, o, depuis, px), autrePermis(d, px));
+  if (px && (depuis !== 'main' || px.s.t.MayPlayWithoutManaCost === 'True' || px.s.t.MayPlayAltManaCost === '0')) essaie('permis', coutPermis(P, j, o, depuis, px), autrePermis(d, px));
   const base = coutSort(P, j, o, depuis);
   /* Deux coûts additionnels au choix : l'un des deux est dû, jamais aucun. */
   if (d.coutsAuChoix) d.coutsAuChoix.forEach((c, i) => essaie(i ? 'choixB' : 'choixA', sommeMana(base, c.cout.mana), fusionAutres(d.coutSup, autresCout(c.cout))));
@@ -169,6 +169,8 @@ function* paieReductions(P, j, o, mana, x) {
   const final = moinsGenerique(reste, exiles.length);
   if (!planPaiement(P, j, final, x, pour)) return null;
   pris.forEach(c => engageObjet(P, c));
+  /* Ce que « each creature that convoked » désigne ensuite (js/forgeInstantsB.js). */
+  o.convoquees = pris.map(c => c.id);
   exiles.forEach(id => deplace(P, id, 'exil'));
   P.ver++;
   return final;
@@ -285,8 +287,9 @@ const CAP_CUMUL = {genre: 'declenchee', ecoutes: [{evt: 'cumul'}], texte: 'Entre
 
 OPS.cumul = function* (P, op, ctx) {
   const s = sourceCtx(P, ctx);
-  if (!s || s.lki || s.zone !== 'champ' || !(s.def.cumul || s.def.cumulAutre)) return;
+  if (!s || s.lki || s.zone !== 'champ' || !(s.def.cumul || s.def.cumulAutre || s.def.cumulFx)) return;
   s.marq.age = (s.marq.age || 0) + 1; P.ver++;
+  if (s.def.cumulFx) return yield* cumulEffet(P, ctx, s);
   if (s.def.cumulAutre) return yield* cumulAutre(P, ctx, s);
   let c = coutManaVide();
   for (let k = 0; k < s.marq.age; k++) c = sommeMana(c, s.def.cumul);

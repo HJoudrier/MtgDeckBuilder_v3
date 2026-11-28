@@ -51,8 +51,8 @@ function addToDeck(name) {
   if (annexe) {
     const n = deplacerCarte(name, 'deck');
     if (!n) return;
-    if (f.commander && !S.commander && c.isLegendaryCreature) S.commander = name;
-    recalculerAvecProgression(`${name} ajoutée au deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
+    if (f.commander && !S.commander && peutCommander(c)) S.commander = name;
+    deckChange(`${name} ajoutée au deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
     toast(`${name} ×${n} quitte ${ANNEXES[annexe].article} pour le deck.`);
     return;
   }
@@ -64,8 +64,8 @@ function addToDeck(name) {
     const prix = cmEstimate(c);
     toast(`${name} n'est pas dans votre collection : ajoutée au deck et comptée à l'achat${prix?` (≈ ${eur(prix)})`:''}.`);
   }
-  if (f.commander && !S.commander && c.isLegendaryCreature) S.commander = name;
-  recalculerAvecProgression(`${name} ajoutée au deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
+  if (f.commander && !S.commander && peutCommander(c)) S.commander = name;
+  deckChange(`${name} ajoutée au deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
 }
 
 function deckAdd(card, qty, opts) {
@@ -80,7 +80,7 @@ function deckAdd(card, qty, opts) {
     const cur = S.deck.get(card.name) || 0;
     if (!opts.force && !/^Basic Land/i.test(card.type) && cur >= f.maxCopies) break;
     if (availableFor(card) <= 0) {
-      if (opts.completer) S.collection.set(card.name, (S.collection.get(card.name) || 0) + 1);
+      if (opts.completer) ajouteACollection(card.name, 1);
       else achetees++;
     }
     S.deck.set(card.name, cur + 1);
@@ -96,7 +96,7 @@ function removeFromDeck(name) {
     S.deck.delete(name);
     if (S.commander === name) S.commander = null;
   } else S.deck.set(name, cur - 1);
-  recalculerAvecProgression(`${name} retirée du deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
+  deckChange(`${name} retirée du deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
 }
 
 function buyCard(name) {
@@ -109,6 +109,6 @@ function buyCard(name) {
   if (!o) { toast("Aucune offre ne passe vos filtres d'état, de langue ou de prix maximum."); return; }
   if (spent() + o.price > S.budget.total) { toast('Budget dépassé. Augmentez-le, ou retirez une carte à acheter du deck.'); return; }
   deckAdd(c, 1, {force:true});
-  recalculerAvecProgression(`${name} ajoutée au deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
+  deckChange(`${name} ajoutée au deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
   toast(`${name} ajoutée au deck, comptée à l'achat : ${eur(o.price)} estimés (${o.condition} ou mieux, ${o.lang}).`);
 }

@@ -13,7 +13,9 @@ présent document dit ce que fait chaque fonction ; celui-là, l'ordre où elles
 index.html          page et structure des sept sections
 css/atelier.css     styles
 css/table.css       styles de la table interactive
+css/analyse.css     styles de l'onglet Analyse
 outils/genDoc.js    écrit doc/fonctions.md à partir des sources
+outils/compareLectures.js  confronte les deux lectures du graphe sur un dépôt de Forge cloné
 js/                 modules, chargés dans cet ordre :
 
   — le fond —
@@ -22,6 +24,10 @@ js/                 modules, chargés dans cet ordre :
   synergies.js      ce qu'une carte apporte à une autre
   cartesBrutes.js   la base livrée avec l'atelier
   analyse.js        lire une carte : coût, capacités, déclencheurs, effets
+  grapheForgeQualif.js  ce que disent les filtres, les coûts et les jetons de Forge
+  grapheForgeTables.js  le vocabulaire de Forge dans celui du graphe : déclencheurs, effets
+  grapheForgeMotsCles.js  les mots-clés, statiques et remplacements de Forge dans le graphe
+  grapheForge.js    lire le graphe d'une carte dans son script de Forge
   archetypesLibelles.js  le nom français des thèmes EDHREC
   categories.js     les rôles d'une carte
   mana.js           ce qu'une carte demande en mana, et ce qu'elle en produit
@@ -32,6 +38,7 @@ js/                 modules, chargés dans cet ordre :
   decks.js          les decks, et celui sur lequel on travaille
   archetypesSets.js deux vocabulaires venus du dehors, et leurs filtres
   filtres.js        les critères de la fenêtre « Filtres »
+  rarete.js         la rareté d'une carte (une lettre) et son filtre
   restrictions.js   le filtre que porte un deck, et qu'on n'efface pas d'une puce
   retenue.js        ce qui reste après les filtres : légalité, couleurs
   catalogueEtat.js  l'archive en mémoire, et les nœuds qu'elle touche
@@ -61,6 +68,7 @@ js/                 modules, chargés dans cet ordre :
   jeuCibles.js      juger un objet contre un descripteur
   jeuMana.js        la réserve, et le paiement automatique
   jeuManaFiltres.js le mana qui coûte du mana : terrains-filtres, Cabal Coffers, Grinning Ignus — un complément du solveur de paiement
+  jeuManaManuel.js  le paiement manuel : engager ses sources soi-même, et choisir la couleur d'un effet de mana
   jeuOpsA.js        exécuter les opérations : références, dégâts, vie, cartes, retraits
   jeuOpsB.js        jetons, marqueurs, pompes, recherches ; l'enchaînement
   jeuDeclencheurs.js  des évènements aux capacités déclenchées
@@ -85,6 +93,7 @@ js/                 modules, chargés dans cet ordre :
   jeuPilote.js      dérouler une partie, question après question
   jeuCopie.js       copier une partie et la reprendre : la copie partage les définitions, la reprise repart d'un point sûr
   jeuVue.js         ce qu'un joueur voit de la partie, et une question lisible par un humain
+  jeuPileExplique.js  décrire un élément de pile, et garder celui qu'on résout pour que les questions s'y rapportent
   jeuArrets.js      quand demander à un joueur humain
   forgeValide.js    le langage de filtres de Forge (`Creature.OppCtrl+powerLE2`)
   forgeDescripteurs.js  ce qu'un filtre devient pour le moteur : emplacement de cible, genre de marqueur, zone
@@ -107,7 +116,7 @@ js/                 modules, chargés dans cet ordre :
   forgeExprB.js     les expressions de Forge, suite : mémoire, cibles, évènement, comptes du tour
   forgeEffetsE.js   la bibliothèque et ce qu'on révèle ; lancer une carte depuis un effet ; découvrir
   forgeEffetsF.js   les paramètres de plus des effets courants, par enveloppe (`etendEffet()`)
-  forgeEffetsG.js   les mécaniques de partie : boucles des scripts, dés, monarque, tours en plus, phasing, goad
+  forgeEffetsG.js   les mécaniques de partie : boucles des scripts, dés, monarque, tours en plus, goad
   forgeEffetsH.js   doubler ou déplacer des marqueurs, nommer une carte, détenir, blocage imposé, dégâts de chacun, endurer, détourner un sort, une phase de plus
   forgeEffetsI.js   deux piles, clash, vote, sauter une étape, l'initiative, earthbend, airbend ; un sort de permanent à coût additionnel ; exhaust
   forgeEntrees.js   les entrées : remplacements des autres, de soi, « paie avant d'entrer », copies ; restrictions de cible
@@ -127,6 +136,92 @@ js/                 modules, chargés dans cet ordre :
   forgeMotsClesF.js les mots-clés, III : Afflict, Dethrone, Ravenous, Web-slinging, Freerunning, Harmonize, Impending, Soulbond, harness
   forgeManaC.js     le mana qui porte quelque chose : un mot-clé au sort qu'il paie, « when you spend this mana », le remplacement optionnel
   forgeParadigme.js Paradigm : exilé à la première résolution, une copie gratuite au début de chaque première principale
+  forgeProtections.js  se protéger : de tout (un joueur), de chaque couleur, d'une couleur au ciblage ; une vie qui ne change plus
+  forgeHideaway.js  Hideaway : cacher une carte du dessus, la jouer plus tard
+  forgeDeclencheursD.js  des déclencheurs de plus : jeton créé, première pioche de l'étape, « one or more », cartes meulées, l'Anneau
+  forgeZonesC.js    chercher, creuser, déplacer : valeur de mana totale, engagé, attaquant, manifester chez qui l'on dit
+  forgeExprC.js     des quantités de plus : lancée depuis l'exil, phase principale, métalcraft, nombre de couleurs, marqueurs par genre
+  forgeChoixC.js    choisir, défausser, répéter, sacrifier : listes de types, « unless you discard », chacun son tour, force totale
+  forgeDeclencheursE.js  des paramètres de déclencheur de plus : première phase de combat, conditions Threshold/Metalcraft/Blessing, sort lancé, zones exclues
+  forgeRadiation.js  les marqueurs de radiation : meuler puis perdre de la vie, au début de la première principale
+  forgeAnneau.js    l'Anneau vous tente, aux niveaux 2 à 4
+  forgeEffetsL.js   des effets et conditions de plus : finir le tour, excès de dégâts, jeton bloquant, restrictions de moment
+  forgeEffetsM.js   Blight, Exploit, et les déclencheurs d'exploration, d'exploitation et de dés
+  forgeEffetsN.js   la seconde paire de PutCounterAll, une destination de rechange pour ChangeZone
+  forgeManaD.js     dépenser du mana d'une autre couleur (ManaConvert), compter la dépense du tour (ManaExpend)
+  forgeDeclencheursF.js  marqueurs posés par lot, vie à l'entretien, déclencheurs d'entrée coupés
+  forgeCopiesB.js   ce que la copie reçoit de plus : couleurs, types ôtés, mot-clé du tour, entrée engagée
+  forgeEntreesB.js  « ce sort entre avec des marqueurs de plus / engagé » : un effet qui retient le sort lancé
+  forgeEntreesC.js  entrer engagé sauf si l'on révèle ou contrôle ; sacrifier les homonymes avant d'entrer
+  forgeChaque.js    « EACH Forest & Plains » : chercher une carte par filtre
+  forgeTerrains.js  ce que les terrains font de plus : cibles de même type, rendre les créatures, mana du cimetière, phasing, sauter un tour, Wastes
+  forgeSeek.js      Seek (cartes au hasard dans la bibliothèque) et GameActivationLimit (une capacité N fois la partie)
+  forgeAlchemie.js MakeCard (conjurer une carte d'après son script), Empower (le jeton Jace), NameCard et Play d'une copie nommée
+  forgeDefausseDessus.js  Nephalia Academy : remettre sur sa bibliothèque la carte qu'un adversaire fait défausser
+  forgeCopiesAbilite.js   SpellAbilityCast et la copie d'une capacité activée (Sunken Palace)
+  forgeChoisisseur.js     la cible qu'un adversaire choisit (Arena), le joueur choisi qui prend le contrôle (Stardew Valley)
+  forgeBloqueurs.js       SwitchBlock : échanger deux bloqueurs (Sorrow's Path)
+  forgeManaCompteurs.js   du mana restreint payé en marqueurs de la source (Crucible of the Spirit Dragon, Throne of Makindi)
+  forgeMeld.js            Meld : fusionner deux cartes en un permanent, qui les emmène ensemble
+  forgePlaneswalkers.js   des planeswalkers : sens autour de la table, choix hors cible, bouclier, marqueurs au choix, attaquer en payant de la vie
+  forgePlaneswalkersB.js  marqueurs de loyauté vus des déclencheurs, copies, quantités, crimes, perpétuel, DigMultiple
+  forgePlaneswalkersC.js  rebound donné à un sort, plusieurs pièces, emblème qui porte une capacité, nombre de mana à payer
+  forgeControle.js        diriger le tour d'un autre joueur (Mindslaver, Sorin Markov)
+  forgeRedemarrage.js     recommencer la partie (Karn Liberated)
+  forgeManaRestreint.js   du mana en réserve qui ne paie pas n'importe quoi, ou qui porte une faveur
+  forgeInstants.js        conditions de phase, cibles dont la valeur de mana tient dans un cimetière, quantités (pile, recherches, force au lancement)
+  forgeInstantsB.js       contrecarrer et se souvenir, hasard, prolifération puis phasing, convoqué, jetons et déclencheurs réflexes, tours en plus
+  forgeInstantsC.js       prendre le contrôle d'un sort, copier un sort de permanent, coûts facultatifs lus, coût de couleur en moins
+  forgeInstantsD.js       mots accordés, suspension donnée, vie qu'on ne perd pas, Hellish Rebuke, déclarations dirigées, votes dirigés
+  forgeInstantsE.js       endurance égale, marqueur de plus ou de moins, cibles de la cible, listes désignées, filtres de blocage, cleave, X annoncé
+  forgeInstantsF.js       dégâts d'un sort visé, Storyweave, réserve vidée, mana dépensé, dessus ou dessous au choix du propriétaire
+  forgeInstantsG.js       X annoncé avant les cibles, exiler des cartes bleues pour payer moins
+  forgeClones.js         un clone qui garde les marqueurs de son modèle (Dominion Saboteur)
+  forgeManaRestreintB.js  engager à la main une source de mana restreint (Herd Heirloom)
+  jeuManaChoix.js         choisir quel mana de la réserve paie le générique
+  jeuRevelations.js       montrer toutes les cartes révélées, les non choisissables grisées
+  tableAnnuler.js         « Annuler » : rejouer la partie sans la dernière réponse
+  forgeFiltresE.js        filtres et désignations qui n'étaient lus de personne : extrêmes, ce tour, lot d'un déclencheur, ce que le coût a payé, protection au choix
+  forgeRituels.js         les rituels d'EDHREC : cibles qui dépendent de X, éclair payant, terrains gelés, joueurs désignés, votes, boucles
+  forgeRituelsB.js        les saisons (modes à pattes), animation des cartes revenues, ce qui a quitté le champ, éclair qui borne X, quantités sur les joueurs
+  forgeArtefacts.js       les artefacts d'EDHREC : exil de retour, lot d'un déclencheur, initiative, marqueurs interdits, défenseurs
+  forgeArtefactsB.js      taxe d'attaque {W/P}, coût plancher, joueurs désignés, exaltation accordée, défenseur qui attaque
+  forgeRituelsC.js       Beam me up, retourner face cachée, attractions et plans absents, copie d'une carte avec Amount All
+  forgeRituelsD.js       votes (EachVote, VotePlayer), nombre secret, ami ou ennemi (AssignGroup), joueurs notés, moitié de la vie
+  forgeRituelsE.js       Escalate et Replicate en engageant, Forecast, Demonstrate, Prowl, Decayed, RememberPut
+  forgeRituelsF.js       diriger un combat, type de créature choisi au coût, DigMultiple différé, ChooseEach, ChangeText
+  forgeArtefactsC.js     artefacts d'EDHREC : marqueur au hasard, dévotion, dégagement compté, perte de partie remplacée, Animate | Name
+  forgeArtefactsD.js     l'équipage : valeur d'un équipier, BecomesCrewed, TriggeredCrew, CrewSize
+  forgeArtefactsE.js     le mana qui change le sort : Jade Orb, ManaFromCard, mana noté ou doublé, ManaRestriction, Ripple, mana persistant
+  forgeArtefactsF.js     Animate | Replacements, embaumement et persistance donnés, Dig face cachée, une carte du cimetière du joueur visé
+  forgeArtefactsG.js     l'équipement : blockingValid, Unattach, Unattached, ChangesController, toxique et hexproof from
+  forgeArtefactsH.js     dés par résultat, type commun avec chaque engagée, début de tour, Clone | CloneTarget, déclencheur donné à une carte exilée
+  forgeArtefactsI.js     le combat : AttackerUnblockedOnce, ChangeCombatants, VillainousChoice, GainControl | Choices
+  forgeArtefactsJ.js     les remplacements : Moved | Prevent, défausse remplacée, CopySpell, copie de jeton, Damping Sphere, Mechtitan Core, Ratchet
+  forgeEnchantements.js  enchantements d'EDHREC : de petites pièces (Cas, TapAll, WitherDamage, jouer depuis le commandement)
+  forgeEnchantementsB.js  les sagas : Read ahead, dernier chapitre déclenché, radiations, Recruit, Vote | UpTo
+  forgeEnchantementsC.js  des effets au détail : un Dragon par couleur, ExcessDamage, Necromancy, Monk Class, Food Chain, Nowhere to Run
+  forgeEnchantementsD.js  filtres et déclencheurs : type commun, Destroyed, DungeonCompleted, IsSingleTarget, SetState | Choices, copies de noms différents
+  forgeEnchantementsE.js  Furious Rise, mana d'un terrain sacrifié, LowestValid, SurveilNum, Tap | CardChoices, deux kickers, Conspire donné
+  forgeEnchantementsF.js  le hasard et la pile : ChangeX, BecomesTargetOnce, Explore remplacé, FlipUntilYouLose, dés de plus, décaler un dé
+  forgeEnchantementsG.js  le déphasage lié à un hôte : Out of Time, The Phasing of Zhalfir
+  forgeEnchantementsH.js  types notés (Long List of the Ents), Triple Triad, RememberedPlayer
+  forgeBlocMultiple.js  un bloqueur qui arrête plusieurs attaquants (CanBlockAmount)
+  forgeDephasage.js  le phasing : hors du champ sans le quitter, de retour au dégagement
+  forgeFouilles.js  fouiller sa bibliothèque : SearchedLibrary, cartes révélées
+  forgeCapacitesAccordees.js  GainsAbilitiesOf : avoir les capacités activées des autres
+  forgeEffetsK.js   des effets de plus : la protection de la couleur d'une carte visée
+  forgeBatailles.js   les batailles : défense, protecteur, vaincre, lancer la face arrière
+  forgeEffetsJ.js   des effets durables : un nombre retenu par l'effet (SetChosenNumber)
+  forgeMarqueursC.js  marqueurs et dés : retenir l'armée, N fois, par objet désigné, au plus N, pairs et impairs
+  forgeMotsClesG.js les mots-clés, IV : évasions du tour, prévention, Training, Undaunted, Gravestorm, règles de deck sans effet en jeu
+  forgeStatiquesC.js  des statiques refusées : hexproof contre un genre de sources, jouer d'en haut sous condition, ne plus piocher
+  forgeStatiquesD.js  activer comme avec la célérité, ignorer la règle des légendes, ne pas sacrifier ni payer de vie, limiter attaquants et bloqueurs
+  forgeDefiniC.js   ce que Defined$ désigne encore : défenseur adversaire, sacrifié, joueurs par propriétés, bibliothèque, pile
+  forgeExprD.js     des quantités sur les joueurs : vie perdue ce tour, groupes de joueurs, combien en ont la propriété
+  forgeFiltresD.js  des propriétés de filtre, II : choisi, retenu, visé, cmc pair, force égale à l'endurance, plus de terrains que vous
+  forgeCoutsC.js    ce que les statiques font au coût de jouer : vie pour mana, autre coût accordé, capacités moins chères, flash
+  forgeFiltresC.js  des propriétés de filtre de plus : type de terrain de base, coût {0} ou {1}, nom déjà pris, type partagé avec le commandant
   forgeDesignes.js  désigner et filtrer : NotDefinedTargeted, désignations pointées, choisir parmi des désignés, la force du sort qui déclenche
   forgeAlias.js     ce que Forge a tiré de Pump : TargetOnly, Bookkeeping, EndOfTurn, Nothing — chargé après tous les forge*.js
   forgeActivations.js  la mise sous tension (PowerUp), lancer une copie pour un autre coût, le mana venu de créatures, Count$YourTurns
@@ -140,7 +235,7 @@ js/                 modules, chargés dans cet ordre :
   forgeDefinition.js  d'un script de Forge à une définition de jeu
   iaValeur.js       ce que vaut une carte, un permanent, un adversaire
   iaChoix.js        garder sa main, cibler, chercher, défausser
-  iaPriorite.js     ce que le joueur automatique fait de sa priorité
+  iaPriorite.js     ce que le joueur automatique fait de sa priorité — jamais perdre de la vie ou activer du mana de pile sans un sort que ce mana rend payable
   iaCombat.js       attaquer et bloquer
   iaEvaluation.js   ce que vaut une position : la note commune que le combat calculé et la recherche comparent
   iaCombatCalcul.js le combat calculé : alpha-bêta à deux niveaux sur un modèle réduit du combat
@@ -155,14 +250,16 @@ js/                 modules, chargés dans cet ordre :
   scryfall.js       la file d'attente vers Scryfall
   recherches.js     les recherches nommées chez Scryfall
   decksStockage.js  les dossiers de deck, rangés et relus
+  simSources.js     ce qui s'assoit à un siège de la simulation : un deck de l'atelier, externe ou non
   stockage.js       la sauvegarde locale
   fenSauvegarde.js  les sections « Sauvegarde » et « Catalogue »
   idb.js            le magasin IndexedDB
   nuagePaquet.js    ce qui voyage d'un appareil à l'autre, et sous quelle forme
   nuageFusion.js    fusionner deux appareils sans rien perdre
   nuageDropbox.js   l'adaptateur Dropbox : PKCE, et le `rev` comme verrou
-  nuage.js          la synchronisation : sa configuration, et son calendrier
+  nuage.js          la synchronisation : sa configuration, et son calendrier (à l'ouverture, puis sur demande)
   nuageDiagnostic.js  éprouver la connexion, étape par étape
+  nuageVersions.js  revenir à une version antérieure du fichier, lue dans l'historique de Dropbox
   edhrec.js         les statistiques d'EDHREC pour un commandant
   edhrecForme.js    deviner la forme des pages de thèmes d'EDHREC
   edhrecThemes.js   l'index des thèmes EDHREC
@@ -171,22 +268,27 @@ js/                 modules, chargés dans cet ordre :
   archive.js        lire l'archive Scryfall
   catalogue.js      tenir le catalogue à jour
   candidats.js      des enregistrements de l'archive aux cartes candidates
+  inconnues.js      les cartes importées sans fiche, complétées par l'archive
 
   — les sections —
   decksSection.js   la section « Mes decks »
   wishlistSection.js la section « Liste d'achats »
+  simCollection.js  la couverture de la collection : part entièrement comprise, listes des partielles et injouables
+  acquisitionSection.js la section « Acquisition en cours » : commandé, pas encore reçu
   graphe.js         graphe des capacités
   stats.js          statistiques
   notation.js       la note d'une carte candidate
   vivier.js         le vivier des candidates, et son empreinte
   sugOrdre.js       l'ordre gelé des propositions
+  sugAttente.js     un ajout au deck ne renote pas sans qu'on le demande
   sugCommandants.js les commandants du deck, en tête de l'onglet EDHREC
   sugListes.js      le fond commun des trois listes de propositions
   sugGraphe.js      la section du graphe : ce qui se branche sur les nœuds
   sugEdhrec.js      la section EDHREC : ce que les decks recensés recommandent
   sugCatalogue.js   la section du catalogue : tout le classement
   suggestions.js    les trois sections des propositions
-  collection.js     la section Collection
+  collection.js     la section Collection, et la suppression d'une carte
+  collectionDates.js  les dates d'ajout des cartes de la collection
   fenImport.js      importer une liste de cartes
   fenAjout.js       ajouter une carte à la main (les deux listes annexes)
   rechercheSection.js  le champ de recherche d'une section, et ses propositions
@@ -194,20 +296,33 @@ js/                 modules, chargés dans cet ordre :
   deck.js           ce qu'il y a dans le deck, et les gestes qui l'y mettent
   legalite.js       ce que le format exige, et l'équilibre des rôles
   deckSection.js    la section Deck
+  deckInconnues.js  les cartes connues de nom seulement : complétées d'elles-mêmes (archive, fiches de simulation, puis Scryfall), annoncées sinon
   ficheVisuel.js    le visuel de la fiche, et ses éditions
   fiche.js          la fiche détaillée d'une carte
   ficheParcours.js  ouvrir une fiche, et feuilleter la liste d'où elle vient
-  simCartes.js      d'un nom de carte à sa fiche de jeu, adversaires compris
-  simAdversaires.js la bibliothèque d'adversaires
-  decksLies.js      les adversaires qui suivent un deck Moxfield ou Archidekt
-  simPreparation.js d'un deck ou d'un adversaire à un siège de table
+  simCartes.js      d'un nom de carte à sa fiche de jeu, cartes des decks externes comprises
+  simPreparation.js d'un deck à un siège de table
   simStats.js       ce qu'on retient d'une partie, et d'un lot
   simStockage.js    les résultats des lots, gardés et comparés
   simulation.js     un lot de parties, par tranches
   simSection.js     la section « Simulation »
   simResultats.js   les résultats d'un lot, l'historique, le classement
+  anaTirages.js     ce que le hasard réserve au deck : loi hypergéométrique, parties d'essai à graine
+  anaCombos.js      les combos infinis à deux cartes les plus connus
+  anaPalier.js      le palier du Commander qu'un deck peut revendiquer
+  anaFamilles.js    ce que le deck fait : familles de capacités, mots-clés, interaction, terrains
+  anaSynergie.js    à quel point les cartes du deck se parlent : le score, les pivots, les isolées
+  anaGraphiques.js  tuiles, barres et colonnes de l'onglet Analyse
+  anaVueDeck.js     la synthèse, la courbe et les types, le prix
+  anaVuePalier.js   l'échelle des paliers, les critères, les combos
+  anaVueMana.js     couleurs, mains de départ, mise en place
+  anaVueFamilles.js familles de capacités, rôles, mots-clés, interaction
+  anaVueSynergie.js le score de synergie, et ce qu'en dit EDHREC
+  anaMain.js        la main d'essai
+  anaSection.js     l'onglet « Analyse »
   forgeDepot.js     les scripts de Forge, téléchargés de GitHub et gardés
   forgeVue.js       la section « Cartes Forge » et « Ce qu'il manque au moteur »
+  lectureGraphe.js  quelle lecture pour le graphe : le script ou le texte
 
   — l'interface commune —
   outils.js         échapper, formater un prix, souffler un mot
@@ -221,13 +336,14 @@ js/                 modules, chargés dans cet ordre :
   ancre.js          garder sa place dans le défilement
   differe.js        ce qu'on ne calcule que sous les yeux
   recalcul.js       les recalculs annoncés, par tranches
-  entete.js         l'en-tête et la barre des onglets
+  entete.js         l'en-tête, seul en haut et collant, et les onglets, barre fixe en bas
   rendu.js          `renderAll()`, l'unique porte du repeint
 
   — les fenêtres —
   fenFormat.js      format de jeu
   fenParametres.js  sauvegarde locale, synchronisation, apparence, catalogue
   fenNuage.js       la section « Synchronisation » de cette fenêtre
+  fenVersions.js    la fenêtre des versions synchronisées : la liste, l'aperçu, la restauration
   fenBudget.js      budget du deck et préférences d'achat
   fenDeck.js        la configuration d'un deck : nom, règles, budget, restrictions
   fenFiltres.js     filtres de la collection
@@ -236,19 +352,20 @@ js/                 modules, chargés dans cet ordre :
   fenListes.js      listes déroulantes des archétypes et des éditions
   boiteCatalogue.js progression du chargement de l'archive Scryfall
   fenExport.js      export du deck, liste d'achats, effacement
-  fenAdversaire.js  ajouter ou modifier un adversaire
   fenComportement.js  décrire à la main ce que fait une carte
   fenJournal.js     revoir une partie d'un lot
 
   — les gestes —
   gestesDecks.js    créer, ouvrir, configurer, dupliquer, supprimer un deck
+  gestesAcquisition.js commander, recevoir, annuler une acquisition
   gestesVue.js      fermer, cocher une couleur, changer d'onglet
   gestesReglages.js « Appliquer » des fenêtres de réglage, jauges, pagination
   gestesDeck.js     monter, démonter, garer, ouvrir une fiche
   gestesDonnees.js  sauvegarde, archive, EDHREC, import
   gestesNuage.js    connecter, synchroniser, déconnecter
   gestesGraphe.js   isoler un nœud, allonger une liste, ouvrir une vignette
-  gestesSimulation.js  lancer un lot, gérer les adversaires, revoir une partie
+  gestesSimulation.js  lancer un lot, décrire une carte, revoir une partie
+  gestesAnalyse.js  le sommaire de l'analyse, la main d'essai
 
   — la table interactive et sa liaison —
   qrCorps.js        le corps fini du QR code, et Reed–Solomon
@@ -267,11 +384,20 @@ js/                 modules, chargés dans cet ordre :
   tableJoueurs.js   le cartouche d'un joueur : vie, main, bibliothèque, cimetière
   tableDispositions.js  Arène, Couloirs, Tour de table : trois façons de disposer la table
   tableLoupe.js     voir une carte en grand, d'un appui long
-  tablePhases.js    la barre des phases du tour, et qui a la priorité
-  tableFleches.js   ce qui vise quoi, en flèches : cibles, activations, combat
+  tablePhases.js    les phases du tour en points, et qui a la priorité
+  tableFleches.js   ce qui vise quoi : les liens d'or de la pile, les flèches du combat
   tableRendu.js     la table, peinte depuis une vue, région par région
   tableQuestions.js répondre à une question du moteur, à la main
-  tableCombat.js    attaquer et bloquer, au doigt
+  tableCombat.js    attaquer au doigt ; l'état d'une carte pendant un combat
+  tableBloque.js    bloquer en glissant une créature sur son attaquant
+  tableFront.js     la ligne de front : la pile et le bouton de tour
+  tablePile.js      la pile en profondeur, un tunnel qu'on fait défiler d'un glissé
+  tableEclats.js    ce que l'œil voit d'un coup : élan, entaille, éclats, carte tranchée
+  tableCoups.js     les coups qui portent, lus d'une vue à la suivante
+  tableLever.js     lever une carte puis la jouer, ou la pousser vers le haut
+  tableSons.js      les sons synthétisés et les vibrations de la table
+  tableRessenti.js  sons, vibrations et points de vie, lus d'une vue à la suivante
+  tableMouvements.js  les cartes qui voyagent d'une zone à l'autre
   tableSalon.js     le salon : qui s'assoit, avec quel deck
   tableLiaison.js   les invités de l'hôte
   tableInvite.js    rejoindre la table d'un autre
@@ -282,21 +408,25 @@ js/                 modules, chargés dans cet ordre :
   app.js            l'aiguillage et le démarrage
 ```
 
-Les dix sections de la page se répartissent en sept onglets, posés au bas de l'en-tête et
-toujours visibles : **Decks** porte la liste des decks puis la liste d'achats commune,
+Les onze sections de la page se répartissent en neuf onglets, rangés dans une barre fixe au bas de la
+fenêtre — l'en-tête, seul en haut, reste collant, et rien d'autre ne se superpose au contenu. Sa
+hauteur est une constante CSS (`--h-barre`), dont le bas de la page et le toast tiennent compte.
+Sur un téléphone les neuf onglets ne tiennent pas : la barre défile latéralement, alignée au début
+(`justify-content:center` sur un contenu qui déborde coupe la gauche, hors de portée du défilement) et
+`renderOnglets()` ramène l'onglet ouvert au milieu. **Decks** porte la liste des decks, **Wishlist** l'acquisition en cours puis la liste d'achats commune,
 **Collection** porte les statistiques puis la collection, **Deck** porte le
-deck, **Graphe** porte le graphe des capacités puis les pistes branchées sur les nœuds qu'on y
+deck, **Analyse** l'analyse du deck ouvert (plus bas), **Graphe** porte le graphe des capacités puis les pistes branchées sur les nœuds qu'on y
 isole, **EDHREC** porte les statistiques du commandant et les cartes que les decks recensés
 recommandent — groupées et triées à part, avec deux tris qui n'existent que là : le taux
 d'inclusion et la synergie —, **Catalogue** porte le classement complet, groupé et paginé,
-**Simulation** fait jouer le deck contre des adversaires automatiques (plus bas). La table
+**Simulation** fait jouer le deck contre d'autres decks de l'atelier, menés par des joueurs automatiques (plus bas). La table
 `ONGLETS` (`js/etat.js`) est la seule à les répartir ; l'onglet ouvert tient dans `S.onglet` et se
 conserve d'une séance à l'autre — un nom qu'un onglet d'hier portait est traduit par
 `ONGLETS_ANCIENS`. Les sections sont rendues à chaque fois, celles qu'on ne
 regarde pas comprises : une page masquée n'est pas mise en page, et changer d'onglet ne demande
 alors aucun rendu. **Trois font exception** — les pistes du graphe, EDHREC, le catalogue : elles
 lisent une même notation qui coûte des secondes, et ne se calculent que sous les yeux
-(`js/differe.js`, plus bas). L'en-tête garde quatre pastilles — le deck ouvert, la barre de mana et le nom de la
+(`js/differe.js`, plus bas). L'analyse et la simulation suivent la même règle, chacune pour son compte. L'en-tête garde quatre pastilles — le deck ouvert, la barre de mana et le nom de la
 combinaison, le format, le budget — et trois commandes au coin haut-droit : le bouton de l'**affichage**, celui
 des **filtres** et l'**engrenage**, qui ouvre en une fenêtre la sauvegarde locale, l'apparence et le
 catalogue. Les trois voisinent parce qu'elles règlent la vue, non ce qu'elle montre ; le conteneur
@@ -344,6 +474,48 @@ ses sous-types sur sa ligne de type — sa production de lancement est marquée 
 (`js/analyse.js`) — tandis qu'une production d'effet, qui ne dit pas ce qui sera lancé, garde son
 demi-crédit.
 
+**Deux lectures pour le graphe.** La lecture du texte (`analyseTexte()`, `js/analyse.js`) cherche ses
+motifs dans l'anglais, et se trompe de façon prévisible : un mot de capacité devant le déclencheur (« Landfall — Whenever… ») le cachait
+entier, « whenever you attack » n'était pas « attacks », « if you didn't cast a spell » devenait un
+déclencheur, un jeton « with flying » donnait le vol à la carte, « sacrifice a land » faisait un
+exutoire à créatures. Les scripts de Forge, déjà téléchargés pour le moteur, écrivent tout cela
+rangé : la lecture de Forge (`analyseForge()`, `js/grapheForge.js`) en tire les **mêmes capacités**
+que celle du texte (`capacitesTexte()`) — un `from`, un `to`, une qualification —, et
+`assembleAnalyse()` en fait les arcs, les déclencheurs et les productions quelle que soit leur
+source. Le croisement, la notation, les rôles et le graphe ne savent pas d'où vient une capacité.
+Forge ne relie pas les cartes entre elles : il donne des extrémités de lien précises, le
+croisement reste le nôtre.
+
+- **Les tables brutes, non les définitions du moteur.** Le moteur écarte une unité entière dès qu'un
+  élément lui manque ; le graphe n'exécute rien. Une unité dont un élément est absent des tables
+  (`js/grapheForgeTables.js`, `js/grapheForgeMotsCles.js`) est relue dans sa description par la
+  lecture du texte (`fermeUnite()`) : une carte ne perd jamais ce que le texte y voyait.
+- **Ce que seule la structure dit.** Un exil suivi d'un retour en jeu est un blink où qu'il soit dans
+  la chaîne ; un remplacement qui double (jetons, marqueurs, blessures, vie) se nourrit de ce qu'il
+  double ; un coût payé à la résolution (« you may sacrifice an artifact. If you do… ») fait un
+  exutoire avec son propre sujet (`qCout`) ; un coût consomme ce qu'il nomme — un artefact, un
+  gobelin — et non « une créature » ; `masse`, `affaiblit`, `sacTable` et `surSoi` disent aux rôles
+  (`categories()`) ce qui balaie et sur qui porte ce qui détruit, sans chercher « all » ni « you
+  control » dans une phrase.
+- **Pas de mélange pendant un téléchargement** (`js/lectureGraphe.js`). Le catalogue note des
+  milliers de cartes avec une même notation ; une carte lue dans Forge, qui a moins de faux liens,
+  n'y serait pas jugée comme sa voisine lue dans le texte. Le graphe passe donc à Forge quand 95 %
+  des scripts sont sur l'appareil, puis relit toutes les cartes connues par tranches et renote en
+  arrière-plan. Une carte que Forge ne connaît pas reste lue dans son texte, et la fiche dit, carte
+  par carte, la lecture retenue et ce que l'autre aurait vu de plus ou de moins. Le réglage « Lire le
+  graphe et les rôles dans les scripts » (section Cartes Forge, `S.simulation.grapheForge`) ramène
+  tout au texte.
+- **Piège : la portée globale est partagée avec le moteur.** `declencheurForge`, `statiqueForge`,
+  `coutsForge`, `texteForge`, `listeForge` y existaient déjà : les fonctions du graphe portent
+  « Graphe » dans leur nom (`declencheurGraphe()`…). `node outils/genDoc.js --verifie` refuse un nom
+  déclaré deux fois — c'est lui qui a vu le dernier.
+
+La mesure est dans [doc/graphe-deux-lectures.md](doc/graphe-deux-lectures.md) : chaque carte de Forge
+lue des deux façons, nœud par nœud, rôle par rôle, et les liens tracés entre les cartes d'un
+échantillon. `node outils/compareLectures.js <forge-gui/res> --sortie=doc/graphe-deux-lectures.md`
+la refait sur un dépôt de Forge cloné ; c'est le banc des tables, et la liste des éléments qu'elles
+ne lisent pas encore.
+
 Les trois dernières lisent une **même sélection notée** : la notation ne connaît qu'une liste, et
 `selectionSuggestions()` (`js/sugListes.js`) la partitionne une fois — ce qui touche les nœuds
 isolés, ce qu'EDHREC recommande, tout le reste. `SECTIONS_SUGGESTIONS` (`js/etat.js`) les nomme ;
@@ -352,6 +524,14 @@ qu'une donnée qui arrive — d'EDHREC, du catalogue, de Scryfall — met les tr
 coup. Chacune garde son enveloppe et ne réécrit que ses listes (`poseCorps()`) : le
 rafraîchissement est en place par construction, et le lecteur qui parcourait le milieu d'une liste
 de trois cents vignettes n'est jamais renvoyé au début.
+
+**Ajouter une carte depuis EDHREC ou le catalogue ne renote pas.** Renoter à chaque vignette montée coûte des
+secondes et réarrange la liste qu'on parcourt. `deckChange()` (`js/sugAttente.js`) garde donc la sélection telle
+quelle, repeint le reste de l'atelier, et un bandeau propose « Mettre à jour » ; le bouton gèle l'ordre puis
+renote, si bien que le bandeau « Reclasser » prend la suite. En attendant, la carte montée quitte les listes
+(`sansCartesDuDeck()`) : ses scores sont périmés, sa présence dans le deck ne l'est pas. La question tombe d'elle-même au premier recalcul
+venu (un filtre, une couleur, un format), et ne se pose pas quand l'ajout désigne un commandant — l'identité, donc
+tout le vivier, change alors. Ailleurs qu'en ces deux onglets, un geste sur le deck renote comme avant.
 
 L'atelier a deux teintes. Le dessin d'origine — le laiton sur fond d'encre — est conservé entier et
 devient le **mode sombre**, que coche la section « Apparence » de la fenêtre des paramètres ; le
@@ -399,6 +579,24 @@ propre au deck et vivent dans son dossier (`S.budget`) ; l'état, la langue, le 
 pays disent *comment* on achète, valent pour tous les decks, et vivent dans `S.achats`. La même
 fenêtre règle les deux, sous deux titres.
 
+**Un deck est à soi, ou externe** (`d.externe`, `js/decks.js`). Un deck de tournoi, celui d'un ami, une liste
+trouvée en ligne : on veut l'étudier, y ajouter des cartes, le jouer, sans que ce soit un deck qu'on construit.
+La page « Decks » le range dans sa propre section, « Decks externes » (`renderM()`, `js/decksSection.js`), et
+chaque vignette porte la bascule — « Marquer externe » / « C'est le mien » —, que la fenêtre de configuration
+répète en case à cocher. C'est un **drapeau du dossier**, pas un type : un deck externe s'ouvre, se complète,
+s'exporte, se duplique et se configure exactement comme un autre ; il voyage avec la synchronisation
+(`DECK_CHAMPS_SIMPLES`, `js/nuageFusion.js`) et se range avec lui. **Une seule chose change : la liste
+d'achats.** Un deck externe ne demande rien (`demandesTousDecks()`, `js/achats.js`) — on ne l'a pas monté, on ne
+compte pas l'acheter —, son budget n'entre pas dans les plafonds, et sa vignette dit combien de ses cartes sont
+hors de la collection, non combien il y a à acheter. Le basculer d'un côté à l'autre rend ou retire sa demande à
+la liste, sans autre geste.
+
+**N'importe quel deck à n'importe quel siège** (`js/simSources.js`). Les sièges de la simulation se remplissent
+d'un deck de l'atelier, le sien comme un externe, par une source `d:<clé>`. Le deck testé reste un deck, du tout
+premier au dernier. Au salon de jeu, l'hôte s'assoit lui aussi avec n'importe quel deck (`sourceDeMoi()`,
+`js/tableSalon.js`), de même que chaque siège automatique ; l'invité, dont le deck part chez l'hôte, choisit parmi
+les decks de l'atelier. Il n'y a plus de bibliothèque d'adversaires à part : voir « Le mode de jeu ».
+
 **Une restriction est un filtre que le deck porte lui-même.** Elle a la forme de `FILTRES_VIDE`,
 plus les couleurs — qu'elle peut déduire du commandant, ce qui évite de reposer la barre de mana à
 chaque fois qu'on revient sur un deck. Elle porte partout où porte un filtre : `carteRetenue()`
@@ -422,50 +620,44 @@ demande, si bien que l'en-tête ne paie rien de plus qu'avant.
 
 ## Le mode de jeu
 
+L'onglet **Analyse** dit tout ce qu'on peut dire du deck ouvert, sur une page à sommaire : synthèse,
+palier du Commander, courbe et types, couleurs et base de mana, mains de départ, mise en place,
+familles de capacités, rôles et mots-clés, synergie, prix. Il porte sur la **liste principale
+entière** — ni la réserve, ni l'étude, ni les filtres de l'en-tête, qui rendraient absurde chaque
+probabilité de main. Deux outils s'y partagent le hasard : la loi hypergéométrique, exacte, pour
+ce qui ne compte qu'une sorte de carte (les terrains en sept cartes, voir un rôle tôt, les sources
+conseillées à la manière de Frank Karsten, conditionnées sur les terrains posés) ; et trois mille
+parties jouées seul pour le reste (le mana disponible tour par tour, chaque carte lancée au tour de
+son coût). Ces parties partent d'une graine tirée de `deckSignature()` : deux rendus du même deck
+donnent les mêmes chiffres, et elles ne se rejouent que si le deck change. Le palier estimé est le
+plus haut des planchers que chaque critère publié par Wizards impose — Game Changers, destruction
+massive de terrains, tours supplémentaires, tuteurs, combos à deux cartes d'une liste de paires
+connues (`js/anaCombos.js`) ; il n'annonce jamais mieux que « 1 ou 2 », la différence tenant à
+l'intention. Le score de synergie reprend les liens que la notation tire déjà pour le deck
+(`NOTES_DECK`) et n'en note aucun de plus : couverture, densité et cohésion du plus grand bloc d'un
+seul tenant. La page ne se calcule que sous les yeux : hors de vue `renderN()` pose `ANA_PERIME`,
+et `activerOnglet()` la repeint avant de la découvrir.
+
 L'onglet **Simulation** fait jouer le deck ouvert — ou n'importe lequel de « Mes decks » — par un
-joueur automatique, contre un à cinq adversaires automatiques, des centaines de fois, et en tire de
+joueur automatique, contre un à cinq decks menés par des joueurs automatiques, des centaines de fois, et en tire de
 quoi classer sa force. Chaque siège garde le format de son deck : un deck Commander joue à 40 points
 de vie avec sa zone de commandement, sa taxe et ses dégâts de commandant, un deck de soixante à 20.
-Les adversaires viennent d'une **bibliothèque à part** (`S.adversaires`) : des listes collées, au
-format MTGO ou Arena, lues par l'analyseur de l'import (`parseMtgoList()`), qui n'encombrent ni
-« Mes decks » ni la liste d'achats. Leurs cartes n'ont pas à être possédées : `ficheParNom()`
+Chaque siège est un **deck de l'atelier** — le sien comme un deck externe, sans distinction
+(`js/simSources.js`) : il n'y a plus de bibliothèque d'adversaires à part, un deck qu'on veut affronter
+se range dans « Decks externes ». Les cartes de ces decks n'ont pas à être possédées : `ficheParNom()`
 (`js/simCartes.js`) les cherche dans l'atelier, puis dans l'archive indexée par nom, puis chez
-Scryfall, et les garde dans IndexedDB (`sim-cartes`) — **jamais dans `DB`**, que la sauvegarde
-locale emporterait.
+Scryfall, et garde ce qui vient de là dans IndexedDB (`sim-cartes`) — **jamais dans `DB`**, que la
+sauvegarde locale emporterait.
 
-**Les adversaires liés.** Un adversaire peut suivre un deck publié sur Moxfield ou Archidekt
-(`js/decksLies.js`) : le lien se donne dans sa fenêtre, et à l'ouverture de l'atelier, une fois
-par jour au plus, la liste est relue ; un changement met l'adversaire à jour, le dit d'un toast
-(« +3 −2 »), et rend périmés les lots joués contre l'ancienne version — sans code à part, le lien
-n'étant qu'un champ de plus sur l'adversaire (`lien`), sauvegardé et synchronisé avec lui. Chaque
-site est un petit adaptateur (`SITES_DECKS`) : où est son API, comment lire sa réponse ; la réserve
-et les « maybe » ne jouent pas. La lecture suit une **chaîne de repli**, parce que Moxfield n'a pas
-d'API publique et refuse probablement d'être lu depuis une autre page (CORS) : la lecture directe
-d'abord ; puis, s'il est réglé, un **relais** à soi (`S.simulation.relais`, propre à l'appareil) ;
-en dernier recours, la fenêtre de l'adversaire s'ouvre sur un lien vers le deck et l'on colle son
-export — le lien est gardé, la vérification du lendemain réessaiera. Ce dernier chemin marche
-toujours ; rien ne garantit les deux premiers, qu'un site peut fermer du jour au lendemain. La
-pastille de l'adversaire dit où il en est, et son bouton « Mettre à jour » relit à la demande.
-
-Le relais est un Cloudflare Worker gratuit : sur le tableau de bord Cloudflare, *Workers* → *Créer*,
-coller le script ci-dessous, *Déployer*, puis copier son adresse dans le réglage « Relais » de la
-section des adversaires. Il ne lit que les API des deux sites, ne voit que l'identifiant d'un deck
-public, et ajoute l'en-tête qui autorise la page à lire la réponse. Si un site refuse aussi les
-requêtes du relais, il reste le collage.
-
-```js
-export default {
-  async fetch(requete) {
-    const cible = new URL(requete.url).searchParams.get('url') || '';
-    const cors = {'Access-Control-Allow-Origin': '*'};
-    if (!/^https:\/\/(api2\.moxfield\.com|archidekt\.com\/api)\//.test(cible))
-      return new Response('adresse refusée', {status: 400, headers: cors});
-    const r = await fetch(cible, {headers: {'Accept': 'application/json', 'User-Agent': 'atelier-mtg (relais personnel)'}});
-    return new Response(r.body, {status: r.status, headers: {...cors,
-      'Content-Type': r.headers.get('Content-Type') || 'application/json', 'Cache-Control': 'max-age=600'}});
-  }
-};
-```
+**D'où viennent les anciens adversaires.** Une sauvegarde d'hier porte une bibliothèque d'adversaires
+(`adversaires`) : à la lecture, `migreAdversaires()` (`js/decksStockage.js`) en fait des **decks externes**
+sous la même clé, si bien que les sièges et les lots d'hier qui les nommaient les retrouvent. Un
+adversaire dont le nom est déjà celui d'un deck n'est pas recréé — le deck existant prend sa place aux
+sièges —, et ses cartes que l'atelier ne connaît pas entrent comme à l'import, « inconnues », à compléter.
+**Le lien Moxfield ou Archidekt et son relais ont disparu avec la bibliothèque** (lecture automatique
+quotidienne, adaptateurs de sites, relais Cloudflare) : un deck externe s'importe par collage, comme
+tous les autres, et ne se relit pas seul. Les lots joués contre un ancien adversaire sont donnés pour
+périmés — la signature d'un deck n'est pas celle d'une liste d'adversaire —, leurs chiffres restent lisibles.
 
 **La table interactive.** « Jouer une partie » ouvre un salon en plein écran : son deck, puis
 des sièges automatiques ou des **invités**, qui jouent chacun sur leur appareil — téléphone ou
@@ -492,6 +684,103 @@ termine est avalé. Trois **dispositions** se choisissent au menu de la table, r
 d'un glissé ; les Couloirs, un par joueur, chacun défilant seul ; le Tour de table, les adversaires
 en cartouches qu'on déplie.
 
+**Le bouton de tour** (`js/tableFront.js`, `js/tableLever.js`). On décidait au pied de l'écran, dans
+un bandeau sous sa main, loin des cartes. Une **ligne de front** court maintenant entre les
+adversaires et son propre champ : l'étape à gauche, en points, la pile au centre, et à droite, sous
+le pouce, un bouton rond dont le libellé dit ce qui va se passer — « Combat », « Laisser résoudre »,
+« Attaquer (2) », « Bloquer (1) », « Fin du tour » —, une phrase dessous le précisant
+(`actionTour()`). Des puces au-dessus portent le reste : « Toutes », « Aucune », l'adversaire visé,
+les blocages à défaire, « Jusqu'à mon tour », et ce qu'aucune carte visible ne porte (un flashback
+depuis le cimetière). Le bandeau des questions ne garde que les questions qui ne tiennent pas dans un
+bouton : une cible prise dans une liste, X, les modes, oui ou non, le mulligan, et le mana qu'on
+engage à la main. Un toucher sur une carte qui n'a qu'une façon de se jouer la **lève** au lieu de la
+jouer (`TABLE.leve`, valable pour la seule question où elle a été levée) : le bouton dit alors
+« Lancer », « Jouer », « Activer », et un second toucher ou le bouton la joue — on ne lance plus rien
+en parcourant sa main du doigt. Pousser une carte de la main vers le haut la joue d'un geste ; la
+main ne défile qu'à l'horizontale (`touch-action: pan-x`), le glissé vertical est au geste. Engager
+une source de mana reste immédiat. Pendant la pause de résolution, un **anneau** se remplit sur le
+bouton le temps qu'elle dure (`TABLE.pause`) : le toucher la coupe, comme « Continuer ».
+
+**Bloquer se fait au glissé** (`js/tableBloque.js`) : on prend une de ses créatures, on la dépose
+sur l'attaquant qu'elle bloque. Souris et doigt passent par les mêmes évènements de pointeur, écoutés
+à côté de ceux de `js/tableLever.js` — qui, lui, ne démarre que sur une carte de la main : celui-ci ne
+démarre que sur une créature du champ, pendant la question des bloqueurs. Pendant le glissé, la table
+n'est **pas repeinte** — une carte ôtée du DOM sous un doigt qui la tient perd ses évènements —, seules
+des classes changent (les attaquants légaux brillent, `bloc-cible`) et une copie suit le pointeur. Les
+créatures qui peuvent bloquer ont `touch-action:none` le temps de la question : sans cela le
+navigateur prendrait le geste pour le défilement de leur rangée. Déposée sur un attaquant qu'elle ne
+peut pas bloquer, la créature le dit dans la phrase de la ligne de front. Le toucher simple ne sert
+plus qu'à lire la carte ; sa loupe propose « Bloquer X » pour qui ne glisse pas, ou dont l'attaquant
+est sur une autre page de l'Arène.
+
+**Des cartes qui voyagent, une table qu'on entend** (`js/tableMouvements.js`, `js/tableRessenti.js`,
+`js/tableSons.js`). `renduTable()` mesure les cartes avant `peinsRegions()` et les fait partir de leur
+ancienne place après (le principe « FLIP ») : une carte ne porte donc jamais de `transform` en propre,
+l'éventail de la main et l'engagement tournent son corps. Le moteur donnant un identifiant neuf à
+chaque changement de zone, la carte qui quitte la main et celle qui arrive sur la pile s'apparient
+par leur nom dans un même repeint ; ce qui vient d'une main cachée part du cartouche de son joueur,
+ce qui s'en va rejoint le cimetière ou l'exil où la vue le retrouve. Les sons, les vibrations et les
+points de vie qui jaillissent se lisent dans la différence entre la vue peinte et la nouvelle
+(`ressens()`) : l'invité les a comme l'hôte, sans que rien d'autre ne voyage. Les sons sont
+synthétisés par Web Audio, sans fichier ; les vibrations passent par `navigator.vibrate`, qu'Android
+honore et qu'un iPhone ignore. Trois réglages au menu de la table, propres à l'appareil : son (coupé au
+départ), vibrations, mouvements (`S.table.son`, `.vibre`, `.mouvements`) ; « mouvements réduits » du
+système coupe les trajets.
+
+**Des coups qui portent** (`js/tableCoups.js`, `js/tableEclats.js`). Quand les blessures de combat
+tombent, chaque attaquant prend son élan et frappe ce qu'il attaque, et le bloqueur riposte : la
+créature taille, frappe d'estoc si elle a l'initiative, charge si sa force vaut 5 ou plus, plonge si elle vole.
+La cible s'éclaire, tremble, prend une entaille et un nombre en étoile ; une créature tuée d'un coup de
+lame se fend en deux le long de l'entaille, une charge l'écrase ; un joueur frappé voit son cartouche
+trembler, et si c'est soi, toute la table tremble et ses bords rougissent. Un sort qui se résout envoie
+une lueur de sa couleur vers sa cible. Comme les sons, tout se lit dans la différence entre deux vues
+(`planCoups()`) — qui attaquait qui, qui a pris des blessures, qui a quitté le champ — et se joue sur
+la table neuve : les points de vie et la force qui baissent gardent leur valeur d'avant jusqu'au choc,
+et une créature morte reste sur le calque (`rejoueTrajets()` la retient) jusqu'à ce que le coup
+l'achève. La carte qui frappe part en **doublure** sur le calque, sa rangée qui défile la rognerait ;
+l'original se cache dessous, même si la table se repeint en plein élan. Il faut pour cela qu'une vue
+montre les bloqueurs avant les blessures : quand personne ne peut répondre, le moteur les enchaînait
+dans le même souffle. À la table, il pose donc une question « voir » avant les blessures de combat
+(`cfg.montreCombat`, distincte de `cfg.montre` pour qu'une partie rangée avant elle se rejoue sans) ;
+l'hôte la montre un instant, puis laisse aux coups le temps de porter (`montreCombat()`, `pauseCoups()`).
+
+**Savoir de quoi on parle** (`js/jeuPileExplique.js`, `js/tableDispositions.js`, `js/tableQuestions.js`). La pile
+se lisait par ses tuiles — qui a lancé quoi —, sans dire ce que chaque élément *fait*, et « Le faire ? » ne disait
+pas ce qu'on s'apprêtait à faire. `descriptionPile()` décrit un élément de pile à un humain : son genre (sort,
+capacité déclenchée, activée, copie), son texte, son contrôleur, ses cibles, X et le kicker ; la vue l'emporte,
+chez l'invité comme chez l'hôte. La table l'écrit à côté de la pile, pour l'objet qu'on regarde (ci-dessous), et la
+priorité nomme ce à quoi on répond (« en réponse à *Geode Rager* — passez : il se résout »). L'élément qu'on résout n'est plus sur la pile :
+`resoudre()` le retire avant de le dérouler, si bien qu'on le garde le temps de sa résolution (`RESOLVANTS`, hors
+de `P` pour que la copie d'une partie par l'IA ne l'emporte pas) et que **toute question posée pendant qu'il se
+résout dit de quoi il s'agit** : « Se résout *Geode Rager* (capacité déclenchée, la vôtre) — Landfall : goad each
+creature target player controls », puis « *Geode Rager* — Le faire ? ».
+Une question vague (`Le faire ?`, `Défausser ?`) est précédée du nom de sa carte (`sourceNom`).
+
+**Le bandeau des questions est au milieu de la table** (région `question`, `charpentePartie()`), entre les adversaires
+et la ligne de front, plutôt qu'au pied de l'écran : c'est là que l'œil est, et la question ne se confond plus avec la
+main. Il est borné à 40 % de la hauteur et défile au-delà ; sur un écran bas (moins de 700 px) la carte de contexte
+rapetisse. Le plateau des adversaires, seul élément qui s'étire, cède la place qu'il faut : sous 650 px de haut,
+une question haute le réduit presque à rien.
+
+**La carte sous les yeux, pour toute question de choix** (`contexteQuestion()`, `js/jeuPileExplique.js`). Ce contexte
+n'existait qu'en texte, et seulement pendant une résolution : une cible à prendre pour un sort qu'on lance, un coût à
+choisir, les cibles d'un déclencheur qu'on met en pile, tout cela se demandait sans rien dire — la carte avait
+déjà disparu de la pile, et un joueur inattentif répondait à une question qu'il ne connaissait pas. Le moteur
+note maintenant **qui agit** avant que ce soit sur la pile (`AGISSANTS`, comme `RESOLVANTS` hors de `P` ; rendu
+à l'état d'avant à la sortie, pour qu'un sort lancé en réponse n'efface pas celui qu'on lançait) : `lanceSort()`,
+`activeCapacite()`, `equipe()` et `prepareDeclencheur()` sont enveloppés par `enAgissant()`. `questionPourUI()` joint à
+chaque question de choix (hors priorité, combat, mulligan) un `contexte` : le sort ou la capacité qu'on résout, qu'on
+lance ou qu'on active, à défaut la carte que la question nomme (`source`), avec sa fiche. La table
+(`contexteQuestionHTML()`) la montre **en image**, avec son texte, au-dessus de la question — l'image reste là même si
+la carte a quitté le champ, et un toucher l'ouvre en grand (la loupe, identifiant `ID_CONTEXTE`, qui n'est celui
+d'aucun objet de la partie). L'objet **qu'on résout**, lui, est déjà devant dans le tunnel de la pile avec son texte :
+le bandeau le nomme d'une ligne, qu'un toucher ouvre en grand. Le redire prenait au bandeau la place de ses choix —
+de Sanar, Innovative First-Year, on ne voyait des cartes révélées que leur ligne de type. Le bandeau, trop plein,
+défile ; il ne rabote plus ses enfants. La **pause de
+résolution** — l'objet reste visible, « résolution : X » dans la barre du haut — dure maintenant le temps de
+lire : une base, plus neuf millisecondes par caractère du texte, jusqu'à deux secondes de plus ; le bouton de
+tour, qui dit alors « Continuer », la coupe (`attendreOuSuite()`, hôte seulement). Les textes sont ceux des cartes, en anglais.
+
 **Une partie qu'on peut suivre.** Les automates jouent au **rythme** de la table (`pauseApres()`,
 `js/tableHote.js`) : une longue pause après chacun de leurs gestes visibles, une courte à chaque
 étape, rien après une priorité passée — à trois vitesses, réglées au menu (`S.table.vitesse`). Mais
@@ -499,15 +788,48 @@ quand personne ne peut répondre, le moteur passait la priorité de lui-même et
 dans le souffle où il était lancé : la pile n'était jamais vue. À la table seulement
 (`cfg.montre`), le moteur pose donc une question « voir » avant chaque résolution ; l'hôte y répond
 seul, après le temps de la lire (`montrePile()`). Les lots ne la posent jamais, et les copies d'une
-IA qui essaie ses coups non plus ; une partie rangée avant elle se rejoue sans. Une barre nomme les
-**phases** du tour, de l'entretien à la fin, et écrit en entier l'étape en cours — « Déclaration des
-attaquants », « Attribution des blessures » (`js/tablePhases.js`). La vue de la table dit qui a la
+IA qui essaie ses coups non plus ; une partie rangée avant elle se rejoue sans. La ligne de front montre
+les **phases** du tour en points, de l'entretien à la fin, et écrit en entier l'étape en cours —
+« Déclaration des attaquants », « Attribution des blessures » (`js/tablePhases.js`). La vue de la table dit qui a la
 **priorité** (`vueTable()`). Des **flèches** relient chaque objet de la pile à ses cibles, la
 carte qui s'active à sa capacité, l'attaquant au joueur qu'il attaque, le bloqueur à l'attaquant
 (`js/tableFleches.js`) ; pour les tracer, la vue de la pile porte ses cibles et sa source, réduites
-à ce qui est public (`refPublique()`). La partie hébergée est rangée à chaque réponse dans IndexedDB (`table-partie`) : le moteur
+à ce qui est public (`refPublique()`). Ceux de la pile sont des **liens d'or** : le trait arrive puis
+s'enroule autour de la carte ou du cartouche visé, une lueur y circule. Ils se gardent d'un tracé à
+l'autre, rangés par ce qu'ils relient, et ne se dessinent qu'à leur naissance.
+
+**La pile en profondeur** (`js/tablePile.js`). Au centre de la ligne de front, un tunnel : l'objet de
+devant en grand, ceux du dessous qui reculent et montent derrière lui, leur nom dépassant ; l'objet qu'on
+résout s'avance, brille, et le reste de la table s'assombrit, sauf ce qu'il touche. Un glissé vertical
+amène devant ce qui est dessous, un toucher sur une carte du fond aussi ; à côté s'écrit ce que fait
+l'objet regardé et quand il se résoudra, et seuls ses liens brillent. Le tunnel est un nœud qui **survit
+aux repeints** — une transition ne joue que sur un élément qui demeure, et un doigt posé dessus ne doit
+pas perdre son geste — : le front ne porte qu'une place vide, où `posePile()` le remet après chaque
+peinture, et les trajets de `rejoueTrajets()` laissent ses cartes à leurs propres transitions. Pendant une
+question de choix, sur un téléphone, il se **replie** — petites cartes, le nom, deux lignes de texte — pour laisser
+au bandeau la place de ses choix ; ses cartes montent d'un quart de leur largeur par cran, et ne débordent donc
+pas sur le bandeau. La partie hébergée est rangée à chaque réponse dans IndexedDB (`table-partie`) : le moteur
 étant déterministe, la graine, les fiches et les réponses suffisent à la **rejouer à l'identique**
 après un rechargement.
+
+**Payer son mana soi-même** (`js/jeuManaManuel.js`). Par défaut le solveur de `js/jeuMana.js` paie à la
+place du joueur, et choisit les terrains qu'il engage. Un siège humain peut passer au **paiement
+manuel** (`J.manuel`) : `planPaiement()` ne lui laisse plus que la réserve, chaque source devient une
+action de priorité `{k: 'mana', id, option}` — une par couleur qu'elle sait produire —, et un sort ne
+se propose que lorsque le mana engagé le paie. La bascule est elle-même une action (`{k: 'reglage'}`),
+donc une réponse comme une autre : rangée avec les autres, elle laisse la partie rejouable à
+l'identique, ce qu'un réglage posé hors du moteur casserait. Le menu de la table (`S.table.paiementManuel`)
+dit comment *commence* le siège de l'hôte ; un invité commence à l'automatique et bascule depuis le
+menu de sa table, ou depuis le bandeau de son mana quand il paie déjà à la main. Un siège confié à l'automate revient d'abord à l'automatique (`reponseAutomate()`) : l'automate
+n'engage aucune source. Les capacités de mana qui coûtent elles-mêmes du mana (Selvala, Signets,
+terrains-filtres, Cabal Coffers) sont des actions `{k: 'manaFiltre'}` : le coût se paie **sur la
+réserve** — on engage d'abord une source pour lui, le solveur n'étant plus là —, puis le permanent
+s'engage et verse son mana. Elles n'existent qu'à ce mode : au paiement automatique, le solveur s'en
+sert tout seul quand un sort le demande. Une capacité « n'importe quelle combinaison de couleurs » se
+joue d'une seule couleur à la fois (« vert ×2 »), comme dans le solveur. Limites assumées : le mana
+restreint (« spend only on creature spells ») et les sources qui demandent un sacrifice ou un coût de
+plus ne s'engagent pas à la main. Les effets qui ajoutent du mana (« Add {R} or {G} ») demandent la couleur au joueur
+(`choisitManaOption()`), au lieu de prendre la première ; un automate garde son choix d'avant.
 
 **Sans aucun serveur.** L'utilisateur a voulu une liaison WebRTC sans tiers : ni signalisation, ni
 STUN, ni TURN (`js/liaison.js`). Les deux descriptions passent donc **par la lumière** : l'hôte
@@ -550,7 +872,11 @@ silencieuse. Une seule grammaire désigne les objets (`lisDescripteur()`), un se
 **injouable** : quand une part ignorée ressemble à une contrepartie (« you lose », « sacrifice »,
 « unless », « can't »…), l'IA ne la lance jamais. Ne pas comprendre une carte ne doit **jamais**
 rendre un deck plus fort qu'il n'est. La section affiche le taux de chaque deck de la table, et
-chaque résultat porte un badge de fiabilité. Une carte se décrit à la main dans la fenêtre des
+chaque résultat porte un badge de fiabilité. Un bloc distinct (`js/simCollection.js`) donne la part
+de la **collection** entièrement couverte — en cartes différentes, terrains écartés comme pour un deck — et déplie
+les listes des partielles et des injouables. Compiler tout une collection prend de l'ordre de la seconde :
+le calcul se fait par tranches de 15 ms sous une signature, et n'avance que sous les yeux ; le texte
+d'attente se met à jour en place, car repeindre la section à chaque tranche emporterait la saisie en cours. Une carte se décrit à la main dans la fenêtre des
 comportements (`S.comportements`), **avec le même compilateur** : on la réécrit en formules qu'il
 comprend, il dit ligne par ligne ce qu'il en lit, et deux directives s'y ajoutent — `#vanille`,
 `#injouable`. Aucune syntaxe à apprendre, aucun second interprète à tenir.
@@ -677,7 +1003,7 @@ NumDmg$ 3`. L'atelier s'en sert, sans rien en embarquer.
 GitHub, sur l'appareil seulement, et gardés par paquets dans IndexedDB (clés `forge-*`, qu'`idbVider()`
 épargne). La liste vient de l'API (quatre requêtes, avec l'empreinte `sha` de chaque fichier), les
 fichiers de `raw.githubusercontent.com` épinglé au commit, dix à la fois. Vos cartes et celles de
-vos adversaires passent d'abord ; un téléchargement interrompu reprend ; une fois par semaine, seuls
+vos decks passent d'abord ; un téléchargement interrompu reprend ; une fois par semaine, seuls
 les fichiers dont l'empreinte a changé sont relus. Le premier téléchargement attend qu'on le demande
 (paramètres, « Cartes Forge »).
 
@@ -690,6 +1016,12 @@ cibles, la pile, les déclencheurs, l'IA restent ceux du moteur : rien n'a été
 déclencheurs deviennent des écoutes `{evt: 'forge'}`, les statiques des `{s: 'forge'}` lues par
 `car()`, `coutSort()` et `peutBloquer()`. Les objets retenus (`Remembered`) et les cartes exilées
 (`ExiledWith`) appartiennent à la carte, comme dans Forge.
+
+**Piège : `Card.Self` d'un déclencheur de lancement.** `forgeValideDef(def, valid, ctrl, lanceur, id, idSource)`
+juge une définition — celle du sort lancé. `idSource` est la carte qui porte le déclencheur : sans lui,
+`Self` se comparait au sort jugé lui-même et « when you cast this spell » partait à chaque sort lancé,
+par quiconque. De même, un seuil écrit en SVar (`Spell.cmcLEX`, X = les blessures) ne se lit qu'avec
+l'`env` de la résolution : `forgeValideObjet()` le reçoit, pas `forgeValideDef()`.
 
 **La meilleure des deux lectures.** `definitionDe()` lit une carte qui porte son script des deux
 façons, et joue celle qui comprend le plus — complète avant partielle avant injouable, puis le
@@ -1435,6 +1767,888 @@ Profondeur bornée à deux : un filtre qui en nourrit un autre au-delà n'est pa
 plus anciens, vus en chemin : `Combo B G | Amount$ 2` ne donnait que `BB` ou `GG`, jamais `BG`
 (`multiensembles()`), et un `Return<1/CARDNAME>` dans un coût de mana faisait refuser la capacité.
 
+**Deux cartes demandées** (lot F59). *Reinforced Ronin* — Haste, retour en main à l'étape de fin,
+Channel depuis la main — était déjà jouée de bout en bout ; des parties scriptées le confirment (la
+capacité de la main est proposée, défausse la carte et pioche ; lancée, elle attaque puis revient). Seule
+*Anzrag, the Quake-Mole* manquait d'un élément : son activation, `Pump | KW$ HIDDEN CARDNAME must be
+blocked if able.`, était jetée sans bruit et la carte restait partielle.
+- **« Doit être bloqué » pour le tour** : le bonus posé par la pompe porte `doitEtreBloque`
+  (`pompeForge()`), et `doitEtreBloque()` (`js/forgeMotsClesD.js`) le lit avec les deux autres sources de
+  l'obligation — la carte et une statique. Le bonus tombe au nettoyage comme tout `fin: 'tour'`, et
+  l'obligation vaut pour chaque combat du tour, la phase de combat de plus que donne Anzrag comprise ;
+- **l'IA** n'activait jamais une pompe hors combat. Une pompe qui impose le blocage vaut maintenant 3 en
+  première principale ou au début du combat, pour une créature dégagée qui peut attaquer.
+
+**Les mêmes deux cartes, lues dans l'oracle** (suite du lot F59). Une fiche sans script Forge — l'archive
+n'est pas téléchargée, ou la carte n'y est pas — passe par le compilateur d'oracle, et *Reinforced Ronin* y
+était **injouable** : la ligne « Channel — {1}{R}, Discard ~ : Draw a card » n'était pas lue, et le mot
+« discard » la faisait classer comme contrepartie. Le script Forge ne suffit donc pas à juger une carte :
+le banc doit essayer les deux lectures (`definitionDe()` garde la mieux comprise).
+- **Channel** : `compileActivee()` ôte l'étiquette et lit le reste comme un coût d'activation ; `discard ~`
+  (`defausseSoi`) est un morceau de coût, et la capacité s'active depuis la main (`zone: 'main'`), comme un
+  cycle. Un `discard ~` sans « Channel » reste une capacité du champ, que `coutAutrePossible()` ne laisse jamais
+  payer ;
+- **Anzrag** : « must be blocked this turn if able » est une pompe sans bonus qui pose `doitEtreBloque`
+  (`op.impose`, lu par `OPS.pompe`), et « after this combat phase, there is an additional combat phase » une
+  opération `phaseSupp` qui partage `ajoutePhase()` avec le `AddPhase` de Forge. Les deux lectures — Forge et
+  oracle — jouent la carte à l'identique ; les 127 cartes de la base livrée gardent la même couverture.
+
+**Mesurer sur ce que les joueurs jouent** (lots F60 et suivants). Jusqu'ici on partait des cartes qu'on nous
+citait. Le banc part maintenant d'EDHREC : les cent premiers commandants de l'année, leurs pages, soit 7 379 cartes
+distinctes, chacune lue avec son script Forge (le dépôt cloné en partie, `forge-gui/res/cardsfolder` et
+`tokenscripts`) et sa couverture comptée, pondérée par le nombre de decks. Au départ, 6 063 cartes complètes, 830
+partielles, 484 injouables, et une longue traîne : 1 194 éléments manquants différents, dont 853 cartes qui n'en
+manquent qu'un. D'où des lots par famille d'éléments, les plus joués d'abord. Le banc rejoue aussi des parties : 500
+parties de decks tirés au hasard parmi les cartes complètes, sans une seule erreur du moteur.
+
+**Lot F60 : Channel, protections, filtres** (`js/forgeProtections.js`, `js/forgeFiltresC.js`).
+- **`ReduceCost$` d'une capacité** (cinquante cartes) : Boseiju, Otawara, Takenuma, Eiganjo, Sokenzan… coûtent
+  {1} de moins par légendaire qu'on contrôle. La capacité garde `reduit` ; `capaciteReduite()`
+  (`js/forgeActivations.js`) la rend avec son coût de mana diminué du générique, et trois sites la lisent — les
+  actions légales depuis la main et depuis le champ, et `activeCapacite()`. Jamais en dessous de zéro, jamais une
+  couleur ; une quantité illisible ne réduit rien ;
+- **protection from everything sur un joueur** (Teferi's Protection, The One Ring, The Stasis Coffin) : un
+  drapeau de joueur, `J.protTout`, qui tient jusqu'au début du prochain tour de celui qui l'a posé. On ne peut
+  plus le cibler (`ciblesLegales()` et `cibleEncoreLegale()` l'écartent), et les dégâts sont prévenus
+  (`degatsApresPrevention()`) ; ce qui ne cible pas l'atteint toujours. Teferi's Reproach la donne à l'adversaire
+  par une statique d'effet ;
+- **`Protection from each color`** : les cinq couleurs de `o.protTemp`, que `ciblable()` lisait déjà (Akroma's
+  Will, Eldritch Immunity) ; **`Hexproof:Black`** : `o.hexTemp`, qui n'arrête que les sources adverses de cette
+  couleur (Veil of Summer, permanents et joueur) ; le nettoyage les défait ;
+- **`CantChangeLife`** : `vieBloquee()` et `vieReduite()` rendent zéro tant qu'une statique la fige (Teferi's
+  Protection, Perch Protection, Flare of Fortitude) ;
+- **filtres** : `hasABasicLandType`, `ManaCost0` / `ManaCost1`, `doesNotShareNameWith …` et `sharesCreatureTypeWith
+  Commander`. Ce dernier se juge sur la partie : `forgeValideDef()` prend `P` en paramètre, que seul le
+  déclencheur « sort lancé » lui donne — Path of Ancestry n'a de scry que si la créature partage un type avec le
+  commandant.
+
+**Lot F61 : Hideaway, les trois terrains d'Urza, Windfall, Myriad Landscape** (`js/forgeHideaway.js`).
+- **Hideaway N** (quinze cartes : Windbrisk Heights, Mosswort Bridge, Spinerock Knoll, Clive's Hideaway…) : un
+  déclencheur d'entrée synthétique dont l'effet, `Hideaway`, regarde le dessus, exile une carte (celle de la
+  source, `ExiledWith`) et met le reste dessous dans un ordre tiré. L'activation du terrain est un script ordinaire :
+  `Play | Defined$ ExiledWith`, sa condition jugée à la résolution (puissance totale, légendaires, attaquants) ;
+- **`Count$UrzaLands.3.1`** : trois si l'on contrôle la Mine, la Centrale et la Tour, un sinon ;
+- **`HighestValidGraveyard,Library,Exile`** (Windfall, Jace's Archivist, Whispering Madness) : les zones se
+  comptent ensemble, joueur par joueur — chacun pioche autant que la plus grosse main défaussée ;
+- **`ShareLandType$`** (Myriad Landscape) : la première terre se choisit librement, la seconde parmi celles du même
+  type de base.
+
+**Lot F62 : des déclencheurs, la radiation, l'Anneau** (`js/forgeDeclencheursD.js`, `js/forgeRadiation.js`,
+`js/forgeAnneau.js`).
+- **`TokenCreated`** (Mirkwood Bats, Rosie Cotton) : l'évènement d'entrée d'un jeton, jugé sur son joueur et son
+  filtre ;
+- **`Drawn | FirstCardInDrawStep$`** (Orcish Bowmasters, Xyris, douze cartes) : `piocheN()` note le rang de la carte
+  dans l'étape (`J.piocheEtape`) ; la première de l'étape de pioche ne déclenche pas, toute autre si. Une pioche du
+  début de partie n'est pas une pioche d'étape ;
+- **« one or more »** (`SacrificedOnce`, `LifeLostAll`, `MilledAll`) : un seul déclenchement par lot d'évènements,
+  par `P._lot` ; `ResolvedLimit$` limite par tour (`P.limitesTour`) ;
+- **meuler** : `deplace()` marque une carte meulée (`opts.meule`), que `Milled` et `MilledAll` reconnaissent ; une
+  carte mise au cimetière d'une autre façon n'est pas « meulée » ;
+- **la radiation** : `Radiation | Num$` donne des marqueurs ; au début de sa première principale, un joueur meule
+  autant de cartes, perd 1 vie et retire un marqueur par carte qui n'est pas un terrain (règle 727). Dix-huit
+  cartes (The Wise Mothman, Nuclear Fallout, Glowing One…) ;
+- **l'Anneau, niveaux 2 à 4** : jusqu'ici seul le premier niveau était joué. Les trois autres sont écrits comme un
+  script de Forge (`NIVEAUX_ANNEAU`), compilés une fois et posés, au passage du niveau, en effet permanent du joueur
+  (piocher puis défausser en attaquant ; le bloqueur sacrifié à la fin du combat ; 3 vie perdus par chaque
+  adversaire sur un dégât de combat). `IsRingBearer` désigne le porteur. `RingTemptsYou` est aussi un déclencheur
+  (Call of the Ring).
+
+**Lot F63 : copies, clones, « activate only if »** (`js/forgeCopies.js`, `js/forgeActivations.js`).
+- **`Clone`** devient une capacité à cible : Thespian's Stage copie un terrain, Shifting Woodland une carte de son
+  cimetière. `NewName$` (Sarkhan, Soul Aflame), `AddTypes$ Legendary` (un supertype, non un sous-type),
+  `SetColor$`, `SetCreatureTypes$` (qui remplacent la couleur et les types de créature, et gardent les sous-types de
+  terrain ou d'artefact) et `GainThisAbility$` (la copie garde la capacité qui vient de s'activer : retrouvée dans la
+  définition par l'identité de son opération). `CopyPermanent` lit les mêmes `SetColor$` et `SetCreatureTypes$`,
+  plus `AtEOTCondition$` (Sauron, the Necromancer : le jeton ne part pas si Sauron porte l'Anneau) ;
+- **`Activation$`** (une quarantaine de cartes : Delirium, Threshold, Metalcraft, Hellbent, la bénédiction) : « activate only
+  if… », jugé par la table de `Condition$`. Une condition qu'on ne connaît pas écarte la capacité, et une capacité de mana
+  soumise à `Activation$` n'est pas jouée du tout — le planificateur de paiement ne sait pas la juger, et la jouer
+  donnerait du mana qu'on n'a pas le droit de produire ;
+- **`sharesCreatureTypeWith` seul** (Coat of Arms, Mana Echoes, Alpha Status, Locket of Yesterdays) : le type partagé
+  avec la source du filtre, c'est-à-dire la créature à laquelle le bonus s'applique.
+
+**La couverture lit désormais les filtres des comptes.** Un `SVar:X:Count$Valid Card.Self+IsRingbearer` n'était
+pas examiné : Sauron, the Necromancer passait pour complet alors que la propriété (`IsRingbearer` — Forge l'écrit
+ainsi) n'était pas jugée, et le jeton partait toujours. `expressionsDe()` relève les propriétés du filtre d'un
+`Count$Valid` et suit `Count$Compare X …` jusqu'à la SVar `X`. Quatorze cartes sont repassées de complètes à
+partielles ou injouables, toutes à raison ; Coat of Arms, Mana Echoes et Alpha Status l'ont aussitôt été de nouveau
+en jouant.
+
+**Lot F64 : les interdictions de combat du tour, l'eminence, Aurelia, Thriving** (`js/forgeEffetsC.js`,
+`js/forgeDeclencheursD.js`). La liste qui reste est dans [doc/couverture-edhrec.md](doc/couverture-edhrec.md).
+- **`KW$ HIDDEN CARDNAME can't block.`** (cent seize scripts) **, `can't attack`, `can't attack or block`, `All
+  creatures able to block CARDNAME do so`** : la pompe pose le drapeau dans le bonus du tour (`CACHES_DU_TOUR`), que
+  `car()` lit pour `nePeutAttaquer` et `nePeutBloquer`, et `bloqueursImposes()` pour l'attirance ;
+- **`Activation$` sur une capacité de mana** (Mox Opal, Metalcraft) : `sourcesMana()` demandait déjà
+  `activationInterdite()` à chaque capacité de mana, et le drapeau `activation` y répond maintenant ; seule la
+  condition inconnue écarte la capacité ;
+- **`Attacks | FirstAttack$`** : chaque attaque porte son rang pour le permanent, ce tour (`o.attaquesTour`) ;
+  Aurelia déclenche une fois, la phase de combat de plus (F59) ne la déclenche pas deux fois.
+  **`CheckDefinedPlayer$ TriggeredDefender.withMostLife`** (Scourge of the Throne) se juge sur le défenseur de l'attaque ;
+- **`TriggerObjectsAttackers$Amount`** (The Ur-Dragon) : le nombre d'attaquants qui répondent au filtre du
+  déclencheur, gardé sur l'évènement à la décision ;
+- **l'eminence** : les statiques `EffectZone$ Battlefield,Command` d'un commandant agissent depuis sa zone
+  (`statiquesEnJeu()`), pour les réductions et hausses de coût ;
+- **`Exclude$`** de `ChooseColor` (les dix terrains Thriving) ; **`Proliferate | Amount$`** et le déclencheur
+  `Proliferate` (Ezuri).
+
+**Lot F65 : permissions de jeu et coûts alternatifs** (`js/forgeCoutsC.js`). Seize cartes de plus :
+- **`MayPlayAltManaCost$ PayLife<ConvertedManaCost>`** (Bolas's Citadel, Valgavoth, Nashi, Gwenom, Inside Information) :
+  `coutPermis()` rend un coût de mana vide et `autrePermis()` y ajoute la vie égale à la valeur de mana ; `$ 0`
+  rend le sort gratuit. Les autres valeurs (`PayEnergy`, `Waterbend`, un mana précis) restent refusées ;
+- **`OnlyFirstSpell$`** (Conduit of Ruin, Serah Farron) : la réduction ne vaut que si aucun sort de même genre n'a
+  été lancé ce tour ;
+- **`AlternativeCost` accordé par un permanent** (Fist of Suns, Rooftop Storm, Leyline of Mutation) : une variante
+  `alt1xx` de plus par statique qui convient (`variantesEtendues()`), avec `CheckSecondSVar$` (Submerge, Mogg
+  Salvage : deux conditions) ;
+- **`ReduceCost` / `RaiseCost` des capacités** (Silver-Fur Master, Fluctuator, Blossoming Tortoise, Tithe Taker,
+  Power Artifact) : `capaciteReduite()` ajoute ce que disent les statiques du coût de mana de l'activation, avec
+  `MinMana$` ; le cycle et le ninjutsu se reconnaissent à leur capacité ;
+- **flash** : les capacités de loyauté de Teferi, Master of Time et de The Wandering Emperor s'activent quand on
+  pourrait lancer un éphémère (`loyauteEclair()`) ; `Spell.IsTargeting Valid …` (Timely Ward, Flash Photography)
+  donne le flash dès qu'une cible de ce genre existe, **sans vérifier que la cible choisie en est une** —
+  simplification annoncée. `flashAccorde()` ne prend plus une statique de loyauté pour un flash de sort.
+
+**Lot F66 : des paramètres d'écoute** (`js/forgeDeclencheursE.js`). Vingt-cinq cartes de plus :
+- **`ResolvedLimit$`** : déjà réécrit en limite d'activation pour tout déclencheur (F52) ; il ne restait qu'à le dire
+  connu des modes « once » qui le portent ;
+- **`FirstCombat$`** (Genji Glove, Hexplate Wallbreaker, Karlach) : la première phase de combat du tour ; la phase de
+  plus que donnent ces cartes n'en redéclenche donc pas une troisième ;
+- **`Threshold$`, `Metalcraft$`, `Blessing$`, `Hellbent$`** écrits comme paramètres du déclencheur (Kiora, Twilight
+  Prophet, Inventors' Fair) : `conditionForge()` les juge comme la condition de même nom. **`FirstUpkeep$`** (Paradox
+  Haze) : le rang de l'étape d'entretien dans le tour (`P.entretiensTour`), et l'étape qu'il sous-entend ;
+- **`ValidSAonCard$`** d'un sort lancé : le sort lui-même répond à un filtre (« same name as a card in their
+  graveyard », Dragonlord Kolaghan) ou a coûté moins de mana que sa valeur (`Spell.ManaSpent LTX`, Ancient
+  Cellarspawn) ;
+- **`ExcludedOrigins$`**, **`Phase$ BeginCombat->EndCombat`** d'un `ChangesZone` (The Lost and the Damned, The Blue
+  Spirit) ; **`ValidPlayer$`** de `Discarded` et de `LandPlayed` (Sangromancer, Shanid) ;
+- **Panharmonicon** : `ValidActivator$` et `ValidPlayer$` (Veyran, Dr. Beverly Crusher) ; **`ImmediateTrigger |
+  RememberSVarAmount$`** (Ancient Brass Dragon : « roll a d20. When you do… X ») garde le résultat du dé pour le
+  déclencheur réflexe. Restent : le doublement d'un déclencheur de sort sur la pile (`ValidZone$ Stack`).
+
+**Lot F67 : choisir, défausser, répéter, sacrifier** (`js/forgeChoixC.js`). Trente et une cartes de plus :
+- **`ChooseType | ValidTypes$`** (Eclipsed Realms, Cloud Key, Gollum) : le type se choisit dans la liste. `ChosenType`
+  juge aussi un type de carte (« spells of the chosen type »), et `forgeValideDef()` reçoit la source du filtre pour
+  que la réduction de coût d'un Cloud Key lise son propre choix ;
+- **`Discard | UnlessType$`** (Thirst for Knowledge, Bandit's Talent) : si la main a une carte de ce type, on demande
+  si l'on défausse celle-là au lieu de N ; **`Optional$`** se pose à chaque joueur désigné (Snort : « each player may
+  discard their hand »), et **`RememberDiscardingPlayers$`** retient ceux qui l'ont fait, pour que `Draw` et
+  `DamageAll` ne visent qu'eux ;
+- **`RepeatEach | DefinedCards$`** (Curse of the Swine, Terastodon, Rampage of the Clans) : la boucle porte sur les
+  objets désignés ; **`ChooseOrder$`** : le joueur les range un à un, dans l'ordre qu'il veut (Sylvan Library,
+  Aetherspouts) ; **`StartingWith$`** : on boucle sur les joueurs à partir de celui qu'on dit ;
+- **`ChooseCard` à plusieurs joueurs** : chacun choisit à son tour, en commençant par `StartingWith$` (The Horus
+  Heresy, Druid of Purification) ; **`WithTotalPower$`** (Slaughter the Strong) : autant de créatures qu'on veut, de
+  force totale bornée — la réponse par défaut garde les plus fortes qui tiennent ;
+- **`ChoosePlayer | Random$`**, **`GenericChoice | FallbackAbility$`** (Torment of Hailfire : si aucune offre ne se
+  paie, on perd la vie), **`Sacrifice | StrictAmount$`** (tout ou rien : Scorched Ruins), `ChangeNum$` (Glacial
+  Chasm) et `ConditionNotPresent$` (Uro, Kroxa : « sacrifice it unless it escaped »), `DestroyAll | Zone$`.
+Restent : les modes qu'on annonce ou tire au hasard (`Charm | Announce$`, `Random$`), `SetState | Choices$`, le vote.
+
+**Lot F68 : des quantités de plus** (`js/forgeExprC.js`). Trente-cinq cartes de plus, toutes par `exprEtendue()`,
+`caracForge()` et `agregeForge()` :
+- **sur le sort lui-même**, en forme `a.b` (« `a` si c'est vrai, `b` sinon ») : `Count$wasCastFromExile` (la zone
+  d'où il a été lancé), `Count$AltCost` (une variante `alt…`), `Count$IfCastInOwnMainPhase` (`jeuActions.js` garde
+  quand : `lanceeEn`), `Count$Metalcraft` ;
+- **le tour et les joueurs** : `Count$TotalOppPoisonCounters`, `Count$CreaturesAttackedThisTurn <filtre>` (le rang
+  d'attaque posé par F64, `o.attaquesTour`), `Count$Landfall`, `Count$YourCountersRAD` ;
+- **des ensembles** : `Count$MostCardName <filtre>` (le plus de cartes de même nom : Mechanized Production),
+  `Count$Valid … $CardCounters.P1P1` (Toph : les marqueurs d'un genre sur des terres), et les agrégats
+  `$CardNumColors`, `$CardSumPT`, `$CardTypesPermanent`, `$PlaneswalkerType` ;
+- **des objets désignés** : `Sacrificed$Valid` (combien de ce qu'on vient de sacrifier répond au filtre),
+  `ExiledWith$Amount` et `$CardManaCost`, `ChosenCard$CardManaCost`, `Equipped$CardPower`, `TriggeredSource$…`,
+  `TriggeredAttacker$Valid`, `TriggeredActivator$SpellsCastThisTurn`, `TriggerCount$ScryNum`,
+  `TriggerObjectsAttackers$CardPower` (la liste des attaquants qui répondent au filtre du déclencheur, gardée sur
+  l'évènement à la décision).
+Restent : les coûts optionnels payés (`OptionalGenericCostPaid`), le foretell, les activations du tour
+(`ThisTurnActivated`), les listes de cartes d'un déplacement groupé (`TriggerObjectsCards`).
+
+**Lot F69 : chercher, creuser, déplacer** (`js/forgeZonesC.js`). Vingt et une cartes de plus :
+- **`DigUntil | Tapped$`** (The Ring Goes South, Clifftop Lookout) : la carte trouvée entre engagée ; **`GainControl$`**
+  (Sméagol, Atla Palani) : sous le contrôle de celui qui creuse ; **`Dig | Attacking$`** (Owlbear Cub, Winota) :
+  elle entre attaquante ; `SkipReorder$` est connu, le moteur ne demandant jamais l'ordre du reste ;
+- **`ChangeZone | WithTotalCMC$`** (Protean Hulk, Lively Dirge) : autant de cartes qu'on veut, de valeur de mana
+  totale bornée — la réponse par défaut prend les plus chères qui tiennent ; **`RememberSearcher$`** (Tempt with
+  Discovery) retient celui qui cherche ;
+- **`Manifest | DefinedPlayer$`** (Reality Shift) : le joueur désigné manifeste le dessus de sa bibliothèque ;
+- **`ConditionNotPresent$`** passe dans les paramètres communs : tout effet peut le porter (`conditionForge()`, F67).
+`ChangeZoneAll | AtEOT$` ne se lit que pour `Sacrifice` et `Exile` : « exile at your next upkeep » (Rally the
+Ancestors) reste refusé, plutôt que lu comme un sacrifice.
+
+**Un défaut ancien trouvé par le banc.** Le plafond d'un choix de cibles (`TargetMax$ OneEach`, The Horus Heresy) se
+calculait sans la face du script : `Cannot read properties of undefined (reading 'svars')`, deux parties sur cinq
+cents. Le descripteur de cible garde maintenant sa face (`maxFace`).
+
+**Lot F70 : les autres filtres** (`js/forgeFiltresD.js`). Quarante et une cartes de plus :
+- **ce qu'un effet a choisi, retenu ou visé** : `nonChosenCard` (Mount Doom, Planetary Annihilation : « destroy the
+  creatures not chosen »), `TargetedPlayerOwn` et `RememberedPlayerOwn` (Search Warrant, Singularity Rupture),
+  `ExiledWithEffectSource`, et la **tête `TargetedCard`** (Maelstrom Pulse, Legions to Ashes : la carte visée
+  elle-même — `Self` y désigne cette carte, non la source du sort) ;
+- **la carte** : `withToxic`, `withFlashback`, `cmcEven`, `equalPT`, `hasManaAbility`, `hasAbility
+  Activated.hasTapCost`, `basePowerEQ0` et `baseToughness…`, `totalPT_LE5` (Cut Down), `powerNOTbasePower`,
+  `greatestCMC_Artifact`, `sharesPermanentTypeWith`, `TopGraveyardCreature` (Shallow Grave : la dernière créature du
+  cimetière), `EnchantedBy Aura.YouCtrl`, `bargained`, et le sous-type `Urza's` (une apostrophe dans un sous-type) ;
+- **le plateau** : `ControllerControlsMoreLand`, et `Player.withMoreLandsThanYou` par le crochet
+  `proprieteJoueurEtendue()` que `forgeValideJoueur()` appelle pour ce qu'il ne connaît pas.
+Restent : le décomposé (`withDecayed`), les enquêtes résolues (`IsSolved`), `EACH Forest & Plains`.
+
+**Lot F71 : les filtres du tour** (`js/forgeFiltresD.js`). Vingt-six cartes de plus, toutes sur ce que le moteur note
+déjà ou note désormais :
+- **d'où une carte est entrée** : `ThisTurnEnteredFrom_Graveyard`, `_Battlefield`, `_Library` (Celes, Samwise, Captain
+  N'ghathrod), jugés sur `P.entresTour` ; **`milledThisTurn`** (The Master, Transcendent) : `deplace()` marque la carte
+  meulée (`o.meuleTour`) ;
+- **comment un sort a été lancé** : `wasCastFromTheirHand` (Ghostly Pilferer, Drannith Magistrate : le sort venait de la
+  main de qui le lance), `CastSa Spell.MayPlaySource`, `Spell.ManaFromTreasure`, `Spell.ManaSpent EQ0` ;
+- **le combat** : `attackingYou` (le défenseur est vous, ou un planeswalker qui vous appartient), `attackedThisCombat`,
+  `dealtCombatDamageThisTurn You` (l'historique du tour garde qui a blessé quel joueur au combat) ;
+- **le déclencheur** : `TriggeredAttacker`, `TriggeredNewCard`, et la tête de joueur `OppNonTriggeredTarget` (Parapet
+  Thrasher : « each other opponent » — ni vous, ni le joueur que le déclencheur vise).
+Restent : `TriggeredCards` (un lot de cartes), `hadToAttackThisCombat`, `blockedBySourceLKI`, les dégâts cumulés
+d'une source (`wasDealtDamageThisTurnBySource GE10`).
+
+**Lot F72 : des quantités sur les joueurs** (`js/forgeExprD.js`). Cinquante-sept cartes de plus. `PlayerCount<qui>$<quoi>`
+compte ou somme une propriété sur un groupe de joueurs :
+- **le groupe** : tous, les adversaires, les joueurs retenus (`Remembered`), leurs propriétaires, ceux que désigne
+  `Defined<…>` (`Registered` : tous), le contrôleur seul (`PropertyYou`) ;
+- **la quantité** : `HighestLifeLostThisTurn` (Y'shtola, Bloodchief Ascension, Knight of the Ebon Legion),
+  `LifeLostThisTurn`, `LifeTotal`, `CardsIn…`, `CardsDrawn`, `Counters.Poison`, `RingTemptedYou`, `LandsPlayed`,
+  `SacrificedThisTurn` — lues chez un joueur par `quantiteJoueur()`, que ce fichier étend ;
+- **`HasProperty<propriété> [GE1]`** : combien de joueurs l'ont (`LostLifeThisTurn`, `isMonarch`, `controlsCreature`,
+  `withMoreCreaturesThanYou`, `wasDealtCombatDamageThisTurnBy Zombie GE1`…), et **`ConditionGE2 CardsDrawn`** :
+  combien en ont au moins deux (Smuggler's Share) ;
+- **un joueur désigné** : `TargetedController$…`, `TriggeredDefendingPlayer$…`, `TriggeredTarget$…` ;
+- **le tour** : `Count$LifeYouLostThisTurn`, `Count$MaxOppDamageThisTurn` (Spinerock Knoll),
+  `Count$NonCombatDamageThisTurn` — l'historique du tour garde les dégâts reçus par joueur et ceux qu'un
+  contrôleur a infligés hors combat — `Count$YourStartingLife` (`J.vieDepart`), `DungeonsCompleted$Amount`.
+Restent : la vie perdue au tour précédent (`LifeLostLastTurn`), `HighestValid` / `LowestValid` sur les joueurs, les
+dégâts reçus « la dernière fois », `lifeGTX`.
+
+**Lot F73 : les désignations** (`js/forgeDefiniC.js`). Vingt-huit cartes de plus, par `definisEtendus()` :
+- **le combat** : `TriggeredDefender.Opponent` et `TriggeredAttackedTarget` (Hellrider, Myr Battlesphere, Raid
+  Bombardment : seul le défenseur qui est un adversaire compte) ;
+- **ce qu'on vient de sacrifier** : `Sacrificed`, `SacrificedCards` (les instantanés de `ctx.sacrifies`) ;
+- **`Spawner>TriggeredTarget`** (Dokuchi Silencer, Biting-Palm Ninja) : le déclencheur réflexe garde l'évènement de son
+  parent, le préfixe ne change donc rien à ce qu'il désigne ;
+- **des joueurs choisis par propriétés** : `Player.EnchantedBy` (Fraying Sanity), `Opponent.IsCorrupted` (au moins trois
+  marqueurs de poison), `Player.lifeEQ13`, `Player.controlsCreature.powerGE4_GE1` (au moins une créature de cette
+  force), `controlsCreature.attacking` — des propriétés de joueur que `proprieteJoueurEtendue()` apprend ;
+- `ValidLibrary`, `ValidStack`, `ExiledWithSource`, `NextPlayerToYourRight`, un filtre d'objet écrit seul (`Creature.YouCtrl`).
+Restent : `Convoked`, `TriggeredCards` et les listes d'un déplacement groupé (`ExiledCards`, `DiscardedCards`), `.Chosen,You`
+(une liste de joueurs à la place d'un seul), `Caster`.
+
+**Lot F74 : des statiques refusées** (`js/forgeStatiquesC.js`). Treize cartes de plus ; ici la couverture ne dit pas ce qui
+manquait — `construction:Continuous` cache n'importe quelle propriété —, il a fallu lire la ligne qui échouait pour chaque
+carte :
+- **`K:Hexproof:<filtre>`** (Breaker of Creation : de chaque couleur ; General Ferrous Rokiric : des monocolores ; Elenda :
+  des éphémères) : `def.params.hexproofDe`, que `ciblable()` juge contre la source adverse ;
+- **`ValidAfterStack$ Spell.cmcGE4`** (Glarb, Thundermane Dragon, Nahiri) : on joue d'en haut de la bibliothèque, mais les
+  sorts seulement s'ils répondent au filtre — les terrains passent toujours ;
+- **`Mode$ CantDraw`** (Narset, Parter of Veils : « your opponents can't draw more than one card each turn » ; Mornsong
+  Aria) : `piocheInterdite()`, que `piocheN()` demande avant chaque carte, compte les cartes déjà piochées ce tour ;
+- **`MayPlay` avec `EffectZone$ Exile,Graveyard`** (Squee, the Immortal).
+Ce qui reste dans ce lot, et pourquoi : l'équipement payé en vie (`Equip:2 PayLife<2>`), les gardes qui coûtent des
+marqueurs de saignée (`Ward:Blight<2>`), les attaques interdites sur un joueur déjà attaqué (Bloodthirster), les
+déclencheurs accordés à tout un camp (`AddTrigger`, Tyvar, Danny Pink), les effets dont les statiques portent leurs
+propres déclencheurs (`Effect | Triggers$`, Osteomancer Adept).
+
+**Lot F75 : les mots-clés, IV** (`js/forgeMotsClesG.js`). Vingt-sept cartes de plus :
+- **posés pour le tour** : `KW$ Fear`, `Intimidate`, `Skulk` (Shizo, Aphotic Wisps), « power and toughness are
+  switched » (Twisted Image, Inversion Behemoth, Myr Quadropod), `Prevent all damage that would be dealt by CARDNAME`
+  — des drapeaux du bonus (`CACHES_DU_TOUR`) que `peutBloquer()`, `car()` (l'échange se fait après tous les bonus) et
+  `degatsApresPrevention()` lisent ;
+- **imprimés** : « prevent all combat damage that would be dealt to [and dealt by] CARDNAME » (Guard Gomazoa, Fog Bank),
+  « can't attack or block » (Grakk), **Training** (un déclencheur synthétique, « greater power » jugé par `powerGTX`),
+  **Undaunted** (`coutsForge()` : un de moins par adversaire), **Gravestorm** (une copie par permanent mis au cimetière
+  ce tour) ;
+- **sans effet en jeu** : Companion (la simulation n'a pas de réserve), `DeckLimit`, « a deck can have any number of
+  cards named… », « can be your commander » : des règles de construction, acceptées pour qu'elles ne fassent pas
+  passer une carte pour partielle.
+Restent : Suspend accordé, Read ahead, Champion, les mots-clés d'un autre jeu (Firebending, Beam me up), Mutate.
+
+**Lot F76 : le mana** (`js/forgeManaC.js`). Quatre cartes de plus, et deux qui n'étaient complètes qu'en apparence :
+- **`LoseMana | ReplaceWith$ ConvertMana`** (Kruphix, Horizon Stone, Omnath) : une forme de remplacement `manaIncolore` ;
+  `videReserves()` garde alors tout le mana du joueur, devenu incolore, au lieu de le perdre ;
+- **`AddsCounters$ Card.Creature_P1P1_1`** (Biophagus) : le mana porte, comme les mots-clés de Carnelian Orb, des
+  marqueurs que le sort payé reçoit en entrant (`o.marqPortes`, appliqués par `js/jeuPile.js`) ; une quantité en SVar
+  (Opal Palace) reste refusée ;
+- **une capacité de mana qui défausse** (Lion's Eye Diamond, Diamond Lion : « discard your hand ») était lue mais ne
+  pouvait jamais payer : le planificateur de `sourcesMana()` écarte tout coût de défausse. Elle est désormais refusée
+  à la construction, et la carte passe de complète à partielle — la couverture était fausse.
+Restent : les coûts à X ou en marqueurs (Hazel of the Rootbloom, Crucible of the Spirit Dragon, Wall of Roots), le mana
+d'un permanent sacrifié (Squandered Resources), le mana réservé au combat (Avatar Roku).
+
+**Lot F77 : marqueurs et dés** (`js/forgeMarqueursC.js`). Treize cartes de plus :
+- **`Amass | RememberAmass$`** (Foray of Orcs, Grishnákh, Widespread Brutality) : l'armée qui reçoit les marqueurs se retient,
+  pour le déclencheur réflexe « deals X damage, where X is the amassed Army's power » ;
+- **`Connive | ConniveNum$`** (Spymaster's Vault, Raffine), **`Explore | Num$`** (Jadelight Spelunker, Over the Edge) :
+  N fois ;
+- **`PutCounter | CounterNumPerDefined$`** (Canopy Gargantuan, Sovereign Okinec Ahau) : le même nombre sur chaque objet
+  désigné ; **`UpTo$`** : de zéro à N, au choix ;
+- **`RollDice | EvenOddResults$`** (Clown Car) : chaque dé se lit à part ; `EvenResults` et `OddResults` valent combien
+  sont pairs et impairs, pour les sous-capacités qui les lisent.
+Restent : les marqueurs de mot-clé (`CounterTypes$ Flying,Deathtouch`, Qarsi Revenant), `MoveCounter | ValidDefined$`, les
+dés qu'on garde (`IgnoreLower$`, `DifferentResults$`), le résultat naturel (`Natural$`), le remplacement d'un marqueur
+posé à un joueur (Winding Constrictor).
+
+**Lot F78 : animer, et un nombre retenu** (`js/forgeEffetsD.js`, `js/forgeEffetsJ.js`). Neuf cartes de plus :
+- **`Animate | AddAllCreatureTypes$`**, `AnimateAll` (Mutavault, Mirror Entity, Glamer Gifter, Oko, Shields of Velis Vel) :
+  l'animation porte `changelin: true`, que la couche propre à l'objet (`car()`) lit déjà — un changelin, le temps de
+  l'animation ;
+- **`Effect | SetChosenNumber$ X`** (Will, Scion of Peace ; Mutated Cultist ; Nahiri's Lithoforming) : l'effet retient un
+  nombre que `Count$ChosenNumber` lira plus tard.
+Restent : les remplacements et SVars qu'une animation accorde (`Replacements$`, `sVars$` : The Book of Exalted Deeds,
+Vorpal Sword), `CantHaveKeyword$`, et les effets qui posent un remplacement d'entrée avec marqueurs (Communal Brewing,
+Torgal : leur chaîne `Effect | ReplacementEffects$ … ExileOnMoved$ Stack` n'est pas encore lue).
+
+**Lot F79 : batailles, classes, chapitres, mots-clés de lancement** (`js/forgeBatailles.js`, et des retouches). Dix-huit
+cartes de plus :
+- **Les batailles** (Invasion of Ikoria, Tarkir, Theros, Fiora…). Une carte à deux faces dont l'avant porte `Defense:N`
+  n'était jamais « tenue » : la détection des faces transformables ne lisait que `Transformed$ True` dans un texte brut,
+  jamais la forme des tables lues (`"Transformed":"True"`) — les deux se reconnaissent maintenant, et `Defense` suffit.
+  La bataille entre avec N marqueurs défense et un protecteur — l'adversaire qui suit son contrôleur dans l'ordre du tour,
+  sans choix ; son contrôleur l'attaque comme un planeswalker (`defenseurDe()` rend le protecteur, qui bloque), les
+  dégâts ôtent de la défense, et à zéro elle part en exil, d'où sa face arrière se lance sans payer
+  (`lanceEffet.dos`). Simplification : pas de détour par le cimetière, pas de choix du protecteur.
+- **`Devour:N:Type`** (Famished Worldsire) et **`Firebending:X`** — X est la force de la créature ou le nombre de
+  créatures contrôlées. Les marqueurs d'expérience ne se comptent pas.
+- **Les classes** dont un déclencheur porte déjà son `IsPresent` (Hunter's Talent) : le niveau se garde à part
+  (`ClassLevelAtLeast`, jugé par `conditionForge()`). `MustBlock | BlockAllDefined$` (Fighter Class).
+- **`Animate`/`AnimateAll` jusqu'au prochain tour** ou tant que l'hôte reste (Song of Freyalise), qui permettent à un
+  chapitre de saga de les poser.
+- **L'entretien cumulatif en effet** : « un adversaire gagne N vie » (Wall of Shards) ou « ajoutez {R} » (Braid of
+  Fire) — le mana ajouté se dépense pendant l'entretien.
+- **`Charm` à minimum calculé** (Inscription of Abundance : « tout nombre si kické ») ; `PumpAll | PumpZone$ Graveyard |
+  KW$ Flashback` (Will of the Jeskai) ; `Count$Kicked` se lit dès le choix des modes.
+- **Commander ninjutsu** (Yuriko, the Tiger's Shadow) : la capacité s'active depuis la zone de commandement.
+Restent : les coûts de flashback, de squad, de replicate et d'escalate qui ne sont pas du mana (engager des créatures,
+exiler des cartes du cimetière), `Mobilize:X`, `Reinforce:X`, le deuxième coût de `Kicker`, les chapitres qui posent un
+effet à retardement ou animent « pour chaque adversaire », Monk Class (une carte exilée qui se lance sous condition).
+
+**Lot F80 : déclencheurs et effets refusés** (`js/forgeEntreesB.js`, `js/forgeEffetsK.js`, et des retouches). Dix-neuf
+cartes de plus :
+- **« Ce sort entre avec des marqueurs de plus »** (Torgal, Communal Brewing, Summon: Fenrir, Intrepid Paleontologist) et
+  « … entre engagé » (Edgar) : un déclencheur de lancement pose un `Effect` qui retient le sort et porte un remplacement
+  `Moved | ValidCard$ Card.IsRemembered`. L'effet disparaît quand le sort quitte la pile (`ExileOnMoved$ Stack`), donc
+  `metEnJeu()` relève ce qui l'attend *avant* de déplacer la carte (`entreAvecPrevu()`). Le nombre retenu
+  (`SetChosenNumber`) se range avec la carte hôte : deux sorts lancés de suite se partagent le dernier.
+- **Jouer la carte qu'on vient de meuler ou d'exiler** (Ark of Hunger, Tablet of Discovery, Court of Locthwain) : un
+  `Effect` à statique `MayPlay` tenue par la zone de commandement (`EffectZone$ Command | Affected$ Card.IsRemembered`).
+  `ExileOnMoved$` et `ForgetOnMoved$` prennent une liste de zones ; `Duration$ UntilEndOfTurn` est connue.
+- **`CheckDefinedPlayer$ Opponent.isMonarch` / `You.withMostLife`** (Queen Marchesa, Preacher of the Schism) ;
+  **`Spell.ManaSpent GTX`**, X lu sur la source (Liberator) ; **`ProtectionAll | Gains$ TargetedCardColor`** (Éowyn) :
+  les couleurs de la carte que l'effet vient d'exiler, lues sur son instantané ; **`Goad | Duration$ Permanent`**
+  (Nettling Nuisance) ; **`Animate | AtEOT$ YourExile`** (Puppeteer Clique, lu comme le prochain `Exile` : la fin
+  d'étape qui vient, pas forcément la vôtre).
+- **Mettre en jeu depuis la zone de commandement** (Derevi) : `ActivationZone$ Command`, avec la même route que le
+  ninjutsu du commandant.
+Restent : les effets qui animent « pour chaque adversaire » ou boucle à chaque joueur (`RepeatEach`, Mardu Siegebreaker,
+Delina), `RemoveCounter` sur « n'importe quels permanents » (Eventide's Shadow), les dés à sous-capacités par résultat
+(Comet), `Manifest` (Orochi Soul-Reaver), les effets « ne se dégagent pas » à durée (Kill Switch, Bontu's Last Reckoning),
+les chapitres et classes à effet retardé.
+
+**Correctif : cibler un joueur pour toucher ses créatures** (`objetsForge()`, `js/forgeDefini.js`). Un effet qui
+porte un `ValidTgts$ Player` et un `Defined$ Valid Creature.ControlledBy TargetedPlayer` — Geode Rager : « goad each
+creature target player controls » — ne touchait rien : avec un emplacement de cible, `objetsForge()` ne lisait que
+les cibles, des joueurs, qu'il écarte comme non-objets, et ne regardait jamais `Defined$`. Les créatures de
+l'adversaire choisi n'étaient donc jamais incitées. Quand toutes les cibles sont des joueurs et que `Defined$`
+désigne autre chose que le joueur lui-même, ce sont maintenant les objets désignés qui sont touchés — pour tous les
+effets qui s'écrivent ainsi, non pour le seul goad.
+
+**Correctif : l'incitation s'impose aussi à qui a répondu** (`defenseurIncite()`, `js/jeuCombat.js`). Une créature
+incitée attaque un autre joueur que celui qui l'incite, si elle le peut. `declareAttaquants()` n'appliquait
+cette règle qu'à la créature que le moteur *forçait* d'attaquer parce que son contrôleur l'avait oubliée ; une
+créature que l'adversaire déclarait lui-même passait telle quelle, contre l'inciteur — Geode Rager incitait
+bien, et rien n'en tenait compte. La réponse est maintenant corrigée (et le journal le dit) : seuls les
+joueurs autres que l'inciteur comptent — un planeswalker n'est pas « un joueur » —, et sans autre joueur à
+attaquer, l'attaque reste sur l'inciteur. Une incitation expirée (au tour de qui l'a posée) ne contraint plus.
+
+**Correctif : la propriété `greatestPower`** (`js/forgeFiltresD.js`). Selvala, Heart of the Wilds pose sa condition
+en deux SVars : `Z = TriggeredCard$Valid Card.greatestPower`, `Y = Count$Valid Card.greatestPower`, comparées par
+`EQY`. Le moteur ne connaissait pas la propriété ; or une propriété qu'il ne sait pas juger ne laisse rien passer,
+donc Z et Y valaient 0, `0 = 0` était vrai, et la question « le faire ? » sortait à chaque créature entrée. La
+propriété suit Forge : une créature l'a si aucune créature du champ, de qui que ce soit, n'a une force strictement
+plus grande — à égalité, toutes l'ont, `Y` compte les ex æquo et `EQY` n'est vrai que pour l'unique plus forte.
+Ce n'est pas le contrôleur de Selvala qui décide mais celui de la créature entrée (`OptionalDecider$
+TriggeredCardController`) : le moteur le faisait déjà, et la question ne va qu'à lui.
+
+**Lot F81 : copier et devenir** (`js/forgeCopiesB.js`). Onze cartes de plus. Ce que l'effet de copie ajoute à la copie :
+- `AddColors$` (Ratadrabik of Urborg, The Jolly Balloon Man) ; `RemoveCardTypes$ True` : la copie ne garde que les
+  types ajoutés (Espers to Magicite) ;
+- `PumpKeywords$` avec `PumpDuration$ EOT` : le mot-clé est un bonus du tour (`mods`), il n'entre pas dans la
+  définition de la copie (Ashling, the Limitless, God-Pharaoh's Gift) ;
+- `Clone | IntoPlayTapped$ True` (Vesuva) ; `AddSVars$` (Kimahri, Court of Vantress, Lazav, Irma) n'ajoute rien :
+  la capacité copiée emporte déjà ses SVars ; `CopySpellAbility | UnlessAI$` est un indice pour l'IA de Forge
+  (Chain of Vapor).
+Restent : la copie d'un **sort de permanent** (Storm of Saruman, Double Major : elle devient un jeton sur la pile, que
+le moteur ne sait pas poser sans le lancer), les copies **d'une carte nommée** (`DefinedName$` : le moteur ne
+cherche pas une carte par son nom hors du deck), les statiques ajoutées à une copie (`AddStaticAbilities$`), les
+échanges de contrôle conditionnels (Gilded Drake).
+
+**Lot F82 : des effets et des conditions de plus** (`js/forgeEffetsL.js`). Quinze cartes de plus :
+- **`EndTurn`** (Sundial of the Infinite, Day's Undoing) : la pile s'exile, `P.finTour` arrête les étapes, et
+  `suiteDuTour()` joue alors le nettoyage — sans lui les blessures auraient survécu au tour. **`AddTurn | SkipUntap$`**
+  (Savor the Moment) : le tour en plus saute le dégagement, mais ses permanents deviennent « prêts ».
+- **`DealDamage | ExcessDamage$ TargetedController`** (Ravenous Tyrannosaurus) : la créature ne reçoit que de quoi
+  mourir, le reste va à son contrôleur ; `ExcessSVarCondition$` (Goblin Negotiation, Hell to Pay).
+- **`Token | TokenBlocking$`** (Brimaz) : le jeton entre en bloquant l'attaquant ; **`Unattach`** (Akiri) ;
+  **`R:GainLife | Prevent$ True`** (Sulfuric Vortex).
+- **Les restrictions de moment**, qu'un sort portait sans qu'on les tienne : `OpponentTurn$` (Delirium),
+  `ActivationFirstCombat$` et `ActivationPhases$` (Berserk) valent maintenant pour le sort comme pour la capacité
+  (`restrictionsSort`, `restr`). Elles sont inscrites par effet, non comme paramètres communs : un déclencheur qui
+  porte `OpponentTurn$` doit la lire lui-même, comme `SpellCast` le fait.
+- **`ActivationGameTypes$`** (War Room) : la capacité ne s'active que dans une partie à commandants — un joueur qui en
+  a ; **`ConditionOpponentTurn$`** (Fevered Visions) ; **`ProtectionAll | ValidPlayers$ You`** (Seht's Tiger) : à l'abri
+  de la couleur contre les cibles et les dégâts ; **`Goad | RememberGoaded$`** (Havoc Eater).
+Restent : prendre le contrôle d'un joueur (`ControlPlayer`, Mindslaver, Sorin Markov), les attractions (`OpenAttraction`),
+`Recruit`, `ExchangeTextBox` (Deadpool), `ExchangeLife`, les paramètres de pioche `NonBasicSpell` et `Forecast`, et
+une dizaine de paramètres isolés (`Token.Boast`, `Tap.Tapper`, `Counter.ValidCause`, `Surveil.RememberMoved`…).
+
+**Lot F83 : des statiques, des paliers et quatre mécaniques** (`js/forgeStatiquesD.js`, `js/forgeEffetsM.js`). Le banc
+est reconstruit sur les cent premiers commandants d'EDHREC du 24 novembre (7 336 cartes avec leur script, dépôt Forge au
+commit `3e1fa4ed`) : 6 552 complètes au départ, 6 603 après ce lot. Cinquante et une cartes de plus :
+- **`Station$ N`** (vingt-quatre vaisseaux : Exploration Broodship, Evendo, Void Altar…) : la statique de palier n'agit
+  qu'avec N marqueurs charge ou plus sur sa source — `conditionForge()` le lit comme `IsPresent`. Le mot-clé et la pose
+  des marqueurs existaient (`js/forgePaliers.js`) ; sans le seuil, les vaisseaux restaient des artefacts inertes ;
+- **`ActivateAbilityAsIfHaste`** (Thousand-Year Elixir, Tyvar) : `peutEngagerSoi()` laisse une créature qui vient d'arriver
+  payer un coût {T}. Elle ne vaut ni pour l'attaque, que `peutAttaquer()` juge à part, ni au delà des capacités ;
+- **`IgnoreLegendRule`** (Mirror Box, Cadric, Hall of Echoes) : l'action d'état des légendes saute les permanents désignés ;
+- **`CantSacrifice`** et **`CantPayLife`** (Angel of Jubilation, Quark, Hithlain Rope) : `sacrificeInterdit()` et
+  `payerVieInterdit()` sont lus par `coutAutrePossible()`, par le choix du sacrifice (`paieAutre()`) et par les sources
+  de mana ; `sacrifie()` refuse aussi les effets, sauf pour une statique « `ForCost$ True` ». Une cause précise
+  (« les sorts de vos adversaires », Tamiyo) n'est pas lue : la statique ne retient alors rien — jamais plus de garde que
+  la carte n'en donne ;
+- **`AttackRestrict`** (Crawlspace, The Eternal Wanderer, Mirri) et **`BlockRestrict`** (Silent Arbiter) : au plus N
+  attaquants par défenseur, N bloqueurs par combat ou par défenseur. Les premiers déclarés restent
+  (`limiteAttaquants()`, `blocageRestreint()`) ;
+- **`Blight | Num$`** (High Perfect Morcant, Shadow Urchin) : l'effet dont le coût `Blight<N>` était déjà la moitié ;
+- **`K:Exploit`** et **`Exploited`** (Sidisi, Colonel Autumn…) : à l'entrée, sacrifier une créature, si l'on veut ;
+  l'évènement `exploite` garde l'instantané du sacrifié et celui de l'exploitant, qui a pu se sacrifier lui-même ;
+- **`Explores`** (Nicanzil, Merfolk Cave-Diver) : l'évènement `explore` dit si la carte révélée était un terrain ;
+  **`RolledDieOnce`** et `TriggerCount$Result` (Wyll, Vexing Puzzlebox) : un lancer, une fois, de total `n` ;
+- **`ChooseCard | MinAmount$ 0`** (Archfiend of Depravity) : « jusqu'à N ».
+Chaque famille a été jouée, non seulement comptée : un vaisseau à 3 puis 8 marqueurs gagne un terrain par tour, puis devient
+une créature 4/4 volante ; Crawlspace ramène trois attaquants à deux ; Archfiend ne laisse que deux créatures à l'adversaire.
+Soixante parties au hasard — des decks de cartes complètes, plus les cartes de ce lot — se jouent sans une erreur du moteur.
+Restent, parmi les plus jouées : Mutate, `Continuous.GainsAbilitiesOf`, `ManaConvert`, les capacités de mana à coût
+spécial (Dreadship Reef, Lion's Eye Diamond), `CanBlockAmount`, et le contrôle d'un joueur.
+
+**Lot F84 : mana converti, dépense, compteurs, entrées coupées** (`js/forgeManaD.js`, `js/forgeEffetsN.js`,
+`js/forgeDeclencheursF.js`, et des retouches). Vingt-six cartes de plus (6 603 → 6 629 complètes) :
+- **`ManaConvert | ManaConversion$ AnyType->AnyColor`** (Chromatic Orrery, Mycosynth Lattice, Oath of Nissa) et
+  `C->AnyColor` : le solveur de `js/jeuMana.js` apparie des sources à des couleurs ; `sourcesMana()` offre alors à
+  chaque source toutes les couleurs, aux longueurs qu'elle produit, en gardant les siennes. `ValidPlayer$`, `ValidSA$
+  Spell` et le type du sort (`ValidCard$ Planeswalker.YouCtrl`) bornent la conversion. Limite : le mana déjà en
+  réserve garde sa couleur ;
+- **`ManaExpend`** (Pyreswipe Hawk, Trailtracker Scout, Wandertale Mentor, Teapot Slinger) : « you expend N » à l'instant
+  où le N-ième mana du tour se dépense pour lancer des sorts. `paieMana()` tient le décompte par joueur et par tour
+  (`J.depenseTour`) et dit d'où il part et où il arrive ; seuls les sorts comptent ;
+- **`CounterPlayerAddedAll`** (All Will Be One, The Great Goblin, Generous Patron) : une fois par lot de marqueurs posés,
+  `ValidSource$ You` étant le contrôleur de ce qui les pose. Les marqueurs posés sur un joueur ne passent pas par
+  `poseMarqueurs()` ; seuls ceux des permanents sont dits ;
+- **`PutCounterAll`, seconde paire** (`ValidCards2`, `CounterType2`) : Ajani Steadfast, Brokers Ascendancy ;
+  **`ChangeZone | DestinationAlternative$`** (Dina's Guidance, Emeria Shepherd) : le joueur choisit la destination avant la
+  recherche, `DestAltSVar$` dit si l'autre est offerte ; un automate garde la première ;
+- **`Phase | LifeTotal$ / LifeAmount$`** (Felidar Sovereign, Test of Endurance) : la condition de vie d'un déclencheur de phase ;
+- **`DisableTriggers`** (Torpor Orb, Elesh Norn, Mother of Machines) : `forgeDeclenche()` écarte un déclencheur d'entrée en
+  jeu quand la statique juge ce qui entre (`ValidCause$`) et le permanent qui porte le déclencheur (`ValidCard$`) ;
+- **`RaiseCost | ValidTarget$ … | Cost$ PayLife<3>`** (Terror of the Peaks) : un sort qui vise ce permanent coûte de la vie
+  de plus, par la garde non-mana des cibles (`gardeAutre()`) ;
+- **`MayPlayText`** (Muldrotha) : une permission « une fois par tour » se tient par statique quand la source en porte
+  plusieurs ; elle se tenait par source, et Muldrotha ne jouait qu'une seule carte du cimetière par tour au lieu d'un
+  terrain et d'un permanent de chaque type. `clePermis()` (`js/jeuPermis.js`).
+
+**Lot F85 : des coûts, des évènements, des filtres** (`js/forgeCout.js`, `js/forgeDeclencheursF.js`, `js/forgeEffetsN.js`,
+et des retouches). Huit cartes de plus (6 629 → 6 637 complètes) :
+- **`untapYType<N/Valid/desc>`** (Halo Fountain) : dégager N permanents engagés qu'on contrôle pour payer — l'inverse de
+  `tapXType`. `coutAutrePossible()` les compte, `paieAutre()` les fait choisir ;
+- **`Evolved`** (Watchful Radstag) : `Evolve` passe par un effet à lui, `EvolveCounter`, qui pose le marqueur et dit que
+  la créature évolue ; **`BecomesCrewed`** (Mobilizer Mech) : `paieEquipage()` dit quel véhicule vient d'être équipé ;
+  **`LosesGame`** (Blood Tyrant) : `elimine()` dit quel joueur quitte la partie ; **`Sacrificed | Origin$ / Destination$`**
+  (Trail of Crumbs) : un sacrifice part toujours du champ ;
+- **`attacking Opponent`** (Martial Impetus, Blast-Furnace Hellkite) : une créature qui en attaque un des adversaires de qui juge,
+  directement ou par un planeswalker ; **`Dig | NoLooking$`** (Expressive Iteration), qui ne change rien à ce que voit le joueur.
+Soixante-quinze parties au hasard supplémentaires, sans une erreur du moteur. La liste de ce qui reste, par poids, est
+dans [doc/couverture-edhrec.md](doc/couverture-edhrec.md), remesurée le 24 novembre.
+Le détail — par type de carte, par structure, par mécanisme, sur tout le pool Forge (34 482 cartes) comme sur les cartes d'EDHREC — est dans
+[doc/couverture-detail.md](doc/couverture-detail.md).
+Le même détail, set par set (éditions de Forge, un tableau par sorte de set), est dans [doc/couverture-sets.md](doc/couverture-sets.md).
+
+**Lot F86 : les activations du tour** (`js/forgeActivationsB.js`). Cinq cartes de plus (6 637 → 6 642) :
+- **`Count$ThisTurnActivated_Activated.<filtre>`** (The Chain Veil, Bruenor Battlehammer, Forge Anew) : chaque activation
+  — et chaque équipement, qui n'émettait rien — entre dans l'historique du tour (`h.activations`) ; le filtre lit le
+  genre (`Equip`, `Loyalty`), le type de la source et qui l'a activée. Un filtre plus fin (`IsTargeting…`) vaut zéro ;
+- **`NumLoyaltyAct`** (Oath of Teferi, The Chain Veil, Kaito) : `Twice$ True` ou `Additional$ N` autorisent une capacité de
+  loyauté de plus par tour. La limite se tient par clé (`id|loyaute`, `id|loyaute2`…) dans `P.unefois`, que
+  `loyauteEpuisee()` et `noteLoyaute()` lisent à la place de l'ancienne clé unique ;
+- **`AlternativeCost | ValidSA$ Activated.Equip | Cost$ 0`** (Bruenor, Forge Anew) : la première capacité d'équipement du tour
+  coûte {0} (`coutEquipement()`) ; **`CastWithFlash | ValidSA$ Activated.Equip`** : équiper à vitesse d'éclair, pendant son tour ;
+- **`Taps | ValidActivatingPlayer$`** (Tezzeret) : le contrôleur du permanent qui s'engage.
+Kíli the Resourceful reste partielle (« an enduring story » et `Storied` ne sont pas lus).
+
+**Lot F87 : des marqueurs de plusieurs sortes, ou répartis** (`js/forgeEffetsO.js`). Sept cartes de plus (6 642 → 6 649) :
+- **`PutCounter | CounterTypes$`** (Qarsi Revenant, Gift of the Viper) : un marqueur de chaque sorte, de la liste. Les marqueurs
+  de mot-clé — `flying`, `reach`, `deathtouch`, `first strike` — donnent désormais ce mot-clé : `car()` les lit sur
+  `o.marq`, de façon qu'une créature qui en porte vole, tue au contact, etc. ;
+- **`DividedAsYouChoose$ N`** (Vastwood Hydra, Lathiel, Invoke Justice, SOLDIER Military Program, Crashing Wave) : N marqueurs
+  répartis entre des créatures — celles que le joueur choisit parmi `Choices$` (jusqu'à `ChoiceAmount$`, au moins
+  `MinChoiceAmount$`), ou les cibles. La part de chacune n'est pas demandée : parts égales, la première gardant le reste.
+`Waterbend<X>` (Crashing Wave) se lit comme {X} de mana : les artefacts et créatures qu'on pourrait engager pour le payer
+ne sont pas proposés.
+
+**Lot F88 : des dés qui ne se résument pas à une somme** (`js/forgeDes.js`). Sept cartes de plus (6 649 → 6 656) :
+`RollDice` lance maintenant chaque dé à part quand le script le demande — `IgnoreLower$ N` (Berserker's Frenzy : on ignore
+les N plus bas), `UseHighestRoll$`, `ChosenSVar$ X | OtherSVar$ Y` (Grave, Reckless et Valiant Endeavor : on choisit
+l'un des résultats, qui devient X, l'autre devient Y ; un automate prend le plus haut), `EvenOddResults$` (Attempted
+Murder, Luck Bobblehead : `EvenResults`, `OddResults`), `DifferentResults$` (Circuits Act) et `MaxRollsResults$`. Le lot
+reprend le cas pair-impair de `js/forgeMarqueursC.js` (Clown Car) ; `forgeDes.js` se charge après lui, pour que sa
+version s'applique la première. Restent le remplacement d'un lancer (Wyll, Barbarian Class : « roll that many dice plus
+one and ignore the lowest », deux quantités à remplacer à la fois) et les dés d'une attaque (Iron Mastiff).
+
+**Lot F89 : ce que la copie reçoit** (`js/forgeCopiesC.js`). Quinze cartes de plus (6 656 → 6 671) :
+- **`RemoveSubTypes$ True`** (Imposter Mech, Dino DNA, Taskmaster, Benthic Anomaly) : la copie ne garde que les sous-types
+  qu'on lui ajoute, comme `RemoveCardTypes` (lot F81) garde les types ; ce dernier se lit aussi pour `Clone` ;
+- **`ChoiceZone$ Graveyard`** (Echoing Deeps, Invasion of Amonkhet, Voq) : on copie une carte d'un cimetière — `aCopier()` choisit
+  hors du champ ;
+- **`AddTriggers$`, `AddStaticAbilities$`, `AddAbilities$`** (Phantasmal Image, Sakashima of a Thousand Faces, Machine God's
+  Effigy, Callidus Assassin, Estrid's Invocation, Firion) : la copie reçoit des déclencheurs, des statiques ou des capacités
+  lus dans les SVars du script qui copie (`_face`, que les deux effets passent à `defCopie()`), compilés comme ceux d'une
+  carte. Un morceau que le moteur ne sait pas construire est écarté : la copie en a moins, jamais plus ;
+- **`AddKeywords$ Crew:3`** : un mot-clé qui porte une capacité se construit comme sur une carte ; une copie qui devient un
+  véhicule peut donc être équipée d'équipage. Jusqu'ici `motsForge()` ne retenait que les mots-clés simples.
+Restent les copies d'un nom (`DefinedName$`, Mutable Explorer), d'un sort permanent (`CopySpellAbility | NonLegendary`) et
+la copie au choix facultatif (Brudiclad).
+
+**Lot F90 : sept évènements de plus** (`js/forgeDeclencheursF.js`, et des évènements émis par les effets). Dix cartes de plus
+(6 671 → 6 681) :
+- **`BecomeMonarch`** (Custodi Lich) : `monarque`, émis par l'effet comme par le vol de la couronne au combat ;
+  **`Connives`** (Iron Monger, Ultron) : `connive`, émis par `Connive` ; **`Countered`** (Baral, Lullmage Mentor) : `contre`,
+  émis par `Counter` et `OPS.contre`, avec le contrôleur de ce qui contre — `ValidCause$ SpellAbility.YouCtrl` ;
+- **`CounterRemoved`** (Protean Hydra, Dinosaurs on a Spaceship) : `marqueurRetire`, émis par `RemoveCounter` et par le coût
+  « retirer des marqueurs » ; **`PayLife`** (Font of Agonies) : `payeVie`, émis par le coût en vie ;
+- **`TokenCreatedOnce`** (Staff of the Storyteller) et **`MilledOnce`** (Zellix) : une fois par lot (`unSeulParLot()`).
+Restent `BecomeMonarch | BeginTurn$` (Knights of the Black Rose : « si vous étiez le monarque au début du tour »),
+`DamagePreventedOnce`, `Destroyed | ValidCauser$`, `Exiled` et les évènements du lancer de pièce.
+
+**Lot F91 : fouiller, chercher** (`js/forgeFouilles.js`). Neuf cartes de plus (6 681 → 6 690) :
+- **`SearchedLibrary`** (Archivist of Oghma, Ob Nixilis Unshackled, Wan Shi Tong) : toute recherche pose la question « Chercher »
+  (`choisitCartes()`) ; elle dit désormais, par l'évènement `cherche`, quel joueur cherche. Une recherche dans la bibliothèque
+  d'un autre n'existe pas dans le moteur : `SearchOwnLibrary$` vaut toujours ;
+- **`Dig | RememberRevealed$`** (Dihada, Binder of Wills) : les cartes révélées se retiennent, là où elles sont allées ;
+  **`DestZone2Optional$`** (Nylea, Keen-Eyed) : on peut refuser l'autre destination ;
+- **`ForceRevealToController$`, `PromptToSkipOptionalAbility$`, `OptionalAbilityPrompt$`** (Explorer's Scope, Raiders' Karve, Nissa,
+  Steward of Elements) : ce qu'on dit au joueur, non ce qui se joue ; **`DigMultiple | SourceZone$`, `LibraryPosition$`**
+  (Kaalia, Zenith Seeker) : la bibliothèque, la seule zone que fouille `DigMultiple`.
+
+**Lot F92 : attaquer, équiper, compter** (retouches de `js/forgeInterdits.js`, `js/forgeMotsCles.js`, `js/forgeExpr.js`). Cinq cartes de
+plus (6 690 → 6 695) :
+- **`CantAttack | Target$ Player.CardOwner`** (Alexios, Xantcha : « can't attack its owner ») et **`Player.attackedBySourceThisTurn`**
+  (Bloodthirster : « a player it has already attacked this turn ») : `defenseurVise()` juge le défenseur contre le propriétaire de la
+  source, et contre les joueurs que la créature a déjà attaqués ce tour (`o.cibleTour`, tenu par l'historique) ;
+- **`K:Equip:<coût>` avec un coût de plus que du mana** (My Precious : « {2}, pay 2 life » ; Pact Weapon : « discard a card ») :
+  `def.equipeAutre` garde le reste du coût, que l'action d'équiper vérifie avant de payer le mana, puis paie ;
+- **`Count$ValidAll`** et **`attackingYouOrYourPWLKI`** (Mangara, the Diplomat) : le compte se fait sur le champ, et la créature qui
+  attaque le joueur ou l'un de ses planeswalkers compte.
+Quand un équipement s'équipe pour {0} (Bruenor), seul le mana est remis : le reste du coût se paie quand même — simplification
+annoncée.
+
+**Lot F93 : ce qui ne s'adresse qu'à l'IA de Forge** (`js/forgeFouilles.js`). Six cartes de plus (6 695 → 6 701) : cinq
+paramètres que le script écrit pour l'IA de Forge ou pour l'écran de son joueur, et qui ne changent rien à ce qui se joue —
+`UnlessAI$` (comment l'IA répond à un « unless » : Lim-Dûl's Vault, Champions of Minas Tirith, Indulgent Tormentor),
+`AiChoiceLogic$`, `ChoicePrompt$` (Sin Prodder), `PrimaryPrompt$` — et `Charm | Announce$ X` (Kozilek's Command, Profane
+Command), où le {X} du coût fait déjà choisir X au lancement. `Announce$ X` d'un sort dont le coût n'a pas de {X}
+(Waterbender's Restoration, Soul Immolation) reste refusé : le moteur ne demande X que pour un coût qui en porte un.
+Les modes en « empreintes » (`Pawprint$`, les quatre Season of…) et au hasard (`Charm | Random$`) restent à faire :
+les modes se choisissent à la construction, non à la résolution.
+
+**Lot F94 : les capacités de mana qu'on ne paie pas qu'en mana** (`js/jeuManaAutre.js`). Huit cartes de plus (6 701 → 6 709) :
+Lion's Eye Diamond, Diamond Lion, Skirge Familiar, Bog Witch, Overeager Apprentice, Wall of Roots, Dreadship Reef et les autres
+terres de stockage, Mage-Ring Network. Le solveur de `js/jeuMana.js` n'engage que des sources dont le coût est {T}, du mana,
+de la vie, ou le sacrifice de la source ; la construction refusait donc toute capacité de mana qui exige autre chose — défausser,
+retirer des marqueurs, en poser un. Elles se construisent maintenant, et ne servent pas au paiement automatique : **à la table**
+(`P.montre`), elles se proposent comme une action `{k: 'manaAutre'}`, qui paie le coût (X compris : on choisit combien de
+marqueurs retirer), verse le mana dans la réserve, et le laisse au prochain sort de l'étape. L'IA ne note pas cette action ;
+les lots et les essais d'IA ne la proposent pas.
+- **`Discard<0/Hand>`** (Lion's Eye Diamond) : défausser toute la main, `defausseTout`. `paieAutre()` ne le faisait pas : le
+  coût se lisait comme « défausser 0 carte » ;
+- **les marqueurs de force** `+1/+0`, `-0/-1`, `+2/+2`… (Wall of Roots) : `car()` les applique — une carte qui s'en met
+  un à chaque activation ne devenait jamais plus fragile ;
+- **un mana restreint** (Crucible of the Spirit Dragon : « only for Dragon spells ») reste refusé : la réserve ne porte pas de
+  restriction, et la capacité vaudrait plus que la carte.
+« Toute combinaison de couleurs » d'une quantité X se choisit en bloc (« deux bleus et un noir » se compte par multi-ensembles).
+Restent le mana qu'une capacité confie à un sort (Jade Orb, Hall of the Bandit Lord, Opal Palace) et les capacités de mana d'un
+terrain qui double la réserve (Doubling Cube).
+
+**Lot F95 : avoir les capacités des autres** (`js/forgeCapacitesAccordees.js`). Sept cartes de plus (6 709 → 6 716) :
+`Continuous | GainsAbilitiesOf$ <filtre>` — Marvin, Murderous Mimic (celles des créatures qu'on contrôle), Necrotic Ooze (celles des
+créatures de tous les cimetières), Myr Welder, Steward of the Harvest, Hazel's Brewmaster, Agatha's Soul Cauldron, Thranduil
+(celles des cartes exilées par la source) : `capacitesAccordees()` y ajoute les capacités activées et de mana des objets que le filtre
+retient, dans les zones de `GainsAbilitiesOfZones$` (le champ par défaut). Ce ne sont pas des copies : la capacité s'exécute avec
+le permanent qui la reçoit pour source, comme le veut la règle — « sacrifice CARDNAME » le sacrifie, lui. Les capacités de loyauté,
+les déclencheurs et les statiques restent à leur porteur. Les capacités accordées se rangent après celles de la carte, et
+`capacitesDe()` garde la liste jusqu'au prochain changement de la partie.
+Restent `GainsValidAbilities$` (Drana and Linvala, Nicol Bolas, Dragon-God : « toutes les capacités activées des créatures adverses
+qui... »), `GainsAbilitiesOfDefined$` (Quicksilver Elemental) et la couverture du dessus de la bibliothèque (Conspicuous Snoop).
+
+**Lot F96 : des terrains, premier tour** (`js/forgeChaque.js`, `js/forgeEntreesC.js`, `js/forgeTerrains.js`). Vingt terrains de plus, dont
+treize d'EDHREC. Ce qu'ils avaient en commun : une phrase de plus que le moteur ne lisait pas.
+- **`EACH Forest & Plains`** (Krosan Verge, Axgard Armory) : une carte par filtre, jusqu'à une chacune, sans qu'une même carte serve deux
+  filtres ; `famillesFiltre()` lit chaque morceau pour la couverture.
+- **Entrer engagé, sauf…** : « révélez un Dragon de votre main, ou contrôlez-en un » (Temple of the Dragon Queen, Fortified Beachhead) se lit
+  comme `saufRevele` et `sauf` ; « engagé s'il a été posé depuis la main » (Fetching Garden) comme `siJouee`, que seul `joueTerrain()` annonce
+  (`terrainJoue`) ; « sacrifiez les autres permanents du même nom » (Sheltered Valley) comme `sacMemeNom`.
+- **Sous-types composés** : `Assembly-Worker` (Mishra's Factory et Foundry) et `Time Lord` (Trenzalore Clocktower) ; `lisTypeLigne()` garde « time lord »
+  d'un seul tenant.
+- **Ce qu'une animation interdit** : `AnimateAll | CantHaveKeyword$` (Arcane Lighthouse) retire le mot-clé *et* le garde retiré, après les mods.
+- **Protection contre un type** : `Protection | Gains$ Artifact` (Tower of the Magistrate) pose `protFiltresTemp`, que `protegeFiltre()` lit comme la
+  protection imprimée : blocage et dégâts y passent déjà.
+- **Traversée accordée ou ôtée** : `KW$ Landwalk:Land` (Fabled Path of Searo Point) et `Debuff | AllSuffixKeywords$ walk` (Hammerheim), par des mods
+  que `peutBloquer()` lit à côté de la traversée imprimée.
+- **`KW$ Firebending:4`** accordé pour le tour (Fire Nation Palace) : le déclencheur d'attaque du mot-clé, posé en animation.
+- **`IgnoreHexproof`** (Detection Tower) : une statique d'effet que lit `ciblable()` ; les joueurs, eux, ne se protègent que par couleur.
+- **`Activator$ You.!Active`** (Ghost Town) et `PlayerTurn$ True` : des restrictions d'activation, jugées avec `OpponentTurn` (`restrictionSort()`).
+  `forgeValeurs(nom, valeurs)` borne un paramètre à des valeurs : toute autre reste inconnue (`param:ChangeZone.Activator=Opponent`).
+- **`TargetsWithSameCreatureType`** (Secret Tunnel), **`GainControlVariant | ChangeController$ CardOwner`** (Homeward Path), et le mana d'un terrain qui
+  reflète les couleurs du cimetière (**The Grey Havens**).
+
+**Lot F97 : des terrains, deuxième tour** (`js/forgeSeek.js`, `js/forgeTerrains.js`, et des retouches). Vingt-deux terrains de plus, dont trois
+d'EDHREC (Opal Palace, Thran Portal, Hall of the Bandit Lord). Les capacités de mana qui s'accompagnent d'autre chose :
+- **Un mana qui porte** (`js/forgeManaC.js`) : « si ce mana paie une créature, elle gagne la célérité » sans « until end of turn » (Hall of the Bandit
+  Lord) reste permanent (`motsPermanents`) ; `AddsCounters$ …_ManaAddsCounterNum` compte les fois où le commandant a été lancé de la zone de
+  commandement, ce lancer-ci compris (Opal Palace : `depuisCommandement`, posé avant le paiement) ; `TriggeredCard$CommanderCastFromCommandZone`
+  donne la même quantité au déclencheur (Study Hall).
+- **`RaiseCost | Type$ Ability | ValidSpell$ Activated.ManaAbility | Cost$ PayLife<1>`** (Thran Portal) : `coutManaSup()` ajoute la vie au coût des capacités de
+  mana du permanent, là où `sourcesMana()` le lit.
+- **`Seek`** (Gate to Manorborn et les cinq autres portes, Echoing Cavern) : N cartes tirées au hasard dans la bibliothèque parmi celles qui répondent à `Type$`,
+  mises en main, sans mélange ni évènement de recherche. **`GameActivationLimit$`** : une capacité jouée N fois de la partie (`P.limites`, par carte et par texte).
+- **Entrer et sortir** : `K:Phasing` (Teferi's Isle) sort au dégagement de son contrôleur, et revient au suivant — ensemble, ce qui revient ne ressort pas ;
+  « return ~ to its owner's hand during your next untap step » (Undiscovered Paradise) est une marque (`rentreEnMain`) levée au dégagement ; `SkipTurn`
+  (Magosi) compte les tours sautés (`P.sautes`), que `suiteDesTours()` passe.
+- **Le reste** : `ChooseColor | Random$` (Gem Bazaar), `InstantSpeed$` (Rhystic Cave), `CorrectedSelf` et `Player.Chosen` (Rainbow Vale : l'adversaire choisi prend le
+  terrain à la fin du tour), un jeton **Wastes** pour `CopyPermanent | DefinedName$ Wastes` (Waste Land), `WithCountersType` d'un jeton copie (Littjara Mirrorlake),
+  `Dig | RevealOptional$` (Isolated Watchtower), `attackedLastTurn` (Halls of Mist : `attaqueAuTourDe`), et le flash « de toute zone » (`CastWithFlash | AffectedZone$`, Winding Canyons).
+Un terrain dont la capacité de mana passe par une sous-capacité (Rainbow Vale, Gem Bazaar, Undiscovered Paradise, Tomb of Urami) est lu comme une capacité qui
+passe par la pile : son mana arrive à la résolution, il ne paie donc pas un sort tout seul — la limite du moteur, pas de la carte.
+
+**Lot F98 : des terrains, troisième tour** (`js/forgeTerrains.js` et des retouches). Cinq terrains de plus, dont un d'EDHREC (Oscorp Industries).
+- **Sacrifier tous ses terrains** (`Sac<All/Land>`, Tomb of Urami) : le coût se lit `{desc, n: 0, tout: true}` ; `activeCapacite()` paie alors le mana *avant* le
+  reste, car après il n'y a plus de terrains pour le payer (la règle 601.2g-h des sorts, appliquée à ce coût-là seulement).
+- **Deux couleurs de sa main** (`ChooseColor | TwoColors$ | UpTo$ | ColorsFrom$`, Desert Cenote) : jusqu'à deux choix successifs parmi les couleurs que la main
+  porte, rangés dans `choixDe().couleurs` ; `Produced$ Combo Chosen` les offre comme options de mana (`combo`).
+- **Mayhem sans coût** sur un terrain (Oscorp Industries) : `cartesPermises()` offre le terrain du cimetière le tour où il a été défaussé (`defausseTour`).
+- **Deux quantités** : `PlayerCountPlayers$LowestValid<Zone>` — la plus petite bibliothèque de la table (Shelldock Isle) — et le suffixe `$CreatureType`, le nombre de types
+  de créature réunis (Starfleet Academy).
+Restaient, parmi les terrains (tous traités au lot F99), ce que le moteur ne savait pas encore : un mana au nombre restreint (Crucible of the Spirit Dragon, Throne of Makindi : « spend this mana only to
+cast Dragon spells » avec un coût de marqueurs), des couleurs fixées en construisant le deck (Cryptic Spires, Paliano), la fusion `Meld` (Hanweir Battlements), les capacités
+d'Alchemy (`MakeCard`, `Empower`), le choix d'une cible par un autre joueur (Arena, Stardew Valley), `SwitchBlock` (Sorrow's Path) et une poignée d'effets à durée
+(`UntilUntaps` d'Ice Floe, la boon de Loch Larent).
+Les quatre lots F96 à F99 : 6 716 → 6 753 cartes complètes parmi celles d'EDHREC (tous les terrains), 29 306 → 29 620 parmi les 34 482 scripts de Forge —
+le détail est dans [doc/couverture-detail.md](doc/couverture-detail.md) et [doc/couverture-sets.md](doc/couverture-sets.md), remesurés.
+
+**Lot F99 : les derniers terrains** (`js/forgeAlchemie.js`, `js/forgeDefausseDessus.js`, `js/forgeCopiesAbilite.js`, `js/forgeChoisisseur.js`, `js/forgeBloqueurs.js`,
+`js/forgeManaCompteurs.js`, `js/forgeMeld.js`, `js/forgeTerrains.js`). Dix-sept terrains de plus, les derniers : les 1 200 terrains de Forge sont lus entièrement, et 146 cartes d'autres
+types avec eux (aucune n'a reculé). Chaque terrain avait sa propre mécanique :
+- **Conjurer** (`MakeCard | Name$ | Zone$ Hand|Battlefield`, Phyrexian Scrapyard, Jace's Saga) : une carte neuve, possédée, créée d'après le script Forge de son nom
+  (`defNommee()`, js/forgeDepot.js) — un nom que l'appareil ne connaît pas ne produit rien. **Empower** (Theorist's Sanctum) : les marqueurs de loyauté du jeton Jace qu'on contrôle,
+  créé d'abord s'il manque ; son script (`u_empower_jace`) est gardé dans le code, aucune carte ne le nomme.
+- **Nephalia Academy** : la défausse par un sort ou une capacité adverse (`P.causeCtrl`, posé par `resoudre()`) range un déclencheur en attente qui propose de remettre la carte sur la
+  bibliothèque. La carte a donc touché le cimetière : les déclencheurs de défausse l'ont vue, ce que le remplacement de Forge interdirait.
+- **Sunken Palace** : `SpellAbilityCast` écoute le sort lancé et la capacité activée ; `activeCapacite()` retient les sources de mana de la capacité (`manaDeSources`) comme `lanceSort()` le fait du sort ;
+  `CopySpellAbility` copie l'élément de pile d'une capacité, avec de nouvelles cibles. Exiler sept cartes du cimetière se paie sans choix, les premières.
+- **Arena** : l'emplacement de cible porte `choisisseur` — l'adversaire répond à la question, parmi ses propres créatures. **Stardew Valley** : le joueur choisi décide de prendre le contrôle,
+  et lui seul (`Chooser$ ChosenPlayer`). **Sorrow's Path** : deux bloqueurs échangent leurs attaquants (`SwitchBlock`), si l'un et l'autre le peuvent.
+- **Crucible of the Spirit Dragon, Throne of Makindi** : du mana restreint payé en marqueurs. Le solveur reçoit une option par quantité possible (jusqu'à cinq mana, chaque combinaison de
+  couleurs), retire les marqueurs en payant, et ne les offre qu'aux sorts et capacités que `RestrictValid$` permet — y compris « kicked » (`kickePaiement`).
+- **Meld** (Hanweir Battlements, Gisela et Bruna, Urza, Mishra…) : la face fusionnée est la face arrière de la carte primaire ; le permanent est la primaire, entrée avec cette face, et la seconde
+  carte, sans objet, est notée dessus (`meldAvec`). Il quitte le champ : les deux cartes arrivent dans la zone d'arrivée. `IsPresent2$` (deux présences) et le nom à virgule écrit « ; » en sont les compléments.
+- **Ice Floe** : `Duration$ UntilUntaps` — l'effet dure tant que l'hôte reste engagé ; un marqueur d'**étourdissement** remplace un dégagement (règle 122.1g). **Loch Larent** : une faveur
+  (`Boon$`), effet qui disparaît au premier déclenchement, offerte à un adversaire (`EffectOwner$`) ; le nom de SVar `ETBTapped` y sert deux fois, le dernier l'emporte.
+- **Cryptic Spires, Paliano** : les couleurs fixées avant la partie. Le moteur ne construit ni ne draft : les couleurs entourées sont les deux que le deck porte le plus ; Paliano, hors draft, ne produit rien.
+- **Thawing Glaciers** : « at the beginning of the next cleanup step » se lit comme l'étape de fin (`Cleanup` → `fin` pour un déclencheur retardé ; un déclencheur ordinaire garde son refus). **The Heron Moon** :
+  `BottomLibrary`, `nonCopiedSpell`, `NameCard | ChooseFromList$`, et `Play | CopyFromChosenName$` (la carte nommée, conjurée puis lancée gratuitement) ; `ChangeZoneAll | ValidTgts$ Opponent` ne vise plus que la bibliothèque visée.
+Ce que les filtres de mana ne savent pas : le solveur n'en choisit un que faute de mieux, et Opal Palace (« {1}, {T} : mana de l'identité de couleurs, des marqueurs sur le commandant »)
+n'est donc jamais préféré à son mana incolore. La carte est lue entièrement ; son effet ne se produit que si un joueur l'oriente (paiement manuel).
+
+**Lot F100 : les planeswalkers** (`js/forgePlaneswalkers.js`, `B`, `C`, `js/forgeControle.js`, `js/forgeRedemarrage.js`, `js/forgeManaRestreint.js`, et des retouches). Soixante planeswalkers de plus
+sur soixante-douze, dont les vingt-trois d'EDHREC : ils sont tous lus entièrement ; 6 753 → 6 791 cartes complètes d'EDHREC, 29 620 → 29 790 sur les 34 482 scripts de Forge. Chaque carte avait
+sa phrase ; ce qui revient plusieurs fois :
+- **Un bug de fond.** Une capacité de loyauté qui ajoute du mana (`AB$ Mana | Planeswalker$ True` : Chandra, Jaya Ballard, Domri) était lue comme une capacité de *mana* — une source gratuite,
+  sans coût de loyauté. C'est une capacité qui passe par la pile (`js/forgeDefinition.js`). Son mana, quand il est restreint (« only to cast instant or sorcery spells ») ou qu'il porte une faveur
+  (riot, Domri ; « when you spend this mana to cast an Aura spell », The Unluckiest Planeswalker), va dans `J.poolR` (`js/forgeManaRestreint.js`) : il se mêle à la réserve le temps d'un
+  paiement qui le permet, y passe en premier, et ce qui reste revient à sa liste.
+- **Les marqueurs de loyauté**, posés ou retirés par le coût (`marqueur` / `marqueurRetire`), que `CounterAddedOnce` / `CounterRemovedOnce` écoutent (B.O.B., Chandra, Fire Artisan) ; un
+  marqueur de **bouclier** remplace une destruction ou des dégâts ; des marqueurs d'**argent** sur une carte exilée (Karn, Scion of Urza) ; un marqueur de mot-clé **au choix dans une liste** (Elspeth Resplendent).
+- **Diriger un joueur** (`ControlPlayer` : Sorin Markov, Mindslaver) : pendant son tour, `question()` pose à celui qui dirige les questions du joueur visé. **Recommencer la partie** (Karn Liberated) : tout
+  retourne dans les bibliothèques, la source garde son identité pour que la suite de l'effet se résolve, les cartes exilées avec elle reviennent sur le champ. **Gauche ou droite** (Aminatou, Teyo) : un sens autour
+  de la table, pour faire tourner les permanents ou pour n'attaquer que le plus proche adversaire.
+- **Des emblèmes qui s'activent** (Karn, Living Legacy ; Ob Nixilis of the Black Oath) : un objet de la zone de commandement dont la capacité se joue de là. **Attaquer en payant de la vie** (`CantAttackUnless | Cost$ PayLife<2>`,
+  Sivitri) ; une capacité d'artefact moins chère (`ReduceCost | Type$ Ability`, Tezzeret, Betrayer of Flesh) ; ne pas défausser ni sacrifier sous l'effet d'un adversaire (`P.causeCtrl`, Tamiyo) ; payer de la vie remplacé
+  par l'exil du dessus de sa bibliothèque (`payeVie()`, Ashiok, Wicked Manipulator).
+- **Choisir** : un par type de permanent (`ChooseEach$`, Liliana, Dreadhorde General), parmi ce que contrôle le joueur de la boucle (`ControlledByPlayer$ Remembered`, The Eternal Wanderer, Professor Onyx), au hasard
+  (`AtRandom$`, Freyalise), parmi des cartes désignées (`DefinedCards$`), un par sorte parmi le dessus (`DigMultiple`, Kiora), un jeton Jace (`Empower`) — et des cibles qu'un adversaire choisit.
+- **Les petits compléments** : plusieurs pièces (`FlipCoin | Amount$`, Ral Zarek), le rebound donné à un sort de la pile (Narset Transcendent), `Nicol Bolas` et `Kasmina` qui ont les capacités de loyauté des autres, `The Aetherspark`,
+  copier avec une autre loyauté (`SetLoyalty$`), `Perpetual` pour une force et une endurance (Freyalise), un crime commis ce tour, la première phase de combat (Zariel), les attaquants d'un déclenchement, des cartes
+  face cachée de la force qu'on dit (Tezzeret, Cruel Machinist), quitter le champ c'est être exilé (Personal Decoy), Gideon Jura, Oko, Lord of the Fae (un planeswalker conjuré au hasard).
+Restent douze planeswalkers, tous hors d'EDHREC : l'Alchemy et ses effets « perpétuels » sur une carte (Davriel, Garruk Wrath of the Wilds, Sarkhan Wanderer to Shiv, Teyo Aegis Adept, Tibalt ×2 — `Draft`, `Spellbook`),
+les secteurs d'Unfinity (Space Beleren), `Casualty` d'un permanent (Ob Nixilis, the Adversary), le phasing d'un joueur (Teferi, Timeless Voyager), un nom choisi pour en copier une carte (Svega), un effet qui dure jusqu'à la fin du tour d'un autre joueur et se défait au nettoyage
+(Rowan Kenrith) et les choix au hasard d'Urza, Academy Headmaster.
+Deux corrections de passage : un Spirit Guide ne se paie plus de son propre mana en se lançant (la partie bouclait), et le sort qu'on lance n'est plus une source de sa propre main (`js/forgeManaB.js`).
+
+**Lot F101 : les instants d'EDHREC** (`js/forgeInstants.js` à `G`, et des retouches de `js/jeuActions.js`, `js/jeuLancer.js`, `js/jeuPartie.js`, `js/forgeExecute.js`). Les cinquante-huit instants d'EDHREC qui ne se jouaient
+pas entièrement se jouent tous ; 6 791 → 6 868 cartes complètes d'EDHREC (les autres cartes qui partagent leurs pièces suivent). Ce qui revient :
+- **La pile.** `Count$ValidStack` (Mindbreak Trap : « any number of target spells » vaut le nombre de sorts présents) ; prendre le contrôle d'un sort (`ControlSpell`, Commandeer) ; contrecarrer tout ce que les adversaires ont
+  sur la pile, capacités comprises (`Defined$ ValidStack …`, Glen Elendra's Answer) ; se souvenir du sort contrecarré (`RememberForCounter`) et du mana qu'il a coûté (Mana Sculpt) ; n'être incontrecarrable que contre
+  certaines couleurs (`ValidCause$`, Autumn's Veil, lue dans `P.causeContre`) ; copier un sort de permanent, qui devient un jeton à la résolution (Double Major, `NonLegendary`) ; empêcher les dégâts d'un sort visé (Dromoka's Command,
+  une marque `prevPar` sur l'objet de la pile).
+- **Les cibles.** `TargetsWithControllerProperty$ cmcLECardsInGraveyard` (Drown in the Loch, jugé dans `ciblesLegales()` : le lancement le sait) ; `TargetsWithEqualToughness` (V.A.T.S.) ; deux créatures qui partagent un type
+  (Unbury) ; le filtre `blockedValidThisTurn` (You Cannot Pass!, l'historique des blocages du tour) et `greatestPowerControlledBy…` (Consumed by Greed, Olórin's Searing Light) ; `TargetedByTarget$Valid` et la réduction
+  « relative » d'après ce que la cible vise (Not of This World : gratuit si le sort adverse vise une créature de force 7 — `reductionPossible()` le dit au moment de juger si on peut le lancer).
+- **X annoncé avant les cibles.** Quand un sort porte `Announce$` et compte ses cibles en X (Waterbender's Restoration : exactement X ; March of Swirling Mist : jusqu'à X), X se choisit avant elles (`s.xAnnonce`, `js/forgeInstantsG.js`).
+  March propose aussi, pour chaque nombre de cartes bleues qu'on peut exiler de sa main, une façon de le lancer (`exileN`), deux mana de moins par carte. Disrupting Shoal : une variante par valeur de mana que la main offre
+  (`altX3`), dont le nom porte X, que `lanceSort()` reprend. **Cleave** (Winged Portent) : un second sort sur la même carte (`def.cleave`), proposé comme variante.
+- **Les coûts.** `Behold` / `RevealOrChoose` retiennent la plus grande force montrée (Dragon's Fire), et `Count$OptionalGenericCostPaid.A.B` lit si le coût facultatif a été payé (Dispelling Exhale) ; `GainLife<3/Player.Opponent>`
+  (Invigorate) ; un coût `UnlessCost$ XX` double (Thassa's Intervention) ; une réduction de **mana de couleur** (`ReduceCost | Color$`, Even the Score) ; `ConditionManaSpent$ W` (Batwing Brume) ; `ConditionPhases$ Main1,Main2`
+  (l'« addendum » d'Unbreakable Formation) ; l'état du lancement relevé au moment de lancer (`s.lanceeEn.forces`, Lifestream's Blessing).
+- **Mémoires et marqueurs.** `Proliferate | RememberPut` puis `Phases | AnyNumber` (Ripples of Potential) ; les créatures qui ont convoqué le sort (`Convoked`, Lethal Scheme : `o.convoquees`) ; des jetons « d'origine » et un
+  déclencheur réflexe répété (Faebloom Trick, `TriggerAmount`) ; `ChooseNumber | Random` et `DigUntil | ImprintRevealed` (Tibalt's Trickery) ; `AddOrRemoveCounter` (Clockspinning, la suspension comprise) ; un marqueur d'une
+  sorte sur chacune des autres créatures (Contractual Safeguard) ; `ChangeZoneAll | RememberLKI` et `AtEOT$ YourExileUpkeep` (Olórin's Searing Light, Rally the Ancestors) ; la suspension donnée par un sort (Delay).
+- **Tours, déclarations, votes.** Un tour en plus qui porte un déclencheur retardé (Final Fortune : `toursEnPlus` garde un objet, `demarreTourEnPlus()`) ; celui qui lance Master Warcraft répond aux questions « attaquants » et
+  « bloqueurs » ; celui qui lance Illusion of Choice vote pour tous. **Vie** : `CantLoseLife` (Everybody Lives!). Hellish Rebuke : un permanent adverse qui blesse le lanceur est sacrifié et son contrôleur perd 2 points de vie.
+  Storyweave : les prochains « enchantement créature » du tour entrent avec deux marqueurs, une fois (`P.entreesPlus`). Power Sink : `TapAll | Defined$`, `DrainMana`.
+- **Une correction de fond.** `TargetedPlayer$Valid Artifact.YouCtrl` se lisait du côté du joueur qui lance ; « you » est le joueur visé (Curious Herd). Un `P.rng()` mal appelé (choix d'un nom au hasard) lève maintenant
+  `entierHasard()`. Un tour en plus avec `SkipUntap` (Savor the Moment) reste accepté.
+Limites : Waterbend ne se paie qu'en mana (on ne tape pas d'artefact ni de créature pour y aider) ; Master Warcraft et Illusion of Choice font répondre le lanceur, mais un automate répond avec ses propres yeux, non ceux du joueur
+qu'il dirige ; Critical Hit lit tout jet de dé comme naturel (le moteur ne modifie aucun jet) ; une capacité sur la pile n'est pas une cible que le moteur propose (Not of This World ne contrecarre que des sorts).
+
+**Lot F102 : le copieur Dominion Saboteur et quatre gestes de la table** (`js/forgeClones.js`, `js/forgeManaRestreintB.js`, `js/jeuManaChoix.js`, `js/jeuRevelations.js`, `js/tableAnnuler.js`).
+- **Dominion Saboteur** : `Clone | RememberCloneOrigin` retient le modèle copié, `PutCounter | CounterType$ EachFromSource` pose sur le clone un marqueur de chaque sorte, autant que le modèle en porte ;
+  la copie n'est pas légendaire (`NonLegendary`).
+- **Du mana restreint, engagé à la main** (Herd Heirloom). Au paiement manuel, une source n'était proposée que si elle payait quelque chose de précis ; le mana restreint ne se juge qu'au sort qu'il paie, qu'on ne connaît
+  pas en engageant. Ces sources sont proposées à part (`actionsManaRestreint()`) : l'action engage le permanent et verse son mana dans `J.poolR`, d'où seul un sort permis le tire. La réserve (`reserveHTML()`) le montre
+  à part, avec ce qu'il paie.
+- **Choisir quel mana paie le générique.** Quand la réserve ordinaire offre un vrai choix — plus de mana qu'il n'en faut pour le générique, de plus d'une couleur —, un siège humain se voit poser la question
+  (`choisitManaPaye()`, q = `modes`, une unité de mana par choix) avant de lancer un sort ou d'activer une capacité ; la réponse est retenue dans `J.prefGen`, que `debite()` (js/jeuMana.js) honore avant le solveur.
+  Un siège automatique ne la voit jamais ; le mana que paieraient des sources encore dégagées reste affaire du paiement à la main.
+- **Montrer toutes les cartes révélées** (Sanar, Etali). `DigUntil` et `Dig` notent ce qu'ils révèlent (`noteRevelation()`, `P.revelees`, valable pour la résolution en cours) ; le choix de cartes qui en touche une
+  (`choisitCartes()`) et la question « le faire ? » d'un effet optionnel emportent la liste (`extra.revelees`), suivie à travers les déplacements (`suit()`). L'interface montre toutes les cartes, grise celles qu'on ne
+  peut pas prendre (`tGrise`). Limite : un choix à un seul candidat obligatoire se fait sans question, donc sans cette liste ; les révélations d'un adversaire ne sont montrées que dans une question qu'on se voit poser.
+- **Annuler.** Le moteur étant déterministe, `annuleTable()` rejoue la partie avec les réponses qui précèdent la dernière de ce siège (`TABLE.points`, relevés par `recoitReponse()`) ; le bouton « ↶ Annuler » paraît quand une
+  question attend le joueur et qu'aucun autre humain ne joue à la table. Les automates sont refaits avec un agent neuf : ils peuvent jouer autrement qu'avant.
+
+**Correctif : les Umbra** (`js/forgeInstantsE.js`). `AffectedDefined$ AttachedBy Self`, qu'écrivent une cinquantaine de cartes (Snake Umbra, Hyena Umbra…), n'était pas une désignation que le moteur sût lire : la
+statique n'atteignait personne, et l'aura passait pour complète sans rien faire — ni +1/+1, ni capacité accordée. Elle désigne maintenant la créature à laquelle la source est attachée.
+
+**Lot F103 : ce que la couverture disait complet sans l'être** (`js/forgeFiltresE.js`, `js/forgeCouverture.js`, et des retouches de `js/jeuEtat.js`, `js/jeuActions.js`, `js/jeuPile.js`, `js/jeuCoutsB.js`, `js/jeuFaces.js`, `js/jeuDeclencheurs.js`, `js/forgeDeclencheurs.js`, `js/forgeStatiquesB.js`, `js/forgeStatiquesD.js`). Les Umbra
+l'ont montré : une désignation ou un filtre inconnu ne laisse rien passer, et la carte qui s'en sert passait pour complète sans rien faire. La couverture ne lisait pas toutes les clés où ils se glissent ; elle lit
+désormais `AffectedDefined$`, `ConditionDefined$`, `ChooseFromDefined$`, `Object$`, `PresentDefined$` (désignations), `Valid$`, `ConditionPresent$`, `ValidCause$`, et `Choices$` quand ce n'est pas une liste de SVars (filtres).
+Cet audit a retrouvé cent vingt cartes « complètes » à tort ; la plupart sont maintenant lues pour de bon, les autres sont honnêtement partielles :
+- **Ce qui s'est passé ce tour** : `DrawnThisTurn` (Sylvan Library : la carte piochée se souvient de son tour, `o.piocheTour`), `blockedThisTurn`, `SaddledThisTurn` (l'équipage retient qui l'a payé),
+  `sneaked`, `spectacle`, `firstTurnControlled`, `ManaSpent EQ0` (Nix), `CastSa Spell.OppCtrl|Warp|Mayhem`.
+- **Les extrêmes** : `leastPower`, `leastToughness`, `…ControlledByOpponent` (Penregon Besieged), `greatestCMC_…ControlledByRemembered` (Summon: Valefor, Discovery), `greatestRememberedCMC` (Cait),
+  `yardGreatestPower` ; pour les joueurs, `withMostLife` (The Black Gate), `withLowestLife` (Loxodon Peacekeeper), `lifeEQX`, `OpponentOf Remembered`.
+- **Le lot d'un déclencheur « one or more »** : `TriggeredCards` et `TriggeredSources` (Colossal Grave-Reaver, Twilight Diviner, Zurgo and Ojutai) — la collecte garde tous les évènements du lot
+  (`P._evtsLot`), et chaque déclenchement retient ceux qui le satisfont (`e.lotIds`).
+- **Ce que le coût a payé** : `Collected` (cartes exilées pour collecter des indices), `Discarded`, `Returned`, `Tapped` (`P.coutPaye`, `ctx.engages`) ; `TopThirdOfLibrary` (Assemble the Team).
+- **Parenté** : `sharesControllerWith`, `sharesCardTypeWith …`, `sharesNameWith Battlefield|ThisTurnCast`, `doesNotShareNameWith Remembered`, `SharesColorWith ChosenCard|Imprinted|Valid …`, `IsTargeting …`,
+  `CanBeEnchantedBy`, `CanBeSacrificedBy`, `targetedBy`, `AllColors`, `hasANonBasicLandType`, `withSuspend`, `DoubleFaced`.
+- **Une protection au choix** : l'incolore (Giver of Runes) et un type de carte (Pippin) s'ajoutent aux couleurs.
+- **Karn's Sylex** : « can't pay life… that aren't mana abilities » — une capacité de mana peut encore payer de la vie. **Waterbend {X}** : le coût additionnel `X` se perdait (`hausseDeCout()`), le sort partait avec X = 0.
+- **Une erreur de ma façon, défaite** : au lot F101 j'avais déclaré `ValidCause` connu partout pour qu'Autumn's Veil passe ; les remplacements `Moved` et les déclencheurs `Discarded` de plusieurs cartes
+  (Ajani's Last Stand, Uphill Battle…) passaient alors pour complets. Il n'est connu que de `Counter` ; `Moved.ValidCause` reste borné à ses deux valeurs lues.
+Restent honnêtement partiels : `An Unearthly Child` (compagnon du Docteur), `Protective Sphere` (la couleur de l'activation), `Silumgar Scavenger` (exploité), `Uphill Battle`, `Jorn, God of Winter` (une cause de déplacement).
+
+**Correctif F104 : les quantités lues sur le sort lancé** (`js/forgeFiltresE.js`, `js/forgeExprB.js`, `js/forgeCouverture.js`). Wistfulness (et Vibrance, Emptiness, Catharsis, Deceit : les Incarnations d'Évoque) ne faisaient rien à l'entrée,
+bien que le mana exigé fût payé. Trois causes mêlées : la condition `CastSA>Count$Adamant_2.Green.2.0` (une quantité lue sur le *sort lancé*) n'était lue de personne — le préfixe `CastSA>` la faisait passer entre les
+mailles de la couverture, qui l'estimait sans expression ; `Adamant_2` demandait toujours trois mana au lieu de deux (`Adamant` sans nombre : trois) ; et `Adamant.Colorless` n'existait pas. Maintenant :
+- **`CastSA>Count$…`, `CastSA>Collected$Amount`, `CastSA>Returned|Discarded$CardManaCost`** se lisent sur le lancement que le permanent garde (`o.lance` : mana dépensé, cartes exilées pour collecter des indices, cartes
+  renvoyées ou défaussées par le coût). Dralnu's Pet entre ainsi avec autant de marqueurs que la valeur de mana de la créature défaussée au coût de kicker.
+- **`Spawner>Sacrificed$CardPower`, `Spawner>TriggeredCard$…`** : la quantité d'un déclencheur réflexe ou retardé se lit dans le contexte de la capacité qui l'a créé (Heart-Piercer Manticore, Bolg of the North, Nine-Lives
+  Familiar). Le coût « sacrifier une créature » garde son instantané (`P.coutPaye.sacrifies`) ; un `ImmediateTrigger` et un `DelayedTrigger` emportent `spawner`.
+- **La couverture** lit le préfixe `Préfixe>` d'une expression : trois cartes qui passaient pour complètes sans l'être sont apparues, puis sont lues pour de bon.
+
+**Précision : une capacité sans cible légale se dit** (`js/jeuPile.js`). Gladiolus Amicitia, quand il va chercher un terrain à l'entrée, déclenche bien son *landfall* sur ce terrain — mais « another target creature you control » demande une autre créature : seul, le déclencheur n'a
+aucune cible légale et est retiré de la pile, comme le veulent les règles. Le moteur le faisait sans rien dire, d'où l'impression qu'il ne se déclenchait pas : le journal écrit maintenant « aucune cible légale, la capacité déclenchée est retirée ».
+
+**Lot F105 : les rituels d'EDHREC** (`js/forgeRituels.js`, `js/forgeRituelsB.js`, et des retouches de `js/forgeExpr.js`, `js/forgeValide.js`, `js/forgeEffetsE.js`, `js/jeuHistorique.js`, `js/forgeMotsCles.js`, `js/forgeInstants.js`, `js/forgeInstantsG.js`, `js/forgeCoutsC.js`, `js/jeuActions.js`, `js/forgeCouverture.js`). Des 63 rituels que le moteur ne jouait pas entièrement, 39 le sont maintenant ; d'autres cartes en profitent au passage (le banc mesure 97 cartes complètes de plus sur l'ensemble des scripts, 42 sur EDHREC). Ce qu'il a fallu apprendre :
+- **Des cibles qui dépendent de X ou les unes des autres** : `TargetsWithDifferentCMC` (Agadeem's Awakening : des valeurs toutes différentes, au plus X), `TargetsWithDifferentNames`, `MaxTotalTargetPower` (Reunion of the House : dix de force au total).
+  X est annoncé avant les cibles (`s.xAnnonce`), et le seuil `cmcLEX` le lit ; l'IA prend X au plus grand, sauf pour un nombre exact de cibles.
+- **Ce que le coût a payé** : `Discarded$Valid` (Grab the Prize), `Sacrificed$Amount` (Devouring Greed) ; un sort lancé de l'exil à son coût de présage (`Count$Foretold`, Haunting Voyage) ; `MayFlashCost` : lancer comme avec la célérité en payant un coût de plus, à la vitesse d'un éphémère seulement
+  (Tegwyll's Scouring) ; un rappel dont le coût s'engage ou montre (`Flashback` avec `tapXType`…) ; `CastWithFlash | ValidSA$ Spell.XCostLE3` (Silver Scrutiny : hors de la vitesse d'un rituel, X ne passe pas trois).
+- **Les joueurs** : désignés par ce qu'ils contrôlent (`Player.controlsA,controlsB`, Fade from History), la valeur la plus haute parmi eux (`PlayerCountPlayers$HighestCardsInHand`, `HighestValid …`), ceux qui sont adversaires parmi les contrôleurs des cartes retenues,
+  les joueurs à la moitié de leur vie de départ (Game Over), la vie et la main du joueur de la boucle (Pox Plague), l'échange de vie avec la différence retenue (Profane Transfusion), les commandants lancés depuis leur zone (Commander's Insight), `ParentTargetedController` (Season of the Burrow).
+- **Boucles et votes** : `RepeatEach | RepeatTargeted`, le vote de cartes (`VoteCard`, Council's Judgment), `ChangeZoneAll | Defined$ Player.IsRemembered` — Molten Psyche ne mélangeait la main de personne : le filtre de propriétaire n'était jamais accolé au type (`Card.RememberedPlayerOwn`, pas `Card+…`).
+- **Les saisons** : les modes à « pattes » (`Pawprint`), cinq au total, choisis l'un après l'autre jusqu'à ce que le budget soit épuisé ou que le joueur s'arrête (Season of Gathering, Season of the Burrow).
+- **Ce qui s'est passé avant** : le tour d'avant (`P.histPrec` : Command the Stage), ce qui a quitté le champ ce tour (Tale of Momo), les terrains qui ne se dégagent pas à la prochaine étape (Bontu's Last Reckoning, `terrainsGeles`), un second lancement du même nom (`J.lancesNom` : Approach of the Second Sun gagne
+  la partie au deuxième lancement depuis la main) ; le sort qui se résout compte encore parmi `ValidStack` pour lui-même.
+- **Une régression que la mesure a révélée** : `expressionsDe` ne suivait pas `SVar$Nom` (la quantité d'une autre SVar), ce qui laissait passer sans lecture six cartes tenues pour complètes ; elle le suit désormais, et ces six sont jouables (les expressions manquantes sont écrites).
+
+Restent injouables, volontairement : les Attractions (Step Right Up), Planeswalk et le chaos (Path of the Pyromancer), `Beam me up` (Federation Resupply), `Demonstrate`, `Overload`, `Replicate`, `Escalate` avec un coût d'engagement, `Forecast`, les choix secrets
+(`Secretly` : Wheel of Misfortune, Prisoner's Dilemma), `AssignGroup` (Khorvath's Fury, Pir's Whim), le vote avec plusieurs voix (Mob Verdict, Expropriate), `ChangeText` (New Blood), `Prowl` et `Bloodthirst`, le mot-clé `decayed`, le coût « payer la moitié de sa vie » payé par n'importe quel joueur
+(Temporal Extortion) et celui qui choisit un type de créature (Celestial Reunion). Aucun n'est cher à écrire seul ; aucun ne vaut ce que coûte un mécanisme de plus pour une carte.
+
+**Lot F106 : les artefacts d'EDHREC** (`js/forgeArtefacts.js`, `js/forgeArtefactsB.js`, et des retouches de `js/forgeRituelsB.js`, `js/forgeInstants.js`, `js/forgeStatiques.js`, `js/forgeInterdits.js`, `js/jeuVariantes.js`). Des 68 artefacts que le moteur ne jouait pas entièrement, 21 le sont maintenant,
+et les 47 autres ne sont pas oubliés : chacun demande un mécanisme à lui seul (voir plus bas). Ce qui a été appris, carte par carte :
+- **Whip of Erebos** : `Animate | LeaveBattlefield$ Exile` — la créature revenue s'exile si elle quitte le champ (`o.exilSiQuitte`, déjà lu par `destinationRemplacee`) ; `sVars` n'est qu'un indice pour l'IA (Vorpal Sword aussi).
+- **Teferi's Puzzle Box** : `ChangeZoneAll | DefinedPlayer` ne déplace que les cartes du joueur désigné (le joueur du déclencheur), le temps du déplacement ; la main entière part sous la bibliothèque, puis autant de cartes sont piochées.
+- **The Skullspore Nexus** : `TriggerObjectsCards$CardPower`, la force totale du lot de créatures mortes ensemble (le lot que `noteLotDeclencheur` garde, js/forgeFiltresE.js).
+- **Aligned Hedron Network** : `ChangeZoneAll | Duration$ UntilHostLeavesPlay` — ce qui est exilé revient quand la source part ; si elle est déjà partie, rien n'est exilé.
+- **Sarevok's Tome** (`Count$Initiative.2.1`), **Hope of Ghirapur** (le joueur blessé en combat par cette source), **Iron Mastiff** (`HasPropertyDefending` : les joueurs qui font face à un attaquant), **Darksteel Angel** (`CantPutCounter`, lu par `poseMarqueurs`), **Tangle Wire** (`Tap | Tapper`, sans effet de jeu).
+- **Norn's Annex** : la taxe d'attaque `{W/P}` par attaquant — du mana blanc si l'on en a, sinon deux points de vie, au choix de celui qui attaque ; sans paiement, la créature n'attaque pas.
+- **Trinisphere** : `SetCost | RaiseTo` — un sort coûte au moins trois mana tant que l'artefact est dégagé (le générique complète). Un sort à X compte X pour zéro, comme dans la règle.
+- **Darksteel Monolith** : `MayPlayAltManaCost$ 0` d'une carte de la main — elle se lance pour {0} une fois par tour ; la mécanique des permissions le tenait déjà, seule la lecture de la statique le refusait.
+- **Wedding Ring** (`controlsArtifact.namedWedding Ring`), **Blitzball Stadium** (`Count$DifferentCounterKinds`), **Bounty Board** (`Player.OpponentOf TriggeredCardController`), **Zenith Chronicler** (`NonTriggeredCardController`), **Unidentified Hovership** (`Player.HasCardsInExile_…_GE1`) : des joueurs ou des quantités désignés par rapport à une carte du déclencheur.
+- **Rammas Echor** : l'exaltation accordée pour le tour (`PumpAll | KW$ Exalted`) — le déclencheur de l'exaltation est compilé une fois, puis posé sur chaque créature visée.
+- **Weathered Sentinels** : un défenseur n'attaque que les joueurs qui nous ont attaqués à leur dernier tour (`CanAttackDefender | ValidAttacked`) ; on relève, par joueur, qui il a attaqué à son tour et à celui d'avant.
+- **`Count$ValidStack` compte le sort qui se résout** : il n'est déjà plus dans la pile, et `Card.Self` ne le trouvait plus (c'est ce qui empêchait Approach of the Second Sun de gagner la partie, lot F105).
+
+Restent injouables ou partiels, faute d'un mécanisme qui ne servirait qu'à eux : le mana noté ou dépensé (Jade Orb of Dragonkind, Jeweled Amulet, Doubling Cube, Coin of Mastery, Thousand Moons Smithy), les remplacements de copie ou de jeton (Twinning Staff, Mirrormind Crown), `Moved` avec `Prevent` ou `Discard`
+(Grafdigger's Cage, Library of Leng), les changements de contrôle et de combattants (Coveted Jewel, Gustha's Scepter, Misleading Signpost, Midnight Crusader Shuttle), les mots-clés accordés qui se déclenchent à la mort (Cauldron of Souls : persist), les dés (Celebr-8000), les clones à choix (Brudiclad),
+les véhicules et leur équipage (Mechtitan Core, Luxurious Locomotive, Mighty Servant of Leuk-o, Mindlink Mech), les verrous de mana de Damping Sphere, un coût qui se lit dans une SVar (Draco) et les métamorphoses (Ratchet, The Irencrag, Skrelv).
+
+**Lot F107 : les derniers rituels d'EDHREC** (`js/forgeRituelsC.js` à `js/forgeRituelsF.js`, et des retouches de `js/forgeMotsCles.js`, `js/jeuActions.js`). Les 26 rituels qui restaient sont désormais tous lus entièrement par le moteur — avec, pour quelques-uns, une
+simplification assumée (en dernier). Ce qu'il a fallu écrire :
+- **Voter, assigner, choisir en secret** (`js/forgeRituelsD.js`). Chaque joueur répond à son tour ; le « secret » n'est qu'un affichage, car aucune réponse ne dépend d'une autre. `Vote | EachVote` (Expropriate : chaque voix joue son choix, le votant en mémoire),
+  `Vote | VotePlayer` (Mob Verdict : voter pour un autre joueur, puis `RepeatEach | AmountFromVotes` joue le nombre de voix reçues dans la SVar `Votes`), `ChooseNumber | Secretly | Highest | NotLowest` (Wheel of Misfortune), `AssignGroup`
+  (Khorvath's Fury, Pir's Whim : le lanceur dit ami ou ennemi pour chaque joueur, le premier choix de `Choices` est celui des amis), `RepeatEach | ClearRememberedBeforeLoop`, `GenericChoice | Secretly` et les joueurs « notés » (`Bookkeeping | NoteCardsFor`,
+  Prisoner's Dilemma), `DamageAll | ValidPlayers$ Remembered`, et `UnlessCost$ LifeTotalHalfUp` (Temporal Extortion : n'importe quel joueur peut payer la moitié de sa vie, arrondie au-dessus, pour la faire contrecarrer ; l'IA répond non par défaut).
+- **Des mots-clés qui changent le coût** (`js/forgeRituelsE.js`). `Escalate` et `Replicate` payés en engageant des créatures (`tapXType`), `Forecast` (une capacité qui s'active de la main, à son entretien, une fois par tour : Skyscribing), `Demonstrate` (copier le sort ; si on le fait, un adversaire
+  choisi en copie un aussi), `Prowl` (la variante n'existe que si une créature du même type a blessé un adversaire en combat ce tour) et `Count$BloodthirstAmount`, `Decayed` (ne bloque pas, se sacrifie à la fin du combat où elle a attaqué ; accordée par `Pump` ou imprimée),
+  `PutCounter | RememberPut` (Overload de Fangs of Kalonia et de Spectacular Showdown : l'Overload lui-même était déjà recompilé par `js/forgeMotsClesE.js`, il ne manquait que de retenir les créatures touchées).
+- **Les derniers choix** (`js/forgeRituelsF.js`). Secret of Bloodbending : `ControlPlayer | Combat` — diriger un adversaire pendant son prochain combat, ou tout son tour si le coût facultatif est payé (`Condition$ OptionalCost` avec `ConditionOptionalPaid`), `P.controles` portant
+  désormais un drapeau `combat` ; Celestial Reunion : « choose a creature type and behold two » comme coût facultatif (`ChooseCreatureType`, le type se lit ensuite par `ChosenType`) ; Green Sun's Twilight : `DigMultiple | ChangeLater` (révéler, choisir sans déplacer, retenir, imprimer le reste), `DestAltSVarCompare` et `RandomOrder` ;
+  Mythos of Snapdax : `ChooseCard | ChooseEach` et `ConditionManaNotSpent` ; New Blood : `ChangeText`.
+- **Petites pièces** (`js/forgeRituelsC.js`). `Beam me up` (un rappel qui renvoie une créature en main), `SetState | TurnFaceDown` (Illithid Harvester : 2/2 Horreur face cachée), `Play | CopyCard` avec `Amount$ All` (Psionic Ritual), `PutCounter | ChoiceOptional` (Finality), et — faute de pioche d'attractions ou de deck de plans —
+  `OpenAttraction`, `Planeswalk`, `ChaosEnsues` qui le disent au journal et ne font rien d'autre.
+
+Les simplifications : **New Blood** remplace le mot du type choisi partout dans la définition recopiée de la créature (types, filtres des capacités), pas dans l'oracle qu'on lit à l'écran. **Step Right Up** et **Path of the Pyromancer** jouent leur part sans attractions ni plans :
+c'est la règle quand on n'a pas de pioche d'attractions ou de deck de plans, et le moteur n'en tient aucun. **Skyscribing** : le sort lui-même et sa prévision de la main sont joués ; la révélation de la carte que la prévision demande est sans objet (la main n'est cachée à personne dans l'atelier).
+
+**Lot F108 : les derniers artefacts d'EDHREC** (`js/forgeArtefactsC.js` à `js/forgeArtefactsJ.js`, et des retouches de `js/forgeInstantsD.js`, `js/forgeStatiques.js`, `js/forgeRituelsB.js`, `js/forgeRituelsC.js`, `js/jeuMana.js`, `js/jeuActions.js`, `js/jeuPile.js`, `js/jeuOpsA.js`, `js/jeuCoutsX.js`, `js/jeuDeclencheurs.js`). Les 49 artefacts qui restaient sont tous lus entièrement. Un mécanisme chacun, par fichier :
+- **Petites pièces** (`C`). `PutCounter | RandomType | UniqueType` (Crystalline Giant), le coût d'une SVar (Draco : `coutUnless()` lit tout nom), `Mode$ Devotion` (Altar of the Pantheon), `UntapAll` (The Millennium Calendar : les marqueurs « time » sur le champ sont des marqueurs ordinaires, `forgeInstantsD.js` ne les prenait que sur une carte exilée), `GameLoss | ReplaceWith` (The Golden Throne : exiler la source, vie à 1),
+  `Animate | Name` (The Irencrag devient Everflame, équipement légendaire à 3).
+- **L'équipage** (`D`). `TapPowerValue` (Interface Ace équipe par sa solidité, Hotshot Mechanic avec deux de plus), `BecomesCrewed` (la première fois du tour, le nombre exact d'équipiers : Mighty Servant of Leuk-o), `TriggeredCrew` et l'évènement lisible quand on choisit les cibles d'une capacité déclenchée (`P.evtCible` : Mindlink Mech), `Count$CrewSize` et `Crew:N:ActivationLimit$ 1`.
+- **Le mana** (`E`). Le mana d'une source qui change le sort (Jade Orb of Dragonkind : un marqueur et le mauvais œil jusqu'au prochain tour ; Coin of Mastery : un marqueur par mana d'artefact, d'après `lance.manaDe`), `Spell.ManaFromCard.StrictlySelf` (Thousand Moons Smithy, Brass's Tunnel-Grinder), `ManaRestriction` (Myr Superion : seules les sources voulues paient ; le mana déjà flottant n'est pas jugé),
+  les capacités de mana « spéciales » qui passent par la pile — noter la couleur dépensée (Jeweled Amulet), doubler la réserve (Doubling Cube) —, `Ripple` (Thrumming Stone), « you descended », deux couleurs choisies (Tablet of the Guilds), `HasXManaCost` (Brass Infiniscope), le mana qui dure tout le tour (`PersistentMana`, Birgi).
+- **Des cartes qui changent de règle** (`F`). `Animate | Replacements` (Realmbreaker : un terrain volé s'exile s'il part ; The Book of Exalted Deeds : « you can't lose the game »), l'embaumement donné à une carte du cimetière (Cursecloth Wrappings), `Persist` accordé pour le tour (Cauldron of Souls), `Dig | FaceDown | GainControl` (Cybership), les créatures de Grimoire of the Dead qui reviennent Zombies noirs.
+- **L'équipement** (`G`). `blockingValid` (Sting), `Unattach` en coût (Sunforger), `Unattached` et `TriggeredObjectLKICopy` (Grafted Exoskeleton : la créature est sacrifiée quand l'équipement se rattache ailleurs ou quitte le champ), `ChangesController` (Gustha's Scepter), toxique et « hexproof from » une couleur choisie (Skrelv).
+- **Dés, jetons, début de tour** (`H`). `RollDice | SubsForEach | NoteDoubles` (Celebr-8000), `sharesCreatureTypeWithAll Tapped` (Cryptic Gateway), `TurnBegin` (Planetarium of Wan Shi Tong), `Clone | CloneTarget` (Brudiclad), une carte exilée qui reçoit un déclencheur et des marqueurs (Cosima : `o.animeExil`, lu par `capacitesDe()` et `sourcesHorsChamp()`).
+- **Le combat** (`I`). `AttackerUnblockedOnce` (Coveted Jewel), `ChangeCombatants` (Misleading Signpost : l'attaquant change de cible ; Midnight Crusader Shuttle : une créature volée entre au combat), `VillainousChoice`, `GainControl | Choices`.
+- **Les remplacements** (`J`). `Moved | Prevent` (Grafdigger's Cage), la défausse remplacée par la bibliothèque (Library of Leng), `CopySpell` (Twinning Staff : une copie de plus par lot de copies — tempête, réplication, copie d'un sort), `CreateToken | Layer$ Copy` (Mirrormind Crown), `ProduceMana` et `RaiseCost | Relative` (Damping Sphere), les cartes exilées en payant rendues quand le jeton part (Mechtitan Core), `More Than Meets the Eye` et `Living metal` (Ratchet).
+
+Les écarts : **Library of Leng** propose de remettre la carte au dessus après la défausse (les déclencheurs de la défausse ont donc déjà eu lieu). **Myr Superion** ne juge pas le mana qui flotte déjà dans la réserve. **Damping Sphere** ne change que le mana produit par le paiement automatique, pas celui qu'un joueur tire d'un terrain à la main. **Twinning Staff** compte un lot par mot-clé ou par effet de copie, jamais par copie isolée.
+**Market Gnome** : son second déclencheur (exilé pendant un « craft ») ne sert à rien, le moteur n'a pas de carte jouable qui lance un craft. **Birgi** : la statique des « boast » ne change rien, le moteur n'a pas de capacité de ce genre ; son mana persistant, lui, joue.
+
+**Lot F109 : les enchantements d'EDHREC** (`js/forgeEnchantements.js` à `js/forgeEnchantementsH.js`, `js/forgeBlocMultiple.js`, `js/forgeDephasage.js`, et des retouches de `js/forgeStatiques.js`, `js/forgeEffetsE.js`, `js/forgeRituels.js`, `js/forgeRituelsD.js`, `js/forgeCopies.js`, `js/forgeDurees.js`, `js/forgeExpr.js`, `js/forgeManaB.js`, `js/forgeDes.js`, `js/jeuCombat.js`, `js/jeuCouches.js`, `js/jeuCaracteristiques.js`, `js/jeuLancer.js`, `js/jeuOpsB.js`, `js/jeuFaces.js`). Les 66 enchantements qui n'étaient pas complets sont tous lus entièrement : les 905 enchantements d'EDHREC le sont. Un mécanisme chacun, par fichier :
+- **Petites pièces et sagas** (`forgeEnchantements.js`, `B`). Jouer depuis plusieurs zones dont le commandement (Dracogenesis, As Foretold), `WitherDamage` (Everlasting Torment), les Cas (`Solved`, `IsSolved`), `TapAll`, `Read ahead` (la saga commence au chapitre choisi : `chapitreInitial()`), le dernier chapitre qui se déclenche (`AbilityTriggered`), les marqueurs de radiation, `Recruit`, `Vote | UpTo`.
+- **Des effets au détail** (`C`). Un Dragon de chaque couleur (`PutCounter | ForColor`), les dégâts de trop (`ExcessDamage`), `MayFlashSac` (Necromancy : lancée hors rituel, la créature ranimée est sacrifiée au nettoyage), une carte exilée jouable sous condition (Monk Class), `Exiled$CardManaCost` (Food Chain), `DisableTriggers` (Nowhere to Run).
+- **Filtres et déclencheurs** (`D`). `sharesCreatureTypeWith Valid …` (Descendants' Path), `attacking TriggeredAttackedTarget` et `attacking Valid Planeswalker.OppCtrl` (Echoing Assault, Roar of Resistance), `Destroyed` avec le contrôleur de ce qui détruit (`TriggeredCauser`, Karmic Justice), `DungeonCompleted` (Loot Dispute), `SpellCast | IsSingleTarget` (Vesuvan Duplimancy), `SetState | Choices` (Ugin's Mastery), des copies de jetons de noms différents (Battle for Bretagard), la statique `CantBeActivated` depuis un cimetière (Ashes of the Abhorrent).
+- **Des effets de plus** (`E`). `Effect | ImprintOnHost` (Furious Rise : le nouvel effet remplace l'ancien, seule la dernière carte exilée reste jouable), le mana d'un terrain sacrifié (Squandered Resources, par la pile), `PlayerCountPlayers$LowestValid` (Sothera), `SurveilNum`, `Tap | CardChoices` (Guild Summit), deux kickers distincts `Kicker:G:W` (Stronghold Arena : variantes `kickD1`, `kickD2`, `kickD12`, et `/Thrice` dans les expressions), `CanEnchantEquippedBy` (Mantle of the Ancients), `Conspire` donné aux sorts de la pile (Raiding Schemes), `RemoveArtifactTypes` (Swift Reconfiguration).
+- **Le hasard et la pile** (`F`). `ChangeX` double le X d'un sort, `SpellAbilityCast | HasXManaCost` (Unbound Flourishing), `BecomesTargetOnce` (Leyline of Combustion : une fois par sort, quel que soit le nombre de cibles), `Explore` remplacé (Twists and Turns : surveiller 1 d'abord, le remplacement ne rejoue pas l'exploration), `FlipCoin | FlipUntilYouLose` avec les victoires en réserve (Mirror March), un dé de plus et le plus bas ignoré (Barbarian Class), payer 1 point de vie pour décaler un dé (Night Shift of the Living Dead), `TargetsWithSameCardType` (The Trickster-God's Heist).
+- **Le déphasage lié à un hôte** (`G`, `forgeDephasage.js`). Out of Time (les permanents reviennent dès que l'enchantement part) et The Phasing of Zhalfir (ils ne reviennent pas tant qu'on le contrôle) marquent des entrées de `P.horsPhase` ; le phasing, qui était dans `forgeEffetsG.js`, a son fichier.
+- **Types notés, jouer gratuitement** (`H`). `ChooseType | Note` (Long List of the Ents : un type que la saga n'a pas déjà noté), Triple Triad (les cartes exilées se jouent gratuitement ce tour : `jouableGratuit`), `RememberedPlayer` (Noble Heritage), dix dégâts d'une même source à un joueur (la face arrière de Hidetsugu Consumes All).
+- **Un bloqueur, plusieurs attaquants** (`forgeBlocMultiple.js`, Brave the Sands). `cb.bloqueurs` range un bloqueur contre un seul attaquant ; les attaquants de plus se rangent dans `cb.blocsSup`, et `cb.bloquesPar` les connaît tous. Le bloqueur répartit sa force, le létal à chacun dans l'ordre, le reste au dernier.
+
+Les écarts : **`SetName`** (Witness Protection, Honest Work) ne change que le nom affiché, le jeu ne lit jamais le nom d'une créature enchantée. **Squandered Resources** passe par la pile (le moteur ne tient pas une capacité de mana dont le type se choisit à la résolution après un sacrifice). **Echoes of Eternity** : `Panharmonicon | ValidZone$ Stack` est lu, mais seuls les déclencheurs de permanents sont doublés, pas ceux d'un sort sur la pile. **Brave the Sands** : l'IA ne déclare qu'un blocage par bloqueur, le second ne vient que d'une réponse du joueur. **Triple Triad** : une terre exilée n'est pas jouable (seuls les sorts le sont). **Night Shift** : un seul dé à la fois est décalé. **Unbound Flourishing** copie une capacité à X quand son X est supérieur à zéro. **Welcome to . . .** : « as long as you control » est lu comme « tant que la saga est sur le champ ». **Enhanced Surveillance** prend toujours les deux cartes de plus, sans demander.
+
 **Une propriété de filtre inconnue ne laisse rien passer**, une condition inconnue est fausse, un
 morceau de coût inconnu fait écarter la capacité : un script mal compris rend la carte plus faible,
 jamais plus forte.
@@ -1446,7 +2660,7 @@ n'est en jeu, les données vont de ce navigateur au nuage et en reviennent. Troi
 gouvernent.
 
 **Trois étages, fusionnés différemment** (`js/nuagePaquet.js`). Le **fond** — la collection, les
-decks avec tout ce qu'ils portent, le format personnalisé, les préférences d'achat — est l'intention
+acquisitions en cours, les decks avec tout ce qu'ils portent, le format personnalisé, les préférences d'achat — est l'intention
 du joueur, et se fusionne carte par carte. Les decks y forment un étage à eux, fusionné **dossier par
 dossier puis carte par carte** (`fusionneDecks()`, `js/nuageFusion.js`) ; **aucun marqueur de
 suppression n'est nécessaire**, la base à trois côtés tranchant seule les deux cas qui comptent — un
@@ -1461,6 +2675,16 @@ voyage en union sans conflit possible, et c'est lui qui fait le vrai gain : sans
 appareil refait des centaines d'appels pour retrouver ce que le premier savait déjà. Le paquet est
 une projection de `snapshot()` et se verse par `restore()` : la vue reste locale **par son absence
 du paquet**, non par une liste d'exceptions à tenir à jour.
+
+**Un calendrier court** (`js/nuage.js`). Un seul tour est automatique : celui de l'ouverture, si « Synchroniser à
+l'ouverture » est cochée ; ensuite, rien ne part chez Dropbox sans « Synchroniser maintenant ». Il y avait aussi un tour
+après chaque geste (au plus toutes les quinze secondes) et au retour sur l'onglet, et il tournait en pleine partie. Surtout,
+il bouclait : « *N* cartes reçues », le même *N* à chaque tour. Deux causes. `restore()` ne recopiait ni le texte
+complet ni le prix d'une carte que l'appareil connaissait déjà (un import de liste, sans texte) : la copie du nuage
+restait « plus garnie » que la nôtre après chaque versement, donc « reçue » de nouveau — et le versement relançait une
+sauvegarde, donc un tour. `restore()` les recopie maintenant, et `fusionnePaquets()` ne compte plus rien comme reçu
+quand la révision du distant est celle de notre dernier accord (`NUAGE.rev`) : personne n'a écrit depuis. Qui ne
+synchronise plus après chaque geste doit donc penser au bouton avant de changer d'appareil.
 
 **Une fusion à trois côtés** (`js/nuageFusion.js`) : le local, le distant, et la **base** — le fond
 au dernier accord, gardée dans IndexedDB. Sans elle, trois exemplaires d'un côté et deux de l'autre
@@ -1477,6 +2701,18 @@ croit remplacer, refusant en 409 si l'autre appareil a écrit entre-temps. L'API
 pas d'équivalent depuis qu'elle a retiré les `ETag`, et son jeton ne vit qu'une heure. Un tour se
 fait toujours dans le même ordre — **tirer, fusionner, verser, pousser** — et un conflit de `rev` se
 rejoue une fois sur le nouveau distant.
+
+**Revenir en arrière** (`js/nuageVersions.js`, `js/fenVersions.js`). Dropbox garde chaque écriture du fichier
+comme une révision — trente jours, cent quatre-vingts sur une offre professionnelle — et l'atelier n'en tient
+aucune copie : `dbxVersions()` lit la liste (`files/list_revisions`), `dbxLire('rev:…')` une version. Choisir
+une ligne ne fait que **lire** ; seul « Restaurer cette version » agit. Restaurer **ajoute une page à
+l'histoire, il ne la réécrit pas** : la version choisie est versée, puis poussée comme la plus récente,
+et celle qu'elle remplace reste dans la liste. Un tour ordinaire passe d'abord, pour que ce que cet appareil
+avait de non envoyé figure dans la révision remplacée. L'autre appareil la reçoit comme n'importe quel
+accord, par la fusion à trois côtés. Lister demande la permission `files.metadata.read`, que la
+synchronisation seule n'exige pas : un jeton accordé avant qu'on la coche ne l'a pas, et il faut
+reconnecter l'appareil. Une réponse `missing_scope` est donc distinguée d'un jeton mort (`err.portee`) — elle
+ne doit pas effacer les jetons.
 
 La sauvegarde locale, elle, garde son marqueur `v: 1`. Le passer à 2 ferait qu'un atelier resté sur
 le code d'hier rejetterait la sauvegarde — `restore()` refuse `d.v !== 1` — puis l'écraserait par un
@@ -1642,11 +2878,20 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
 - La page **Decks** répond à la question qui précède toutes les autres : sur quoi travaille-t-on.
   « Mes decks » montre une vignette par deck — avancement, taille visée, part possédée, reste à
   acheter, budget, restrictions — et porte les gestes : *Nouveau*, *Travailler dessus*, *Configurer*,
-  *Dupliquer*, *Supprimer*. « Liste d'achats » montre le total consolidé. La pastille de l'en-tête y
-  mène et dit le deck ouvert. Cet onglet ne montre aucune des cinq listes de cartes — des vignettes
-  de deck et un tableau d'achats ne se règlent ni en colonnes ni en groupes —, d'où son `liste` nul
+  *Dupliquer*, *Supprimer*. La liste d'achats, qui montre le total consolidé, a sa propre page **Wishlist**. La pastille de
+  l'en-tête mène à Decks et dit le deck ouvert. Cet onglet ne montre aucune des cinq listes de cartes — des vignettes
+  de deck ne se règlent ni en colonnes ni en groupes —, d'où son `liste` nul
   dans `ONGLETS` : le bouton « Affichage » s'efface alors, plutôt que de régler une liste
   qu'on ne voit pas.
+- **L'acquisition en cours** est l'entre-deux de la collection et de la liste d'achats : ce qui est
+  commandé et pas encore reçu. `S.enCours` (nom -> exemplaires) est sauvegardé par `snapshot()` ;
+  `restore()` ne le touche que si le champ est présent, si bien qu'une sauvegarde d'hier ou un paquet
+  de synchronisation laisse les commandes de l'appareil intactes — elles ne voyagent pas : une fusion
+  par le maximum ressusciterait une commande reçue sur l'autre poste. Une carte en route compte comme
+  **couverte** pour les paniers (`aAcheter()`, `wishlist()`, `coutDeck()`, `bilanDeck()`) et donc pour le
+  budget, mais **pas comme possédée** — suggestions, légalité et jeu lisent toujours la collection. C'est une
+  décision : le budget dit ce qu'il reste à acheter, non ce qu'on a engagé. « Reçue » verse tout à la
+  collection ; « Annuler » rend la carte à la liste d'achats.
 - Le dernier deck ne se supprime pas : l'atelier n'a pas d'état sans deck ouvert, et « supprimer »
   vaudrait « vider », qui a son propre bouton. Deux decks ne peuvent pas porter le même nom — un
   doublon reçoit un numéro —, sans quoi ils seraient indiscernables dans la pastille comme dans
@@ -1702,6 +2947,21 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
   exister, une carte qu'on ne possède pas y est comptée à l'achat —, et la fenêtre de confirmation
   annonce ce qu'elle retire, ce qu'elle garde, et combien de cartes du deck passeront à l'achat. Le
   geste qui prend tout reste « Effacer les données locales », dans la fenêtre des paramètres.
+- **Supprimer une carte, et garder la date de son ajout** (`js/collectionDates.js`). Chaque ligne et
+  chaque vignette de la collection porte un « ✕ » qui retire la carte entière, tous exemplaires, après
+  une fenêtre de confirmation (`openSupprCarteModal()`, `js/collection.js`) ; le « − » du champ de
+  recherche, lui, ôte un exemplaire. `S.collectionDates` dit quand les exemplaires sont venus — nom ->
+  `[[AAAA-MM-JJ, n], …]` : un jour où l'on ajoute deux exemplaires fait une entrée, non deux. Elle
+  n'est jamais écrite à la main : toute écriture dans la collection passe par `ajouteACollection()`,
+  `retireDeCollection()`, `supprimeDeCollection()` ou `videCollection()`, qui tiennent les deux tables
+  d'accord (un retrait ôte les exemplaires les plus récents). **Les dates ne couvrent pas forcément
+  toute la quantité** : une collection saisie avant elles n'en porte aucune, et l'on n'en invente pas ;
+  l'écart se lit « date inconnue ». La sauvegarde (`snapshot()`) les range ; `restore()` lit une
+  sauvegarde d'hier sans elles. Elles voyagent avec le fond de la synchronisation
+  (`fusionneDates()`, `js/nuageFusion.js`) : pour chaque date, le plus grand nombre vu d'un côté ou de
+  l'autre, puis rien au-delà de la quantité fusionnée. Une ligne affiche la première date et combien
+  d'autres (`05/01/2026 (+1)`), l'infobulle et la fiche les détaillent, et la collection se trie par
+  date d'ajout.
 - La collection et le deck portent les mêmes trois boutons — **Importer**, **Exporter**, **Vider** —
   et le même champ de recherche sous eux. Les deux barres divergeaient : « Ajouter » ouvrait une
   fenêtre, « Importer MTGO » n'était nommé que d'un côté, « Exporter » n'existait que pour le deck,

@@ -76,8 +76,14 @@ function compileDeclenchee(ligne, puces) {
 function compileActivee(ligne, puces) {
   const i = deuxPoints(ligne);
   if (i < 0) return null;
-  const avant = ligne.slice(0, i).trim(), ry = oteRythme(ligne.slice(i + 1).trim());
+  let avant = ligne.slice(0, i).trim();
+  const ry = oteRythme(ligne.slice(i + 1).trim());
   let m;
+  /* Channel — {1}{R}, Discard ~: s'active depuis la main, comme un cycle ; le
+     mot n'est qu'une étiquette, c'est la défausse de la carte qui la rend
+     possible là et pas sur le champ. */
+  const canal = (m = /^channel\s*[—-]\s*(.+)$/.exec(avant)) != null;
+  if (canal) avant = m[1];
   if ((m = /^([+-]?\d+|[+-]x)$/.exec(avant))) {
     const c = contexteOracle();
     const r = compileEffetModal(ry.txt, c, puces);
@@ -87,12 +93,18 @@ function compileActivee(ligne, puces) {
   if (/^(when|whenever|at) /.test(avant)) return null;
   const cout = coutActivation(avant);
   if (!cout) return {genre: 'activee', cout: null, effet: null, rates: [ligne]};
+  /* Une condition d'activation qu'on ne sait pas juger (« activate only if
+     you have no cards in hand », « only during your upkeep ») : la capacité
+     n'est pas offerte. Offerte sans sa condition, elle rendrait la carte
+     plus forte qu'elle n'est. */
+  if (/\bactivate (this ability )?only (if|during|while|when|before|after|from|on|any time)\b/.test(ry.txt))
+    return {genre: 'activee', cout, effet: null, rates: [ligne]};
   const c = contexteOracle();
   const r = compileEffetModal(ry.txt, c, puces);
   const ops = r.effet.ops;
   if (ops.length === 1 && ops[0].op === 'mana' && !r.rates.length && !c.cibles.length)
     return {genre: 'mana', cout, options: ops[0].options, parChaque: ops[0].parChaque || null, rates: []};
-  return {genre: 'activee', cout, effet: r.effet, vitesse: ry.vitesse, unefois: ry.unefois, rates: r.rates};
+  return {genre: 'activee', cout, effet: r.effet, vitesse: ry.vitesse, unefois: ry.unefois, rates: r.rates, ...(canal && cout.defausseSoi ? {zone: 'main'} : {})};
 }
 
 /* Ranger une ligne. `estSort` : la carte est un éphémère ou un rituel, et

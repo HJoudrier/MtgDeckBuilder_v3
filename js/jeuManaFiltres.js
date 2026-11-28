@@ -44,14 +44,16 @@ function filtresMana(P, j, pour) {
   for (const id of P.champ) {
     const o = obj(P, id);
     if (o.ctrl !== j || !aUnFiltre(o.def)) continue;
-    for (const k of capacitesDe(P, o)) {
+    for (const [i, k] of capacitesDe(P, o).entries()) {
       const c = k.cout;
       if (k.genre !== 'mana' || !c || !((c.mana && c.mana.total > 0) || c.renvoieSoi)) continue;
       if (k.restreint && !manaPermis(P, j, k.restreint, pour)) continue;
       if (activationInterdite(P, j, o, k)) continue;
       /* « Activate only as a sorcery » : une phase principale, pile vide. */
       if (k.vitesse === 'rituel' && !enPhasePrincipale(P, j)) continue;
-      if (Object.keys(c).some(f => c[f] && !['mana', 'engage', 'renvoieSoi'].includes(f))) continue;
+      if (Object.keys(c).some(f => c[f] && !['mana', 'engage', 'renvoieSoi', 'exileCimetiere'].includes(f))) continue;
+      /* Exiler N cartes de son cimetière, n'importe lesquelles (Sunken Palace). */
+      if (c.exileCimetiere && !(c.exileCimetiere.desc && c.exileCimetiere.desc.forge === 'Card' && typeof c.exileCimetiere.n === 'number' && P.joueurs[j].cimetiere.length >= c.exileCimetiere.n)) continue;
       if (c.engage && !peutEngagerSoi(P, o)) continue;
       let opts = k.options || [];
       if (k.montant) {
@@ -65,7 +67,7 @@ function filtresMana(P, j, pour) {
         opts = opts.map(s => s.repeat(n));
       }
       if (!opts.length) continue;
-      r.push({id, filtre: true, cout: c.mana || coutManaVide(), engage: !!c.engage, renvoie: !!c.renvoieSoi, options: opts, vie: 0, sac: false, reste: false});
+      r.push({id, i, filtre: true, cout: c.mana || coutManaVide(), engage: !!c.engage, renvoie: !!c.renvoieSoi, exileCim: c.exileCimetiere ? c.exileCimetiere.n : 0, ...(k.porte ? {portes: [{opts, porte: k.porte}]} : {}), options: opts, vie: 0, sac: false, reste: false});
     }
   }
   return r;
@@ -109,7 +111,7 @@ function planAvecFiltres(P, j, cout, x, pour, base) {
    n'en rappelle pas un autre : `EXCLUS_MANA` est alors rempli. */
 planPaiement = (g => function (P, j, cout, x, pour) {
   const p = g(P, j, cout, x, pour);
-  if (p || EXCLUS_MANA.size || !P.champ.some(id => aUnFiltre(obj(P, id).def))) return p;
+  if (p || EXCLUS_MANA.size || paiementManuel(P, j) || !P.champ.some(id => aUnFiltre(obj(P, id).def))) return p;
   return planAvecFiltres(P, j, cout, x, pour, g);
 })(planPaiement);
 
@@ -120,6 +122,7 @@ function activeFiltre(P, j, s, option, sup) {
   if (!o) return sup;
   if (s.engage) engageObjet(P, o, true);
   if (s.renvoie) deplace(P, s.id, 'main');
+  if (s.exileCim) P.joueurs[j].cimetiere.slice(0, s.exileCim).forEach(id => deplace(P, id, 'exil'));
   ajouteMana(P, j, option);
   return sup ? sommeMana(sup, s.cout) : s.cout;
 }

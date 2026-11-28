@@ -14,31 +14,41 @@ function* paieAutre(P, j, o, c) {
   let lki = null;
   if (c.engage) engageObjet(P, o);
   if (c.degage) degageObjet(P, o);
-  if (c.vie) P.joueurs[j].vie -= c.vie;
-  if (c.retire) { o.marq[c.retire.genre] -= c.retire.n; P.ver++; }
+  if (c.vie) payeVie(P, j, c.vie);
+  if (c.retire) { o.marq[c.retire.genre] -= c.retire.n; P.ver++; emet(P, {t: 'marqueurRetire', id: o.id, genre: c.retire.genre, n: c.retire.n}); }
   if (c.engageAutres) {
     const ids = champDe(P, j).filter(x => !x.engage && x.id !== o.id && correspond(P, x, c.engageAutres.desc, o, j)).map(x => x.id);
     /* Les créatures engagées : Station compte leur force (js/forgePaliers.js). */
     P.engagesCout = yield* choisitCartes(P, j, ids, c.engageAutres.n, 'Engager');
     P.engagesCout.forEach(id => engageObjet(P, obj(P, id)));
   }
+  if (c.degageAutres) {
+    const ids = champDe(P, j).filter(x => x.engage && x.id !== o.id && correspond(P, x, c.degageAutres.desc, o, j)).map(x => x.id);
+    (yield* choisitCartes(P, j, ids, c.degageAutres.n, 'Dégager')).forEach(id => degageObjet(P, obj(P, id)));
+  }
   if (c.sac) {
-    const ids = champDe(P, j).filter(x => correspond(P, x, c.sac.desc, o, j)).map(x => x.id);
-    (yield* choisitCartes(P, j, ids, c.sac.n, 'Sacrifier', 'sacrifice')).forEach(id => sacrifie(P, id));
+    const ids = champDe(P, j).filter(x => correspond(P, x, c.sac.desc, o, j) && !sacrificeInterdit(P, x, true)).map(x => x.id);
+    const choisis = c.sac.tout ? ids : yield* choisitCartes(P, j, ids, c.sac.n, 'Sacrifier', 'sacrifice');
+    /* « Equal to that creature's power » : ce que le coût a sacrifié, par son instantané (`Spawner>Sacrificed`, js/forgeFiltresE.js). */
+    P.coutPaye = {...(P.coutPaye || {}), sacrifies: choisis.map(id => instantane(P, obj(P, id)))};
+    choisis.forEach(id => sacrifie(P, id));
   }
   if (c.defausse) {
     const ids = P.joueurs[j].main.filter(id => id !== o.id && (!c.defausse.desc || correspond(P, obj(P, id), c.defausse.desc, o, j)));
-    (yield* choisitCartes(P, j, ids, c.defausse.n, c.defausse.exil ? 'Exiler de la main' : 'Défausser', 'defausse'))
-      .forEach(id => { if (c.defausse.exil) deplace(P, id, 'exil'); else defausseCarte(P, id, j); });
+    const pris = yield* choisitCartes(P, j, ids, c.defausse.n, c.defausse.exil ? 'Exiler de la main' : 'Défausser', 'defausse');
+    /* « If the discarded card was a creature card » : ce que le coût a défaussé se lit à la résolution (`Discarded`, js/forgeFiltresE.js). */
+    P.coutPaye = {...(P.coutPaye || {}), defausses: pris.map(id => { if (c.defausse.exil) return deplace(P, id, 'exil'); return defausseCarte(P, id, j); })};
   }
   const J = P.joueurs[j];
+  if (c.defausseTout) J.main.slice().forEach(id => defausseCarte(P, id, j));
   if (c.exileCimetiere) {
     const ids = J.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.exileCimetiere.desc, o, j));
     (yield* choisitCartes(P, j, ids, c.exileCimetiere.n, 'Exiler du cimetière')).forEach(id => deplace(P, id, 'exil'));
   }
   if (c.renvoie) {
     const ids = champDe(P, j).filter(x => correspond(P, x, c.renvoie.desc, o, j)).map(x => x.id);
-    (yield* choisitCartes(P, j, ids, c.renvoie.n, 'Renvoyer en main')).forEach(id => deplace(P, id, 'main'));
+    const rendues = yield* choisitCartes(P, j, ids, c.renvoie.n, 'Renvoyer en main');
+    P.coutPaye = {...(P.coutPaye || {}), renvoyes: rendues.map(id => deplace(P, id, 'main'))};
   }
   if (c.energie) J.energie -= c.energie;
   if (c.pioche) yield* pioche(P, j, c.pioche);
@@ -80,11 +90,21 @@ function* lanceSort(P, j, a) {
   if (d !== s.def) s.def = d;
   /* La variante se lit dès le choix des cibles (« if this spell was bargained »). */
   s.varianteLance = a.variante || null;
+  s.kicked = a.variante === 'kicker';
+  /* Quand elle a été lancée : « if you cast it during your main phase » (Return to Dust). */
+  s.lanceeEn = {etape: P.etape, actif: P.actif, forces: forcesAuLancement(P, j)};
   const annule = () => {
     const r = deplace(P, nid, a.depuis === 'commandement' ? 'commandement' : a.depuis);
     if (r != null && presageTour != null) obj(P, r).presageTour = presageTour;
     return false;
   };
+  /* Un sort dont les cibles se comptent en X : X se choisit avant elles (js/forgeInstantsG.js). */
+  let xAvant = null;
+  if (d.sort && (d.cout.x || cout0.x) && sortXCibles(d.sort)) {
+    xAvant = yield* choisitXAvant(P, j, s, d, cout0, nid);
+    if (xAvant == null) return annule();
+    s.xAnnonce = xAvant;
+  }
   let effets = [];
   if (d.sort) effets = yield* prepareEffets(P, j, s, d.sort, d.couleurs);
   /* Splice : des cartes de la main greffent leurs effets (js/forgeMotsClesE.js). */
@@ -97,22 +117,26 @@ function* lanceSort(P, j, a) {
   let x = 0;
   /* X se choisit une fois, pour le mana comme pour le reste du coût
      (« pay X life », « sacrifice X Spirits »). */
-  const autreX = aCoutX(v.autre);
-  if (d.cout.x || autreX) {
-    let max = d.cout.x ? maxX(P, j, cout0) : 30;
+  const autreX = aCoutX(v.autre), coutX = d.cout.x || cout0.x;
+  if (xAvant != null) x = xAvant;
+  else if (coutX || autreX) {
+    let max = coutX ? maxX(P, j, cout0) : 30;
     if (autreX) max = Math.min(max, maxXAutre(P, j, s, v.autre));
-    if (!d.cout.x) x = yield* choisitXAutre(P, j, s, v.autre, max, nid);
+    max = Math.min(max, plafondXEclair(P, j, d));
+    if (!coutX) x = yield* choisitXAutre(P, j, s, v.autre, max, nid);
     else {
       const opts = Array.from({length: max + 1}, (_, i) => i);
       x = opts[(yield question(P, j, 'x', opts, {defaut: max, source: nid}))] || 0;
     }
   }
-  const autre = coutResolu(v.autre, x, s);
+  let autre = coutResolu(v.autre, x, s);
   const garde = coutDeGarde(P, j, effets) - reductionParCibles(P, j, s, effets);
   const gen = Math.max(0, cout0.generique + garde);
   let cout = garde ? {...cout0, generique: gen, total: cout0.total + gen - cout0.generique} : cout0;
   /* Strive : plus cher pour chaque cible de plus (js/forgeMotsClesD.js). */
   if (d.strive) cout = coutStrive(P, j, s, d, effets, cout, x);
+  /* Escalate qui s'engage plutôt que de payer du mana (js/forgeRituelsE.js). */
+  if (d.escaladeAutre) autre = coutEscaladeAutre(P, j, s, d, effets, autre);
   /* Spree, Tiered, Escalate : le coût des modes choisis (js/forgeModes.js). */
   if (d.coutModes || d.escalade) cout = coutDesModes(P, j, s, d, effets, cout, x);
   if (!payableAvec(P, j, s, cout, x)) return annule();
@@ -125,11 +149,19 @@ function* lanceSort(P, j, a) {
   /* Le mana d'abord (règle 601.2g-h : on engage pour du mana avant de payer
      le reste) : un terrain engagé peut ensuite être sacrifié, et un échec
      de paiement ne laisse rien de payé à moitié. */
+  s.depuisCommandement = a.depuis === 'commandement';
+  s.kickePaiement = a.variante === 'kicker';
+  yield* choisitManaPaye(P, j, cout, x);
   if (!paieMana(P, j, cout, x, {sort: s})) return annule();
+  P.coutPaye = null;
   if (autre) yield* paieAutre(P, j, s, autre);
   if (ga) yield* paieAutre(P, j, s, ga);
+  /* Une façon de lancer qui annonce X (Disrupting Shoal : la variante porte la valeur, js/forgeInstantsE.js). */
+  const annonce = /^altX(\d+)$/.exec(a.variante || '');
+  if (annonce) x = +annonce[1];
   s.x = x;
-  s.lance = {par: j, depuis: a.depuis, tour: P.tour, mana: s.manaSort};
+  (J.lancesNom = J.lancesNom || {})[d.nom] = (J.lancesNom[d.nom] || 0) + 1;
+  s.lance = {par: j, depuis: a.depuis, tour: P.tour, mana: s.manaSort, manaDe: s.manaDe || null, collectees: s.collectees || null, coutPaye: P.coutPaye || null, sneaked: a.variante === 'sneak'};
   const item = {id: nid, sort: true, ctrl: j, def: d, effets, x, depuis: a.depuis,
     kicked: a.variante === 'kicker', rachat: a.variante === 'rachat', evoque: a.variante === 'evocation', suspendu: a.variante === 'suspension',
     variante: a.variante || null};
@@ -155,10 +187,10 @@ function* lanceSort(P, j, a) {
 function* activeCapacite(P, j, a) {
   const o = obj(P, a.id);
   if (!o) return false;
-  const k = capacitesDe(P, o)[a.i];
+  const k = capaciteReduite(P, j, o, capacitesDe(P, o)[a.i]);
   const effets = yield* prepareEffets(P, j, o, k.effet, o.def.couleurs);
   if (!effets) return false;
-  let x = 0, lki = null, retires = 0;
+  let x = 0, lki = null, retires = 0, pourC = null;
   if (k.genre === 'loyaute') {
     let delta = k.delta;
     if (delta === 'X') {
@@ -167,8 +199,11 @@ function* activeCapacite(P, j, a) {
       delta = -x;
     }
     o.marq.loyaute = (o.marq.loyaute || 0) + delta;
-    P.unefois.add(o.id + '|loyaute');
+    noteLoyaute(P, o);
     P.ver++;
+    /* Un marqueur de loyauté posé ou retiré par le coût : B.O.B. et Chandra, Fire Artisan l'écoutent. */
+    if (delta > 0) emet(P, {t: 'marqueur', id: o.id, genre: 'loyaute', n: delta, source: o.id});
+    else if (delta < 0) emet(P, {t: 'marqueurRetire', id: o.id, genre: 'loyaute', n: -delta});
   } else {
     if (k.cout.mana.x) x = maxX(P, j, k.cout.mana);
     /* X dans le reste du coût : choisi, sans dépasser ce qu'on peut payer
@@ -179,16 +214,26 @@ function* activeCapacite(P, j, a) {
     }
     const cout = coutResolu(k.cout, x, o);
     retires = cout.retire ? cout.retire.n : 0;
+    /* Les sources dont le mana a payé la capacité (« when you spend this mana to activate an ability », Sunken Palace). */
     if (!coutAutrePossible(P, j, o, cout) || !planPaiement(P, j, cout.mana, x, {capacite: o})) return false;
-    P.engagesCout = null;
-    lki = yield* paieAutre(P, j, o, cout);
-    if (!paieMana(P, j, k.cout.mana, x, {capacite: o})) return false;
+    P.engagesCout = null; P.coutPaye = null;
+    pourC = {capacite: o, sources: []};
+    /* « Sacrifice all lands » : le mana d'abord, avec ces terrains-là — après, il n'y en a plus (Tomb of Urami). */
+    yield* choisitManaPaye(P, j, k.cout.mana, x);
+    if (cout.sac && cout.sac.tout) {
+      if (!paieMana(P, j, k.cout.mana, x, pourC)) return false;
+      lki = yield* paieAutre(P, j, o, cout);
+    } else {
+      lki = yield* paieAutre(P, j, o, cout);
+      if (!paieMana(P, j, k.cout.mana, x, pourC)) return false;
+    }
     if (k.unefois) P.unefois.add(a.id + '|a' + a.i);
+    noteLimitePartie(P, o, k);
     /* Un cycle s'entend : « when you cycle ~ » écoute à travers
        l'instantané de la carte, partie au cimetière. */
     if (k.cycle) { if (lki) P.partis.push(lki); emet(P, {t: 'cycle', joueur: j, lki}); }
   }
-  P.pile.push({id: P.prochainId++, capacite: true, source: o.id, lki, ctrl: j, effets, x, nom: o.def.nom, retires, engages: P.engagesCout || null});
+  P.pile.push({id: P.prochainId++, capacite: true, source: o.id, lki, ctrl: j, effets, x, nom: o.def.nom, texte: k.texte || '', retires, engages: P.engagesCout || null, coutPaye: P.coutPaye || null, manaDeSources: pourC ? pourC.sources : null, manaDepense: pourC ? pourC.depense || null : null});
   jn(P, `${P.joueurs[j].nom} active ${o.def.nom}`);
   emet(P, {t: 'active', id: o.id, joueur: j, loyaute: k.genre === 'loyaute', lki});
   emetCibles(P, j, o, effets);
@@ -200,8 +245,10 @@ function* equipe(P, j, a) {
   const o = obj(P, a.id);
   const slot = {desc: {genre: 'objet', types: ['creature'], non: [], sousTypes: [], couleurs: [], filtres: [], zone: 'champ', mots: 0, ctrl: 'vous', autre: true}, min: 1, max: 1};
   const c = yield* choisitCibles(P, j, o, [slot], o.def.couleurs, {equipe: true});
-  if (!c || !c[0].length || !paieMana(P, j, coutEquipement(P, j, o), 0, {capacite: o})) return false;
-  P.pile.push({id: P.prochainId++, capacite: true, source: o.id, ctrl: j, x: 0, nom: o.def.nom,
+  if (!c || !c[0].length || (o.def.equipeAutre && !coutAutrePossible(P, j, o, o.def.equipeAutre)) || !paieMana(P, j, coutEquipement(P, j, o), 0, {capacite: o})) return false;
+  if (o.def.equipeAutre) yield* paieAutre(P, j, o, o.def.equipeAutre);
+  emet(P, {t: 'active', id: o.id, joueur: j, equip: true, loyaute: false, lki: instantane(P, o)});
+  P.pile.push({id: P.prochainId++, capacite: true, source: o.id, ctrl: j, x: 0, nom: o.def.nom, texte: 'Équiper : attache cet équipement à la créature visée.',
     effets: [{ops: [{op: 'attache', a: {cible: 0}}], slots: [slot], cibles: c}]});
   return true;
 }
@@ -218,7 +265,7 @@ function* joueTerrain(P, j, a) {
   P.joueurs[j].terrainsJoues++;
   if (a.depuis) permisUtilise(P, j, obj(P, a.id));
   jn(P, `${P.joueurs[j].nom} joue ${nomObj(P, a.id)}`);
-  const n = yield* metEnJeu(P, a.id, j, a.variante === 'dos' ? {face: obj(P, a.id).def.dos} : {});
+  const n = yield* metEnJeu(P, a.id, j, a.variante === 'dos' ? {face: obj(P, a.id).def.dos, terrainJoue: true} : {terrainJoue: true});
   emet(P, {t: 'terrainJoue', id: n, joueur: j, depuis: a.depuis || 'main'});
   return true;
 }
@@ -234,5 +281,9 @@ function* executeAction(P, j, a) {
   if (a.k === 'comploter') return yield* complote(P, j, a);
   if (a.k === 'suspendre') return yield* suspend(P, j, a);
   if (a.k === 'retourner') return yield* retourne(P, j, a);
+  if (a.k === 'mana') return activeManaManuel(P, j, a);
+  if (a.k === 'manaFiltre') return yield* activeManaFiltre(P, j, a);
+  if (a.k === 'manaAutre') return yield* activeManaAutre(P, j, a);
+  if (a.k === 'reglage') return basculeReglage(P, j, a);
   return false;
 }

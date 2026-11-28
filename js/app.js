@@ -8,22 +8,37 @@
    ===================================================================== */
 
 document.addEventListener('click', ev => {
-  if (clicAvale()) return;
+  if (clicAvale() || bloqueAvale()) return;
   const b = ev.target.closest('button, [data-act], [data-node], [data-node2], [data-card], [data-onglet], [data-gsrc], [data-cmode], [data-color], [data-col], [data-restrcoul], [data-restrrole]');
   if (!b) return;
 
   const act = b.dataset.act;
-  [gestesDeckConfig, gestesDecks, gestesVue, gestesReglages, gestesDeck, gestesDonnees, gestesNuage,
-    gestesSimulation, gestesTable, gestesForge, gestesGraphe].some(g => g(act, b));
+  [gestesDeckConfig, gestesDecks, gestesAcquisition, gestesVue, gestesReglages, gestesDeck, gestesDonnees, gestesNuage,
+    gestesSimulation, gestesAnalyse, gestesTable, gestesForge, gestesGraphe].some(g => g(act, b));
 });
 
 /* L'appui long sur une carte de la table l'ouvre en grand, et le clic qui
-   le termine est avalé (js/tableLoupe.js). Le défilement ne remonte pas :
+   le termine est avalé (js/tableLoupe.js) ; une carte de la main poussée
+   vers le haut est jouée (js/tableLever.js). Le défilement ne remonte pas :
    il s'écoute à la capture. */
 document.addEventListener('pointerdown', appuiDebut);
 document.addEventListener('pointermove', appuiBouge, {passive: true});
 document.addEventListener('pointerup', appuiFin);
 document.addEventListener('pointercancel', appuiAnnule);
+document.addEventListener('pointerdown', glisseDebut);
+document.addEventListener('pointermove', glisseBouge, {passive: true});
+document.addEventListener('pointerup', glisseFin);
+document.addEventListener('pointercancel', glisseFin);
+/* Et une créature glissée sur l'attaquant qu'elle bloque (js/tableBloque.js). */
+document.addEventListener('pointerdown', bloqueDebut);
+document.addEventListener('pointermove', bloqueBouge, {passive: true});
+document.addEventListener('pointerup', bloqueFin);
+document.addEventListener('pointercancel', bloqueFin);
+/* Et la pile qu'on fait défiler d'un glissé vertical (js/tablePile.js). */
+document.addEventListener('pointerdown', pileDebut);
+document.addEventListener('pointermove', pileBouge, {passive: true});
+document.addEventListener('pointerup', pileFin);
+document.addEventListener('pointercancel', pileFin);
 document.addEventListener('contextmenu', ev => { if (loupeContextuelle(ev)) ev.preventDefault(); });
 document.addEventListener('scroll', defileTable, {capture: true, passive: true});
 
@@ -68,7 +83,6 @@ document.addEventListener('input', ev => {
     return;
   }
   /* Les fenêtres du mode de jeu lisent la frappe sans rien ranger avant le bouton. */
-  if (t.dataset.advtexte !== undefined) return majApercuAdversaire();
   if (t.dataset.comportement !== undefined) return majApercuComportement();
   /* Un objectif de rôle, dans sa fenêtre : la frappe va au brouillon, et rien
      n'est appliqué avant le bouton. La fenêtre n'est pas réécrite — elle
@@ -125,7 +139,6 @@ document.addEventListener('input', ev => {
   if (t.dataset.sim) return reglageSimulation(t);
   if (t.dataset.tsalon) return reglageSalon(t);
   if (t.dataset.arret) return caseArret(t);
-  if (t.dataset.advformat !== undefined) return majApercuAdversaire();
 });
 
 document.addEventListener('change', ev => {
@@ -144,6 +157,11 @@ document.addEventListener('change', ev => {
      vivent dans la feuille de style, le navigateur recalcule les couleurs. */
   if (t.dataset.act === 'modeSombre') {
     basculeTheme(t.checked);
+    return;
+  }
+  if (t.dataset.act === 'toggleRarete') {
+    modifieBrouillon(() => basculerRarete(t.dataset.rarete || ''));
+    apresReglage('Filtre par rareté modifié : les cartes retenues et les suggestions sont recalculées.');
     return;
   }
   if (t.dataset.act === 'filtreLegal') {
@@ -299,7 +317,7 @@ function demarrer() {
   demarrerCatalogue();
   /* Le retour de connexion que l'adresse peut porter, puis un tirage de fond. */
   nuageDemarrer();
-  verifieDecksLies(); demarreForge();
+  demarreForge();
   if (!rejoindreDepuisAdresse()) chercheTableSauvee();
 }
 

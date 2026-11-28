@@ -92,6 +92,8 @@ function ajouteLore(P, o, n) {
     const i = o.marq.lore - 1;
     if (ch[i]) P.enAttente.push({src: o.id, ctrl: o.ctrl, evt: {t: 'chapitre', n: i + 1},
       cap: {genre: 'declenchee', effet: ch[i], texte: `Chapitre ${i + 1}`}});
+    /* Le dernier chapitre se déclenche : Historian's Boon l'écoute (js/forgeEnchantementsB.js). */
+    if (ch[i]) emet(P, {t: 'chapitreDeclenche', id: o.id, n: i + 1, dernier: i === ch.length - 1});
   }
   P.ver++;
 }
@@ -127,7 +129,10 @@ function* paieEquipage(P, j, o, n) {
     if (total < n) { pris.push(x); total += Math.max(0, car(P, x).force); }
   });
   pris.forEach(x => engageObjet(P, x));
+  /* Ceux qui ont payé l'équipage ou l'enfourchement (`SaddledThisTurn`, js/forgeFiltresE.js). */
+  P.engagesCout = pris.map(x => x.id);
   P.ver++;
+  emet(P, {t: 'equipe', id: o.id, joueur: j});
 }
 
 OPS.equipage = function* (P, op, ctx) {

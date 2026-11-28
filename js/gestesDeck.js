@@ -125,6 +125,14 @@ function gestesDeck(act, b) {
     return true;
   }
 
+  if (act === 'majScores') {
+    /* L'ordre affiché est gelé d'abord : les scores se reprennent, les
+       vignettes gardent leur case, et le bandeau « Reclasser » offre la suite. */
+    geleSuggestions();
+    recalculerAvecProgression('Les scores et les recommandations sont repris d\'après le deck qui a changé.');
+    return true;
+  }
+
   if (act === 'reclasser') {
     /* Les scores sont déjà à jour : seul l'ordre affiché change, et le rendu
        est immédiat. Le défilement n'est pas rattrapé — c'est un nouveau
@@ -141,7 +149,7 @@ function gestesDeck(act, b) {
 
   if (act === 'ownIt') {
     const n = b.dataset.name;
-    S.collection.set(n, (S.collection.get(n) || 0) + 1);
+    ajouteACollection(n, 1);
     toast(`${n} : 1 exemplaire ajouté à la collection.`);
     recalculerAvecProgression(`${n} : un exemplaire de plus en collection, les suggestions en tiennent compte.`);
     return true;

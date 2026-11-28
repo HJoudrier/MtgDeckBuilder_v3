@@ -88,6 +88,7 @@ function applyScryfall(sc, requested, imagesOnly) {
     }
     const art = sc.artist || (faces && faces[0] && faces[0].artist);
     if (art) target.artist = art;
+    if (codeRarete(sc.rarity)) target.rarete = codeRarete(sc.rarity);
     appliqueChampsJeu(target, champsJeuScryfall(sc));
     if (legal !== undefined && target.legal !== legal) { target.legal = legal; fond = true; }
     if (fond) MAJ_CARTES++;
@@ -105,6 +106,7 @@ function applyScryfall(sc, requested, imagesOnly) {
   if (tg != null && /^\d+$/.test(String(tg))) fresh.endurance = +tg;
   const art = sc.artist || (faces && faces[0] && faces[0].artist);
   if (art) fresh.artist = art;
+  if (codeRarete(sc.rarity)) fresh.rarete = codeRarete(sc.rarity);
   if (legal !== undefined) fresh.legal = legal;
   appliqueChampsJeu(fresh, champsJeuScryfall(sc));
   reanalyser(fresh);

@@ -50,16 +50,19 @@ function reprendTable() {
     return x;
   });
   const sieges = TABLE.sieges.map(s => ({...siegeDepuisFiches(s.nom, s.fiches.format, s.fiches.cartes, s.fiches.commandants, s.fiches.comportements), nom: s.nom}));
-  /* Une partie rangée avant les questions « voir » se rejoue sans elles. */
-  TABLE.config = {graine: d.graine, premier: d.premier, montre: !!d.montre};
-  TABLE.h = creePartie({graine: d.graine, premier: d.premier, plafondTours: 60, journal: true, consigne: true, montre: !!d.montre, sieges});
+  /* Une partie rangée avant les questions « voir » — celles de la pile, puis celles du combat — se rejoue sans elles. */
+  /* Une partie rangée avant le paiement manuel n'en connaît aucun. */
+  const mana = d.mana || sieges.map(() => ({}));
+  TABLE.config = {graine: d.graine, premier: d.premier, montre: !!d.montre, montreCombat: !!d.montreCombat, mana: d.mana};
+  TABLE.h = creePartie({graine: d.graine, premier: d.premier, plafondTours: 60, journal: true, consigne: true, montre: !!d.montre, montreCombat: !!d.montreCombat,
+    sieges: sieges.map((x, i) => ({...x, ...mana[i]}))});
   TABLE.agents = sieges.map(() => ({humain: true}));
   avance(TABLE.h, TABLE.agents, Infinity, null);
   for (const r of d.reponses) {
     if (TABLE.h.fini || !TABLE.h.attente) break;
     repondre(TABLE.h, TABLE.agents, r, Infinity, null);
   }
-  Object.assign(TABLE, {ouverte: true, phase: 'partie', role: 'hote', moi: d.moi, question: null, erreur: '', sel: null});
+  Object.assign(TABLE, {ouverte: true, phase: 'partie', role: 'hote', moi: d.moi, question: null, erreur: '', sel: null, points: []});
   TABLE_SAUVEE = null;
   diffuseVues(true);
   boucleTable();

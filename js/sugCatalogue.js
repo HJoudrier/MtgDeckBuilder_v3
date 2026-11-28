@@ -21,6 +21,7 @@ function listeSuggestions(sel) {
     <div class="row" style="margin-bottom:10px">
       <span class="small muted">${sug.length} piste(s)${noteMultiple(mode)}</span>
     </div>
+    ${bandeauAttente()}
     ${bandeauReclassement()}
     ${sug.length ? listesSug('suggestions', groupes, mode, 'Toutes les pistes')
       : '<div class="empty">Aucune suggestion. Ajoutez des cartes à la collection, élargissez les couleurs ou augmentez le budget.</div>'}

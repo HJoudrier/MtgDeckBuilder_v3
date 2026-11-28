@@ -8,7 +8,9 @@
    - lancer une copie pour un autre coût (`PlayCost$`, Blue Mage's Cane) ;
    - le mana venu de créatures (`Spell.ManaFromCreature_3`, Inga and
      Esika), que js/jeuMana.js `paieMana()` retient sur le sort ;
-   - le nombre de tours qu'on a joués (`Count$YourTurns`, Spider-Man 2099).
+   - le nombre de tours qu'on a joués (`Count$YourTurns`, Spider-Man 2099) ;
+   - une capacité moins chère (`ReduceCost$`, les terrains Channel comme
+     Boseiju : « costs {1} less for each legendary creature you control »).
    ===================================================================== */
 
 /* —— La mise sous tension ——————————————————————————————————————————————— */
@@ -82,6 +84,83 @@ exprEtendue = (g => function (P, tete, q, env) {
   return tete === 'Count' && q === 'YourTurns' ? (P.joueurs[env.ctrl] || {}).tours || 0 : g(P, tete, q, env);
 })(exprEtendue);
 
+/* —— Une capacité moins chère ————————————————————————————————————————— */
+
+/* Le coût de mana d'une capacité vue par le joueur qui l'active : le
+   générique en moins, jamais en dessous de zéro, et jamais une couleur. La
+   quantité se lit à chaque fois — elle dépend de ce qu'on contrôle. Une
+   quantité que le moteur ne sait pas lire ne réduit rien : le coût reste
+   plein, ce qui ne rend jamais la capacité plus forte qu'elle n'est. */
+function capaciteReduite(P, j, o, k) {
+  if (!k.reduit) return k;
+  let n = 0;
+  try { n = forgeNombre(P, k.reduit, {face: k.face, ctx: {cibles: [], memo: [], memoJ: [], x: 0}, src: o, ctrl: j, op: {}}); } catch (e) { n = 0; }
+  n = Math.min(Math.max(0, +n || 0), k.cout.mana.generique || 0);
+  return n ? {...k, cout: {...k.cout, mana: moinsMana(k.cout.mana, {generique: n, couleurs: {}})}} : k;
+}
+
+/* —— N'activer que si… ———————————————————————————————————————————————— */
+
+/* « Activate only if there are four or more card types among cards in your
+   graveyard » (`Activation$ Delirium`, Threshold, Metalcraft, Hellbent) : la
+   même table de conditions que `Condition$`. */
+FORGE_CONDITIONS.Blessing = (P, env) => benediction(P, env.ctrl, env.src);
+activationInterdite = (g => function (P, j, o, k) {
+  if (k.activation && !FORGE_CONDITIONS[k.activation](P, {ctrl: j, src: o, ctx: {}})) return true;
+  return g(P, j, o, k);
+})(activationInterdite);
+
+FORGE_COMMUNS.add('Activation');
+FORGE_COMMUNS.add('ReduceCost');
 FORGE_COMMUNS.add('PowerUp');
-forgeSait('param', 'PowerUp', 'Play.PlayCost');
+forgeSait('param', 'PowerUp', 'ReduceCost', 'Activation', 'Play.PlayCost');
 forgeSait('expr', 'Count$YourTurns');
+
+/* —— N'activer que si l'on contrôle… —————————————————————————————————————— */
+
+/* « Ferocious — {T}: Add {G}{G}{G}{G}. Activate only if you control a
+   creature with power 4 or greater » (Fanatic of Rhonas) s'écrit, sur la
+   capacité même, `IsPresent$ Creature.YouCtrl+powerGE4`. Forge en fait une
+   restriction d'activation (`SpellAbilityRestriction`), comme `CheckSVar$`
+   et le total de vie (`ActivationLifeTotal$`). On ne la lisait qu'à la
+   résolution — un sort contrecarré par sa propre condition, après le coût
+   payé — et pas du tout sur une capacité de mana, qui ne se résout pas : la
+   source était proposée sans condition. La restriction se garde donc sur la
+   capacité, et se juge avant de l'offrir. */
+const CLES_RESTRICTION_ACTIVATION = ['IsPresent', 'PresentCompare', 'PresentZone', 'PresentDefined', 'PresentPlayer',
+  'IsPresent2', 'PresentCompare2', 'PresentZone2', 'PresentDefined2', 'CheckSVar', 'SVarCompare'];
+
+function restrictionActivation(t) {
+  const r = {};
+  CLES_RESTRICTION_ACTIVATION.forEach(k => { if (t[k] != null) r[k] = t[k]; });
+  if (t.ActivationLifeTotal) { r.vie = t.ActivationLifeTotal; r.vieSeuil = t.ActivationLifeAmount || 'GE1'; }
+  return r.IsPresent || r.IsPresent2 || r.CheckSVar || r.vie ? r : null;
+}
+
+capaciteForge = (g => function (def, face, t, jetons) {
+  const n = def.capacites.length, ok = g(def, face, t, jetons);
+  if (!ok || t.SP) return ok;
+  const r = restrictionActivation(t);
+  /* Une capacité de mana ne passait pas par `restrictionSort()` : « Activate only during your turn » lui manquait aussi. */
+  const moment = typeof restrictionSort === 'function' ? restrictionSort(t) : null;
+  def.capacites.slice(n).forEach(k => {
+    if (r) k.condActivation = {t: r, face};
+    if (moment && k.genre === 'mana' && !k.restr) k.restr = moment;
+  });
+  return ok;
+})(capaciteForge);
+
+function activationPermise(P, j, o, k) {
+  const {t, face} = k.condActivation, env = {face, ctx: {cibles: [], memo: [], memoJ: [], x: 0}, src: o, ctrl: j, op: {}, base: true};
+  if (t.vie && !(t.vie === 'You' ? seuilForge(P, P.joueurs[j].vie, t.vieSeuil, env) : true)) return false;
+  return conditionForge(P, t, env);
+}
+
+activationInterdite = (g => function (P, j, o, k) {
+  if (k.condActivation && !activationPermise(P, j, o, k)) return true;
+  return g(P, j, o, k);
+})(activationInterdite);
+
+FORGE_COMMUNS.add('ActivationLifeTotal');
+FORGE_COMMUNS.add('ActivationLifeAmount');
+forgeSait('param', 'ActivationLifeTotal', 'ActivationLifeAmount');

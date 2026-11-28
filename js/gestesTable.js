@@ -20,10 +20,20 @@ function gestesTable(act, b) {
     case 'tChoix': { const q = TABLE.question; if (q) basculeChoix(q, selDe(q), i); return true; }
     case 'tValider': valideTable(); return true;
     case 'tPasserTour': passeTour(); return true;
+    case 'tGrise': return true;
+    case 'tAnnuler': annuleTable(); return true;
+    case 'tSuite': if (TABLE.suite) TABLE.suite(); return true;
+    case 'tTour': faitTour(); return true;
+    case 'tPileCarte': touchePile(i, +b.dataset.id); return true;
+    case 'tPileCran': regardePile(i); return true;
+    case 'tPileSommet': regardePile(0); return true;
+    case 'tReposer': reposeCarte(); return true;
+    case 'tEffet': basculeEffet(b.dataset.d); return true;
     case 'tDef': if (TABLE.question) { selDe(TABLE.question).def = i; renduTable(); } return true;
     case 'tAttTous': attaqueTous(); return true;
     case 'tAttAucun': if (TABLE.question) { selDe(TABLE.question).paires.clear(); renduTable(); } return true;
-    case 'tRetirePaire': if (TABLE.question) { selDe(TABLE.question).paires.delete(i); renduTable(); } return true;
+    case 'tRetirePaire': if (TABLE.question) { selDe(TABLE.question).paires.delete(i); TABLE.loupe = null; renduTable(); } return true;
+    case 'tBloque': if (TABLE.question && TABLE.question.q === 'bloqueurs') posePaire(TABLE.question, i, +b.dataset.a); return true;
     case 'tFermeLoupe': TABLE.loupe = null; renduTable(); return true;
     case 'tZone': TABLE.zone = {j: +b.dataset.j, z: b.dataset.z}; renduTable(); return true;
     case 'tFermeZone': TABLE.zone = null; renduTable(); return true;
@@ -32,6 +42,7 @@ function gestesTable(act, b) {
     case 'tQuitterDemande': TABLE.menu = 'quitter'; renduTable(); return true;
     case 'tDisposition': choisitDisposition(b.dataset.d); return true;
     case 'tVitesse': if (VITESSES[b.dataset.d]) { S.table.vitesse = b.dataset.d; scheduleSave(); renduTable(); } return true;
+    case 'tMana': choisitPaiementMana(b.dataset.d === '1'); return true;
     case 'tPage': montrePage(i); return true;
     case 'tDeplie': TABLE.deplie = TABLE.deplie === +b.dataset.j ? null : +b.dataset.j; renduTable(); return true;
     case 'tJournal': ouvreJournalTable(); return true;
@@ -57,6 +68,24 @@ function choisitDisposition(d) {
   TABLE.menu = null;
   scheduleSave();
   renduTable();
+}
+
+/* Mon siège paie-t-il son mana à la main ? La partie en cours le dit ; à défaut, le réglage. */
+function manuelMoi() {
+  const m = TABLE.vue && TABLE.vue.joueurs[TABLE.vue.moi];
+  return m ? !!m.manuel : !!S.table.paiementManuel;
+}
+
+/* Le paiement du mana choisi au menu : retenu pour les parties suivantes, et appliqué à
+   celle-ci si la priorité est à nous — le réglage est une réponse du moteur
+   (js/jeuManaManuel.js), qu'on ne peut donner qu'à cette question. */
+function choisitPaiementMana(manuel) {
+  S.table.paiementManuel = manuel;
+  scheduleSave();
+  const q = TABLE.question;
+  const i = q && q.q === 'priorite' ? q.options.findIndex(a => a.k === 'reglage' && a.manuel === manuel) : -1;
+  TABLE.menu = null;
+  if (i >= 0) repondsTable(i); else renduTable();
 }
 
 /* « Passer jusqu'à mon tour », sur l'hôte comme depuis un invité. */

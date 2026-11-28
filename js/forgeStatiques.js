@@ -37,39 +37,43 @@ function statiqueTenable(t) {
   /* Jouer depuis une autre zone : la pioche d'impulsion, le cimetière, le
      dessus de la bibliothèque (js/jeuPermis.js). */
   if (t.MayPlay) {
-    if (t.MayPlay !== 'True' || !/^(Exile|Graveyard|Library|Hand)(,(Exile|Graveyard|Library|Hand))*$/.test(t.AffectedZone || '')) return false;
-    if (t.MayPlayAltManaCost || (t.MayPlayLimit && t.MayPlayLimit !== '1')) return false;
+    if (t.MayPlay !== 'True' || !/^(Exile|Graveyard|Library|Hand|Stack|Command)(,(Exile|Graveyard|Library|Hand|Stack|Command))*$/.test(t.AffectedZone || '')) return false;
+    if ((t.MayPlayAltManaCost && !/^(0|PayLife<ConvertedManaCost>)$/.test(t.MayPlayAltManaCost)) || (t.MayPlayLimit && t.MayPlayLimit !== '1')) return false;
     /* Depuis la main, la permission ne sert que si elle rend le sort gratuit. */
-    if (/Hand/.test(t.AffectedZone) && t.MayPlayWithoutManaCost !== 'True') return false;
+    if (/Hand/.test(t.AffectedZone) && t.MayPlayWithoutManaCost !== 'True' && t.MayPlayAltManaCost !== '0') return false;
     if (t.RaiseCost && !coutForge(t.RaiseCost)) return false;
-    if (t.EffectZone && t.EffectZone !== 'Battlefield' && !(/^(Graveyard|Exile|All)$/.test(t.EffectZone) && t.Affected === 'Card.Self')) return false;
+    /* Tenue par un effet (« mill a card, you may play it this turn ») : la zone de commandement, et les cartes retenues. */
+    const parEffet = t.EffectZone === 'Command' && /^Card\.IsRemembered(\+nonLand)?$/.test(t.Affected || '');
+    if (t.EffectZone && t.EffectZone !== 'Battlefield' && !parEffet && !(/^(Graveyard|Exile|All|Exile,Graveyard|Graveyard,Exile)$/.test(t.EffectZone) && t.Affected === 'Card.Self')) return false;
     return true;
   }
   /* Regarder le dessus de sa bibliothèque : une information, sans effet sur
      le jeu du moteur. */
   if (t.MayLookAt && !t.AddKeyword && !t.AddPower && !t.AddAbility) return true;
   /* Hors du champ : des mots-clés accordés (js/forgeStatiquesB.js). */
-  if (t.AffectedZone && !zoneChamp(t)) return horsChampTenable(t);
+  if (t.AffectedZone && !zoneChamp(t) && !(t.Mode === 'CastWithFlash' && t.AffectedZone === ZONES_LANCEMENT)) return horsChampTenable(t);
   if (t.Mode === 'OptionalCost') return optionnelTenable(t);
   if (t.Mode === 'OptionalAttackCost') return exertTenable(t);
-  if (t.Mode === 'RaiseCost' && t.Cost) return hausseTenable(t);
-  if (t.ValidSpell && !(t.Mode === 'ReduceCost' && t.ValidSpell === 'Activated.Equip')) return false;
-  if (t.Mode === 'MustAttack' && t.MustAttack && !/^(Player\.Other|Player|Opponent)$/.test(t.MustAttack)) return false;
+  if (t.Mode === 'RaiseCost' && t.Cost) return hausseTenable(t) || hausseVieTenable(t) || hausseManaVieTenable(t) || exileFacultatif(t);
+  /* « The first activated ability of an artifact you activate each turn costs {2} less » (Tezzeret) : js/forgePlaneswalkers.js. */
+  if (t.Mode === 'ReduceCost' && reduitCapaciteTenable(t)) return true;
+  if (t.ValidSpell && !(t.Mode === 'ReduceCost' && t.ValidSpell === 'Activated.Equip') && !capacitesLisibles(t)) return false;
+  if (t.Mode === 'MustAttack' && t.MustAttack && !/^(Player\.Other|Player|Opponent|EffectSource)$/.test(t.MustAttack)) return false;
   if (t.RemoveType && !typesForge(t.RemoveType).types.length) return false;
   if (t.AddType && /ChosenType/.test(t.AddType) && t.AddType !== 'ChosenType') return false;
   if (t.AddHiddenKeyword && !t.AddHiddenKeyword.split('&').every(k => CACHES_TENUS[k.trim()])) return false;
   if (t.GainControl && t.GainControl !== 'You') return false;
-  if (t.Target && /CantAttack/.test(t.Mode) && !t.Target.split(',').every(x => /^(You|Opponent|Player|Planeswalker\.YouCtrl)$/.test(x.trim()))) return false;
+  if (t.Target && /CantAttack/.test(t.Mode) && !t.Target.split(',').every(x => /^(You|Opponent|Player|Planeswalker\.YouCtrl|Player\.CardOwner|Player\.attackedBySourceThisTurn|Planeswalker\.ControlledBy Player\.CardOwner|[A-Z][a-z]+\.YouCtrl|Card\.Self\+AttachedTo Creature)$/.test(x.trim()))) return false;
   if (t.UnlessDefender && !DEFENSEUR_PROPRIETE.test(t.UnlessDefender)) return false;
-  if (t.Mode === 'CantAttackUnless' && !/^(\d+|[A-Z])$/.test(t.Cost || '')) return false;
-  if (t.Mode === 'CastWithFlash' && t.ValidSA && t.ValidSA !== 'Spell') return false;
+  if (t.Mode === 'CantAttackUnless' && !/^(\d+|[A-Z]|PayLife<\d+>|WP)$/.test(t.Cost || '')) return false;
+  if (t.Mode === 'CastWithFlash' && t.ValidSA && !flashLisible(t.ValidSA)) return false;
   /* Hors du champ, seule la réduction que la carte porte pour elle-même. */
-  if (t.Mode === 'AlternativeCost') return /^(All|Hand)$/.test(t.EffectZone || 'All') && (t.ValidSA === 'Spell.Self' || (t.ValidSA === 'Spell' && t.ValidCard === 'Card.Self')) && !!coutForge(t.Cost);
+  if (t.Mode === 'AlternativeCost') return alternativeLisible(t);
   /* Les Incarnations : « as long as this card is in your graveyard… ». */
   const cimetiere = t.EffectZone === 'Graveyard' && t.Mode === 'Continuous' && t.Affected && t.Affected !== 'Card.Self';
   /* Une caractéristique qui se définit dans toutes les zones : seul le champ compte ici. */
   if (t.EffectZone === 'All' && t.CharacteristicDefining === 'True' && t.Mode === 'Continuous') return true;
-  if (t.EffectZone && t.EffectZone !== 'Battlefield' && !cimetiere && !(/^(ReduceCost|CastWithFlash|CantBeCast)$/.test(t.Mode) && /^(All|Hand)$/.test(t.EffectZone) && t.ValidCard === 'Card.Self')) return false;
+  if (t.EffectZone && t.EffectZone !== 'Battlefield' && !(t.EffectZone === 'Battlefield,Command' && /^(ReduceCost|RaiseCost)$/.test(t.Mode)) && !cimetiere && !(t.Mode === 'ManaRestriction' && t.EffectZone === 'All') && !(/^(ReduceCost|CastWithFlash|CantBeCast)$/.test(t.Mode) && /^(All|Hand)$/.test(t.EffectZone) && t.ValidCard === 'Card.Self')) return false;
   if ((t.SetColor || t.AddColor) && !couleursMots(t.SetColor || t.AddColor).length && !/^(Colorless|All|ChosenColor)$/.test(t.SetColor || t.AddColor)) return false;
   return true;
 }
@@ -136,7 +140,7 @@ forgeStatique('Continuous', ['AddType', 'SetColor', 'AddColor', 'Affected', 'Aff
 
 /* Une interdiction qui dépend du défenseur se juge à la déclaration
    (js/forgeInterdits.js `attaquePermise()`). */
-forgeStatique('CantAttack', ['ValidCard'], (P, src, s, o, r) => { if (!s.t.Target && !s.t.UnlessDefender && viseForge(P, src, s, o, 'ValidCard')) r.attaque = true; });
+forgeStatique('CantAttack', ['ValidCard'], (P, src, s, o, r) => { if (!s.t.Target && !s.t.UnlessDefender && !s.t.DefenderNotNearestToYouInChosenDirection && viseForge(P, src, s, o, 'ValidCard')) r.attaque = true; });
 forgeStatique('CantBlock', ['ValidCard'], (P, src, s, o, r) => { if (viseForge(P, src, s, o, 'ValidCard')) r.blocage = true; });
 /* « Can't attack or block », écrit en un seul mode. */
 forgeSait('stat', 'CantAttack,CantBlock');
@@ -175,10 +179,14 @@ function coutsForge(P, j, o) {
   for (const {src, s} of [...statiquesEnJeu(P).filter(x => x.src.id !== o.id || !x.s.t || !x.s.t.EffectZone), ...siennes]) {
     if (s.s !== 'forge' || (s.t.Mode !== 'ReduceCost' && s.t.Mode !== 'RaiseCost')) continue;
     const t = s.t;
-    if ((t.Type && t.Type !== 'Spell') || t.ValidTarget || t.Cost || (t.ValidSpell && !/^Spell/.test(t.ValidSpell))) continue;
+    /* Une réduction de mana de couleur se juge à part (js/forgeInstantsC.js `coutSort()`). */
+    /* `Relative$ True` (Damping Sphere) : un coût qui dépend des sorts déjà lancés par celui qui lance (js/forgeArtefactsJ.js). */
+    if ((t.Type && t.Type !== 'Spell') || t.ValidTarget || t.Cost || t.Color || t.Relative === 'True' || (t.ValidSpell && !/^Spell/.test(t.ValidSpell))) continue;
     if (t.Activator === 'You' && j !== src.ctrl) continue;
     if (t.Activator === 'Opponent' && j === src.ctrl) continue;
-    if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id)) continue;
+    if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src)) continue;
+    /* « The first creature spell you cast each turn » : aucun sort pareil lancé avant. */
+    if (t.OnlyFirstSpell === 'True' && P.joueurs[j].sortsTour.some(d => !t.ValidCard || forgeValideDef(d, t.ValidCard, src.ctrl, j))) continue;
     const env = envStatique(src, s);
     if (!conditionForge(P, t, env)) continue;
     const n = forgeNombre(P, t.Amount || 1, env);

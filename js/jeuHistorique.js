@@ -14,6 +14,8 @@
 
 function histoire(P) {
   if (!P.hist || P.hist.tour !== P.tour) {
+    /* « Last turn » : l'historique du tour d'avant (Command the Stage). */
+    P.histPrec = P.hist || null;
     P.hist = {tour: P.tour, perdu: {}, sacrifies: {}, defausses: {}, marqueurs: 0, quitteCimetiere: [], resolus: {}, vide: false};
   }
   return P.hist;
@@ -26,14 +28,20 @@ function noteHistorique(P, e) {
   switch (e.t) {
     case 'perteVie': case 'degatsJoueur':
       plusUn(h.perdu, e.joueur, e.n || 0);
+      /* Les dégâts reçus par joueur, et ceux qu'un contrôleur a infligés hors combat (`MaxOppDamageThisTurn`, `NonCombatDamageThisTurn`). */
+      if (e.t === 'degatsJoueur') { plusUn(h.degatsRecus = h.degatsRecus || {}, e.joueur, e.n || 0); if (!e.combat && e.ctrl != null) plusUn(h.degatsHorsCombat = h.degatsHorsCombat || {}, e.ctrl, e.n || 0); }
+      /* Qui a blessé ce joueur au combat ce tour (`dealtCombatDamageThisTurn You`). */
+      if (e.t === 'degatsJoueur' && e.combat) ((h.degatsCombatPar = h.degatsCombatPar || {})[e.joueur] = h.degatsCombatPar[e.joueur] || []).push(e.source);
       if (P.vitesses) vitesseMonte(P, e);
       if (e.t === 'degatsJoueur' && e.combat && P.initiative === e.joueur) initiativeVolee(P, e);
       /* Infliger des dégâts de combat au monarque prend la couronne. */
-      if (e.t === 'degatsJoueur' && e.combat && P.monarque === e.joueur) { const s = obj(P, e.source) || P.lkis.get(e.source); if (s && s.ctrl != null) P.monarque = s.ctrl; }
+      if (e.t === 'degatsJoueur' && e.combat && P.monarque === e.joueur) { const s = obj(P, e.source) || P.lkis.get(e.source); if (s && s.ctrl != null && s.ctrl !== P.monarque) { const avant = P.monarque; P.monarque = s.ctrl; emet(P, {t: 'monarque', joueur: s.ctrl, avant}); } }
       break;
     case 'sacrifie': plusUn(h.sacrifies, e.joueur); break;
     case 'defausse': plusUn(h.defausses, e.joueur); break;
     case 'marqueur': h.marqueurs += e.n || 0; break;
+    /* Les activations du tour, pour `Count$ThisTurnActivated` (js/forgeActivationsB.js). */
+    case 'active': (h.activations = h.activations || []).push({joueur: e.joueur, id: e.id, loyaute: !!e.loyaute, equip: !!e.equip, lki: e.lki}); break;
     case 'entre': { const o = obj(P, e.id); if (o) { o.entreTour = P.tour; jourNuitEntree(P, o); } break; }
     case 'attaque': {
       const o = obj(P, e.id);
@@ -41,6 +49,8 @@ function noteHistorique(P, e) {
       /* Les adversaires attaqués ce tour, par attaquant (js/forgeDesignations.js). */
       const d = e.defenseur, j = d && (d.j != null ? d.j : d.pw != null && obj(P, d.pw) ? obj(P, d.pw).ctrl : null);
       if (o && j != null) ((h.attaques = h.attaques || {})[o.ctrl] = h.attaques[o.ctrl] || []).push(j);
+      /* Les joueurs que cette créature a attaqués ce tour (« can't attack a player it has already attacked »). */
+      if (o && j != null) { if (!o.cibleTour || o.cibleTour.tour !== P.tour) o.cibleTour = {tour: P.tour, l: []}; o.cibleTour.l.push(j); }
       break;
     }
     case 'degatsObjet': {

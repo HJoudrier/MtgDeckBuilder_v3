@@ -51,6 +51,8 @@ function conditionForge(P, t, env) {
   if (t.Condition && !(FORGE_CONDITIONS[t.Condition] && FORGE_CONDITIONS[t.Condition](P, env))) return false;
   if (t.ConditionPlayerTurn && (P.actif === env.ctrl) !== (t.ConditionPlayerTurn === 'True')) return false;
   if (t.PlayerTurn === 'True' && P.actif !== env.ctrl) return false;
+  /* « STATION N+ » : la statique n'agit qu'avec N marqueurs charge ou plus sur sa source (js/forgePaliers.js). */
+  if (t.Station && !(env.src && (env.src.marq || {}).charge >= +t.Station)) return false;
   if (t.ConditionCheckSVar && !seuilForge(P, forgeNombre(P, t.ConditionCheckSVar, env), t.ConditionSVarCompare, env)) return false;
   if (t.CheckSVar && !seuilForge(P, forgeNombre(P, t.CheckSVar, env), t.SVarCompare, env)) return false;
   if (t.ConditionDefined || t.ConditionPresent) {
@@ -59,12 +61,14 @@ function conditionForge(P, t, env) {
     const n = t.ConditionPresent ? base.filter(o => forgeValideObjet(P, o, t.ConditionPresent, env.src, env.ctrl, env)).length : base.length;
     if (!seuilForge(P, n, t.ConditionCompare, env)) return false;
   }
-  if (t.IsPresent) {
+  /* Une présence, et une seconde (`IsPresent2$` : Gisela et Bruna, toutes deux là). */
+  for (const sfx of ['', '2']) {
+    if (!t['IsPresent' + sfx]) continue;
     /* Compté sur des objets désignés (`PresentDefined$`), ou chez un joueur (`PresentPlayer$`). */
-    const zone = ZONES_FORGE[t.PresentZone] || 'champ', qui = t.PresentPlayer ? forgeDefinis(P, t.PresentPlayer, env).map(x => joueurDe(x)) : null;
-    const n = (t.PresentDefined ? forgeDefinis(P, t.PresentDefined, env).filter(x => x && x.j == null) : objetsZone(P, zone))
-      .filter(o => (!qui || qui.includes(zone === 'champ' ? o.ctrl : o.prop)) && forgeValideObjet(P, o, t.IsPresent, env.src, env.ctrl, env)).length;
-    if (!seuilForge(P, n, t.PresentCompare, env)) return false;
+    const zone = ZONES_FORGE[t['PresentZone' + sfx]] || 'champ', qui = t['PresentPlayer' + sfx] ? forgeDefinis(P, t['PresentPlayer' + sfx], env).map(x => joueurDe(x)) : null;
+    const n = (t['PresentDefined' + sfx] ? forgeDefinis(P, t['PresentDefined' + sfx], env).filter(x => x && x.j == null) : objetsZone(P, zone))
+      .filter(o => (!qui || qui.includes(zone === 'champ' ? o.ctrl : o.prop)) && forgeValideObjet(P, o, t['IsPresent' + sfx], env.src, env.ctrl, env)).length;
+    if (!seuilForge(P, n, t['PresentCompare' + sfx], env)) return false;
   }
   return true;
 }
@@ -87,7 +91,10 @@ function* deplaceForge(P, o, dest, env, opts = {}) {
     return yield* metEnJeu(P, o.id, ctrl, {engage: !!opts.engage, marqueurs: opts.marqueurs, faceCachee: !!opts.faceCachee});
   }
   if (dest === 'bibliotheque') return deplace(P, o.id, opts.dessous ? 'dessous' : 'dessus');
-  return deplace(P, o.id, dest);
+  const n = deplace(P, o.id, dest);
+  /* Des marqueurs sur ce qui arrive ailleurs que sur le champ (une carte exilée avec un marqueur d'argent, Karn). */
+  if (opts.marqueurs && n != null && obj(P, n)) Object.entries(opts.marqueurs).forEach(([g, k]) => { obj(P, n).marq[g] = (obj(P, n).marq[g] || 0) + k; });
+  return n;
 }
 
 /* Les objets d'une zone d'origine (`Battlefield,Graveyard`, `Any`). */
@@ -98,7 +105,7 @@ function dansOrigine(o, origine) {
 
 forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'Shuffle', 'Tapped', 'LibraryPosition',
   'GainControl', 'RememberChanged', 'DefinedPlayer', 'Chooser', 'ShuffleNonMandatory', 'NoLooking', 'Reorder', 'Duration',
-  'WithCountersType', 'WithCountersAmount', 'OriginAlternative', 'FaceDown'], function* (P, t, env) {
+  'WithCountersType', 'WithCountersAmount', 'OriginAlternative', 'FaceDown', 'ShareLandType', 'NumCards'], function* (P, t, env) {
   const dest = zoneForge(t.Destination), ctx = env.ctx;
   if (!dest) return;
   /* « Exile … until ~ leaves the battlefield » : si l'hôte est déjà parti,
@@ -115,9 +122,20 @@ forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'S
     if (j == null) return;
     const zones = String((t.Origin || 'Library') + (t.OriginAlternative ? ',' + t.OriginAlternative : '')).split(',').map(z => ZONES_FORGE[z.trim()]).filter(Boolean);
     const ids = [].concat(...zones.map(z => z === 'champ' ? P.champ.filter(id => obj(P, id).ctrl === j) : P.joueurs[j][z].slice()))
-      .filter(id => !t.ChangeType || forgeValideObjet(P, obj(P, id), t.ChangeType, env.src, env.ctrl, env));
-    const n = t.ChangeNum === 'All' ? ids.length : forgeNombre(P, t.ChangeNum || 1, env);
-    const pris = yield* choisitCartes(P, t.Chooser ? env.ctrl : j, ids, n, 'Chercher', 'cartes', t.Mandatory === 'True' ? n : 0);
+      .filter(id => !t.ChangeType || chaqueFiltres(t.ChangeType) ? true : forgeValideObjet(P, obj(P, id), t.ChangeType, env.src, env.ctrl, env));
+    const n = t.ChangeNum === 'All' ? ids.length : forgeNombre(P, t.ChangeNum || t.NumCards || 1, env);
+    const qui = t.Chooser ? env.ctrl : j;
+    let pris;
+    /* « Up to two basic land cards that share a land type » (Myriad Landscape) :
+       la première se choisit librement, la seconde parmi celles de son type. */
+    if (t.ShareLandType === 'True' && n > 1) {
+      pris = yield* choisitCartes(P, qui, ids, 1, 'Chercher', 'cartes', 0);
+      if (pris.length) {
+        const type = id => (obj(P, id).def.sousTypes || []).find(x => TERRAINS_DE_BASE.includes(x));
+        pris = pris.concat(yield* choisitCartes(P, qui, ids.filter(id => id !== pris[0] && type(id) === type(pris[0])), n - 1, 'Chercher', 'cartes', 0));
+      }
+    } else if (chaqueFiltres(t.ChangeType)) pris = yield* choisitChacun(P, qui, ids, chaqueFiltres(t.ChangeType), env);
+    else pris = yield* choisitCartes(P, qui, ids, n, 'Chercher', 'cartes', t.Mandatory === 'True' ? n : 0);
     objets = pris.map(id => obj(P, id));
     if (zones.includes('bibliotheque') && t.Shuffle !== 'False' && t.NoShuffle !== 'True') ctx._melange = j;
   } else objets = objetsForge(P, t, env).filter(o => dansOrigine(o, t.Origin));
@@ -146,7 +164,10 @@ forgeEffet('ChangeZoneAll', ['Origin', 'Destination', 'ChangeType', 'Shuffle', '
   const dest = zoneForge(t.Destination);
   if (!dest) return;
   const zones = String(t.Origin || 'Battlefield').split(',').map(z => ZONES_FORGE[z.trim()]).filter(Boolean);
-  const objets = [].concat(...zones.map(z => objetsZone(P, z))).filter(o => forgeValideObjet(P, o, t.ChangeType || 'Card', env.src, env.ctrl, env));
+  let objets = [].concat(...zones.map(z => objetsZone(P, z))).filter(o => forgeValideObjet(P, o, t.ChangeType || 'Card', env.src, env.ctrl, env));
+  /* « Target opponent's library » : les cartes du joueur visé, pas de toutes les bibliothèques. */
+  const visés = env.op.slot != null ? ciblesForge(P, env, false).filter(x => x && x.j != null).map(x => x.j) : [];
+  if (visés.length) objets = objets.filter(o => visés.includes(o.prop));
   /* « In a random order » : le dessous de la bibliothèque se remplit dans un ordre tiré. */
   if (t.RandomOrder === 'True') melangeHasard(P.rng, objets);
   for (const o of objets) {
@@ -185,7 +206,7 @@ forgeEffet('Mill', ['NumCards', 'Destination', 'RememberMilled'], function* (P, 
   const n = forgeNombre(P, t.NumCards || 1, env), dest = zoneForge(t.Destination) || 'cimetiere';
   for (const j of joueursForge(P, t, env)) {
     const B = P.joueurs[j].bibliotheque;
-    for (let k = 0; k < n && B.length; k++) { const nid = deplace(P, B[B.length - 1], dest); if (t.RememberMilled === 'True') retiensForge(env.ctx, nid); }
+    for (let k = 0; k < n && B.length; k++) { const nid = deplace(P, B[B.length - 1], dest, {meule: true}); if (t.RememberMilled === 'True') retiensForge(env.ctx, nid); }
   }
 }, (t, op) => { op.op = 'meule'; op.n = nombreIA(t.NumCards || 1); op.qui = quiIA(t, op); op.hostile = !(op.qui && op.qui.vous); });
 

@@ -24,10 +24,12 @@ function renderAll() {
   renderTop();
   renderI();
   renderJ();
+  renderL();
   renderB();
   renderC();
   renderD();
   renderE();
+  renderN();
   renderSuggestions();
   renderK();
   renduTable();

@@ -43,7 +43,7 @@ function objetOuRien(P, o, v, src, env) { return !v || (!!o && forgeValideObjet(
 function zoneOuRien(v, zone) { return !v || v.split(',').some(z => ZONES_FORGE[z.trim()] === zone); }
 
 [['MustAttack', ['ValidCreature']], ['MustBlock', ['ValidCreature']], ['CantBeCast', ['ValidCard', 'Caster', 'Origin', 'NumLimitEachTurn', 'OnlySorcerySpeed']],
-  ['CastWithFlash', ['ValidCard', 'ValidSA', 'Caster']], ['CantBeActivated', ['ValidCard', 'ValidSA', 'Activator', 'AffectedZone']],
+  ['CastWithFlash', ['ValidCard', 'ValidSA', 'Caster', 'AffectedZone']], ['CantBeActivated', ['ValidCard', 'ValidSA', 'Activator', 'AffectedZone']],
   ['CanAttackDefender', ['ValidCard']], ['MinMaxBlocker', ['ValidCard', 'Min', 'Max']], ['CombatDamageToughness', ['ValidCard']],
   ['CantGainLife', ['ValidPlayer']], ['CantPreventDamage', ['ValidSource', 'IsCombat']],
   ['CantTarget', ['ValidTarget', 'ValidSource', 'ValidSA', 'Activator', 'AffectedZone']],
@@ -132,6 +132,10 @@ function defenseurVise(P, def, v, src, env) {
   if (!v) return true;
   return v.split(',').some(x => {
     x = x.trim();
+    /* Le propriétaire de la source (« can't attack its owner ») ; ce qu'elle a déjà attaqué ce tour (Bloodthirster). */
+    if (def.j != null && x === 'Player.CardOwner') return def.j === src.prop;
+    if (def.j != null && x === 'Player.attackedBySourceThisTurn') return !!src.cibleTour && src.cibleTour.tour === P.tour && src.cibleTour.l.includes(def.j);
+    if (def.j == null && x === 'Planeswalker.ControlledBy Player.CardOwner') { const w = obj(P, def.pw); return !!w && w.ctrl === src.prop; }
     if (def.j != null) return x === 'You' ? def.j === src.ctrl : x === 'Opponent' ? def.j !== src.ctrl : x === 'Player';
     const pw = obj(P, def.pw);
     return !!pw && x !== 'You' && x !== 'Player' && forgeValideObjet(P, pw, x, src, src.ctrl, env, true);
@@ -163,6 +167,7 @@ function taxeAttaque(P, o, def) {
   let n = 0;
   for (const x of statiquesMode(P, 'CantAttackUnless')) {
     const t = x.s.t, env = envStatique(x.src, x.s);
+    if (/^PayLife/.test(t.Cost || '') || t.Cost === 'WP') continue;
     if (!objetOuRien(P, o, t.ValidCard, x.src, env) || !defenseurVise(P, def, t.Target, x.src, env) || !conditionForge(P, t, env)) continue;
     n += forgeNombre(P, t.Cost, env);
   }
@@ -216,6 +221,10 @@ function declenchementsEnPlus(P, s, cap, e) {
     if (t.ValidMode && !t.ValidMode.split(',').some(m => modes.has(m.trim()) || (m.trim() === 'ChangesZoneAll' && modes.has('ChangesZone')))) continue;
     if ((t.Destination && !zoneOuRien(t.Destination, mv.vers)) || (t.Origin && !zoneOuRien(t.Origin, mv.de))) continue;
     if (t.ValidCause && !objetOuRien(P, mv.o, t.ValidCause, src, env)) continue;
+    /* « If you casting … » / « if you gaining life » : le joueur de l'évènement. */
+    const qui = e.joueur != null ? e.joueur : e.ctrl;
+    if ((t.ValidActivator && !(qui != null && forgeValideJoueur(P, qui, t.ValidActivator, src.ctrl, env))) ||
+        (t.ValidPlayer && !(qui != null && forgeValideJoueur(P, qui, t.ValidPlayer, src.ctrl, env)))) continue;
     if (conditionForge(P, t, env)) n++;
   }
   return n;
@@ -279,3 +288,9 @@ function goadStatique(P, o) {
   return statiquesMode(P, 'Continuous').some(x => x.s.t.Goad && !!viseForge(P, x.src, x.s, o));
 }
 forgeSait('param', 'Continuous.Goad', 'Continuous.RemoveKeyword', 'Continuous.AddStaticAbility', 'Continuous.MayPlayIgnoreColor');
+
+const ZONES_LANCEMENT = 'Exile,Graveyard,Hand,Library,Command';
+/* « You may cast creature spells as though they had flash » vaut de toute zone d'où l'on lance (Winding Canyons) : les cinq zones
+   listées en sont le tout. Une zone seule (Exile) restreindrait — elle reste inconnue. */
+forgeSait('param', 'CastWithFlash.AffectedZone');
+forgeValeurs('CastWithFlash.AffectedZone', [ZONES_LANCEMENT]);

@@ -75,6 +75,9 @@ function filtresActifs(crit) {
       : (min !== null ? `${label} ≥ ${min}${unite}` : `${label} ≤ ${max}${unite}`);
     actifs.push({cles:[kMin, kMax], texte});
   });
+  const raretes = raretesFiltre(f);
+  if (raretes.length) actifs.push({cles:['raretes'],
+    texte:`Rareté : ${raretes.map(libelleRarete).join(', ')}`});
   const artiste = String(f.artiste || '').trim();
   if (artiste) actifs.push({cles:['artiste'], texte:`Illustrateur « ${artiste} »`});
   return actifs;
@@ -139,6 +142,8 @@ function filtresValeursOK(v, crit) {
   if (texte && !motsFiltre(valeurFiltre(v.text, ''), texte, norm)) return false;
   const artiste = String(f.artiste || '').trim();
   if (artiste && !motsFiltre(valeurFiltre(v.artist, ''), artiste, loose)) return false;
+  const raretes = raretesFiltre(f);
+  if (raretes.length && !raretes.includes(valeurFiltre(v.rarete, ''))) return false;
   const arch = archetypesFiltre(f);
   if (arch.length) {
     const ceux = valeurFiltre(v.archetypes, []);

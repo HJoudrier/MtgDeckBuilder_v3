@@ -82,7 +82,7 @@ forgeMode('Phase', ['Phase', 'ValidPlayer'], (P, t, e, s, env) => e.t === 'etape
   joueurOuRien(P, e.actif, t.ValidPlayer, s, env));
 forgeMode('SpellCast', ['ValidCard', 'ValidActivatingPlayer', 'ActivatorThisTurnCast', 'TargetsValid'], (P, t, e, s, env) => e.t === 'lance' &&
   (t.OpponentTurn !== 'True' || P.actif !== s.ctrl) &&
-  (!t.ValidCard || forgeValideDef(e.def, t.ValidCard, s.ctrl, e.joueur, e.id)) && joueurOuRien(P, e.joueur, t.ValidActivatingPlayer, s, env) &&
+  (!t.ValidCard || forgeValideDef(e.def, t.ValidCard, s.ctrl, e.joueur, e.id, P, s)) && joueurOuRien(P, e.joueur, t.ValidActivatingPlayer, s, env) &&
   (!t.ActivatorThisTurnCast || seuilForge(P, P.joueurs[e.joueur].sortsTour.length, t.ActivatorThisTurnCast, env)) &&
   (!t.TargetsValid || ciblesDuSort(P, e.id).some(c => c.j != null ? forgeValideJoueur(P, c.j, t.TargetsValid, s.ctrl, env)
     : forgeValideObjet(P, c, t.TargetsValid, s, s.ctrl, env))));
@@ -133,6 +133,7 @@ function forgeDeclenche(P, ec, e, s) {
   /* « When you spend this mana to cast … » : le sort doit avoir été payé, en partie,
      du mana de cette source (js/forgeManaC.js). */
   if (ec.viaMana && e.t === 'lance' && !(((obj(P, e.id) || {}).manaDeSources || []).includes(s.id))) return false;
+  if (ec.viaMana && e.t === 'active' && !(([...P.pile].reverse().find(x => x.capacite && x.source === e.id) || {}).manaDeSources || []).includes(s.id)) return false;
   const cle = s.id + '|' + (ec.uid || t.Mode);
   if (MODES_PAR_LOT.has(t.Mode) && P._lot && P._lot.has(cle)) return false;
   const limite = t.ActivationLimit ? +t.ActivationLimit : t.FirstTime === 'True' || t.Valiant === 'True' ? 1 : 0;
@@ -141,6 +142,7 @@ function forgeDeclenche(P, ec, e, s) {
   const env = {face: ec.face, ctx: {evt: e, cibles: [], memo: [], memoJ: []}, src: s, ctrl: s.ctrl, op: {}};
   if (!juge(P, t, e, s, env) || !conditionForge(P, t, env)) return false;
   if (limite) P.declTour.m.set(cle, (P.declTour.m.get(cle) || 0) + 1);
+  if (MODES_PAR_LOT.has(t.Mode)) noteLotDeclencheur(P, t, e, s, env, juge);
   if (P._lot) P._lot.add(cle);
   return true;
 }

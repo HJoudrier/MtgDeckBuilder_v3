@@ -55,13 +55,14 @@ function snapshot() {
   DB.forEach(c => {
     const base = BUILTIN.has(norm(c.name));
     if (base) {
-      if (c.img || c.cmUrl || c.artist || c.textFull || c.set || c.manaProduit || c.motsCles) enrich.push({n:c.name, p:c.price, g:c.img||'', G:c.imgN||'', L:c.imgL||'', u:c.cmUrl||'', a:c.artist||'', x:c.textFull ? c.text : '', ...(c.manaProduit ? {mp:c.manaProduit} : {}), ...impressionSnap(c), ...jeuSnap(c)});
+      if (c.img || c.cmUrl || c.artist || c.rarete || c.textFull || c.set || c.manaProduit || c.motsCles) enrich.push({n:c.name, p:c.price, g:c.img||'', G:c.imgN||'', L:c.imgL||'', u:c.cmUrl||'', a:c.artist||'', ...(c.rarete ? {ra:c.rarete} : {}), x:c.textFull ? c.text : '', ...(c.manaProduit ? {mp:c.manaProduit} : {}), ...impressionSnap(c), ...jeuSnap(c)});
     } else if (c.externe && !(S.collection.get(c.name) > 0) && !carteDansUnDeck(c.name)) {
       // vivier d'exploration : non conservé
     } else {
       cartes.push({
         n:c.name, c:c.cost||'—', t:c.type, p:c.price, x:c.text,
         i:(c.identity||[]).join(''), m:c.cmc, f:c.force, e:c.endurance, a:c.artist||'',
+        ...(c.rarete ? {ra:c.rarete} : {}),
         g:c.img||'', G:c.imgN||'', L:c.imgL||'', B:c.imgB||'', BL:c.imgBL||'',
         u:c.cmUrl||'', k:c.unknown?1:0, X:c.textFull?1:0,
         ...(c.manaProduit ? {mp:c.manaProduit} : {}),
@@ -74,6 +75,8 @@ function snapshot() {
     v: 1,
     date: Date.now(),
     collection: [...S.collection],
+    collectionDates: [...S.collectionDates],
+    enCours: [...S.enCours],
     decks: clesDecks().map(deckSnap),
     deckActif: S.deckActif,
     achats: S.achats,
@@ -111,7 +114,6 @@ function snapshot() {
     catalogueActif: S.catalogueActif,
     prixMaj: S.prixMaj,
     majIgnoree: S.majIgnoree,
-    adversaires: S.adversaires,
     comportements: S.comportements,
     simulation: S.simulation,
     table: S.table,
@@ -150,10 +152,6 @@ function save() {
       : "Sauvegarde impossible : le stockage du navigateur est saturé. Exportez un fichier depuis la fenêtre de sauvegarde pour ne rien perdre.");
   }
   if (saveState === 'ok') dernierEtatSignale = 'ok';
-  /* Les données ont changé et sont écrites : s'il y a un appareil jumeau, il y
-     a lieu de l'en avertir. La poussée est étranglée et différée
-     (`js/nuage.js`) — `save()` se déclenche à chaque geste. */
-  if (typeof nuagePousseeDifferee === 'function') nuagePousseeDifferee();
 }
 
 function scheduleSave() {
@@ -172,6 +170,7 @@ function restore(d) {
     if (typeof o.f === 'number' && card.force !== o.f) { card.force = o.f; reanalyser(card); }
     if (typeof o.e === 'number') card.endurance = o.e;
     if (o.a) card.artist = o.a;
+    if (o.ra) card.rarete = o.ra;
     if (o.g) card.img = o.g;
     if (o.G) card.imgN = o.G;
     if (o.L) card.imgL = o.L;
@@ -179,6 +178,10 @@ function restore(d) {
     if (o.B) card.imgB = o.B;
     if (o.BL) card.imgBL = o.BL;
     card.unknown = !!o.k;
+    /* Le texte complet, et le prix, d'une carte que cet appareil connaissait sans eux : sans quoi
+       la copie du nuage resterait indéfiniment « plus garnie » que la nôtre. */
+    if (o.X && o.x && !card.textFull) majTexteOracle(card, o.x);
+    if (o.p && !card.price) card.price = o.p;
     if (typeof o.lg === 'string') card.legal = o.lg;
     /* Le mana produit, tel que Scryfall l'a dit une fois. Facultatif : une
        sauvegarde qui ne le porte pas laisse la carte lire son texte. */
@@ -195,6 +198,7 @@ function restore(d) {
     if (o.x) majTexteOracle(card, o.x);
     if (o.p) card.price = o.p;
     if (o.a) card.artist = o.a;
+    if (o.ra) card.rarete = o.ra;
     if (o.g) card.img = o.g;
     if (o.G) card.imgN = o.G;
     if (o.L) card.imgL = o.L;
@@ -206,6 +210,12 @@ function restore(d) {
   });
 
   S.collection = new Map((d.collection || []).filter(([n]) => find(n)));
+  /* Une sauvegarde d'hier n'en porte pas : la collection garde ses exemplaires, sans date. */
+  if (Array.isArray(d.collectionDates)) restaureDates(d.collectionDates);
+  else restaureDates([...S.collectionDates]);
+  /* Une sauvegarde d'hier n'en porte pas, et un paquet de synchronisation non
+     plus : l'absence du champ laisse les commandes de cet appareil intactes. */
+  if (Array.isArray(d.enCours)) S.enCours = new Map(d.enCours.filter(([n, q]) => find(n) && q > 0));
   /* Les dossiers avant tout le reste : `S.deck`, `S.commander`, `S.format` et
      `S.budget` sont des vues sur le deck ouvert, et une écriture faite avant
      qu'il y en ait un irait dans un dossier créé pour rien. */
@@ -266,12 +276,13 @@ function restore(d) {
   if (Array.isArray(d.deckPlie)) S.deckPlie = new Set(d.deckPlie);
   if (Array.isArray(d.groupesPlies)) S.groupesPlies = new Set(d.groupesPlies);
   /* Le mode de jeu, venu après tout le reste : une sauvegarde d'hier n'en
-     porte rien, et l'atelier part d'une bibliothèque d'adversaires vide. */
-  if (d.adversaires && typeof d.adversaires === 'object') S.adversaires = d.adversaires;
+     porte rien. */
   if (d.comportements && typeof d.comportements === 'object') S.comportements = d.comportements;
   if (d.simulation && typeof d.simulation === 'object') S.simulation = {...S.simulation, ...d.simulation};
   if (d.table && typeof d.table === 'object') S.table = {...S.table, ...d.table, sieges: (d.table.sieges || []).filter(s => s.mode === 'ia')};
   if (d.arrets && typeof d.arrets === 'object') S.arrets = d.arrets;
+  /* La bibliothèque d'adversaires d'hier devient des decks externes (js/decksStockage.js). */
+  if (d.adversaires && typeof d.adversaires === 'object') migreAdversaires(d.adversaires);
   return true;
 }
 
