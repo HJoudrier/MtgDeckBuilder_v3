@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2186 fonctions**, 378 modules, 2660 Ko de JavaScript.
+**2187 fonctions**, 378 modules, 2661 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -266,7 +266,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`notation.js`](#jsnotationjs) | La note d'une carte candidate | 5 | 239 |
 | [`vivier.js`](#jsvivierjs) | Le vivier des candidates, et son empreinte | 9 | 207 |
 | [`sugOrdre.js`](#jssugordrejs) | L'ordre gelé des propositions | 6 | 80 |
-| [`sugAttente.js`](#jssugattentejs) | Un ajout au deck ne renote pas sans qu'on le demande | 5 | 56 |
+| [`sugAttente.js`](#jssugattentejs) | Un ajout au deck ne renote pas sans qu'on le demande | 6 | 75 |
 | [`sugCommandants.js`](#jssugcommandantsjs) | Les commandants du deck, en tête de l'onglet EDHREC | 4 | 139 |
 | [`sugListes.js`](#jssuglistesjs) | Le fond commun des trois listes de propositions | 11 | 142 |
 | [`sugGraphe.js`](#jssuggraphejs) | La section du graphe : ce qui se branche sur les nœuds | 1 | 42 |
@@ -4107,19 +4107,21 @@ L'ordre gelé des propositions. *6 fonctions, 80 lignes, 3.7 Ko.*
 
 ## js/sugAttente.js
 
-Un ajout au deck ne renote pas sans qu'on le demande. *5 fonctions, 56 lignes, 2.6 Ko.*
+Un ajout au deck ne renote pas sans qu'on le demande. *6 fonctions, 75 lignes, 3.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `ongletAParcourir()` | La liste qu'on parcourt est-elle de celles qu'un ajout ne doit pas bousculer ? Le graphe, lui, reste renoté sur-le-champ : il se dessine d'après le deck. |
 | `deckChange(raison)` | Le deck vient de changer : renoter tout de suite, ou demander. |
 | `suggestionsEnAttente()` | La question est-elle encore à poser ? Elle tombe d'elle-même si la notation a rattrapé le deck entre-temps, ou si autre chose que le deck a changé. |
+| `sansCartesDuDeck(liste)` | — |
 | `renoteSuggestions()` | Un recalcul répond à la question, quelle qu'en soit la cause. |
 | `bandeauAttente()` | — |
 
 | Donnée | Rôle |
 |---|---|
 | `SUG_ATTENTE` | Une question reste posée. C'est le fil d'une séance, pas un réglage : rien n'en va dans `snapshot()`. |
+| `SANS_DECK` | La liste gardée, moins les cartes que le deck a depuis absorbées : une carte montée n'a plus sa place parmi les propositions, même si ses scores et ceux des autres attendent encore. |
 
 ## js/sugCommandants.js
 

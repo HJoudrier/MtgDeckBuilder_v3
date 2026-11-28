@@ -41,6 +41,25 @@ function suggestionsEnAttente() {
   return SUG_ATTENTE && !!SUG_MEMO.liste && SUG_MEMO.base === signatureCandidats();
 }
 
+/* La liste gardée, moins les cartes que le deck a depuis absorbées : une carte
+   montée n'a plus sa place parmi les propositions, même si ses scores et ceux
+   des autres attendent encore. « Absorbée » veut dire au maximum de ses
+   exemplaires — en Commander, une copie suffit ; ailleurs, la carte reste tant
+   qu'on peut en monter une de plus, comme le vivier le décide
+   (`vivierSuggestions()`, js/vivier.js). La carte retirée du deck, elle, ne
+   revient qu'au recalcul : rien ne dit qu'elle y serait encore proposée. */
+let SANS_DECK = {liste:null, cle:null, rendu:null};
+
+function sansCartesDuDeck(liste) {
+  if (!suggestionsEnAttente()) return liste;
+  const max = fmt().maxCopies;
+  const cle = max + '|' + [...S.deck].join(';');
+  if (SANS_DECK.liste === liste && SANS_DECK.cle === cle) return SANS_DECK.rendu;
+  const rendu = liste.filter(s => (S.deck.get(s.card.name) || 0) < max);
+  SANS_DECK = {liste, cle, rendu};
+  return rendu;
+}
+
 /* Un recalcul répond à la question, quelle qu'en soit la cause. */
 function renoteSuggestions() {
   SUG_ATTENTE = false;

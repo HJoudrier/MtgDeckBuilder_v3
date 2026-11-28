@@ -528,7 +528,8 @@ de trois cents vignettes n'est jamais renvoyé au début.
 **Ajouter une carte depuis EDHREC ou le catalogue ne renote pas.** Renoter à chaque vignette montée coûte des
 secondes et réarrange la liste qu'on parcourt. `deckChange()` (`js/sugAttente.js`) garde donc la sélection telle
 quelle, repeint le reste de l'atelier, et un bandeau propose « Mettre à jour » ; le bouton gèle l'ordre puis
-renote, si bien que le bandeau « Reclasser » prend la suite. La question tombe d'elle-même au premier recalcul
+renote, si bien que le bandeau « Reclasser » prend la suite. En attendant, la carte montée quitte les listes
+(`sansCartesDuDeck()`) : ses scores sont périmés, sa présence dans le deck ne l'est pas. La question tombe d'elle-même au premier recalcul
 venu (un filtre, une couleur, un format), et ne se pose pas quand l'ajout désigne un commandant — l'identité, donc
 tout le vivier, change alors. Ailleurs qu'en ces deux onglets, un geste sur le deck renote comme avant.
 
