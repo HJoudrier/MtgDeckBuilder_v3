@@ -27,7 +27,7 @@ forgeEffet('Meld', ['Name', 'Primary', 'Secondary', 'SecondaryType', 'Tapped', '
   if (so) { retireDe(tableauZone(P, so), n2); P.objets.delete(n2); }
   const n = yield* metEnJeu(P, n1, j, {face: fusionnee, engage: t.Tapped === 'True'});
   if (n != null && obj(P, n) && t.Attacking === 'True') entreAttaquant(P, obj(P, n), env);
-  if (n != null && obj(P, n)) { obj(P, n).meldAvec = cidSec; P.ver++; jn(P, `${prim.def.nom} et ${sec.def.nom} fusionnent en ${fusionnee.nom}`); }
+  if (n != null && obj(P, n)) { obj(P, n).meldAvec = cidSec; P.ver++; jn(P, 'jn.fusionnent', {a: prim.def.nom, b: sec.def.nom, carte: fusionnee.nom}); }
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 /* Un permanent fusionné qui part emmène sa seconde carte avec lui. */

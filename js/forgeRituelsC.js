@@ -43,16 +43,16 @@ FORGE_API.SetState.gen = (g => function* (P, t, env) {
   for (const o of objetsForge(P, t, env).filter(x => x.zone === 'champ' && !x.lki && !x.faceCachee)) {
     const nom = o.def.nom;
     metFaceCachee(P, o, forgeNombre(P, t.FaceDownPower || 2, env), forgeNombre(P, t.FaceDownToughness || 2, env), t.FaceDownSetType);
-    jn(P, `${nom} est retourné face cachée`);
+    jn(P, 'jn.faceCachee', {carte: nom});
   }
 })(FORGE_API.SetState.gen);
 
 /* —— Ce que le moteur n'a pas : attractions, plans ———————————————————————— */
 
-forgeEffet('OpenAttraction', ['Amount'], function* (P, t, env) { jn(P, `${P.joueurs[env.ctrl].nom} n'a pas de pioche d'attractions : rien à ouvrir`); },
+forgeEffet('OpenAttraction', ['Amount'], function* (P, t, env) { jn(P, 'jn.attractions', {jo: P.joueurs[env.ctrl].nom}); },
   (t, op) => { op.op = 'forge'; op.hostile = false; });
-forgeEffet('Planeswalk', [], function* (P, t, env) { jn(P, 'Pas de deck de plans : personne ne planeswalke'); }, (t, op) => { op.op = 'forge'; op.hostile = false; });
-forgeEffet('ChaosEnsues', [], function* (P, t, env) { jn(P, 'Pas de plan en jeu : le chaos ne déclenche rien'); }, (t, op) => { op.op = 'forge'; op.hostile = false; });
+forgeEffet('Planeswalk', [], function* (P, t, env) { jn(P, 'jn.planeswalk'); }, (t, op) => { op.op = 'forge'; op.hostile = false; });
+forgeEffet('ChaosEnsues', [], function* (P, t, env) { jn(P, 'jn.chaos'); }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 forgeEffet('BlankLine', [], function* () {}, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 /* —— Une pose de marqueurs facultative —————————————————————————————— */

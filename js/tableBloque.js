@@ -93,7 +93,7 @@ function bloqueFin(ev) {
       const e = document.elementFromPoint(ev.clientX, ev.clientY);
       const t = e && e.closest ? e.closest('#table .tc[data-id]') : null;
       const ai = t ? q.attaquants.findIndex(a => a.id === +t.dataset.id) : -1;
-      if (ai >= 0) refus = `${q.options[bi].label} ne peut pas bloquer ${q.attaquants[ai].label}.`;
+      if (ai >= 0) refus = msg('bloque.refus', {a: q.options[bi].label, b: q.attaquants[ai].label});
     }
   }
   bloqueNettoie();

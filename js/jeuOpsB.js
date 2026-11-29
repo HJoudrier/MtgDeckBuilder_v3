@@ -27,7 +27,7 @@ OPS.jetons = function* (P, op, ctx) {
       noteEntree(P, null, 'champ', o);
     }
   }
-  jn(P, `${n} jeton(s) ${op._def.nom}`);
+  jn(P, 'jn.jetons', {n, nom: op._def.nom});
 };
 OPS.marqueurs = function* (P, op, ctx) {
   const n = valeur(P, op.n, ctx);
@@ -67,7 +67,7 @@ OPS.degage = function* (P, op, ctx) {
   let cibles;
   if (op.a.choix) {
     const ids = champDe(P, ctx.ctrl).filter(o => o.engage && correspond(P, o, op.a.choix, sourceCtx(P, ctx), ctx.ctrl)).map(o => o.id);
-    cibles = (yield* choisitCartes(P, ctx.ctrl, ids, op.a.n, 'Dégager', 'cartes', 0)).map(id => obj(P, id));
+    cibles = (yield* choisitCartes(P, ctx.ctrl, ids, op.a.n, msg('qv.degager'), 'cartes', 0)).map(id => obj(P, id));
   } else cibles = resous(P, op.a, ctx);
   cibles.filter(o => o && o.j == null && o.zone === 'champ').forEach(o => degageObjet(P, o));
 };
@@ -76,7 +76,7 @@ OPS.place = function* (P, op, ctx) {
   if (op.a.choix) {
     const d = op.a.choix, src = sourceCtx(P, ctx);
     const ids = P.joueurs[ctx.ctrl][d.zone || 'main'].filter(id => correspond(P, obj(P, id), d, src, ctx.ctrl));
-    cibles = (yield* choisitCartes(P, ctx.ctrl, ids, op.a.n, 'Mettre en jeu', 'cartes', 0)).map(id => obj(P, id));
+    cibles = (yield* choisitCartes(P, ctx.ctrl, ids, op.a.n, msg('qv.mettreEnJeu'), 'cartes', 0)).map(id => obj(P, id));
   } else cibles = resous(P, op.a, ctx);
   for (const o of cibles) {
     if (!o || o.j != null || o.lki) continue;
@@ -136,7 +136,7 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
   /* « Unless you reveal a Giant card from your hand ». */
   if (ent.engagee && ent.saufRevele && !opts.engage && P.joueurs[ctrl].main.some(x => x !== id && correspond(P, obj(P, x), ent.saufRevele, o, ctrl))) engage = false;
   if (ent.engagee && ent.payeVie && !opts.engage) {
-    const r = yield question(P, ctrl, 'oui', ['non', 'oui'], {texte: `Payer ${ent.payeVie} PV pour qu'il entre dégagé ?`, source: id});
+    const r = yield question(P, ctrl, 'oui', ['non', 'oui'], {texte: msg('q.pv.entreeDegagee', {n: ent.payeVie}), source: id});
     if (r === 1) { payeVie(P, ctrl, ent.payeVie, false); engage = false; }
   }
   const x = o.x || 0;
@@ -182,7 +182,7 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
 function* proposePaiement(P, op, ctx) {
   const j = joueursDe(P, op.sauf.qui, ctx)[0];
   if (j == null || !planPaiement(P, j, op.sauf.cout, 0)) return false;
-  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Payer ${op.sauf.cout.sym.join('')} ?`, source: ctx.source, extra: {sauf: op}});
+  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.payer', {cout: op.sauf.cout.sym.join('')}), source: ctx.source, extra: {sauf: op}});
   return r === 1 && paieMana(P, j, op.sauf.cout, 0);
 }
 

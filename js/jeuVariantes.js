@@ -154,7 +154,7 @@ function* paieReductions(P, j, o, mana, x) {
   if (!planPaiement(P, j, reduit(o, mana, cands.slice(0, n), cim.length), x, pour)) return null;
   let pris = cands.slice(0, n);
   if (cands.length && n) {
-    const ids = yield* choisitCartes(P, j, cands.map(c => c.id), cands.length, 'Convoquer', 'cartes', n);
+    const ids = yield* choisitCartes(P, j, cands.map(c => c.id), cands.length, msg('qv.convoquer'), 'cartes', n);
     const choix = ids.map(id => obj(P, id));
     if (planPaiement(P, j, reduit(o, mana, choix, cim.length), x, pour)) pris = choix;
   }
@@ -163,7 +163,7 @@ function* paieReductions(P, j, o, mana, x) {
   while (m < cim.length && !planPaiement(P, j, moinsGenerique(reste, m), x, pour)) m++;
   let exiles = cim.slice(0, m);
   if (m) {
-    const ids = yield* choisitCartes(P, j, cim, Math.min(reste.generique, cim.length), 'Explorer', 'cartes', m);
+    const ids = yield* choisitCartes(P, j, cim, Math.min(reste.generique, cim.length), msg('qv.explorer'), 'cartes', m);
     if (planPaiement(P, j, moinsGenerique(reste, ids.length), x, pour)) exiles = ids;
   }
   const final = moinsGenerique(reste, exiles.length);
@@ -184,17 +184,17 @@ function* presage(P, j, a) {
   if (!o || o.zone !== 'main' || !paieMana(P, j, MANA_DEUX, 0)) return false;
   const n = deplace(P, a.id, 'exil');
   obj(P, n).presageTour = P.tour;
-  jn(P, `${P.joueurs[j].nom} présage une carte`);
+  jn(P, 'jn.presage', {jo: P.joueurs[j].nom});
   return true;
 }
 
 /* Un permanent évoqué est sacrifié en entrant : une capacité déclenchée,
    comme le dit la règle 702.74a. */
-const CAP_EVOCATION = {genre: 'declenchee', texte: 'Évoqué : sacrifié',
+const CAP_EVOCATION = {genre: 'declenchee', texte: msg('cap.evocation'),
   effet: {ops: [{op: 'sacrifieObjet', a: {soi: 1}}], cibles: [], modes: null}};
 
 /* L'écho : au premier entretien de son contrôleur, payer ou sacrifier. */
-const CAP_ECHO = {genre: 'declenchee', ecoutes: [{evt: 'echo'}], texte: 'Écho',
+const CAP_ECHO = {genre: 'declenchee', ecoutes: [{evt: 'echo'}], texte: msg('cap.echo'),
   effet: {ops: [{op: 'echo'}], cibles: [], modes: null}};
 
 OPS.echo = function* (P, op, ctx) {
@@ -203,7 +203,7 @@ OPS.echo = function* (P, op, ctx) {
   s.echoDu = false;
   const c = coutComplet(s.def.echo);
   if (c && planPaiement(P, ctx.ctrl, c.mana, 0)) {
-    const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: `Payer l'écho de ${s.def.nom} ?`, source: s.id,
+    const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.echo', {carte: s.def.nom}), source: s.id,
       extra: {saufForge: {contre: false}}});
     if (r === 1 && paieMana(P, ctx.ctrl, c.mana, 0)) return;
   }
@@ -212,7 +212,7 @@ OPS.echo = function* (P, op, ctx) {
 
 /* La folie : la carte défaussée attend en exil ; sa capacité propose de la
    lancer pour son coût de folie, sinon elle va au cimetière. */
-const CAP_FOLIE = {genre: 'declenchee', texte: 'Folie', effet: {ops: [{op: 'folie', hostile: false}], cibles: [], modes: null}};
+const CAP_FOLIE = {genre: 'declenchee', texte: msg('cap.folie'), effet: {ops: [{op: 'folie', hostile: false}], cibles: [], modes: null}};
 
 OPS.folie = function* (P, op, ctx) {
   const s = sourceCtx(P, ctx);
@@ -220,7 +220,7 @@ OPS.folie = function* (P, op, ctx) {
   const j = s.prop, cid = s.cid;
   let lance = false;
   if (varianteDe(P, j, s, 'exil', 'folie')) {
-    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Lancer ${s.def.nom} pour son coût de folie ?`, source: s.id});
+    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.folie', {carte: s.def.nom}), source: s.id});
     if (r === 1) lance = yield* lanceSort(P, j, {k: 'lancer', id: s.id, depuis: 'exil', variante: 'folie'});
   }
   if (!lance) {
@@ -259,11 +259,11 @@ function* suspend(P, j, a) {
   if (!o || o.zone !== 'main' || !paieMana(P, j, o.def.suspension.cout, 0)) return false;
   const n = obj(P, deplace(P, a.id, 'exil'));
   n.suspendu = true; n.temps = o.def.suspension.n;
-  jn(P, `${P.joueurs[j].nom} suspend ${o.def.nom} (${n.temps})`);
+  jn(P, 'jn.suspend', {jo: P.joueurs[j].nom, carte: o.def.nom, n: n.temps});
   return true;
 }
 
-const CAP_SUSPENSION = {genre: 'declenchee', texte: 'Suspension', effet: {ops: [{op: 'suspension', hostile: false}], cibles: [], modes: null}};
+const CAP_SUSPENSION = {genre: 'declenchee', texte: msg('cap.suspension'), effet: {ops: [{op: 'suspension', hostile: false}], cibles: [], modes: null}};
 
 function suspensionsEntretien(P) {
   P.joueurs[P.actif].exil.forEach(id => {
@@ -282,7 +282,7 @@ OPS.suspension = function* (P, op, ctx) {
 
 /* L'entretien cumulatif : à chaque entretien, un marqueur d'âge, puis payer
    le coût autant de fois qu'il y a de marqueurs, ou sacrifier. */
-const CAP_CUMUL = {genre: 'declenchee', ecoutes: [{evt: 'cumul'}], texte: 'Entretien cumulatif',
+const CAP_CUMUL = {genre: 'declenchee', ecoutes: [{evt: 'cumul'}], texte: msg('cap.cumul'),
   effet: {ops: [{op: 'cumul', hostile: false}], cibles: [], modes: null}};
 
 OPS.cumul = function* (P, op, ctx) {
@@ -294,7 +294,7 @@ OPS.cumul = function* (P, op, ctx) {
   let c = coutManaVide();
   for (let k = 0; k < s.marq.age; k++) c = sommeMana(c, s.def.cumul);
   if (planPaiement(P, ctx.ctrl, c, 0)) {
-    const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: `Payer l'entretien de ${s.def.nom} (${s.marq.age}) ?`, source: s.id,
+    const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.entretien', {carte: s.def.nom, k: s.marq.age}), source: s.id,
       extra: {saufForge: {contre: false}}});
     if (r === 1 && paieMana(P, ctx.ctrl, c, 0)) return;
   }

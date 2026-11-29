@@ -195,8 +195,8 @@ forgeEffet('Discard', ['NumCards', 'Mode', 'DiscardValid', 'RememberDiscarded'],
     let ids;
     if (t.Mode === 'Hand') ids = main;
     else if (t.Mode === 'Random') ids = melangeHasard(P.rng, main.slice()).slice(0, n);
-    else if (t.Mode === 'RevealYouChoose') ids = yield* choisitCartes(P, env.ctrl, main, n, 'Faire défausser', 'defausse');
-    else if (!t.Mode || t.Mode === 'TgtChoose') ids = yield* choisitCartes(P, j, main, n, 'Défausser', 'defausse');
+    else if (t.Mode === 'RevealYouChoose') ids = yield* choisitCartes(P, env.ctrl, main, n, msg('qv.faireDefausser'), 'defausse');
+    else if (!t.Mode || t.Mode === 'TgtChoose') ids = yield* choisitCartes(P, j, main, n, msg('qv.defausser'), 'defausse');
     else return;
     ids.forEach(id => { const nid = defausseCarte(P, id, j); if (t.RememberDiscarded === 'True') retiensForge(env.ctx, nid); });
   }

@@ -25,5 +25,5 @@ forgeEffet('SwitchBlock', ['DefinedAttacker', 'DefinedBlocker', 'RemoveFromComba
   cb.bloquesPar.set(a2, [...(cb.bloquesPar.get(a2) || []), b1.id]);
   cb.bloquesPar.set(a1, [...(cb.bloquesPar.get(a1) || []), b2.id]);
   P.ver++;
-  jn(P, `${b1.def.nom} et ${b2.def.nom} échangent leurs attaquants`);
+  jn(P, 'jn.echangentAttaquants', {a: b1.def.nom, b: b2.def.nom});
 }, (t, op) => { op.op = 'forge'; op.hostile = true; }, {prepare: t => t.RemoveFromCombat === 'True'});

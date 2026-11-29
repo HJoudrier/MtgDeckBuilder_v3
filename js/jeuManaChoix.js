@@ -15,7 +15,7 @@
    la main), et le mana restreint ne paie que ce qu'il permet.
    ===================================================================== */
 
-const NOMS_MANA_CHOIX = {W: 'Blanc', U: 'Bleu', B: 'Noir', R: 'Rouge', G: 'Vert', C: 'Incolore'};
+const NOMS_MANA_CHOIX = {W: msg('couleur.W'), U: msg('couleur.U'), B: msg('couleur.B'), R: msg('couleur.R'), G: msg('couleur.G'), C: msg('couleur.C')};
 
 /* Ce que le générique laisse à choisir : les mana de la réserve, un par unité, ou `null` s'il n'y a rien à décider. */
 function manaAChoisir(P, j, cout, x) {
@@ -37,8 +37,8 @@ function* choisitManaPaye(P, j, cout, x) {
   const c = manaAChoisir(P, j, cout, x);
   if (!c) return;
   const J = P.joueurs[j];
-  const r = yield question(P, j, 'modes', c.unites.map(k => `${NOMS_MANA_CHOIX[k]} (${k})`), {min: c.g, max: c.g, multi: true,
-    texte: `Quel mana dépenser pour ${c.g} générique ?`,
+  const r = yield question(P, j, 'modes', c.unites.map(k => msg('qv.manaUnite', {nom: NOMS_MANA_CHOIX[k], k})), {min: c.g, max: c.g, multi: true,
+    texte: msg('q.manaGenerique', {n: c.g}),
     /* Les premiers de la liste : ce que le solveur aurait pris, l'incolore d'abord. */
     defaut: [...c.unites.keys()].sort((a, b) => (c.unites[b] === 'C') - (c.unites[a] === 'C')).slice(0, c.g)});
   const pris = (Array.isArray(r) ? r : [r]).map(i => c.unites[i]).filter(Boolean);

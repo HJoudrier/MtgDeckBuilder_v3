@@ -11,7 +11,7 @@
    la table (`S.table`) : le son est coupé au départ, il surprendrait.
    ===================================================================== */
 
-const EFFETS_TABLE = [['son', 'Son'], ['vibre', 'Vibrations'], ['mouvements', 'Mouvements']];
+const EFFETS_TABLE = pairesTraduites(['son', 'vibre', 'mouvements'], 'effetTable.');
 const AUDIO_TABLE = {ctx: null, bruit: null, sortie: null};
 
 function audioTable() {

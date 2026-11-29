@@ -58,7 +58,7 @@ forgeEffet('SkipTurn', ['NumTurns'], function* (P, t, env) {
 /* Le joueur qui suit, en passant ceux dont c'est le tour sauté (js/jeuPartie.js `suiteDesTours()`). */
 function suivantNonSaute(P, j) {
   let a = suivantVivant(P, j);
-  for (let k = 0; k < 20 && ((P.sautes || {})[a] || 0) > 0; k++) { P.sautes[a]--; jn(P, `${P.joueurs[a].nom} saute son tour`); a = suivantVivant(P, a); }
+  for (let k = 0; k < 20 && ((P.sautes || {})[a] || 0) > 0; k++) { P.sautes[a]--; jn(P, 'jn.sauteTour', {jo: P.joueurs[a].nom}); a = suivantVivant(P, a); }
   return a;
 }
 
@@ -127,7 +127,7 @@ pompeForge = (g => function (P, objets, t, env) {
 phasesEntrent = (g => function (P) {
   const l = champDe(P, P.actif).filter(o => o.rentreEnMain).map(o => o.id);
   g(P);
-  l.forEach(id => { if (obj(P, id) && P.champ.includes(id)) { jn(P, `${obj(P, id).def.nom} retourne en main`); deplace(P, id, 'main'); } });
+  l.forEach(id => { if (obj(P, id) && P.champ.includes(id)) { jn(P, 'jn.retourneMain', {carte: obj(P, id).def.nom}); deplace(P, id, 'main'); } });
 })(phasesEntrent);
 
 /* Les terrains défaussés ce tour, jouables du cimetière (Mayhem). */

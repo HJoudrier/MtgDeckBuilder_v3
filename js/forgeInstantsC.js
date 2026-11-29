@@ -24,7 +24,7 @@ forgeEffet('ControlSpell', ['Mode'], function* (P, t, env) {
     if (!it) continue;
     it.ctrl = env.ctrl; o.ctrl = env.ctrl;
     P.ver++;
-    jn(P, `${P.joueurs[env.ctrl].nom} prend le contrôle de ${o.def.nom}`);
+    jn(P, 'jn.prendControle', {jo: P.joueurs[env.ctrl].nom, carte: o.def.nom});
   }
 }, (t, op) => { op.op = 'forge'; op.hostile = true; }, {prepare: t => !t.Mode || t.Mode === 'Gain'});
 forgeSait('param', 'ControlSpell.Mode');
@@ -48,7 +48,7 @@ copieSort = (g => function* (P, j, o, it, nouvelles) {
   if (P.copieSansLegende) def.supers = (def.supers || []).filter(s => s !== 'legendary');
   P.pile.push({id: P.prochainId++, capacite: true, copie: true, source: o.id, lki: instantane(P, o), ctrl: j, x: it.x, nom: it.def.nom + ' (copie)',
     effets: [{ops: [{op: 'copieJeton', def}], slots: [], cibles: []}], kicked: it.kicked});
-  jn(P, `${P.joueurs[j].nom} copie ${it.def.nom}`);
+  jn(P, 'jn.copie', {jo: P.joueurs[j].nom, carte: it.def.nom});
 })(copieSort);
 OPS.copieJeton = function* (P, op, ctx) {
   if (P.champ.length >= PLAFOND_CHAMP) { P.fin = P.fin || {nulle: true, raison: 'plafond'}; return; }

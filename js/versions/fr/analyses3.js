@@ -107,4 +107,5 @@ Object.assign(VERSION_FR, {
   'qual.filtre.legendaire': "légendaire",
   'qual.filtre.unefois': "une fois par tour",
   'qual.cout': "payé en coût",
+  'simu.enCours': "Simulation en cours",
 });

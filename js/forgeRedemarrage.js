@@ -46,6 +46,6 @@ forgeEffet('RestartGame', ['RestrictFromZone', 'RestrictFromValid'], function* (
   for (const J of P.joueurs) yield* pioche(P, J.i, 7);
   (P.toursEnPlus = P.toursEnPlus || []).unshift(j0);
   P.finTour = true; P.ver++;
-  jn(P, `${P.joueurs[j0].nom} redémarre la partie`);
+  jn(P, 'jn.redemarre', {jo: P.joueurs[j0].nom});
 }, (t, op) => { op.op = 'forge'; op.hostile = true; }, {prepare: t => !t.RestrictFromZone || t.RestrictFromZone === 'Exile'});
 forgeSait('param', 'RestartGame.RestrictFromZone', 'RestartGame.RestrictFromValid');

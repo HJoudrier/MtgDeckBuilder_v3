@@ -39,7 +39,7 @@ async function ajouteInvite() {
   if (S.table.sieges.length >= 5) return;
   const cle = 'i-' + Math.random().toString(36).slice(2, 8);
   S.table.sieges.push({mode: 'distant', cle});
-  const s = {mode: 'distant', cle, nom: 'Invité', jeton: jetonNeuf(), etat: 'preparation', arrets: arretsParDefaut()};
+  const s = {mode: 'distant', cle, nom: t('salon.invite'), jeton: jetonNeuf(), etat: 'preparation', arrets: arretsParDefaut()};
   TABLE.distants[cle] = s;
   renduTable();
   const cam = await ouvreCamera(videoTable());
@@ -81,14 +81,14 @@ async function relie(r) {
   if (!r) return;
   r.s.etat = 'connexion';
   renduTable();
-  try { await appliqueReponse(r.s.conn.pc, r.d); } catch (e) { r.s.etat = 'attente'; toast('Réponse refusée : ' + e.message); renduTable(); }
+  try { await appliqueReponse(r.s.conn.pc, r.d); } catch (e) { r.s.etat = 'attente'; toast(t('liaison.refusee', {erreur: e.message})); renduTable(); }
 }
 
 /* « Relier » avec le code tapé. */
 function relieCode(cle) {
   const champ = document.querySelector(`[data-tsalon="code"][data-cle="${cle}"]`);
   const r = champ && sautReponse(champ.value, true);
-  if (!r) { toast('Code illisible ou d\'un autre siège : vérifiez chaque groupe.'); return; }
+  if (!r) { toast(t('liaison.code')); return; }
   relie(r);
 }
 
@@ -105,7 +105,7 @@ function recoitDistant(s, m) {
   const i = TABLE.sieges.indexOf(s);
   if (m.t === 'bonjour') {
     if (!m.deck || !Array.isArray(m.deck.cartes) || !Array.isArray(m.deck.commandants)) return;
-    s.nom = String(m.nom || 'Invité').slice(0, 40); s.fiches = m.deck;
+    s.nom = String(m.nom || t('salon.invite')).slice(0, 40); s.fiches = m.deck;
     s.arrets = {...arretsParDefaut(), ...(m.arrets || {})};
     s.etat = 'pret';
     return renduTable();

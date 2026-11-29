@@ -34,7 +34,7 @@ forgeSait('filtre', 'IsSolved');
 FORGE_API.AlterAttribute.prepare = (p => function (t, op) { return t.Attributes === 'Solved' || !p || p.call(this, t, op); })(FORGE_API.AlterAttribute.prepare);
 FORGE_API.AlterAttribute.gen = (g => function* (P, t, env) {
   if (t.Attributes !== 'Solved') return yield* g(P, t, env);
-  for (const o of forgeDefinis(P, t.Defined || 'Self', env).filter(x => x && x.j == null && x.zone === 'champ' && !x.solved)) { o.solved = true; P.ver++; jn(P, `${o.def.nom} est résolue`); }
+  for (const o of forgeDefinis(P, t.Defined || 'Self', env).filter(x => x && x.j == null && x.zone === 'champ' && !x.solved)) { o.solved = true; P.ver++; jn(P, 'jn.resolue', {carte: o.def.nom}); }
 })(FORGE_API.AlterAttribute.gen);
 proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   if (p === 'IsSolved') return !!o.solved;

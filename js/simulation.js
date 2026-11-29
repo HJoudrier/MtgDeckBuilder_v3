@@ -86,7 +86,7 @@ async function joueLot() {
   const N = sieges.length, total = Math.ceil(cfg.parties / N) * N;
   Object.assign(SIM, {etat: 'encours', total, debut: Date.now()});
   renderK();
-  signalerTravail('secK', true, 'Simulation en cours');
+  signalerTravail('secK', true, t('simu.enCours'));
   const recs = [], horloge = () => performance.now();
   let g = 0, h = null, agents = null, places = null;
   while (g < total && !SIM.arret) {

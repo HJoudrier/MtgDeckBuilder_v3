@@ -85,7 +85,7 @@ function valideTable() {
   repondsTable([...s.choix]);
 }
 
-const bornes = q => q.min === q.max ? `${q.min}` : q.max >= 99 ? `au moins ${q.min}` : `${q.min} à ${q.max}`;
+const bornes = q => q.min === q.max ? `${q.min}` : q.max >= 99 ? t('tq.auMoins', {n: q.min}) : t('tq.deA', {a: q.min, b: q.max});
 
 /* Les choix d'une question à cases : une carte se montre par son visuel,
    un joueur ou un mot par un bouton. */
@@ -93,7 +93,7 @@ function chipsChoix(q, s, v) {
   /* Des cartes révélées : toutes, dans l'ordre où elles sont venues ; celles qu'on ne peut pas prendre, grisées. */
   if (q.revelees) {
     const fiches = q.cartes;
-    return `<div class="small muted tq-rev-titre">Cartes révélées — celles qui sont grisées ne peuvent pas être choisies</div>` + rangee('choix', q.revelees.map(r => {
+    return `<div class="small muted tq-rev-titre">${t('tq.reveleesGrisees')}</div>` + rangee('choix', q.revelees.map(r => {
       const i = q.options.findIndex(o => o && o.id === r.id);
       if (i >= 0) return tuile({id: r.id, nom: r.label}, v, {act: 'tChoix', i, etat: s.choix.has(i) ? 'choisi' : 'choix', fiches});
       return tuile({id: r.id, nom: r.label}, v, {act: 'tGrise', etat: 'grise', fiches});
@@ -101,13 +101,12 @@ function chipsChoix(q, s, v) {
   }
   return rangee('choix', q.options.map((o, i) => {
     const etat = s.choix.has(i) ? 'choisi' : 'choix';
-    if (o && o.id != null) return tuile({id: o.id, nom: o.label}, v, {act: 'tChoix', i, etat, fiches: q.cartes, legende: o.capacite ? 'sa capacité' : ''});
+    if (o && o.id != null) return tuile({id: o.id, nom: o.label}, v, {act: 'tChoix', i, etat, fiches: q.cartes, legende: o.capacite ? t('tq.saCapacite') : ''});
     return `<button type="button" class="tq-mot ${etat}" data-act="tChoix" data-i="${i}">${esc(o && o.label != null ? o.label : String(o))}</button>`;
   }).join(''), 'tq-choix');
 }
 
-const TITRES_Q = {cibles: 'Choisissez la cible', cartes: 'Choisissez', defausse: 'Défaussez', dessous: 'Mettez dessous',
-  sacrifice: 'Sacrifiez', scrute: 'Mettez dessous ce que vous ne voulez pas piocher', modes: 'Choisissez les modes'};
+const TITRES_Q = tableTraduite(['cibles', 'cartes', 'defausse', 'dessous', 'sacrifice', 'scrute', 'modes'], 'tq.titre.');
 
 /* À quoi se rapporte une question de choix : la carte, en image, et ce qu'elle fait. Sans cela la
    carte a déjà quitté la pile quand on répond, et le joueur répond à une question qu'il ne connaît
@@ -117,21 +116,22 @@ const TITRES_Q = {cibles: 'Choisissez la cible', cartes: 'Choisissez', defausse:
 function contexteQuestionHTML(q, v) {
   const c = q.contexte;
   if (!c) return '';
-  const qui = c.ctrl === v.moi ? 'la vôtre' : esc(v.joueurs[c.ctrl].nom);
+  const qui = c.ctrl === v.moi ? t('tq.laVotre') : esc(v.joueurs[c.ctrl].nom);
   if (c.resout && v.resolvant) return `<button type="button" class="tq-ctx-ligne" data-act="tCarte" data-id="${ID_CONTEXTE}" data-loupe="${ID_CONTEXTE}">
-    <span class="muted">Se résout</span> <b>${esc(c.nom)}</b> <span class="muted">· ${qui}</span><span class="tq-ctx-voir">Lire</span></button>`;
-  const quand = c.resout ? 'Se résout' : c.genreLibelle === 'Carte' ? 'À propos de' : c.genreLibelle === 'Sort' ? 'Vous lancez' : 'Vous activez';
+    <span class="muted">${t('tq.seResout')}</span> <b>${esc(c.nom)}</b> <span class="muted">· ${qui}</span><span class="tq-ctx-voir">${t('tq.lire')}</span></button>`;
+  const quand = c.resout ? t('tq.seResout') : c.genreLibelle === t('pile.genre.carte') ? t('tq.aProposDe') : c.genreLibelle === t('pile.genre.sort') ? t('tq.vousLancez') : t('tq.vousActivez');
   return `<div class="tq-ctx">${tuile({id: ID_CONTEXTE, nom: c.nom}, v, {fiches: {[c.nom]: c.fiche}, etat: '', style: '--tw:54px'})}
     <div class="tq-ctx-corps small"><span class="muted">${quand}</span> <b>${esc(c.nom)}</b>
       <span class="pill">${esc(c.genreLibelle)}</span> <span class="muted">${qui}</span>
-      ${c.texte ? `<div class="tq-ctx-texte">${texteOracleHTML(c.texte)}</div>` : ''}</div></div>`;
+      ${c.texte ? `<div class="tq-ctx-texte">${texteOracleHTML(t(c.texte))}</div>` : ''}</div></div>`;
 }
 
-/* Une question « oui / non » trop vague (« Le faire ? ») se précise par la carte dont il s'agit. */
-const QUESTIONS_VAGUES = /^(Le faire|Défausser|Faire ceci) \?$/;
+/* Une question « oui / non » trop vague (« Le faire ? ») se précise par la carte dont il s'agit.
+   Le texte arrive déjà traduit (js/langue.js, lisMessages) : on le compare à ses traductions. */
 function titreOui(q) {
-  const t = q.texte || 'Le faire ?';
-  return QUESTIONS_VAGUES.test(t) && q.sourceNom ? `${esc(q.sourceNom)} — ${esc(t)}` : esc(t);
+  const txt = q.texte || t('q.leFaire');
+  const vague = [t('q.leFaire'), t('q.defausser')].includes(txt);
+  return vague && q.sourceNom ? `${esc(q.sourceNom)} — ${esc(txt)}` : esc(txt);
 }
 
 /* Le bandeau de la question. */
@@ -146,23 +146,23 @@ function questionHTML(q, v) {
    choix ; le réglage du paiement est au menu de la table. */
 function questionCorpsHTML(q, v) {
   if (!q) return '';
-  const s = selDe(q), err = TABLE.erreur ? `<div class="small tq-erreur">${esc(TABLE.erreur)}</div>` : '';
-  const valider = (lib = 'Valider') => `<button type="button" class="btn pri" data-act="tValider">${lib}</button>`;
+  const s = selDe(q), err = TABLE.erreur ? `<div class="small tq-erreur">${esc(t(TABLE.erreur))}</div>` : '';
+  const valider = (lib = t('tq.valider')) => `<button type="button" class="btn pri" data-act="tValider">${lib}</button>`;
   switch (q.q) {
     case 'priorite': case 'attaquants': case 'bloqueurs': return '';
-    case 'mulligan': return `${err}<div class="tq-titre"><b>Votre main de départ</b>${q.mulligans ? ` — après ${q.mulligans} mulligan(s)` : ''}</div>
-      <div class="row"><button type="button" class="btn pri" data-act="tUn" data-i="0">Garder</button>
-        <button type="button" class="btn" data-act="tUn" data-i="1">Mulligan</button></div>`;
+    case 'mulligan': return `${err}<div class="tq-titre"><b>${t('tq.mainDepart')}</b>${q.mulligans ? ' — ' + t('tq.apresMulligans', {n: q.mulligans}) : ''}</div>
+      <div class="row"><button type="button" class="btn pri" data-act="tUn" data-i="0">${t('tq.garder')}</button>
+        <button type="button" class="btn" data-act="tUn" data-i="1">${t('tq.mulligan')}</button></div>`;
     case 'oui': return `${err}<div class="tq-titre">${titreOui(q)}</div>
-      ${q.revelees ? `<div class="small muted tq-rev-titre">Cartes révélées</div>` + rangee('choix', q.revelees.map(r => tuile({id: r.id, nom: r.label}, v, {act: 'tGrise', etat: '', fiches: q.cartes})).join(''), 'tq-choix') : ''}
-      <div class="row"><button type="button" class="btn" data-act="tUn" data-i="0">Non</button>
-        <button type="button" class="btn pri" data-act="tUn" data-i="1">Oui</button></div>`;
-    case 'x': return `${err}<div class="tq-titre"><b>Valeur de X</b></div><div class="tq-actions">${q.options.slice(0, 31).map((x, i) =>
+      ${q.revelees ? `<div class="small muted tq-rev-titre">${t('tq.revelees')}</div>` + rangee('choix', q.revelees.map(r => tuile({id: r.id, nom: r.label}, v, {act: 'tGrise', etat: '', fiches: q.cartes})).join(''), 'tq-choix') : ''}
+      <div class="row"><button type="button" class="btn" data-act="tUn" data-i="0">${t('tq.non')}</button>
+        <button type="button" class="btn pri" data-act="tUn" data-i="1">${t('tq.oui')}</button></div>`;
+    case 'x': return `${err}<div class="tq-titre"><b>${t('tq.valeurX')}</b></div><div class="tq-actions">${q.options.slice(0, 31).map((x, i) =>
       `<button type="button" class="btn sm" data-act="tUn" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
   }
   /* Un choix unique parmi des mots (quel mana ajouter ?) se titre de sa question. */
   const parTexte = q.q === 'modes' && q.max === 1 && !!q.texte;
-  return `${err}<div class="tq-titre"><b>${esc(parTexte ? q.texte : TITRES_Q[q.q] || q.texte || 'Choisissez')}</b>${parTexte ? '' : ' — ' + bornes(q)}${!parTexte && q.texte && TITRES_Q[q.q] ? ' · ' + esc(q.texte) : ''}</div>
+  return `${err}<div class="tq-titre"><b>${esc(parTexte ? q.texte : TITRES_Q[q.q] || q.texte || t('tq.titre.cartes'))}</b>${parTexte ? '' : ' — ' + bornes(q)}${!parTexte && q.texte && TITRES_Q[q.q] ? ' · ' + esc(q.texte) : ''}</div>
     ${chipsChoix(q, s, v)}
-    <div class="row">${q.min === 1 && q.max === 1 ? '' : valider(s.choix.size ? 'Valider' : q.min === 0 ? 'Aucun' : 'Valider')}</div>`;
+    <div class="row">${q.min === 1 && q.max === 1 ? '' : valider(s.choix.size ? t('tq.valider') : q.min === 0 ? t('tq.aucun') : t('tq.valider'))}</div>`;
 }

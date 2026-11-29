@@ -30,11 +30,11 @@ FORGE_API.Vote.gen = (g => function* (P, t, env) {
       const autres = vivants(P).map(J => J.i).filter(i => i !== j);
       if (!autres.length) continue;
       const pref = autres.findIndex(i => j === env.ctrl ? i !== env.ctrl : i !== env.ctrl);
-      const i = autres[yield* choisitUn(P, j, autres.map(a => P.joueurs[a].nom), 'Voter pour un joueur', Math.max(0, pref), src)];
+      const i = autres[yield* choisitUn(P, j, autres.map(a => P.joueurs[a].nom), msg('q.voterJoueur'), Math.max(0, pref), src)];
       voix[i] = (voix[i] || 0) + 1;
     }
     env.ctx.votesJ = voix;
-    jn(P, 'Vote : ' + Object.entries(voix).map(([j, n]) => `${P.joueurs[j].nom} ${n}`).join(', '));
+    jn(P, 'jn.vote', {liste: Object.entries(voix).map(([j, n]) => `${P.joueurs[j].nom} ${n}`).join(', ')});
     return;
   }
   /* Chaque voix joue le choix pour lequel elle a été donnée, avec le votant en mémoire. */
@@ -43,7 +43,7 @@ FORGE_API.Vote.gen = (g => function* (P, t, env) {
     const notes = ch.map(c => (j === env.ctrl ? 1 : -1) * scoreEffet(P, env.ctrl, c.effet, env.src));
     voteurs.push({j, i: yield* choisitUn(P, j, ch.map(c => c.texte), 'Voter', notes.indexOf(Math.max(...notes)), src)});
   }
-  jn(P, 'Vote : ' + ch.map((c, i) => `${c.texte} ${voteurs.filter(v => v.i === i).length}`).join(', '));
+  jn(P, 'jn.vote', {liste: ch.map((c, i) => `${c.texte} ${voteurs.filter(v => v.i === i).length}`).join(', ')});
   const avant = env.ctx.memoJ;
   try { for (const v of voteurs) { env.ctx.memoJ = [v.j]; yield* executeOps(P, ch[v.i].effet.ops, env.ctx); } } finally { env.ctx.memoJ = avant; }
 })(FORGE_API.Vote.gen);
@@ -79,8 +79,8 @@ FORGE_API.ChooseNumber.prepare = (p => function (t, op) {
 FORGE_API.ChooseNumber.gen = (g => function* (P, t, env) {
   if (t.Secretly !== 'True' || !t.Highest) return yield* g(P, t, env);
   const joueurs = joueursForge(P, t, env), nombres = {}, options = Array.from({length: 21}, (_, k) => String(k));
-  for (const j of joueurs) nombres[j] = yield* choisitUn(P, j, options, 'Choisir un nombre, en secret', P.joueurs[j].main.length >= 4 && P.joueurs[j].vie > 4 ? 1 : 0, env.ctx.source);
-  jn(P, 'Nombres : ' + joueurs.map(j => `${P.joueurs[j].nom} ${nombres[j]}`).join(', '));
+  for (const j of joueurs) nombres[j] = yield* choisitUn(P, j, options, msg('q.nombreSecret'), P.joueurs[j].main.length >= 4 && P.joueurs[j].vie > 4 ? 1 : 0, env.ctx.source);
+  jn(P, 'jn.nombres', {liste: joueurs.map(j => `${P.joueurs[j].nom} ${nombres[j]}`).join(', ')});
   const valeurs = joueurs.map(j => nombres[j]), haut = Math.max(...valeurs), bas = Math.min(...valeurs), avant = env.ctx.memoJ;
   try {
     env.ctx.memoJ = joueurs.filter(j => nombres[j] === haut); choixDe(P, env.src).nombre = haut;
@@ -96,10 +96,11 @@ FORGE_API.ChooseNumber.gen = (g => function* (P, t, env) {
 forgeEffet('AssignGroup', ['Defined', 'Choices'], function* (P, t, env) {
   const joueurs = joueursForge(P, t, env), noms = String(t.Choices).split(',').map(s => s.trim()), groupes = noms.map(() => []);
   for (const j of joueurs) {
-    const i = yield* choisitUn(P, env.ctrl, ['Ami', 'Ennemi'].slice(0, noms.length), `${P.joueurs[j].nom} : ami ou ennemi ?`, Math.min(j === env.ctrl ? 0 : 1, noms.length - 1), env.ctx.source);
+    const i = yield* choisitUn(P, env.ctrl, [msg('qv.ami'), msg('qv.ennemi')].slice(0, noms.length), msg('q.amiEnnemi', {jo: P.joueurs[j].nom}), Math.min(j === env.ctrl ? 0 : 1, noms.length - 1), env.ctx.source);
     groupes[i].push(j);
   }
-  jn(P, noms.map((n, i) => `${i ? 'Ennemis' : 'Amis'} : ${groupes[i].map(j => P.joueurs[j].nom).join(', ') || 'personne'}`).join(' — '));
+  const liste = i => groupes[i].map(j => P.joueurs[j].nom).join(', ') || msg('jn.personne');
+  jn(P, 'jn.amisEnnemis', {amis: liste(0), ennemis: liste(1)});
   const avant = env.ctx.memoJ;
   try { for (let i = 0; i < noms.length; i++) if (groupes[i].length) { env.ctx.memoJ = groupes[i].slice(); yield* joueSous(P, env, noms[i]); } } finally { env.ctx.memoJ = avant; }
 }, (t, op) => { op.op = 'forge'; op.hostile = true; }, {prepare: (t, op) => !!t.Choices && sousEffets(op, String(t.Choices).split(',').map(s => s.trim()))});
@@ -120,7 +121,7 @@ FORGE_API.GenericChoice.gen = (g => function* (P, t, env) {
   const modes = env.op.modes, avant = env.ctx.memoJ;
   try {
     for (const j of joueursForge(P, t, env)) {
-      const i = yield* choisitUn(P, j, modes.map(m => m.texte), 'Choisir, en secret', 0, env.ctx.source);
+      const i = yield* choisitUn(P, j, modes.map(m => m.texte), msg('q.choisirSecret'), 0, env.ctx.source);
       env.ctx.memoJ = [j];
       yield* executeOps(P, modes[i].effet.ops, env.ctx);
     }
@@ -155,8 +156,8 @@ paieUnlessForge = (g => function* (P, t, env) {
     if (j == null || P.joueurs[j].elimine || payerVieInterdit(P, j)) continue;
     const n = Math.ceil(P.joueurs[j].vie / 2);
     if (n <= 0) continue;
-    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Payer ${n} PV (la moitié de votre vie) ?`, source: env.ctx.source, extra: {saufForge: {contre: false}}});
-    if (r === 1) { payeVie(P, j, n, false); jn(P, `${P.joueurs[j].nom} paie ${n} PV`); return true; }
+    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.pv.moitie', {n}), source: env.ctx.source, extra: {saufForge: {contre: false}}});
+    if (r === 1) { payeVie(P, j, n, false); jn(P, 'jn.paiePV', {jo: P.joueurs[j].nom, n}); return true; }
   }
   return false;
 })(paieUnlessForge);

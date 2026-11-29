@@ -39,7 +39,7 @@ FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
   const tri = ids.slice().sort((a, b) => mvDe(obj(P, b)) - mvDe(obj(P, a)));
   let somme = 0; const gloutons = [];
   tri.forEach(id => { if (somme + mvDe(obj(P, id)) <= limite) { somme += mvDe(obj(P, id)); gloutons.push(id); } });
-  const r = ids.length ? yield question(P, j, 'cartes', ids, {min: 0, max: ids.length, multi: true, texte: `Choisir des cartes, de valeur de mana totale ${limite} au plus`,
+  const r = ids.length ? yield question(P, j, 'cartes', ids, {min: 0, max: ids.length, multi: true, texte: msg('q.valeurTotale', {n: limite}),
     defaut: gloutons.map(id => ids.indexOf(id)), source: env.ctx.source}) : [];
   let total = 0;
   const pris = (Array.isArray(r) ? r : [r]).map(i => ids[i]).filter(x => x != null).filter(id => (total += mvDe(obj(P, id))) <= limite);

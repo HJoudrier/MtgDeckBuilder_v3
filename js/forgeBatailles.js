@@ -40,14 +40,14 @@ const bataillesAttaquables = (P, j) => P.champ.filter(id => { const o = obj(P, i
 
 /* Vaincue : exil, puis la face arrière se lance gratuitement. Rend vrai
    si une bataille l'a été (js/jeuEtatsDeJeu.js). */
-const CAP_DEFAITE = {genre: 'declenchee', texte: 'Bataille vaincue',
+const CAP_DEFAITE = {genre: 'declenchee', texte: msg('cap.batailleVaincue'),
   effet: {ops: [{op: 'defaite'}], cibles: [], modes: null}};
 
 function vaincBataille(P, id) {
   const o = obj(P, id);
   if (!o || o.zone !== 'champ') return false;
   const ctrl = o.ctrl, dos = !!P.cartes[o.cid] && !!P.cartes[o.cid].def.dos;
-  jn(P, `${o.def.nom} est vaincue`);
+  jn(P, 'jn.vaincue', {carte: o.def.nom});
   const n = deplace(P, id, 'exil');
   if (dos && n != null && obj(P, n)) P.enAttente.push({src: n, ctrl, cap: CAP_DEFAITE, evt: {t: 'defaite', id: n}});
   return true;

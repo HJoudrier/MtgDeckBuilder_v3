@@ -106,7 +106,7 @@ forgeEffet('Apparier', ['Avec'], function* (P, t, env) {
   if (!pris.length) return;
   const o = obj(P, pris[0]);
   s.paire = o.id; o.paire = s.id; P.ver++;
-  jn(P, `${s.def.nom} et ${o.def.nom} sont appariés`);
+  jn(P, 'jn.apparies', {a: s.def.nom, b: o.def.nom});
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {

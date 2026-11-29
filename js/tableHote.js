@@ -29,7 +29,7 @@ const TABLE = {ouverte: false, phase: '', role: '', h: null, sieges: [], agents:
   pause: null, leve: null, vuePeinte: null, tunnel: null};
 
 /* Les vitesses de la table, réglées au menu (`S.table.vitesse`). */
-const VITESSES = {lente: {nom: 'Lente', k: 1.8}, normale: {nom: 'Normale', k: 1}, rapide: {nom: 'Rapide', k: 0.35}};
+const VITESSES = Object.fromEntries([['lente', 1.8], ['normale', 1], ['rapide', 0.35]].map(([cle, k]) => [cle, {k, get nom() { return t('vitesse.' + cle); }}]));
 
 /* Combien attendre après une réponse, pour qu'un humain suive : longtemps
    après le geste d'un automate (un sort lancé, une attaque), un peu à chaque
@@ -47,7 +47,7 @@ async function montrePile(q) {
   const k = (VITESSES[S.table.vitesse] || VITESSES.normale).k, P = TABLE.h.P;
   const sommet = P.pile.length ? descriptionPile(P, P.pile[P.pile.length - 1]) : null;
   /* Le temps de lire : une pause de base, et de quoi parcourir le texte de ce qui se résout. */
-  const lecture = sommet ? Math.min(2200, sommet.texte.length * 9) : 0;
+  const lecture = sommet ? Math.min(2200, t(sommet.texte).length * 9) : 0;
   const ms = k * ((q.joueur === TABLE.moi ? TABLE.pauseResolution : TABLE.pauseIA) + lecture);
   /* La pause et son « Continuer » existent avant qu'on peigne : le bouton de
      tour montre son anneau dès la première image. */
@@ -117,12 +117,12 @@ async function commenceTable() {
   const sources = TABLE.sieges;
   await chargeSimCartes();
   const manquent = sources.filter(s => !s.fiches).map(siegeDeSource).filter(Boolean).flatMap(x => x.manquantes);
-  if (manquent.length) { toast(`${manquent.length} carte(s) demandée(s) à Scryfall…`); await chercheFichesScryfall([...new Set(manquent)]); }
+  if (manquent.length) { toast(t('simu.scryfall', {n: manquent.length})); await chercheFichesScryfall([...new Set(manquent)]); }
   sources.forEach(s => { s.fiches = fichesDeSource(s); });
   /* Les visuels de toute la table, jetons et emblèmes compris, dès le début (js/visuelsLocaux.js). */
   prechargeVisuelsTable(sources);
   const sieges = sources.map(siegeDeSource);
-  if (sieges.some(x => !x || !x.cartes.length)) { toast('Un siège n\'a pas de deck jouable.'); return; }
+  if (sieges.some(x => !x || !x.cartes.length)) { toast(t('hote.siegeVide')); return; }
   const graine = (Date.now() ^ (Math.random() * 4294967296)) >>> 0;
   /* Le paiement du mana de chaque siège, rangé avec la partie : la reprise le rejoue à l'identique. */
   const mana = sources.map(s => reglageMana(s.mode));
@@ -184,8 +184,8 @@ function poseQuestion(q) {
   const s = TABLE.sieges[q.joueur], P = TABLE.h.P;
   TABLE.attenteNom = s.nom;
   if (s.mode === 'moi') {
-    TABLE.question = questionPourUI(P, q);
-    TABLE.vue = vueTable(TABLE.moi);
+    TABLE.question = lisMessages(questionPourUI(P, q));
+    TABLE.vue = lisMessages(vueTable(TABLE.moi));
     TABLE.sel = null; TABLE.erreur = '';
     renduTable();
   } else {
@@ -229,7 +229,7 @@ function diffuseVues(tout) {
     TABLE.minuterie = null;
     if (!TABLE.h) return;
     const P = TABLE.h.P;
-    TABLE.vue = vueTable(TABLE.moi);
+    TABLE.vue = lisMessages(vueTable(TABLE.moi));
     if (!TABLE.h.attente || TABLE.h.attente.joueur !== TABLE.moi) TABLE.question = null;
     renduTable();
     TABLE.sieges.forEach((s, i) => { if (s.mode === 'distant' && typeof envoieVue === 'function') envoieVue(s, i); });

@@ -39,20 +39,20 @@ function valideReponse(q, r) {
 function reponseRecevable(q, r) {
   const n = q.options.length;
   if (q.q === 'attaquants' || q.q === 'bloqueurs') {
-    if (!Array.isArray(r)) return 'Réponse illisible.';
-    if (r.some(p => !Array.isArray(p) || p.length !== 2 || !Number.isInteger(p[0]) || p[0] < 0 || p[0] >= n || !Number.isInteger(p[1]))) return 'Une paire est invalide.';
+    if (!Array.isArray(r)) return msg('rep.illisible');
+    if (r.some(p => !Array.isArray(p) || p.length !== 2 || !Number.isInteger(p[0]) || p[0] < 0 || p[0] >= n || !Number.isInteger(p[1]))) return msg('rep.paire');
     const vus = new Set(r.map(p => p[0]));
-    return vus.size === r.length ? '' : 'Une créature figure deux fois.';
+    return vus.size === r.length ? '' : msg('rep.creatureDeuxFois');
   }
   if (q.multi) {
-    if (!Array.isArray(r) || r.some(i => !Number.isInteger(i) || i < 0 || i >= n)) return 'Réponse illisible.';
+    if (!Array.isArray(r) || r.some(i => !Number.isInteger(i) || i < 0 || i >= n)) return msg('rep.illisible');
     const u = new Set(r).size;
-    if (u !== r.length) return 'Un choix figure deux fois.';
-    if (u < q.min) return q.min === q.max ? `Choisissez-en ${q.min}.` : `Choisissez-en au moins ${q.min}.`;
-    if (u > q.max) return `Choisissez-en au plus ${q.max}.`;
+    if (u !== r.length) return msg('rep.choixDeuxFois');
+    if (u < q.min) return msg(q.min === q.max ? 'rep.exactement' : 'rep.auMoins', {n: q.min});
+    if (u > q.max) return msg('rep.auPlus', {n: q.max});
     return '';
   }
-  return Number.isInteger(r) && r >= 0 && r < n ? '' : 'Réponse illisible.';
+  return Number.isInteger(r) && r >= 0 && r < n ? '' : msg('rep.illisible');
 }
 
 /* Dérouler une partie. `agents[j]` répond pour le joueur j :

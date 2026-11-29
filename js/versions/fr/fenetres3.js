@@ -155,4 +155,7 @@ Object.assign(VERSION_FR, {
   'dbx.ou.historique': "historique des versions",
   'vers.disparue': "cette version n'existe plus chez Dropbox",
   'sauv.interrompue': "Lecture de l'archive interrompue.",
+  'forge.limite': "GitHub limite les requêtes : réessayez dans une heure",
+  'forge.repond': "GitHub répond {n}",
+  'def.ptVariable': "Force ou endurance variable ({pt})",
 });

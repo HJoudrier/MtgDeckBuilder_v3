@@ -7,35 +7,39 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2246 fonctions**, 408 modules, 2933 Ko de JavaScript.
+**2249 fonctions**, 412 modules, 2992 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
-| [`langue.js`](#jslanguejs) | L'atelier en français ou en anglais | 13 | 123 |
+| [`langue.js`](#jslanguejs) | L'atelier en français ou en anglais | 16 | 146 |
 | [`versions/fr/analyses.js`](#jsversions/fr/analysesjs) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/fr/analyses2.js`](#jsversions/fr/analyses2js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
-| [`versions/fr/analyses3.js`](#jsversions/fr/analyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 111 |
+| [`versions/fr/analyses3.js`](#jsversions/fr/analyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 112 |
 | [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/fr/atelier2.js`](#jsversions/fr/atelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
-| [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 167 |
+| [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
 | [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 56 |
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
-| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 159 |
-| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 27 |
-| [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 13 |
+| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 162 |
+| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 124 |
+| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 268 |
+| [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 89 |
+| [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 237 |
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversions/en/analyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
-| [`versions/en/analyses3.js`](#jsversions/en/analyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 111 |
+| [`versions/en/analyses3.js`](#jsversions/en/analyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 112 |
 | [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/en/atelier2.js`](#jsversions/en/atelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
-| [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 167 |
+| [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
 | [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 56 |
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
-| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 159 |
-| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 27 |
-| [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 13 |
+| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 162 |
+| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 124 |
+| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 268 |
+| [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 89 |
+| [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 237 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
 | [`synergies.js`](#jssynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
@@ -77,7 +81,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 8 | 126 |
 | [`forgeCouverture.js`](#jsforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 198 |
 | [`jeuHasard.js`](#jsjeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
-| [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 240 |
+| [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 243 |
 | [`jeuGestes.js`](#jsjeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeuHistorique.js`](#jsjeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 79 |
 | [`jeuCaracteristiques.js`](#jsjeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 9 | 173 |
@@ -100,16 +104,16 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuDurees.js`](#jsjeudureesjs) | Ce qui dure : effets, déclencheurs retardés, retours | 11 | 162 |
 | [`jeuFaces.js`](#jsjeufacesjs) | Les faces d'une carte, et les objets qui changent de | 13 | 144 |
 | [`jeuFacesB.js`](#jsjeufacesbjs) | Les faces, suite : jour et nuit, loups-garous, | 7 | 75 |
-| [`jeuPermis.js`](#jsjeupermisjs) | Jouer une carte depuis une autre zone | 8 | 95 |
+| [`jeuPermis.js`](#jsjeupermisjs) | Jouer une carte depuis une autre zone | 8 | 94 |
 | [`jeuPrepare.js`](#jsjeupreparejs) | Lancer le sort d'une créature préparée | 2 | 37 |
 | [`jeuPile.js`](#jsjeupilejs) | La priorité, la pile, la résolution | 5 | 153 |
 | [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 13 | 234 |
 | [`jeuTour.js`](#jsjeutourjs) | Les étapes d'un tour | 6 | 133 |
-| [`jeuPartie.js`](#jsjeupartiejs) | Une partie, du mélange à la fin | 4 | 78 |
+| [`jeuPartie.js`](#jsjeupartiejs) | Une partie, du mélange à la fin | 4 | 79 |
 | [`jeuPilote.js`](#jsjeupilotejs) | Dérouler une partie, question après question | 6 | 99 |
 | [`jeuCopie.js`](#jsjeucopiejs) | Copier une partie, et la reprendre | 7 | 118 |
-| [`jeuVue.js`](#jsjeuvuejs) | Ce qu'un joueur voit de la partie | 9 | 170 |
-| [`jeuPileExplique.js`](#jsjeupileexpliquejs) | Dire ce qui est sur la pile, et ce qui se résout | 7 | 96 |
+| [`jeuVue.js`](#jsjeuvuejs) | Ce qu'un joueur voit de la partie | 9 | 163 |
+| [`jeuPileExplique.js`](#jsjeupileexpliquejs) | Dire ce qui est sur la pile, et ce qui se résout | 7 | 99 |
 | [`jeuArrets.js`](#jsjeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
 | [`forgeValide.js`](#jsforgevalidejs) | Le langage de filtres de Forge | 13 | 309 |
 | [`forgeDescripteurs.js`](#jsforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 77 |
@@ -126,7 +130,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 210 |
 | [`forgeEffetsE.js`](#jsforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 149 |
 | [`forgeBatailles.js`](#jsforgebataillesjs) | Les batailles (Siege) : points de défense, | 4 | 63 |
-| [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 184 |
+| [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 185 |
 | [`forgeCopies.js`](#jsforgecopiesjs) | Les copies de Forge : un jeton copie d'un | 4 | 134 |
 | [`forgeTraine.js`](#jsforgetrainejs) | La traîne : des mots-clés et des effets moins | 2 | 105 |
 | [`forgeEffetsF.js`](#jsforgeeffetsfjs) | Les paramètres de plus des effets courants | 4 | 219 |
@@ -227,13 +231,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeInstantsG.js`](#jsforgeinstantsgjs) | Les instants : un nombre de cibles annoncé | 3 | 69 |
 | [`forgeManaRestreintB.js`](#jsforgemanarestreintbjs) | Engager à la main une source de mana restreint | 2 | 60 |
 | [`forgeClones.js`](#jsforgeclonesjs) | Un clone qui garde les marqueurs de son modèle | 0 | 34 |
-| [`forgeFiltresE.js`](#jsforgefiltresejs) | Des filtres et des désignations qui n'étaient lus de personne | 6 | 242 |
+| [`forgeFiltresE.js`](#jsforgefiltresejs) | Des filtres et des désignations qui n'étaient lus de personne | 6 | 241 |
 | [`forgeRituels.js`](#jsforgerituelsjs) | Les rituels d'EDHREC | 0 | 187 |
 | [`forgeRituelsB.js`](#jsforgerituelsbjs) | Les rituels d'EDHREC : boucles, votes, saisons | 2 | 190 |
 | [`forgeArtefacts.js`](#jsforgeartefactsjs) | Les artefacts d'EDHREC | 0 | 79 |
 | [`forgeArtefactsB.js`](#jsforgeartefactsbjs) | Les artefacts d'EDHREC : coûts, joueurs, mots-clés | 1 | 138 |
 | [`forgeRituelsC.js`](#jsforgerituelscjs) | Les rituels d'EDHREC : les derniers, premier lot | 1 | 64 |
-| [`forgeRituelsD.js`](#jsforgerituelsdjs) | Les rituels d'EDHREC : votes, groupes, choix secrets | 0 | 178 |
+| [`forgeRituelsD.js`](#jsforgerituelsdjs) | Les rituels d'EDHREC : votes, groupes, choix secrets | 0 | 179 |
 | [`forgeRituelsE.js`](#jsforgerituelsejs) | Les rituels d'EDHREC : les mots-clés qui changent le coût | 4 | 156 |
 | [`forgeRituelsF.js`](#jsforgerituelsfjs) | Les rituels d'EDHREC : les derniers choix | 2 | 161 |
 | [`forgeArtefactsC.js`](#jsforgeartefactscjs) | Les artefacts d'EDHREC : de petites pièces | 0 | 102 |
@@ -255,7 +259,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeBlocMultiple.js`](#jsforgeblocmultiplejs) | Un bloqueur qui arrête plusieurs attaquants | 4 | 47 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 5 | 117 |
 | [`iaValeur.js`](#jsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
-| [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 124 |
+| [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 127 |
 | [`iaPriorite.js`](#jsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
 | [`iaCombat.js`](#jsiacombatjs) | Attaquer et bloquer, pour le joueur automatique | 6 | 95 |
 | [`iaEvaluation.js`](#jsiaevaluationjs) | Ce que vaut une position | 6 | 92 |
@@ -392,16 +396,16 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableImages.js`](#jstableimagesjs) | Le visuel d'une carte, à la table | 3 | 49 |
 | [`tableCartes.js`](#jstablecartesjs) | Une carte posée sur la table | 12 | 129 |
 | [`tableJoueurs.js`](#jstablejoueursjs) | Ce qu'on sait d'un joueur, d'un coup d'œil | 4 | 62 |
-| [`tableDispositions.js`](#jstabledispositionsjs) | Trois façons de disposer la table | 14 | 145 |
+| [`tableDispositions.js`](#jstabledispositionsjs) | Trois façons de disposer la table | 14 | 142 |
 | [`tableLoupe.js`](#jstableloupejs) | Voir une carte en grand | 13 | 150 |
-| [`tablePhases.js`](#jstablephasesjs) | Où en est le tour, et qui a la main | 2 | 51 |
+| [`tablePhases.js`](#jstablephasesjs) | Où en est le tour, et qui a la main | 2 | 46 |
 | [`tableFleches.js`](#jstableflechesjs) | Ce qui vise quoi : des liens d'or, des flèches | 13 | 199 |
 | [`tableEclairs.js`](#jstableeclairsjs) | Les liens d'or, en arcs électriques | 5 | 111 |
 | [`tableRendu.js`](#jstablerendujs) | La table, peinte depuis une vue | 10 | 166 |
 | [`tableQuestions.js`](#jstablequestionsjs) | Répondre à une question du moteur, à la main | 14 | 169 |
 | [`tableCombat.js`](#jstablecombatjs) | Attaquer et bloquer, au doigt | 4 | 49 |
 | [`tableBloque.js`](#jstablebloquejs) | Bloquer en glissant une créature sur son attaquant | 9 | 129 |
-| [`tableFront.js`](#jstablefrontjs) | La ligne de front et le bouton de tour | 8 | 138 |
+| [`tableFront.js`](#jstablefrontjs) | La ligne de front et le bouton de tour | 8 | 135 |
 | [`tablePile.js`](#jstablepilejs) | La pile en profondeur | 15 | 219 |
 | [`tableDecale.js`](#jstabledecalejs) | Descendre la ligne de front sur son propre champ | 6 | 75 |
 | [`tableEclats.js`](#jstableeclatsjs) | Ce que l'œil voit d'un coup | 15 | 224 |
@@ -410,7 +414,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableSons.js`](#jstablesonsjs) | Les sons et les vibrations de la table | 7 | 128 |
 | [`tableRessenti.js`](#jstableressentijs) | Ce qu'on entend et ce qu'on sent, d'une vue à la | 3 | 66 |
 | [`tableMouvements.js`](#jstablemouvementsjs) | Les cartes voyagent | 11 | 138 |
-| [`tableSalon.js`](#jstablesalonjs) | Le salon : qui s'assoit à la table, avec quel deck | 13 | 141 |
+| [`tableSalon.js`](#jstablesalonjs) | Le salon : qui s'assoit à la table, avec quel deck | 13 | 138 |
 | [`tableLiaison.js`](#jstableliaisonjs) | Les invités de l'hôte | 23 | 188 |
 | [`tableInvite.js`](#jstableinvitejs) | Rejoindre la table d'un autre | 14 | 139 |
 | [`tableReprise.js`](#jstablereprisejs) | Reprendre une partie après un rechargement | 4 | 71 |
@@ -422,7 +426,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 
 ## js/langue.js
 
-L'atelier en français ou en anglais. *13 fonctions, 123 lignes, 5.5 Ko.*
+L'atelier en français ou en anglais. *16 fonctions, 146 lignes, 6.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -433,6 +437,9 @@ L'atelier en français ou en anglais. *13 fonctions, 123 lignes, 5.5 Ko.*
 | `pairesTraduites(cles, prefixe)` | Des paires [clé, libellé] — les listes des sélecteurs — dont le libellé se lit dans la langue de l'affichage à chaque lecture. |
 | `tableTraduite(cles, prefixe)` | Une table dont chaque clé se lit dans la langue de l'affichage. |
 | `msg(cle, p)` | Un message codé, pour le moteur : traduit plus tard, chez chacun. |
+| `cleDe(x)` | La clé d'un message codé, ou le texte tel quel : ce que le moteur compare pour savoir de quoi il s'agit, sans dépendre de la langue. |
+| `estMessage(x)` | — |
+| `lisMessages(x)` | Une vue ou une question venue du moteur porte des messages codés : chacun devient un champ qui se lit dans la langue de l'affichage, à chaque lecture — changer de langue retraduit la… |
 | `localeAffichage()` | Les nombres, les dates et l'ordre alphabétique suivent la langue. |
 | `formatNombre(n, o)` | — |
 | `formatDate(d, o)` | — |
@@ -456,7 +463,7 @@ Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fo
 
 ## js/versions/fr/analyses3.js
 
-Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 111 lignes, 6.2 Ko.*
+Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 112 lignes, 6.2 Ko.*
 
 ## js/versions/fr/atelier.js
 
@@ -468,7 +475,7 @@ Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collec
 
 ## js/versions/fr/atelier3.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 167 lignes, 14 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 168 lignes, 14 Ko.*
 
 ## js/versions/fr/commun.js
 
@@ -484,15 +491,23 @@ Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, e
 
 ## js/versions/fr/fenetres3.js
 
-Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 159 lignes, 10 Ko.*
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 162 lignes, 10 Ko.*
 
 ## js/versions/fr/magic.js
 
-Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 27 lignes, 0.9 Ko.*
+Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 124 lignes, 4.6 Ko.*
+
+## js/versions/fr/moteur.js
+
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 268 lignes, 12 Ko.*
+
+## js/versions/fr/moteur2.js
+
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 89 lignes, 3.7 Ko.*
 
 ## js/versions/fr/table.js
 
-Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 13 lignes, 0.5 Ko.*
+Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 237 lignes, 11 Ko.*
 
 ## js/versions/en/analyses.js
 
@@ -504,7 +519,7 @@ Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonc
 
 ## js/versions/en/analyses3.js
 
-Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 111 lignes, 5.8 Ko.*
+Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 112 lignes, 5.8 Ko.*
 
 ## js/versions/en/atelier.js
 
@@ -516,7 +531,7 @@ Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collecti
 
 ## js/versions/en/atelier3.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 167 lignes, 13 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 168 lignes, 13 Ko.*
 
 ## js/versions/en/commun.js
 
@@ -532,15 +547,23 @@ Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, exp
 
 ## js/versions/en/fenetres3.js
 
-Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 159 lignes, 9.5 Ko.*
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 162 lignes, 9.6 Ko.*
 
 ## js/versions/en/magic.js
 
-Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 27 lignes, 0.8 Ko.*
+Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 124 lignes, 4.4 Ko.*
+
+## js/versions/en/moteur.js
+
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 268 lignes, 12 Ko.*
+
+## js/versions/en/moteur2.js
+
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 89 lignes, 3.6 Ko.*
 
 ## js/versions/en/table.js
 
-Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 13 lignes, 0.5 Ko.*
+Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 237 lignes, 10 Ko.*
 
 ## js/reglesEffets.js
 
@@ -1343,7 +1366,7 @@ Le hasard semé du moteur. *5 fonctions, 52 lignes, 1.8 Ko.*
 
 ## js/jeuEtat.js
 
-Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 240 lignes, 12 Ko.*
+Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 243 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1358,7 +1381,7 @@ Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 240 lignes, 12 K
 | `deplace(P, id, vers, opts = {})` | Déplacer un objet. Rend l'identifiant du nouvel objet, ou `null` pour un jeton qui quitte le champ (il cesse d'exister). `vers` : une zone, ou `dessus` / `dessous` de la bibliothèque. |
 | `noteEntree(P, de, vers, o)` | Ce qui est arrivé dans une zone ce tour, pour « the number of creatures that died this turn » : l'instantané d'un objet parti du champ, l'objet lui-même sinon. |
 | `emet(P, e)` | Un évènement, que la collecte des déclencheurs lira (js/jeuDeclencheurs.js). |
-| `jn(P, txt)` | Une ligne de journal — rien du tout quand la partie ne se journalise pas, ce qui est le cas de toutes celles d'un lot. |
+| `jn(P, cle, p)` | Une ligne de journal — rien du tout quand la partie ne se journalise pas, ce qui est le cas de toutes celles d'un lot. |
 | `nomObj(P, id)` | — |
 | `vivants(P)` | — |
 | `suivantVivant(P, i)` | Le joueur suivant encore en lice, dans l'ordre des sièges. |
@@ -1457,7 +1480,7 @@ La réserve de mana, et le paiement automatique. *13 fonctions, 285 lignes, 15 K
 
 ## js/jeuManaChoix.js
 
-Choisir quel mana de la réserve paie le générique. *2 fonctions, 48 lignes, 2.6 Ko.*
+Choisir quel mana de la réserve paie le générique. *2 fonctions, 48 lignes, 2.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1525,7 +1548,7 @@ Des évènements aux capacités déclenchées. *7 fonctions, 150 lignes, 7.6 Ko.
 
 ## js/jeuEtatsDeJeu.js
 
-Les actions d'état, et un joueur qui perd. *2 fonctions, 99 lignes, 4.4 Ko.*
+Les actions d'état, et un joueur qui perd. *2 fonctions, 99 lignes, 4.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1760,7 +1783,7 @@ Les faces, suite : jour et nuit, loups-garous,. *7 fonctions, 75 lignes, 3.3 Ko.
 
 ## js/jeuPermis.js
 
-Jouer une carte depuis une autre zone. *8 fonctions, 95 lignes, 4.5 Ko.*
+Jouer une carte depuis une autre zone. *8 fonctions, 94 lignes, 4.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1773,10 +1796,6 @@ Jouer une carte depuis une autre zone. *8 fonctions, 95 lignes, 4.5 Ko.*
 | `autrePermis(d, x)` | La part non-mana d'un sort joué avec une permission : son coût additionnel, et celui que la permission ajoute (« by removing six counters »). |
 | `permisUtilise(P, j, o)` | Une permission « une fois par tour » a servi. |
 
-| Donnée | Rôle |
-|---|---|
-| `ZONES_DEPUIS` | — |
-
 ## js/jeuPrepare.js
 
 Lancer le sort d'une créature préparée. *2 fonctions, 37 lignes, 1.7 Ko.*
@@ -1788,7 +1807,7 @@ Lancer le sort d'une créature préparée. *2 fonctions, 37 lignes, 1.7 Ko.*
 
 ## js/jeuPile.js
 
-La priorité, la pile, la résolution. *5 fonctions, 153 lignes, 8.8 Ko.*
+La priorité, la pile, la résolution. *5 fonctions, 153 lignes, 8.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1841,7 +1860,7 @@ Les étapes d'un tour. *6 fonctions, 133 lignes, 5.7 Ko.*
 
 ## js/jeuPartie.js
 
-Une partie, du mélange à la fin. *4 fonctions, 78 lignes, 3 Ko.*
+Une partie, du mélange à la fin. *4 fonctions, 79 lignes, 3.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1883,7 +1902,7 @@ Copier une partie, et la reprendre. *7 fonctions, 118 lignes, 5.2 Ko.*
 
 ## js/jeuVue.js
 
-Ce qu'un joueur voit de la partie. *9 fonctions, 170 lignes, 11 Ko.*
+Ce qu'un joueur voit de la partie. *9 fonctions, 163 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1894,7 +1913,7 @@ Ce qu'un joueur voit de la partie. *9 fonctions, 170 lignes, 11 Ko.*
 | `refPublique(P, c)` | — |
 | `vue(P, j)` | La vue du joueur `j`. |
 | `suffixeLancer(P, o, a)` | Ce qu'ajoute au nom d'un sort la façon de le lancer : la zone d'où il part, puis la variante. |
-| `libelleAction(P, a)` | Le libellé d'une action de priorité. |
+| `libelleAction(P, a)` | Le libellé d'une action de priorité, en message codé : l'hôte le calcule, chaque joueur le lit dans sa langue. |
 | `questionPourUI(P, q)` | Une question telle qu'un humain la reçoit : des libellés, des références, des bornes — et rien de ce que le moteur garde pour lui (définitions, opérations, descripteurs). |
 
 | Donnée | Rôle |
@@ -1904,11 +1923,11 @@ Ce qu'un joueur voit de la partie. *9 fonctions, 170 lignes, 11 Ko.*
 
 ## js/jeuPileExplique.js
 
-Dire ce qui est sur la pile, et ce qui se résout. *7 fonctions, 96 lignes, 5.4 Ko.*
+Dire ce qui est sur la pile, et ce qui se résout. *7 fonctions, 99 lignes, 5.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `texteCourt(t, max = 420)` | Un texte de carte lisible d'une ligne : les retours à la ligne se lisent « // » dans les définitions. |
+| `texteCourt(txt, max = 420)` | Un texte de carte lisible d'une ligne : les retours à la ligne se lisent « // » dans les définitions. |
 | `descriptionPile(P, it)` | Un élément de pile tel qu'on le décrit à un humain. |
 | `resolvantDe(P)` | — |
 | `agissantDe(P)` | — |
@@ -1918,7 +1937,7 @@ Dire ce qui est sur la pile, et ce qui se résout. *7 fonctions, 96 lignes, 5.4 
 
 | Donnée | Rôle |
 |---|---|
-| `GENRES_PILE` | — |
+| `GENRES_PILE` | Le genre d'un élément de pile, en message codé : la vue part chez chaque joueur. |
 | `RESOLVANTS` | Le temps d'une résolution, l'élément est noté ici : les questions s'y rapportent. |
 | `AGISSANTS` | Ce qu'on fait avant que ce soit sur la pile : lancer un sort (modes, cibles, X, coûts à choisir), activer une capacité, mettre un déclencheur en pile (ses cibles). |
 
@@ -2159,7 +2178,7 @@ Les effets de Forge qui durent : régénération,. *8 fonctions, 210 lignes, 13 
 
 ## js/forgeEffetsE.js
 
-Les effets de Forge : la bibliothèque et ce qu'on. *1 fonctions, 149 lignes, 9.9 Ko.*
+Les effets de Forge : la bibliothèque et ce qu'on. *1 fonctions, 149 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2182,7 +2201,7 @@ Les batailles (Siege) : points de défense,. *4 fonctions, 63 lignes, 2.7 Ko.*
 
 ## js/forgeChoix.js
 
-Les choix de Forge : une couleur, un type, une. *7 fonctions, 184 lignes, 10 Ko.*
+Les choix de Forge : une couleur, un type, une. *7 fonctions, 185 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2196,7 +2215,7 @@ Les choix de Forge : une couleur, un type, une. *7 fonctions, 184 lignes, 10 Ko.
 
 | Donnée | Rôle |
 |---|---|
-| `NOMS_COULEURS` | — |
+| `NOMS_COULEURS` | Des messages codés : la question part chez un joueur qui la lit dans sa langue. |
 
 ## js/forgeCopies.js
 
@@ -2295,7 +2314,7 @@ Les marqueurs qu'on double ou déplace, le nom. *8 fonctions, 260 lignes, 16 Ko.
 
 ## js/forgeEntrees.js
 
-Ce qui se passe en entrant, et qui le décide. *9 fonctions, 159 lignes, 8.8 Ko.*
+Ce qui se passe en entrant, et qui le décide. *9 fonctions, 159 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2352,7 +2371,7 @@ Les dégâts remplacés. *12 fonctions, 206 lignes, 11 Ko.*
 
 ## js/jeuPioche.js
 
-La pioche remplacée, Dredge, Miracle. *7 fonctions, 126 lignes, 6.4 Ko.*
+La pioche remplacée, Dredge, Miracle. *7 fonctions, 126 lignes, 6.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2614,7 +2633,7 @@ Les mots-clés des permanents, suite. *5 fonctions, 170 lignes, 11 Ko.*
 
 ## js/forgeMotsClesC.js
 
-Les mots-clés de lancement, suite. *14 fonctions, 219 lignes, 11 Ko.*
+Les mots-clés de lancement, suite. *14 fonctions, 219 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2831,7 +2850,7 @@ Ce que les terrains font de plus. *4 fonctions, 210 lignes, 12 Ko.*
 
 ## js/forgeSeek.js
 
-Chercher au hasard, et ne le faire qu'une fois la partie. *2 fonctions, 42 lignes, 1.9 Ko.*
+Chercher au hasard, et ne le faire qu'une fois la partie. *2 fonctions, 42 lignes, 2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2875,7 +2894,7 @@ Copier un sort ou une capacité qu'on vient de payer. *0 fonctions, 37 lignes, 2
 
 ## js/forgeChoisisseur.js
 
-La cible que choisit quelqu'un d'autre. *1 fonctions, 39 lignes, 2.2 Ko.*
+La cible que choisit quelqu'un d'autre. *1 fonctions, 39 lignes, 2.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3136,11 +3155,11 @@ Des statiques que le moteur ne connaissait pas. *10 fonctions, 164 lignes, 8.8 K
 
 ## js/forgeEffetsM.js
 
-Des effets et des déclencheurs de plus. *0 fonctions, 57 lignes, 3.2 Ko.*
+Des effets et des déclencheurs de plus. *0 fonctions, 57 lignes, 3.1 Ko.*
 
 ## js/forgeEffetsN.js
 
-Des paramètres d'effets de plus. *0 fonctions, 43 lignes, 2.6 Ko.*
+Des paramètres d'effets de plus. *0 fonctions, 43 lignes, 2.5 Ko.*
 
 ## js/forgeEffetsO.js
 
@@ -3239,7 +3258,7 @@ Des effets et des conditions de plus (lot F82). *2 fonctions, 141 lignes, 7.1 Ko
 
 ## js/forgeZonesC.js
 
-Chercher, creuser, déplacer : des paramètres de plus. *0 fonctions, 82 lignes, 5.1 Ko.*
+Chercher, creuser, déplacer : des paramètres de plus. *0 fonctions, 82 lignes, 5 Ko.*
 
 ## js/forgeChoixMultiples.js
 
@@ -3376,7 +3395,7 @@ Un clone qui garde les marqueurs de son modèle. *0 fonctions, 34 lignes, 1.9 Ko
 
 ## js/forgeFiltresE.js
 
-Des filtres et des désignations qui n'étaient lus de personne. *6 fonctions, 242 lignes, 18 Ko.*
+Des filtres et des désignations qui n'étaient lus de personne. *6 fonctions, 241 lignes, 18 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3393,7 +3412,6 @@ Des filtres et des désignations qui n'étaient lus de personne. *6 fonctions, 2
 | `TYPES_PARTAGES` | — |
 | `SOUSTYPES_TERRAIN_F` | Les sous-types de terrain (hors basiques) : Desert, Gate, Locus, Urza's… sans les confondre avec ceux d'une créature. |
 | `TYPES_AU_CHOIX` | Giver of Runes : « protection from colorless or from the color of your choice » ; Pippin : « from the card type of your choice ». |
-| `NOMS_TYPES_FR` | — |
 
 ## js/forgeRituels.js
 
@@ -3422,7 +3440,7 @@ Les artefacts d'EDHREC : coûts, joueurs, mots-clés. *1 fonctions, 138 lignes, 
 
 ## js/forgeRituelsC.js
 
-Les rituels d'EDHREC : les derniers, premier lot. *1 fonctions, 64 lignes, 4 Ko.*
+Les rituels d'EDHREC : les derniers, premier lot. *1 fonctions, 64 lignes, 3.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3430,11 +3448,11 @@ Les rituels d'EDHREC : les derniers, premier lot. *1 fonctions, 64 lignes, 4 Ko.
 
 ## js/forgeRituelsD.js
 
-Les rituels d'EDHREC : votes, groupes, choix secrets. *0 fonctions, 178 lignes, 11 Ko.*
+Les rituels d'EDHREC : votes, groupes, choix secrets. *0 fonctions, 179 lignes, 11 Ko.*
 
 ## js/forgeRituelsE.js
 
-Les rituels d'EDHREC : les mots-clés qui changent le coût. *4 fonctions, 156 lignes, 9 Ko.*
+Les rituels d'EDHREC : les mots-clés qui changent le coût. *4 fonctions, 156 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3546,7 +3564,7 @@ Les enchantements d'EDHREC : des effets au détail (suite). *0 fonctions, 127 li
 
 ## js/forgeEnchantementsF.js
 
-Les enchantements d'EDHREC : le hasard et la pile. *1 fonctions, 124 lignes, 7.4 Ko.*
+Les enchantements d'EDHREC : le hasard et la pile. *1 fonctions, 124 lignes, 7.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3562,7 +3580,7 @@ Les enchantements d'EDHREC : le déphasage. *1 fonctions, 83 lignes, 4.2 Ko.*
 
 ## js/forgeEnchantementsH.js
 
-Les enchantements d'EDHREC : les types notés. *2 fonctions, 73 lignes, 5 Ko.*
+Les enchantements d'EDHREC : les types notés. *2 fonctions, 73 lignes, 4.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3614,7 +3632,7 @@ Ce que vaut une carte, un permanent, un adversaire. *8 fonctions, 85 lignes, 3.9
 
 ## js/iaChoix.js
 
-Les choix du joueur automatique hors de la priorité. *7 fonctions, 124 lignes, 5.7 Ko.*
+Les choix du joueur automatique hors de la priorité. *7 fonctions, 127 lignes, 6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5873,7 +5891,7 @@ Une carte posée sur la table. *12 fonctions, 129 lignes, 7.2 Ko.*
 
 ## js/tableJoueurs.js
 
-Ce qu'on sait d'un joueur, d'un coup d'œil. *4 fonctions, 62 lignes, 4 Ko.*
+Ce qu'on sait d'un joueur, d'un coup d'œil. *4 fonctions, 62 lignes, 4.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5888,7 +5906,7 @@ Ce qu'on sait d'un joueur, d'un coup d'œil. *4 fonctions, 62 lignes, 4 Ko.*
 
 ## js/tableDispositions.js
 
-Trois façons de disposer la table. *14 fonctions, 145 lignes, 7.5 Ko.*
+Trois façons de disposer la table. *14 fonctions, 142 lignes, 7.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5913,7 +5931,7 @@ Trois façons de disposer la table. *14 fonctions, 145 lignes, 7.5 Ko.*
 
 ## js/tableLoupe.js
 
-Voir une carte en grand. *13 fonctions, 150 lignes, 7.1 Ko.*
+Voir une carte en grand. *13 fonctions, 150 lignes, 7.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5926,7 +5944,7 @@ Voir une carte en grand. *13 fonctions, 150 lignes, 7.1 Ko.*
 | `ouvreLoupe(id)` | — |
 | `objetVisible(id)` | Un objet visible, où qu'il soit : champ, main, pile, zones publiques, options de la question. |
 | `etatEnMots(o, v)` | Ce que la partie a fait à un permanent, en mots. |
-| `texteOracleHTML(t)` | Les symboles d'un texte d'oracle, en pastilles. |
+| `texteOracleHTML(txt)` | Les symboles d'un texte d'oracle, en pastilles. |
 | `actionsLoupe(id)` | Ce qu'on peut faire de la carte maintenant, en boutons. |
 | `blocagesLoupe(q, id)` | Une créature qui peut bloquer : un bouton par attaquant qu'elle peut bloquer, et de quoi défaire le blocage posé. |
 | `loupeHTML(v)` | — |
@@ -5939,7 +5957,7 @@ Voir une carte en grand. *13 fonctions, 150 lignes, 7.1 Ko.*
 
 ## js/tablePhases.js
 
-Où en est le tour, et qui a la main. *2 fonctions, 51 lignes, 3.4 Ko.*
+Où en est le tour, et qui a la main. *2 fonctions, 46 lignes, 3.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5998,7 +6016,7 @@ Les liens d'or, en arcs électriques. *5 fonctions, 111 lignes, 5.2 Ko.*
 
 ## js/tableRendu.js
 
-La table, peinte depuis une vue. *10 fonctions, 166 lignes, 8.6 Ko.*
+La table, peinte depuis une vue. *10 fonctions, 166 lignes, 8.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6019,7 +6037,7 @@ La table, peinte depuis une vue. *10 fonctions, 166 lignes, 8.6 Ko.*
 
 ## js/tableQuestions.js
 
-Répondre à une question du moteur, à la main. *14 fonctions, 169 lignes, 9.3 Ko.*
+Répondre à une question du moteur, à la main. *14 fonctions, 169 lignes, 9.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6034,14 +6052,13 @@ Répondre à une question du moteur, à la main. *14 fonctions, 169 lignes, 9.3 
 | `bornes(q)` | — |
 | `chipsChoix(q, s, v)` | Les choix d'une question à cases : une carte se montre par son visuel, un joueur ou un mot par un bouton. |
 | `contexteQuestionHTML(q, v)` | À quoi se rapporte une question de choix : la carte, en image, et ce qu'elle fait. |
-| `titreOui(q)` | — |
+| `titreOui(q)` | Une question « oui / non » trop vague (« Le faire ? ») se précise par la carte dont il s'agit. |
 | `questionHTML(q, v)` | Le bandeau de la question. |
 | `questionCorpsHTML(q, v)` | L'attente, la résolution, la priorité et le combat n'ont plus de bandeau : le bouton de tour les porte. |
 
 | Donnée | Rôle |
 |---|---|
 | `TITRES_Q` | — |
-| `QUESTIONS_VAGUES` | Une question « oui / non » trop vague (« Le faire ? ») se précise par la carte dont il s'agit. |
 
 ## js/tableCombat.js
 
@@ -6077,7 +6094,7 @@ Bloquer en glissant une créature sur son attaquant. *9 fonctions, 129 lignes, 5
 
 ## js/tableFront.js
 
-La ligne de front et le bouton de tour. *8 fonctions, 138 lignes, 8.3 Ko.*
+La ligne de front et le bouton de tour. *8 fonctions, 135 lignes, 8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6265,7 +6282,7 @@ Les cartes voyagent. *11 fonctions, 138 lignes, 6.8 Ko.*
 
 ## js/tableSalon.js
 
-Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 141 lignes, 7.8 Ko.*
+Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 138 lignes, 7.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6278,7 +6295,7 @@ Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 141 lignes, 
 | `siegeDistantHTML(e, i)` | Le siège d'un invité au salon : son QR tant qu'il n'a pas répondu, puis son nom et son deck. |
 | `alertesInvitesHTML()` | Pendant la partie, chez l'hôte : les invités qui ne répondent plus. |
 | `ouvreSalon()` | — |
-| `reglageSalon(t)` | — |
+| `reglageSalon(el)` | — |
 | `ajouteSiegeIA()` | — |
 | `retireSiege(i)` | — |
 | `commenceDepuisSalon()` | — |
@@ -6289,7 +6306,7 @@ Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 141 lignes, 
 
 ## js/tableLiaison.js
 
-Les invités de l'hôte. *23 fonctions, 188 lignes, 6.8 Ko.*
+Les invités de l'hôte. *23 fonctions, 188 lignes, 6.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6319,7 +6336,7 @@ Les invités de l'hôte. *23 fonctions, 188 lignes, 6.8 Ko.*
 
 ## js/tableInvite.js
 
-Rejoindre la table d'un autre. *14 fonctions, 139 lignes, 6.9 Ko.*
+Rejoindre la table d'un autre. *14 fonctions, 139 lignes, 6.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|

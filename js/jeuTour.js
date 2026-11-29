@@ -36,7 +36,7 @@ function* nettoyage(P) {
   const J = P.joueurs[P.actif];
   const max = tailleMainMax(P, P.actif);
   if (J.main.length > max) {
-    const choix = yield* choisitCartes(P, P.actif, J.main.slice(), J.main.length - max, 'Défausser', 'defausse');
+    const choix = yield* choisitCartes(P, P.actif, J.main.slice(), J.main.length - max, msg('qv.defausser'), 'defausse');
     choix.forEach(id => defausseCarte(P, id, P.actif));
   }
   finDuTour(P);
@@ -111,7 +111,7 @@ function* tour(P) {
   P.unefois = new Set();
   P.actionsTour = 0; P.finTour = false; P.sansCombat = false; P.combat = null; P.etape = '';
   debutDuTour(P);
-  jn(P, `— Tour ${P.tour} : ${J.nom} —`);
+  jn(P, 'journal.tour', {n: P.tour, jo: J.nom});
   /* La file des étapes : une phase de plus (js/forgeEffetsH.js, `AddPhase`)
      s'y insère pendant le tour. */
   P.fileEtapes = ETAPES.slice(); P.combatsTour = 0; P.entretiensTour = 0; P.iEtape = 0;

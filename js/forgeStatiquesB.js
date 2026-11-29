@@ -164,7 +164,7 @@ function* exertsAttaque(P, j, choisis) {
     const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Exercer ${o.def.nom} ?`, source: id});
     if (r !== 1) continue;
     o.exerce = true;
-    jn(P, `${o.def.nom} est exercé`);
+    jn(P, 'jn.exerce', {carte: o.def.nom});
     if (s.reflexe) P.enAttente.push({src: id, ctrl: j, cap: {genre: 'declenchee', ecoutes: [], texte: 'Exert', effet: s.reflexe}, evt: {t: 'attaque', id}});
   }
 }

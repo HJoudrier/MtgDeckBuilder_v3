@@ -24,9 +24,9 @@ function motCleAura(def, tete, reste) {
   if (tete === 'Reconfigure') {
     if (!c || !def.types.includes('creature')) return false;
     const mana = coutComplet(c).mana, slot = {desc: descForge('Creature.YouCtrl+Other'), min: 1, max: 1};
-    def.capacites.push({genre: 'activee', vitesse: 'rituel', texte: 'Reconfigure : attacher', reconfig: 'attache', cout: {mana},
+    def.capacites.push({genre: 'activee', vitesse: 'rituel', texte: msg('cap.reconfAttacher'), reconfig: 'attache', cout: {mana},
       effet: {ops: [{op: 'reconfigure', a: {cible: 0}, hostile: false}], cibles: [slot], modes: null}});
-    def.capacites.push({genre: 'activee', vitesse: 'rituel', texte: 'Reconfigure : détacher', reconfig: 'detache', cout: {mana},
+    def.capacites.push({genre: 'activee', vitesse: 'rituel', texte: msg('cap.reconfDetacher'), reconfig: 'detache', cout: {mana},
       effet: {ops: [{op: 'reconfigure', hostile: false}], cibles: [], modes: null}});
     return true;
   }
@@ -55,7 +55,7 @@ function auraOrpheline(P, o) {
   if (h && h.zone === 'champ' && correspondBase(P, h, o.def.aura, o, o.ctrl)) return false;
   if (o.def.bestowDe) {
     o.def = o.def.bestowDe; o.att = null; P.ver++;
-    jn(P, `${o.def.nom} redevient une créature`);
+    jn(P, 'jn.redevientCreature', {carte: o.def.nom});
     return false;
   }
   return true;

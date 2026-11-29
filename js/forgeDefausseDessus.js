@@ -33,8 +33,8 @@ const CAP_DEFAUSSE_DESSUS = {genre: 'declenchee', texte: 'Nephalia Academy', eff
 OPS.defausseDessus = function* (P, op, ctx) {
   const o = obj(P, (ctx.evt || {}).carte);
   if (!o || o.zone !== 'cimetiere') return;
-  const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: `Révéler ${o.def.nom} et le remettre sur votre bibliothèque ?`, source: ctx.source});
-  if (r === 1) { deplace(P, o.id, 'dessus'); jn(P, `${P.joueurs[ctx.ctrl].nom} remet ${o.def.nom} sur sa bibliothèque`); }
+  const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.revelerRemettre', {carte: o.def.nom}), source: ctx.source});
+  if (r === 1) { deplace(P, o.id, 'dessus'); jn(P, 'jn.remetDessus', {jo: P.joueurs[ctx.ctrl].nom, carte: o.def.nom}); }
 };
 
 defausseCarte = (g => function (P, id, j) {
@@ -56,7 +56,7 @@ function payeVie(P, j, n, evt = true) {
   if (x) {
     const B = P.joueurs[j].bibliotheque;
     for (let k = 0; k < n; k++) deplace(P, B[B.length - 1], 'exil');
-    jn(P, `${P.joueurs[j].nom} exile ${n} cartes au lieu de payer ${n} PV`);
+    jn(P, 'jn.exileAuLieu', {jo: P.joueurs[j].nom, n});
     return;
   }
   P.joueurs[j].vie -= n;

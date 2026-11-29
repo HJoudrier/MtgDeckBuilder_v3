@@ -59,7 +59,7 @@ function* declareAttaquants(P) {
      que son contrôleur a répondu n'y change rien. */
   for (const [id, def] of choisis) {
     const autre = defenseurIncite(P, obj(P, id), defenseurs, def);
-    if (autre !== def) { choisis.set(id, autre); jn(P, `${nomObj(P, id)} est incitée : elle attaque ${P.joueurs[autre.j].nom}`); }
+    if (autre !== def) { choisis.set(id, autre); jn(P, 'jn.incitee', {carte: nomObj(P, id), jo: P.joueurs[autre.j].nom}); }
   }
   /* « Attacks each combat if able » : la créature qui le doit et le peut
      attaque le premier défenseur permis, si son contrôleur l'a oubliée. */
@@ -85,7 +85,7 @@ function* declareAttaquants(P) {
   }
   const n = P.combat.attaquants.size;
   if (n) emet(P, {t: 'attaquants', joueur: j, ids: [...P.combat.attaquants.keys()], defs: [...P.combat.attaquants.values()]});
-  if (n) jn(P, `${P.joueurs[j].nom} attaque avec ${[...P.combat.attaquants.keys()].map(id => nomObj(P, id)).join(', ')}`);
+  if (n) jn(P, 'jn.attaqueAvec', {jo: P.joueurs[j].nom, cartes: [...P.combat.attaquants.keys()].map(id => nomObj(P, id)).join(', ')});
   return n;
 }
 
@@ -108,7 +108,7 @@ function* paieTaxesAttaque(P, j, choisis) {
   let total = taxes.reduce((s, x) => s + x[1], 0);
   while (taxes.length && !planPaiement(P, j, cout(total), 0)) { const [id, n] = taxes.pop(); choisis.delete(id); total -= n; }
   if (!taxes.length) return;
-  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Payer {${total}} pour attaquer ?`, extra: {taxeAttaque: total}});
+  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.pv.taxeAttaque', {n: total}), extra: {taxeAttaque: total}});
   if (r === 1 && paieMana(P, j, cout(total), 0)) return;
   taxes.forEach(([id]) => choisis.delete(id));
 }

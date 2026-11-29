@@ -111,7 +111,7 @@ FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
   const filtre = t.ChangeType.replace(/\.?TargetedPlayerCtrl/, ''), qui = ciblesJoueurs(env);
   const ids = [].concat(...qui.map(j => P.joueurs[j].cimetiere.filter(id => forgeValideObjet(P, obj(P, id), filtre || 'Card', env.src, env.ctrl, env))));
   if (!ids.length) return;
-  for (const id of yield* choisitCartes(P, env.ctrl, ids, 1, 'Choisir une carte du cimetière', 'cartes', t.Mandatory === 'True' ? 1 : 0)) {
+  for (const id of yield* choisitCartes(P, env.ctrl, ids, 1, msg('qv.carteCimetiere'), 'cartes', t.Mandatory === 'True' ? 1 : 0)) {
     const n = yield* deplaceForge(P, obj(P, id), 'champ', env, {ctrl: t.GainControl === 'True' ? env.ctrl : null, engage: t.Tapped === 'True'});
     if (n != null && t.RememberChanged === 'True') retiensForge(env.ctx, n);
   }

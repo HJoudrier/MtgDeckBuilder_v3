@@ -163,4 +163,5 @@ Object.assign(VERSION_EN, {
   'couleurs.sansB': "Non-black (Ink-Treader)",
   'couleurs.sansU': "Non-blue (Dune-Brood)",
   'couleurs.sansW': "Non-white (Glint-Eye)",
+  'groupes.surTotal': "{n} of {total}",
 });

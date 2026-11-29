@@ -37,7 +37,7 @@ function* fouilleForge(P, t, env, j) {
   }
   for (const id of dessus.filter(x => !pris.includes(x))) {
     /* `DestZone2Optional$` : l'autre destination n'est qu'une permission (« otherwise, you may put it into your graveyard »). */
-    if (t.DestZone2Optional === 'True' && d2 !== 'bibliotheque' && (yield question(P, env.ctrl, 'oui', ['non', 'oui'], {texte: `Mettre ${obj(P, id).def.nom} dans ${d2 === 'cimetiere' ? 'le cimetière' : 'l\'autre zone'} ?`, source: env.ctx.source})) !== 1) continue;
+    if (t.DestZone2Optional === 'True' && d2 !== 'bibliotheque' && (yield question(P, env.ctrl, 'oui', ['non', 'oui'], {texte: msg(d2 === 'cimetiere' ? 'q.mettreCimetiere' : 'q.mettreAutreZone', {carte: obj(P, id).def.nom}), source: env.ctx.source})) !== 1) continue;
     if (d2 === 'bibliotheque') { if (t.LibraryPosition2 !== '0') { retireDe(B, id); B.unshift(id); } }
     else yield* deplaceForge(P, obj(P, id), d2, env, {marqueurs: t.ExileWithCounters ? {[genreMarqueur(t.ExileWithCounters)]: 1} : null});
   }
@@ -140,7 +140,7 @@ forgeEffet('LoseLife', ['LifeAmount'], function* (P, t, env) {
 /* Détruire : l'indestructible reste. */
 function detruitForge(P, objets, sansRegeneration) {
   const ok = objets.filter(o => o.zone === 'champ' && !o.lki && !aMot(P, o, MOT.INDESTRUCTIBLE));
-  if (ok.length) jn(P, `Détruit : ${ok.map(o => o.def.nom).join(', ')}`);
+  if (ok.length) jn(P, 'jn.detruit', {cartes: ok.map(o => o.def.nom).join(', ')});
   ok.forEach(o => detruitObjet(P, o, sansRegeneration));
 }
 
@@ -161,7 +161,7 @@ forgeEffet('Sacrifice', ['SacValid', 'Amount', 'RememberSacrificed'], function* 
   const n = forgeNombre(P, t.Amount || 1, env);
   for (const j of joueursForge(P, t, env)) {
     const ids = champDe(P, j).filter(o => forgeValideObjet(P, o, v, env.src, env.ctrl, env)).map(o => o.id);
-    const choix = yield* choisitCartes(P, j, ids, n, 'Sacrifier', 'sacrifice');
+    const choix = yield* choisitCartes(P, j, ids, n, msg('qv.sacrifier'), 'sacrifice');
     choix.forEach(id => {
       const lki = instantane(P, obj(P, id));
       sacrifie(P, id);
@@ -188,7 +188,7 @@ forgeEffet('Counter', ['Destination'], function* (P, t, env) {
     retireDeLaPile(P, o.id);
     deplace(P, o.id, dest === 'bibliotheque' ? 'dessus' : dest);
     emet(P, {t: 'contre', joueur: o.ctrl, cause: env.ctrl, lki: P.lkis.get(o.id)});
-    jn(P, `${o.def.nom} est contrecarré`);
+    jn(P, 'jn.contrecarre', {carte: o.def.nom});
   }
 }, (t, op) => { op.op = 'contre'; op.a = op.slot != null ? {cible: op.slot} : null; op.hostile = true; });
 
@@ -205,7 +205,7 @@ function* creeJetonsForge(P, defs, n0, qui, engage, env, retenir) {
     noteEntree(P, null, 'champ', o);
     if (retenir) retiensForge(env.ctx, o.id);
   }
-  if (defs.length && n0) jn(P, `${n0 * qui.length} jeton(s) ${defs.map(d => d.nom).join(", ")}`);
+  if (defs.length && n0) jn(P, 'jn.jetons', {n: n0 * qui.length, nom: defs.map(d => d.nom).join(", ")});
 }
 
 forgeEffet('Token', ['TokenScript', 'TokenAmount', 'TokenOwner', 'TokenTapped', 'RememberTokens', 'AttachedTo'], function* (P, t, env) {

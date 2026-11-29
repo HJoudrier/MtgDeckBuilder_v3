@@ -97,7 +97,7 @@ function exilLancable(P, o, rituel) {
 
 /* —— Au lancement : les copies ——————————————————————————————————— */
 
-const CAP_REPLIQUE = {genre: 'declenchee', ecoutes: [], texte: 'Copies du sort', effet: {ops: [{op: 'replique', hostile: false}], cibles: [], modes: null}};
+const CAP_REPLIQUE = {genre: 'declenchee', ecoutes: [], texte: msg('cap.copiesSort'), effet: {ops: [{op: 'replique', hostile: false}], cibles: [], modes: null}};
 
 /* Replicate et casualty : « when you cast this spell, copy it » — une
    capacité déclenchée, comme la tempête. */
@@ -116,7 +116,7 @@ OPS.replique = function* (P, op, ctx) {
 /* —— À l'arrivée : ce que la variante ajoute au permanent ————————— */
 
 const capArrivee = (texte, op) => ({genre: 'declenchee', ecoutes: [{evt: 'entre', sujet: 'soi'}], texte, effet: {ops: [{...op, hostile: false}], cibles: [], modes: null}});
-const CAP_BLITZ = {genre: 'declenchee', ecoutes: [{evt: 'meurt', sujet: 'soi'}], texte: 'Blitz : piocher', effet: {ops: [{op: 'pioche', n: 1, qui: {vous: 1}, hostile: false}], cibles: [], modes: null}};
+const CAP_BLITZ = {genre: 'declenchee', ecoutes: [{evt: 'meurt', sujet: 'soi'}], texte: msg('cap.blitz'), effet: {ops: [{op: 'pioche', n: 1, qui: {vous: 1}, hostile: false}], cibles: [], modes: null}};
 
 /* Blitz : la célérité, une carte à sa mort, sacrifié à l'étape de fin.
    Squad, offspring : des jetons copies en entrant. Warp : exilé à l'étape
@@ -207,7 +207,7 @@ function* complote(P, j, a) {
   if (!o || o.zone !== 'main' || !o.def.complot || !paieMana(P, j, o.def.complot, 0)) return false;
   const n = deplace(P, a.id, 'exil');
   obj(P, n).complotTour = P.tour;
-  jn(P, `${P.joueurs[j].nom} complote ${o.def.nom}`);
+  jn(P, 'jn.complote', {jo: P.joueurs[j].nom, carte: o.def.nom});
   return true;
 }
 

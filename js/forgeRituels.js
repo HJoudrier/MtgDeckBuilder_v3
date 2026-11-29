@@ -83,7 +83,7 @@ FORGE_API.RemoveCounter.gen = (g => function* (P, t, env) {
   const unites = [];
   P.champ.map(id => obj(P, id)).forEach(o => Object.entries(o.marq || {}).forEach(([genre, n]) => { for (let k = 0; k < n; k++) unites.push({o, genre}); }));
   if (!unites.length) return;
-  const pris = yield* choisitCartes(P, env.ctrl, unites.map((u, i) => i), unites.length, 'Marqueurs à retirer', 'cartes', 0);
+  const pris = yield* choisitCartes(P, env.ctrl, unites.map((u, i) => i), unites.length, msg('qv.marqueursARetirer'), 'cartes', 0);
   pris.forEach(i => { const u = unites[i]; u.o.marq[u.genre]--; emet(P, {t: 'marqueurRetire', id: u.o.id, genre: u.genre, n: 1}); });
   P.ver++;
   if (t.RememberAmount === 'True') env.ctx.nombre = pris.length;
@@ -160,11 +160,11 @@ FORGE_API.Vote.gen = (g => function* (P, t, env) {
   votants.sort((a, b) => ((a - env.ctrl + P.nb) % P.nb) - ((b - env.ctrl + P.nb) % P.nb));
   const voix = new Map(candidats.map(id => [id, 0]));
   for (const j of votants) {
-    const [id] = yield* choisitCartes(P, j, candidats, 1, 'Voter pour un permanent', 'cartes', t.UpTo === 'True' ? 0 : 1);
+    const [id] = yield* choisitCartes(P, j, candidats, 1, msg('qv.voterPermanent'), 'cartes', t.UpTo === 'True' ? 0 : 1);
     if (id != null) voix.set(id, voix.get(id) + 1);
   }
   const max = Math.max(...voix.values());
-  jn(P, 'Vote : ' + [...voix].filter(([, n]) => n).map(([id, n]) => `${nomObj(P, id)} ${n}`).join(', '));
+  jn(P, 'jn.vote', {liste: [...voix].filter(([, n]) => n).map(([id, n]) => `${nomObj(P, id)} ${n}`).join(', ')});
   env.ctx.memo.length = 0;
   [...voix].filter(([, n]) => n === max && n > 0).forEach(([id]) => retiensForge(env.ctx, id));
   yield* joueSous(P, env, t.VoteSubAbility);
@@ -182,5 +182,5 @@ forgeEffet('ExchangeLife', ['RememberDifference'], function* (P, t, env) {
   const va = P.joueurs[a].vie, vb = P.joueurs[b].vie;
   P.joueurs[a].vie = vb; P.joueurs[b].vie = va; P.ver++;
   if (t.RememberDifference === 'True') env.ctx.nombre = va - vb;
-  jn(P, `${P.joueurs[a].nom} et ${P.joueurs[b].nom} échangent leur vie`);
+  jn(P, 'jn.echangentVie', {a: P.joueurs[a].nom, b: P.joueurs[b].nom});
 }, (t, op) => { op.op = 'forge'; op.hostile = true; });

@@ -169,8 +169,11 @@ function noteEntree(P, de, vers, o) {
 function emet(P, e) { P.evts.push(e); if (typeof noteHistorique === 'function') noteHistorique(P, e); }
 
 /* Une ligne de journal — rien du tout quand la partie ne se journalise pas,
-   ce qui est le cas de toutes celles d'un lot. */
-function jn(P, txt) { if (P.journal) P.journal.push({t: P.tour, e: P.etape, txt}); }
+   ce qui est le cas de toutes celles d'un lot. Le moteur n'écrit pas de
+   phrase : il range un message codé, une clé et ses paramètres, que chaque
+   écran traduit dans sa langue (js/langue.js). Un invité anglophone lit
+   ainsi son anglais face à un hôte francophone. */
+function jn(P, cle, p) { if (P.journal) P.journal.push({t: P.tour, e: P.etape, txt: msg(cle, p)}); }
 
 function nomObj(P, id) {
   const o = typeof id === 'object' ? id : obj(P, id);

@@ -18,7 +18,7 @@ forgeEffet('RevealHand', ['Look', 'RememberRevealed', 'RememberRevealedPlayer'],
   for (const j of joueursForge(P, t, env)) {
     if (t.RememberRevealed === 'True') P.joueurs[j].main.forEach(id => retiensForge(env.ctx, id));
     if (t.RememberRevealedPlayer === 'True') retiensForge(env.ctx, {j});
-    jn(P, `${P.joueurs[j].nom} révèle sa main`);
+    jn(P, 'jn.reveleMain', {jo: P.joueurs[j].nom});
   }
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
@@ -32,7 +32,7 @@ forgeEffet('Reveal', ['RevealValid', 'RevealAllValid', 'RevealDefined', 'Random'
       const ok = P.joueurs[j].main.filter(id => !(t.RevealValid || t.RevealAllValid) || forgeValideObjet(P, obj(P, id), t.RevealValid || t.RevealAllValid, env.src, env.ctrl, env));
       const n = t.RevealAllValid ? ok.length : t.AnyNumber === 'True' ? ok.length : forgeNombre(P, t.NumCards || 1, env);
       ids = t.RevealAllValid ? ok : t.Random === 'True' ? melangeHasard(P.rng, ok.slice()).slice(0, n)
-        : yield* choisitCartes(P, j, ok, Math.min(n, ok.length), 'Révéler', 'cartes', t.AnyNumber === 'True' ? 0 : Math.min(n, ok.length));
+        : yield* choisitCartes(P, j, ok, Math.min(n, ok.length), msg('qv.reveler'), 'cartes', t.AnyNumber === 'True' ? 0 : Math.min(n, ok.length));
     }
     if (t.RememberRevealed === 'True') ids.forEach(id => retiensForge(env.ctx, id));
   }
@@ -74,7 +74,7 @@ forgeEffet('DigUntil', ['Valid', 'Amount', 'FoundDestination', 'RevealedDestinat
     for (const id of trouves) {
       /* « You may put that card onto the battlefield. If you don't, put it into your hand » (Songbirds' Blessing). */
       let dest = fd;
-      if (t.OptionalFoundMove === 'True' && (yield question(P, env.ctrl, 'oui', ['non', 'oui'], {texte: `Mettre ${obj(P, id).def.nom} sur le champ de bataille ?`, source: env.ctx.source, defaut: 1})) !== 1) dest = zoneForge(t.OptionalNoDestination) || 'main';
+      if (t.OptionalFoundMove === 'True' && (yield question(P, env.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.mettreChamp', {carte: obj(P, id).def.nom}), source: env.ctx.source, defaut: 1})) !== 1) dest = zoneForge(t.OptionalNoDestination) || 'main';
       const n = dest === 'bibliotheque' ? id : yield* deplaceForge(P, obj(P, id), dest, env, {engage: t.Tapped === 'True', ctrl: t.GainControl === 'True' ? env.ctrl : null});
       if (n != null && (t.RememberFound === 'True' || (t.RememberRevealed === 'True' && (!t.FoundDestination || seuil != null)))) retiensForge(env.ctx, n);
     }
@@ -118,7 +118,7 @@ forgeEffet('Play', ['Valid', 'ValidZone', 'ValidSA', 'Amount', 'Controller', 'Wi
   /* « You may cast that card » : un sort, jamais un terrain (Chandra, Torch of Defiance). */
   if (t.ValidSA && /^Spell\b/.test(t.ValidSA)) l = l.filter(o => !estType(o, 'land'));
   const n = t.Amount === 'All' ? l.length : forgeNombre(P, t.Amount || 1, env);
-  const ids = l.length > n ? yield* choisitCartes(P, j, l.map(o => o.id), n, 'Jouer', 'cartes', 0) : l.map(o => o.id);
+  const ids = l.length > n ? yield* choisitCartes(P, j, l.map(o => o.id), n, msg('qv.jouer'), 'cartes', 0) : l.map(o => o.id);
   for (const id of ids) {
     if (t.ReplaceGraveyard === 'Exile' && obj(P, id)) obj(P, id)._exilApres = true;
     const ok = yield* lanceDepuisEffet(P, j, obj(P, id), t.WithoutManaCost === 'True');
@@ -141,7 +141,7 @@ forgeEffet('Discover', ['Num'], function* (P, t, env) {
   }
   if (trouvee != null && t.RememberDiscovered === 'True') retiensForge(env.ctx, trouvee);
   if (trouvee != null) {
-    const r = yield* choisitUn(P, j, ['Le lancer', 'En main'], `Découvrir : ${obj(P, trouvee).def.nom}`, 0, env.ctx.source);
+    const r = yield* choisitUn(P, j, [msg('qv.leLancer'), msg('qv.enMain')], msg('q.decouvrir', {carte: obj(P, trouvee).def.nom}), 0, env.ctx.source);
     if (r !== 0 || !(yield* lanceDepuisEffet(P, j, obj(P, trouvee), true))) { if (obj(P, trouvee) && obj(P, trouvee).zone === 'exil') deplace(P, trouvee, 'main'); }
   }
   melangeHasard(P.rng, exiles).forEach(id => { if (obj(P, id) && obj(P, id).zone === 'exil') deplace(P, id, 'dessous'); });

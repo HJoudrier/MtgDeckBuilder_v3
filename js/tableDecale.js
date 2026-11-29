@@ -30,7 +30,7 @@ function appliqueDecale(el) {
   el.style.setProperty('--decale', d + 'px');
   el.classList.toggle('decalee', d > 0);
   const p = el.querySelector('.tfr-poignee');
-  if (p) p.setAttribute('aria-label', d > 0 ? 'Remonter la ligne de front' : 'Descendre la ligne de front sur votre champ');
+  if (p) p.setAttribute('aria-label', t(d > 0 ? 'front.remonter' : 'front.descendre'));
 }
 
 /* Un toucher sur la poignée, sans glissé : tout en bas, ou tout en haut. */

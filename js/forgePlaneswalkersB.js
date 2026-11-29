@@ -132,7 +132,7 @@ FORGE_API.Play.gen = (g => function* (P, t, env) {
   const j = env.ctrl, n = forgeNombre(P, t.Amount || 1, env);
   for (const modele of forgeDefinis(P, t.Defined, env).filter(x => x && x.j == null && x.def)) {
     for (let k = 0; k < n; k++) {
-      if (t.Optional === 'True' && (yield question(P, j, 'oui', ['non', 'oui'], {texte: `Lancer une copie de ${modele.def.nom} sans payer ?`, source: env.ctx.source})) !== 1) continue;
+      if (t.Optional === 'True' && (yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.copieGratuite', {carte: modele.def.nom}), source: env.ctx.source})) !== 1) continue;
       const c = conjure(P, j, modele.def);
       c.jeton = true; P.cartes[c.cid].jeton = true; P.cartes[c.cid].copieSort = true;
       const ok = yield* lanceDepuisEffet(P, j, c, true);
@@ -271,7 +271,7 @@ FORGE_API.Attach.gen = (g => function* (P, t, env) {
   const cands = forgeDefinis(P, t.PlayerChoices, env).filter(x => x && x.j != null).map(x => x.j);
   if (!cands.length) return;
   for (const o of forgeDefinis(P, t.Object || 'Self', env).filter(x => x && x.j == null && !x.lki && x.zone === 'champ')) {
-    const j = cands[yield* choisitUn(P, env.ctrl, cands.map(i => P.joueurs[i].nom), 'Attacher à quel adversaire ?', 0, env.ctx.source)];
+    const j = cands[yield* choisitUn(P, env.ctrl, cands.map(i => P.joueurs[i].nom), msg('q.attacherAdversaire'), 0, env.ctx.source)];
     o.att = null; o.attJoueur = j; P.ver++;
   }
 })(FORGE_API.Attach.gen);

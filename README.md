@@ -582,6 +582,17 @@ une clé absente d'une langue, et compte ce qui reste écrit en dur.
 Le moteur de jeu n'écrit pas de phrase : il range des **messages codés** `{cle, p}` (`msg()`), traduits
 à l'affichage — à une table, chaque joueur lit sa propre langue, et un journal rejoué se lit dans
 celle d'aujourd'hui. Le moteur raisonne toujours en anglais : noms de cartes, scripts Forge, Oracle.
+Le journal (`jn(P, cle, p)`), les libellés d'actions (`libelleAction()`), les textes de questions et
+d'options, les capacités que le moteur se donne lui-même : tout part en messages codés. À
+l'arrivée, `lisMessages()` change chaque message d'une vue ou d'une question en un champ qui se lit
+dans la langue de l'écran — la table n'a qu'à afficher, et changer de langue la retraduit sans
+attendre le coup suivant. `lisMessages()` ne descend jamais dans une définition de carte (`def`) :
+elle appartient au moteur.
+
+Piège : les textes de questions servaient aussi de **codes** — l'IA reconnaissait « Défausser » ou
+« Dégager » pour choisir quoi faire (`js/iaChoix.js`). Elle compare désormais la clé (`cleDe()`), et
+une question qui fait payer des points de vie a sa clé sous `q.pv.`. Un texte qu'on montre ne doit
+plus jamais décider d'un coup.
 
 ## Plusieurs decks, un seul atelier
 

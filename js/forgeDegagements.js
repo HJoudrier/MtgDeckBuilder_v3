@@ -16,7 +16,7 @@ FORGE_API.Untap.gen = (g => function* (P, t, env) {
   const n = forgeNombre(P, t.Amount || 1, env);
   const ids = P.champ.map(id => obj(P, id)).filter(o => o.engage && forgeValideObjet(P, o, t.UntapType || 'Permanent', env.src, env.ctrl, env))
     .sort((a, b) => (a.ctrl === env.ctrl ? 0 : 1) - (b.ctrl === env.ctrl ? 0 : 1)).map(o => o.id);
-  for (const id of yield* choisitCartes(P, env.ctrl, ids, n, 'Dégager', 'cartes', 0)) degageObjet(P, obj(P, id));
+  for (const id of yield* choisitCartes(P, env.ctrl, ids, n, msg('qv.degager'), 'cartes', 0)) degageObjet(P, obj(P, id));
 })(FORGE_API.Untap.gen);
 
 /* « Draw up to N cards » : chacun choisit combien. L'IA pioche tout, sauf
@@ -26,7 +26,7 @@ FORGE_API.Draw.gen = (g => function* (P, t, env) {
   const n = forgeNombre(P, t.NumCards || 1, env);
   for (const j of joueursForge(P, t, env)) {
     const B = P.joueurs[j].bibliotheque.length, pref = B > n + 3 ? n : Math.max(0, Math.min(n, B - 3));
-    const k = yield* choisitUn(P, j, Array.from({length: n + 1}, (_, i) => `Piocher ${i}`), 'Piocher jusqu’à ' + n, pref, env.ctx.source);
+    const k = yield* choisitUn(P, j, Array.from({length: n + 1}, (_, i) => msg('qv.piocherN', {n: i})), msg('q.piocherJusqua', {n}), pref, env.ctx.source);
     const avant = P.joueurs[j].main.slice();
     yield* pioche(P, j, k);
     if (t.RememberDrawn === 'True') P.joueurs[j].main.filter(id => !avant.includes(id)).forEach(id => retiensForge(env.ctx, id));

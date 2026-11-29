@@ -14,7 +14,7 @@ function elimine(P, j, raison) {
   const J = P.joueurs[j];
   if (J.elimine) return;
   J.elimine = true; J.raison = raison; J.tourElimine = P.tour;
-  jn(P, `${J.nom} perd (${raison})`);
+  jn(P, 'jn.perd', {jo: J.nom, raison: msg('raison.' + raison)});
   emet(P, {t: 'perdPartie', joueur: j});
   P.pile = P.pile.filter(it => {
     if (it.ctrl !== j) return true;

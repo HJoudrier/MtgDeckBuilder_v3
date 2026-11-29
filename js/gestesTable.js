@@ -99,9 +99,9 @@ function passeTour() {
 /* Le journal de la partie en cours, en grand. */
 function ouvreJournalTable() {
   const lignes = journalTableLignes();
-  openDialog('Journal de la partie', `<div class="sim-journal">${lignes.map(l => /^— Tour/.test(l.txt)
-    ? `<div class="sim-journal-titre">${esc(l.txt)}</div>`
-    : `<div class="small"><span class="muted mono">${esc(NOMS_ETAPES[l.e] || l.e || '')}</span> ${esc(l.txt)}</div>`).join('')}</div>`, null, true);
+  openDialog(t('table.journal'), `<div class="sim-journal">${lignes.map(l => estLigneTour(l)
+    ? `<div class="sim-journal-titre">${esc(t(l.txt))}</div>`
+    : `<div class="small"><span class="muted mono">${esc(NOMS_ETAPES[l.e] || l.e || '')}</span> ${esc(t(l.txt))}</div>`).join('')}</div>`, null, true);
   const j = document.querySelector('#dlgBody .sim-journal');
   if (j) j.scrollTop = j.scrollHeight;
 }

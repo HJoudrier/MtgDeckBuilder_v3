@@ -26,7 +26,7 @@ function jourNuitDebut(P) {
   const avant = P.jourNuit;
   if (P.jourNuit === 'jour' && d.actif === 0) P.jourNuit = 'nuit';
   else if (P.jourNuit === 'nuit' && d.actif >= 2) P.jourNuit = 'jour';
-  if (P.jourNuit !== avant) { jn(P, P.jourNuit === 'nuit' ? 'La nuit tombe' : 'Le jour se lève'); accordeJourNuit(P); }
+  if (P.jourNuit !== avant) { jn(P, P.jourNuit === 'nuit' ? 'jn.nuit' : 'jn.jour'); accordeJourNuit(P); }
 }
 
 /* Chaque permanent jour/nuit montre la face du moment. */

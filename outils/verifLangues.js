@@ -36,7 +36,10 @@ const demandees = new Map(), prefixes = new Set();
    (`champDeck('budget.total', t(…))`) posés sur une ligne qui traduit. */
 const PAS_DES_CLES = new Set(['budget.total', 'budget.perCard']);
 const note = (cle, ou) => { if (!PAS_DES_CLES.has(cle) && !demandees.has(cle)) demandees.set(cle, ou); };
-for (const f of [...fichiers, 'index.html']) {
+/* Une entrée du dictionnaire écrite en fonction peut en demander d'autres
+   (« t('manaR.type.' + x) ») : les dictionnaires se lisent aussi. */
+const dicos = ['fr', 'en'].flatMap(l => fs.readdirSync(path.join(RACINE, 'js/versions', l)).map(f => `js/versions/${l}/${f}`));
+for (const f of [...fichiers, ...dicos, 'index.html']) {
   const s = lis(f);
   for (const m of s.matchAll(/data-t(?:-title|-aria|-placeholder)?="([^"$]+)"/g)) note(m[1], f);
   for (const m of s.matchAll(/\b(?:t|msg)\(\s*`([\w.]+)\$\{/g)) prefixes.add(m[1]);
@@ -47,7 +50,7 @@ for (const f of [...fichiers, 'index.html']) {
      tombe alors loin du nom de l'appel. On la lit d'un bloc. */
   const appels = [...s.matchAll(/\b(?:tableTraduite|pairesTraduites)\([\s\S]*?\)/g)].map(m => m[0].replace(/\n/g, ' '));
   for (const ligne of [...s.split('\n'), ...appels]) {
-    if (!/\b(?:t|msg|tableTraduite|pairesTraduites)\(/.test(ligne)) continue;
+    if (!/\b(?:t|msg|jn|tableTraduite|pairesTraduites)\(/.test(ligne)) continue;
     for (const m of ligne.matchAll(/'([a-z][a-zA-Z0-9]*(?:\.[a-zA-Z0-9]+)*\.?)'/g)) {
       const k = m[1];
       if (!k.includes('.')) continue;

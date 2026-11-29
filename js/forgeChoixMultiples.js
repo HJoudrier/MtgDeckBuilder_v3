@@ -91,13 +91,13 @@ FORGE_API.RemoveCounter.gen = (g => function* (P, t, env) {
     while (total < n) {
       const ids = porteurs();
       if (!ids.length) break;
-      const [id] = yield* choisitCartes(P, env.ctrl, ids, 1, 'Retirer un marqueur', 'cartes', libre ? 0 : 1);
+      const [id] = yield* choisitCartes(P, env.ctrl, ids, 1, msg('qv.retirerMarqueur'), 'cartes', libre ? 0 : 1);
       if (id == null) break;
       obj(P, id).marq[genre]--; total++; P.ver++;
     }
   } else {
     const ids = porteurs();
-    const [id] = ids.length ? yield* choisitCartes(P, env.ctrl, ids, 1, 'Retirer des marqueurs', 'cartes', libre ? 0 : 1) : [];
+    const [id] = ids.length ? yield* choisitCartes(P, env.ctrl, ids, 1, msg('qv.retirerMarqueurs'), 'cartes', libre ? 0 : 1) : [];
     const o = id != null ? obj(P, id) : null;
     if (o) {
       const k = Math.min(o.marq[genre] || 0, t.CounterNum === 'Any' || t.CounterNum === 'All' ? Infinity : forgeNombre(P, t.CounterNum || 1, env));

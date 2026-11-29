@@ -23,7 +23,7 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
   for (const c of ['W', 'U', 'B', 'R', 'G']) {
     const ids = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, filtre, env.src, env.ctrl, env) && car(P, o).couleurs.includes(c)).map(o => o.id);
     if (!ids.length) continue;
-    const [id] = yield* choisitCartes(P, env.ctrl, ids, 1, `Choisir un Dragon ${NOMS_COULEURS[c].toLowerCase()}`, 'cartes', 1);
+    const [id] = yield* choisitCartes(P, env.ctrl, ids, 1, msg('qv.dragon', {couleur: msg('couleur.min.' + c)}), 'cartes', 1);
     const o = obj(P, id != null ? id : ids[0]);
     poseMarqueurs(P, o, genre, forgeNombre(P, t.CounterNum || 1, env), env.src);
     if (t.RememberPut === 'True') retiensForge(env.ctx, o.id);
@@ -59,7 +59,7 @@ lanceSort = (g => function* (P, j, a) {
   return r;
 })(lanceSort);
 nettoyage = (g => function* (P) {
-  for (const id of P.champ.slice()) { const o = obj(P, id); if (o && o.def.mayFlashSac && o.lance && o.lance.horsRituel && o.att != null && obj(P, o.att)) { jn(P, `${o.def.nom} : ${obj(P, o.att).def.nom} est sacrifiée`); sacrifie(P, o.att); } }
+  for (const id of P.champ.slice()) { const o = obj(P, id); if (o && o.def.mayFlashSac && o.lance && o.lance.horsRituel && o.att != null && obj(P, o.att)) { jn(P, 'jn.estSacrifiee', {carte: o.def.nom, autre: obj(P, o.att).def.nom}); sacrifie(P, o.att); } }
   yield* g(P);
 })(nettoyage);
 

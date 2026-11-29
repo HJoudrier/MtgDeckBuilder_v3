@@ -32,7 +32,7 @@ function* repartitCompteurs(P, t, env) {
     if (!ids.length) return;
     const max = Math.min(ids.length, t.ChoiceAmount != null ? forgeNombre(P, t.ChoiceAmount, env) : total);
     const min = Math.min(max, t.MinChoiceAmount != null ? forgeNombre(P, t.MinChoiceAmount, env) : 0);
-    cibles = (yield* choisitCartes(P, env.ctrl, ids, max, t.ChoiceTitle || 'Répartir les marqueurs', 'cartes', min)).map(id => obj(P, id)).filter(Boolean);
+    cibles = (yield* choisitCartes(P, env.ctrl, ids, max, t.ChoiceTitle || msg('qv.repartir'), 'cartes', min)).map(id => obj(P, id)).filter(Boolean);
   } else cibles = objetsForge(P, t, env).filter(o => o.zone === 'champ' && !o.lki);
   if (!cibles.length) return;
   const genre = genreMarqueur(t.CounterType), part = Math.floor(total / cibles.length), reste = total % cibles.length;

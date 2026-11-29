@@ -96,13 +96,13 @@ function* changeCibles(P, t, env) {
       if (aimant) k = cands.findIndex(c => memeCible(c, aimant.j != null ? {j: aimant.j} : aimant.id));
       else {
         const r = yield question(P, env.ctrl, 'cibles', cands, {min: t.Optional === 'True' ? 0 : 1, max: 1, multi: true,
-          texte: `Nouvelle cible pour ${item.sort ? so.def.nom : item.nom}`, source: env.src && env.src.id, extra: {slot: ef.slots[si], indice: si, ops: ef.ops}});
+          texte: msg('q.nouvelleCible', {carte: item.sort ? so.def.nom : item.nom}), source: env.src && env.src.id, extra: {slot: ef.slots[si], indice: si, ops: ef.ops}});
         k = Array.isArray(r) ? (r.length ? r[0] : -1) : r;
       }
       if (k == null || k < 0 || cands[k] == null) continue;
       ef.cibles[si] = [cands[k]];
       P.ver++;
-      jn(P, `${item.sort ? so.def.nom : 'La capacité de ' + item.nom} change de cible : ${libelleRef(P, cands[k])}`);
+      jn(P, 'jn.changeCible', {quoi: item.sort ? so.def.nom : msg('jn.laCapaciteDe', {carte: item.nom}), cible: libelleRef(P, cands[k])});
     }
   }
 }
@@ -112,5 +112,5 @@ function* changeCibles(P, t, env) {
 FORGE_API.Counter.gen = (g => function* (P, t, env) {
   const caps = env.op.slot != null ? (env.ctx.cibles[env.op.slot] || []).map(c => capacitePile(P, c)).filter(Boolean) : [];
   yield* g(P, t, env);
-  caps.forEach(it => { retireDeLaPile(P, it.id); P.ver++; jn(P, `La capacité de ${it.nom} est contrecarrée`); });
+  caps.forEach(it => { retireDeLaPile(P, it.id); P.ver++; jn(P, 'jn.capaciteContrecarree', {carte: it.nom}); });
 })(FORGE_API.Counter.gen);

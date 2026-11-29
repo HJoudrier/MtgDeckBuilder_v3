@@ -108,7 +108,7 @@ forgeSait('param', 'RolledDie.Natural');
 FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
   if (t.AlternativeDecider !== 'TargetedOwner') return yield* g(P, t, env);
   const cible = objetsForge(P, t, env, 'Targeted')[0], j = cible ? (cible.zone === 'champ' || cible.zone === 'pile' ? cible.prop : cible.prop) : env.ctrl;
-  const r = yield question(P, j == null ? env.ctrl : j, 'oui', ['non', 'oui'], {texte: 'Mettre la carte sous la bibliothèque plutôt que dessus ?', source: env.ctx.source});
+  const r = yield question(P, j == null ? env.ctrl : j, 'oui', ['non', 'oui'], {texte: msg('q.dessousPlutot'), source: env.ctx.source});
   return yield* g(P, {...t, DestinationAlternative: undefined, AlternativeDecider: undefined, LibraryPosition: r === 1 ? t.LibraryPositionAlternative : t.LibraryPosition}, env);
 })(FORGE_API.ChangeZone.gen);
 forgeSait('param', 'ChangeZone.AlternativeDecider', 'ChangeZone.LibraryPositionAlternative');

@@ -175,7 +175,7 @@ forgeEffet('ChooseSource', ['Choices', 'RememberChosen'], function* (P, t, env) 
   const l = [...P.pile.map(it => obj(P, it.id)).filter(Boolean), ...P.champ.map(id => obj(P, id))].filter(o => o && valide(o));
   const poids = o => (o.ctrl !== j ? 100 : 0) + (o.zone === 'pile' ? 50 : 0) + (P.combat && P.combat.attaquants.has(o.id) ? 25 : 0) + (estCreature(o) ? car(P, o).force : 0);
   l.sort((a, b) => poids(b) - poids(a));
-  const pris = yield* choisitCartes(P, j, l.map(o => o.id), 1, 'Choisir une source', 'cartes', 1);
+  const pris = yield* choisitCartes(P, j, l.map(o => o.id), 1, msg('qv.choisirSource'), 'cartes', 1);
   choixDe(P, env.src).cartes = pris;
   if (t.RememberChosen === 'True') pris.forEach(id => retiensForge(env.ctx, id));
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });

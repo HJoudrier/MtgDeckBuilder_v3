@@ -66,9 +66,9 @@ function* piocheRemplacee(P, j) {
     if (!conditionForge(P, t, env)) continue;
     if (t.Optional === 'True') {
       const qui = t.OptionalDecider === 'You' ? h.ctrl : j;
-      if ((yield question(P, qui, 'oui', ['non', 'oui'], {texte: `${h.def.nom} : à la place de piocher ?`, source: h.id})) !== 1) continue;
+      if ((yield question(P, qui, 'oui', ['non', 'oui'], {texte: msg('q.placePioche', {carte: h.def.nom}), source: h.id})) !== 1) continue;
     }
-    jn(P, `${h.def.nom} remplace la pioche de ${J.nom}`);
+    jn(P, 'jn.remplacePioche', {carte: h.def.nom, jo: J.nom});
     if (t.Prevent === 'True' && !t.ReplaceWith) return true;
     const ef = h.zone === 'effet', ctx = {source: ef ? h.srcId : h.id, lki: ef ? h : null, effet: ef ? h : null, ctrl: h.ctrl, cibles: [], trouves: [], x: 0,
       memo: (h.memo || []).slice(), memoJ: (h.memoJ || []).slice(), evt: {t: 'remplace', remJoueur: j}};
@@ -87,13 +87,13 @@ function* dragage(P, j) {
   const J = P.joueurs[j];
   const ids = J.cimetiere.filter(id => { const d = obj(P, id).def.params.dragage; return d && J.bibliotheque.length >= d; });
   if (!ids.length) return false;
-  const opts = ['Piocher', ...ids.map(id => `Draguer ${obj(P, id).def.nom} (meuler ${obj(P, id).def.params.dragage})`)];
-  const i = yield* choisitUn(P, j, opts, 'Draguer au lieu de piocher ?', J.bibliotheque.length >= 15 ? 1 : 0, null);
+  const opts = [msg('qv.piocher'), ...ids.map(id => msg('qv.draguer', {carte: obj(P, id).def.nom, n: obj(P, id).def.params.dragage}))];
+  const i = yield* choisitUn(P, j, opts, msg('q.draguer'), J.bibliotheque.length >= 15 ? 1 : 0, null);
   if (!i) return false;
   const o = obj(P, ids[i - 1]), n = o.def.params.dragage;
   for (let k = 0; k < n && J.bibliotheque.length; k++) deplace(P, J.bibliotheque[J.bibliotheque.length - 1], 'cimetiere');
   deplace(P, o.id, 'main');
-  jn(P, `${J.nom} drague ${o.def.nom}`);
+  jn(P, 'jn.drague', {jo: J.nom, carte: o.def.nom});
   return true;
 }
 
@@ -104,8 +104,8 @@ function* miracle(P, j, id) {
   if (!o || !o.def.miracle || o.zone !== 'main') return;
   o.lanceEffet = {gratuit: false, mana: o.def.miracle};
   if (variantesSort(P, j, o, 'main').length &&
-    (yield* choisitUn(P, j, [`Lancer ${o.def.nom} pour son miracle`, 'La garder en main'], 'Miracle', 0, o.id)) === 0) {
-    jn(P, `${P.joueurs[j].nom} révèle ${o.def.nom} : miracle`);
+    (yield* choisitUn(P, j, [msg('qv.miracle', {carte: o.def.nom}), msg('qv.garderMain')], msg('q.miracle'), 0, o.id)) === 0) {
+    jn(P, 'jn.miracle', {jo: P.joueurs[j].nom, carte: o.def.nom});
     yield* lanceSort(P, j, {k: 'lancer', id: o.id, depuis: 'main', variante: 'permis'});
   }
   if (obj(P, id)) delete obj(P, id).lanceEffet;
@@ -115,11 +115,11 @@ function* miracle(P, j, id) {
    Rend `null` si ce n'en est pas un. */
 function motClePioche(def, tete, reste) {
   if (tete === 'Dredge') { if (reste.length !== 1 || !/^\d+$/.test(reste[0])) return false; def.params.dragage = +reste[0]; return true; }
-  if (tete === 'Miracle') { const c = reste.length === 1 ? manaSeul(reste[0]) : null; if (!c) return false; def.miracle = coutComplet(c).mana; return true; }
+  if (tete === msg('q.miracle')) { const c = reste.length === 1 ? manaSeul(reste[0]) : null; if (!c) return false; def.miracle = coutComplet(c).mana; return true; }
   return null;
 }
 
-forgeSait('kw', 'Dredge', 'Miracle');
+forgeSait('kw', 'Dredge', msg('q.miracle'));
 forgeSait('repl', 'Draw');
 forgeSait('param', 'Draw.ValidPlayer', 'Draw.ReplaceWith', 'Draw.ActiveZones', 'Draw.NotFirstCardInDrawStep', 'Draw.Optional', 'Draw.OptionalDecider',
   'Draw.Prevent', 'Draw.Hellbent', 'Draw.ActivePhases', 'Draw.Description');

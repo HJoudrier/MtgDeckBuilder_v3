@@ -126,23 +126,23 @@ function majDescPile(v) {
   if (!T || !T.el || !v) return;
   const n = T.els.length, k = rangPile(), e = T.els[k];
   const crans = n > 1 ? T.els.map((x, i) => `<button type="button" class="tpi-cran${i === k ? ' vu' : ''}" data-act="tPileCran" data-i="${i}"
-    aria-label="${esc(x.it.nom)}, ${i + 1}e à se résoudre"></button>`).join('') : '';
+    aria-label="${esc(x.it.nom)}, ${esc(t('pile.rang', {n: i + 1}))}"></button>`).join('') : '';
   const zc = T.el.querySelector('.tpi-crans'), zd = T.el.querySelector('.tpi-desc'), html = e ? descPileHTML(v, e, k, n) : '';
   if (zc.dataset.html !== crans) { zc.innerHTML = crans; zc.dataset.html = crans; }
   if (zd.dataset.html !== html) { zd.innerHTML = html; zd.dataset.html = html; }
 }
 
 function descPileHTML(v, e, k, n) {
-  const it = e.it, qui = it.ctrl === v.moi ? 'à vous' : esc(v.joueurs[it.ctrl].nom);
-  const quand = e.enCours ? 'Se résout maintenant' : k === 0 ? 'Sommet : se résout si tout le monde passe'
-    : k === 1 && v.resolvant ? 'Ensuite' : `${k + 1}e à se résoudre`;
-  const geste = k > 0 ? '<button type="button" class="tpi-geste" data-act="tPileSommet">↑ Revenir devant</button>'
-    : n > 1 ? '<span class="tpi-geste">Glissez la pile vers le bas : dessous</span>' : '';
+  const it = e.it, qui = it.ctrl === v.moi ? t('pile.aVous') : esc(v.joueurs[it.ctrl].nom);
+  const quand = e.enCours ? t('pile.maintenant') : k === 0 ? t('pile.sommet')
+    : k === 1 && v.resolvant ? t('pile.ensuite') : t('pile.rang', {n: k + 1});
+  const geste = k > 0 ? `<button type="button" class="tpi-geste" data-act="tPileSommet">↑ ${t('pile.revenir')}</button>`
+    : n > 1 ? `<span class="tpi-geste">${t('pile.glissez')}</span>` : '';
   return `<div class="tpi-quand"><span>${quand}</span>${n > 1 ? `<span class="tpi-rang">${k + 1}/${n}</span>` : ''}</div>
     <div class="tpi-nom">${esc(it.nom)}</div>
     <div class="tpi-meta"><span class="pill">${esc(it.genreLibelle)}</span> ${qui}${it.kicked ? ' · kicker' : ''}${it.x ? ' · X = ' + it.x : ''}</div>
-    ${it.texte ? `<div class="tpi-texte">${esc(it.texte)}</div>` : ''}
-    ${it.permanent ? '<div class="tpi-note">Entre sur le champ de bataille en se résolvant.</div>' : ''}
+    ${it.texte ? `<div class="tpi-texte">${esc(t(it.texte))}</div>` : ''}
+    ${it.permanent ? `<div class="tpi-note">${t('pile.entre')}</div>` : ''}
     ${it.cibles && it.cibles.length ? `<div class="tpi-cible">→ ${esc(it.cibles.join(', '))}</div>` : ''}${geste}`;
 }
 

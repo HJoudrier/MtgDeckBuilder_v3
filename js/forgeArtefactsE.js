@@ -139,7 +139,7 @@ FORGE_API.ChooseColor.gen = (g => function* (P, t, env) {
   const choisies = [], ordre = couleursFrequentes(P, [j]);
   for (let k = 0; k < 2; k++) {
     const dispo = ['W', 'U', 'B', 'R', 'G'].filter(c => !choisies.includes(c)), pref = Math.max(0, dispo.indexOf(ordre.find(c => dispo.includes(c))));
-    choisies.push(dispo[yield* choisitUn(P, j, dispo.map(c => NOMS_COULEURS[c]), 'Choisir une couleur', pref, env.ctx.source)]);
+    choisies.push(dispo[yield* choisitUn(P, j, dispo.map(c => NOMS_COULEURS[c]), msg('q.choisirCouleur'), pref, env.ctx.source)]);
   }
   const c = choixDe(P, env.src); c.couleurs = choisies; c.couleur = choisies[0];
 })(FORGE_API.ChooseColor.gen);
@@ -168,13 +168,13 @@ OPS.ripple = function* (P, op, ctx) {
   const it = ctx.evt && P.pile.find(x => x.id === ctx.evt.id), j = ctx.ctrl, B = P.joueurs[j].bibliotheque;
   if (!it || !B.length) return;
   const dessus = B.slice(-op.n).reverse();
-  if ((yield question(P, j, 'oui', ['non', 'oui'], {texte: `Ondulation ${op.n} : révéler le dessus de la bibliothèque ?`, source: ctx.source, defaut: 1})) !== 1) return;
-  jn(P, `${P.joueurs[j].nom} révèle ${dessus.map(id => obj(P, id).def.nom).join(', ')}`);
+  if ((yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.ondulation', {n: op.n}), source: ctx.source, defaut: 1})) !== 1) return;
+  jn(P, 'jn.revele', {jo: P.joueurs[j].nom, cartes: dessus.map(id => obj(P, id).def.nom).join(', ')});
   const memes = dessus.filter(id => obj(P, id).def.nom === it.def.nom);
   for (const id of memes) {
     const o = obj(P, id);
     if (!o || o.zone !== 'bibliotheque') continue;
-    if ((yield question(P, j, 'oui', ['non', 'oui'], {texte: `Lancer ${o.def.nom} sans payer son coût ?`, source: ctx.source, defaut: 1})) === 1) yield* lanceDepuisEffet(P, j, o, true);
+    if ((yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.lancerGratuit', {carte: o.def.nom}), source: ctx.source, defaut: 1})) === 1) yield* lanceDepuisEffet(P, j, o, true);
   }
   dessus.filter(id => obj(P, id) && obj(P, id).zone === 'bibliotheque').forEach(id => { retireDe(B, id); B.unshift(id); });
   P.ver++;

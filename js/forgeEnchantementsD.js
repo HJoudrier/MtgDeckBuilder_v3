@@ -104,7 +104,7 @@ FORGE_API.CopyPermanent.gen = (g => function* (P, t, env) {
   for (;;) {
     const ids = objetsZone(P, 'champ').filter(o => !choisis.includes(o.id) && !noms.has(o.def.nom) && t.Choices.split(',').some(f => forgeValideObjet(P, o, f, env.src, env.ctrl, env))).map(o => o.id);
     if (!ids.length) break;
-    const [id] = yield* choisitCartes(P, env.ctrl, ids, 1, 'Copier ce jeton (ou aucun)', 'cartes', 0);
+    const [id] = yield* choisitCartes(P, env.ctrl, ids, 1, msg('qv.copierJeton'), 'cartes', 0);
     if (id == null) break;
     choisis.push(id); noms.add(obj(P, id).def.nom);
   }

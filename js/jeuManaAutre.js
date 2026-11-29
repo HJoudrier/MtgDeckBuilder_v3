@@ -71,6 +71,6 @@ function* activeManaAutre(P, j, a) {
   if (n <= 0) return true;
   const option = yield* choisitManaOption(P, j, k.montant ? optionsManaAutre(k, n) : k.options, o.id, 0);
   if (option) ajouteMana(P, j, option);
-  jn(P, `${P.joueurs[j].nom} active ${o.def.nom} : mana ${libelleManaOption(option || '')}`);
+  jn(P, 'jn.activeMana', {jo: P.joueurs[j].nom, carte: o.def.nom, mana: msg('jn.mana', {o: option || ''})});
   return true;
 }

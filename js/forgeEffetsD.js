@@ -93,7 +93,7 @@ forgeEffet('Effect', ['StaticAbilities', 'Triggers', 'Duration', 'Name', 'Stacka
   const prep = env.op.effet, src = env.src;
   const memo = [], memoJ = [];
   if (t.RememberObjects) forgeDefinis(P, t.RememberObjects, env).forEach(x => { if (x.j != null) memoJ.push(x.j); else memo.push(x.id); });
-  poseEffet(P, {nom: t.Name || (src ? 'Effet de ' + src.def.nom : 'Effet'), ctrl: env.ctrl, cid: src ? src.cid : null,
+  poseEffet(P, {nom: t.Name || (src ? src.def.nom : 'Effect'), ctrl: env.ctrl, cid: src ? src.cid : null,
     srcId: src ? src.id : null, hote: src ? src.id : null, fin: FORGE_DUREES[t.Duration || ''],
     statiques: prep.statiques, capacites: prep.capacites, memo, memoJ, remplacements: prep.remplacements,
     finSiQuitte: zonesDe(t.ExileOnMoved), oubliSiQuitte: zonesDe(t.ForgetOnMoved)});

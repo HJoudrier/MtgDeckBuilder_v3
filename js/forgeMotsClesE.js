@@ -199,7 +199,7 @@ function* epissures(P, j, s, d, cout, effets) {
     const e = yield* prepareEffets(P, j, s, o.def.sort, d.couleurs);
     if (!e) continue;
     effets.push(...e); cout = c2;
-    jn(P, `${P.joueurs[j].nom} greffe ${o.def.nom} sur ${d.nom}`);
+    jn(P, 'jn.greffe', {jo: P.joueurs[j].nom, carte: o.def.nom, cible: d.nom});
   }
   return cout;
 }
@@ -211,10 +211,10 @@ function* epissures(P, j, s, d, cout, effets) {
 function* donneCadeau(P, d, id, ctx) {
   const opp = adversaires(P, ctx.ctrl);
   if (!d.cadeau || !opp.length) return;
-  const i = opp.length > 1 ? yield* choisitUn(P, ctx.ctrl, opp.map(k => P.joueurs[k].nom), 'Promettre le cadeau à', 0, id) : 0;
+  const i = opp.length > 1 ? yield* choisitUn(P, ctx.ctrl, opp.map(k => P.joueurs[k].nom), msg('q.cadeau'), 0, id) : 0;
   ctx.promis = opp[i];
   if (obj(P, id)) obj(P, id).cadeauPromis = true;
-  jn(P, `${P.joueurs[ctx.ctrl].nom} promet un cadeau à ${P.joueurs[ctx.promis].nom}`);
+  jn(P, 'jn.cadeau', {jo: P.joueurs[ctx.ctrl].nom, autre: P.joueurs[ctx.promis].nom});
   yield* executeOps(P, d.cadeau.ops, ctx);
 }
 OPS.cadeau = function* (P, op, ctx) {
@@ -242,13 +242,13 @@ function* encodeChiffre(P, item) {
   if (!o || P.cartes[o.cid].copieSort) return false;
   const cs = champDe(P, j).filter(estCreature);
   if (!cs.length) return false;
-  const pris = yield* choisitCartes(P, j, cs.map(x => x.id), 1, 'Encoder sur', 'cartes', 0);
+  const pris = yield* choisitCartes(P, j, cs.map(x => x.id), 1, msg('qv.encoder'), 'cartes', 0);
   if (!pris.length) return false;
   const n = deplace(P, item.id, 'exil'), c = obj(P, pris[0]);
   if (n == null) return true;
   obj(P, n).encodeSur = c.id;
   (c.anime = c.anime || []).push({fin: 'jamais', capacites: [CAP_CHIFFRE]}); P.ver++;
-  jn(P, `${o.def.nom} est encodé sur ${c.def.nom}`);
+  jn(P, 'jn.encode', {carte: o.def.nom, cible: c.def.nom});
   return true;
 }
 const CAP_CHIFFRE = {genre: 'declenchee', ecoutes: [{evt: 'degatsJoueur', sujet: 'soi', combat: true}], texte: 'Cipher',

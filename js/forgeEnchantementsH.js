@@ -17,9 +17,9 @@ FORGE_API.ChooseType.gen = (g => function* (P, t, env) {
   const tous = [...new Set([].concat(...P.cartes.filter(k => k.prop === j).map(k => (k.def.sousTypes || []).filter(s => !SOUSTYPES_NON_CREATURE.has(s)))))].filter(x => !notes.includes(x));
   const options = (frequents.length ? frequents : tous).slice(0, 12);
   if (!options.length) return;
-  const i = yield* choisitUn(P, j, options.map(majuscule), 'Noter un type de créature', 0, env.ctx.source);
+  const i = yield* choisitUn(P, j, options.map(majuscule), msg('q.noterType'), 0, env.ctx.source);
   c.type = options[i]; notes.push(options[i]);
-  jn(P, `${env.src ? env.src.def.nom : 'Saga'} : type noté, ${majuscule(options[i])}`);
+  jn(P, 'jn.typeNote', {carte: env.src ? env.src.def.nom : 'Saga', type: majuscule(options[i])});
 })(FORGE_API.ChooseType.gen);
 
 /* —— Jouer gratuitement les cartes exilées, ce tour ———————————————————————— */
@@ -33,7 +33,7 @@ FORGE_API.Effect.gen = (g => function* (P, t, env) {
   const cartes = (env.ctx.memo || []).map(id => obj(P, id)).filter(o => o && o.zone === 'exil');
   const miennes = cartes.filter(o => o.prop === env.ctrl), x = miennes.reduce((s, o) => s + mvDe(o), 0);
   for (const o of cartes) if (!o.def.types.includes('land') && (o.prop === env.ctrl || mvDe(o) < x)) { o.jouableGratuit = P.tour; P.ver++; }
-  jn(P, `Triple Triad : ${cartes.filter(o => o.jouableGratuit === P.tour).length} carte(s) jouable(s) gratuitement ce tour`);
+  jn(P, 'jn.tripleTriad', {n: cartes.filter(o => o.jouableGratuit === P.tour).length});
 })(FORGE_API.Effect.gen);
 const gratuitCeTour = (P, o) => !!o && o.jouableGratuit === P.tour && o.zone === 'exil';
 exilLancable = (g => function (P, o, rituel) { return gratuitCeTour(P, o) || g(P, o, rituel); })(exilLancable);

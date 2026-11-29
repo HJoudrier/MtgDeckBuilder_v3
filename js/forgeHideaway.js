@@ -23,7 +23,7 @@ forgeEffet('Hideaway', ['DigNum'], function* (P, t, env) {
   const nid = deplace(P, pris, 'exil');
   const k = env.src && P.cartes[env.src.cid];
   if (nid != null && k) (k.exilees = k.exilees || []).push(nid);
-  jn(P, `${P.joueurs[j].nom} cache une carte`);
+  jn(P, 'jn.cache', {jo: P.joueurs[j].nom});
 }, (t, op) => { op.op = 'cherche'; op.n = 1; op.hostile = false; op.desc = {types: []}; });
 
 motCleLancementB = (g => function (def, face, jetons, tete, reste) {

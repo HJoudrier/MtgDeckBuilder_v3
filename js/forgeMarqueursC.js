@@ -34,7 +34,7 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
   /* « Up to three lore counters » : on choisit de zéro à N. */
   if (t.UpTo === 'True') {
     const max = forgeNombre(P, u.CounterNum || 1, env), opts = Array.from({length: max + 1}, (_, i) => String(i));
-    const i = yield* choisitUn(P, env.ctrl, opts, 'Combien de marqueurs ?', max, env.ctx.source);
+    const i = yield* choisitUn(P, env.ctrl, opts, msg('q.combienMarqueurs'), max, env.ctx.source);
     if (!i) return;
     u = {...u, CounterNum: String(i)};
   }
@@ -47,7 +47,7 @@ FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   const faces = forgeNombre(P, t.Sides || 20, env), n = forgeNombre(P, t.Amount || 1, env);
   let pairs = 0, impairs = 0, total = forgeNombre(P, t.Modifier || 0, env);
   for (let k = 0; k < n; k++) { const r = 1 + entierHasard(P.rng, faces); total += r; if (r % 2) impairs++; else pairs++; }
-  jn(P, `${P.joueurs[env.ctrl].nom} lance ${n} dé(s) : ${pairs} pair(s), ${impairs} impair(s)`);
+  jn(P, 'jn.desPairs', {jo: P.joueurs[env.ctrl].nom, n, pairs, impairs});
   Object.assign(varsDe(env.ctx), {EvenResults: pairs, OddResults: impairs});
   if (t.ResultSVar) varsDe(env.ctx)[t.ResultSVar] = total;
   emet(P, {t: 'de', joueur: env.ctrl, n: total});

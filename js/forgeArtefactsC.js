@@ -72,7 +72,7 @@ nePeutPerdre = (g => function (P, j, raison) {
   if (!e) return false;
   /* Les actions d'état reviennent tant que la suite n'a pas joué : une seule fois. */
   if ((P.suitesRemp || []).some(s => s.ctx.perdSubst === j)) return true;
-  jn(P, `${P.joueurs[j].nom} aurait perdu : ${x.src.def.nom} s'y substitue`);
+  jn(P, 'jn.auraitPerdu', {jo: P.joueurs[j].nom, carte: x.src.def.nom});
   suiteRemplacement(P, e.ops, {ctrl: x.src.ctrl, source: x.src.id, cibles: [], trouves: [], memo: [], memoJ: [], x: 0, perdSubst: j});
   return true;
 })(nePeutPerdre);
@@ -95,7 +95,7 @@ FORGE_API.Animate.gen = (g => function* (P, t, env) {
     o.def = {...o.def, nom: t.Name, types: ty.types, sousTypes: ty.sousTypes.filter(x => x !== 'legendary'), supers: ty.sousTypes.includes('legendary') ? ['legendary'] : [], capacites: tmp.capacites, statiques: tmp.statiques,
       equipe: tmp.equipe || null, equipeAutre: tmp.equipeAutre || null, mots: 0, params: {}, force: null, endurance: null, couleurs: []};
     P.ver++;
-    jn(P, `${t.Name} : ${o.def.nom} a changé de nom`);
+    jn(P, 'jn.changeNom', {nom: t.Name, carte: o.def.nom});
   }
 })(FORGE_API.Animate.gen);
 FORGE_API.Animate.prepare = (p => function (t, op) { return (!!t.Name && t.RemoveAllAbilities === 'True') || !p || p.call(this, t, op); })(FORGE_API.Animate.prepare);

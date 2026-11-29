@@ -82,6 +82,29 @@ const tableTraduite = (cles, prefixe) => {
 /* Un message codé, pour le moteur : traduit plus tard, chez chacun. */
 const msg = (cle, p) => p ? {cle, p} : {cle};
 
+/* La clé d'un message codé, ou le texte tel quel : ce que le moteur compare
+   pour savoir de quoi il s'agit, sans dépendre de la langue. */
+const cleDe = x => x && typeof x === 'object' ? x.cle : x;
+
+const estMessage = x => !!x && typeof x === 'object' && typeof x.cle === 'string'
+  && Object.keys(x).every(k => k === 'cle' || k === 'p');
+
+/* Une vue ou une question venue du moteur porte des messages codés : chacun
+   devient un champ qui se lit dans la langue de l'affichage, à chaque
+   lecture — changer de langue retraduit la table sans attendre le coup
+   suivant. On ne descend jamais dans une définition de carte (`def`), qui
+   appartient au moteur et que la vue ne fait que montrer du doigt. */
+function lisMessages(x) {
+  if (!x || typeof x !== 'object') return x;
+  for (const k of Object.keys(x)) {
+    if (k === 'def') continue;
+    const v = x[k];
+    if (estMessage(v)) Object.defineProperty(x, k, {get: () => t(v), enumerable: true, configurable: true});
+    else if (v && typeof v === 'object') lisMessages(v);
+  }
+  return x;
+}
+
 /* Les nombres, les dates et l'ordre alphabétique suivent la langue. */
 const localeAffichage = () => langue() === 'fr' ? 'fr-FR' : 'en-GB';
 const formatNombre = (n, o) => Number(n).toLocaleString(localeAffichage(), o);

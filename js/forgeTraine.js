@@ -63,7 +63,7 @@ OPS.cascade = function* (P, op, ctx) {
   }
   if (trouve) {
     trouve.gratuit = true;
-    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Lancer ${trouve.def.nom} sans payer ?`, source: trouve.id});
+    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.lancerSansPayer', {carte: trouve.def.nom}), source: trouve.id});
     if (r === 1) yield* lanceSort(P, j, {k: 'lancer', id: trouve.id, depuis: 'exil', variante: 'gratuit'});
   }
   const reste = P.joueurs[j].exil.filter(id => exiles.includes(obj(P, id).cid));
@@ -80,7 +80,7 @@ forgeEffet('Connive', ['Num'], function* (P, t, env) {
   for (const o of objetsForge(P, t, env).filter(x => x.zone === 'champ' && !x.lki)) {
     const j = o.ctrl;
     yield* pioche(P, j, n);
-    const pris = yield* choisitCartes(P, j, P.joueurs[j].main.slice(), n, 'Défausser', 'defausse');
+    const pris = yield* choisitCartes(P, j, P.joueurs[j].main.slice(), n, msg('qv.defausser'), 'defausse');
     const nonTerrains = pris.filter(id => !estType(obj(P, id), 'land')).length;
     pris.forEach(id => defausseCarte(P, id, j));
     if (nonTerrains && obj(P, o.id)) poseMarqueurs(P, o, '+1/+1', nonTerrains, o);
@@ -98,7 +98,7 @@ forgeEffet('Explore', [], function* (P, t, env) {
     emet(P, {t: 'explore', id: o.id, joueur: j, terrain: estType(c, 'land')});
     if (estType(c, 'land')) { deplace(P, c.id, 'main'); continue; }
     poseMarqueurs(P, o, '+1/+1', 1, o);
-    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Mettre ${c.def.nom} au cimetière ?`, source: o.id});
+    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.mettreCimetiere', {carte: c.def.nom}), source: o.id});
     if (r === 1) deplace(P, c.id, 'cimetiere');
   }
 }, (t, op) => { op.op = 'marqueurs'; op.genre = '+1/+1'; op.n = 1; op.a = {soi: 1}; op.hostile = false; });

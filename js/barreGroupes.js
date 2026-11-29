@@ -64,7 +64,7 @@ function rendGroupes(section, groupes, modeId, rendEntrees, compte) {
        lui donne aucune place dans sa page — annonce son total entier plutôt
        qu'un « 0 sur 59 » qui la dirait vide. */
     const badge = compte ? compte(g)
-      : (!n && g.total ? `${g.total}` : n < g.total ? `${n} sur ${g.total}` : `${n}`);
+      : (!n && g.total ? `${g.total}` : n < g.total ? t('groupes.surTotal', {n, total: g.total}) : `${n}`);
     return enveloppeGroupe(section, modeId, g, g.libelle, badge, rendEntrees(g.entrees, g));
   }).join('');
 }

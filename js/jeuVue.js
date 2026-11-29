@@ -78,55 +78,48 @@ function vue(P, j) {
 /* Les façons de lancer qui se nomment d'un mot. Deux boutons « Lancer
    Cyclonic Rift » ne disent pas lequel surcharge : chaque variante que
    produit un `essaie()` des fichiers de lancement a ici son nom. */
-const NOMS_VARIANTES = {kicker: 'kicker', rachat: 'rachat', evocation: 'évocation', folie: 'folie', suspension: 'suspension',
-  morph: 'face cachée', dash: 'dash', spectacle: 'spectacle', surge: 'surge', escape: 'escape', retrace: 'retrace',
-  jumpstart: 'jump-start', disturb: 'disturb', aftermath: 'aftermath', prototype: 'prototype', fuse: 'fuse',
-  entwine: 'entwine', casualty: 'casualty', offspring: 'offspring', blitz: 'blitz', warp: 'warp', optionnel: 'coût facultatif',
-  surcharge: 'overload', eveil: 'awaken', sneak: 'sneak', gift: 'gift', bargain: 'bargain', conspire: 'conspire',
-  mayhem: 'mayhem', harmonie: 'harmonize', toile: 'web-slinging', courseLibre: 'freerunning', imminence: 'impending',
-  prowl: 'prowl', cleave: 'cleave', bestow: 'bestow', airbend: 'airbend', gratuit: 'sans payer son coût',
-  convertie: 'convertie', complot: 'complot'};
+const NOMS_VARIANTES = tableTraduite(['kicker', 'rachat', 'evocation', 'folie', 'suspension', 'morph', 'dash', 'spectacle', 'surge', 'escape', 'retrace', 'jumpstart', 'disturb', 'aftermath', 'prototype', 'fuse', 'entwine', 'casualty', 'offspring', 'blitz', 'warp', 'optionnel', 'surcharge', 'eveil', 'sneak', 'gift', 'bargain', 'conspire', 'mayhem', 'harmonie', 'toile', 'courseLibre', 'imminence', 'prowl', 'cleave', 'bestow', 'airbend', 'gratuit', 'convertie', 'complot'], 'variante.');
 
 /* Ce qu'ajoute au nom d'un sort la façon de le lancer : la zone d'où il
    part, puis la variante. Une variante sans nom connu se nomme d'après sa
-   clé plutôt que de laisser deux boutons jumeaux. */
+   clé plutôt que de laisser deux boutons jumeaux. Le tout est un message
+   codé, que l'écran de chaque joueur traduit (js/langue.js). */
 function suffixeLancer(P, o, a) {
   const v = a.variante || '', d = o && o.def, dos = d && d.dos ? d.dos.nom : '';
-  const zone = a.depuis === 'commandement' ? ' (commandant)' : a.depuis === 'cimetiere' && !v ? ' (flashback)'
-    : v === 'permis' ? ` (depuis ${ZONES_DEPUIS[a.depuis]})`
-    : a.depuis === 'exil' && !NOMS_VARIANTES[v] ? (o && o.warpTour != null ? ' (warp)' : ' (présage)') : '';
-  if (!v || v === 'permis') return zone;
+  const zone = a.depuis === 'commandement' ? msg('act.zone.commandant') : a.depuis === 'cimetiere' && !v ? msg('act.zone.flashback')
+    : v === 'permis' ? msg('act.depuis', {zone: msg('zone.depuis.' + a.depuis)})
+    : a.depuis === 'exil' && !(v in NOMS_VARIANTES) ? msg(o && o.warpTour != null ? 'variante.warp' : 'act.zone.presage') : '';
+  if (!v || v === 'permis') return zone ? msg('act.suffixe', {z: zone}) : '';
   const n = /\d+$/.exec(v), base = n ? v.slice(0, n.index) : v;
   const nomV = (v === 'choixA' || v === 'choixB') && d && d.coutsAuChoix ? d.coutsAuChoix[v === 'choixA' ? 0 : 1].texte
     : v === 'omen' || v === 'dos' || v === 'aventure' ? dos
-    : v === 'prepare' ? (dos ? dos + ', préparé' : 'préparé')
+    : v === 'prepare' ? (dos ? msg('act.prepareNom', {nom: dos}) : msg('act.prepare'))
     : /^(replicate|squad|multikicker)$/.test(base) && n ? `${base} ×${n[0]}`
     /* Un coût alternatif de la carte elle-même (`alt<i>`, l'indice de sa statique) : à zéro, il se dit. */
-    : base === 'alt' && n && d && d.statiques && d.statiques[+n[0]] && d.statiques[+n[0]].t && d.statiques[+n[0]].t.Cost === '0' ? 'sans payer son coût'
-    : base === 'alt' || base === 'altX' ? 'coût alternatif'
-    : base === 'exile' && n ? `en exilant ${n[0]} carte${n[0] > 1 ? 's' : ''} bleue${n[0] > 1 ? 's' : ''}`
-    : base === 'emerge' && n && obj(P, +n[0]) ? `emerge, en sacrifiant ${obj(P, +n[0]).def.nom}`
-    : NOMS_VARIANTES[v] || v;
-  return zone + (nomV ? ` (${nomV})` : '');
+    : base === 'alt' && n && d && d.statiques && d.statiques[+n[0]] && d.statiques[+n[0]].t && d.statiques[+n[0]].t.Cost === '0' ? msg('variante.gratuit')
+    : base === 'alt' || base === 'altX' ? msg('act.coutAlternatif')
+    : base === 'exile' && n ? msg('act.exilantBleues', {n: +n[0]})
+    : base === 'emerge' && n && obj(P, +n[0]) ? msg('act.emerge', {nom: obj(P, +n[0]).def.nom})
+    : v in NOMS_VARIANTES ? msg('variante.' + v) : v;
+  return zone || nomV ? msg('act.suffixe', {z: zone, v: nomV}) : '';
 }
 
-/* Le libellé d'une action de priorité. */
+/* Le libellé d'une action de priorité, en message codé : l'hôte le calcule,
+   chaque joueur le lit dans sa langue. */
 function libelleAction(P, a) {
-  if (a.k === 'passer') return 'Passer';
+  if (a.k === 'passer') return msg('act.passer');
   const o = obj(P, a.id), nom = o ? o.def.nom : '?';
-  if (a.k === 'terrain') return 'Jouer ' + (a.variante === 'dos' && o ? o.def.dos.nom : nom) + (a.depuis ? ` (depuis ${ZONES_DEPUIS[a.depuis]})` : '');
-  if (a.k === 'mana') return (a.sac ? 'Sacrifier ' : 'Engager ') + nom + ' : mana ' + libelleManaOption(a.option);
-  if (a.k === 'manaFiltre') { const k = o && capacitesDe(P, o)[a.i]; return 'Engager ' + nom + ' : ' + ((k && k.cout.mana && k.cout.mana.sym.join('')) || '') + ' → mana'; }
-  if (a.k === 'manaAutre') { const k = o && capacitesDe(P, o)[a.i]; return 'Mana : ' + nom + ' — ' + ((k && k.texte) || 'capacité de mana'); }
-  if (a.k === 'reglage') return a.manuel ? 'Payer le mana à la main' : 'Payer le mana automatiquement';
-  if (a.k === 'retourner') return 'Retourner ' + (o && o.vraieDef ? o.vraieDef.nom : nom);
-  if (a.k === 'equiper') return 'Équiper : ' + nom;
-  if (a.k === 'presager') return 'Présager ' + nom;
-  if (a.k === 'comploter') return 'Comploter ' + nom;
-  if (a.k === 'suspendre') return 'Suspendre ' + nom;
-  if (a.k === 'lancer') return 'Lancer ' + nom + suffixeLancer(P, o, a);
+  if (a.k === 'terrain') return msg('act.jouer', {nom: a.variante === 'dos' && o ? o.def.dos.nom : nom,
+    suffixe: a.depuis ? msg('act.suffixe', {z: msg('act.depuis', {zone: msg('zone.depuis.' + a.depuis)})}) : ''});
+  if (a.k === 'mana') return msg(a.sac ? 'act.sacrifierMana' : 'act.engagerMana', {nom, mana: msg('jn.mana', {o: a.option})});
+  if (a.k === 'manaFiltre') { const k = o && capacitesDe(P, o)[a.i]; return msg('act.engagerFiltre', {nom, cout: (k && k.cout.mana && k.cout.mana.sym.join('')) || ''}); }
+  if (a.k === 'manaAutre') { const k = o && capacitesDe(P, o)[a.i]; return msg('act.manaAutre', {nom, texte: (k && k.texte) || msg('act.capaciteMana')}); }
+  if (a.k === 'reglage') return msg(a.manuel ? 'act.payerMain' : 'act.payerAuto');
+  if (a.k === 'retourner') return msg('act.retourner', {nom: o && o.vraieDef ? o.vraieDef.nom : nom});
+  if (['equiper', 'presager', 'comploter', 'suspendre'].includes(a.k)) return msg('act.' + a.k, {nom});
+  if (a.k === 'lancer') return msg('act.lancer', {nom, suffixe: suffixeLancer(P, o, a)});
   const k = o && capacitesDe(P, o)[a.i];
-  return nom + ' — ' + ((k && k.texte) || 'capacité');
+  return msg('act.capacite', {nom, texte: (k && k.texte) || msg('act.capaciteMot')});
 }
 
 /* Une question telle qu'un humain la reçoit : des libellés, des
@@ -155,10 +148,10 @@ function questionPourUI(P, q) {
         attaquants: atts.map(a => ({...ref(a), menace: aMot(P, obj(P, a), MOT.MENACE)}))};
     }
     case 'mulligan': return {...base, options: q.options, mulligans: q.extra ? q.extra.n : 0};
-    case 'modes': case 'x': return {...base, options: q.options.map(String)};
+    case 'modes': case 'x': return {...base, options: q.options.map(o => estMessage(o) ? o : String(o))};
     case 'oui': {
       const cartes = {}, revelees = q.extra && q.extra.revelees ? q.extra.revelees.map(id => { const o = obj(P, id); if (o && !cartes[o.def.nom]) cartes[o.def.nom] = ficheVue(o.def); return ref(id); }) : null;
-      return {...base, options: q.options.map(String), ...(revelees ? {revelees, cartes} : {})};
+      return {...base, options: q.options.map(o => estMessage(o) ? o : String(o)), ...(revelees ? {revelees, cartes} : {})};
     }
   }
   const cartes = {};

@@ -46,9 +46,9 @@ activeManaManuel = (g => function (P, j, a) {
 /* Ce que ce mana paie, en mots : « créatures », « instants et rituels », sinon la restriction de Forge. */
 function libelleRestriction(valid) {
   const v = String(valid || '');
-  const types = [['Creature', 'créatures'], ['Instant', 'instants'], ['Sorcery', 'rituels'], ['Artifact', 'artefacts'], ['Enchantment', 'enchantements'], ['Planeswalker', 'planeswalkers']]
-    .filter(([t]) => new RegExp('\\b' + t + '\\b').test(v)).map(([, n]) => n);
-  return types.length ? 'sorts de ' + types.join(' ou ') + ' seulement' : 'certains sorts seulement';
+  const types = ['Creature', 'Instant', 'Sorcery', 'Artifact', 'Enchantment', 'Planeswalker'].filter(ty => new RegExp('\\b' + ty + '\\b').test(v));
+  /* Un message codé : la vue part chez chaque joueur, qui le lit dans sa langue. */
+  return types.length ? msg('manaR.pour', {types: types.join(',')}) : msg('manaR.certains');
 }
 
 libelleAction = (g => function (P, a) {

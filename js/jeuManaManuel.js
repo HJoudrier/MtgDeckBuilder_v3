@@ -56,7 +56,7 @@ function basculeReglage(P, j, a) {
   const J = P.joueurs[j];
   if (!J.reglable) return false;
   J.manuel = !!a.manuel;
-  jn(P, `${J.nom} paie son mana ${J.manuel ? 'à la main' : 'automatiquement'}`);
+  jn(P, 'jn.paieMana', {jo: J.nom, comment: msg(J.manuel ? 'jn.aLaMain' : 'jn.automatiquement')});
   P.ver++;
   return true;
 }
@@ -88,11 +88,11 @@ function* activeManaFiltre(P, j, a) {
   EXCLUS_MANA = new Set([...avant, f.id]);
   try { if (f.cout.total > 0 && !paieMana(P, j, f.cout, 0, {capacite: o})) return false; } finally { EXCLUS_MANA = avant; }
   activeFiltre(P, j, {...f, cout: coutManaVide()}, option, null);
-  jn(P, `${P.joueurs[j].nom} active ${o.def.nom} : mana ${libelleManaOption(option)}`);
+  jn(P, 'jn.activeMana', {jo: P.joueurs[j].nom, carte: o.def.nom, mana: msg('jn.mana', {o: option})});
   return true;
 }
 
-const NOMS_COULEURS_MANA = {W: 'blanc', U: 'bleu', B: 'noir', R: 'rouge', G: 'vert', C: 'incolore'};
+const NOMS_COULEURS_MANA = tableTraduite(['W', 'U', 'B', 'R', 'G', 'C'], 'mana.nom.');
 
 /* Une option de mana, en mots : « rouge », « rouge ×2 », « blanc + bleu ». */
 function libelleManaOption(option) {
@@ -107,6 +107,6 @@ function* choisitManaOption(P, j, options, source, prefere) {
   const uniques = [...new Set(options)];
   if (uniques.length <= 1) return uniques[0];
   const p = Math.max(0, uniques.indexOf(options[prefere || 0]));
-  const i = yield* choisitUn(P, j, uniques.map(o => 'Mana ' + libelleManaOption(o)), 'Quel mana ajouter ?', p, source);
+  const i = yield* choisitUn(P, j, uniques.map(o => msg('qv.mana', {mana: msg('jn.mana', {o})})), msg('q.quelMana'), p, source);
   return uniques[i];
 }

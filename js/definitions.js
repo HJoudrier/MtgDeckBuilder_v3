@@ -142,7 +142,7 @@ function couverture(compilees, def, fiche, directive, manuel) {
     rates: l.res ? l.res.rates : [l.texte]}));
   const face = faceJouee(fiche);
   if (face.dos) face.dos.forEach(d => lignes.push({texte: t('def.faceArriere', {texte: d[0]}), etat: 'ignore', rates: [], dos: true}));
-  if (def.forceVariable) lignes.push({texte: 'Force ou endurance variable (' + (fiche.ptBrut || '?') + ')', etat: 'partiel', rates: []});
+  if (def.forceVariable) lignes.push({texte: t('def.ptVariable', {pt: fiche.ptBrut || '?'}), etat: 'partiel', rates: []});
   const comptees = lignes.filter(l => !l.dos);
   const pts = comptees.reduce((s, l) => s + (l.etat === 'compris' ? 1 : l.etat === 'partiel' ? 0.5 : 0), 0);
   const taux = comptees.length ? pts / comptees.length : 1;

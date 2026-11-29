@@ -40,7 +40,7 @@ forgeEffet('ChangeCombatants', ['Attacking', 'Defined'], function* (P, t, env) {
   if (t.Attacking === 'RememberedPlayer') {
     const d = env.ctx.memoJ[0];
     for (const a of (t.Defined ? forgeDefinis(P, t.Defined, env) : []).filter(x => x && x.j == null && x.zone === 'champ' && x.ctrl === env.ctrl && !cb.attaquants.has(x.id))) {
-      if (d != null) { cb.attaquants.set(a.id, {j: d}); jn(P, `${a.def.nom} attaque ${P.joueurs[d].nom}`); }
+      if (d != null) { cb.attaquants.set(a.id, {j: d}); jn(P, 'jn.attaque', {carte: a.def.nom, jo: P.joueurs[d].nom}); }
     }
     return;
   }
@@ -49,10 +49,10 @@ forgeEffet('ChangeCombatants', ['Attacking', 'Defined'], function* (P, t, env) {
     if (!autres.length) continue;
     let d;
     if (t.Attacking === 'RememberedPlayer') d = env.ctx.memoJ[0];
-    else d = autres[yield* choisitUn(P, env.ctrl, autres.map(i => P.joueurs[i].nom), `Que ${a.def.nom} attaque-t-elle ?`, 0, env.ctx.source)];
+    else d = autres[yield* choisitUn(P, env.ctrl, autres.map(i => P.joueurs[i].nom), msg('q.queAttaque', {carte: a.def.nom}), 0, env.ctx.source)];
     if (d == null || d === proprio) continue;
     cb.attaquants.set(a.id, {j: d});
-    jn(P, `${a.def.nom} attaque désormais ${P.joueurs[d].nom}`);
+    jn(P, 'jn.attaqueDesormais', {carte: a.def.nom, jo: P.joueurs[d].nom});
   }
 }, (t, op) => { op.op = 'forge'; op.hostile = op.slot != null; });
 
@@ -63,7 +63,7 @@ forgeEffet('VillainousChoice', ['Choices', 'Defined'], function* (P, t, env) {
   const noms = String(t.Choices).split(',').map(s => s.trim()), avant = env.ctx.memoJ;
   try {
     for (const j of joueursForge(P, t, env)) {
-      const i = yield* choisitUn(P, j, noms.map(n => (env.op.sousTextes || {})[n] || n), `${P.joueurs[j].nom} est face à un choix cruel`, 0, env.ctx.source);
+      const i = yield* choisitUn(P, j, noms.map(n => (env.op.sousTextes || {})[n] || n), msg('q.choixCruel', {jo: P.joueurs[j].nom}), 0, env.ctx.source);
       env.ctx.memoJ = [j];
       yield* joueSous(P, env, noms[i]);
     }

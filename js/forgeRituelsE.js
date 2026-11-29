@@ -93,7 +93,7 @@ OPS.demontre = function* (P, op, ctx) {
   yield* copieSort(P, ctx.ctrl, obj(P, it.id), it, true);
   const adv = adversaires(P, ctx.ctrl).filter(i => !P.joueurs[i].elimine);
   if (!adv.length) return;
-  const i = adv[yield* choisitUn(P, ctx.ctrl, adv.map(a => P.joueurs[a].nom), 'Quel adversaire copie aussi le sort ?', 0, ctx.source)];
+  const i = adv[yield* choisitUn(P, ctx.ctrl, adv.map(a => P.joueurs[a].nom), msg('q.adversaireCopie'), 0, ctx.source)];
   yield* copieSort(P, i, obj(P, it.id), it, true);
 };
 
@@ -151,5 +151,5 @@ noteHistorique = (g => function (P, e) {
 })(noteHistorique);
 finCombat = (g => function (P) {
   g(P);
-  P.champ.filter(id => obj(P, id).sacFinCombat).forEach(id => { obj(P, id).sacFinCombat = false; jn(P, `${obj(P, id).def.nom} se sacrifie (décomposition)`); sacrifie(P, id); });
+  P.champ.filter(id => obj(P, id).sacFinCombat).forEach(id => { obj(P, id).sacFinCombat = false; jn(P, 'jn.decomposition', {carte: obj(P, id).def.nom}); sacrifie(P, id); });
 })(finCombat);

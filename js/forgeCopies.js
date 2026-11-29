@@ -69,7 +69,7 @@ forgeEffet('CopyPermanent', ['NumCopies', 'AddTypes', 'AddKeywords', 'PumpKeywor
       /* Echoing Assault : le jeton attaque le même défenseur que la créature copiée. */
       else if (t.TokenAttacking === 'TriggeredAttackedTarget') entreAttaquant(P, o, {...env, src: m});
     }
-    jn(P, `${n} copie(s) de ${m.def.nom}`);
+    jn(P, 'jn.copies', {n, carte: m.def.nom});
   }
 }, (t, op) => { op.op = 'jetons'; op.n = 1; op.hostile = false; op._def = {types: ['creature'], force: 2, endurance: 2, mots: 0, capacites: [], statiques: [], mv: 2}; },
 {prepare: t => (!t.AtEOT || t.AtEOT === 'Sacrifice' || t.AtEOT === 'Exile') && (!t.AtEOTTrig || t.AtEOTTrig === 'Sacrifice' || t.AtEOTTrig === 'Exile')});
@@ -85,7 +85,7 @@ forgeEffet('Clone', ['Choices', 'AddTypes', 'AddKeywords', 'SetPower', 'SetTough
   cible.def = defCopie(m.def, t, moi);
   cible.copie = true;
   P.ver++;
-  jn(P, `${P.cartes[cible.cid].def.nom} devient une copie de ${m.def.nom}`);
+  jn(P, 'jn.devientCopie', {carte: P.cartes[cible.cid].def.nom, modele: m.def.nom});
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 /* Copier un sort sur la pile : un élément qui se résout comme lui, avec de
@@ -110,7 +110,7 @@ function* copieSort(P, j, o, it, nouvelles) {
   }
   P.pile.push({id: P.prochainId++, capacite: true, copie: true, source: o.id, lki: instantane(P, o), ctrl: j, effets, x: it.x,
     nom: it.def.nom + ' (copie)', kicked: it.kicked});
-  jn(P, `${P.joueurs[j].nom} copie ${it.def.nom}`);
+  jn(P, 'jn.copie', {jo: P.joueurs[j].nom, carte: it.def.nom});
 }
 
 /* Les jetons copiés « jusqu'à la fin du tour » partent à l'étape de fin. */

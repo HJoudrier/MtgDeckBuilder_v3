@@ -12,7 +12,7 @@
    couche, ses nombres restent droits.
    ===================================================================== */
 
-const NOMS_MARQUEURS = {loyaute: 'loyauté', age: 'âge', lore: 'chapitre', time: 'temps'};
+const NOMS_MARQUEURS = tableTraduite(['loyaute', 'age', 'lore', 'time'], 'marqueur.');
 
 /* La couleur du cadre d'une carte : celle des symboles de son coût. */
 function teinteCarte(f) {
