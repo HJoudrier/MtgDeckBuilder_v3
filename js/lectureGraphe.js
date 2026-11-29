@@ -100,8 +100,8 @@ function relisGraphe() {
     MAJ_CARTES++;
     if (typeof invaliderCandidats === 'function') invaliderCandidats();
     recalculerAvecProgression(active
-      ? 'Les scripts de Forge sont là : le graphe et les rôles relisent chaque carte dans son script.'
-      : 'Le graphe et les rôles relisent chaque carte dans son texte.', {fond: true});
+      ? t('lecture.relitForge')
+      : t('lecture.relitTexte'), {fond: true});
   };
   avance();
 }

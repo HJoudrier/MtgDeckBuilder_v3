@@ -75,7 +75,7 @@ async function majPrix(force) {
 }
 
 async function telechargerCatalogue() {
-  if (typeof fetch !== 'function') { toast('Téléchargement impossible dans ce contexte.'); return false; }
+  if (typeof fetch !== 'function') { toast(t('cat.impossible')); return false; }
   /* Un chargement est déjà en cours : on montre sa boîte plutôt que d'en
      lancer un second, qui se disputerait `CAT.cartes` avec le premier. */
   if (CAT.suivi) {
@@ -221,7 +221,7 @@ async function majCatalogue() {
     return;
   }
   S.majIgnoree = null;
-  toast('Données de cartes déjà à jour ; rafraîchissement des prix…');
+  toast(t('cat.dejaAJour'));
   await majPrix(true);
   renderAll();
   rafraichirFenetreSauvegarde();

@@ -140,17 +140,17 @@ function save() {
       const leger = {...snap, enrich:[], cartes:snap.cartes.map(c => ({...c, x:'', X:0, g:'', G:'', L:''}))};
       ecrire(leger);
       saveState = 'partiel';
-      saveError = 'visuels et textes importés non conservés (espace insuffisant)';
+      saveError = t('stock.partiel');
     } catch(err2) {
       saveState = 'plein';
-      saveError = err2.message || 'espace de stockage saturé';
+      saveError = err2.message || t('stock.sature');
     }
   }
   if (saveState !== 'ok' && saveState !== dernierEtatSignale) {
     dernierEtatSignale = saveState;
     toast(saveState === 'partiel'
-      ? "Espace de stockage limité : les visuels et les textes des cartes importées ne sont pas conservés, les quantités et le deck le restent."
-      : "Sauvegarde impossible : le stockage du navigateur est saturé. Exportez un fichier depuis la fenêtre de sauvegarde pour ne rien perdre.");
+      ? t('stock.limite')
+      : t('stock.impossible'));
   }
   if (saveState === 'ok') dernierEtatSignale = 'ok';
 }

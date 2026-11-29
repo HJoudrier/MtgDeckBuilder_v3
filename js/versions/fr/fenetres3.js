@@ -3,6 +3,7 @@
    ===================================================================== */
 
 Object.assign(VERSION_FR, {
+  'vers.titre': "Versions synchronisées",
   'fiche.luTexte': "Lu dans le texte : Forge ne connaît pas cette carte.",
   'fiche.texteNeVoyait': "Le texte n'y voyait pas : {liste}.",
   'fiche.texteVoyait': "Le texte y voyait en plus : {liste}.",
@@ -141,4 +142,17 @@ Object.assign(VERSION_FR, {
   'lecture.texte': "Le graphe lit le texte des cartes.",
   'lecture.scripts': "Le graphe et les rôles lisent les scripts ; une carte que Forge ne connaît pas est lue dans son texte.",
   'lecture.bientot': "Le graphe lira les scripts quand ils seront presque tous sur l'appareil ; d'ici là, il lit le texte des cartes.",
+  'def.faceArriere': "Face arrière : {texte}",
+  'listes.connues': "{n} carte(s) connues",
+  'sauv.reactivee': "Sauvegarde réactivée : vos données sont enregistrées sur cet appareil.",
+  'sauv.archivage': "Archivage activé : le catalogue se charge en tâche de fond.",
+  'gnuage.deconnectee': "Synchronisation déconnectée.",
+  'lecture.relitForge': "Les scripts de Forge sont là : le graphe et les rôles relisent chaque carte dans son script.",
+  'lecture.relitTexte': "Le graphe et les rôles relisent chaque carte dans son texte.",
+  'dbx.ou.jeton': "jeton",
+  'dbx.ou.lecture': "lecture du fichier",
+  'dbx.ou.compte': "compte",
+  'dbx.ou.historique': "historique des versions",
+  'vers.disparue': "cette version n'existe plus chez Dropbox",
+  'sauv.interrompue': "Lecture de l'archive interrompue.",
 });

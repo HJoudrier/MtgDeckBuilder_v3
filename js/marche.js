@@ -46,14 +46,14 @@ function cmEstimate(card) {
 function bestOffer(card) {
   const price = cmEstimate(card);
   if (price === null || price > S.budget.perCard) return null;
-  const langLabel = (CM_LANGS.find(l => l[0] === S.achats.lang) || ['','Indifférente'])[1];
-  const typeLabel = (SELLER_TYPES.find(t => t[0] === S.achats.sellerType) || ['','Indifférent'])[1];
+  const langLabel = (CM_LANGS.find(l => l[0] === S.achats.lang) || CM_LANGS[0])[1];
+  const typeLabel = (SELLER_TYPES.find(v => v[0] === S.achats.sellerType) || SELLER_TYPES[0])[1];
   return {
     price,
     condition: S.achats.condition,
     lang: langLabel,
     seller: typeLabel,
-    country: (CM_COUNTRIES.find(c => c[0] === S.achats.country) || ['','Indifférent'])[1],
+    country: (CM_COUNTRIES.find(c => c[0] === S.achats.country) || CM_COUNTRIES[0])[1],
     estimate: true
   };
 }

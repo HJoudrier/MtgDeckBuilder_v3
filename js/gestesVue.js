@@ -8,7 +8,7 @@
    ===================================================================== */
 
 function gestesVue(act, b) {
-  if (act === 'closeDialog' || b.classList.contains('dlg-close') || b.getAttribute('value') === 'cancel' || (b.closest('#dlg') && (b.getAttribute('value') === 'ok' || b.textContent.trim() === 'Fermer' || b.textContent.trim() === 'Annuler') && !act && !b.id)) {
+  if (act === 'closeDialog' || b.classList.contains('dlg-close') || b.getAttribute('value') === 'cancel' || (b.closest('#dlg') && (b.getAttribute('value') === 'ok' || b.textContent.trim() === t('commun.fermer') || b.textContent.trim() === t('commun.annuler')) && !act && !b.id)) {
     closeDialog();
     return true;
   }

@@ -36,11 +36,11 @@ const MTG_COMBINAISONS = {
   'URG': 'Temur',
   'BRG': 'Jund',
   // 4 couleurs (Nephilim)
-  'WUBR': 'Sans-Vert (Yore-Tiller)',
-  'WUBG': 'Sans-Rouge (Witch-Maw)',
-  'WURG': 'Sans-Noir (Ink-Treader)',
-  'WBRG': 'Sans-Bleu (Dune-Brood)',
-  'UBRG': 'Sans-Blanc (Glint-Eye)',
+  get 'WUBR'() { return t('couleurs.sansG'); },
+  get 'WUBG'() { return t('couleurs.sansR'); },
+  get 'WURG'() { return t('couleurs.sansB'); },
+  get 'WBRG'() { return t('couleurs.sansU'); },
+  get 'UBRG'() { return t('couleurs.sansW'); },
   // 5 couleurs
   get 'WUBRG'() { return t('couleurs.cinq'); }
 };

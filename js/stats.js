@@ -108,5 +108,5 @@ function renderC() {
   }
 
   const hintEl = document.getElementById('hintC');
-  if (hintEl) hintEl.textContent = `${fl.diff} cartes · ${eur(fl.value)}`;
+  if (hintEl) hintEl.textContent = `${t('commun.nCartes', {n: fl.diff})} · ${eur(fl.value)}`;
 }

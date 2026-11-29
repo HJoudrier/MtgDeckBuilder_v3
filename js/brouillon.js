@@ -118,7 +118,7 @@ function apresReglage(raison) {
   invaliderCandidats();
   /* Hors d'une fenêtre, un filtre change tout l'atelier : les candidates sont
      à rebâtir et à noter. C'est le recalcul annoncé, avec la raison du geste. */
-  recalculerAvecProgression(raison || 'Un filtre a changé : les cartes retenues et les suggestions sont recalculées.');
+  recalculerAvecProgression(raison || t('brouillon.filtre'));
   majFenetreFiltres();
 }
 

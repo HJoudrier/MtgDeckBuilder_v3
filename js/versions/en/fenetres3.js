@@ -3,6 +3,7 @@
    ===================================================================== */
 
 Object.assign(VERSION_EN, {
+  'vers.titre': "Synced versions",
   'fiche.luTexte': "Read from the text: Forge does not know this card.",
   'fiche.texteNeVoyait': "The text did not see: {liste}.",
   'fiche.texteVoyait': "The text also saw: {liste}.",
@@ -141,4 +142,17 @@ Object.assign(VERSION_EN, {
   'lecture.texte': "The graph reads the card text.",
   'lecture.scripts': "The graph and the roles read the scripts; a card Forge doesn't know is read from its text.",
   'lecture.bientot': "The graph will read the scripts once nearly all of them are on the device; until then, it reads the card text.",
+  'def.faceArriere': "Back face: {texte}",
+  'listes.connues': "{n} known card(s)",
+  'sauv.reactivee': "Saving re-enabled: your data is stored on this device.",
+  'sauv.archivage': "Archiving enabled: the catalogue loads in the background.",
+  'gnuage.deconnectee': "Sync disconnected.",
+  'lecture.relitForge': "The Forge scripts are here: the graph and the roles reread each card from its script.",
+  'lecture.relitTexte': "The graph and the roles reread each card from its text.",
+  'dbx.ou.jeton': "token",
+  'dbx.ou.lecture': "file read",
+  'dbx.ou.compte': "account",
+  'dbx.ou.historique': "version history",
+  'vers.disparue': "this version no longer exists on Dropbox",
+  'sauv.interrompue': "Archive reading interrupted.",
 });

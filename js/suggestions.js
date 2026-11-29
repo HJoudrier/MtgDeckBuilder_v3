@@ -52,8 +52,8 @@ function ligneCatalogue() {
   if (S.exploreEtat === 'chargement')
     return `<div class="small muted" style="margin-top:4px">${t('sug.chargementScryfall', {n: S.exploreCharge})}${dispo}…</div>`;
 
-  const etat = {'hors-ligne': 'sug.horsLigne', erreur: 'sug.erreur', aucune: 'sug.aucuneFormat'}[S.exploreEtat];
-  if (etat) return `<div class="small muted" style="margin-top:4px">${esc(t(etat))}</div>`;
+  const etat = {'hors-ligne': 'horsLigne', erreur: 'erreur', aucune: 'aucuneFormat'}[S.exploreEtat];
+  if (etat) return `<div class="small muted" style="margin-top:4px">${esc(t('sug.' + etat))}</div>`;
 
   const hors = DB.filter(c => c.externe && !(S.collection.get(c.name) > 0)).length;
   if (!hors) return '';

@@ -87,7 +87,7 @@ function listeSetsHTML() {
     const charge = SETS_BASE.charges[x.code];
     const annee = String(x.sortie || '').slice(0, 4);
     const etat = SETS_BASE.enCours.has(x.code) ? ' · ' + t('commun.chargement')
-      : (charge ? (charge.erreur ? ' · ' + charge.erreur : ` · ${charge.n} carte(s) connues`) : '');
+      : (charge ? (charge.erreur ? ' · ' + charge.erreur : ' · ' + t('listes.connues', {n: charge.n})) : '');
     return `<button type="button" class="arch-row" data-act="toggleSet" data-set="${esc(x.code)}" aria-pressed="${coche}">
       <span class="arch-row-h"><span class="arch-row-t">${esc(x.nom)}</span>
         <span class="arch-n">${esc(x.code)}${annee ? ' · ' + annee : ''}${x.n ? ' · ' + t('commun.nCartes', {n: x.n}) : ''}${etat}</span>

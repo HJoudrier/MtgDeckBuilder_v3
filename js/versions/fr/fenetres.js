@@ -124,6 +124,7 @@ Object.assign(VERSION_FR, {
   'comp.tilde': "« ~ » désigne la carte elle-même ; une capacité activée s'écrit « coût: effet », par exemple « {T}: Add {G}. ».",
   'comp.lecture': "Lecture :",
   'couv.complete': "complète",
+  'couv.injouable': "injouable",
   'couv.partielle': "partielle",
   'couv.vide': "vide",
   'couv.inconnue': "inconnue",
@@ -263,5 +264,4 @@ Object.assign(VERSION_FR, {
   'filtre.puceSets': {un: "Set : {liste}", plusieurs: "Sets : {liste}"},
   'filtre.puceTexte': "Texte « {v} »",
   'filtre.puceArch': {un: "Archétype : {liste}", plusieurs: "Archétypes : {liste}"},
-  'filtre.puceRoles': {un: "Rôle : {liste}", plusieurs: "Rôles : {liste}"},
 });

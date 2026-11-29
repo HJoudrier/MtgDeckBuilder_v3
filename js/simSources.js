@@ -42,6 +42,6 @@ function sourceVide(k) {
 
 /* Les choix d'un siège : tous les decks de l'atelier. */
 function optionsSiege() {
-  return [['', '— choisir —'],
-    ...clesDecks().map(k => ['d:' + k, S.decks[k].nom + (S.decks[k].externe ? ' (deck externe)' : ' (mon deck)')])];
+  return [['', t('simSrc.choisir')],
+    ...clesDecks().map(k => ['d:' + k, S.decks[k].nom + ' ' + t(S.decks[k].externe ? 'simSrc.externe' : 'simSrc.mien')])];
 }

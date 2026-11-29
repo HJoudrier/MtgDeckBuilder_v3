@@ -43,7 +43,10 @@ for (const f of [...fichiers, 'index.html']) {
   /* Sur une ligne qui appelle t() ou msg(), toute chaîne en forme de clé est
      une clé demandée — `t(n > 1 ? 'a.plusieurs' : 'a.un')` ; une chaîne qui
      finit par un point est un préfixe — `t('roles.' + k)`. */
-  for (const ligne of s.split('\n')) {
+  /* Une table traduite s'écrit souvent sur plusieurs lignes : son préfixe
+     tombe alors loin du nom de l'appel. On la lit d'un bloc. */
+  const appels = [...s.matchAll(/\b(?:tableTraduite|pairesTraduites)\([\s\S]*?\)/g)].map(m => m[0].replace(/\n/g, ' '));
+  for (const ligne of [...s.split('\n'), ...appels]) {
     if (!/\b(?:t|msg|tableTraduite|pairesTraduites)\(/.test(ligne)) continue;
     for (const m of ligne.matchAll(/'([a-z][a-zA-Z0-9]*(?:\.[a-zA-Z0-9]+)*\.?)'/g)) {
       const k = m[1];
@@ -65,13 +68,13 @@ const inutiles = Object.keys(FR).filter(k => !demandees.has(k) && ![...prefixes]
 if (inutiles.length) { console.log(`Clés que personne ne demande : ${inutiles.length}`); inutiles.slice(0, 20).forEach(k => console.log('  ' + k)); }
 
 /* Les textes français encore écrits dans le code. */
-const FRANCAIS = /[éèêàçùôîû]|\b(le|la|les|des|une|un|du|et|pour|avec|sans|votre|vos|cette|ce|qui|que|pas|est|sont|carte|cartes|partie|tour|aucun|aucune)\b/i;
+const FRANCAIS = /[éèêàçùôîû]|\b(le|la|les|des|une|un|du|et|pour|avec|sans|votre|vos|cette|ce|qui|que|pas|est|sont|carte|cartes|partie|tour|aucun|aucune|en|de|au|aux|sur|par|dans|ou|se|ne|plus|tout|rien|masquer|voir|fermer|annuler|ajouter|retirer|supprimer|choisir|lancer|jouer|passer|suivant|valider|appliquer|oui|non)\b/i;
 function enDur(f) {
   let s = lis(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   const r = [];
   for (const m of s.matchAll(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g)) {
     const txt = m[0].slice(1, -1).replace(/<[^>]+>/g, ' ').replace(/\$\{(?:[^{}]|\{[^{}]*\})*\}/g, ' ').trim();
-    if (txt.length > 3 && FRANCAIS.test(txt) && !/^[\w.-]+$/.test(txt)) r.push(txt.replace(/\s+/g, ' ').slice(0, 110));
+    if (txt.length > 3 && FRANCAIS.test(txt) && !/^[\w-]+(\.[\w-]+)+$/.test(txt)) r.push(txt.replace(/\s+/g, ' ').slice(0, 110));
   }
   return r;
 }

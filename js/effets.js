@@ -104,13 +104,19 @@ function qualifieProduction(clause, card) {
 
 function libelleQual(q) {
   if (!q) return '';
-  const p = {soi:'cette carte', vous:'vous ou vos permanentes', adversaire:'côté adverse', tous:'n\'importe qui'}[q.portee] || '';
-  const suj = {creature:'créature', land:'terrain', artifact:'artefact', enchantment:'enchantement', token:'jeton',
-               permanent:'permanente', spell:'sort', card:'carte', player:'joueur'}[q.sujet] || '';
-  const f = (q.filtres||[]).map(x => ({force:`force ${x.op} ${x.v}`, cmc:`valeur de mana ${x.op} ${x.v}`,
-    nonjeton:'non-jeton', autre:'une autre', legendaire:'légendaire', unefois:'une fois par tour',
-    type:'type '+(x.v||''), sousTypeSort:'type '+[].concat(x.v||[]).join(' ou ')}[x.t] || x.t));
-  if (q.mode === 'cout') f.unshift('payé en coût');
+  const p = ['soi', 'vous', 'adversaire', 'tous'].includes(q.portee) ? t('qual.portee.' + q.portee) : '';
+  const suj = ['creature', 'land', 'artifact', 'enchantment', 'token', 'permanent', 'spell', 'card', 'player'].includes(q.sujet) ? t('qual.sujet.' + q.sujet) : '';
+  const f = (q.filtres||[]).map(x => {
+    switch (x.t) {
+      case 'force': return t('qual.force', {op: x.op, v: x.v});
+      case 'cmc': return t('qual.cmc', {op: x.op, v: x.v});
+      case 'type': return t('qual.type', {v: x.v || ''});
+      case 'sousTypeSort': return t('qual.type', {v: [].concat(x.v || []).join(' ' + t('qual.ou') + ' ')});
+      case 'nonjeton': case 'autre': case 'legendaire': case 'unefois': return t('qual.filtre.' + x.t);
+      default: return x.t;
+    }
+  });
+  if (q.mode === 'cout') f.unshift(t('qual.cout'));
   return [suj, p, ...f].filter(Boolean).join(', ');
 }
 

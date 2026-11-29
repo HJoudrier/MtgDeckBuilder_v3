@@ -21,7 +21,7 @@ async function loadSymbology() {
     const j = await r.json();
     const m = {};
     (j.data || []).forEach(x => { if (x.symbol && x.svg_uri) m[x.symbol] = x.svg_uri; });
-    if (!Object.keys(m).length) throw new Error('réponse vide');
+    if (!Object.keys(m).length) throw new Error(t('commun.reponseVide'));
     SYMS = m;
     renderAll();
   } catch(err) { /* pastilles CSS conservées */ }

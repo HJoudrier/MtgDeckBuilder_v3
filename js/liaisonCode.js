@@ -64,7 +64,7 @@ function empaquette(d) {
 
 function depaquette(o) {
   const r = lecteur(o), f = r.u8();
-  if (!(f & 1)) throw new Error('code inconnu');
+  if (!(f & 1)) throw new Error(t('code.inconnu'));
   const d = {setup: f & 2 ? 'active' : f & 4 ? 'passive' : 'actpass', jeton: r.octets(4), ufrag: r.ice(), pwd: r.ice(),
     empreinte: r.octets(32).map(x => x.toString(16).toUpperCase().padStart(2, '0')).join(':'), candidats: []};
   const n = r.u8();
@@ -94,7 +94,7 @@ function deBase45(s) {
   const o = [];
   for (let i = 0; i < s.length; i += 3) {
     const v = [...s.slice(i, i + 3)].map(c => QR_ALNUM.indexOf(c));
-    if (v.some(x => x < 0)) throw new Error('code illisible');
+    if (v.some(x => x < 0)) throw new Error(t('code.illisible'));
     if (v.length === 3) { const n = v[0] + v[1] * 45 + v[2] * 2025; o.push(n >> 8, n & 255); } else o.push(v[0] + v[1] * 45);
   }
   return new Uint8Array(o);
@@ -116,7 +116,7 @@ function deCodeATaper(txt, longueur) {
   let s = '';
   groupes.forEach((g, i) => {
     const corps = g.slice(0, -1), ctl = g.slice(-1);
-    if (B32[[...corps].reduce((t, c) => t + B32.indexOf(c) * 7, 0) % 32] !== ctl) throw new Error(`groupe ${i + 1} mal recopié`);
+    if (B32[[...corps].reduce((t, c) => t + B32.indexOf(c) * 7, 0) % 32] !== ctl) throw new Error(t('code.groupe', {n: i + 1}));
     s += corps;
   });
   const o = [];

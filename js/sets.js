@@ -70,7 +70,7 @@ async function chargerListeSets() {
   if (SETS_BASE.etat === 'chargement') return;
   if (typeof fetch !== 'function') {
     SETS_BASE.etat = 'erreur';
-    SETS_BASE.erreur = 'ce navigateur ne sait pas interroger Scryfall';
+    SETS_BASE.erreur = t('commun.sansScryfall');
     return;
   }
   if (!SETS_BASE.liste.length) await reprendreSets();
@@ -100,7 +100,7 @@ async function chargerListeSets() {
   } catch(err) {
     /* Une liste déjà en cache vaut mieux qu'un message d'erreur. */
     SETS_BASE.etat = SETS_BASE.liste.length ? 'ok' : 'erreur';
-    SETS_BASE.erreur = err.message || 'échec réseau';
+    SETS_BASE.erreur = err.message || t('commun.echecReseau');
   }
   if (typeof majFenetreFiltres === 'function') majFenetreFiltres();
 }
@@ -145,7 +145,7 @@ async function chargerSetScryfall(code) {
     SETS_BASE.maj = SETS_BASE.maj || Date.now();
     sauverSets();
   } catch(err) {
-    SETS_BASE.charges[c] = {n:0, erreur:err.message || 'échec'};
+    SETS_BASE.charges[c] = {n:0, erreur:err.message || t('commun.echec')};
   } finally {
     SETS_BASE.enCours.delete(c);
   }

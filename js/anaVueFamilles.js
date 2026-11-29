@@ -8,17 +8,16 @@
 
 function anaFamillesVue() {
   const F = familles();
-  if (!F.total) return '<div class="empty">Aucune carte à analyser.</div>';
+  if (!F.total) return `<div class="empty">${t('anaFam.aucune')}</div>`;
   const max = Math.max(1, ...F.liste.map(g => Math.max(g.produit, g.nourrit)));
   const lignes = F.liste.filter(g => g.produit || g.nourrit).sort((a, b) => (b.produit + b.nourrit) - (a.produit + a.nourrit));
   return `<div class="ana-familles">${lignes.map(g => `<div class="ana-famille">
       <div class="ana-famille-t"><span class="dot" style="background:${g.couleur}"></span><b>${esc(g.label)}</b></div>
-      ${anaBarre('produisent', g.produit, max, {couleur:g.couleur, titre:`${g.produit} carte(s) dont un effet relève de la famille « ${g.label} »`})}
-      ${anaBarre('s\'en nourrissent', g.nourrit, max, {couleur:g.couleur, titre:`${g.nourrit} carte(s) qui se déclenchent sur un évènement de la famille « ${g.label} », ou le consomment dans un coût`})}
+      ${anaBarre(t('anaFam.produisent'), g.produit, max, {couleur:g.couleur, titre: t('anaFam.produisentTitre', {n: g.produit, famille: g.label})})}
+      ${anaBarre(t('anaFam.nourrissent'), g.nourrit, max, {couleur:g.couleur, titre: t('anaFam.nourrissentTitre', {n: g.nourrit, famille: g.label})})}
       <div class="small muted ana-famille-n">${g.noeuds.map(n => `${esc(n.label)} ${n.n}`).join(' · ') || '—'}</div>
     </div>`).join('')}</div>
-    <div class="small muted" style="margin-top:6px">Sur ${F.total} carte(s) différentes, terrains de base exclus. Une carte compte une fois par famille.
-      Les deux productions que toute carte porte — arriver en jeu, être lancée — ne comptent pas. Le détail nomme les effets les plus produits.</div>`;
+    <div class="small muted" style="margin-top:6px">${t('anaFam.note', {n: F.total})}</div>`;
 }
 
 function anaRolesVue() {
@@ -29,32 +28,31 @@ function anaRolesVue() {
   const taille = Math.max(1, deckSize());
   const max = Math.max(1, ...roles.map(r => Math.max(tous[r] || 0, tgt[r] || 0)));
   return `<div class="ana-barres">${roles.map(r => {
-    const v = tous[r] || 0, t = tgt[r];
-    const col = t == null ? 'var(--brass-d)' : (v >= t ? 'var(--ok)' : (v >= t * 0.6 ? 'var(--warn)' : 'var(--bad)'));
-    const ecart = t == null ? '' : (v >= t ? ' · objectif atteint' : ` · ${t - v} sous l'objectif`);
+    const v = tous[r] || 0, obj = tgt[r];
+    const col = obj == null ? 'var(--brass-d)' : (v >= obj ? 'var(--ok)' : (v >= obj * 0.6 ? 'var(--warn)' : 'var(--bad)'));
+    const ecart = obj == null ? '' : ' · ' + (v >= obj ? t('anaFam.atteint') : t('anaFam.sousObjectif', {n: obj - v}));
     return anaBarre(esc(CATLABEL[r]), v, max, {couleur:col,
-      texte:`${v}${t != null ? ` / ${t} ${v >= t ? 'ok' : `(−${t - v})`}` : ''} · ${pctAna(v / taille)}`,
-      titre:`${CATLABEL[r]} : ${v} exemplaire(s)${t != null ? `, objectif ${t}` : ''}${ecart}`});
+      texte:`${v}${obj != null ? ` / ${obj} ${v >= obj ? 'ok' : `(−${obj - v})`}` : ''} · ${pctAna(v / taille)}`,
+      titre: t('anaFam.roleTitre', {role: CATLABEL[r], n: v}) + (obj != null ? ', ' + t('anaFam.objectif', {n: obj}) : '') + ecart});
   }).join('')}</div>
-  <div class="small muted" style="margin-top:6px">Objectifs du format, réglables dans l'onglet Construction (pinceau de « Équilibre des rôles »).
-    Une carte peut tenir plusieurs rôles.</div>`;
+  <div class="small muted" style="margin-top:6px">${t('anaFam.noteRoles')}</div>`;
 }
 
 function anaMotsClesVue() {
   const mk = motsClesDuDeck();
-  if (!mk.length) return '<div class="small muted">Aucun mot-clé de combat ou de protection relevé.</div>';
+  if (!mk.length) return `<div class="small muted">${t('anaFam.aucunMotCle')}</div>`;
   return `<div class="ana-puces">${mk.map(m => `<span class="pill" title="${esc(m.k)}">${esc(m.label)} <b>${m.n}</b></span>`).join('')}</div>`;
 }
 
 function anaInteractionVue() {
   const I = profilInteraction();
-  if (!I.total) return '<div class="small muted">Aucune carte d\'interaction : le deck ne répond pas à ce que font les adversaires.</div>';
+  if (!I.total) return `<div class="small muted">${t('anaFam.aucuneInteraction')}</div>`;
   const max = Math.max(1, ...I.moyens.map(m => m.q));
   return `<div class="statgrid ana-mini">
-      ${anaTuile(String(I.total), 'Interaction')}
-      ${anaTuile(pctAna(I.rapide / I.total), 'À vitesse d\'éphémère', {sous:`${I.rapide} carte(s), flash compris`})}
-      ${anaTuile(String(I.cible), 'Ciblée')}
-      ${anaTuile(String(I.masse), 'De masse', {sous:'board wipes'})}
+      ${anaTuile(String(I.total), t('ana.interaction'))}
+      ${anaTuile(pctAna(I.rapide / I.total), t('anaFam.rapide'), {sous: t('anaFam.rapideSous', {n: I.rapide})})}
+      ${anaTuile(String(I.cible), t('anaFam.ciblee'))}
+      ${anaTuile(String(I.masse), t('anaFam.masse'), {sous: t('anaFam.wipes')})}
     </div>
     <div class="ana-barres">${I.moyens.map(m => anaBarre(esc(m.label), m.q, max)).join('')}</div>`;
 }

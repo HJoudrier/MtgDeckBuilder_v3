@@ -101,13 +101,13 @@ function removeFromDeck(name) {
 
 function buyCard(name) {
   if (S.budget.total <= 0 || S.budget.perCard <= 0) {
-    toast('Budget à zéro : aucun achat possible. Augmentez le budget dans la fenêtre « Achats sur Cardmarket », par la pastille « Budget » de l\'en-tête.');
+    toast(t('deck.budgetZero'));
     return;
   }
   const c = find(name);
   const o = bestOffer(c);
   if (!o) { toast(t('deck.aucuneOffre')); return; }
-  if (spent() + o.price > S.budget.total) { toast('Budget dépassé. Augmentez-le, ou retirez une carte à acheter du deck.'); return; }
+  if (spent() + o.price > S.budget.total) { toast(t('deck.budgetAtteint')); return; }
   deckAdd(c, 1, {force:true});
   deckChange(t('deck.ajoutee', {nom: name}));
   toast(t('deck.ajouteeAchat', {nom: name, prix: eur(o.price), etat: o.condition, langue: o.lang}));

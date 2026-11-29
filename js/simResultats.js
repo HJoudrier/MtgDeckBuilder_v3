@@ -7,8 +7,8 @@
    défaite, mana, cartes — dit pourquoi.
    ===================================================================== */
 
-const pct = x => x == null ? '—' : Math.round(x * 100) + ' %';
-const un = x => x == null ? '—' : x.toFixed(1).replace('.', ',');
+const pct = x => x == null ? '—' : pctAna(x);
+const un = x => x == null ? '—' : nombreAna(x, 1);
 const CAUSES = tableTraduite(['vie', 'poison', 'commandant', 'bibliotheque'], 'causes.');
 const FIABILITE = tableTraduite(['bonne', 'moyenne', 'faible'], 'fiabilite.');
 
@@ -25,24 +25,24 @@ function barresHTML(lignes) {
 function cartesHTML(r) {
   const cartes = r.cartes.filter(c => !c.terrain);
   if (!cartes.length) return '';
-  return `<details class="sim-bloc"><summary><b>Les cartes du deck testé</b>
-    <span class="small muted">— « en main » : taux de victoire quand la carte a été piochée ; « gain » : ce taux moins celui des parties où elle ne l'a pas été</span></summary>
-    <div class="scroll"><table class="tbl"><thead><tr><th>Carte</th><th>Piochée</th><th>En main</th><th>Gain</th><th>Lancée</th><th>Morte en main</th></tr></thead>
+  return `<details class="sim-bloc"><summary><b>${t('simRes.cartes')}</b>
+    <span class="small muted">— ${t('simRes.cartesAide')}</span></summary>
+    <div class="scroll"><table class="tbl"><thead><tr><th>${t('simRes.carte')}</th><th>${t('simRes.piochee')}</th><th>${t('anaMana.enMain')}</th><th>${t('simRes.gain')}</th><th>${t('simRes.lancee')}</th><th>${t('simRes.morte')}</th></tr></thead>
     <tbody>${cartes.map(c => `<tr class="${c.piochee < 10 ? 'sim-maigre' : ''}">
       <td>${esc(c.nom)}</td><td>${c.piochee}</td><td>${pct(c.gih)}</td>
-      <td>${c.iwd == null ? '—' : (c.iwd >= 0 ? '+' : '') + Math.round(c.iwd * 100) + ' pts'}</td>
+      <td>${c.iwd == null ? '—' : (c.iwd >= 0 ? '+' : '') + t('simRes.pts', {n: Math.round(c.iwd * 100)})}</td>
       <td>${c.piochee ? un(c.lancee / c.piochee) : '—'}</td><td>${pct(c.partMorte)}</td></tr>`).join('')}</tbody></table></div>
-    <div class="small muted">En gris : moins de dix parties où la carte a été piochée, trop peu pour conclure.</div>
+    <div class="small muted">${t('simRes.gris')}</div>
   </details>`;
 }
 
 /* Les parties d'un lot, pour en revoir une. */
 function partiesHTML(lot) {
-  const RES = {v: 'victoire', d: 'défaite', n: 'nulle', e: 'erreur'};
-  return `<details class="sim-bloc"><summary><b>Revoir une partie</b>
-    <span class="small muted">— rejouée depuis sa graine, tour par tour</span></summary>
+  const RES = tableTraduite(['v', 'd', 'n', 'e'], 'simRes.res.');
+  return `<details class="sim-bloc"><summary><b>${t('simRes.revoir')}</b>
+    <span class="small muted">— ${t('simRes.revoirAide')}</span></summary>
     <div class="sim-parties">${lot.parties.slice(0, 120).map((p, k) => `<button type="button" class="btn sm sim-res-${p[2]}"
-      data-act="simRevoir" data-lot="${esc(lot.id)}" data-k="${k}" title="Partie ${p[0] + 1} : ${RES[p[2]]}, place ${p[1] + 1}, ${p[4]} tour(s) de table">${p[0] + 1}</button>`).join('')}</div>
+      data-act="simRevoir" data-lot="${esc(lot.id)}" data-k="${k}" title="${esc(t('simRes.partieTitre', {n: p[0] + 1, res: RES[p[2]], place: p[1] + 1, tours: p[4]}))}">${p[0] + 1}</button>`).join('')}</div>
   </details>`;
 }
 
@@ -51,31 +51,31 @@ function lotHTML(lot) {
   const r = lot.resume, perime = lotPerime(lot);
   const noms = [lot.deckNom, ...lot.advNoms];
   return `<div class="sim-bloc">
-    <h3>${esc(lot.deckNom)} contre ${esc(lot.advNoms.join(', '))}</h3>
-    <div class="small muted">${new Date(lot.date).toLocaleString(localeAffichage())} · ${r.n} parties à ${lot.nbJoueurs} joueurs · graine ${lot.graine}
-      ${lot.arrete ? ' · arrêté avant la fin' : ''}${perime ? ` · <b>périmé</b> (${esc(perime)} changé depuis)` : ''}</div>
+    <h3>${esc(t('simRes.contre', {deck: lot.deckNom, adv: lot.advNoms.join(', ')}))}</h3>
+    <div class="small muted">${new Date(lot.date).toLocaleString(localeAffichage())} · ${t('simRes.parties', {n: r.n, joueurs: lot.nbJoueurs, graine: lot.graine})}
+      ${lot.arrete ? ' · ' + t('simRes.arrete') : ''}${perime ? ` · <b>${t('simRes.perime')}</b> ${esc(t('simRes.changeDepuis', {quoi: t('simRes.quoi.' + perime)}))}` : ''}</div>
     <div class="sim-tuiles">
-      <div class="sim-tuile"><span class="small muted">Victoires</span><b>${pct(r.taux)}</b>
-        <span class="small">${r.v} / ${r.n} · IC 95 % ${pct(r.bas)}–${pct(r.haut)}</span></div>
-      <div class="sim-tuile" title="Le taux de victoire rapporté à l'attendu d'une table de ${lot.nbJoueurs} joueurs : 1,0 = au niveau de la table">
-        <span class="small muted">Indice de force</span><b>${r.indice.toFixed(2).replace('.', ',')}</b>
-        <span class="small">${r.indiceBas.toFixed(2).replace('.', ',')}–${r.indiceHaut.toFixed(2).replace('.', ',')}</span></div>
-      <div class="sim-tuile"><span class="small muted">Durée</span><b>${un(r.rondes)}</b><span class="small">tours de table en moyenne</span></div>
-      <div class="sim-tuile"><span class="small muted">Fiabilité</span><b class="sim-badge ${lot.fiabilite.niveau}">${FIABILITE[lot.fiabilite.niveau]}</b>
-        <span class="small">couverture ${pct(lot.fiabilite.taux)}</span></div>
+      <div class="sim-tuile"><span class="small muted">${t('simRes.victoires')}</span><b>${pct(r.taux)}</b>
+        <span class="small">${r.v} / ${r.n} · ${t('simRes.ic')} ${pct(r.bas)}–${pct(r.haut)}</span></div>
+      <div class="sim-tuile" title="${esc(t('simRes.indiceAide', {n: lot.nbJoueurs, un: nombreAna(1, 1)}))}">
+        <span class="small muted">${t('simRes.indice')}</span><b>${nombreAna(r.indice, 2)}</b>
+        <span class="small">${nombreAna(r.indiceBas, 2)}–${nombreAna(r.indiceHaut, 2)}</span></div>
+      <div class="sim-tuile"><span class="small muted">${t('simRes.duree')}</span><b>${un(r.rondes)}</b><span class="small">${t('simRes.dureeAide')}</span></div>
+      <div class="sim-tuile"><span class="small muted">${t('simRes.fiabilite')}</span><b class="sim-badge ${lot.fiabilite.niveau}">${FIABILITE[lot.fiabilite.niveau]}</b>
+        <span class="small">${t('simRes.couverture', {pct: pct(lot.fiabilite.taux)})}</span></div>
     </div>
-    ${r.nul || r.erreurs ? `<div class="small muted">${r.nul} nulle(s)${r.erreurs ? ` · ${r.erreurs} partie(s) en erreur : ${esc(r.exempleErreur || '')}` : ''}</div>` : ''}
+    ${r.nul || r.erreurs ? `<div class="small muted">${t('simRes.nulles', {n: r.nul})}${r.erreurs ? ' · ' + esc(t('simRes.erreurs', {n: r.erreurs, exemple: r.exempleErreur || ''})) : ''}</div>` : ''}
     <div class="sim-grille">
-      <div><h4>Qui gagne</h4>${barresHTML(noms.map((nm, i) => [nm, r.victoiresPar[i], `${r.victoiresPar[i]} (${pct(r.n ? r.victoiresPar[i] / r.n : 0)})`]))}</div>
-      <div><h4>Selon la place</h4>${barresHTML(r.parPlace.map((p, i) => [`${i + 1}${i ? 'e' : 'er'} à jouer`, p.n ? p.v / p.n : 0, `${pct(p.n ? p.v / p.n : 0)} sur ${p.n}`]))}</div>
-      <div><h4>Comment il perd</h4>${Object.keys(r.causes).length ? barresHTML(Object.keys(r.causes).map(k => [CAUSES[k] || k, r.causes[k]])) : '<div class="small muted">—</div>'}</div>
-      <div><h4>Le tempo</h4><div class="small">
-        Victoire au tour ${un(r.tourVictoire)} du deck en moyenne, défaite au tour ${un(r.tourDefaite)}.<br>
-        Mulligans : ${un(r.mulligans)} par partie, ${pct(r.partMull)} des mains rendues.<br>
-        Manque de mana (deux terrains ou moins à son 4e tour) : ${pct(r.manque)}.<br>
-        Mana dépensé sur mana disponible : ${pct(r.efficacite)}.<br>
-        ${r.tourCmd != null ? `Commandant lancé au tour ${un(r.tourCmd)} en moyenne (${pct(r.partCmd)} des parties).<br>` : ''}
-        Dégâts infligés : ${un(r.degats)} par partie.</div></div>
+      <div><h4>${t('simRes.quiGagne')}</h4>${barresHTML(noms.map((nm, i) => [nm, r.victoiresPar[i], `${r.victoiresPar[i]} (${pct(r.n ? r.victoiresPar[i] / r.n : 0)})`]))}</div>
+      <div><h4>${t('simRes.selonPlace')}</h4>${barresHTML(r.parPlace.map((p, i) => [t(i ? 'simRes.niemeAJouer' : 'simRes.premierAJouer', {n: i + 1}), p.n ? p.v / p.n : 0, t('simRes.pctSur', {pct: pct(p.n ? p.v / p.n : 0), n: p.n})]))}</div>
+      <div><h4>${t('simRes.commentPerd')}</h4>${Object.keys(r.causes).length ? barresHTML(Object.keys(r.causes).map(k => [CAUSES[k] || k, r.causes[k]])) : '<div class="small muted">—</div>'}</div>
+      <div><h4>${t('simRes.tempo')}</h4><div class="small">
+        ${t('simRes.tempoVictoire', {v: un(r.tourVictoire), d: un(r.tourDefaite)})}<br>
+        ${t('simRes.tempoMulligans', {n: un(r.mulligans), pct: pct(r.partMull)})}<br>
+        ${t('simRes.tempoManque', {pct: pct(r.manque)})}<br>
+        ${t('simRes.tempoEfficacite', {pct: pct(r.efficacite)})}<br>
+        ${r.tourCmd != null ? t('simRes.tempoCmd', {n: un(r.tourCmd), pct: pct(r.partCmd)}) + '<br>' : ''}
+        ${t('simRes.tempoDegats', {n: un(r.degats)})}</div></div>
     </div>
   </div>
   ${cartesHTML(r)}
@@ -88,18 +88,18 @@ function historiqueHTML(cfg) {
   const table = cleTableDe(cfg.nbJoueurs, cfg.niveau, cfg.sieges);
   const cl = classement(table);
   return `<div class="sim-grille">
-    <div class="sim-bloc"><h3>Classement sur cette table</h3>
-      ${cl.length ? `<table class="tbl"><thead><tr><th>Deck</th><th>Indice</th><th>Victoires</th><th>Parties</th></tr></thead><tbody>
-        ${cl.map(l => `<tr><td>${esc(l.deckNom)}${lotPerime(l) ? ' <span class="small muted">(périmé)</span>' : ''}</td>
-          <td>${l.resume.indice.toFixed(2).replace('.', ',')}</td><td>${pct(l.resume.taux)}</td><td>${l.resume.n}</td></tr>`).join('')}</tbody></table>`
-        : '<div class="small muted">Aucun lot sur cette table : lancez-en un pour chaque deck à comparer.</div>'}
-      <div class="small muted">Les parties d'une même graine opposent les mêmes mélanges adverses : deux decks testés sur la même table se comparent à armes égales.</div>
+    <div class="sim-bloc"><h3>${t('simRes.classement')}</h3>
+      ${cl.length ? `<table class="tbl"><thead><tr><th>Deck</th><th>${t('simRes.indiceCourt')}</th><th>${t('simRes.victoires')}</th><th>${t('simRes.partiesCourt')}</th></tr></thead><tbody>
+        ${cl.map(l => `<tr><td>${esc(l.deckNom)}${lotPerime(l) ? ` <span class="small muted">(${t('simRes.perime')})</span>` : ''}</td>
+          <td>${nombreAna(l.resume.indice, 2)}</td><td>${pct(l.resume.taux)}</td><td>${l.resume.n}</td></tr>`).join('')}</tbody></table>`
+        : `<div class="small muted">${t('simRes.aucunLot')}</div>`}
+      <div class="small muted">${t('simRes.graineNote')}</div>
     </div>
-    <div class="sim-bloc"><h3>Historique</h3><div class="sim-liste">${SIM_RES.lots.map(l => `<div class="sim-ligne${SIM_RES.vu === l.id ? ' actif' : ''}">
+    <div class="sim-bloc"><h3>${t('simRes.historique')}</h3><div class="sim-liste">${SIM_RES.lots.map(l => `<div class="sim-ligne${SIM_RES.vu === l.id ? ' actif' : ''}">
       <span class="small">${new Date(l.date).toLocaleDateString(localeAffichage())}</span> <b>${esc(l.deckNom)}</b>
-      <span class="small muted">vs ${esc(l.advNoms.join(', '))} · ${pct(l.resume.taux)} · indice ${l.resume.indice.toFixed(2).replace('.', ',')}</span>
-      <span class="sim-gestes"><button type="button" class="btn sm" data-act="simVoirLot" data-lot="${esc(l.id)}">Voir</button>
-        <button type="button" class="btn sm" data-act="simSupprLot" data-lot="${esc(l.id)}" title="Supprimer ce lot">✕</button></span>
+      <span class="small muted">vs ${esc(l.advNoms.join(', '))} · ${pct(l.resume.taux)} · ${t('simRes.indiceN', {n: nombreAna(l.resume.indice, 2)})}</span>
+      <span class="sim-gestes"><button type="button" class="btn sm" data-act="simVoirLot" data-lot="${esc(l.id)}">${t('simRes.voir')}</button>
+        <button type="button" class="btn sm" data-act="simSupprLot" data-lot="${esc(l.id)}" title="${t('simRes.supprimer')}">✕</button></span>
     </div>`).join('')}</div></div>
   </div>`;
 }

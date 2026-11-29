@@ -81,7 +81,6 @@ async function completeInconnuesDuDeck() {
 function blocInconnues() {
   const n = inconnuesDuDeck().length;
   if (!n) return '';
-  return `<div class="warnbox">${n} carte${n > 1 ? 's' : ''} de ce deck ${n > 1 ? 'sont' : 'est'} connue${n > 1 ? 's' : ''} par son nom seulement :
-    type, coût et rôles restent inconnus, donc ${n > 1 ? 'elles ne figurent' : 'elle ne figure'} ni dans les groupes, ni dans la courbe, ni dans les jauges.
-    <button class="btn sm" data-act="enrich" style="margin-left:6px">Compléter via Scryfall</button></div>`;
+  return `<div class="warnbox">${t('inconnues.avert', {n})}
+    <button class="btn sm" data-act="enrich" style="margin-left:6px">${t('inconnues.completer')}</button></div>`;
 }

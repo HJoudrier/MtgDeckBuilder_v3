@@ -71,13 +71,13 @@ async function formeThemeEdhrec() {
         const r = await fetch(adresse);
         if (r.ok) {
           const noms = nomsPageEdhrec(await r.json());
-          ARCH_BASE.essais.push(`${nom} → ${r.status}, ${noms.size} carte(s)`);
+          ARCH_BASE.essais.push(`${nom} → ${r.status}, ${t('commun.nCartes', {n: noms.size})}`);
           if (noms.size) { ARCH_BASE.forme = url; return url; }
         } else {
           ARCH_BASE.essais.push(`${nom} → HTTP ${r.status}`);
         }
       } catch(err) {
-        ARCH_BASE.essais.push(`${nom} → ${err.message || 'échec réseau'}`);
+        ARCH_BASE.essais.push(`${nom} → ${err.message || t('commun.echecReseau')}`);
       }
       await pauseEdhrec();
     }
@@ -92,13 +92,13 @@ async function formeThemeEdhrec() {
           const r = await fetch(adresse);
           if (r.ok) {
             const noms = nomsPageEdhrec(await r.json());
-            ARCH_BASE.essais.push(`${nom} → ${r.status}, ${noms.size} carte(s)`);
+            ARCH_BASE.essais.push(`${nom} → ${r.status}, ${t('commun.nCartes', {n: noms.size})}`);
             if (noms.size) { ARCH_BASE.forme = url; return url; }
           } else {
             ARCH_BASE.essais.push(`${nom} → HTTP ${r.status}`);
           }
         } catch(err) {
-          ARCH_BASE.essais.push(`${nom} → ${err.message || 'échec réseau'}`);
+          ARCH_BASE.essais.push(`${nom} → ${err.message || t('commun.echecReseau')}`);
         }
         await pauseEdhrec();
       }

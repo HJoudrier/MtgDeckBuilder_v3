@@ -30,7 +30,7 @@ async function ouvreCamera(video) {
     }
     return true;
   } catch (e) {
-    CAMERA.erreur = e && e.name === 'NotAllowedError' ? 'caméra refusée' : 'pas de caméra';
+    CAMERA.erreur = e && e.name === 'NotAllowedError' ? t('camera.refusee') : t('camera.absente');
     return false;
   }
 }

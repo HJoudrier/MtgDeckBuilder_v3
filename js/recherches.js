@@ -150,7 +150,7 @@ async function chercheToutesEditions(card) {
     card.editionsEtat = 'ok';
   } catch(err) {
     card.editionsEtat = 'erreur';
-    card.editionsErreur = err.message || 'échec réseau';
+    card.editionsErreur = err.message || t('commun.echecReseau');
   }
   return true;
 }
@@ -199,10 +199,10 @@ function carteDepuisScryfall(sc) {
 
 function enrichAllUnknown() {
   const depuisArchive = completeInconnuesDepuisArchive();
-  if (depuisArchive) recalculerAvecProgression(`${depuisArchive} carte(s) complétées depuis l'archive : les suggestions sont renotées.`);
+  if (depuisArchive) recalculerAvecProgression(t('rech.completees', {n: depuisArchive}));
   const unknowns = DB.filter(c => c.unknown).map(c => c.name);
   if (!unknowns.length) {
-    if (!depuisArchive) toast('Toutes les cartes sont déjà complétées.');
+    if (!depuisArchive) toast(t('rech.toutes'));
     return;
   }
   completeUnknown(unknowns);

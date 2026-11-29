@@ -7,29 +7,37 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2245 fonctions**, 400 modules, 2872 Ko de JavaScript.
+**2246 fonctions**, 408 modules, 2933 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
 | [`langue.js`](#jslanguejs) | L'atelier en français ou en anglais | 13 | 123 |
-| [`versions/fr/analyses.js`](#jsversions/fr/analysesjs) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 117 |
+| [`versions/fr/analyses.js`](#jsversions/fr/analysesjs) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
+| [`versions/fr/analyses2.js`](#jsversions/fr/analyses2js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
+| [`versions/fr/analyses3.js`](#jsversions/fr/analyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 111 |
 | [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/fr/atelier2.js`](#jsversions/fr/atelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
-| [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 122 |
+| [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 167 |
 | [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 56 |
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
-| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 145 |
-| [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 117 |
+| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 159 |
+| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 27 |
+| [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 13 |
+| [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
+| [`versions/en/analyses2.js`](#jsversions/en/analyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
+| [`versions/en/analyses3.js`](#jsversions/en/analyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 111 |
 | [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/en/atelier2.js`](#jsversions/en/atelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
-| [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 122 |
+| [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 167 |
 | [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 56 |
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
-| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 145 |
-| [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 275 |
-| [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 258 |
+| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 159 |
+| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 27 |
+| [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 13 |
+| [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
+| [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
 | [`synergies.js`](#jssynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
 | [`cartesBrutes.js`](#jscartesbrutesjs) | La base livrée avec l'atelier | 0 | 141 |
 | [`analyse.js`](#jsanalysejs) | Lire une carte : coût, capacités, déclencheurs, effets | 9 | 190 |
@@ -37,7 +45,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`grapheForgeTables.js`](#jsgrapheforgetablesjs) | Le vocabulaire de Forge dans celui du graphe | 11 | 252 |
 | [`grapheForgeMotsCles.js`](#jsgrapheforgemotsclesjs) | Les mots-clés, statiques et remplacements de Forge dans le graphe | 4 | 133 |
 | [`grapheForge.js`](#jsgrapheforgejs) | Lire le graphe d'une carte dans son script de Forge | 13 | 294 |
-| [`archetypesLibelles.js`](#jsarchetypeslibellesjs) | Le nom français des thèmes EDHREC | 0 | 83 |
+| [`archetypesLibelles.js`](#jsarchetypeslibellesjs) | Le nom français des thèmes EDHREC | 0 | 18 |
 | [`categories.js`](#jscategoriesjs) | Les rôles d'une carte | 2 | 131 |
 | [`mana.js`](#jsmanajs) | Ce qu'une carte demande en mana, et ce qu'elle en produit | 11 | 209 |
 | [`impressions.js`](#jsimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 7 | 74 |
@@ -46,7 +54,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 212 |
 | [`collectionDates.js`](#jscollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 153 |
 | [`decks.js`](#jsdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 200 |
-| [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 173 |
+| [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 174 |
 | [`rarete.js`](#jsraretejs) | La rareté d'une carte, et son filtre | 5 | 46 |
 | [`filtres.js`](#jsfiltresjs) | Les critères de la fenêtre « Filtres » | 14 | 163 |
 | [`restrictions.js`](#jsrestrictionsjs) | La restriction d'un deck | 12 | 128 |
@@ -279,14 +287,14 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`catalogue.js`](#jscataloguejs) | Tenir le catalogue à jour | 10 | 229 |
 | [`candidats.js`](#jscandidatsjs) | Des enregistrements de l'archive aux cartes candidates | 14 | 249 |
 | [`inconnues.js`](#jsinconnuesjs) | Les cartes importées sans fiche, complétées par l'archive | 3 | 77 |
-| [`graphe.js`](#jsgraphejs) | Visualisation circulaire interactive des capacités | 4 | 169 |
+| [`graphe.js`](#jsgraphejs) | Visualisation circulaire interactive des capacités | 4 | 168 |
 | [`stats.js`](#jsstatsjs) | Statistiques, répartitions & courbes de mana | 5 | 113 |
 | [`notation.js`](#jsnotationjs) | La note d'une carte candidate | 5 | 239 |
 | [`vivier.js`](#jsvivierjs) | Le vivier des candidates, et son empreinte | 9 | 207 |
 | [`sugOrdre.js`](#jssugordrejs) | L'ordre gelé des propositions | 6 | 80 |
 | [`sugAttente.js`](#jssugattentejs) | Un ajout au deck ne renote pas sans qu'on le demande | 6 | 75 |
 | [`sugCommandants.js`](#jssugcommandantsjs) | Les commandants du deck, en tête de l'onglet EDHREC | 4 | 138 |
-| [`sugListes.js`](#jssuglistesjs) | Le fond commun des trois listes de propositions | 11 | 142 |
+| [`sugListes.js`](#jssuglistesjs) | Le fond commun des trois listes de propositions | 11 | 141 |
 | [`sugGraphe.js`](#jssuggraphejs) | La section du graphe : ce qui se branche sur les nœuds | 1 | 40 |
 | [`sugEdhrec.js`](#jssugedhrecjs) | La section EDHREC : ce que les decks recensés recommandent | 1 | 52 |
 | [`sugCatalogue.js`](#jssugcataloguejs) | La section du catalogue : tout le classement | 1 | 33 |
@@ -305,17 +313,17 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`anaTirages.js`](#jsanatiragesjs) | Ce que le hasard réserve au deck : mains, pioches, mana | 16 | 244 |
 | [`anaCombos.js`](#jsanacombosjs) | Les combos infinis à deux cartes les plus connus | 1 | 92 |
 | [`anaPalier.js`](#jsanapalierjs) | Le palier du Commander qu'un deck peut revendiquer | 7 | 129 |
-| [`anaFamilles.js`](#jsanafamillesjs) | Ce que le deck fait : familles, mots-clés, interaction, terrains | 7 | 138 |
+| [`anaFamilles.js`](#jsanafamillesjs) | Ce que le deck fait : familles, mots-clés, interaction, terrains | 7 | 130 |
 | [`anaSynergie.js`](#jsanasynergiejs) | À quel point les cartes du deck se parlent | 5 | 111 |
-| [`anaGraphiques.js`](#jsanagraphiquesjs) | Les pièces dont l'onglet Analyse est fait | 9 | 97 |
+| [`anaGraphiques.js`](#jsanagraphiquesjs) | Les pièces dont l'onglet Analyse est fait | 9 | 99 |
 | [`anaVueDeck.js`](#jsanavuedeckjs) | La synthèse, la courbe et les types, le prix | 3 | 106 |
-| [`anaVuePalier.js`](#jsanavuepalierjs) | Le bloc du palier : l'échelle, les critères, les combos | 3 | 59 |
-| [`anaVueMana.js`](#jsanavuemanajs) | Couleurs, mains de départ, mise en place | 5 | 143 |
-| [`anaVueFamilles.js`](#jsanavuefamillesjs) | Les blocs des familles de capacités et des rôles | 4 | 61 |
-| [`anaVueSynergie.js`](#jsanavuesynergiejs) | Le bloc de la synergie | 3 | 66 |
+| [`anaVuePalier.js`](#jsanavuepalierjs) | Le bloc du palier : l'échelle, les critères, les combos | 4 | 64 |
+| [`anaVueMana.js`](#jsanavuemanajs) | Couleurs, mains de départ, mise en place | 5 | 139 |
+| [`anaVueFamilles.js`](#jsanavuefamillesjs) | Les blocs des familles de capacités et des rôles | 4 | 59 |
+| [`anaVueSynergie.js`](#jsanavuesynergiejs) | Le bloc de la synergie | 3 | 63 |
 | [`anaMain.js`](#jsanamainjs) | La main d'essai | 5 | 59 |
-| [`anaSection.js`](#jsanasectionjs) | L'onglet Analyse | 6 | 105 |
-| [`deckInconnues.js`](#jsdeckinconnuesjs) | Les cartes du deck que l'atelier ne connaît que de nom | 5 | 88 |
+| [`anaSection.js`](#jsanasectionjs) | L'onglet Analyse | 6 | 101 |
+| [`deckInconnues.js`](#jsdeckinconnuesjs) | Les cartes du deck que l'atelier ne connaît que de nom | 5 | 87 |
 | [`ficheVisuel.js`](#jsfichevisueljs) | Le visuel de la fiche, et ses éditions | 5 | 116 |
 | [`fiche.js`](#jsfichejs) | La fiche détaillée d'une carte | 2 | 183 |
 | [`ficheParcours.js`](#jsficheparcoursjs) | Ouvrir une fiche, et feuilleter la liste d'où elle vient | 4 | 110 |
@@ -325,7 +333,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`simStats.js`](#jssimstatsjs) | Ce qu'on retient d'une partie, et d'un lot | 5 | 98 |
 | [`simStockage.js`](#jssimstockagejs) | Les résultats des lots, gardés et comparés | 9 | 67 |
 | [`simulation.js`](#jssimulationjs) | Un lot de parties, par tranches | 11 | 145 |
-| [`simSection.js`](#jssimsectionjs) | La section « Simulation » | 6 | 110 |
+| [`simSection.js`](#jssimsectionjs) | La section « Simulation » | 6 | 108 |
 | [`simCollection.js`](#jssimcollectionjs) | Ce que le moteur comprend de la collection | 8 | 130 |
 | [`forgeDepot.js`](#jsforgedepotjs) | Les scripts de cartes de Forge, téléchargés et gardés | 15 | 215 |
 | [`forgeVue.js`](#jsforgevuejs) | Les cartes Forge sous les yeux | 11 | 171 |
@@ -341,7 +349,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tuiles.js`](#jstuilesjs) | Les rendus d'une carte dans une liste | 13 | 259 |
 | [`ancre.js`](#jsancrejs) | L'ancre de défilement | 3 | 57 |
 | [`differe.js`](#jsdifferejs) | Les propositions ne se notent que sous les yeux | 4 | 74 |
-| [`recalcul.js`](#jsrecalculjs) | Les recalculs annoncés | 8 | 202 |
+| [`recalcul.js`](#jsrecalculjs) | Les recalculs annoncés | 8 | 200 |
 | [`entete.js`](#jsentetejs) | L'en-tête et la barre des onglets | 8 | 259 |
 | [`rendu.js`](#jsrendujs) | Le rendu d'ensemble | 2 | 39 |
 | [`fenFormat.js`](#jsfenformatjs) | Fenêtre « Format » | 5 | 63 |
@@ -440,7 +448,15 @@ L'atelier en français ou en anglais. *13 fonctions, 123 lignes, 5.5 Ko.*
 
 ## js/versions/fr/analyses.js
 
-Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 117 lignes, 4.6 Ko.*
+Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 15 Ko.*
+
+## js/versions/fr/analyses2.js
+
+Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 16 Ko.*
+
+## js/versions/fr/analyses3.js
+
+Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 111 lignes, 6.2 Ko.*
 
 ## js/versions/fr/atelier.js
 
@@ -452,7 +468,7 @@ Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collec
 
 ## js/versions/fr/atelier3.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 122 lignes, 11 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 167 lignes, 14 Ko.*
 
 ## js/versions/fr/commun.js
 
@@ -468,11 +484,27 @@ Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, e
 
 ## js/versions/fr/fenetres3.js
 
-Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 145 lignes, 9.5 Ko.*
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 159 lignes, 10 Ko.*
+
+## js/versions/fr/magic.js
+
+Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 27 lignes, 0.9 Ko.*
+
+## js/versions/fr/table.js
+
+Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 13 lignes, 0.5 Ko.*
 
 ## js/versions/en/analyses.js
 
-Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 117 lignes, 4.4 Ko.*
+Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 14 Ko.*
+
+## js/versions/en/analyses2.js
+
+Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 15 Ko.*
+
+## js/versions/en/analyses3.js
+
+Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 111 lignes, 5.8 Ko.*
 
 ## js/versions/en/atelier.js
 
@@ -484,7 +516,7 @@ Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collecti
 
 ## js/versions/en/atelier3.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 122 lignes, 10 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 167 lignes, 13 Ko.*
 
 ## js/versions/en/commun.js
 
@@ -500,11 +532,19 @@ Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, exp
 
 ## js/versions/en/fenetres3.js
 
-Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 145 lignes, 8.7 Ko.*
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 159 lignes, 9.5 Ko.*
+
+## js/versions/en/magic.js
+
+Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 27 lignes, 0.8 Ko.*
+
+## js/versions/en/table.js
+
+Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 13 lignes, 0.5 Ko.*
 
 ## js/reglesEffets.js
 
-Le vocabulaire du graphe : nœuds, effets, déclencheurs. *0 fonctions, 275 lignes, 14 Ko.*
+Le vocabulaire du graphe : nœuds, effets, déclencheurs. *0 fonctions, 276 lignes, 13 Ko.*
 
 | Donnée | Rôle |
 |---|---|
@@ -517,7 +557,7 @@ Le vocabulaire du graphe : nœuds, effets, déclencheurs. *0 fonctions, 275 lign
 
 ## js/effets.js
 
-Qualifier un déclencheur, un effet, et les accorder. *11 fonctions, 258 lignes, 16 Ko.*
+Qualifier un déclencheur, un effet, et les accorder. *11 fonctions, 264 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -680,7 +720,7 @@ Lire le graphe d'une carte dans son script de Forge. *13 fonctions, 294 lignes, 
 
 ## js/archetypesLibelles.js
 
-Le nom français des thèmes EDHREC. *0 fonctions, 83 lignes, 6.7 Ko.*
+Le nom français des thèmes EDHREC. *0 fonctions, 18 lignes, 1.9 Ko.*
 
 | Donnée | Rôle |
 |---|---|
@@ -863,7 +903,7 @@ Les decks, et celui sur lequel on travaille. *12 fonctions, 200 lignes, 8.5 Ko.*
 
 ## js/archetypesSets.js
 
-Deux vocabulaires venus du dehors. *12 fonctions, 173 lignes, 7.7 Ko.*
+Deux vocabulaires venus du dehors. *12 fonctions, 174 lignes, 7.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -883,7 +923,7 @@ Deux vocabulaires venus du dehors. *12 fonctions, 173 lignes, 7.7 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `FILTRES_VIDE` | — |
-| `FILTRES_BORNES` | Bornes numériques : [clé min, clé max, champ de la carte, libellé]. |
+| `FILTRES_BORNES` | Bornes numériques : [clé min, clé max, champ de la carte]. |
 | `ARCH_BASE` | — |
 | `SETS_BASE` | — |
 
@@ -3768,7 +3808,7 @@ La file d'attente vers Scryfall. *7 fonctions, 182 lignes, 7.6 Ko.*
 
 ## js/recherches.js
 
-Les recherches nommées chez Scryfall. *10 fonctions, 210 lignes, 8.8 Ko.*
+Les recherches nommées chez Scryfall. *10 fonctions, 210 lignes, 8.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3825,7 +3865,7 @@ La sauvegarde locale. *9 fonctions, 304 lignes, 13 Ko.*
 
 ## js/fenSauvegarde.js
 
-Les sections « Sauvegarde » et « Catalogue » des paramètres. *6 fonctions, 200 lignes, 10 Ko.*
+Les sections « Sauvegarde » et « Catalogue » des paramètres. *6 fonctions, 200 lignes, 9.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4110,7 +4150,7 @@ Lire l'archive Scryfall. *11 fonctions, 228 lignes, 10 Ko.*
 
 ## js/catalogue.js
 
-Tenir le catalogue à jour. *10 fonctions, 229 lignes, 9.8 Ko.*
+Tenir le catalogue à jour. *10 fonctions, 229 lignes, 9.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4162,7 +4202,7 @@ Les cartes importées sans fiche, complétées par l'archive. *3 fonctions, 77 l
 
 ## js/graphe.js
 
-Visualisation circulaire interactive des capacités. *4 fonctions, 169 lignes, 9.4 Ko.*
+Visualisation circulaire interactive des capacités. *4 fonctions, 168 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4217,7 +4257,7 @@ Le vivier des candidates, et son empreinte. *9 fonctions, 207 lignes, 9 Ko.*
 
 ## js/sugOrdre.js
 
-L'ordre gelé des propositions. *6 fonctions, 80 lignes, 3.7 Ko.*
+L'ordre gelé des propositions. *6 fonctions, 80 lignes, 3.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4234,7 +4274,7 @@ L'ordre gelé des propositions. *6 fonctions, 80 lignes, 3.7 Ko.*
 
 ## js/sugAttente.js
 
-Un ajout au deck ne renote pas sans qu'on le demande. *6 fonctions, 75 lignes, 3.5 Ko.*
+Un ajout au deck ne renote pas sans qu'on le demande. *6 fonctions, 75 lignes, 3.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4263,7 +4303,7 @@ Les commandants du deck, en tête de l'onglet EDHREC. *4 fonctions, 138 lignes, 
 
 ## js/sugListes.js
 
-Le fond commun des trois listes de propositions. *11 fonctions, 142 lignes, 6.8 Ko.*
+Le fond commun des trois listes de propositions. *11 fonctions, 141 lignes, 6.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4458,7 +4498,7 @@ La réserve et l'étude. *9 fonctions, 115 lignes, 4.8 Ko.*
 
 ## js/deck.js
 
-Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 115 lignes, 4.5 Ko.*
+Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 115 lignes, 4.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4545,7 +4585,7 @@ Ce que le hasard réserve au deck : mains, pioches, mana. *16 fonctions, 244 lig
 
 ## js/anaCombos.js
 
-Les combos infinis à deux cartes les plus connus. *1 fonctions, 92 lignes, 5.6 Ko.*
+Les combos infinis à deux cartes les plus connus. *1 fonctions, 92 lignes, 4.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4557,7 +4597,7 @@ Les combos infinis à deux cartes les plus connus. *1 fonctions, 92 lignes, 5.6 
 
 ## js/anaPalier.js
 
-Le palier du Commander qu'un deck peut revendiquer. *7 fonctions, 129 lignes, 7.9 Ko.*
+Le palier du Commander qu'un deck peut revendiquer. *7 fonctions, 129 lignes, 7.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4571,12 +4611,12 @@ Le palier du Commander qu'un deck peut revendiquer. *7 fonctions, 129 lignes, 7.
 
 | Donnée | Rôle |
 |---|---|
-| `PALIERS` | — |
+| `PALIERS` | Le nom anglais est celui que Wizards publie : on le garde à côté du nom français, puisque c'est sous lui que les tables en parlent. |
 | `DESTRUCTION_TERRAINS_NOMS` | Les cartes qui détruisent, renvoient ou gèlent les terrains de toute la table, ou changent le mana qu'ils produisent. |
 
 ## js/anaFamilles.js
 
-Ce que le deck fait : familles, mots-clés, interaction, terrains. *7 fonctions, 138 lignes, 6.5 Ko.*
+Ce que le deck fait : familles, mots-clés, interaction, terrains. *7 fonctions, 130 lignes, 6.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4595,7 +4635,7 @@ Ce que le deck fait : familles, mots-clés, interaction, terrains. *7 fonctions,
 
 ## js/anaSynergie.js
 
-À quel point les cartes du deck se parlent. *5 fonctions, 111 lignes, 5.3 Ko.*
+À quel point les cartes du deck se parlent. *5 fonctions, 111 lignes, 5.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4607,7 +4647,7 @@ Ce que le deck fait : familles, mots-clés, interaction, terrains. *7 fonctions,
 
 ## js/anaGraphiques.js
 
-Les pièces dont l'onglet Analyse est fait. *9 fonctions, 97 lignes, 4.5 Ko.*
+Les pièces dont l'onglet Analyse est fait. *9 fonctions, 99 lignes, 4.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4623,7 +4663,7 @@ Les pièces dont l'onglet Analyse est fait. *9 fonctions, 97 lignes, 4.5 Ko.*
 
 ## js/anaVueDeck.js
 
-La synthèse, la courbe et les types, le prix. *3 fonctions, 106 lignes, 6.6 Ko.*
+La synthèse, la courbe et les types, le prix. *3 fonctions, 106 lignes, 6.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4637,17 +4677,18 @@ La synthèse, la courbe et les types, le prix. *3 fonctions, 106 lignes, 6.6 Ko.
 
 ## js/anaVuePalier.js
 
-Le bloc du palier : l'échelle, les critères, les combos. *3 fonctions, 59 lignes, 3.9 Ko.*
+Le bloc du palier : l'échelle, les critères, les combos. *4 fonctions, 64 lignes, 3.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `anaEchellePaliers(P)` | — |
+| `anaNomAnglais(i, autour)` | Le nom que Wizards publie, sous le nom français ; en anglais, il le répète. |
 | `anaLignePlancher(c)` | — |
 | `anaPalierVue(P)` | — |
 
 ## js/anaVueMana.js
 
-Couleurs, mains de départ, mise en place. *5 fonctions, 143 lignes, 9.7 Ko.*
+Couleurs, mains de départ, mise en place. *5 fonctions, 139 lignes, 9.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4663,7 +4704,7 @@ Couleurs, mains de départ, mise en place. *5 fonctions, 143 lignes, 9.7 Ko.*
 
 ## js/anaVueFamilles.js
 
-Les blocs des familles de capacités et des rôles. *4 fonctions, 61 lignes, 3.9 Ko.*
+Les blocs des familles de capacités et des rôles. *4 fonctions, 59 lignes, 3.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4674,7 +4715,7 @@ Les blocs des familles de capacités et des rôles. *4 fonctions, 61 lignes, 3.9
 
 ## js/anaVueSynergie.js
 
-Le bloc de la synergie. *3 fonctions, 66 lignes, 5 Ko.*
+Le bloc de la synergie. *3 fonctions, 63 lignes, 4.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4684,7 +4725,7 @@ Le bloc de la synergie. *3 fonctions, 66 lignes, 5 Ko.*
 
 ## js/anaMain.js
 
-La main d'essai. *5 fonctions, 59 lignes, 2.9 Ko.*
+La main d'essai. *5 fonctions, 59 lignes, 3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4700,7 +4741,7 @@ La main d'essai. *5 fonctions, 59 lignes, 2.9 Ko.*
 
 ## js/anaSection.js
 
-L'onglet Analyse. *6 fonctions, 105 lignes, 5.8 Ko.*
+L'onglet Analyse. *6 fonctions, 101 lignes, 4.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4718,7 +4759,7 @@ L'onglet Analyse. *6 fonctions, 105 lignes, 5.8 Ko.*
 
 ## js/deckInconnues.js
 
-Les cartes du deck que l'atelier ne connaît que de nom. *5 fonctions, 88 lignes, 4.3 Ko.*
+Les cartes du deck que l'atelier ne connaît que de nom. *5 fonctions, 87 lignes, 4.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4863,7 +4904,7 @@ Les résultats des lots, gardés et comparés. *9 fonctions, 67 lignes, 2.8 Ko.*
 
 ## js/simulation.js
 
-Un lot de parties, par tranches. *11 fonctions, 145 lignes, 6.6 Ko.*
+Un lot de parties, par tranches. *11 fonctions, 145 lignes, 6.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4886,14 +4927,14 @@ Un lot de parties, par tranches. *11 fonctions, 145 lignes, 6.6 Ko.*
 
 ## js/simSection.js
 
-La section « Simulation ». *6 fonctions, 110 lignes, 7.8 Ko.*
+La section « Simulation ». *6 fonctions, 108 lignes, 7.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `couvertureTable(cfg)` | La couverture des decks de la table, recalculée seulement quand un deck, un autre deck de la table, un comportement ou les sources de cartes ont changé. |
 | `optionsHTML(paires, choisi)` | — |
 | `tableHTML(cfg)` | La table : les réglages d'un lot. |
-| `badgeCouverture(t, titre)` | Le badge d'un taux de couverture. |
+| `badgeCouverture(taux, titre)` | Le badge d'un taux de couverture. |
 | `couvertureHTML(cfg)` | Ce que le moteur comprend des decks de la table. |
 | `renderK()` | — |
 
@@ -4904,7 +4945,7 @@ La section « Simulation ». *6 fonctions, 110 lignes, 7.8 Ko.*
 
 ## js/simCollection.js
 
-Ce que le moteur comprend de la collection. *8 fonctions, 130 lignes, 6.9 Ko.*
+Ce que le moteur comprend de la collection. *8 fonctions, 130 lignes, 6.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4977,7 +5018,7 @@ Les cartes Forge sous les yeux. *11 fonctions, 171 lignes, 8.2 Ko.*
 
 ## js/lectureGraphe.js
 
-Quelle lecture pour le graphe : le script ou le texte. *8 fonctions, 115 lignes, 5.2 Ko.*
+Quelle lecture pour le graphe : le script ou le texte. *8 fonctions, 115 lignes, 5.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4996,7 +5037,7 @@ Quelle lecture pour le graphe : le script ou le texte. *8 fonctions, 115 lignes,
 
 ## js/simResultats.js
 
-Les résultats d'un lot, l'historique, le classement. *8 fonctions, 111 lignes, 7.8 Ko.*
+Les résultats d'un lot, l'historique, le classement. *8 fonctions, 111 lignes, 7.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5052,7 +5093,7 @@ La fenêtre modale, une à la fois. *2 fonctions, 42 lignes, 2.1 Ko.*
 
 ## js/brouillon.js
 
-Le brouillon des fenêtres à « Appliquer ». *13 fonctions, 153 lignes, 6.9 Ko.*
+Le brouillon des fenêtres à « Appliquer ». *13 fonctions, 153 lignes, 6.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5175,7 +5216,7 @@ Les propositions ne se notent que sous les yeux. *4 fonctions, 74 lignes, 3.4 Ko
 
 ## js/recalcul.js
 
-Les recalculs annoncés. *8 fonctions, 202 lignes, 8.8 Ko.*
+Les recalculs annoncés. *8 fonctions, 200 lignes, 8.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|

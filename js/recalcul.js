@@ -43,9 +43,7 @@ let barreEmpruntee = false;     // la barre est-elle glissée dans le pied d'une
 function corpsBoiteRecalcul(raison) {
   return `<div id="boiteRecalcul">
     <p class="small" style="margin:0 0 6px">${esc(raison)}</p>
-    <div class="small muted">Les cartes candidates sont rebâties, puis notées une à une. Le travail avance par
-      tranches : la fenêtre reste vivante, et cette boîte se referme d'elle-même une fois l'atelier à jour.
-      « Masquer » la referme sans rien interrompre.</div>
+    <div class="small muted">${t('recalc.aide')}</div>
     ${zoneProgression()}
   </div>`;
 }
@@ -64,8 +62,8 @@ function annonceRecalcul(raison) {
     return;
   }
   boiteRecalcul = true;
-  openDialog('Recalcul en cours', corpsBoiteRecalcul(raison),
-    '<button type="button" class="btn" data-act="closeDialog">Masquer</button>');
+  openDialog(t('recalc.titre'), corpsBoiteRecalcul(raison),
+    `<button type="button" class="btn" data-act="closeDialog">${t('recalc.masquer')}</button>`);
 }
 
 /* Ne referme que notre boîte : l'utilisateur a pu la masquer et ouvrir autre
@@ -168,17 +166,17 @@ async function recalculerAvecProgression(raison, opts) {
     ? (txt, fait, total) => progresSection(txt, fait, total)
     : (txt, fait, total) => majProgression(txt, fait, total);
   const differe = fond ? null : setTimeout(() => {
-    annonceRecalcul(raison || 'L\'atelier se met à jour.');
-    majProgression('Préparation des cartes', 0, 0);
+    annonceRecalcul(raison || t('recalc.maj'));
+    majProgression(t('recalc.preparation'), 0, 0);
   }, DELAI_BOITE);
   if (fond) progresSection('recalcul', 0, 0);
   try {
     await pause();
     if (typeof prechauffeCandidats === 'function')
-      await prechauffeCandidats((fait, total) => avance('Préparation des cartes', fait, total));
+      await prechauffeCandidats((fait, total) => avance(t('recalc.preparation'), fait, total));
     if (typeof prepareSuggestions === 'function')
-      await prepareSuggestions((fait, total) => avance('Notation des candidates', fait, total));
-    avance('Affichage', 1, 1);
+      await prepareSuggestions((fait, total) => avance(t('recalc.notation'), fait, total));
+    avance(t('recalc.affichage'), 1, 1);
     await pause();
     /* Le gel a été posé à l'entrée : la liste garde l'ordre qu'elle avait et
        se rafraîchit en place, comme après un ajout. Il faut seulement le

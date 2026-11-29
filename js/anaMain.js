@@ -41,7 +41,7 @@ function anaVignetteMain(c) {
 function anaMainVue() {
   if (MAIN_ESSAI.cle !== deckSignature()) nouvelleMainEssai();
   const main = MAIN_ESSAI.ordre.slice(0, MAIN_ESSAI.vues);
-  if (!main.length) return '<div class="empty">La bibliothèque est vide.</div>';
+  if (!main.length) return `<div class="empty">${t('anaMain.vide')}</div>`;
   const terrains = main.filter(c => c.isLand).length;
   const sorts = main.filter(c => !c.isLand);
   const accel = sorts.filter(c => c.cats.has('ramp')).length;
@@ -49,10 +49,10 @@ function anaMainVue() {
   const bornes = fmt().commander ? [2, 5] : [2, 4];
   const ok = terrains >= bornes[0] && terrains <= bornes[1];
   return `<div class="row ana-main-barre">
-      <button type="button" class="btn sm" data-act="anaMain">Nouvelle main</button>
-      <button type="button" class="btn sm" data-act="anaPioche"${MAIN_ESSAI.vues >= MAIN_ESSAI.ordre.length ? ' disabled' : ''}>Piocher</button>
-      <span class="small">${tour > 0 ? `${tour} pioche(s) · ` : ''}<b>${terrains}</b> terrain(s), <b>${sorts.length}</b> sort(s)${accel ? `, dont ${accel} accélérateur(s)` : ''}</span>
-      ${tour === 0 ? `<span class="ana-badge" style="--ana-verdict:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? 'gardable' : 'à mulliganer'}</span>` : ''}
+      <button type="button" class="btn sm" data-act="anaMain">${t('anaMain.nouvelle')}</button>
+      <button type="button" class="btn sm" data-act="anaPioche"${MAIN_ESSAI.vues >= MAIN_ESSAI.ordre.length ? ' disabled' : ''}>${t('anaMain.piocher')}</button>
+      <span class="small">${tour > 0 ? t('anaMain.pioches', {n: tour}) + ' · ' : ''}${t('anaMain.compte', {terrains, sorts: sorts.length})}${accel ? t('anaMain.dont', {n: accel}) : ''}</span>
+      ${tour === 0 ? `<span class="ana-badge" style="--ana-verdict:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? t('anaMain.gardable') : t('anaMana.aMulliganer')}</span>` : ''}
     </div>
     <div class="ana-main">${main.map(anaVignetteMain).join('')}</div>`;
 }

@@ -23,7 +23,7 @@ function refCarte(nom) {
 function fmt() {
   if (S.format === 'perso') {
     return {
-      label: 'Personnalisé',
+      label: t('formats.perso'),
       size: S.custom.deckSize,
       maxCopies: S.custom.maxCopies,
       commander: S.custom.commander,

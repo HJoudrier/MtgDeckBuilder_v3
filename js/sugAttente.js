@@ -68,7 +68,7 @@ function renoteSuggestions() {
 function bandeauAttente() {
   if (!suggestionsEnAttente() || SUG_MEMO.sig === signatureSuggestions()) return '';
   return `<div class="bandeau-attente small" role="status" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-    Le deck a changé : les scores et les recommandations datent d'avant. Les mettre à jour ?
-    <button class="btn sm" data-act="majScores" title="Renoter les cartes d'après le deck actuel">Mettre à jour</button>
+    ${t('sugAtt.change')}
+    <button class="btn sm" data-act="majScores" title="${t('sugAtt.majAide')}">${t('sugAtt.maj')}</button>
   </div>`;
 }

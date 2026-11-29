@@ -119,7 +119,7 @@ function brancherSauvegarde() {
       try { localStorage.removeItem(STORE_OFF); } catch(e) {}
       saveState = 'ok';
       save();
-      toast('Sauvegarde réactivée : vos données sont enregistrées sur cet appareil.');
+      toast(t('sauv.reactivee'));
     } else {
       try { localStorage.removeItem(STORE_KEY); localStorage.setItem(STORE_OFF, '1'); } catch(e) {}
       idbVider();
@@ -149,7 +149,7 @@ function brancherCatalogue() {
       rafraichirFenetreSauvegarde();
     } catch(err) {
       fermerBoiteCatalogue();
-      if (err.abandon) { toast('Lecture de l\'archive interrompue.'); return; }
+      if (err.abandon) { toast(t('sauv.interrompue')); return; }
       CAT.etat = 'erreur';
       CAT.detail = t('sauv.lectureImpossible', {raison: err.message || t('sauv.formatInattendu')});
       renderSuggestions();
@@ -163,7 +163,7 @@ function brancherCatalogue() {
     S.catalogueActif = ev.target.checked;
     scheduleSave();
     if (S.catalogueActif) {
-      toast('Archivage activé : le catalogue se charge en tâche de fond.');
+      toast(t('sauv.archivage'));
       chargerCatalogueComplet();
     } else {
       toast(t('sauv.archivageDesactive'));

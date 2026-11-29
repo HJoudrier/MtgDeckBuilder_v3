@@ -148,7 +148,7 @@ async function dbxPoste(url, corps) {
     });
   } catch(err) { throw dbxErreurReseau(err); }
   const j = await dbxJson(r);
-  if (!r.ok) throw dbxErreur(r, j, 'jeton');
+  if (!r.ok) throw dbxErreur(r, j, t('dbx.ou.jeton'));
   return j;
 }
 
@@ -204,7 +204,7 @@ async function dbxAppel(url, entetes, corps) {
 async function dbxLire(chemin) {
   const r = await dbxAppel(`${DBX_CONTENU}/files/download`, {'Dropbox-API-Arg': dbxArg({path: chemin})});
   if (!r.ok) {
-    const e = dbxErreur(r, await dbxJson(r), 'lecture du fichier');
+    const e = dbxErreur(r, await dbxJson(r), t('dbx.ou.lecture'));
     if (e.absent) return null;
     throw e;
   }
@@ -234,7 +234,7 @@ async function dbxEcrire(chemin, octets, rev) {
 async function dbxCompte() {
   const r = await dbxAppel(`${DBX_API}/users/get_current_account`, {'Content-Type': 'application/json'}, 'null');
   const j = await dbxJson(r);
-  if (!r.ok) throw dbxErreur(r, j, 'compte');
+  if (!r.ok) throw dbxErreur(r, j, t('dbx.ou.compte'));
   return (j.name && j.name.display_name) || j.email || '';
 }
 
@@ -250,7 +250,7 @@ async function dbxVersions(chemin) {
     JSON.stringify({path: chemin, mode: 'path', limit: 100}));
   const j = await dbxJson(r);
   if (!r.ok) {
-    const e = dbxErreur(r, j, 'historique des versions');
+    const e = dbxErreur(r, j, t('dbx.ou.historique'));
     if (e.absent) return [];
     throw e;
   }

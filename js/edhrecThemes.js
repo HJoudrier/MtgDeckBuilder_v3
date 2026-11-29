@@ -76,12 +76,12 @@ async function chargerListeArchetypesEdhrec() {
       if (!r.ok) { ARCH_BASE.essais.push(`index ${candidat} → HTTP ${r.status}`); continue; }
       const themes = themesPageEdhrec(await r.json())
         .filter(t => t.slug && !/^(commanders?|cards?|decks?|articles?)$/i.test(t.slug));
-      ARCH_BASE.essais.push(`index ${candidat} → ${themes.length} thème(s)`);
+      ARCH_BASE.essais.push(`index ${candidat} → ${t('edhTh.themes', {n: themes.length})}`);
       if (themes.length >= 5) {
         return themes.sort((a, b) => (b.n || 0) - (a.n || 0) || a.label.localeCompare(b.label));
       }
     } catch(err) {
-      ARCH_BASE.essais.push(`index ${candidat} → ${err.message || 'échec réseau'}`);
+      ARCH_BASE.essais.push(`index ${candidat} → ${err.message || t('commun.echecReseau')}`);
     }
     await pauseEdhrec();
   }
@@ -108,7 +108,7 @@ async function chargerThemeEdhrec(slug) {
     ARCH_BASE.maj = Date.now();
     sauverArchetypesEdhrec();
   } catch(err) {
-    ARCH_BASE.themes[slug] = {n:0, erreur:err.message || 'échec'};
+    ARCH_BASE.themes[slug] = {n:0, erreur:err.message || t('commun.echec')};
   } finally {
     ARCH_BASE.enCours.delete(slug);
     if (typeof majFenetreFiltres === 'function') majFenetreFiltres();

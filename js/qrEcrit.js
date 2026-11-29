@@ -84,7 +84,7 @@ function qrPenalite(m) {
 function qrEcrit(texte, niveau = 'M') {
   let v = 1, bits;
   for (; v <= 10; v++) { bits = qrBitsDonnees(texte, v); if (bits.length <= qrCapacite(v, niveau) * 8) break; }
-  if (v > 10) throw new Error('texte trop long pour un QR de version 10');
+  if (v > 10) throw new Error(t('qr.tropLong'));
   const mots = qrMots(bits, v, niveau);
   const g = qrGrille(v), ordre = qrOrdre(g);
   ordre.forEach(([x, y], i) => { const k = i >> 3; g.m[y][x] = k < mots.length && ((mots[k] >>> (7 - (i & 7))) & 1) === 1; });

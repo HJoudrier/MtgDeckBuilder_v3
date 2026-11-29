@@ -124,6 +124,7 @@ Object.assign(VERSION_EN, {
   'comp.tilde': "“~” stands for the card itself; an activated ability is written “cost: effect”, for example “{T}: Add {G}.”.",
   'comp.lecture': "Reading:",
   'couv.complete': "complete",
+  'couv.injouable': "unplayable",
   'couv.partielle': "partial",
   'couv.vide': "empty",
   'couv.inconnue': "unknown",
@@ -263,5 +264,4 @@ Object.assign(VERSION_EN, {
   'filtre.puceSets': {un: "Set: {liste}", plusieurs: "Sets: {liste}"},
   'filtre.puceTexte': "Text “{v}”",
   'filtre.puceArch': {un: "Archetype: {liste}", plusieurs: "Archetypes: {liste}"},
-  'filtre.puceRoles': {un: "Role: {liste}", plusieurs: "Roles: {liste}"},
 });

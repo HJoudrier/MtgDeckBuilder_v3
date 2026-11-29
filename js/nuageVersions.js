@@ -91,7 +91,7 @@ async function nuageVersionVoir(rev) {
   majFenetreVersions();
   try {
     const d = await dbxLire('rev:' + rev);
-    if (!d) throw new Error("cette version n'existe plus chez Dropbox");
+    if (!d) throw new Error(t('vers.disparue'));
     NUAGE_VERS.apercu = {rev, date: v.date, paquet: d.paquet, octets: d.octets};
     NUAGE_VERS.etat = 'ok';
     NUAGE_VERS.msg = '';

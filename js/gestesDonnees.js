@@ -43,7 +43,7 @@ function gestesDonnees(act, b) {
       saveError = '';
       closeDialog();
       renderAll();
-      toast('Données locales effacées.');
+      toast(t('gdon.effacees'));
     };
     return true;
   }

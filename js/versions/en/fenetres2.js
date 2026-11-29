@@ -3,6 +3,7 @@
    ===================================================================== */
 
 Object.assign(VERSION_EN, {
+  'filtre.puceRoles': {un: "Role: {liste}", plusieurs: "Roles: {liste}"},
   'filtre.puceRarete': "Rarity: {liste}",
   'filtre.puceArtiste': "Artist “{v}”",
   'filtre.borne.force': "Power",
@@ -263,5 +264,4 @@ Object.assign(VERSION_EN, {
   'vers.restaurer': "Restore this version",
   'vers.retourParametres': "Back to the settings",
   'vers.actualiser': "Refresh",
-  'vers.titre': "Synced versions",
 });

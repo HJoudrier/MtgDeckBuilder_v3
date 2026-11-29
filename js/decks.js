@@ -133,7 +133,7 @@ function activerDeck(cle) {
   if (typeof degeleSuggestions === 'function') degeleSuggestions();
   invaliderCandidats();
   invaliderAchats();
-  recalculerAvecProgression(`Vous travaillez maintenant sur « ${S.decks[cle].nom} » : les cartes retenues et les suggestions sont recalculées.`);
+  recalculerAvecProgression(t('decks.travail', {nom: S.decks[cle].nom}));
   renderAll();
   return true;
 }

@@ -114,8 +114,7 @@ function listesSug(section, groupes, mode, titre, couleur) {
 /* Le renvoi au catalogue : les deux listes courtes ne montrent qu'un extrait
    du classement, et le dire évite de les croire exhaustives. */
 function renvoiCatalogue(quoi) {
-  return `<div class="small muted" style="margin-top:8px">${quoi} Le classement complet, groupé et paginé, est dans
-    <button type="button" class="btn sm" data-onglet="catalogue">l'onglet Catalogue</button>.</div>`;
+  return `<div class="small muted" style="margin-top:8px">${quoi} ${t('sl.renvoi', {bouton: `<button type="button" class="btn sm" data-onglet="catalogue">${t('sl.ongletCatalogue')}</button>`})}</div>`;
 }
 
 /* Les visuels des vignettes qu'une section affiche. Chacune demande les

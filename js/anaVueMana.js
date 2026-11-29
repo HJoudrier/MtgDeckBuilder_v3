@@ -56,87 +56,83 @@ function anaCouleurs(A) {
   const T = profilTerrains();
   return `${blocMana()}
     ${lignes.length ? `<div class="scroll" style="margin-top:10px"><table class="tbl ana-tbl">
-      <thead><tr><th>Couleur</th><th>Sources</th><th>Conseillées</th><th>Carte la plus exigeante</th><th>À temps</th></tr></thead>
+      <thead><tr><th>${t('anaMana.couleur')}</th><th>${t('anaMana.sources')}</th><th>${t('anaMana.conseillees')}</th><th>${t('anaMana.exigeante')}</th><th>${t('anaMana.aTemps')}</th></tr></thead>
       <tbody>${lignes.map(l => {
         const manque = l.conseil === null || l.sources < l.conseil;
         return `<tr><td>${symIcon(l.c, 'sm')}</td>
           <td class="mono">${l.sources}</td>
-          <td class="mono" title="Sources pour la lancer au tour ${l.tour} neuf fois sur dix, terrains posés">${l.conseil === null ? 'plus que les terrains' : l.conseil}
-            <span class="ana-badge" style="--ana-verdict:${manque ? 'var(--warn)' : 'var(--ok)'}">${l.conseil === null ? 'hors de portée' : (manque ? `−${l.conseil - l.sources}` : 'ok')}</span></td>
-          <td>${l.pire ? `${anaNom(l.pire)} <span class="muted small">${esc(l.pire.cost || '')} · tour ${l.tour}</span>` : '—'}</td>
+          <td class="mono" title="${t('anaMana.conseilTitre', {tour: l.tour})}">${l.conseil === null ? t('anaMana.plusQueTerrains') : l.conseil}
+            <span class="ana-badge" style="--ana-verdict:${manque ? 'var(--warn)' : 'var(--ok)'}">${l.conseil === null ? t('anaMana.horsPortee') : (manque ? `−${l.conseil - l.sources}` : 'ok')}</span></td>
+          <td>${l.pire ? `${anaNom(l.pire)} <span class="muted small">${esc(l.pire.cost || '')} · ${t('anaMana.tourN', {n: l.tour})}</span>` : '—'}</td>
           <td class="mono">${l.aTemps == null ? '—' : pctAna(l.aTemps)}</td></tr>`;
       }).join('')}</tbody></table></div>` : ''}
-    ${difficiles.length ? `<h4 class="ana-h4">Les plus dures à lancer au tour de leur coût <span class="small muted">· moyenne du deck ${pctAna(moyenne)}</span></h4>
+    ${difficiles.length ? `<h4 class="ana-h4">${t('anaMana.plusDures')} <span class="small muted">· ${t('anaMana.moyenneDeck', {pct: pctAna(moyenne)})}</span></h4>
       <div class="ana-barres">${difficiles.map(x => anaBarre(anaNom(x.c), x.p, 1, {texte:pctAna(x.p),
         couleur: x.p >= 0.8 ? 'var(--ok)' : (x.p >= 0.6 ? 'var(--warn)' : 'var(--bad)'),
-        titre:`${x.c.name} (${x.c.cost || 'sans coût'}) : assez de terrains et de sources de ses couleurs au tour ${Math.max(1, x.c.cmc)}`})).join('')}</div>` : ''}
-    <h4 class="ana-h4">Base de terrains</h4>
+        titre: t('anaMana.dureTitre', {nom: x.c.name, cout: x.c.cost || t('anaMana.sansCout'), tour: Math.max(1, x.c.cmc)})})).join('')}</div>` : ''}
+    <h4 class="ana-h4">${t('anaMana.baseTerrains')}</h4>
     <div class="statgrid ana-mini">
-      ${anaTuile(String(T.total), 'Terrains')}
-      ${anaTuile(String(T.bases), 'De base', {sous:`${T.total - T.bases} autre(s)`})}
-      ${anaTuile(String(T.multicolores), 'Plusieurs couleurs')}
-      ${anaTuile(String(T.engages), 'Arrivent engagés', {sous:`et ${T.conditionnels} sauf condition`})}
-      ${anaTuile(String(T.utilitaires), 'Utilitaires', {titre:T.utiles.join(', ')})}
+      ${anaTuile(String(T.total), t('ana.terrains'))}
+      ${anaTuile(String(T.bases), t('anaMana.deBase'), {sous: t('anaMana.autres', {n: T.total - T.bases})})}
+      ${anaTuile(String(T.multicolores), t('anaMana.plusieursCouleurs'))}
+      ${anaTuile(String(T.engages), t('anaMana.engages'), {sous: t('anaMana.saufCondition', {n: T.conditionnels})})}
+      ${anaTuile(String(T.utilitaires), t('anaMana.utilitaires'), {titre:T.utiles.join(', ')})}
     </div>
-    <div class="small muted" style="margin-top:6px">« À temps » : sur ${ANA_PARTIES} mélanges, la part où l'on a vu, au tour du coût de la carte,
-      assez de mana pour la payer (terrains et accélérateurs) et assez de sources de chacune de ses couleurs (accélérateurs à deux mana ou moins compris).
-      « Conseillées » : les sources qu'il faudrait pour avoir ses couleurs à ce tour neuf fois sur dix, sachant qu'on a posé ses terrains — la méthode de Frank Karsten.</div>`;
+    <div class="small muted" style="margin-top:6px">${t('anaMana.noteCouleurs', {n: ANA_PARTIES})}</div>`;
 }
 
 function anaMains(A) {
   const M = A.mains;
-  if (!M) return '<div class="empty">Il faut au moins sept cartes dans la bibliothèque pour parler de main de départ.</div>';
+  if (!M) return `<div class="empty">${t('anaMana.septCartes')}</div>`;
   const cols = M.dist.map((p, k) => ({label:String(k), v:p, texte:p >= 0.005 ? pctAna(p) : '',
     couleur: k >= M.bornes[0] && k <= M.bornes[1] ? 'var(--ok)' : 'var(--line2)',
-    titre:`${k} terrain(s) en sept cartes : ${pctAna(p, 1)}`}));
-  const poses = M.poses.map((p, i) => ({label:`T${i + 1}`, v:p, texte:pctAna(p), couleur:'var(--brass-d)',
-    titre:`Au moins ${i + 1} terrain(s) vu(s) au tour ${i + 1} : ${pctAna(p, 1)}`}));
+    titre: t('anaMana.terrainsSept', {n: k, pct: pctAna(p, 1)})}));
+  const poses = M.poses.map((p, i) => ({label: t('anaMana.tCourt', {n: i + 1}), v:p, texte:pctAna(p), couleur:'var(--brass-d)',
+    titre: t('anaMana.auMoinsVus', {n: i + 1, pct: pctAna(p, 1)})}));
   const mull = fmt().commander
-    ? anaTuile(pctAna(1 - Math.pow(1 - M.gardable, 2)), 'Avec un mulligan', {sous:'le premier est gratuit en Commander'})
-    : anaTuile(pctAna(1 - Math.pow(1 - M.gardable, 2)), 'Avec un mulligan', {sous:'une main de six'});
+    ? anaTuile(pctAna(1 - Math.pow(1 - M.gardable, 2)), t('anaMana.avecMulligan'), {sous: t('anaMana.mulliganGratuit')})
+    : anaTuile(pctAna(1 - Math.pow(1 - M.gardable, 2)), t('anaMana.avecMulligan'), {sous: t('anaMana.mainSix')});
   return `<div class="statgrid ana-mini">
-      ${anaTuile(nombreAna(M.attendus, 1), 'Terrains attendus', {sous:`${M.L} terrains sur ${M.N} cartes`})}
-      ${anaTuile(pctAna(M.gardable), 'Main gardable', {sous:`${M.bornes[0]} à ${M.bornes[1]} terrains`})}
-      ${anaTuile(pctAna(M.peu), '0 ou 1 terrain', {col:'var(--bad)', sous:'à mulliganer'})}
-      ${anaTuile(pctAna(M.trop), `${M.bornes[1] + 1} terrains ou plus`, {sous:'inondée'})}
+      ${anaTuile(nombreAna(M.attendus, 1), t('anaMana.attendus'), {sous: t('anaMana.terrainsSur', {l: M.L, n: M.N})})}
+      ${anaTuile(pctAna(M.gardable), t('ana.mainGardable'), {sous: t('anaMana.aTerrains', {a: M.bornes[0], b: M.bornes[1]})})}
+      ${anaTuile(pctAna(M.peu), t('anaMana.zeroUn'), {col:'var(--bad)', sous: t('anaMana.aMulliganer')})}
+      ${anaTuile(pctAna(M.trop), t('anaMana.ouPlus', {n: M.bornes[1] + 1}), {sous: t('anaMana.inondee')})}
       ${mull}
     </div>
-    <h4 class="ana-h4">Terrains dans la main de départ</h4>
-    <div class="ana-legende small"><span><i style="background:var(--ok)"></i>Main gardable</span><span><i style="background:var(--line2)"></i>À mulliganer</span></div>
+    <h4 class="ana-h4">${t('anaMana.mainDepart')}</h4>
+    <div class="ana-legende small"><span><i style="background:var(--ok)"></i>${t('ana.mainGardable')}</span><span><i style="background:var(--line2)"></i>${t('anaMana.aMulliganerMaj')}</span></div>
     ${anaColonnes(cols, {hauteur:90})}
-    <h4 class="ana-h4">Poser un terrain chaque tour <span class="small muted">· au moins N terrains vus au tour N</span></h4>
+    <h4 class="ana-h4">${t('anaMana.poser')} <span class="small muted">· ${t('anaMana.poserAide')}</span></h4>
     ${anaColonnes(poses, {hauteur:70, max:1})}
-    <h4 class="ana-h4">Voir un rôle tôt <span class="small muted">· au moins une carte</span></h4>
+    <h4 class="ana-h4">${t('anaMana.voirRole')} <span class="small muted">· ${t('anaMana.auMoinsUne')}</span></h4>
     <div class="scroll"><table class="tbl ana-tbl">
-      <thead><tr><th>Rôle</th><th>Cartes</th><th>En main</th><th>Au tour 3</th><th>Au tour 5</th></tr></thead>
+      <thead><tr><th>${t('anaMana.role')}</th><th>${t('ana.cartes')}</th><th>${t('anaMana.enMain')}</th><th>${t('anaMana.auTour', {n: 3})}</th><th>${t('anaMana.auTour', {n: 5})}</th></tr></thead>
       <tbody>${M.roles.map(r => `<tr><td>${esc(CATLABEL[r.r] || r.r)}</td><td class="mono">${r.K}</td>
         <td class="mono">${pctAna(r.main)}</td><td class="mono">${pctAna(r.t3)}</td><td class="mono">${pctAna(r.t5)}</td></tr>`).join('')}</tbody>
     </table></div>
-    <div class="small muted" style="margin-top:6px">Probabilités exactes (loi hypergéométrique), commandant hors de la bibliothèque.
-      ${piocheSautee() ? 'On joue en premier : pas de pioche au premier tour.' : 'En multijoueur, chacun pioche dès son premier tour.'}
-      Les terrains de rôle (un terrain qui cherche un terrain) ne comptent pas comme accélérateurs ici.</div>
-    <h4 class="ana-h4">Main d'essai</h4>
+    <div class="small muted" style="margin-top:6px">${t('anaMana.noteMains1')}
+      ${piocheSautee() ? t('anaMana.premier') : t('anaMana.multijoueur')}
+      ${t('anaMana.noteMains2')}</div>
+    <h4 class="ana-h4">${t('anaMana.mainEssai')}</h4>
     <div id="anaMain">${anaMainVue()}</div>`;
 }
 
 function anaMiseEnPlace(A) {
   const R = A.sim;
-  if (!R.parties) return '<div class="empty">Trop peu de cartes pour jouer des parties d\'essai.</div>';
+  if (!R.parties) return `<div class="empty">${t('anaMana.tropPeu')}</div>`;
   const tours = 8;
   const cols = Array.from({length:tours}, (_, i) => {
     const m = R.mana[i + 1] / R.parties;
-    return {label:`T${i + 1}`, v:m, texte:nombreAna(m, 1), couleur:'var(--brass-d)',
-      titre:`Mana disponible en moyenne au tour ${i + 1} : ${nombreAna(m, 2)}`};
+    return {label: t('anaMana.tCourt', {n: i + 1}), v:m, texte:nombreAna(m, 1), couleur:'var(--brass-d)',
+      titre: t('anaMana.dispo', {n: i + 1, m: nombreAna(m, 2)})};
   });
   const cmd = A.cmd;
   return `${anaColonnes(cols, {hauteur:90})}
     <div class="statgrid ana-mini">
-      ${anaTuile(R.atteint4 ? nombreAna(R.tour4 / R.atteint4, 1) : '—', 'Tour des 4 mana', {sous:`${pctAna(partAtteinteAuTour(R.premier4, 4, R.parties))} au tour 4`})}
-      ${anaTuile(R.atteint6 ? nombreAna(R.tour6 / R.atteint6, 1) : '—', 'Tour des 6 mana', {sous:`${pctAna(partAtteinteAuTour(R.premier6, 6, R.parties))} au tour 6`})}
-      ${anaTuile(pctAna(R.rate[3] / R.parties), 'Terrain raté au tour 3', {sous:`${pctAna(R.rate[4] / R.parties)} au tour 4`})}
-      ${cmd ? anaTuile(pctAna(R.cmdATemps / R.parties), 'Commandant à temps', {sous:`${esc(cmd.name)} au tour ${Math.max(1, cmd.cmc)}`}) : ''}
+      ${anaTuile(R.atteint4 ? nombreAna(R.tour4 / R.atteint4, 1) : '—', t('anaMana.tourDes', {n: 4}), {sous: t('anaMana.pctAuTour', {pct: pctAna(partAtteinteAuTour(R.premier4, 4, R.parties)), n: 4})})}
+      ${anaTuile(R.atteint6 ? nombreAna(R.tour6 / R.atteint6, 1) : '—', t('anaMana.tourDes', {n: 6}), {sous: t('anaMana.pctAuTour', {pct: pctAna(partAtteinteAuTour(R.premier6, 6, R.parties)), n: 6})})}
+      ${anaTuile(pctAna(R.rate[3] / R.parties), t('anaMana.rate3'), {sous: t('anaMana.pctAuTour', {pct: pctAna(R.rate[4] / R.parties), n: 4})})}
+      ${cmd ? anaTuile(pctAna(R.cmdATemps / R.parties), t('anaMana.cmdATemps'), {sous: esc(t('anaMana.nomAuTour', {nom: cmd.name, n: Math.max(1, cmd.cmc)}))}) : ''}
     </div>
-    <div class="small muted" style="margin-top:6px">${R.parties} parties jouées seul, sans mulligan : un terrain par tour s'il y en a un en main, puis les
-      accélérateurs que le mana paie, du moins cher au plus cher, leur mana arrivant au tour suivant. Les couleurs n'y comptent pas.
-      Les mélanges partent de l'empreinte du deck : les chiffres ne changent que si le deck change.</div>`;
+    <div class="small muted" style="margin-top:6px">${t('anaMana.noteMiseEnPlace', {n: R.parties})}</div>`;
 }

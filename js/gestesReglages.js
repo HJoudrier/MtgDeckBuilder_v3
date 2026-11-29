@@ -63,7 +63,7 @@ function gestesReglages(act, b) {
        geste reste ouvert à qui l'appelle —, l'état est vidé et s'applique. */
     modifieBrouillon(() => reinitFiltres());
     apresReglage(t('reglage.filtresReinit'));
-    toast('Filtres réinitialisés.');
+    toast(t('greg.filtresReinit'));
     return true;
   }
 

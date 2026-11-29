@@ -20,7 +20,7 @@ function gestesNuage(act, b) {
     }
     dbxConnexion(cle).catch(err => {
       NUAGE.etat = 'erreur';
-      NUAGE.msg = err.message || 'échec de la connexion';
+      NUAGE.msg = err.message || t('nuage.echecConnexion');
       majFenetreParametres();
       toast('Connexion impossible : ' + NUAGE.msg);
     });
@@ -58,7 +58,7 @@ function gestesNuage(act, b) {
     nuageDeconnecte();
     closeDialog();
     openParametresModal();
-    toast('Synchronisation déconnectée.');
+    toast(t('gnuage.deconnectee'));
     return true;
   }
 
