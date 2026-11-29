@@ -68,10 +68,10 @@ function tuile(o, v, opts = {}) {
     o.bloque != null ? 'bloque' : '', leveValide(TABLE.question) && TABLE.leve.id === o.id ? 'leve' : '', opts.classe || '', etat].filter(Boolean).join(' ');
   return `<button type="button" class="${cls}" data-act="${opts.act || 'tCarte'}" data-id="${o.id}"${opts.i != null ? ` data-i="${opts.i}"` : ''}${
     o.ctrl != null ? ` data-ctrl="${o.ctrl}"` : ''}${opts.style ? ` style="${opts.style}"` : ''}
-    data-loupe="${o.id}" data-teinte="${teinteCarte(f)}" aria-label="${esc(o.nom)}"><span class="tc-corps">
-      <span class="tc-cadre"><span class="tc-nom">${esc(o.nom)}</span><span class="tc-type">${esc(f.type || '')}</span></span>
-      ${img ? `<span class="tc-img" style="background-image:url('${esc(img)}')"></span>` : ''}</span>
-    ${vign ? `<span class="tc-etiq">${esc(o.nom)}</span>` : ''}${forceHTML(o, f)}${marqueursHTML(o)}${etatsHTML(o)}
+    data-loupe="${o.id}" data-teinte="${teinteCarte(f)}" aria-label="${esc(nomAffiche(o.nom))}"><span class="tc-corps">
+      <span class="tc-cadre"><span class="tc-nom">${esc(nomAffiche(o.nom))}</span><span class="tc-type">${esc(typeAffiche(o.nom, f.type || ''))}</span></span>
+      ${img ? `<span class="tc-img" style="background-image:url('${esc(img)}')"></span>${vign ? '' : surcoucheFr(o.nom)}` : ''}</span>
+    ${vign ? `<span class="tc-etiq">${esc(nomAffiche(o.nom))}</span>` : ''}${forceHTML(o, f)}${marqueursHTML(o)}${etatsHTML(o)}
     ${opts.n > 1 ? `<span class="tc-nb">×${opts.n}</span>` : ''}${etat === 'choisi' ? '<span class="tc-coche">✓</span>' : ''}
     ${opts.legende ? `<span class="tc-legende">${opts.legende}</span>` : ''}</button>`;
 }

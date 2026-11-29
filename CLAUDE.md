@@ -54,7 +54,9 @@ doit pas être renvoyé au début.
 
 **Les langues.** Aucun texte visible n'est écrit en dur : il passe par `t('zone.cle', params)`
 (`js/langue.js`) et entre dans les **deux** dictionnaires, `js/versions/fr/` et `js/versions/en/`,
-sous la même clé. Le moteur range des messages codés (`msg(cle, p)`), traduits à l'affichage.
+sous la même clé. Le moteur range des messages codés (`msg(cle, p)`, `jn(P, cle, p)`), traduits à
+l'affichage ; il ne compare jamais un texte montré, seulement sa clé (`cleDe()`). Un nom de carte
+affiché passe par `nomAffiche()` (`js/cartesFr.js`) ; le moteur et les clés gardent le nom anglais.
 `node outils/verifLangues.js` doit passer après chaque changement.
 
 **Les commentaires** sont de la prose française qui dit *pourquoi*, jamais *quoi* — le code dit

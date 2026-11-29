@@ -16,11 +16,11 @@ function ficheTexteHTML(card) {
   return `<div class="visuwrap">
       <div class="carte-texte">
         <div class="ct-h">
-          <span class="ct-nom">${esc(card.name)}</span>
+          <span class="ct-nom"${titreNomAnglais(card.name)}>${esc(nomAffiche(card.name))}</span>
           <span class="costs">${manaHTML(card, true)}</span>
         </div>
-        <div class="ct-type small">${esc(card.type)}${card.cmc ? ` · ${t('commun.cmc')} ${card.cmc}` : ''}</div>
-        <div class="ct-texte">${esc((card.text || t('visuel.texteIndispo')).replace(/ \/\/ /g, '\n'))}</div>
+        <div class="ct-type small">${esc(typeAffiche(card.name, card.type))}${card.cmc ? ` · ${t('commun.cmc')} ${card.cmc}` : ''}</div>
+        <div class="ct-texte">${esc((texteAffiche(card.name, card.text) || t('visuel.texteIndispo')).replace(/ \/\/ /g, '\n'))}</div>
         ${pt ? `<div class="ct-pt mono">${pt}</div>` : ''}
       </div>
     </div>`;

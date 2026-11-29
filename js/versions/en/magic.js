@@ -131,4 +131,7 @@ Object.assign(VERSION_EN, {
   'cap.conspiration': "Conspire",
   'cap.chiffrement': "Cipher",
   'cap.demonstration': "Demonstrate",
+  'carte.faceCachee': "Face-down card",
+  'carte.effet': "Effect",
+  'carte.embleme': "Emblem",
 });

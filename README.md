@@ -388,6 +388,7 @@ js/                 modules, chargés dans cet ordre :
   tableHote.js      la partie que ce navigateur héberge
   visuels.js        le visuel de chaque face par son nom : versos, jetons, emblèmes
   visuelsLocaux.js  les visuels gardés dans IndexedDB, chargés d'avance (decks, partie)
+  cartesFr.js       les cartes en français : nom, type et texte imprimés, la surcouche
   tableImages.js    le visuel d'une carte à la table : gardé, connu, ou demandé par lots
   tableCartes.js    une carte posée sur la table : visuel, force, marqueurs, engagement
   tableJoueurs.js   le cartouche d'un joueur : vie, main, bibliothèque, cimetière
@@ -593,6 +594,16 @@ Piège : les textes de questions servaient aussi de **codes** — l'IA reconnais
 « Dégager » pour choisir quoi faire (`js/iaChoix.js`). Elle compare désormais la clé (`cleDe()`), et
 une question qui fait payer des points de vie a sa clé sous `q.pv.`. Un texte qu'on montre ne doit
 plus jamais décider d'un coup.
+
+Les **cartes** gardent leur visuel anglais. En français, `js/cartesFr.js` demande à Scryfall
+l'impression française de chaque carte des decks et de la table (`lang:fr`, une à une, pendant la
+tournée des visuels), en garde le nom, le type et le texte imprimés — en mémoire et dans IndexedDB,
+sous `traductions-fr`, que `idbVider()` épargne — et pose le texte sur la zone de texte du visuel
+(`surcoucheFr()`, `.tc-oracle-fr`). La surcouche se mesure à la largeur de la carte (`cqw`) et
+disparaît sous 150 pixels : la loupe, la fiche et l'aperçu la montrent, pas les miniatures. Les
+listes et la fiche montrent le nom français (`nomAffiche()`), l'anglais en infobulle ; le moteur,
+les recherches et les clés de l'atelier gardent le nom anglais. Une carte sans impression française
+reste en anglais, sans surcouche.
 
 ## Plusieurs decks, un seul atelier
 

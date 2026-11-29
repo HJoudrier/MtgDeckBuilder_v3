@@ -63,11 +63,11 @@ function enteteFiche(nom) {
     const v = voisin(pas);
     return `<button type="button" class="btn sm dlg-nav" data-act="ficheNav" data-pas="${pas}"
       ${v ? '' : 'disabled'} aria-label="${esc(t('parcours.' + sens))}"
-      title="${esc(v ? t(`parcours.${sens}Nom`, {touche, nom: v}) : t(`parcours.aucune${sens}`))}">${glyphe}</button>`;
+      title="${esc(v ? t(`parcours.${sens}Nom`, {touche, nom: nomAffiche(v)}) : t(`parcours.aucune${sens}`))}">${glyphe}</button>`;
   };
   return `<div class="dlg-h-nav">
     ${bouton(-1, '‹', 'Precedente', '←')}
-    <h3 class="dlg-titre">${esc(nom)}${noms.length ? `<span class="small muted"> · ${i + 1} / ${noms.length}</span>` : ''}</h3>
+    <h3 class="dlg-titre"${titreNomAnglais(nom)}>${esc(nomAffiche(nom))}${noms.length ? `<span class="small muted"> · ${i + 1} / ${noms.length}</span>` : ''}</h3>
     ${bouton(1, '›', 'Suivante', '→')}
   </div>`;
 }
@@ -105,5 +105,5 @@ function openCardModal(name) {
   if (rang >= 0) PARCOURS_FICHE.i = rang;
   else if (PARCOURS_FICHE.noms.length) PARCOURS_FICHE = {noms: [], i: -1};
 
-  openDialog(card.name, ficheHTML(card), actions, true, enteteFiche(card.name));
+  openDialog(nomAffiche(card.name), ficheHTML(card), actions, true, enteteFiche(card.name));
 }

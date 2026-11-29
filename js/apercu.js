@@ -41,10 +41,10 @@ function montrerApercu(nom, x, y) {
   if (typeof queueScryfall === 'function') queueScryfall([c]);
   const imgUrl = faceVisible(c, true) || faceVisible(c, false);
   if (imgUrl) {
-    el.innerHTML = `<img src="${esc(imgUrl)}" alt="${esc(c.name)}" style="width:240px;display:block;border-radius:8px">`;
+    el.innerHTML = `<span class="fr-carte" style="width:240px"><img src="${esc(imgUrl)}" alt="${esc(c.name)}" style="width:240px;display:block;border-radius:8px">${surcoucheFr(c.name)}</span>`;
   } else {
     el.innerHTML = `<div style="padding:10px;font-size:12px;background:var(--panel);border-radius:8px;max-width:240px">
-      <div style="font-weight:bold;margin-bottom:4px">${esc(c.name)}</div>
+      <div style="font-weight:bold;margin-bottom:4px">${esc(nomAffiche(c.name))}</div>
       <div style="margin-bottom:4px">${manaHTML(c, true)}</div>
       <div class="small muted" style="margin-bottom:6px">${esc(c.type)}</div>
       <div class="small" style="white-space:pre-line">${esc(apercuTexte(c))}</div>
@@ -91,7 +91,7 @@ function majApercu() {
       if (c) {
         const imgUrl = faceVisible(c, true) || faceVisible(c, false);
         if (imgUrl) {
-          el.innerHTML = `<img src="${esc(imgUrl)}" alt="${esc(c.name)}" style="width:240px;display:block;border-radius:8px">`;
+          el.innerHTML = `<span class="fr-carte" style="width:240px"><img src="${esc(imgUrl)}" alt="${esc(c.name)}" style="width:240px;display:block;border-radius:8px">${surcoucheFr(c.name)}</span>`;
         }
       }
     }

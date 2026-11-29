@@ -291,3 +291,14 @@ button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--p
 @media (max-height:700px){.tq-ctx .tc{--tw:38px !important}.tq-ctx-texte{max-height:4.6em;overflow-y:auto}}
 
 .tr-annule{white-space:nowrap}
+
+/* Le texte français d'une carte, posé sur la zone de texte de son visuel
+   anglais (js/cartesFr.js). Ses mesures suivent la largeur de la carte
+   (unités cqw) ; trop petite pour qu'on la lise, la carte ne le montre pas. */
+.tc-corps,.fr-carte{container-type:inline-size}
+.fr-carte{position:relative;display:block;width:100%}
+.tc-oracle-fr{position:absolute;left:7.5%;right:7.5%;top:62.5%;bottom:6.5%;z-index:1;overflow:auto;
+  padding:1.6cqw 2.6cqw;border-radius:1.4cqw;background:#efe6cf;color:#1d1810;text-align:left;
+  font:4.3cqw/1.22 Georgia,"Times New Roman",serif;box-shadow:inset 0 0 0 .35cqw rgba(60,45,20,.35)}
+.tc-oracle-fr .mana,.tc-oracle-fr img{height:1em;width:auto;vertical-align:-.12em}
+@container (max-width: 150px){.tc-oracle-fr{display:none}}

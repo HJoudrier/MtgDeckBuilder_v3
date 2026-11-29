@@ -109,7 +109,7 @@ function ficheHTML(card) {
   const vSrc = vCour ? visuelVersion(card, vCour, true) : faceVisible(card, true);
   /* Trois états : le visuel est là, il se cherche encore, ou il n'y en a pas. */
   const blocVisuel = vSrc ? `<div class="visuwrap">
-        <img class="visu" src="${esc(vSrc)}" alt="${esc(card.name)}" data-name="${esc(card.name)}" onerror="ficheImageKO(this)">
+        <span class="fr-carte"><img class="visu" src="${esc(vSrc)}" alt="${esc(card.name)}" data-name="${esc(card.name)}" onerror="ficheImageKO(this)">${vAffichee ? surcoucheFr(card.name, aDeuxFaces(card) ? (RETOURNEES.has(card.name) ? 1 : 0) : null) : ''}</span>
         ${vAffichee && aDeuxFaces(card) && autreFace(card) ? `<button type="button" class="miniface" data-act="flip" data-name="${esc(card.name)}"
             title="${RETOURNEES.has(card.name) ? t('fiche.afficherRecto') : t('fiche.afficherVerso')}">
             <img src="${esc(autreFace(card))}" alt="">

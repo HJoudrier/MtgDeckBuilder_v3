@@ -93,7 +93,7 @@ function cardTile(e, ctx) {
     ${img ? `<div class="imgwrap">
       <img class="cimg" src="${esc(face)}" alt="${esc(c.name)}" loading="lazy" decoding="async">
       ${aDeuxFaces(c) ? `<button type="button" class="badge" data-act="flip" data-name="${esc(c.name)}" title="${t('tuile.autreFace')}">↻ ${t('tuile.face')}</button>` : ''}
-    </div>` : `<div class="cname">${esc(c.name)}</div>`}
+    </div>` : `<div class="cname"${titreNomAnglais(c.name)}>${esc(nomAffiche(c.name))}</div>`}
     ${scoreHTML}
     ${tagsHTML}
     ${ctx === 'collection' ? ligneDatesAjout(c.name) : ''}
@@ -120,7 +120,7 @@ function cardRow(e, ctx) {
   const dispoBadge = ctx === 'deck' && dispo < 0 ? `<span class="achatbadge" style="position:static;margin-left:6px">${t('tuile.aAcheter', {n: -dispo})}</span>` : '';
 
   return `<div class="lrow ${dispo<=0?'zero':''} ${isCmd?'cmd':''} ${ctx==='deck'&&dispo<0?'achat':''} ${ctx==='collection'&&inDeck>0?'audeck':''}" data-card="${esc(c.name)}" data-ctx="${ctx}">
-    <span class="cname" data-act="fiche" data-name="${esc(c.name)}">${esc(c.name)}</span>
+    <span class="cname" data-act="fiche" data-name="${esc(c.name)}"${titreNomAnglais(c.name)}>${esc(nomAffiche(c.name))}</span>
     <span class="costs">${manaHTML(c, true)}</span>
     <span class="small muted" style="max-width:200px;overflow:hidden;text-overflow:ellipsis">${esc(c.type)}</span>
     ${tagIllegal(c)}${tagGameChanger(c)}${tagDeck(c, ctx)}
@@ -246,7 +246,7 @@ function sugLigne(s) {
   const prix = (s.source === 'achat' && s.offer && s.offer.price) ? s.offer.price : c.price;
   return `<div class="lrow ${n ? 'lie' : ''} ${s.source !== 'collection' ? 'hors' : ''}"
       data-card="${esc(c.name)}" data-ctx="suggestion" title="${t('tuile.cliquezFiche')}">
-    <span class="cname" data-act="fiche" data-name="${esc(c.name)}">${esc(c.name)}</span>
+    <span class="cname" data-act="fiche" data-name="${esc(c.name)}"${titreNomAnglais(c.name)}>${esc(nomAffiche(c.name))}</span>
     <span class="costs">${manaHTML(c, true)}</span>
     <span class="small muted" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.type)}</span>
     <span class="tags">${tagsSuggestion(s, tagEdhrec(s))}</span>

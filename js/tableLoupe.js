@@ -132,15 +132,15 @@ function loupeHTML(v) {
   const img = imageCarte(o.nom, 'normal');
   const etat = etatEnMots(o, v), actions = actionsLoupe(o.id);
   return `<div class="tl-voile" data-act="tFermeLoupe"></div>
-    <div class="tl" role="dialog" aria-label="${esc(o.nom)}">
+    <div class="tl" role="dialog" aria-label="${esc(nomAffiche(o.nom))}">
       <div class="tl-carte tc" data-teinte="${teinteCarte(f)}"><span class="tc-corps">
-        <span class="tc-cadre"><span class="tc-nom">${esc(o.nom)}</span><span class="tc-type">${esc(f.type || '')}</span></span>
-        ${img ? `<span class="tc-img" style="background-image:url('${esc(img)}')"></span>` : ''}</span></div>
+        <span class="tc-cadre"><span class="tc-nom">${esc(nomAffiche(o.nom))}</span><span class="tc-type">${esc(typeAffiche(o.nom, f.type || ''))}</span></span>
+        ${img ? `<span class="tc-img" style="background-image:url('${esc(img)}')"></span>${surcoucheFr(o.nom)}` : ''}</span></div>
       <div class="tl-info">
-        <div class="tl-titre"><b>${esc(o.nom)}</b> ${String(f.cout || '').replace(/\{([^}]+)\}/g, (_, s) => symIcon(s, 'sm'))}</div>
-        <div class="small muted">${esc(f.type || '')}${pt ? ' · <b class="tl-pt">' + pt + '</b>' : ''}${o.marq && o.marq.loyaute != null ? ' · ' + NOMS_MARQUEURS.loyaute + ' ' + o.marq.loyaute : ''}</div>
+        <div class="tl-titre"><b${titreNomAnglais(o.nom)}>${esc(nomAffiche(o.nom))}</b> ${String(f.cout || '').replace(/\{([^}]+)\}/g, (_, s) => symIcon(s, 'sm'))}</div>
+        <div class="small muted">${esc(typeAffiche(o.nom, f.type || ''))}${pt ? ' · <b class="tl-pt">' + pt + '</b>' : ''}${o.marq && o.marq.loyaute != null ? ' · ' + NOMS_MARQUEURS.loyaute + ' ' + o.marq.loyaute : ''}</div>
         ${etat ? `<div class="small tl-etat">${esc(etat)}</div>` : ''}
-        <div class="small tl-oracle">${texteOracleHTML(f.texte || '')}</div>
+        <div class="small tl-oracle">${texteOracleHTML(texteAffiche(o.nom, f.texte || ''))}</div>
         ${f.couv && f.couv !== 'complete' ? `<div class="small muted">${esc(t('loupe.couv', {etat: t('couv.' + f.couv)}))}</div>` : ''}
         ${actions ? `<div class="tl-actions">${actions}</div>` : ''}
       </div>

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2249 fonctions**, 412 modules, 2995 Ko de JavaScript.
+**2261 fonctions**, 413 modules, 3002 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -22,7 +22,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 162 |
-| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 135 |
+| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 138 |
 | [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 105 |
 | [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 237 |
@@ -36,7 +36,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 162 |
-| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 135 |
+| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 138 |
 | [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 105 |
 | [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 237 |
@@ -275,7 +275,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`decksStockage.js`](#jsdecksstockagejs) | Les dossiers de deck, rangés et relus | 4 | 125 |
 | [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 304 |
 | [`fenSauvegarde.js`](#jsfensauvegardejs) | Les sections « Sauvegarde » et « Catalogue » des paramètres | 6 | 200 |
-| [`idb.js`](#jsidbjs) | Le magasin IndexedDB | 6 | 75 |
+| [`idb.js`](#jsidbjs) | Le magasin IndexedDB | 6 | 76 |
 | [`nuagePaquet.js`](#jsnuagepaquetjs) | Ce qui voyage d'un appareil à l'autre | 7 | 126 |
 | [`nuageFusion.js`](#jsnuagefusionjs) | Fusionner deux appareils sans rien perdre | 11 | 238 |
 | [`nuageDropbox.js`](#jsnuagedropboxjs) | L'adaptateur Dropbox | 18 | 262 |
@@ -393,6 +393,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableHote.js`](#jstablehotejs) | La partie que ce navigateur héberge | 20 | 266 |
 | [`visuels.js`](#jsvisuelsjs) | Le visuel de chaque face, par son nom | 12 | 143 |
 | [`visuelsLocaux.js`](#jsvisuelslocauxjs) | Les visuels gardés sur l'appareil, et chargés d'avance | 12 | 167 |
+| [`cartesFr.js`](#jscartesfrjs) | Les cartes en français : nom, type et texte imprimés | 12 | 156 |
 | [`tableImages.js`](#jstableimagesjs) | Le visuel d'une carte, à la table | 3 | 49 |
 | [`tableCartes.js`](#jstablecartesjs) | Une carte posée sur la table | 12 | 129 |
 | [`tableJoueurs.js`](#jstablejoueursjs) | Ce qu'on sait d'un joueur, d'un coup d'œil | 4 | 62 |
@@ -495,7 +496,7 @@ Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, e
 
 ## js/versions/fr/magic.js
 
-Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 135 lignes, 5.1 Ko.*
+Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 138 lignes, 5.1 Ko.*
 
 ## js/versions/fr/moteur.js
 
@@ -551,7 +552,7 @@ Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, exp
 
 ## js/versions/en/magic.js
 
-Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 135 lignes, 4.8 Ko.*
+Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 138 lignes, 4.8 Ko.*
 
 ## js/versions/en/moteur.js
 
@@ -3896,7 +3897,7 @@ Les sections « Sauvegarde » et « Catalogue » des paramètres. *6 fonctions, 
 
 ## js/idb.js
 
-Le magasin IndexedDB. *6 fonctions, 75 lignes, 3.1 Ko.*
+Le magasin IndexedDB. *6 fonctions, 76 lignes, 3.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4793,7 +4794,7 @@ Les cartes du deck que l'atelier ne connaît que de nom. *5 fonctions, 87 lignes
 
 ## js/ficheVisuel.js
 
-Le visuel de la fiche, et ses éditions. *5 fonctions, 116 lignes, 5.4 Ko.*
+Le visuel de la fiche, et ses éditions. *5 fonctions, 116 lignes, 5.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4814,7 +4815,7 @@ La fiche détaillée d'une carte. *2 fonctions, 183 lignes, 12 Ko.*
 
 ## js/ficheParcours.js
 
-Ouvrir une fiche, et feuilleter la liste d'où elle vient. *4 fonctions, 110 lignes, 6.2 Ko.*
+Ouvrir une fiche, et feuilleter la liste d'où elle vient. *4 fonctions, 110 lignes, 6.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5150,7 +5151,7 @@ Le vocabulaire des couleurs. *1 fonctions, 65 lignes, 2.2 Ko.*
 
 ## js/apercu.js
 
-L'aperçu volant sous le curseur. *7 fonctions, 101 lignes, 3.3 Ko.*
+L'aperçu volant sous le curseur. *7 fonctions, 101 lignes, 3.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5189,7 +5190,7 @@ Les éditions d'une même carte. *14 fonctions, 173 lignes, 6.9 Ko.*
 
 ## js/tuiles.js
 
-Les rendus d'une carte dans une liste. *13 fonctions, 259 lignes, 16 Ko.*
+Les rendus d'une carte dans une liste. *13 fonctions, 259 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5850,6 +5851,32 @@ Les visuels gardés sur l'appareil, et chargés d'avance. *12 fonctions, 167 lig
 | `visuelsEcriture` | — |
 | `visuelsDecksMinuterie` | Les visuels de ses decks, au calme : quelques secondes après le démarrage ou après qu'un deck a changé, une seule tournée à la fois. |
 
+## js/cartesFr.js
+
+Les cartes en français : nom, type et texte imprimés. *12 fonctions, 156 lignes, 6.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `chargeTraductions()` | — |
+| `sauveTraductions()` | — |
+| `noteTraduction(sc, nom)` | Une impression française, versée face par face. |
+| `resousTraductions(noms)` | Les noms qu'on ne sait pas encore traduire, un par un. |
+| `traduitCartes(noms)` | La tournée : en français seulement, une à la fois, et l'écran repeint quand elle a appris quelque chose. |
+| `repeintTraductions()` | — |
+| `traductionFr(nom, face)` | La traduction d'une carte, ou d'une de ses faces (`face` : 0 ou 1). |
+| `nomAffiche(nom)` | Le nom à montrer : le français si on le connaît, l'anglais sinon. |
+| `titreNomAnglais(nom)` | L'infobulle d'un nom traduit : le nom anglais, qu'on cherche ailleurs. |
+| `typeAffiche(nom, type)` | — |
+| `texteAffiche(nom, texte, face)` | — |
+| `surcoucheFr(nom, face)` | La surcouche posée sur la zone de texte du visuel. |
+
+| Donnée | Rôle |
+|---|---|
+| `IDB_TRADUCTIONS` | — |
+| `TRADUCTIONS_FR` | — |
+| `traductionsEcriture` | Écrire au plus une fois toutes les deux secondes : une tournée en range des dizaines d'affilée. |
+| `NOMS_SPECIAUX` | Les noms que le moteur donne lui-même à ce qui n'est pas une carte. |
+
 ## js/tableImages.js
 
 Le visuel d'une carte, à la table. *3 fonctions, 49 lignes, 2.2 Ko.*
@@ -5931,7 +5958,7 @@ Trois façons de disposer la table. *14 fonctions, 142 lignes, 7.2 Ko.*
 
 ## js/tableLoupe.js
 
-Voir une carte en grand. *13 fonctions, 150 lignes, 7.2 Ko.*
+Voir une carte en grand. *13 fonctions, 150 lignes, 7.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
