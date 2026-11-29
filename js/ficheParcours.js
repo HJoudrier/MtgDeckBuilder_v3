@@ -63,7 +63,7 @@ function enteteFiche(nom) {
     const v = voisin(pas);
     return `<button type="button" class="btn sm dlg-nav" data-act="ficheNav" data-pas="${pas}"
       ${v ? '' : 'disabled'} aria-label="${esc(t('parcours.' + sens))}"
-      title="${esc(v ? t('parcours.' + sens + 'Nom', {touche, nom: v}) : t('parcours.aucune' + sens))}">${glyphe}</button>`;
+      title="${esc(v ? t(`parcours.${sens}Nom`, {touche, nom: v}) : t(`parcours.aucune${sens}`))}">${glyphe}</button>`;
   };
   return `<div class="dlg-h-nav">
     ${bouton(-1, '‹', 'Precedente', '←')}
