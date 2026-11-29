@@ -29,11 +29,11 @@ function forgeChange() {
 }
 
 function etatForgeTexte() {
-  const n = FORGE.textes.size.toLocaleString('fr-FR');
-  const quand = FORGE.date ? new Date(FORGE.date).toLocaleDateString('fr-FR') : '';
+  const n = FORGE.textes.size.toLocaleString(localeAffichage());
+  const quand = FORGE.date ? new Date(FORGE.date).toLocaleDateString(localeAffichage()) : '';
   switch (FORGE.etat) {
     case 'liste': return 'Lecture de la liste des fichiers sur GitHub…';
-    case 'telecharge': return `Téléchargement : ${FORGE.fait.toLocaleString('fr-FR')} / ${FORGE.total.toLocaleString('fr-FR')} fichiers — vos cartes d'abord.`;
+    case 'telecharge': return `Téléchargement : ${FORGE.fait.toLocaleString(localeAffichage())} / ${FORGE.total.toLocaleString(localeAffichage())} fichiers — vos cartes d'abord.`;
     case 'erreur': return `Interrompu (${FORGE.erreur}). ${n} scripts sur l'appareil.`;
     case 'pause': return `${n} scripts sur l'appareil ; le reste viendra à la reprise.`;
     case 'ok': return `${n} scripts sur l'appareil, état de Forge du ${quand} (${FORGE.commit.slice(0, 7)}).`;
@@ -157,8 +157,8 @@ function manquesHTML() {
       ${d.completes} sont entièrement comprises. Ce qui manque, par nombre de vos cartes touchées :</div>
     ${d.manques.length ? listeManques(d.manques, 'carte') : '<div class="small">Rien : toutes vos cartes à script sont comprises.</div>'}
     <div class="small" style="margin-top:8px"><b>Dans toute la base de Forge</b></div>
-    ${b ? `<div class="small muted" style="margin:4px 0">${b.completes.toLocaleString('fr-FR')} cartes sur
-        ${b.n.toLocaleString('fr-FR')} entièrement comprises.</div>${listeManques(b.manques, 'carte')}`
+    ${b ? `<div class="small muted" style="margin:4px 0">${b.completes.toLocaleString(localeAffichage())} cartes sur
+        ${b.n.toLocaleString(localeAffichage())} entièrement comprises.</div>${listeManques(b.manques, 'carte')}`
       : MANQUES.mesure ? '<div class="small">Mesure en cours…</div>'
       : '<button type="button" class="btn sm" data-act="forgeMesure">Mesurer toutes les cartes</button>'}
     ${FORGE.etat === 'telecharge' ? `<div class="small muted">${esc(etatForgeTexte())}</div>` : ''}

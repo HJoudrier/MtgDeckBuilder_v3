@@ -35,7 +35,7 @@ function gestesDeck(act, b) {
     if (!bloc) return true;
     const ouverte = bloc.classList.toggle('ouverte');
     b.setAttribute('aria-expanded', String(ouverte));
-    b.setAttribute('title', ouverte ? 'Replier cette partie' : 'Déplier cette partie');
+    b.setAttribute('title', ouverte ? t('deck.replier') : t('deck.deplier'));
     if (ouverte) S.deckPlie.delete(cle); else S.deckPlie.add(cle);
     scheduleSave();
     return true;
@@ -56,7 +56,7 @@ function gestesDeck(act, b) {
     if (!bloc) return true;
     const ouverte = bloc.classList.toggle('ouverte');
     b.setAttribute('aria-expanded', String(ouverte));
-    b.setAttribute('title', ouverte ? 'Replier cette catégorie' : 'Déplier cette catégorie');
+    b.setAttribute('title', ouverte ? t('groupes.replier') : t('groupes.deplier'));
     return true;
   }
 
@@ -78,9 +78,9 @@ function gestesDeck(act, b) {
 
   if (act === 'clearAnnexe') {
     const cle = b.dataset.liste, a = ANNEXES[cle];
-    openDialog(`Vider ${a.article}`,
-      `<p class="small">Cette action retire les ${annexeSize(cle)} carte(s) de ${esc(a.article)}. Le deck et la collection sont conservés.</p>`,
-      '<button class="btn" value="cancel" onclick="closeDialog()">Annuler</button><button class="btn danger" id="okClearAnnexe" value="ok">Vider</button>');
+    openDialog(t('gestes.viderTitre', {lieu: a.article}),
+      `<p class="small">${esc(t('gestes.viderAnnexe', {n: annexeSize(cle), lieu: a.article}))}</p>`,
+      `<button class="btn" value="cancel" onclick="closeDialog()">${t('commun.annuler')}</button><button class="btn danger" id="okClearAnnexe" value="ok">${t('commun.vider')}</button>`);
     const ok = document.getElementById('okClearAnnexe');
     if (ok) ok.onclick = () => { closeDialog(); viderAnnexe(cle); };
     return true;
@@ -89,7 +89,7 @@ function gestesDeck(act, b) {
   if (act === 'deckDrop') {
     S.deck.delete(b.dataset.name);
     if (S.commander === b.dataset.name) S.commander = null;
-    recalculerAvecProgression(`${b.dataset.name} retirée du deck : les suggestions sont renotées.`);
+    recalculerAvecProgression(t('gestes.retireeDuDeck', {nom: b.dataset.name}));
     return true;
   }
 
@@ -121,7 +121,7 @@ function gestesDeck(act, b) {
        page manquante, servie par le cache si elle a déjà été lue. */
     S.edhrec.cmdSignature = ecarte ? signatureCommandants() : null;
     scheduleSave();
-    apresReglage(`${nom} ${ecarte ? "n'est plus traitée comme commandant" : 'est traitée comme commandant'} : les statistiques EDHREC et les suggestions sont reprises.`);
+    apresReglage(t(ecarte ? 'gestes.plusCommandant' : 'gestes.redevientCommandant', {nom}));
     return true;
   }
 
@@ -129,7 +129,7 @@ function gestesDeck(act, b) {
     /* L'ordre affiché est gelé d'abord : les scores se reprennent, les
        vignettes gardent leur case, et le bandeau « Reclasser » offre la suite. */
     geleSuggestions();
-    recalculerAvecProgression('Les scores et les recommandations sont repris d\'après le deck qui a changé.');
+    recalculerAvecProgression(t('gestes.scoresRepris'));
     return true;
   }
 
@@ -150,20 +150,20 @@ function gestesDeck(act, b) {
   if (act === 'ownIt') {
     const n = b.dataset.name;
     ajouteACollection(n, 1);
-    toast(`${n} : 1 exemplaire ajouté à la collection.`);
-    recalculerAvecProgression(`${n} : un exemplaire de plus en collection, les suggestions en tiennent compte.`);
+    toast(t('gestes.unAjoute', {nom: n}));
+    recalculerAvecProgression(t('gestes.unDePlus', {nom: n}));
     return true;
   }
 
   if (act === 'setCmd') {
     S.commander = b.dataset.name;
-    recalculerAvecProgression(`${b.dataset.name} désignée commandant : tout le classement des suggestions en dépend.`);
+    recalculerAvecProgression(t('gestes.designee', {nom: b.dataset.name}));
     return true;
   }
 
   if (act === 'unsetCmd') {
     S.commander = null;
-    recalculerAvecProgression('Commandant retiré : le classement des suggestions est repris sans lui.');
+    recalculerAvecProgression(t('gestes.cmdRetire'));
     return true;
   }
 
@@ -173,8 +173,8 @@ function gestesDeck(act, b) {
       S.colors = new Set(cmd.identity.length ? cmd.identity : ['C']);
       S.colorMode = 'identity';
       invaliderCandidats();
-      recalculerAvecProgression(`Filtres alignés sur l'identité de ${cmd.name} : les candidates sont rebâties.`);
-      toast(`Filtres alignés sur l'identité de ${cmd.name} : ${[...S.colors].join('')||'C'}.`);
+      recalculerAvecProgression(t('gestes.alignesReprise', {nom: cmd.name}));
+      toast(t('gestes.alignes', {nom: cmd.name, couleurs: [...S.colors].join('')||'C'}));
     }
     return true;
   }

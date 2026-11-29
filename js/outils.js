@@ -12,7 +12,8 @@ function esc(s) {
 }
 
 function eur(n) {
-  return (Math.round(n*100)/100).toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €';
+  const v = (Math.round(n*100)/100).toLocaleString(localeAffichage(), {minimumFractionDigits:2, maximumFractionDigits:2});
+  return langue() === 'fr' ? v + ' €' : '€' + v;
 }
 
 function refCarte(nom) {

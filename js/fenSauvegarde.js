@@ -45,12 +45,12 @@ function corpsSauvegarde() {
 function blocCatalogue() {
   const dispo = (typeof indexedDB !== 'undefined');
   const taille = CAT.octets ? `${(CAT.octets/1048576).toFixed(1)} Mo` : '—';
-  const maj = CAT.maj ? new Date(CAT.maj).toLocaleDateString('fr-FR') : 'inconnue';
-  const vue = CAT.date ? new Date(CAT.date).toLocaleDateString('fr-FR') : '—';
+  const maj = CAT.maj ? new Date(CAT.maj).toLocaleDateString(localeAffichage()) : 'inconnue';
+  const vue = CAT.date ? new Date(CAT.date).toLocaleDateString(localeAffichage()) : '—';
   const etat = {
     '': 'jamais chargé',
     chargement: `chargement en cours (${CAT.source||''})`,
-    ok: `${CAT.cartes.length.toLocaleString('fr-FR')} cartes archivées${CAT.partiel?' (archive partielle : les plus jouées)':''}`,
+    ok: `${CAT.cartes.length.toLocaleString(localeAffichage())} cartes archivées${CAT.partiel?' (archive partielle : les plus jouées)':''}`,
     'hors-ligne': 'aucune réponse du réseau',
     erreur: 'échec du dernier chargement'
   }[CAT.etat] || CAT.etat;
@@ -66,13 +66,13 @@ function blocCatalogue() {
         ${CAT.detail ? `<tr><td>Détail</td><td>${esc(CAT.detail)}</td></tr>` : ''}
         <tr><td>Source</td><td>${esc({cache:'cache local', réseau:'fichier groupé Scryfall', recherche:'API de recherche Scryfall'}[CAT.source] || '—')}</td></tr>
         <tr><td>Taille de l'archive</td><td>${taille}${CAT.impressions && CAT.impressions > CAT.cartes.length
-          ? ` <span class="muted">(${CAT.impressions.toLocaleString('fr-FR')} impressions réduites à une entrée par carte)</span>` : ''}</td></tr>
+          ? ` <span class="muted">(${CAT.impressions.toLocaleString(localeAffichage())} impressions réduites à une entrée par carte)</span>` : ''}</td></tr>
         <tr><td>Données Scryfall du</td><td>${esc(maj)}</td></tr>
         <tr><td>Version disponible</td><td>${CAT.majDispo
-          ? esc(new Date(CAT.majDispo).toLocaleDateString('fr-FR')) + (catalogueObsolete() ? ' — <b>plus récente</b>' : ' — à jour')
+          ? esc(new Date(CAT.majDispo).toLocaleDateString(localeAffichage())) + (catalogueObsolete() ? ' — <b>plus récente</b>' : ' — à jour')
           : 'non vérifiée'}</td></tr>
         <tr><td>Dernier chargement</td><td>${esc(vue)}</td></tr>
-        <tr><td>Prix rafraîchis le</td><td>${S.prixMaj ? esc(new Date(S.prixMaj).toLocaleDateString('fr-FR')) : 'jamais'}</td></tr>
+        <tr><td>Prix rafraîchis le</td><td>${S.prixMaj ? esc(new Date(S.prixMaj).toLocaleDateString(localeAffichage())) : 'jamais'}</td></tr>
       </tbody></table></div>
     <label class="row small" style="gap:8px;margin-top:6px">
       <input type="checkbox" id="catSwitch" ${S.catalogueActif?'checked':''} ${dispo?'':'disabled'}>
@@ -88,7 +88,7 @@ function blocCatalogue() {
       <button type="button" class="btn sm danger" data-act="catalogueEffacer" ${dispo?'':'disabled'}>Effacer l'archive</button>
     </div>
     ${(!CAT.etat || catalogueObsolete()) ? `<div class="warnbox" style="margin:8px 0">
-      ${CAT.etat ? `Votre archive date du ${esc(maj)} ; Scryfall publie une version du ${esc(CAT.majDispo ? new Date(CAT.majDispo).toLocaleDateString('fr-FR') : '')}.`
+      ${CAT.etat ? `Votre archive date du ${esc(maj)} ; Scryfall publie une version du ${esc(CAT.majDispo ? new Date(CAT.majDispo).toLocaleDateString(localeAffichage()) : '')}.`
                 : 'Aucune archive : les suggestions se limitent à votre collection.'}
       ${CAT.uri ? `<div class="row" style="gap:6px;margin-top:6px">
         <a class="btn sm pri" href="${esc(CAT.uri)}" download target="_blank" rel="noopener">Télécharger oracle-cards${CAT.taille ? ` — ${(CAT.taille/1048576).toFixed(0)} Mo` : ''}</a>

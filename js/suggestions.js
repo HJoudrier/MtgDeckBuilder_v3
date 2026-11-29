@@ -12,9 +12,9 @@ function ligneCatalogue() {
     return `<div class="small muted" style="margin-top:4px">Catalogue complet en cours de chargement (${esc(CAT.source||'')})… le classement fonctionne déjà avec vos cartes.</div>`;
   if (CAT.etat === 'ok') {
     const st = statsCandidats() || {};
-    const maj = CAT.maj ? new Date(CAT.maj).toLocaleDateString('fr-FR') : '';
+    const maj = CAT.maj ? new Date(CAT.maj).toLocaleDateString(localeAffichage()) : '';
     const noeuds = noeudsActifs();
-    const n = x => (x || 0).toLocaleString('fr-FR');
+    const n = x => (x || 0).toLocaleString(localeAffichage());
 
     /* Chaque cause d'écart est nommée avec son nombre : c'est la seule façon
        de comprendre pourquoi le catalogue se réduit à ce qu'on propose. */
@@ -39,7 +39,7 @@ function ligneCatalogue() {
       ${st.sansPrix ? `${n(st.sansPrix)} candidate(s) restent sans prix connu : elles comptent ici,
         mais ne peuvent pas être proposées à l'achat.` : ''}
       Les visuels se chargent ensuite, par score décroissant.
-      ${catalogueObsolete() ? `<br><b>Une version plus récente du ${esc(new Date(CAT.majDispo).toLocaleDateString('fr-FR'))} est disponible.</b>
+      ${catalogueObsolete() ? `<br><b>Une version plus récente du ${esc(new Date(CAT.majDispo).toLocaleDateString(localeAffichage()))} est disponible.</b>
         ${CAT.uri ? `<a class="btn sm" href="${esc(CAT.uri)}" download target="_blank" rel="noopener">La télécharger</a>` : ''}
         <button class="btn sm" data-act="saveDialog">La charger</button>` : ''}
     </div>`;
@@ -51,9 +51,9 @@ function ligneCatalogue() {
       <button class="btn sm" data-act="saveDialog" style="margin-left:6px">Le charger dans l'atelier</button>
     </div>`;
 
-  const dispo = S.exploreTotal ? ` sur ${S.exploreTotal.toLocaleString('fr-FR')} légales dans vos couleurs` : '';
+  const dispo = S.exploreTotal ? ` sur ${S.exploreTotal.toLocaleString(localeAffichage())} légales dans vos couleurs` : '';
   if (S.exploreEtat === 'chargement')
-    return `<div class="small muted" style="margin-top:4px">Chargement du catalogue Scryfall : ${S.exploreCharge.toLocaleString('fr-FR')} carte(s)${dispo}…</div>`;
+    return `<div class="small muted" style="margin-top:4px">Chargement du catalogue Scryfall : ${S.exploreCharge.toLocaleString(localeAffichage())} carte(s)${dispo}…</div>`;
 
   const msg = {
     'hors-ligne': 'Scryfall injoignable : seules vos cartes sont proposées.',
@@ -74,8 +74,8 @@ function ligneCatalogue() {
   });
 
   return `<div class="small muted" style="margin-top:4px">
-    Catalogue : ${S.exploreCharge.toLocaleString('fr-FR')} carte(s) chargées${dispo}.
-    ${ecartees ? `${ecartees.toLocaleString('fr-FR')} écartée(s) par le prix maximum (${eur(S.budget.perCard)}) ou le budget restant (${eur(Math.max(0,reste))}).` : ''}
+    Catalogue : ${S.exploreCharge.toLocaleString(localeAffichage())} carte(s) chargées${dispo}.
+    ${ecartees ? `${ecartees.toLocaleString(localeAffichage())} écartée(s) par le prix maximum (${eur(S.budget.perCard)}) ou le budget restant (${eur(Math.max(0,reste))}).` : ''}
     Les visuels se chargent ensuite, par score décroissant.
     ${S.exploreReste ? `<button class="btn sm" data-act="catalogueSuite" style="margin-left:6px">Charger la suite</button>` : ''}
   </div>`;
@@ -218,7 +218,7 @@ function renderH(sel) {
   const e = S.edhrec || {};
   majHint('secH', !fmt().commander ? 'hors Commander'
     : e.status === 'loading' ? 'chargement…'
-    : `${s.edhrecPicks.length} recommandation(s)${e.data ? ` · ${e.data.total.toLocaleString('fr-FR')} decks recensés` : ''}`);
+    : `${s.edhrecPicks.length} recommandation(s)${e.data ? ` · ${e.data.total.toLocaleString(localeAffichage())} decks recensés` : ''}`);
   lanceEdhrecSiBesoin();
 }
 

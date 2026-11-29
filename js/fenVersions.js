@@ -13,8 +13,8 @@
 function nuageVersionDate(t) {
   if (!t) return 'date inconnue';
   const d = new Date(t);
-  return `${d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} à `
-    + d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+  return `${d.toLocaleDateString(localeAffichage(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} à `
+    + d.toLocaleTimeString(localeAffichage(), {hour: '2-digit', minute: '2-digit'});
 }
 
 function nuageVersionsEtat() {
@@ -59,7 +59,7 @@ function nuageVersionsListe() {
    avant le clic : trois cents cartes de moins n'ont pas besoin d'un commentaire. */
 function nuageVersionComparaison(ap) {
   const a = nuageResume(ap.paquet), ici = nuageResume(nuagePaquet(NUAGE.appareil));
-  const nb = n => n.toLocaleString('fr-FR');
+  const nb = n => n.toLocaleString(localeAffichage());
   const decks = a.decks.length
     ? a.decks.slice(0, 12).map(d => `<div class="puce">${esc(d.nom)} <span class="muted">— ${nb(d.cartes)} carte${d.cartes > 1 ? 's' : ''}</span></div>`).join('')
       + (a.decks.length > 12 ? `<div class="small muted">…et ${a.decks.length - 12} autre${a.decks.length - 12 > 1 ? 's' : ''}.</div>` : '')

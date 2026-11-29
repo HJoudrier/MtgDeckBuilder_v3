@@ -156,11 +156,11 @@ function bilanMana() {
    en dire plus qu'on ne sait : c'est un rapport de parts, non une promesse de
    main de départ. Les trois teintes sont celles des jauges de rôle. */
 function verdictMana(partPips, partSources) {
-  if (!partPips) return {col:'var(--dim2)', mot:'aucune exigence', rapport:null};
+  if (!partPips) return {col:'var(--dim2)', get mot() { return t('mana.aucuneExigence'); }, rapport:null};
   const r = partSources / partPips;
-  if (r >= 0.9) return {col:'var(--ok)', mot:'bien servie', rapport:r};
-  if (r >= 0.75) return {col:'var(--warn)', mot:'un peu juste', rapport:r};
-  return {col:'var(--bad)', mot:'à la peine', rapport:r};
+  if (r >= 0.9) return {col:'var(--ok)', get mot() { return t('mana.bienServie'); }, rapport:r};
+  if (r >= 0.75) return {col:'var(--warn)', get mot() { return t('mana.unPeuJuste'); }, rapport:r};
+  return {col:'var(--bad)', get mot() { return t('mana.aLaPeine'); }, rapport:r};
 }
 
 /* ---------------------------------------------------------------------
@@ -174,22 +174,22 @@ function pourcentMana(x) {
 /* Un nombre de symboles peut tomber sur un demi — un hybride — : une décimale
    suffit, et l'entier reste écrit sans virgule. */
 function nombreMana(x) {
-  return Number.isInteger(x) ? String(x) : (Math.round(x * 10) / 10).toString().replace('.', ',');
+  return Number.isInteger(x) ? String(x) : formatNombre(Math.round(x * 10) / 10);
 }
 
 function ligneMana(l) {
-  const detail = `${l.terrains} terrain(s)${l.accelerateurs ? ` + ${l.accelerateurs} accélérateur(s)` : ''}`;
+  const detail = t('mana.nTerrains', {n: l.terrains}) + (l.accelerateurs ? ' + ' + t('mana.nAccelerateurs', {n: l.accelerateurs}) : '');
   return `<div class="mana-ligne" style="border-left-color:${l.verdict.col}">
     <span class="mana-sym">${symIcon(l.couleur, 'sm')}</span>
     <div class="mana-pistes">
-      <div class="track" title="Part des symboles de couleur du deck"><div class="fill" style="width:${Math.round(l.partPips * 100)}%;background:var(--${l.couleur})"></div></div>
-      <div class="track" title="Part des sources de couleur du deck"><div class="fill" style="width:${Math.round(l.partSources * 100)}%;background:var(--${l.couleur});opacity:.55"></div></div>
+      <div class="track" title="${t('mana.partSymboles')}"><div class="fill" style="width:${Math.round(l.partPips * 100)}%;background:var(--${l.couleur})"></div></div>
+      <div class="track" title="${t('mana.partSources')}"><div class="fill" style="width:${Math.round(l.partSources * 100)}%;background:var(--${l.couleur});opacity:.55"></div></div>
     </div>
     <div class="mana-chiffres">
-      <div><b>${nombreMana(l.pips)}</b> symbole(s) <span class="muted">(${pourcentMana(l.partPips)})</span></div>
-      <div title="${esc(detail)}"><b>${l.sources}</b> source(s) <span class="muted">(${pourcentMana(l.partSources)})</span></div>
+      <div><b>${nombreMana(l.pips)}</b> ${t('mana.symboles', {n: l.pips})} <span class="muted">(${pourcentMana(l.partPips)})</span></div>
+      <div title="${esc(detail)}"><b>${l.sources}</b> ${t('mana.sources', {n: l.sources})} <span class="muted">(${pourcentMana(l.partSources)})</span></div>
     </div>
-    <span class="mana-verdict" style="color:${l.verdict.col}" title="Part des sources rapportée à la part des symboles${
+    <span class="mana-verdict" style="color:${l.verdict.col}" title="${t('mana.rapport')}${
       l.verdict.rapport === null ? '' : ` : ${Math.round(l.verdict.rapport * 100)} %`}">${l.verdict.mot}</span>
   </div>`;
 }
@@ -197,14 +197,12 @@ function ligneMana(l) {
 function blocMana() {
   const b = bilanMana();
   if (!b.lignes.length) {
-    return `<div class="small muted">Aucun symbole de couleur et aucune source dans ce deck : il n'y a rien à équilibrer pour l'instant.</div>`;
+    return `<div class="small muted">${t('mana.rien')}</div>`;
   }
   return `<div class="mana-lignes">${b.lignes.map(ligneMana).join('')}</div>
     <div class="small muted" style="margin-top:6px">
-      ${nombreMana(b.totalPips)} symbole(s) de couleur${b.generique ? `, ${nombreMana(b.generique)} générique(s)` : ''}${b.x ? `, ${nombreMana(b.x)} {X}` : ''} ·
-      ${b.terrains} terrain(s) et ${b.accelerateurs} accélérateur(s) produisent du mana.
-      Un hybride compte pour une fraction de symbole, partagée entre ses façons d'être payé.
-      Contrairement à la courbe ci-dessus, ce bloc porte sur le <b>deck entier</b> : les filtres de l'en-tête
-      ne le réduisent pas, sans quoi masquer les terrains rendrait le verdict absurde.
+      ${t('mana.bilanSymboles', {n: nombreMana(b.totalPips), k: b.totalPips})}${b.generique ? `, ${t('mana.bilanGeneriques', {n: nombreMana(b.generique), k: b.generique})}` : ''}${b.x ? `, ${nombreMana(b.x)} {X}` : ''} ·
+      ${t('mana.bilanSources', {terrains: b.terrains, acc: b.accelerateurs})}
+      ${t('mana.bilanAide')}
     </div>`;
 }

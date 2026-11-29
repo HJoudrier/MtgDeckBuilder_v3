@@ -145,7 +145,7 @@ function majProgression(txt, fait, total) {
   const t = document.getElementById('filtreProgresTxt');
   const b = document.getElementById('filtreProgresBar');
   if (t) t.textContent = total > 0
-    ? `${txt} — ${fait.toLocaleString('fr-FR')} / ${total.toLocaleString('fr-FR')} (${pct} %)`
+    ? `${txt} — ${fait.toLocaleString(localeAffichage())} / ${total.toLocaleString(localeAffichage())} (${pct} %)`
     : `${txt}…`;
   if (b) b.style.width = pct + '%';
 }

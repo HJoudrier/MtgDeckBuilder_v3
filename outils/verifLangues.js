@@ -35,9 +35,19 @@ const demandees = new Map(), prefixes = new Set();
 const note = (cle, ou) => { if (!demandees.has(cle)) demandees.set(cle, ou); };
 for (const f of [...fichiers, 'index.html']) {
   const s = lis(f);
-  for (const m of s.matchAll(/\b(?:t|msg)\(\s*'([^'\\]+)'/g)) note(m[1], f);
   for (const m of s.matchAll(/data-t(?:-title|-aria|-placeholder)?="([^"$]+)"/g)) note(m[1], f);
   for (const m of s.matchAll(/\b(?:t|msg)\(\s*`([\w.]+)\$\{/g)) prefixes.add(m[1]);
+  /* Sur une ligne qui appelle t() ou msg(), toute chaîne en forme de clé est
+     une clé demandée — `t(n > 1 ? 'a.plusieurs' : 'a.un')` ; une chaîne qui
+     finit par un point est un préfixe — `t('roles.' + k)`. */
+  for (const ligne of s.split('\n')) {
+    if (!/\b(?:t|msg)\(/.test(ligne)) continue;
+    for (const m of ligne.matchAll(/'([a-z][a-zA-Z0-9]*(?:\.[a-zA-Z0-9]+)*\.?)'/g)) {
+      const k = m[1];
+      if (!k.includes('.')) continue;
+      if (k.endsWith('.')) prefixes.add(k); else note(k, f);
+    }
+  }
 }
 
 let erreurs = 0;

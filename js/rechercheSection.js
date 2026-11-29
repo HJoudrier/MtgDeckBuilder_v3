@@ -39,11 +39,11 @@ function compteListe(cible, nom) {
 /* Le champ et ses propositions, posés sous la barre de la section. */
 function champRecherche(cible) {
   const q = etatRecherche(cible).q;
-  const ou = cible === 'deck' ? 'au deck' : 'à la collection';
+  const ou = cible === 'deck' ? t('rech.auDeck') : t('rech.aLaCollection');
   return `<div class="rech">
     <input type="search" id="rech-${cible}" class="rech-champ" data-rech="${cible}" value="${esc(q)}"
-      placeholder="Chercher une carte à ajouter ${ou}…" autocomplete="off"
-      aria-label="Chercher une carte à ajouter ${ou}">
+      placeholder="${esc(t('rech.chercher', {ou}))}…" autocomplete="off"
+      aria-label="${esc(t('rech.chercher', {ou}))}">
     <div id="rech-res-${cible}">${propositionsHTML(cible)}</div>
   </div>`;
 }
@@ -55,23 +55,23 @@ function ligneProposition(c, cible) {
   const n = compteListe(cible, c.name);
   const autre = cible === 'deck' ? 'collection' : 'deck';
   const nAutre = compteListe(autre, c.name);
-  const ou = cible === 'deck' ? 'au deck' : 'à la collection';
+  const ou = cible === 'deck' ? t('rech.auDeck') : t('rech.aLaCollection');
   const commun = `data-name="${esc(c.name)}" data-cible="${cible}"`;
   return `<div class="lrow rech-l">
     <button type="button" class="rech-n" data-act="rechPas" data-pas="1" ${commun}
-        data-card-name="${esc(c.name)}" title="Ajouter un exemplaire ${ou}">
+        data-card-name="${esc(c.name)}" title="${esc(t('rech.ajouterUn', {ou}))}">
       <span class="cname">${esc(c.name)}</span>
       <span class="costs">${manaHTML(c, true)}</span>
       <span class="small muted rech-t">${esc(c.type)}</span>
     </button>
-    ${nAutre ? `<span class="small muted rech-autre">${nAutre} ${autre === 'deck' ? 'au deck' : 'en collection'}</span>` : ''}
+    ${nAutre ? `<span class="small muted rech-autre">${t(autre === 'deck' ? 'rech.nAuDeck' : 'rech.nEnCollection', {n: nAutre})}</span>` : ''}
     <div class="rech-cpt" data-molette ${commun}
-        title="Exemplaires ${ou} — les deux boutons, ou la molette au-dessus du compteur, les font défiler">
+        title="${esc(t('rech.compteur', {ou}))}">
       <button type="button" class="btn sm" data-act="rechPas" data-pas="-1" ${commun}
-        ${n ? '' : 'disabled'} aria-label="Retirer un exemplaire">−</button>
+        ${n ? '' : 'disabled'} aria-label="${t('rech.retirerUn')}">−</button>
       <span class="mono rech-n-val ${n ? '' : 'muted'}">${n}</span>
       <button type="button" class="btn sm" data-act="rechPas" data-pas="1" ${commun}
-        aria-label="Ajouter un exemplaire">+</button>
+        aria-label="${t('rech.ajouterUnSimple')}">+</button>
     </div>
   </div>`;
 }
@@ -82,12 +82,12 @@ function ligneProposition(c, cible) {
 function ligneEnLigne(nom, cible) {
   return `<div class="lrow rech-l">
     <button type="button" class="rech-n" data-act="addScry" data-name="${esc(nom)}" data-cible="${cible}"
-        data-card-name="${esc(nom)}" title="Ajouter cette carte, inconnue de votre catalogue">
+        data-card-name="${esc(nom)}" title="${t('rech.ajouterInconnue')}">
       <span class="cname">${esc(nom)}</span>
-      <span class="small muted rech-t">trouvée sur Scryfall</span>
+      <span class="small muted rech-t">${t('rech.trouveeScryfall')}</span>
     </button>
     <div class="rech-cpt"><button type="button" class="btn sm" data-act="addScry"
-      data-name="${esc(nom)}" data-cible="${cible}" aria-label="Ajouter un exemplaire">+</button></div>
+      data-name="${esc(nom)}" data-cible="${cible}" aria-label="${t('rech.ajouterUnSimple')}">+</button></div>
   </div>`;
 }
 
@@ -95,24 +95,22 @@ function propositionsHTML(cible) {
   const q = etatRecherche(cible).q;
   if (norm(q).length < 2) return '';
   const res = chercheCartes(q);
-  const cols = [...S.colors].join('') || 'aucune';
+  const cols = [...S.colors].join('') || t('rech.aucuneCouleur');
   /* Les propositions sont filtrées comme le reste de l'atelier : une carte
      hors des couleurs retenues ne serait de toute façon pas affichée une fois
      ajoutée, et la phrase le dit plutôt que de laisser croire à une absence. */
   const enLigne = [...scryRes.values()]
     .filter(sc => { const c = find(sc.name); return !c || c.unknown; })
     .slice(0, 6);
-  const etat = scryEtat === 'chargement' ? ' · recherche sur Scryfall…'
-    : scryEtat === 'hors-ligne' ? ' · Scryfall injoignable' : '';
+  const etat = scryEtat === 'chargement' ? ' · ' + t('rech.scryEnCours')
+    : scryEtat === 'hors-ligne' ? ' · ' + t('rech.scryHorsLigne') : '';
   if (!res.length && !enLigne.length)
-    return `<div class="small muted rech-vide">Aucune carte ne correspond dans les couleurs ${esc(cols)}${esc(etat)}.
-      Élargissez la barre de mana ou les filtres.</div>`;
+    return `<div class="small muted rech-vide">${esc(t('rech.aucune', {cols}))}${esc(etat)}. ${t('rech.elargir')}</div>`;
   return `<div class="list rech-liste">
       ${res.map(c => ligneProposition(c, cible)).join('')}
       ${enLigne.map(sc => ligneEnLigne(sc.name, cible)).join('')}
     </div>
-    <div class="small muted rech-pied">${res.length} proposition(s) · couleurs ${esc(cols)}${esc(etat)}
-      · cliquez un nom pour en ajouter un exemplaire</div>`;
+    <div class="small muted rech-pied">${esc(t('rech.pied', {n: res.length, cols}))}${esc(etat)} · ${t('rech.cliquezNom')}</div>`;
 }
 
 /* Seules les propositions sont réécrites pendant la frappe : réécrire la

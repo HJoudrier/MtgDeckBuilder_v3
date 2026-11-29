@@ -8,17 +8,17 @@
 
 /* 1. Nœuds et groupes du graphe */
 const GROUPS = {
-  cartes:      {label:'Cartes',        color:'#59b0e0'},
-  cimetiere:   {label:'Cimetière',     color:'#a077cf'},
-  board:       {label:'Développement', color:'#4fb07a'},
-  mana:        {label:'Mana',          color:'#d3a441'},
-  sorts:       {label:'Sorts',         color:'#57c9c4'},
-  interaction: {label:'Interaction',   color:'#d3573f'},
-  stax:        {label:'Contrôle',      color:'#8d93a6'},
-  vie:         {label:'Points de vie', color:'#e07a9c'},
-  combat:      {label:'Combat',        color:'#e08a3f'},
-  protection:  {label:'Protection',    color:'#e6dcc0'},
-  timing:      {label:'Timing',        color:'#7f8fd0'}
+  cartes: {get label() { return t('groupesNoeuds.cartes'); }, color:'#59b0e0'},
+  cimetiere: {get label() { return t('groupesNoeuds.cimetiere'); }, color:'#a077cf'},
+  board: {get label() { return t('groupesNoeuds.board'); }, color:'#4fb07a'},
+  mana: {get label() { return t('groupesNoeuds.mana'); }, color:'#d3a441'},
+  sorts: {get label() { return t('groupesNoeuds.sorts'); }, color:'#57c9c4'},
+  interaction: {get label() { return t('groupesNoeuds.interaction'); }, color:'#d3573f'},
+  stax: {get label() { return t('groupesNoeuds.stax'); }, color:'#8d93a6'},
+  vie: {get label() { return t('groupesNoeuds.vie'); }, color:'#e07a9c'},
+  combat: {get label() { return t('groupesNoeuds.combat'); }, color:'#e08a3f'},
+  protection: {get label() { return t('groupesNoeuds.protection'); }, color:'#e6dcc0'},
+  timing: {get label() { return t('groupesNoeuds.timing'); }, color:'#7f8fd0'}
 };
 
 const NODES = [
@@ -116,7 +116,9 @@ const NODES = [
 ];
 
 const NODE = {};
-NODES.forEach((n,i)=>NODE[n[0]]={id:n[0],label:n[1],group:n[2],idx:i});
+/* Le libellé d'un nœud se lit dans la langue de l'affichage (js/langue.js) ;
+   le second champ de `NODES` n'est plus que sa forme française d'origine. */
+NODES.forEach((n,i)=>NODE[n[0]]={id:n[0],get label() { return t('noeuds.' + n[0]); },group:n[2],idx:i});
 
 /* Arcs "règles du jeu" : ce qu'un effet permet mécaniquement d'enchaîner */
 const IMPLICIT = [

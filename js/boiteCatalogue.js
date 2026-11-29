@@ -28,7 +28,7 @@ function corpsBoiteCatalogue() {
     ${barreCatalogue('catRecu', lecture, s.recu, s.totalRecu)}
     ${barreCatalogue('catExtrait', 'Extraction', s.extrait, s.totalExtrait)}
     <div class="small muted" id="catCartes">${s.cartes
-      ? `${s.cartes.toLocaleString('fr-FR')} carte(s) retenues.`
+      ? `${s.cartes.toLocaleString(localeAffichage())} carte(s) retenues.`
       : 'Lecture des cartes…'}</div>
     <div class="small muted">L'archive est lue au fil de l'eau : elle n'est jamais gardée entière en mémoire.
       « Masquer » referme cette fenêtre sans rien interrompre — les sections des propositions continuent d'en rendre compte.</div>
@@ -58,7 +58,7 @@ function majBoiteCatalogue() {
   pose('catRecu', lecture, s.recu, s.totalRecu);
   pose('catExtrait', 'Extraction', s.extrait, s.totalExtrait);
   const c = document.getElementById('catCartes');
-  if (c) c.textContent = s.cartes ? `${s.cartes.toLocaleString('fr-FR')} carte(s) retenues.` : 'Lecture des cartes…';
+  if (c) c.textContent = s.cartes ? `${s.cartes.toLocaleString(localeAffichage())} carte(s) retenues.` : 'Lecture des cartes…';
 }
 
 /* Ne referme que si c'est bien cette boîte qui est ouverte : l'utilisateur a

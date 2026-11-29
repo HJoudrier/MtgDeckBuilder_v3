@@ -156,6 +156,10 @@ function mainType(c) {
 
 const TYPE_ORDER = ['Créature','Éphémère','Rituel','Artefact','Enchantement','Planeswalker','Terrain','Jeton','Autre'];
 
+/* Le nom d'un type principal à l'affichage : `mainType()` rend un identifiant
+   (sa forme française d'origine), qui sert de clé aux groupes et aux tris. */
+const nomType = id => t('types.' + id);
+
 /* Une ligne de la base livrée devient une carte. Le sixième champ, facultatif,
    porte la force et l'endurance : le texte n'est qu'un résumé, et ce que
    `buildCard()` y devine se trompe dès qu'un jeton est décrit (Wurmcoil y

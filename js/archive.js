@@ -221,8 +221,8 @@ async function lireCatalogueFichier(source, nom, suivi) {
   invaliderCandidats();
   if (saveState !== 'desactive' && S.catalogueActif)
     idbEcrire('cartes', {v:4, cartes:CAT.cartes, maj:CAT.maj, date:CAT.date, octets:CAT.octets, impressions}).catch(() => {});
-  recalculerAvecProgression(`L'archive Scryfall vient d'être chargée (${CAT.cartes.length.toLocaleString('fr-FR')} cartes) : les candidates sont bâties, puis notées.`);
-  toast(`${CAT.cartes.length.toLocaleString('fr-FR')} cartes retenues${
-    impressions > CAT.cartes.length ? ` sur ${impressions.toLocaleString('fr-FR')} impressions lues` : ''}.`);
+  recalculerAvecProgression(`L'archive Scryfall vient d'être chargée (${CAT.cartes.length.toLocaleString(localeAffichage())} cartes) : les candidates sont bâties, puis notées.`);
+  toast(`${CAT.cartes.length.toLocaleString(localeAffichage())} cartes retenues${
+    impressions > CAT.cartes.length ? ` sur ${impressions.toLocaleString(localeAffichage())} impressions lues` : ''}.`);
   return true;
 }

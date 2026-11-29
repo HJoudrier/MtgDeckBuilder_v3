@@ -123,8 +123,8 @@ function reanalyser(card) {
   return card;
 }
 
-const CATLABEL = {
-  creatures:'Créatures', terrains:'Terrains', ramp:'Ramp / mana', pioche:'Card advantage',
-  tuteurs:'Tuteurs', interaction:'Interaction', wipe:'Board wipes', protection:'Protection', jetons:'Jetons',
-  marqueurs:'Marqueurs', sacrifice:'Sacrifice', blink:'ETB / blink', stax:'Stax'
-};
+/* Le nom de chaque rôle, dans la langue de l'affichage (js/langue.js) : lu
+   à chaque fois, il suit un changement de langue sans rien rebâtir. */
+const CATLABEL = {};
+['creatures', 'terrains', 'ramp', 'pioche', 'tuteurs', 'interaction', 'wipe', 'protection', 'jetons', 'marqueurs', 'sacrifice', 'blink', 'stax']
+  .forEach(k => Object.defineProperty(CATLABEL, k, {get: () => t('roles.' + k), enumerable: true}));

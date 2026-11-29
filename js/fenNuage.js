@@ -20,8 +20,8 @@ function nuageQuand(t) {
   if (s < 3600) return `il y a ${Math.round(s / 60)} min`;
   const d = new Date(t);
   const aujourdhui = new Date().toDateString() === d.toDateString();
-  const heure = d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
-  return aujourdhui ? `aujourd'hui à ${heure}` : `le ${d.toLocaleDateString('fr-FR')} à ${heure}`;
+  const heure = d.toLocaleTimeString(localeAffichage(), {hour: '2-digit', minute: '2-digit'});
+  return aujourdhui ? `aujourd'hui à ${heure}` : `le ${d.toLocaleDateString(localeAffichage())} à ${heure}`;
 }
 
 const NUAGE_LISTES = {collection: 'collection', enCours: 'acquisitions en cours', deck: 'deck', sideboard: 'réserve', considering: 'étude'};

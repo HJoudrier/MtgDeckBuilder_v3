@@ -23,10 +23,10 @@
    l'affichage et le rangement de la page « Decks ». Un deck archivé ne
    disparaît pas de la liste d'achats — on le range, on ne l'oublie pas. */
 const DECK_STATUTS = {
-  idee:         {label:'Idée',            aide:"Une intention, pas encore une liste."},
-  construction: {label:'En construction', aide:'Le deck se monte : des cartes entrent, des cartes sortent.'},
-  abouti:       {label:'Abouti',          aide:'La liste tient ; on n’y touche plus que pour l’affiner.'},
-  archive:      {label:'Archivé',         aide:'Rangé de côté, gardé pour mémoire.'}
+  idee:         {get label() { return t('statut.idee'); },         get aide() { return t('statut.idee.aide'); }},
+  construction: {get label() { return t('statut.construction'); }, get aide() { return t('statut.construction.aide'); }},
+  abouti:       {get label() { return t('statut.abouti'); },       get aide() { return t('statut.abouti.aide'); }},
+  archive:      {get label() { return t('statut.archive'); },      get aide() { return t('statut.archive.aide'); }}
 };
 
 /* Les huit champs du dossier que `S` montre sous leur ancien nom. `deck`,

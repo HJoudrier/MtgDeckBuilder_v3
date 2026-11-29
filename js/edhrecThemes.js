@@ -159,7 +159,7 @@ async function chargerArchetypesEdhrec() {
     ARCH_BASE.etat = 'ok';
     sauverArchetypesEdhrec();
     if (change && avant && typeof toast === 'function') {
-      toast(`Liste EDHREC actualisée : ${liste.length.toLocaleString('fr-FR')} thèmes.`);
+      toast(`Liste EDHREC actualisée : ${liste.length.toLocaleString(localeAffichage())} thèmes.`);
     }
     for (const slug of archetypesAChargerEdhrec()) await chargerThemeEdhrec(slug);
   } else if (avant) {

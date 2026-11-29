@@ -39,10 +39,10 @@ function indexColonnes(n) {
 function resumeAffichage(section) {
   const n = colonnesDe(section);
   const g = GROUPES[S.groupes[section]] || GROUPES.aucun;
-  const t = TRIS[S.tris[section]] || TRIS.cmc;
-  const cols = n ? `${n} colonne${n > 1 ? 's' : ''}` : 'colonnes auto';
-  const vue = vueDe(section) === 'grid' ? `grille, ${cols}` : 'liste';
-  return `${vue} · ${g.plat ? 'sans groupe' : `groupé par ${g.label.toLowerCase()}`} · trié par ${t.label.toLowerCase()}`;
+  const tri = TRIS[S.tris[section]] || TRIS.cmc;
+  const cols = n ? t('aff.nColonnes', {n}) : t('aff.colonnesAuto');
+  const vue = vueDe(section) === 'grid' ? t('aff.grilleCols', {cols}) : t('aff.liste');
+  return `${vue} · ${g.plat ? t('aff.sansGroupe') : t('aff.groupePar', {nom: g.label.toLowerCase()})} · ${t('aff.triePar', {nom: tri.label.toLowerCase()})}`;
 }
 
 function corpsAffichage() {
@@ -57,42 +57,40 @@ function corpsAffichage() {
     /* Les deux dispositions sur une seule ligne : c'est un choix entre deux,
        et les empiler laissait croire à deux réglages séparés. */
     return `<div class="field">
-      <label class="lab">Disposition</label>
+      <label class="lab">${t('aff.disposition')}</label>
       <div class="choix-ligne">
-        <label class="choix"><input type="radio" name="affVue" value="list" data-aff="vue" ${vueDe(section) === 'list' ? 'checked' : ''}> Liste</label>
-        <label class="choix"><input type="radio" name="affVue" value="grid" data-aff="vue" ${vueDe(section) === 'grid' ? 'checked' : ''}> Grille</label>
+        <label class="choix"><input type="radio" name="affVue" value="list" data-aff="vue" ${vueDe(section) === 'list' ? 'checked' : ''}> ${t('aff.Liste')}</label>
+        <label class="choix"><input type="radio" name="affVue" value="grid" data-aff="vue" ${vueDe(section) === 'grid' ? 'checked' : ''}> ${t('aff.Grille')}</label>
       </div>
-      <div class="small muted">La liste donne une ligne par carte, la grille des vignettes.</div>
+      <div class="small muted">${t('aff.listeAide')}</div>
     </div>
     <div class="field">
-      <label class="lab">Nombre de colonnes</label>
-      <label class="choix"><input type="checkbox" id="affAuto" data-aff="auto" ${auto ? 'checked' : ''}> Auto</label>
+      <label class="lab">${t('aff.nbColonnes')}</label>
+      <label class="choix"><input type="checkbox" id="affAuto" data-aff="auto" ${auto ? 'checked' : ''}> ${t('aff.auto')}</label>
       <input type="range" id="affColonnes" data-affglisse min="1" max="${COLONNES_IMPOSEES.length}" step="1"
-        value="${pos}" aria-label="Nombre de cartes par ligne" aria-describedby="affColonnesVal">
+        value="${pos}" aria-label="${t('aff.parLigne')}" aria-describedby="affColonnesVal">
       <div class="small muted" id="affColonnesVal">${auto
-        ? 'Autant de vignettes par ligne que la largeur en permet.'
-        : `${COLONNES_IMPOSEES[pos - 1]} vignette(s) par ligne, quelle que soit la largeur.`}</div>
-      ${grille ? '' : '<div class="small muted">Le mode Liste n\'a qu\'une carte par ligne : ce réglage ne vaut que pour la grille.</div>'}
+        ? t('aff.autantQue')
+        : t('aff.nParLigne', {n: COLONNES_IMPOSEES[pos - 1]})}</div>
+      ${grille ? '' : `<div class="small muted">${t('aff.listeUne')}</div>`}
     </div>
     <div class="field">
-      <label class="lab" for="affGroupe">Grouper par</label>
+      <label class="lab" for="affGroupe">${t('aff.grouperPar')}</label>
       <select id="affGroupe" data-aff="groupe">
         ${Object.keys(GROUPES).map(k =>
           `<option value="${k}" ${S.groupes[section] === k ? 'selected' : ''}>${esc(GROUPES[k].label)}</option>`).join('')}
       </select>
     </div>
     <div class="field">
-      <label class="lab" for="affTri">Trier par</label>
+      <label class="lab" for="affTri">${t('aff.trierPar')}</label>
       <select id="affTri" data-aff="tri">
         ${tris.map(k =>
           `<option value="${k}" ${S.tris[section] === k ? 'selected' : ''}>${esc(TRIS[k].label)}</option>`).join('')}
       </select>
-      <div class="small muted">L'ordre vaut à l'intérieur de chaque groupe.</div>
+      <div class="small muted">${t('aff.ordreAide')}</div>
     </div>
-    <div class="small muted">En vigueur pour ${esc(liste.libelle)} : ${esc(resumeAffichage(section))}</div>
-    <div class="small muted">« Appliquer partout » pose ce réglage sur les six listes de l'atelier —
-      ${esc(CLES_AFFICHAGE.map(c => LISTES_AFFICHAGE[c].libelle).join(', '))} — chacune ne retenant
-      que ce qu'elle sait montrer.</div>`;
+    <div class="small muted">${esc(t('aff.enVigueur', {liste: liste.libelle, resume: resumeAffichage(section)}))}</div>
+    <div class="small muted">${esc(t('aff.partoutAide', {listes: CLES_AFFICHAGE.map(c => LISTES_AFFICHAGE[c].libelle).join(', ')}))}</div>`;
   });
 }
 
@@ -130,7 +128,7 @@ function glisseColonnes(el) {
   const auto = document.getElementById('affAuto');
   if (auto) auto.checked = false;
   const dit = document.getElementById('affColonnesVal');
-  if (dit) dit.textContent = `${n} vignette(s) par ligne, quelle que soit la largeur.`;
+  if (dit) dit.textContent = t('aff.nParLigne', {n});
 }
 
 /* Le réglage choisi, recopié dans les six listes, le tri là où la liste
@@ -179,9 +177,9 @@ function openAffichageModal(section) {
   sectionAffichage = LISTES_AFFICHAGE[section] ? section : 'collection';
   positionColonnes = indexColonnes(colonnesDe(sectionAffichage));
   openDialog(LISTES_AFFICHAGE[sectionAffichage].titre, corpsAffichage(),
-    `<button type="button" class="btn foot-g" data-act="appliquerAffichagePartout">Appliquer partout</button>
-     <button type="button" class="btn" data-act="closeDialog">Annuler</button>
-     <button type="button" class="btn pri" data-act="appliquerAffichage">Appliquer</button>`);
+    `<button type="button" class="btn foot-g" data-act="appliquerAffichagePartout">${t('aff.partout')}</button>
+     <button type="button" class="btn" data-act="closeDialog">${t('commun.annuler')}</button>
+     <button type="button" class="btn pri" data-act="appliquerAffichage">${t('commun.appliquer')}</button>`);
   /* Après `openDialog`, qui remet le brouillon à zéro. */
   ouvreBrouillon(['vues', 'colonnes', 'groupes', 'tris'], majFenetreAffichage);
 }

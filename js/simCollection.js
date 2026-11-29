@@ -61,7 +61,7 @@ function trancheCouvertureCollection(cle, entrees, i, acc) {
   COUV_COLL.fait = i;
   if (i < entrees.length) { setTimeout(() => trancheCouvertureCollection(cle, entrees, i, acc), 0); }
   else {
-    const classe = (a, b) => a.nom.localeCompare(b.nom, 'fr');
+    const classe = (a, b) => a.nom.localeCompare(b.nom, localeAffichage());
     acc.listes.partielle.sort(classe); acc.listes.injouable.sort(classe);
     const n = acc.complete + acc.partielle + acc.injouable;
     acc.n = n; acc.taux = n ? acc.complete / n : 1;

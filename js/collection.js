@@ -36,13 +36,13 @@ function ajoutCollection(nom) {
   const c = find(nom);
   if (!c) return;
   ajouteACollection(nom, 1);
-  recalculerAvecProgression(`${nom} ajoutée à la collection : les suggestions en tiennent compte.`);
+  recalculerAvecProgression(t('collection.ajoutee', {nom}));
 }
 
 function retraitCollection(nom) {
   if (!(S.collection.get(nom) || 0)) return;
   retireDeCollection(nom, 1);
-  recalculerAvecProgression(`${nom} retirée de la collection : les suggestions en tiennent compte.`);
+  recalculerAvecProgression(t('collection.retiree', {nom}));
 }
 
 function collectionCards() {
@@ -88,13 +88,12 @@ function causesCollection() {
 /* La phrase qui les nomme, chacune avec le geste qui la lève. */
 function ligneCausesCollection() {
   const st = causesCollection();
-  const n = x => x.toLocaleString('fr-FR');
   const causes = [];
-  if (st.couleurs) causes.push(`${n(st.couleurs)} par vos couleurs (${esc(nomCombinaisonCouleurs(S.colors))}, barre de mana de l'en-tête)`);
-  if (st.legalite) causes.push(`${n(st.legalite)} par la légalité ${esc(fmt().label)} (fenêtre « Format »)`);
-  if (st.filtres) causes.push(`${n(st.filtres)} par vos filtres (bouton « Filtres »${filtresActifs().length ? ` : ${esc(texteFiltresActifs(', '))}` : ''})`);
-  if (st.restriction) causes.push(`${n(st.restriction)} par les restrictions de « ${esc(deckCourant().nom)} » (${esc(texteRestrictionsActives(', '))}, configuration du deck)`);
-  return causes.length ? `écartées : ${causes.join(', ')}` : 'rien n\'est écarté';
+  if (st.couleurs) causes.push(esc(t('collection.parCouleurs', {n: st.couleurs, nom: nomCombinaisonCouleurs(S.colors)})));
+  if (st.legalite) causes.push(esc(t('collection.parLegalite', {n: st.legalite, format: fmt().label})));
+  if (st.filtres) causes.push(esc(filtresActifs().length ? t('collection.parFiltresListe', {n: st.filtres, liste: texteFiltresActifs(', ')}) : t('collection.parFiltres', {n: st.filtres})));
+  if (st.restriction) causes.push(esc(t('collection.parRestrictions', {n: st.restriction, nom: deckCourant().nom, liste: texteRestrictionsActives(', ')})));
+  return causes.length ? t('collection.ecartees', {liste: causes.join(', ')}) : t('collection.rienEcarte');
 }
 
 function renderB() {
@@ -129,21 +128,21 @@ function renderB() {
   if (bodyEl) {
     bodyEl.innerHTML = `
       <div class="row" style="margin-bottom:10px">
-        <button class="btn" data-act="import">Importer</button>
-        <button class="btn" data-act="exporter" data-cible="collection">Exporter</button>
-        <button class="btn danger" data-act="wipe">Vider</button>
+        <button class="btn" data-act="import">${t('commun.importer')}</button>
+        <button class="btn" data-act="exporter" data-cible="collection">${t('commun.exporter')}</button>
+        <button class="btn danger" data-act="wipe">${t('commun.vider')}</button>
       </div>
       ${champRecherche('collection')}
-      <div class="small muted" style="margin-bottom:8px">${list.length} carte(s) différente(s) retenue(s) sur ${collectionCards().length} · ${shown} exemplaires sur ${total} dans la collection · ${ligneCausesCollection()}${rest>0?` · <b>${page.length} affichées</b> ici, les autres au bouton du bas`:''}${noteMultiple(mode)}</div>
-      ${unk ? `<div class="warnbox">${unk} carte${unk>1?'s ont':' a'} été importée${unk>1?'s':''} sans coût de mana ni texte : leur couleur, leur courbe et leurs capacités restent inconnues tant qu'elles ne sont pas complétées.
-        <button class="btn sm" data-act="enrich" style="margin-left:6px">Compléter ${unk} carte${unk>1?'s':''}</button></div>` : ''}
+      <div class="small muted" style="margin-bottom:8px">${t('collection.retenues', {n: list.length, total: collectionCards().length})} · ${t('collection.exemplaires', {n: shown, total})} · ${ligneCausesCollection()}${rest>0?` · ${t('collection.affichees', {n: page.length})}`:''}${noteMultiple(mode)}</div>
+      ${unk ? `<div class="warnbox">${t('collection.inconnues', {n: unk})}
+        <button class="btn sm" data-act="enrich" style="margin-left:6px">${t('collection.completer', {n: unk})}</button></div>` : ''}
       ${pageGroupes.length ? rendGroupes('collection', pageGroupes, mode, ents => vueDe('collection') === 'grid'
         ? `${ouvreGrille('collection', 'grid')}${ents.map(e => cardTile(e, 'collection')).join('')}</div>`
         : `<div class="list">${ents.map(e => cardRow(e, 'collection')).join('')}</div>`)
         : (total === 0
-          ? `<div class="empty">Votre collection est vide. Ajoutez une carte, ou importez une liste MTGO, avec les boutons ci-dessus.</div>`
-          : `<div class="empty">Aucune carte ne passe les filtres. Élargissez les couleurs${actifs.length ? " ou assouplissez les filtres" : ''} depuis le bouton « Filtres » de l'en-tête.</div>`)}
-      ${rest > 0 ? `<div style="text-align:center;margin-top:10px"><button class="btn" data-act="moreB">Afficher ${Math.min(PAGE, rest)} cartes de plus (${rest} restantes)</button></div>` : ''}`;
+          ? `<div class="empty">${t('collection.vide')}</div>`
+          : `<div class="empty">${t(actifs.length ? 'collection.aucuneFiltres' : 'collection.aucuneCouleurs')}</div>`)}
+      ${rest > 0 ? `<div style="text-align:center;margin-top:10px"><button class="btn" data-act="moreB">${t('collection.plus', {n: Math.min(PAGE, rest), reste: rest})}</button></div>` : ''}`;
   }
 
   restaureRecherche('collection');
@@ -158,17 +157,17 @@ function renderB() {
 /* Le bouton, sur la ligne comme sur la vignette. Il retire la carte entière,
    tous exemplaires : le « − » du champ de recherche retire un exemplaire. */
 function boutonSupprCollection(nom) {
-  return `<button class="btn sm danger" data-act="supprCollection" data-name="${esc(nom)}" title="Supprimer de la collection">✕</button>`;
+  return `<button class="btn sm danger" data-act="supprCollection" data-name="${esc(nom)}" title="${t('collection.supprimer')}">✕</button>`;
 }
 
 /* La date d'ajout, en une ligne ; le détail, une date par ligne, est dans l'infobulle. */
 function ligneDatesAjout(nom, enLigne) {
   const r = resumeDates(nom), detail = detailDates(nom).join('\n');
-  if (!r && !enLigne) return `<div class="small muted dateajout" title="${esc(detail)}">ajout : date inconnue</div>`;
-  if (!r) return `<span class="mono small muted" title="${esc(detail)}">date inconnue</span>`;
+  if (!r && !enLigne) return `<div class="small muted dateajout" title="${esc(detail)}">${t('collection.ajoutInconnu')}</div>`;
+  if (!r) return `<span class="mono small muted" title="${esc(detail)}">${t('collection.dateInconnue')}</span>`;
   return enLigne
-    ? `<span class="mono small muted" title="${esc(detail)}">ajoutée ${esc(r)}</span>`
-    : `<div class="small muted dateajout" title="${esc(detail)}">ajoutée le ${esc(r)}</div>`;
+    ? `<span class="mono small muted" title="${esc(detail)}">${esc(t('collection.ajouteeCourt', {date: r}))}</span>`
+    : `<div class="small muted dateajout" title="${esc(detail)}">${esc(t('collection.ajouteeLe', {date: r}))}</div>`;
 }
 
 /* Confirmer avant de retirer : la carte emporte ses exemplaires et ses dates. */
@@ -177,17 +176,17 @@ function openSupprCarteModal(nom) {
   if (!q) return;
   const auDeck = S.deck.get(nom) || 0;
   const dates = detailDates(nom);
-  openDialog('Supprimer de la collection',
-    `<p class="small"><b>${esc(nom)}</b> : ${q} exemplaire(s) seront retirés de la collection.</p>
-     ${nbDates(nom) ? `<p class="small muted">Les dates d'ajout sont perdues avec elle : ${dates.map(esc).join(' · ')}.</p>` : ''}
-     ${auDeck ? `<p class="small muted">${auDeck} exemplaire(s) sont dans le deck : ils y restent, et seront désormais comptés à l'achat.</p>` : ''}`,
-    `<button class="btn" value="cancel">Annuler</button>
-     <button class="btn danger" id="confirmSuppr" value="ok">Supprimer la carte</button>`);
+  openDialog(t('collection.supprimer'),
+    `<p class="small"><b>${esc(nom)}</b> : ${t('collection.supprRetires', {n: q})}</p>
+     ${nbDates(nom) ? `<p class="small muted">${t('collection.supprDates')} ${dates.map(esc).join(' · ')}.</p>` : ''}
+     ${auDeck ? `<p class="small muted">${t('collection.supprAuDeck', {n: auDeck})}</p>` : ''}`,
+    `<button class="btn" value="cancel">${t('commun.annuler')}</button>
+     <button class="btn danger" id="confirmSuppr" value="ok">${t('collection.supprCarte')}</button>`);
   const ok = document.getElementById('confirmSuppr');
   if (ok) ok.onclick = () => {
     supprimeDeCollection(nom);
     closeDialog();
-    recalculerAvecProgression(`${nom} supprimée de la collection : les suggestions en tiennent compte.`);
-    toast(`${nom} supprimée de la collection.`);
+    recalculerAvecProgression(t('collection.supprimeeReprise', {nom}));
+    toast(t('collection.supprimee', {nom}));
   };
 }

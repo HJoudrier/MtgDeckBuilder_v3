@@ -80,14 +80,14 @@ function svgGraph(g) {
     const col = GROUPS[n[2]].color;
     dots += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="${d?0.9:0.25}"
       stroke-width="${on ? 3 : 1.5}" data-node="${id}" style="cursor:pointer;stroke:${on ? 'var(--txt-vif)' : 'var(--graph2)'}">
-      <title>${esc(n[1])} — ${d} connexion(s)</title></circle>`;
+      <title>${esc(NODE[id].label)} — ${esc(t('graphe.connexions', {n: d}))}</title></circle>`;
     if (!d && !on) return;
     const deg2 = p.a * 180 / Math.PI, flip = Math.cos(p.a) < 0;
     const lx = cx + (R + 22) * Math.cos(p.a), ly = cy + (R + 22) * Math.sin(p.a);
     labels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="14" font-family="ui-sans-serif,system-ui"
       text-anchor="${flip ? 'end' : 'start'}" dominant-baseline="middle"
       transform="rotate(${flip ? deg2+180 : deg2},${lx.toFixed(1)},${ly.toFixed(1)})" data-node="${id}"
-      style="cursor:pointer;fill:${d ? 'var(--txt)' : 'var(--dim2)'}">${esc(n[1])}</text>`;
+      style="cursor:pointer;fill:${d ? 'var(--txt)' : 'var(--dim2)'}">${esc(NODE[id].label)}</text>`;
   });
 
   return `<svg viewBox="0 0 1000 1000" role="img" aria-label="Graphe circulaire des capacités">

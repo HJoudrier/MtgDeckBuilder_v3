@@ -39,7 +39,7 @@ function majBoutonAffichage() {
   if (!liste) { lucarne.innerHTML = ''; return; }
   lucarne.innerHTML = `<button type="button" class="btn sm head-filtre head-affichage" data-act="affichage" data-liste="${liste}"
     title="${esc(LISTES_AFFICHAGE[liste].titre)} : ${esc(resumeAffichage(liste))}">
-    ${AFFICHAGE_ICONE} <span class="head-affichage-t">Affichage</span>
+    ${AFFICHAGE_ICONE} <span class="head-affichage-t">${t('entete.affichage')}</span>
   </button>`;
 }
 
@@ -65,14 +65,14 @@ function renderTop() {
   const gName = nomCombinaisonCouleurs(S.colors);
 
   const manaBarHTML = `
-    <div class="head-colors" title="Filtre couleur actif (cliquer pour activer/désactiver une couleur)">
+    <div class="head-colors" title="${t('entete.filtreCouleur')}">
       <div class="head-mana-bar">
         ${COLS.map(([c, title]) => `
           <button type="button" class="mana-btn sm" data-color="${c}" aria-pressed="${S.colors.has(c)}" title="${title}">
             ${symBg(c)}
           </button>`).join('')}
       </div>
-      <button type="button" class="pill head-combo" data-act="filtres" title="Combinaison active : ${esc(gName)} (cliquer pour ouvrir les filtres)">
+      <button type="button" class="pill head-combo" data-act="filtres" title="${esc(t('entete.combinaison', {nom: gName}))}">
         <b>${esc(gName)}</b>
       </button>
     </div>
@@ -85,21 +85,21 @@ function renderTop() {
   const nbDecks = clesDecks().length;
   const deckActifPillHTML = `
     <button type="button" class="pill head-deck" id="pillDeckActif" data-act="ongletDecks"
-      title="Vous travaillez sur « ${esc(deckCourant().nom)} »${nbDecks > 1 ? ` — ${nbDecks} decks en tout` : ''} (cliquer pour la page des decks)">Deck <b>${esc(deckCourant().nom)}</b>${nbDecks > 1 ? ` <span class="filtre-n">${nbDecks}</span>` : ''}</button>
+      title="${esc(t(nbDecks > 1 ? 'entete.deckActifPlusieurs' : 'entete.deckActif', {nom: deckCourant().nom, n: nbDecks}))}">${t('entete.deck')} <b>${esc(deckCourant().nom)}</b>${nbDecks > 1 ? ` <span class="filtre-n">${nbDecks}</span>` : ''}</button>
   `;
 
   /* Le format seul. La taille du deck et sa conformité vivaient ici aussi ;
      l'onglet Deck les dit mieux — son indice porte le décompte, et son encadré
      énumère ce qu'il reste à corriger au lieu d'un seul glyphe. */
   const deckPillHTML = `
-    <button type="button" class="pill head-format" id="pillDeck" data-act="formatDialog" title="Format de jeu : ${esc(f.label)} (cliquer pour le changer)">Format <b>${esc(f.label)}</b></button>
+    <button type="button" class="pill head-format" id="pillDeck" data-act="formatDialog" title="${esc(t('entete.formatInfo', {nom: f.label}))}">${t('entete.format')} <b>${esc(f.label)}</b></button>
   `;
 
   const actifs = filtresActifs();
   const filtreBtnHTML = `
     <button type="button" class="btn sm head-filtre ${actifs.length ? 'actif' : ''}" data-act="filtres"
-      title="${actifs.length ? `Filtres actifs : ${esc(texteFiltresActifs())} (cliquer pour les modifier)` : 'Ajouter un filtre : recherche, type, nom, force, endurance, coût de mana ou prix'}">
-      ${FILTRE_ICONE} ${actifs.length ? `Filtres <span class="filtre-n">${actifs.length}</span>` : 'Filtres'}
+      title="${esc(actifs.length ? t('entete.filtresActifs', {liste: texteFiltresActifs()}) : t('entete.ajouterFiltre'))}">
+      ${FILTRE_ICONE} ${t('entete.filtres')}${actifs.length ? ` <span class="filtre-n">${actifs.length}</span>` : ''}
     </button>
   `;
 
@@ -113,17 +113,17 @@ function renderTop() {
      aucune clé à effacer, là où `filtresActifs()` en rend. */
   const restrictions = restrictionsActives();
   const chips = [
-    ...restrictions.map(a => `<span class="filtre-chip verrou" title="Restriction de « ${esc(deckCourant().nom)} » : ${esc(a.texte)} — se règle dans la configuration du deck">
+    ...restrictions.map(a => `<span class="filtre-chip verrou" title="${esc(t('entete.restriction', {nom: deckCourant().nom, texte: a.texte}))}">
       <button type="button" class="chip-txt" data-act="configDeck">${esc(a.texte)}</button>
       <span class="chip-cadenas" aria-hidden="true">🔒</span>
     </span>`),
     ...actifs.map(a => `<span class="filtre-chip" title="${esc(a.texte)}">
       <button type="button" class="chip-txt" data-act="filtres">${esc(a.texte)}</button>
-      <button type="button" class="chip-x" data-act="dropFiltre" data-cles="${esc(a.cles.join(','))}" title="Retirer ce filtre" aria-label="Retirer le filtre ${esc(a.texte)}">✕</button>
+      <button type="button" class="chip-x" data-act="dropFiltre" data-cles="${esc(a.cles.join(','))}" title="${t('entete.retirerFiltre')}" aria-label="${esc(t('entete.retirerFiltreNom', {texte: a.texte}))}">✕</button>
     </span>`)
   ];
   const filtreChipsHTML = chips.length ? `
-    <div class="head-filtres" role="group" aria-label="Filtres et restrictions en vigueur">
+    <div class="head-filtres" role="group" aria-label="${t('entete.filtresEnVigueur')}">
       ${chips.join('')}
     </div>` : '';
 
@@ -132,8 +132,8 @@ function renderTop() {
      à zéro ne serait plus jamais atteignable. */
   const budgetPillHTML = `
     <button type="button" class="pill${S.budget.total > 0 && sp > S.budget.total ? ' depasse' : ''}" id="pillBudget" data-act="budgetDialog" style="cursor:pointer" title="${S.budget.total > 0
-        ? `« ${esc(deckCourant().nom)} » : ${esc(eur(sp))} engagés sur ${esc(eur(S.budget.total))}${sp > S.budget.total ? ` — ${esc(eur(sp - S.budget.total))} de trop` : `, reste ${esc(eur(left))}`} (cliquer pour régler le budget de ce deck et les préférences d'achat Cardmarket)`
-        : `Aucun budget pour « ${esc(deckCourant().nom)} » : seules les cartes de votre collection sont proposées — cliquer pour en fixer un`}">Budget <b>${S.budget.total > 0 ? `${eur(sp)} / ${eur(S.budget.total)}` : '—'}</b></button>
+        ? esc(t(sp > S.budget.total ? 'entete.budgetDepasse' : 'entete.budgetReste', {nom: deckCourant().nom, engage: eur(sp), total: eur(S.budget.total), trop: eur(sp - S.budget.total), reste: eur(left)}))
+        : esc(t('entete.sansBudget', {nom: deckCourant().nom}))}">${t('entete.budget')} <b>${S.budget.total > 0 ? `${eur(sp)} / ${eur(S.budget.total)}` : '—'}</b></button>
   `;
 
   /* Deux pastilles disaient ici ce que la collection retenait et ce que le

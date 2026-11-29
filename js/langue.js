@@ -67,9 +67,11 @@ function remplit(s, p) {
 /* Un message codé, pour le moteur : traduit plus tard, chez chacun. */
 const msg = (cle, p) => p ? {cle, p} : {cle};
 
-const formatNombre = (n, o) => Number(n).toLocaleString(langue() === 'fr' ? 'fr-FR' : 'en-US', o);
-const formatDate = (d, o) => new Date(d).toLocaleDateString(langue() === 'fr' ? 'fr-FR' : 'en-US', o);
-const formatHeure = (d, o) => new Date(d).toLocaleString(langue() === 'fr' ? 'fr-FR' : 'en-US', o);
+/* Les nombres, les dates et l'ordre alphabétique suivent la langue. */
+const localeAffichage = () => langue() === 'fr' ? 'fr-FR' : 'en-GB';
+const formatNombre = (n, o) => Number(n).toLocaleString(localeAffichage(), o);
+const formatDate = (d, o) => new Date(d).toLocaleDateString(localeAffichage(), o);
+const formatHeure = (d, o) => new Date(d).toLocaleString(localeAffichage(), o);
 
 /* Le texte fixe de la page : `data-t` pour le contenu, `data-t-title`,
    `data-t-aria` et `data-t-placeholder` pour les attributs. */

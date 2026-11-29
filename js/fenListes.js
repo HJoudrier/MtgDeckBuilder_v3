@@ -32,7 +32,7 @@ function listeArchetypesHTML() {
     const charge = ARCH_BASE.themes[a.slug];
     return `<button type="button" class="arch-row" data-act="toggleArch" data-arch="${esc(a.slug)}" aria-pressed="${coche}">
       <span class="arch-row-h"><span class="arch-row-t">${esc(a.label)}</span>
-        <span class="arch-n">${a.n ? a.n.toLocaleString('fr-FR') + ' decks' : ''}${charge ? ` · ${charge.n} cartes` : ''}</span>
+        <span class="arch-n">${a.n ? a.n.toLocaleString(localeAffichage()) + ' decks' : ''}${charge ? ` · ${charge.n} cartes` : ''}</span>
         <span class="arch-row-x">${coche ? '✓' : ''}</span></span>
       <span class="arch-row-d">${esc(a.aide)}</span>
     </button>`;
@@ -56,11 +56,11 @@ function etatArchetypes() {
     return `EDHREC : ${esc(ARCH_BASE.erreur)}. Nouvelle tentative à la prochaine ouverture de l'atelier.${essais}`;
   }
   if (ARCH_BASE.liste.length) {
-    const date = ARCH_BASE.maj ? new Date(ARCH_BASE.maj).toLocaleDateString('fr-FR') : '';
+    const date = ARCH_BASE.maj ? new Date(ARCH_BASE.maj).toLocaleDateString(localeAffichage()) : '';
     const charges = Object.keys(ARCH_BASE.themes).length;
     const enCours = ARCH_BASE.enCours.size;
-    return `Liste établie par EDHREC : ${ARCH_BASE.liste.length.toLocaleString('fr-FR')} thème(s)${date ? `, relevés le ${date}` : ''},
-      revus une fois par semaine. Les cartes d'un thème sont cherchées à sa première utilisation${charges ? ` — ${charges} déjà chargé(s), ${ARCH_BASE.index.size.toLocaleString('fr-FR')} carte(s) référencées` : ''}${enCours ? ` · ${enCours} en cours…` : ''}.`;
+    return `Liste établie par EDHREC : ${ARCH_BASE.liste.length.toLocaleString(localeAffichage())} thème(s)${date ? `, relevés le ${date}` : ''},
+      revus une fois par semaine. Les cartes d'un thème sont cherchées à sa première utilisation${charges ? ` — ${charges} déjà chargé(s), ${ARCH_BASE.index.size.toLocaleString(localeAffichage())} carte(s) référencées` : ''}${enCours ? ` · ${enCours} en cours…` : ''}.`;
   }
   return `Les archétypes viennent d'EDHREC : la liste se charge d'elle-même à l'ouverture de l'atelier, puis les cartes
     d'un thème à sa première utilisation. Le tout est gardé en cache sur cet appareil.`;
@@ -110,12 +110,12 @@ function etatSets() {
   if (SETS_BASE.etat === 'erreur')
     return `Scryfall : ${esc(SETS_BASE.erreur)}. Nouvelle tentative à la prochaine ouverture des filtres.`;
   if (SETS_BASE.liste.length) {
-    const date = SETS_BASE.maj ? new Date(SETS_BASE.maj).toLocaleDateString('fr-FR') : '';
+    const date = SETS_BASE.maj ? new Date(SETS_BASE.maj).toLocaleDateString(localeAffichage()) : '';
     const charges = Object.keys(SETS_BASE.charges).length;
     const enCours = SETS_BASE.enCours.size;
-    return `Liste établie par Scryfall : ${SETS_BASE.liste.length.toLocaleString('fr-FR')} set(s) papier${date ? `, relevés le ${date}` : ''},
+    return `Liste établie par Scryfall : ${SETS_BASE.liste.length.toLocaleString(localeAffichage())} set(s) papier${date ? `, relevés le ${date}` : ''},
       revus une fois par semaine. Les cartes d'un set sont cherchées à sa première utilisation${charges
-        ? ` — ${charges} déjà chargé(s), ${SETS_BASE.index.size.toLocaleString('fr-FR')} carte(s) référencées` : ''}${
+        ? ` — ${charges} déjà chargé(s), ${SETS_BASE.index.size.toLocaleString(localeAffichage())} carte(s) référencées` : ''}${
         enCours ? ` · ${enCours} en cours…` : ''}.`;
   }
   return `Les sets viennent de Scryfall : la liste se charge à l'ouverture de cette fenêtre, puis les cartes

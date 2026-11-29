@@ -28,7 +28,7 @@ function lienDecksEdhrec(nom, actif) {
   const page = `ouvrir la page EDHREC de ${nom}`;
   let txt, aide;
   if (!actif)                                  { txt = 'écarté';      aide = `Ce commandant est écarté du croisement — ${page}`; }
-  else if (d && d.status !== 'error' && d.total) { txt = `${d.total.toLocaleString('fr-FR')} decks`; aide = `${d.total.toLocaleString('fr-FR')} decks recensés — ${page}`; }
+  else if (d && d.status !== 'error' && d.total) { txt = `${d.total.toLocaleString(localeAffichage())} decks`; aide = `${d.total.toLocaleString(localeAffichage())} decks recensés — ${page}`; }
   else if (d && d.status === 'error')          { txt = 'absent';      aide = `${d.error || "absent d'EDHREC"} — ${page}`; }
   else if (e.status === 'loading')             { txt = 'chargement…'; aide = `Statistiques en cours de chargement — ${page}`; }
   else                                         { txt = '—';           aide = `Statistiques non chargées — ${page}`; }

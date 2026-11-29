@@ -52,7 +52,7 @@ function lotHTML(lot) {
   const noms = [lot.deckNom, ...lot.advNoms];
   return `<div class="sim-bloc">
     <h3>${esc(lot.deckNom)} contre ${esc(lot.advNoms.join(', '))}</h3>
-    <div class="small muted">${new Date(lot.date).toLocaleString('fr-FR')} · ${r.n} parties à ${lot.nbJoueurs} joueurs · graine ${lot.graine}
+    <div class="small muted">${new Date(lot.date).toLocaleString(localeAffichage())} · ${r.n} parties à ${lot.nbJoueurs} joueurs · graine ${lot.graine}
       ${lot.arrete ? ' · arrêté avant la fin' : ''}${perime ? ` · <b>périmé</b> (${esc(perime)} changé depuis)` : ''}</div>
     <div class="sim-tuiles">
       <div class="sim-tuile"><span class="small muted">Victoires</span><b>${pct(r.taux)}</b>
@@ -96,7 +96,7 @@ function historiqueHTML(cfg) {
       <div class="small muted">Les parties d'une même graine opposent les mêmes mélanges adverses : deux decks testés sur la même table se comparent à armes égales.</div>
     </div>
     <div class="sim-bloc"><h3>Historique</h3><div class="sim-liste">${SIM_RES.lots.map(l => `<div class="sim-ligne${SIM_RES.vu === l.id ? ' actif' : ''}">
-      <span class="small">${new Date(l.date).toLocaleDateString('fr-FR')}</span> <b>${esc(l.deckNom)}</b>
+      <span class="small">${new Date(l.date).toLocaleDateString(localeAffichage())}</span> <b>${esc(l.deckNom)}</b>
       <span class="small muted">vs ${esc(l.advNoms.join(', '))} · ${pct(l.resume.taux)} · indice ${l.resume.indice.toFixed(2).replace('.', ',')}</span>
       <span class="sim-gestes"><button type="button" class="btn sm" data-act="simVoirLot" data-lot="${esc(l.id)}">Voir</button>
         <button type="button" class="btn sm" data-act="simSupprLot" data-lot="${esc(l.id)}" title="Supprimer ce lot">✕</button></span>

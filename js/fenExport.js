@@ -154,8 +154,8 @@ function openWipeModal() {
   const ex = cartes.reduce((n, e) => n + e.qty, 0);
   const auDeck = deckEntries().filter(e => (S.collection.get(e.card.name) || 0) > 0).length;
   openDialog('Vider la collection',
-    `<p class="small">Cette action retire les ${ex.toLocaleString('fr-FR')} exemplaire(s) de votre collection,
-       soit ${cartes.length.toLocaleString('fr-FR')} carte(s) différente(s). Le deck, la réserve et les cartes
+    `<p class="small">Cette action retire les ${ex.toLocaleString(localeAffichage())} exemplaire(s) de votre collection,
+       soit ${cartes.length.toLocaleString(localeAffichage())} carte(s) différente(s). Le deck, la réserve et les cartes
        à l'étude sont conservés.</p>
      ${auDeck ? `<p class="small muted">${auDeck} carte(s) du deck viennent de votre collection : elles y restent,
        et seront désormais comptées à l'achat.</p>` : ''}

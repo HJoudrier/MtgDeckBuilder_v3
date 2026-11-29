@@ -158,7 +158,7 @@ async function chargerCatalogueComplet(force) {
         else if (memo.v < 3) CAT.detail = 'archive d\'une version antérieure : rechargez le fichier Scryfall pour filtrer par set sans réseau.';
         else if (memo.v < 4) CAT.detail = 'archive d\'une version antérieure : rechargez le fichier Scryfall pour distinguer les cartes numériques.';
         invaliderCandidats();
-        recalculerAvecProgression(`L'archive Scryfall a été relue depuis ce navigateur (${CAT.cartes.length.toLocaleString('fr-FR')} cartes) : les candidates sont bâties, puis notées.`);
+        recalculerAvecProgression(`L'archive Scryfall a été relue depuis ce navigateur (${CAT.cartes.length.toLocaleString(localeAffichage())} cartes) : les candidates sont bâties, puis notées.`);
         return;
       }
     }
@@ -193,8 +193,8 @@ async function demarrerCatalogue() {
 
 /* Fenêtre signalant que les données des cartes ont pu changer. */
 function proposerMajCatalogue() {
-  const publiee = CAT.majDispo ? new Date(CAT.majDispo).toLocaleDateString('fr-FR') : '';
-  const locale = CAT.maj ? new Date(CAT.maj).toLocaleDateString('fr-FR') : '';
+  const publiee = CAT.majDispo ? new Date(CAT.majDispo).toLocaleDateString(localeAffichage()) : '';
+  const locale = CAT.maj ? new Date(CAT.maj).toLocaleDateString(localeAffichage()) : '';
   const poids = CAT.taille ? ` (${(CAT.taille/1048576).toFixed(0)} Mo)` : '';
   openDialog('Cartes existantes : une version plus récente',
     `<p class="small">${locale
