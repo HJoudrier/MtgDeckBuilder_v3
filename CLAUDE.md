@@ -52,6 +52,11 @@ test qui recharge trop vite lit l'état d'avant.
 qu'en place (`poseCorps()`, `js/suggestions.js`) : le lecteur au milieu de trois cents vignettes ne
 doit pas être renvoyé au début.
 
+**Les langues.** Aucun texte visible n'est écrit en dur : il passe par `t('zone.cle', params)`
+(`js/langue.js`) et entre dans les **deux** dictionnaires, `js/versions/fr/` et `js/versions/en/`,
+sous la même clé. Le moteur range des messages codés (`msg(cle, p)`), traduits à l'affichage.
+`node outils/verifLangues.js` doit passer après chaque changement.
+
 **Les commentaires** sont de la prose française qui dit *pourquoi*, jamais *quoi* — le code dit
 déjà quoi. Ils servent de source à `doc/fonctions.md` : la première phrase de celui qui précède une
 fonction devient son rôle dans l'inventaire.
@@ -63,6 +68,7 @@ pas). Mettre la note au-dessus de la fonction.
 ## Après un changement de code
 
 1. `node outils/genDoc.js` — réécrit `doc/fonctions.md`. Ne jamais l'éditer à la main.
+   `node outils/verifLangues.js` — les deux dictionnaires se tiennent.
 2. `README.md` et `PARCOURS.md` **seulement** si l'architecture, une décision ou un parcours change.
    Ajouter une fonction ne les concerne pas : ils ne portent aucun décompte ni aucune taille.
 3. Rehausser le marqueur `?v=` si `index.html` est touché.

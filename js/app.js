@@ -164,6 +164,11 @@ document.addEventListener('change', ev => {
     basculeTheme(t.checked);
     return;
   }
+  /* La langue agit au clic, comme le thème : tout se repeint dans l'autre (js/langue.js). */
+  if (t.dataset.act === 'langue') {
+    changeLangue(t.value);
+    return;
+  }
   if (t.dataset.act === 'toggleRarete') {
     modifieBrouillon(() => basculerRarete(t.dataset.rarete || ''));
     apresReglage('Filtre par rareté modifié : les cartes retenues et les suggestions sont recalculées.');
@@ -304,6 +309,7 @@ function demarrer() {
   /* Le thème d'abord : le petit script de `index.html` a déjà peint la page du
      bon côté, mais la sauvegarde peut porter un autre choix que sa clé. */
   reprendTheme();
+  appliqueLangueStatique();
   renderAll();
   loadSymbology();
   reprendreArchetypesEdhrec().then(trouve => {

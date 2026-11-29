@@ -7,10 +7,13 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2228 fonctions**, 383 modules, 2692 Ko de JavaScript.
+**2239 fonctions**, 386 modules, 2704 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
+| [`langue.js`](#jslanguejs) | L'atelier en français ou en anglais | 10 | 106 |
+| [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 56 |
+| [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 56 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 273 |
 | [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 258 |
 | [`synergies.js`](#jssynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
@@ -26,7 +29,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`impressions.js`](#jsimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 7 | 74 |
 | [`cartes.js`](#jscartesjs) | La base de cartes et ses index | 19 | 227 |
 | [`liens.js`](#jsliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
-| [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 211 |
+| [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 214 |
 | [`collectionDates.js`](#jscollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 153 |
 | [`decks.js`](#jsdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 200 |
 | [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 173 |
@@ -244,7 +247,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`scryfall.js`](#jsscryfalljs) | La file d'attente vers Scryfall | 7 | 181 |
 | [`recherches.js`](#jsrecherchesjs) | Les recherches nommées chez Scryfall | 10 | 210 |
 | [`decksStockage.js`](#jsdecksstockagejs) | Les dossiers de deck, rangés et relus | 4 | 125 |
-| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 300 |
+| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 304 |
 | [`fenSauvegarde.js`](#jsfensauvegardejs) | Les sections « Sauvegarde » et « Catalogue » des paramètres | 6 | 200 |
 | [`idb.js`](#jsidbjs) | Le magasin IndexedDB | 6 | 75 |
 | [`nuagePaquet.js`](#jsnuagepaquetjs) | Ce qui voyage d'un appareil à l'autre | 7 | 126 |
@@ -330,7 +333,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenFormat.js`](#jsfenformatjs) | Fenêtre « Format » | 5 | 63 |
 | [`fenNuage.js`](#jsfennuagejs) | La section « Synchronisation » de la fenêtre des paramètres | 9 | 164 |
 | [`fenVersions.js`](#jsfenversionsjs) | La fenêtre des versions synchronisées | 10 | 129 |
-| [`fenParametres.js`](#jsfenparametresjs) | Fenêtre « Paramètres » | 9 | 133 |
+| [`fenParametres.js`](#jsfenparametresjs) | Fenêtre « Paramètres » | 10 | 130 |
 | [`fenBudget.js`](#jsfenbudgetjs) | Fenêtre « Budget » | 6 | 107 |
 | [`fenDeck.js`](#jsfendeckjs) | Fenêtre « Configuration du deck » | 9 | 215 |
 | [`fenFiltres.js`](#jsfenfiltresjs) | Fenêtre « Filtres » | 10 | 215 |
@@ -392,8 +395,39 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableAnnuler.js`](#jstableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenArrets.js`](#jsfenarretsjs) | Les arrêts de la table | 5 | 55 |
 | [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 108 |
-| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 336 |
+| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 342 |
 | [`icones.js`](#jsiconesjs) |  | 0 | 21 |
+
+## js/langue.js
+
+L'atelier en français ou en anglais. *10 fonctions, 106 lignes, 4.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `langue()` | La langue de l'affichage : le choix, sinon celle du navigateur. |
+| `pluriel(l, n)` | Le pluriel d'une langue : en français, zéro et un sont au singulier. |
+| `t(cle, p)` | Le texte d'une clé, ou d'un message codé `{cle, p}`. |
+| `remplit(s, p)` | Les paramètres d'une phrase : un message codé s'y traduit à son tour. |
+| `msg(cle, p)` | Un message codé, pour le moteur : traduit plus tard, chez chacun. |
+| `formatNombre(n, o)` | — |
+| `formatDate(d, o)` | — |
+| `formatHeure(d, o)` | — |
+| `appliqueLangueStatique()` | Le texte fixe de la page : `data-t` pour le contenu, `data-t-title`, `data-t-aria` et `data-t-placeholder` pour les attributs. |
+| `changeLangue(l)` | Changer de langue : la page fixe, l'atelier, la fenêtre ouverte et la table se repeignent dans la nouvelle. |
+
+| Donnée | Rôle |
+|---|---|
+| `VERSION_FR` | — |
+| `VERSIONS` | — |
+| `LANGUES` | — |
+
+## js/versions/fr/commun.js
+
+Le dictionnaire français : la page fixe, les onglets, les Paramètres. *0 fonctions, 56 lignes, 3.6 Ko.*
+
+## js/versions/en/commun.js
+
+Le dictionnaire anglais : la page fixe, les onglets, les Paramètres. *0 fonctions, 56 lignes, 3.3 Ko.*
 
 ## js/reglesEffets.js
 
@@ -680,7 +714,7 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 ## js/etat.js
 
-État global de l'application & utilitaires. *1 fonctions, 211 lignes, 12 Ko.*
+État global de l'application & utilitaires. *1 fonctions, 214 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3692,7 +3726,7 @@ Les dossiers de deck, rangés et relus. *4 fonctions, 125 lignes, 6.3 Ko.*
 
 ## js/stockage.js
 
-La sauvegarde locale. *9 fonctions, 300 lignes, 13 Ko.*
+La sauvegarde locale. *9 fonctions, 304 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5172,12 +5206,13 @@ La fenêtre des versions synchronisées. *10 fonctions, 129 lignes, 6.8 Ko.*
 
 ## js/fenParametres.js
 
-Fenêtre « Paramètres ». *9 fonctions, 133 lignes, 6.1 Ko.*
+Fenêtre « Paramètres ». *10 fonctions, 130 lignes, 5.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `sectionParametres(titre, chapeau, corps)` | Une section de la fenêtre : un titre, une phrase qui dit ce qu'elle règle, et son contenu. |
 | `corpsApparence()` | L'apparence : le thème sombre, le dessin d'origine de l'atelier, ou le papier clair. |
+| `corpsLangue()` | La langue : deux boutons radio qui agissent au clic, comme le thème — une langue se juge à l'œil (js/langue.js). |
 | `corpsCatalogue()` | — |
 | `corpsParametres()` | Le corps entier, les trois sections à la suite. |
 | `majFenetreParametres()` | La fenêtre reste ouverte pendant qu'une archive se charge ou qu'un réglage change : son corps est réécrit sur place, le défilement gardé, et les champs de fichier rebranchés — l'ancien… |
@@ -6245,7 +6280,7 @@ Les gestes de la table interactive. *6 fonctions, 108 lignes, 5.5 Ko.*
 
 ## js/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 336 lignes, 14 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 342 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|

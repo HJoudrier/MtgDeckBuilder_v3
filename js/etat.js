@@ -166,6 +166,9 @@ const S = {
      `null` tant que rien n'a été choisi : le démarrage suit alors la
      préférence du système (`js/theme.js`). */
   sombre: null,
+  /* La langue de l'affichage, 'fr' ou 'en' (js/langue.js). `null` tant que
+     rien n'est choisi : l'atelier suit alors le navigateur. */
+  langue: null,
   onglet: 'collection',      // l'onglet ouvert : une préférence d'affichage, conservée
   graphSource: 'collection',
   showImplicit: true,

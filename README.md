@@ -16,7 +16,13 @@ css/table.css       styles de la table interactive
 css/analyse.css     styles de l'onglet Analyse
 outils/genDoc.js    écrit doc/fonctions.md à partir des sources
 outils/compareLectures.js  confronte les deux lectures du graphe sur un dépôt de Forge cloné
+outils/verifLangues.js  les deux dictionnaires se tiennent-ils, et que reste-t-il écrit en dur
 js/                 modules, chargés dans cet ordre :
+
+  — les langues —
+  langue.js         t(clé), la langue courante, les formats de nombres et de dates
+  versions/fr/*.js  le dictionnaire français, zone par zone (commun, atelier, table…)
+  versions/en/*.js  le dictionnaire anglais, mêmes zones, mêmes clés
 
   — le fond —
   reglesEffets.js   le vocabulaire du graphe : nœuds, effets, déclencheurs
@@ -555,6 +561,27 @@ que les modules ne soient chargés — ouvrir là toute la sauvegarde pour une s
 qu'on cherche à éviter, et sans elles un atelier réglé en sombre clignerait en clair à chaque
 visite. Tant que rien n'a été choisi, `S.sombre` vaut `null` et l'atelier suit la préférence du
 système.
+
+## Les langues
+
+L'atelier existe en **français** et en **anglais**, au choix dans les Paramètres (`js/langue.js`).
+Aucun texte visible n'est écrit dans le code : il est rangé par clé dans un dictionnaire par langue —
+`VERSION_FR` et `VERSION_EN`, remplis par `js/versions/fr/*.js` et `js/versions/en/*.js`, découpés
+par zone — et le code le demande par `t('onglets.decks', params)`. Une entrée est une phrase à
+paramètres (`{n}`, `{nom}`), un pluriel `{un, plusieurs}` (le français met zéro au singulier,
+l'anglais au pluriel), ou une fonction pour ce qu'une phrase ne sait pas dire. Les deux langues sont
+chargées ensemble : `changeLangue()` repeint l'atelier, la fenêtre ouverte et la table sans recharger.
+Le texte fixe d'`index.html` porte des attributs `data-t`, `data-t-title`, `data-t-aria`,
+`data-t-placeholder`, appliqués par `appliqueLangueStatique()`.
+
+La langue vit dans `S.langue`, sauvegardée. Tant que rien n'est choisi, elle suit le navigateur ;
+une sauvegarde d'avant ce réglage reste en français. Une clé que l'anglais ne connaît pas encore se
+dit en français, une clé inconnue de tous se montre telle quelle. `outils/verifLangues.js` échoue sur
+une clé absente d'une langue, et compte ce qui reste écrit en dur.
+
+Le moteur de jeu n'écrit pas de phrase : il range des **messages codés** `{cle, p}` (`msg()`), traduits
+à l'affichage — à une table, chaque joueur lit sa propre langue, et un journal rejoué se lit dans
+celle d'aujourd'hui. Le moteur raisonne toujours en anglais : noms de cartes, scripts Forge, Oracle.
 
 ## Plusieurs decks, un seul atelier
 

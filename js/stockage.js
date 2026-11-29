@@ -105,6 +105,7 @@ function snapshot() {
     filtres: S.filtres,
     vues: {...S.vues},
     sombre: S.sombre,
+    langue: S.langue || langue(),
     onglet: S.onglet,
     graphSource: S.graphSource,
     showImplicit: S.showImplicit,
@@ -256,6 +257,9 @@ function restore(d) {
   /* Le thème. Une sauvegarde d'hier ne le porte pas : `null` laisse le
      démarrage suivre la clé du thème, puis la préférence du système. */
   if (typeof d.sombre === 'boolean') S.sombre = d.sombre;
+  /* La langue. Une sauvegarde d'avant ce réglage a été faite en français :
+     elle le reste, au lieu de suivre un navigateur réglé autrement. */
+  if (VERSIONS[d.langue]) S.langue = d.langue; else if (!S.langue) S.langue = 'fr';
   if (typeof d.showImplicit === 'boolean') S.showImplicit = d.showImplicit;
   if (d.custom) S.custom = {...S.custom, ...d.custom, colorLimits:{...S.custom.colorLimits, ...(d.custom.colorLimits||{})}};
   if (d.filtres) S.filtres = {...FILTRES_VIDE, ...d.filtres};
