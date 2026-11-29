@@ -78,6 +78,15 @@ function lisEntree(ligne) {
     const descs = [m[1], m[2]].filter(Boolean).map(x => lisDescripteur(x + ' you control', {objets: true}));
     return descs.every(Boolean) ? {engagee: true, sauf: descs} : null;
   }
+  /* Les terrains lents et rapides, les terrains de bataille : un compte de ce qu'on contrôle déjà. */
+  if ((m = /^~ enters tapped unless you control (two|three|four) or (more|fewer) (other )?(.+?)$/.exec(t))) {
+    const d = lisDescripteur(m[4] + ' you control', {objets: true}), n = nombreOracle(m[1]);
+    return d ? {engagee: true, saufCompte: m[2] === 'more' ? {d, min: n} : {d, max: n}} : null;
+  }
+  if ((m = /^if you control (two|three|four) or more (other )?(.+?), ~ enters tapped$/.exec(t))) {
+    const d = lisDescripteur(m[3] + ' you control', {objets: true});
+    return d ? {engagee: true, saufCompte: {d, max: nombreOracle(m[1]) - 1}} : null;
+  }
   if ((m = /^as ~ enters, you may pay (\d+) life\. if you don't, it enters tapped$/.exec(t)))
     return {engagee: true, payeVie: +m[1]};
   return null;

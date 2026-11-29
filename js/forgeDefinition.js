@@ -223,6 +223,10 @@ function entreeForge(def, face, r) {
          engagée si elle tient, jugée à l'entrée. */
       else ent.condForge = {t: {CheckSVar: r.CheckSVar || w.ConditionCheckSVar, SVarCompare: cmp || 'GE1'}, face};
     }
+    /* Une présence comptée : les terrains lents (« unless you control two or more other lands », LT2), rapides
+       (GT2), à vérification (EQ0), les châteaux. Le terrain n'est pas encore sur le champ quand on la juge. */
+    if (w.ConditionPresent) ent.condForge = {t: {...(ent.condForge || {}).t, ConditionPresent: w.ConditionPresent,
+      ConditionCompare: w.ConditionCompare || 'GE1', ConditionZone: w.ConditionZone}, face};
     return true;
   }
   if (w.DB === 'PutCounter' && /^\d+$/.test(w.CounterNum || '1')) {

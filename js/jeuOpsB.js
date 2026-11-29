@@ -100,6 +100,21 @@ OPS.scrute = function* (P, op, ctx) {
 
 const TYPES_PERMANENTS = ['creature', 'artifact', 'enchantment', 'land', 'planeswalker', 'battle'];
 
+/* Ce que les conditions d'une entrée engagée disent, sur le champ d'à
+   présent : vrai pour engagé, faux pour dégagé, `null` sans condition. Le
+   permanent n'est pas encore sur le champ : « two or more other lands »
+   compte les autres. L'IA s'en sert pour juger le terrain à poser. */
+function entreeConditionnee(P, ctrl, o, ent) {
+  if (!ent || !ent.engagee) return null;
+  if (ent.sauf && ent.sauf.some(d => champDe(P, ctrl).some(x => correspondBase(P, x, d, null, ctrl)))) return false;
+  if (ent.saufCompte) {
+    const {d, min = 0, max = Infinity} = ent.saufCompte, n = champDe(P, ctrl).filter(x => x.id !== o.id && correspondBase(P, x, d, null, ctrl)).length;
+    return !(n >= min && n <= max);
+  }
+  if (ent.condForge) return conditionForge(P, ent.condForge.t, {face: ent.condForge.face, ctx: {cibles: [], memo: [], memoJ: []}, src: o, ctrl, op: {}});
+  return ent.sauf ? true : null;
+}
+
 /* Un permanent arrive sur le champ, avec sa façon d'entrer : engagé,
    engagé sauf si, en payant de la vie, avec des marqueurs, et la loyauté
    d'un planeswalker. Rend l'identifiant du nouvel objet. */
@@ -112,11 +127,8 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
   let engage = !!opts.engage || !!ent.engagee || (!!ent.siJouee && !!opts.terrainJoue);
   /* « Instead sacrifice each other permanent named… » (Sheltered Valley). */
   if (ent.sacMemeNom) champDe(P, ctrl).filter(x => x.id !== id && x.def.nom === d0.nom).forEach(x => sacrifie(P, x.id));
-  if (ent.engagee && ent.sauf && ent.sauf.some(d => champDe(P, ctrl).some(x => correspondBase(P, x, d, null, ctrl)))) engage = false;
-  if (ent.engagee && ent.condForge && !opts.engage) {
-    const env = {face: ent.condForge.face, ctx: {cibles: [], memo: [], memoJ: []}, src: o, ctrl, op: {}};
-    engage = conditionForge(P, ent.condForge.t, env);
-  }
+  const cond = opts.engage ? null : entreeConditionnee(P, ctrl, o, ent);
+  if (cond != null) engage = cond;
   /* « Creatures your opponents control enter tapped » (js/forgeRemplacements.js). */
   if (!engage && entreeEngageeParAutre(P, d0, ctrl, o)) engage = true;
   /* « Lands you control enter untapped » (js/forgeDegagements.js). */
