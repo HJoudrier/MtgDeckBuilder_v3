@@ -11,10 +11,13 @@
 /* Une définition — un sort lancé, une carte qu'on réduit — répond-elle ?
    La partie (`P`) n'est donnée que par qui en a besoin : un filtre qui
    regarde les commandants (« shares a creature type with your commander »)
-   ne se juge pas sans elle, et ne laisse rien passer. */
-function forgeValideDef(def, valid, ctrl, lanceur, id, P = null, source = null) {
+   ne se juge pas sans elle, et ne laisse rien passer.
+   `depuis` — la zone d'où le sort est lancé — rend lisibles les filtres sur l'origine (`wasCastFromTheirHand`) : sans lui l'objet
+   fictif n'a pas de `lance`, et un `Card.!wasCastFromTheirHand` laisserait passer même un sort lancé depuis la main. */
+function forgeValideDef(def, valid, ctrl, lanceur, id, P = null, source = null, depuis = null) {
   const pseudo = {id, def, lki: true, zone: 'pile', ctrl: lanceur, prop: lanceur, types: def.types, sousTypes: def.sousTypes,
-    supers: def.supers, couleurs: def.couleurs, mots: def.mots, force: def.force || 0, endurance: def.endurance || 0, marq: {}};
+    supers: def.supers, couleurs: def.couleurs, mots: def.mots, force: def.force || 0, endurance: def.endurance || 0, marq: {},
+    ...(depuis ? {lance: {par: lanceur, depuis}} : {})};
   return forgeValideObjet(P, pseudo, valid, source || {id}, ctrl, null);
 }
 

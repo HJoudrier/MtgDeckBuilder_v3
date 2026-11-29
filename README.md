@@ -2118,7 +2118,8 @@ déjà ou note désormais :
   N'ghathrod), jugés sur `P.entresTour` ; **`milledThisTurn`** (The Master, Transcendent) : `deplace()` marque la carte
   meulée (`o.meuleTour`) ;
 - **comment un sort a été lancé** : `wasCastFromTheirHand` (Ghostly Pilferer, Drannith Magistrate : le sort venait de la
-  main de qui le lance), `CastSa Spell.MayPlaySource`, `Spell.ManaFromTreasure`, `Spell.ManaSpent EQ0` ;
+  main de qui le lance). Un sort qu'on juge sur sa définition (`forgeValideDef()`) n'a pas encore d'objet ni de `lance` : l'appelant
+  passe l'origine (`depuis`, celle de l'évènement `lance` ou de `sortInterdit()`), sans quoi `Card.!wasCastFromTheirHand` laisse tout passer, `CastSa Spell.MayPlaySource`, `Spell.ManaFromTreasure`, `Spell.ManaSpent EQ0` ;
 - **le combat** : `attackingYou` (le défenseur est vous, ou un planeswalker qui vous appartient), `attackedThisCombat`,
   `dealtCombatDamageThisTurn You` (l'historique du tour garde qui a blessé quel joueur au combat) ;
 - **le déclencheur** : `TriggeredAttacker`, `TriggeredNewCard`, et la tête de joueur `OppNonTriggeredTarget` (Parapet
@@ -2575,7 +2576,8 @@ types avec eux (aucune n'a reculé). Chaque terrain avait sa propre mécanique :
 - **Sunken Palace** : `SpellAbilityCast` écoute le sort lancé et la capacité activée ; `activeCapacite()` retient les sources de mana de la capacité (`manaDeSources`) comme `lanceSort()` le fait du sort ;
   `CopySpellAbility` copie l'élément de pile d'une capacité, avec de nouvelles cibles. Exiler sept cartes du cimetière se paie sans choix, les premières.
 - **Arena** : l'emplacement de cible porte `choisisseur` — l'adversaire répond à la question, parmi ses propres créatures. **Stardew Valley** : le joueur choisi décide de prendre le contrôle,
-  et lui seul (`Chooser$ ChosenPlayer`). **Sorrow's Path** : deux bloqueurs échangent leurs attaquants (`SwitchBlock`), si l'un et l'autre le peuvent.
+  et lui seul (`Chooser$ ChosenPlayer`). **Elemental Teachings** : `Chooser$ Opponent` sur un `ChangeZone` fait désigner les cartes par un adversaire — le lanceur nomme lequel
+  s'ils sont plusieurs (`adversaireChoisisseur()`), et la question lui est posée à lui, pas au lanceur. **Sorrow's Path** : deux bloqueurs échangent leurs attaquants (`SwitchBlock`), si l'un et l'autre le peuvent.
 - **Crucible of the Spirit Dragon, Throne of Makindi** : du mana restreint payé en marqueurs. Le solveur reçoit une option par quantité possible (jusqu'à cinq mana, chaque combinaison de
   couleurs), retire les marqueurs en payant, et ne les offre qu'aux sorts et capacités que `RestrictValid$` permet — y compris « kicked » (`kickePaiement`).
 - **Meld** (Hanweir Battlements, Gisela et Bruna, Urza, Mishra…) : la face fusionnée est la face arrière de la carte primaire ; le permanent est la primaire, entrée avec cette face, et la seconde
