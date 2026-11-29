@@ -23,10 +23,9 @@ const REPEINT = {charpente: '', html: {}};
    changent jamais. */
 function charpentePartie() {
   return `<div class="tr-haut"><div class="tr" data-region="etape"></div>
+      <div class="tr" data-region="annule"></div>
       <button type="button" class="tr-btn" data-act="tJournal">Journal</button>
       <button type="button" class="tr-btn" data-act="tMenu" aria-label="Menu de la table">☰</button></div>
-    <div class="tr" data-region="fil"></div>
-    <div class="tr" data-region="annule"></div>
     <div class="tr" data-region="alertes"></div>
     <div class="tr-plateau" data-defile="plateau"><div class="tr" data-region="adv"></div></div>
     <div class="tr" data-region="question"></div>
@@ -78,9 +77,11 @@ function peinsRegions(el, regions, charpente) {
 /* Les dernières lignes du journal, qui disent ce que les autres ont fait. */
 function journalTableLignes() { return TABLE.role === 'hote' ? journalTable() : (TABLE.journal || []); }
 
+/* La dernière, lue au centre de la ligne de front (js/tableFront.js) : un
+   toucher ouvre le journal entier. */
 function filHTML() {
   const l = journalTableLignes().filter(x => !/^— Tour/.test(x.txt)).slice(-1)[0];
-  return l ? `<button type="button" class="tr-fil" data-act="tJournal">${esc(l.txt)}</button>` : '';
+  return l ? `<button type="button" class="tfr-fil" data-act="tJournal" title="Ouvrir le journal">${esc(l.txt)}</button>` : '';
 }
 
 /* Le menu de la table : la disposition, les arrêts, quitter. */
@@ -122,7 +123,7 @@ function finHTML(v) {
 
 function regionsPartie(v) {
   const question = questionHTML(TABLE.question, v);
-  return {etape: etapeHTML(v), fil: filHTML(), annule: annulerHTML(),
+  return {etape: etapeHTML(v), annule: annulerHTML(),
     alertes: (typeof alertesInvitesHTML === 'function' ? alertesInvitesHTML() : '') + (TABLE.liaisonPerdue ? perteHoteHTML() : ''),
     adv: adversairesTableHTML(v), front: frontHTML(v), moi: moiHTML(v), main: mainHTML(v),
     question: question ? `<div class="tq a-vous">${question}</div>` : '',
@@ -153,6 +154,7 @@ function renduTable() {
      neuve (js/tableCoups.js). */
   const coups = neuve ? null : planCoups(prec, v);
   appliquePage();
+  appliqueDecale(el);
   posePile(v);
   recacheCoups(el);
   traceFleches();

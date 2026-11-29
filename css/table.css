@@ -39,7 +39,6 @@ body.table-ouverte{overflow:hidden}
 .tr-actif{color:var(--brass);font-weight:600}
 .tr-actif::before{content:'· ';color:var(--dim);font-weight:400}
 .tr-btn{min-width:38px;height:32px;border:1px solid var(--line2);border-radius:8px;background:var(--panel2);color:var(--txt);font:inherit;font-size:13px;padding:0 10px;cursor:pointer;flex:0 0 auto}
-.tr-fil{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--bg2);color:var(--dim);font:inherit;font-size:12px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .tr-plateau{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 6px}
 .en-partie [data-region="front"],.en-partie [data-region="moi"],.en-partie [data-region="main"],.en-partie [data-region="question"],.en-partie [data-region="fin"]{flex:0 0 auto}
 .en-partie [data-region="moi"]{--tw:58px;border-top:1px solid var(--line2);background:var(--bg2);padding:2px 6px 0}
@@ -51,8 +50,6 @@ body.table-ouverte{overflow:hidden}
 .tj.prio .tj-vie,.ar-onglet.prio{animation:tb-prio 1.6s ease-in-out infinite}
 @keyframes tb-prio{50%{box-shadow:0 0 0 3px var(--brass-a3),0 0 10px var(--brass)}}
 .tj.actif .tj-nom b::before{content:'▶ ';color:var(--brass);font-size:.8em}
-.tr-fil{animation:tb-neuf 1.2s ease-out}
-@keyframes tb-neuf{from{background:var(--brass-a3);color:var(--txt-vif)}}
 
 /* ---------- Une carte ---------- */
 .tc{--w:var(--tw,58px);--h:calc(var(--w) * 1.396);position:relative;flex:0 0 auto;width:var(--w);height:var(--h);padding:0;margin:0;border:0;
@@ -262,7 +259,6 @@ button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--p
   .en-partie [data-region="moi"]{--tw:46px}
   .en-partie [data-region="main"]{--tw:50px}
   .tc-rang.arriere{--tw:36px}
-  .tr-fil{display:none}
 }
 
 /* Un grand écran : des cartes plus grandes, et les adversaires de l'Arène côte à côte. */
@@ -294,4 +290,4 @@ button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--p
 /* Un écran bas : la carte du contexte rapetisse, pour laisser voir le plateau. */
 @media (max-height:700px){.tq-ctx .tc{--tw:38px !important}.tq-ctx-texte{max-height:4.6em;overflow-y:auto}}
 
-.tr-annule{margin:2px 6px;align-self:flex-start}
+.tr-annule{white-space:nowrap}

@@ -22,6 +22,7 @@ function gestesTable(act, b) {
     case 'tPasserTour': passeTour(); return true;
     case 'tGrise': return true;
     case 'tAnnuler': annuleTable(); return true;
+    case 'tDecale': basculeDecale(); return true;
     case 'tSuite': if (TABLE.suite) TABLE.suite(); return true;
     case 'tTour': faitTour(); return true;
     case 'tPileCarte': touchePile(i, +b.dataset.id); return true;

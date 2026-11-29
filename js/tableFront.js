@@ -2,7 +2,8 @@
    js/tableFront.js — La ligne de front et le bouton de tour
 
    Entre les adversaires et son propre champ court une ligne : l'étape à
-   gauche, la pile au centre (en tunnel, js/tablePile.js), et à droite,
+   gauche, ce qui vient de se passer dessous (la dernière ligne du journal),
+   la pile au centre (en tunnel, js/tablePile.js), et à droite,
    sous le pouce, un bouton rond
    dont le libellé dit ce qui va se passer — « Combat », « Attaquer (2) »,
    « Laisser résoudre », « Fin du tour ». Une phrase dessous le précise.
@@ -10,7 +11,8 @@
 
    Le bandeau des questions (js/tableQuestions.js), juste au-dessus de la ligne, ne garde que les questions qui
    ne tiennent pas dans un bouton : une cible à prendre dans une liste, X,
-   les modes, oui ou non, le mulligan — et le mana qu'on engage à la main.
+   les modes, oui ou non, le mulligan. Une poignée en haut de la ligne la
+   descend sur son propre champ (js/tableDecale.js).
    ===================================================================== */
 
 /* Le libellé de « passer », pile vide, pendant son propre tour : l'étape
@@ -125,7 +127,9 @@ function frontHTML(v) {
   /* Une question de choix occupe le bandeau : le tunnel se replie pour lui laisser la place. */
   const replie = pile && q && !/^(priorite|attaquants|bloqueurs)$/.test(q.q);
   return `<div class="tfr${a && a.fort ? ' fort' : ''}${TABLE.question ? ' a-vous' : ''}${pile ? ' avec-pile' : ''}${replie ? ' pile-repliee' : ''}">
+      <button type="button" class="tfr-poignee" data-act="tDecale" aria-label="Descendre la ligne de front sur votre champ"></button>
       <div class="tfr-gauche">${phasesPointsHTML(v)}</div>
+      ${filHTML()}
       <div class="tfr-centre">${pile ? '<div class="tpi-place"></div>' : ''}</div>
       <div class="tfr-cmd"><div class="tfr-puces">${pucesHTML(v)}</div>${a ? boutonTourHTML(a) : ''}</div>
       <div class="tfr-phrase${alerte ? ' erreur' : ''}">${esc(phrase)}</div>

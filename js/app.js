@@ -39,6 +39,11 @@ document.addEventListener('pointerdown', pileDebut);
 document.addEventListener('pointermove', pileBouge, {passive: true});
 document.addEventListener('pointerup', pileFin);
 document.addEventListener('pointercancel', pileFin);
+/* Et la ligne de front qu'on descend sur son champ (js/tableDecale.js). */
+document.addEventListener('pointerdown', decaleDebut);
+document.addEventListener('pointermove', decaleBouge, {passive: true});
+document.addEventListener('pointerup', decaleFin);
+document.addEventListener('pointercancel', decaleFin);
 document.addEventListener('contextmenu', ev => { if (loupeContextuelle(ev)) ev.preventDefault(); });
 document.addEventListener('scroll', defileTable, {capture: true, passive: true});
 

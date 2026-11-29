@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2193 fonctions**, 379 modules, 2667 Ko de JavaScript.
+**2199 fonctions**, 380 modules, 2671 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -369,12 +369,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tablePhases.js`](#jstablephasesjs) | Où en est le tour, et qui a la main | 2 | 51 |
 | [`tableFleches.js`](#jstableflechesjs) | Ce qui vise quoi : des liens d'or, des flèches | 13 | 199 |
 | [`tableEclairs.js`](#jstableeclairsjs) | Les liens d'or, en arcs électriques | 5 | 111 |
-| [`tableRendu.js`](#jstablerendujs) | La table, peinte depuis une vue | 10 | 164 |
+| [`tableRendu.js`](#jstablerendujs) | La table, peinte depuis une vue | 10 | 166 |
 | [`tableQuestions.js`](#jstablequestionsjs) | Répondre à une question du moteur, à la main | 14 | 169 |
 | [`tableCombat.js`](#jstablecombatjs) | Attaquer et bloquer, au doigt | 4 | 49 |
 | [`tableBloque.js`](#jstablebloquejs) | Bloquer en glissant une créature sur son attaquant | 9 | 129 |
-| [`tableFront.js`](#jstablefrontjs) | La ligne de front et le bouton de tour | 8 | 134 |
+| [`tableFront.js`](#jstablefrontjs) | La ligne de front et le bouton de tour | 8 | 138 |
 | [`tablePile.js`](#jstablepilejs) | La pile en profondeur | 15 | 219 |
+| [`tableDecale.js`](#jstabledecalejs) | Descendre la ligne de front sur son propre champ | 6 | 75 |
 | [`tableEclats.js`](#jstableeclatsjs) | Ce que l'œil voit d'un coup | 15 | 224 |
 | [`tableCoups.js`](#jstablecoupsjs) | Les coups qui portent | 18 | 256 |
 | [`tableLever.js`](#jstableleverjs) | Lever une carte, puis la jouer | 7 | 113 |
@@ -387,8 +388,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableReprise.js`](#jstablereprisejs) | Reprendre une partie après un rechargement | 4 | 70 |
 | [`tableAnnuler.js`](#jstableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenArrets.js`](#jsfenarretsjs) | Les arrêts de la table | 5 | 55 |
-| [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 107 |
-| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 329 |
+| [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 108 |
+| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 334 |
 | [`icones.js`](#jsiconesjs) |  | 0 | 21 |
 
 ## js/reglesEffets.js
@@ -5782,7 +5783,7 @@ Les liens d'or, en arcs électriques. *5 fonctions, 111 lignes, 5.2 Ko.*
 
 ## js/tableRendu.js
 
-La table, peinte depuis une vue. *10 fonctions, 164 lignes, 8.5 Ko.*
+La table, peinte depuis une vue. *10 fonctions, 166 lignes, 8.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5791,7 +5792,7 @@ La table, peinte depuis une vue. *10 fonctions, 164 lignes, 8.5 Ko.*
 | `restaureDefile(el, m)` | — |
 | `peinsRegions(el, regions, charpente)` | Peindre les régions qui ont changé, et elles seules. |
 | `journalTableLignes()` | Les dernières lignes du journal, qui disent ce que les autres ont fait. |
-| `filHTML()` | — |
+| `filHTML()` | La dernière, lue au centre de la ligne de front (js/tableFront.js) : un toucher ouvre le journal entier. |
 | `menuHTML()` | Le menu de la table : la disposition, les arrêts, quitter. |
 | `finHTML(v)` | — |
 | `regionsPartie(v)` | — |
@@ -5861,7 +5862,7 @@ Bloquer en glissant une créature sur son attaquant. *9 fonctions, 129 lignes, 5
 
 ## js/tableFront.js
 
-La ligne de front et le bouton de tour. *8 fonctions, 134 lignes, 8.1 Ko.*
+La ligne de front et le bouton de tour. *8 fonctions, 138 lignes, 8.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5900,6 +5901,23 @@ La pile en profondeur. *15 fonctions, 219 lignes, 10 Ko.*
 | `pileDebut(ev)` | — |
 | `pileBouge(ev)` | Le doigt descend : ce qui était derrière s'avance, d'un cran tous les quarante-six pixels, et la carte suit le doigt entre deux crans. |
 | `pileFin(ev)` | Le doigt se lève : la pile se cale sur le cran le plus proche, et le clic qui suit est avalé. |
+
+## js/tableDecale.js
+
+Descendre la ligne de front sur son propre champ. *6 fonctions, 75 lignes, 2.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `decaleMax(el)` | Le plus bas où la ligne peut descendre : la hauteur de son champ. |
+| `appliqueDecale(el)` | Le décalage posé sur la table, borné par la hauteur du champ d'à présent. |
+| `basculeDecale()` | Un toucher sur la poignée, sans glissé : tout en bas, ou tout en haut. |
+| `decaleDebut(ev)` | — |
+| `decaleBouge(ev)` | Le doigt descend : la ligne le suit, jusqu'au bas de son champ. |
+| `decaleFin(ev)` | Un glissé qui a servi avale le clic qui le termine. |
+
+| Donnée | Rôle |
+|---|---|
+| `DECALE` | — |
 
 ## js/tableEclats.js
 
@@ -6150,7 +6168,7 @@ Les arrêts de la table. *5 fonctions, 55 lignes, 2.7 Ko.*
 
 ## js/gestesTable.js
 
-Les gestes de la table interactive. *6 fonctions, 107 lignes, 5.5 Ko.*
+Les gestes de la table interactive. *6 fonctions, 108 lignes, 5.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6163,7 +6181,7 @@ Les gestes de la table interactive. *6 fonctions, 107 lignes, 5.5 Ko.*
 
 ## js/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 329 lignes, 14 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 334 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|

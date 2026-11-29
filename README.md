@@ -393,6 +393,7 @@ js/                 modules, chargés dans cet ordre :
   tableBloque.js    bloquer en glissant une créature sur son attaquant
   tableFront.js     la ligne de front : la pile et le bouton de tour
   tablePile.js      la pile en profondeur, un tunnel qu'on fait défiler d'un glissé
+  tableDecale.js    descendre la ligne de front sur son propre champ, d'une poignée
   tableEclats.js    ce que l'œil voit d'un coup : élan, entaille, éclats, carte tranchée
   tableCoups.js     les coups qui portent, lus d'une vue à la suivante
   tableLever.js     lever une carte puis la jouer, ou la pousser vers le haut
@@ -687,7 +688,8 @@ en cartouches qu'on déplie.
 
 **Le bouton de tour** (`js/tableFront.js`, `js/tableLever.js`). On décidait au pied de l'écran, dans
 un bandeau sous sa main, loin des cartes. Une **ligne de front** court maintenant entre les
-adversaires et son propre champ : l'étape à gauche, en points, la pile au centre, et à droite, sous
+adversaires et son propre champ : l'étape à gauche, en points, la dernière ligne du journal dessous
+— ce qui vient de se passer, qu'un toucher ouvre en entier (`filHTML()`) —, la pile au centre, et à droite, sous
 le pouce, un bouton rond dont le libellé dit ce qui va se passer — « Combat », « Laisser résoudre »,
 « Attaquer (2) », « Bloquer (1) », « Fin du tour » —, une phrase dessous le précisant
 (`actionTour()`). Des puces au-dessus portent le reste : « Toutes », « Aucune », l'adversaire visé,
@@ -817,6 +819,13 @@ au bandeau la place de ses choix ; ses cartes montent d'un quart de leur largeur
 pas sur le bandeau. La partie hébergée est rangée à chaque réponse dans IndexedDB (`table-partie`) : le moteur
 étant déterministe, la graine, les fiches et les réponses suffisent à la **rejouer à l'identique**
 après un rechargement.
+
+**Descendre la ligne de front** (`js/tableDecale.js`). Une pile haute ou un bandeau de question
+font grandir le centre, et le plateau adverse — qui prend la place qui reste — se réduit. Une poignée
+en haut de la ligne la descend d'un glissé par-dessus son propre champ, ou d'un toucher tout en bas.
+Le décalage n'est qu'une **marge négative** sous la ligne (`--decale`) : le plateau s'allonge d'autant,
+le champ et la main restent en place, recouverts par le haut, jamais au-delà de la hauteur du champ.
+Il vit le temps de la page (`TABLE.decale`).
 
 **Payer son mana soi-même** (`js/jeuManaManuel.js`). Par défaut le solveur de `js/jeuMana.js` paie à la
 place du joueur, et choisit les terrains qu'il engage. Un siège humain peut passer au **paiement
@@ -2537,7 +2546,7 @@ qu'il dirige ; Critical Hit lit tout jet de dé comme naturel (le moteur ne modi
 - **Montrer toutes les cartes révélées** (Sanar, Etali). `DigUntil` et `Dig` notent ce qu'ils révèlent (`noteRevelation()`, `P.revelees`, valable pour la résolution en cours) ; le choix de cartes qui en touche une
   (`choisitCartes()`) et la question « le faire ? » d'un effet optionnel emportent la liste (`extra.revelees`), suivie à travers les déplacements (`suit()`). L'interface montre toutes les cartes, grise celles qu'on ne
   peut pas prendre (`tGrise`). Limite : un choix à un seul candidat obligatoire se fait sans question, donc sans cette liste ; les révélations d'un adversaire ne sont montrées que dans une question qu'on se voit poser.
-- **Annuler.** Le moteur étant déterministe, `annuleTable()` rejoue la partie avec les réponses qui précèdent la dernière de ce siège (`TABLE.points`, relevés par `recoitReponse()`) ; le bouton « ↶ Annuler » paraît quand une
+- **Annuler.** Le moteur étant déterministe, `annuleTable()` rejoue la partie avec les réponses qui précèdent la dernière de ce siège (`TABLE.points`, relevés par `recoitReponse()`) ; le bouton « ↶ Annuler », dans l'entête à côté de « Journal », paraît quand une
   question attend le joueur et qu'aucun autre humain ne joue à la table. Les automates sont refaits avec un agent neuf : ils peuvent jouer autrement qu'avant.
 
 **Correctif : les Umbra** (`js/forgeInstantsE.js`). `AffectedDefined$ AttachedBy Self`, qu'écrivent une cinquantaine de cartes (Snake Umbra, Hyena Umbra…), n'était pas une désignation que le moteur sût lire : la

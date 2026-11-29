@@ -21,7 +21,7 @@ function peutAnnulerTable() {
 }
 
 function annulerHTML() {
-  return peutAnnulerTable() ? `<button type="button" class="btn sm tr-annule" data-act="tAnnuler" title="Revenir à avant votre dernière réponse">↶ Annuler</button>` : '';
+  return peutAnnulerTable() ? `<button type="button" class="tr-btn tr-annule" data-act="tAnnuler" title="Revenir à avant votre dernière réponse">↶ Annuler</button>` : '';
 }
 
 function annuleTable() {
