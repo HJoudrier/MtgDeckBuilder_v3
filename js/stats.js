@@ -91,20 +91,20 @@ function renderC() {
         <div class="stat"><div class="v">${usable}</div><div class="k">${t('stats.jouables', {max: f.maxCopies>=99?'∞':f.maxCopies})}</div></div>
         <div class="stat"><div class="v">${eur(fl.value)}</div><div class="k">${t('stats.valeurFiltree')}</div></div>
       </div>
-      <h3 style="margin:14px 0 6px;font-size:15px">${t('stats.parCouleur')}</h3>
+      <h3 class="titre-bloc">${t('stats.parCouleur')}</h3>
       <div class="statgrid">
         ${['W','U','B','R','G','C'].map(c => `<div class="stat"><div class="v" style="color:var(--${c}-txt)">${fl.byColor[c]}</div><div class="k">${symIcon(c,'sm')} ${t('stats.auTotal', {n: all.byColor[c]})}</div></div>`).join('')}
       </div>
-      <h3 style="margin:14px 0 6px;font-size:15px">${t('stats.typesCouleurs')}</h3>
+      <h3 class="titre-bloc">${t('stats.typesCouleurs')}</h3>
       <div class="scroll"><table class="tbl">
         <thead><tr><th>${t('stats.type')}</th>${['W','U','B','R','G','C'].map(c => `<th>${symIcon(c,'sm')}</th>`).join('')}<th>${t('stats.total')}</th><th>${t('stats.collection')}</th></tr></thead>
         <tbody>${TYPE_ORDER.filter(ty => all.byType[ty] > 0).map(ty => `<tr><td>${nomType(ty)}</td>
           ${['W','U','B','R','G','C'].map(c => `<td class="${fl.matrix[ty][c]?'':'muted'}">${fl.matrix[ty][c]||'·'}</td>`).join('')}
           <td><b>${fl.byType[ty]}</b></td><td class="muted">${all.byType[ty]}</td></tr>`).join('')}</tbody>
       </table></div>
-      <h3 style="margin:14px 0 6px;font-size:15px">${t('stats.courbe')}</h3>
+      <h3 class="titre-bloc">${t('stats.courbe')}</h3>
       ${histogram(cmcSplit, true)}
-      <div class="small muted" style="margin-top:6px">${t('stats.courbeAide')}</div>`;
+      <div class="small muted mt-2">${t('stats.courbeAide')}</div>`;
   }
 
   const hintEl = document.getElementById('hintC');

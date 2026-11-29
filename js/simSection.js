@@ -1,9 +1,12 @@
 /* =====================================================================
-   js/simSection.js — La section « Simulation »
+   js/simSection.js — La section « Simulation », sous « Construire »
 
-   La table — le deck testé, le nombre de joueurs, le deck de chaque
-   siège, le nombre de parties —, la couverture de la table, la progression d'un lot, puis ses résultats
-   (js/simResultats.js). `renderK()` passe à chaque `renderAll()`, la page
+   La table — le deck en cours, les adversaires qu'on lui ajoute un à un, le
+   nombre de parties, de tours, le niveau des joueurs automatiques —, ce que
+   le moteur comprend de chaque deck de la table, la progression d'un lot,
+   puis ses résultats (js/simResultats.js). La couverture de toute la
+   collection vit dans les paramètres, section « Cartes Forge », et la partie
+   qu'on joue soi-même dans l'espace « Jouer ». `renderK()` passe à chaque `renderAll()`, la page
    fût-elle cachée : il ne fait que peindre, et ne compile la couverture que
    sous les yeux, gardée sous une signature.
    ===================================================================== */
@@ -30,38 +33,74 @@ function optionsHTML(paires, choisi) {
   return paires.map(([v, l]) => `<option value="${esc(v)}"${v === choisi ? ' selected' : ''}>${esc(l)}</option>`).join('');
 }
 
-/* La table : les réglages d'un lot. */
+/* Une ligne d'adversaire : son deck, qu'on change sur place, et de quoi le
+   retirer. Les decks de l'atelier y sont tous offerts, les siens comme les
+   externes. */
+function adversaireHTML(k, i, advs) {
+  return `<div class="sim-ligne sim-adv">
+    <span class="pill">${t('simSec.siege', {n: i + 2})}</span>
+    <select data-sim="siege" data-i="${i}" aria-label="${esc(t('simSec.siege', {n: i + 2}))}">${optionsHTML(advs.filter(([v]) => v), k)}</select>
+    <span class="sim-gestes"><button type="button" class="btn sm" data-act="simRetirerAdv" data-i="${i}">${t('commun.retirer')}</button></span>
+  </div>`;
+}
+
+/* La table : le deck en cours, les adversaires qu'on lui ajoute un à un, et
+   les réglages d'un lot. */
 function tableHTML(cfg) {
-  const decks = clesDecks().map(k => [k, S.decks[k].nom + ' · ' + (FORMATS[S.decks[k].format] || {}).label]);
+  const d = S.decks[cfg.deck] || {};
   const advs = optionsSiege();
   const enCours = SIM.etat === 'encours' || SIM.etat === 'prepare';
+  const plein = cfg.sieges.length >= SIM_ADVERSAIRES_MAX;
   return `<div class="sim-bloc">
     <h3>${t('simSec.table')}</h3>
-    <label class="sim-champ">${t('simSec.deckTeste')} <select data-sim="deck">${optionsHTML(decks, cfg.deck)}</select></label>
-    <label class="sim-champ">${t('simSec.joueurs')} <select data-sim="nbJoueurs">${optionsHTML([2, 3, 4, 5, 6].map(n => [String(n), String(n)]), String(cfg.nbJoueurs))}</select></label>
-    ${cfg.sieges.map((k, i) => `<label class="sim-champ">${t('simSec.siege', {n: i + 2})}
-      <select data-sim="siege" data-i="${i}">${optionsHTML(advs, k)}</select></label>`).join('')}
+    <div class="small mb-2">${t('simSec.deckTeste')} <b>${esc(d.nom || '')}</b> · ${esc((FORMATS[d.format] || {}).label || '')}
+      <span class="muted">— ${t('simSec.deckEnCours')}</span></div>
+    <h4>${t('simSec.adversaires')}</h4>
+    <div class="sim-liste">${cfg.sieges.map((k, i) => adversaireHTML(k, i, advs)).join('')
+      || `<div class="small muted">${t('simSec.aucunAdv')}</div>`}</div>
+    <div class="row mt-2">
+      <button type="button" class="btn sm" data-act="simAjoutAdv" ${plein || enCours ? 'disabled' : ''}>+ ${t('simSec.ajoutAdv')}</button>
+      <span class="small muted">${t('simSec.joueursN', {n: cfg.nbJoueurs})}</span>
+    </div>
+    <h4>${t('simSec.reglages')}</h4>
     <div class="row">
-      <label class="sim-champ court">${t('simRes.partiesCourt')} <input type="number" min="1" max="2000" data-sim="parties" value="${cfg.parties}"></label>
-      <label class="sim-champ court" title="${t('simSec.graineAide')}">${t('simSec.graine')} <input type="number" min="1" data-sim="graine" value="${cfg.graine}"></label>
-      <label class="sim-champ court" title="${t('simSec.toursMaxAide')}">${t('simSec.toursMax')} <input type="number" min="5" max="60" data-sim="plafond" value="${cfg.plafond}"></label>
+      <label class="sim-champ court">${t('simRes.partiesCourt')} <input type="number" inputmode="numeric" min="1" max="${SIM_PARTIES_MAX}" data-sim="parties" value="${cfg.parties}"></label>
+      <label class="sim-champ court" title="${t('simSec.toursMaxAide')}">${t('simSec.toursMax')} <input type="number" inputmode="numeric" min="5" max="${SIM_TOURS_MAX}" data-sim="plafond" value="${cfg.plafond}"></label>
       <label class="sim-champ" title="${t('simSec.iaAide')}">${t('simSec.ia')}
         <select data-sim="niveauIA">${optionsHTML(NIVEAUX_IA.map(n => [n, LIBELLES_NIVEAUX[n]]), cfg.niveau)}</select></label>
+      <label class="sim-champ court" title="${t('simSec.graineAide')}">${t('simSec.graine')} <input type="number" inputmode="numeric" min="1" data-sim="graine" value="${cfg.graine}"></label>
     </div>
     <div class="row sim-lancer">
       ${enCours ? `<button type="button" class="btn danger" data-act="simArreter">${t('simSec.arreter')}</button>`
-        : `<button type="button" class="btn pri" data-act="simLancer">${t('simSec.lancer', {n: cfg.parties})}</button>`}
+        : `<button type="button" class="btn pri" data-act="simLancer" id="simLancer">${t('simSec.lancer', {n: cfg.parties})}</button>`}
       <span class="small muted">${t('simSec.lancerAide')}</span>
-      <span class="row" style="margin-left:auto"><button type="button" class="btn" data-act="tOuvrirSalon" title="${t('simSec.jouerAide')}">${t('simSec.jouer')}</button>
-        <button type="button" class="btn" data-act="tRejoindre" title="${t('simSec.rejoindreAide')}">${t('simSec.rejoindre')}</button>
-        ${typeof TABLE_SAUVEE !== 'undefined' && TABLE_SAUVEE ? `<button type="button" class="btn pri" data-act="tReprendre"
-          title="${esc(t('simSec.reprendreAide', {date: new Date(TABLE_SAUVEE.date).toLocaleString(localeAffichage())}))}">${t('simSec.reprendre')}</button>` : ''}</span>
     </div>
     <div class="sim-progres" ${enCours ? '' : 'hidden'}>
       <div class="small muted" id="simTexte"></div>
       <div class="track"><div class="fill" id="simBarre" style="width:0%;background:var(--brass)"></div></div>
     </div>
   </div>`;
+}
+
+/* Ajouter un adversaire : le premier deck de l'atelier qui n'est ni le deck
+   en cours ni déjà assis, sinon le premier venu. On le change ensuite sur
+   place. */
+function ajouteAdversaire() {
+  const c = S.simulation, cfg = configSimulation();
+  if (cfg.sieges.length >= SIM_ADVERSAIRES_MAX) return;
+  const libres = optionsSiege().map(([v]) => v).filter(Boolean);
+  const choix = libres.find(v => cleDeSource(v) !== cfg.deck && !cfg.sieges.includes(v)) || libres[0];
+  if (!choix) return;
+  c.sieges = [...cfg.sieges, choix];
+  scheduleSave();
+  renderK();
+}
+
+function retireAdversaire(i) {
+  const c = S.simulation;
+  c.sieges = configSimulation().sieges.filter((_, j) => j !== i);
+  scheduleSave();
+  renderK();
 }
 
 /* Le badge d'un taux de couverture. */
@@ -76,7 +115,7 @@ function couvertureHTML(cfg) {
   if (!cv.length) return '';
   return `<div class="sim-bloc">
     <h3>${t('simSec.comprend')}</h3>
-    <div class="small muted" style="margin-bottom:6px">${t('simSec.comprendAide')}</div>
+    <div class="small muted mb-2">${t('simSec.comprendAide')}</div>
     ${cv.map(x => `<details class="sim-couv"${x.teste ? ' open' : ''}>
       <summary><b>${esc(x.nom)}</b> ${badgeCouverture(x.c.taux)}
         <span class="small muted">${t('simSec.bilan', {c: x.c.complete, p: x.c.partielle, i: x.c.injouable})}${x.c.manquantes.length ? ' · ' + t('simSec.inconnues', {n: x.c.manquantes.length}) : ''}${x.c.forge ? ' · ' + t('simSec.forge', {n: x.c.forge}) : ''}</span></summary>
@@ -99,7 +138,6 @@ function renderK() {
   if (!SIM_RES.charge) { chargeResultats().then(() => { if (S.onglet === 'simulation') renderK(); }); }
   if (!simCartesChargees) { chargeSimCartes().then(() => { if (S.onglet === 'simulation') renderK(); }); }
   corps.innerHTML = `<div class="sim-grille">${tableHTML(cfg)}</div>
-    ${couvertureCollectionHTML()}
     ${couvertureHTML(cfg)}
     <div id="simManques">${manquesHTML()}</div>
     <div id="simResultats">${resultatsHTML(cfg)}</div>`;

@@ -286,6 +286,14 @@ function restore(d) {
      porte rien. */
   if (d.comportements && typeof d.comportements === 'object') S.comportements = d.comportements;
   if (d.simulation && typeof d.simulation === 'object') S.simulation = {...S.simulation, ...d.simulation};
+  /* Hier, un nombre de joueurs choisi d'abord, puis un sélecteur par siège,
+     vide ou non. Les adversaires s'ajoutent désormais un à un : on garde ceux
+     que ce nombre retenait, sans les sièges laissés vides. */
+  if (S.simulation.nbJoueurs !== undefined) {
+    const n = Math.max(1, (+S.simulation.nbJoueurs || 2) - 1);
+    S.simulation.sieges = (S.simulation.sieges || []).slice(0, n).filter(Boolean);
+    delete S.simulation.nbJoueurs;
+  }
   if (d.table && typeof d.table === 'object') S.table = {...S.table, ...d.table, sieges: (d.table.sieges || []).filter(s => s.mode === 'ia')};
   if (d.arrets && typeof d.arrets === 'object') S.arrets = d.arrets;
   /* La bibliothèque d'adversaires d'hier devient des decks externes (js/decksStockage.js). */

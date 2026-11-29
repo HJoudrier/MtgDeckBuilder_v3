@@ -41,12 +41,12 @@ function montrerApercu(nom, x, y) {
   if (typeof queueScryfall === 'function') queueScryfall([c]);
   const imgUrl = faceVisible(c, true) || faceVisible(c, false);
   if (imgUrl) {
-    el.innerHTML = `<span class="fr-carte" style="width:240px"><img src="${esc(imgUrl)}" alt="${esc(c.name)}" style="width:240px;display:block;border-radius:8px">${surcoucheFr(c.name)}</span>`;
+    el.innerHTML = `<span class="fr-carte" style="width:240px"><img src="${esc(imgUrl)}" alt="${esc(c.name)}" style="width:240px;display:block;border-radius:var(--r-md)">${surcoucheFr(c.name)}</span>`;
   } else {
-    el.innerHTML = `<div style="padding:10px;font-size:12px;background:var(--panel);border-radius:8px;max-width:240px">
-      <div style="font-weight:bold;margin-bottom:4px">${esc(nomAffiche(c.name))}</div>
-      <div style="margin-bottom:4px">${manaHTML(c, true)}</div>
-      <div class="small muted" style="margin-bottom:6px">${esc(c.type)}</div>
+    el.innerHTML = `<div style="padding:10px;font-size:var(--fs-1);background:var(--panel);border-radius:var(--r-md);max-width:240px">
+      <div class="mb-1" style="font-weight:bold">${esc(nomAffiche(c.name))}</div>
+      <div class="mb-1">${manaHTML(c, true)}</div>
+      <div class="small muted mb-2">${esc(c.type)}</div>
       <div class="small" style="white-space:pre-line">${esc(apercuTexte(c))}</div>
     </div>`;
   }
@@ -91,7 +91,7 @@ function majApercu() {
       if (c) {
         const imgUrl = faceVisible(c, true) || faceVisible(c, false);
         if (imgUrl) {
-          el.innerHTML = `<span class="fr-carte" style="width:240px"><img src="${esc(imgUrl)}" alt="${esc(c.name)}" style="width:240px;display:block;border-radius:8px">${surcoucheFr(c.name)}</span>`;
+          el.innerHTML = `<span class="fr-carte" style="width:240px"><img src="${esc(imgUrl)}" alt="${esc(c.name)}" style="width:240px;display:block;border-radius:var(--r-md)">${surcoucheFr(c.name)}</span>`;
         }
       }
     }

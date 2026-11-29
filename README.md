@@ -11,9 +11,19 @@ présent document dit ce que fait chaque fonction ; celui-là, l'ordre où elles
 
 ```
 index.html          page et structure des sept sections
-css/atelier.css     styles
-css/table.css       styles de la table interactive
+css/jetons.css      les jetons : les deux palettes, les tailles de texte, l'espacement, les rayons, les ombres
+css/base.css        la page, le texte courant, le focus, l'aperçu flottant, la notification
+css/controles.css   champs, boutons, cases, pastilles et boutons de mana
+css/entete.css      l'entête et les pastilles (`.pill`)
+css/navigation.css  les cinq espaces (barre basse ou rail) et les sous-onglets
+css/sections.css    les sections, les décomptes, les jauges, le panneau détail
+css/cartes.css      vignettes, lignes de liste, recherche d'une section
+css/fenetres.css    la fenêtre modale commune et ce qu'elle accueille
+css/decks.css       la page Decks, la liste d'achats, le mana du deck
+css/simulation.css  la section Simulation
+css/table.css       styles de la table interactive (avec tableFront.css et tableEffets.css)
 css/analyse.css     styles de l'onglet Analyse
+css/utilitaires.css l'échelle d'espacement en classes (`.mt-2`, `.gap-2`…), chargée la dernière
 outils/genDoc.js    écrit doc/fonctions.md à partir des sources
 outils/compareLectures.js  confronte les deux lectures du graphe sur un dépôt de Forge cloné
 outils/verifLangues.js  les deux dictionnaires se tiennent-ils, et que reste-t-il écrit en dur
@@ -280,7 +290,7 @@ js/                 modules, chargés dans cet ordre :
   — les sections —
   decksSection.js   la section « Mes decks »
   wishlistSection.js la section « Liste d'achats »
-  simCollection.js  la couverture de la collection : part entièrement comprise, listes des partielles et injouables
+  simCollection.js  la couverture de la collection, dans les paramètres (« Cartes Forge ») : part comprise, partielles, injouables
   acquisitionSection.js la section « Acquisition en cours » : commandé, pas encore reçu
   graphe.js         graphe des capacités
   stats.js          statistiques
@@ -312,7 +322,7 @@ js/                 modules, chargés dans cet ordre :
   simStats.js       ce qu'on retient d'une partie, et d'un lot
   simStockage.js    les résultats des lots, gardés et comparés
   simulation.js     un lot de parties, par tranches
-  simSection.js     la section « Simulation »
+  simSection.js     la section « Simulation », sous « Construire » : le deck en cours contre ses adversaires
   simResultats.js   les résultats d'un lot, l'historique, le classement
   anaTirages.js     ce que le hasard réserve au deck : loi hypergéométrique, parties d'essai à graine
   anaCombos.js      les combos infinis à deux cartes les plus connus
@@ -343,7 +353,9 @@ js/                 modules, chargés dans cet ordre :
   ancre.js          garder sa place dans le défilement
   differe.js        ce qu'on ne calcule que sous les yeux
   recalcul.js       les recalculs annoncés, par tranches
-  entete.js         l'en-tête, seul en haut et collant, et les onglets, barre fixe en bas
+  icones.js         les icônes, tracés Lucide recopiés sur place : `icone(nom)`
+  entete.js         l'en-tête, seul en haut et collant, et les onglets
+  espaces.js        les cinq espaces qui rangent les neuf onglets, et le résumé replié du téléphone
   rendu.js          `renderAll()`, l'unique porte du repeint
 
   — les fenêtres —
@@ -411,6 +423,7 @@ js/                 modules, chargés dans cet ordre :
   tableRessenti.js  sons, vibrations et points de vie, lus d'une vue à la suivante
   tableMouvements.js  les cartes qui voyagent d'une zone à l'autre
   tableSalon.js     le salon : qui s'assoit, avec quel deck
+  jouerSection.js   la page « Jouer » : la nouvelle partie, le salon et la couverture du deck
   tableLiaison.js   les invités de l'hôte
   tableInvite.js    rejoindre la table d'un autre
   tableReprise.js   reprendre une partie après un rechargement
@@ -420,12 +433,23 @@ js/                 modules, chargés dans cet ordre :
   app.js            l'aiguillage et le démarrage
 ```
 
-Les onze sections de la page se répartissent en neuf onglets, rangés dans une barre fixe au bas de la
-fenêtre — l'en-tête, seul en haut, reste collant, et rien d'autre ne se superpose au contenu. Sa
-hauteur est une constante CSS (`--h-barre`), dont le bas de la page et le toast tiennent compte.
-Sur un téléphone les neuf onglets ne tiennent pas : la barre défile latéralement, alignée au début
-(`justify-content:center` sur un contenu qui déborde coupe la gauche, hors de portée du défilement) et
-`renderOnglets()` ramène l'onglet ouvert au milieu. **Decks** porte la liste des decks, **Wishlist** l'acquisition en cours puis la liste d'achats commune,
+Les onze sections de la page se répartissent en neuf onglets, et les neuf onglets en cinq **espaces**
+(`ESPACES`, `js/espaces.js`) : **Collection** (Cartes, Achats), **Decks**, **Construire** (Liste,
+Analyse), **Suggestions** (Graphe, EDHREC, Catalogue) et **Jouer**. Neuf onglets à plat ne tenaient
+pas dans une barre : sur un téléphone, quatre restaient cachés derrière un défilement que rien ne
+signalait. La barre des espaces est fixe en bas jusqu'à 640 px, devient un rail à gauche au-delà, et
+pose ses libellés à côté des icônes à partir de 1024 px ; sa hauteur (`--h-barre`) et la largeur du
+rail (`--l-rail`) sont des constantes CSS, dont la page et le toast tiennent compte. Un espace qui
+porte plusieurs vues les montre en sous-onglets dans l'en-tête collante — ce sont les neuf boutons
+d'hier, ceux des autres espaces masqués —, et la rangée disparaît pour un espace d'une seule vue.
+Les onglets restent la seule vérité : `S.onglet` en nomme un, l'espace s'en déduit (`espaceDe()`),
+rien de neuf ne se sauvegarde, et une sauvegarde d'hier s'ouvre telle quelle. Ouvrir un espace
+rouvre la dernière vue qu'on y regardait (`DERNIERE_VUE`, gardée le temps de la séance comme le
+défilement de chaque page). Les decks externes restent sous les siens, sur la même page : les séparer
+ferait disparaître de l'écran le deck qu'on vient de marquer externe. Le point d'un travail de fond
+ou d'une page vieillie, posé sur un onglet, est repris par son espace (`majPointsEspaces()`) : il
+reste visible quand l'onglet est caché dans un autre espace. Il est dessiné par le bouton lui-même
+(`::after`) et non par un élément enfant, que la réécriture du libellé emportait. **Decks** porte la liste des decks, **Wishlist** l'acquisition en cours puis la liste d'achats commune,
 **Collection** porte les statistiques puis la collection, **Deck** porte le
 deck, **Analyse** l'analyse du deck ouvert (plus bas), **Graphe** porte le graphe des capacités puis les pistes branchées sur les nœuds qu'on y
 isole, **EDHREC** porte les statistiques du commandant et les cartes que les decks recensés
@@ -441,13 +465,14 @@ lisent une même notation qui coûte des secondes, et ne se calculent que sous l
 (`js/differe.js`, plus bas). L'analyse et la simulation suivent la même règle, chacune pour son compte. L'en-tête garde quatre pastilles — le deck ouvert, la barre de mana et le nom de la
 combinaison, le format, le budget — et trois commandes au coin haut-droit : le bouton de l'**affichage**, celui
 des **filtres** et l'**engrenage**, qui ouvre en une fenêtre la sauvegarde locale, l'apparence et le
-catalogue. Les trois voisinent parce qu'elles règlent la vue, non ce qu'elle montre ; le conteneur
-`.head-actions` les ancre, et la réserve qui leur laisse la place est portée par `.top-in` là où les
-pastilles partagent leur ligne, par `.brand` sous 640 px où les pastilles passent seules à la ligne.
-L'en-tête ne se replie plus : un bouton « Stats » basculait un mode compact qui, sous 640 px,
-s'allumait aussi tout seul — deux mécanismes pour une même chose, l'un en JavaScript et figé au
-chargement, l'autre en CSS et suivant le redimensionnement. Seul le second demeure, et la mise en
-page du téléphone tient désormais dans le bloc `@media (max-width:640px)`.
+catalogue. Les trois voisinent parce qu'elles règlent la vue, non ce qu'elle montre. L'en-tête est
+une grille — le titre, les décomptes, les commandes — et non plus un coin ancré hors du flux, dont la
+réserve de 260 px devenait fausse dès qu'un libellé changeait de langue ; sous 1440 px, les décomptes
+passent sous le titre, sur toute la largeur. Sous 640 px, les décomptes se replient derrière un
+bouton « Résumé » qui nomme le deck ouvert : dépliés, ils prenaient un quart de l'écran avant la
+première carte. Un bouton « Stats » avait été retiré pour avoir doublé un repli automatique en CSS ;
+celui-ci n'en double aucun : c'est le CSS seul qui décide où le repli existe, et le bouton ne fait
+qu'ouvrir et fermer, sans rien sauvegarder.
 Les pastilles suivent l'ordre des questions : sur quel deck travaille-t-on — elle précède tout, le
 format, les couleurs, le budget et les objectifs étant désormais ceux de ce deck-là —, puis quelles
 couleurs, quel format, puis les puces en vigueur et le budget. Le format
@@ -700,9 +725,14 @@ l'intention. Le score de synergie reprend les liens que la notation tire déjà 
 seul tenant. La page ne se calcule que sous les yeux : hors de vue `renderN()` pose `ANA_PERIME`,
 et `activerOnglet()` la repeint avant de la découvrir.
 
-L'onglet **Simulation** fait jouer le deck ouvert — ou n'importe lequel de « Mes decks » — par un
-joueur automatique, contre un à cinq decks menés par des joueurs automatiques, des centaines de fois, et en tire de
-quoi classer sa force. Chaque siège garde le format de son deck : un deck Commander joue à 40 points
+L'onglet **Simulation**, sous « Construire » à côté de l'analyse, fait jouer le **deck en cours** par un
+joueur automatique contre un à cinq adversaires, qu'on lui ajoute un à un et qui sont menés par des joueurs
+automatiques, jusqu'à 99 999 parties de 999 tours au plus, et en tire de quoi classer sa force. Le deck testé
+n'est plus choisi dans la section : c'est celui qu'on bâtit, et la simulation est un outil pour le juger. Le
+nombre de joueurs ne se règle plus d'abord — il se déduit des adversaires —, et une sauvegarde d'hier, qui
+portait ce nombre et un sélecteur par siège, garde les sièges qu'il retenait, sans les vides. Les champs
+numériques ne repeignent rien pendant la frappe : la section réécrite recréait le champ à chaque chiffre, et
+l'on ne pouvait en taper qu'un ; la valeur bornée reparaît quand on quitte le champ. Chaque siège garde le format de son deck : un deck Commander joue à 40 points
 de vie avec sa zone de commandement, sa taxe et ses dégâts de commandant, un deck de soixante à 20.
 Chaque siège est un **deck de l'atelier** — le sien comme un deck externe, sans distinction
 (`js/simSources.js`) : il n'y a plus de bibliothèque d'adversaires à part, un deck qu'on veut affronter
@@ -721,9 +751,13 @@ quotidienne, adaptateurs de sites, relais Cloudflare) : un deck externe s'import
 tous les autres, et ne se relit pas seul. Les lots joués contre un ancien adversaire sont donnés pour
 périmés — la signature d'un deck n'est pas celle d'une liste d'adversaire —, leurs chiffres restent lisibles.
 
-**La table interactive.** « Jouer une partie » ouvre un salon en plein écran : son deck, puis
-des sièges automatiques ou des **invités**, qui jouent chacun sur leur appareil — téléphone ou
-ordinateur — avec un deck de **leur** atelier. Le navigateur de l'hôte fait tourner le moteur ;
+**La table interactive.** L'espace « Jouer » est la nouvelle partie (`js/jouerSection.js`) : son nom, son
+deck et ce que le moteur en comprend, puis des sièges automatiques ou des **invités**, qui jouent chacun sur leur appareil — téléphone ou
+ordinateur — avec un deck de **leur** atelier. Le salon d'hier était une fenêtre plein écran qui cachait
+l'atelier, et l'on y choisissait son deck sans savoir ce que le moteur en jouerait ; la table ne passe
+désormais en plein écran qu'une fois la partie commencée, sur son écran de préparation, et revient à la page
+si un siège n'a pas de deck jouable. Hors partie, `renduTable()` repeint la page : un invité qui répond s'y
+voit aussitôt. Le navigateur de l'hôte fait tourner le moteur ;
 pour le pilote, tous les sièges sont humains, et `boucleTable()` (`js/tableHote.js`) aiguille
 chaque question : l'automate répond, une priorité qu'aucun arrêt n'appelle est passée
 (`doitDemander()`, `js/jeuArrets.js`, à la façon d'Arena), le reste va à l'interface du siège, ici
@@ -957,11 +991,12 @@ silencieuse. Une seule grammaire désigne les objets (`lisDescripteur()`), un se
 **injouable** : quand une part ignorée ressemble à une contrepartie (« you lose », « sacrifice »,
 « unless », « can't »…), l'IA ne la lance jamais. Ne pas comprendre une carte ne doit **jamais**
 rendre un deck plus fort qu'il n'est. La section affiche le taux de chaque deck de la table, et
-chaque résultat porte un badge de fiabilité. Un bloc distinct (`js/simCollection.js`) donne la part
+chaque résultat porte un badge de fiabilité. La page « Jouer » donne celui du deck qu'on y choisit. La fenêtre
+des paramètres, section « Cartes Forge », donne (`js/simCollection.js`) la part
 de la **collection** entièrement couverte — en cartes différentes, terrains écartés comme pour un deck — et déplie
 les listes des partielles et des injouables. Compiler tout une collection prend de l'ordre de la seconde :
-le calcul se fait par tranches de 15 ms sous une signature, et n'avance que sous les yeux ; le texte
-d'attente se met à jour en place, car repeindre la section à chaque tranche emporterait la saisie en cours. Une carte se décrit à la main dans la fenêtre des
+le calcul se fait par tranches de 15 ms sous une signature, et ne démarre qu'à l'ouverture de la fenêtre ; le
+texte d'attente se met à jour en place, et le bilan fini remplace son seul bloc, sans réécrire la fenêtre. Une carte se décrit à la main dans la fenêtre des
 comportements (`S.comportements`), **avec le même compilateur** : on la réécrit en formules qu'il
 comprend, il dit ligne par ligne ce qu'il en lit, et deux directives s'y ajoutent — `#vanille`,
 `#injouable`. Aucune syntaxe à apprendre, aucun second interprète à tenir.
@@ -2892,6 +2927,24 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
 
 ## Repères
 
+- L'apparence tient dans des jetons (`css/jetons.css`) et rien d'autre ne pose de valeur à la main :
+  sept tailles de texte, de 12 à 28 px (et une vedette pour le score de synergie), un espacement de
+  quatre en quatre, quatre rayons et la pastille, trois ombres. Chaque encre des deux thèmes est mesurée
+  contre les trois fonds de son thème et dépasse 4,5:1 ; c'est pourquoi `--ok`, `--bad`, `--warn` et
+  `--edh` sont foncés en clair — le JavaScript s'en sert aussi pour écrire du texte. Les fontes sont
+  celles du système, pour que l'atelier s'ouvre hors ligne sans rien télécharger. Seules les annotations
+  posées sur une carte de la table de jeu (marqueurs, compteurs, étiquettes) gardent des tailles sous
+  12 px : elles suivent la taille de la carte.
+- Un contrôle mesure 36 px sous la souris et 44 px sous le doigt (`pointer:coarse`) ; le petit bouton
+  (`.btn.sm`) garde 36 px de dessin et étend sa zone tactile par une marge invisible.
+- Les seuils de largeur sont 640 et 1024 px, partout, table de jeu comprise ; seule l'en-tête en ajoute
+  un, 1440 px, où sa ligne de tête tient enfin sur une seule ligne.
+- Les icônes sont des tracés Lucide recopiés dans `js/icones.js`, avec la notice de leur licence
+  (ISC) : un CDN qui ne répond pas laissait l'engrenage vide. Une icône est décorative, c'est le
+  libellé qui dit à quoi sert le bouton, et aucun libellé de navigation ne s'efface à aucune largeur.
+- Une marge qui s'écrivait en style en ligne s'écrit en classe utilitaire. Ces classes sont
+  `!important` et chargées les dernières : elles gardent ainsi la priorité du style en ligne qu'elles
+  remplacent.
 - L'état applicatif tient dans l'objet `S` de `etat.js` ; aucune autre variable globale mutable n'est partagée entre modules, hormis les caches explicites (`CAT`, `NOTES_DECK`, `VISUELS_CHARGES`, et pour le mode de jeu `DEFS`, `SIM_CARTES`, `SIM_RES`, `COUV_TABLE`), `SIM`, l'avancement du lot en cours, et `TABLE`, la table interactive ouverte — deux états qui ne survivent pas à la page (la partie hébergée, elle, se rejoue depuis IndexedDB). L'état d'une partie, lui, vit dans son propre objet `P`, que le moteur ne partage avec personne.
 - Les évènements de l'interface passent tous par la délégation en place dans `app.js`, sur les attributs `data-act`, `data-card`, `data-node`, `data-onglet`, `data-filtre` et `data-card-name`.
 - La fenêtre des paramètres porte trois sections : la sauvegarde locale, l'apparence, le catalogue.

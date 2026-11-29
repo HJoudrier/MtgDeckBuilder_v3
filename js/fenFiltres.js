@@ -22,15 +22,15 @@ function corpsFiltres() {
      lisent ce qu'on est en train de régler, non ce qui est appliqué. */
   return avecBrouillon(() => `<div class="field">
       <label class="lab">${t('filtre.couleurs')}</label>
-      <div class="row" style="align-items:center;gap:6px">
+      <div class="row gap-2" style="align-items:center">
         ${COLS.map(([c, titre]) => `
           <button type="button" class="mana-btn" data-color="${c}" aria-pressed="${S.colors.has(c)}" title="${titre}">
             ${symBg(c)}
           </button>`).join('')}
-        <button type="button" class="btn sm" data-act="allColors" style="margin-left:4px">${t('filtre.toutes')}</button>
+        <button type="button" class="btn sm ml-1" data-act="allColors">${t('filtre.toutes')}</button>
         <button type="button" class="btn sm" data-act="clearColors">${t('couleurs.aucune')}</button>
       </div>
-      <div class="seg" style="margin-top:6px">
+      <div class="seg mt-2">
         ${MODES_COULEUR.map(([m, l]) => `<button type="button" data-cmode="${m}" aria-pressed="${S.colorMode === m}">${l}</button>`).join('')}
       </div>
       <div class="small muted">${esc(nomCombinaisonCouleurs(S.colors))} · ${t('filtre.memeBarre')}</div>

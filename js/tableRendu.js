@@ -95,7 +95,7 @@ function menuHTML() {
         <button type="button" class="btn pri" data-act="tQuitter">${t('menu.quitter')}</button></div></div>`;
   return `<div class="tl-voile" data-act="tFermeMenu"></div>
     <div class="tm" role="dialog"><div class="row"><b>${t('menu.disposition')}</b>
-      <button type="button" class="btn sm" data-act="tFermeMenu" style="margin-left:auto">✕</button></div>
+      <button type="button" class="btn sm ml-auto" data-act="tFermeMenu">✕</button></div>
       ${Object.entries(DISPOSITIONS).map(([k, x]) => `<button type="button" class="tm-disp" data-act="tDisposition" data-d="${k}" aria-pressed="${k === d}">
         <b>${esc(x.nom)}</b><span class="small muted">${esc(x.desc)}</span></button>`).join('')}
       <div class="row"><b>${t('menu.vitesse')}</b></div>
@@ -142,8 +142,9 @@ function renduTable() {
   document.body.classList.toggle('table-ouverte', TABLE.ouverte);
   document.body.classList.toggle('table-bloquer', !!(TABLE.ouverte && TABLE.question && TABLE.question.q === 'bloqueurs'));
   const pleine = html => { el.className = 'table'; el.innerHTML = html; REPEINT.charpente = ''; TABLE.vuePeinte = null; posePile(null); };
-  if (!TABLE.ouverte) return pleine('');
-  if (TABLE.phase === 'salon') return pleine(salonHTML());
+  /* Hors partie, la table est fermée, et le salon vit dans la page « Jouer » :
+     ce qui le change — un invité qui répond — la repeint. */
+  if (!TABLE.ouverte) { pleine(''); if (typeof renderP === 'function') renderP(); return; }
   if (TABLE.phase === 'rejoindre' && typeof rejoindreHTML === 'function') return pleine(rejoindreHTML());
   const v = TABLE.vue;
   if (!v) return pleine(`<div class="tb-attente">${t('table.preparation')}</div>`);

@@ -48,8 +48,8 @@ function anaPalierVue(P) {
       <div><b>${t('palier.n', {n: P.palier === 2 && !P.raisons.length ? t('palier.unOuDeux') : P.palier})}</b> — ${PALIERS[P.palier].nom}
         ${anaNomAnglais(P.palier, ' ')}</div>
       <div class="small">${esc(PALIERS[P.palier].aide)} ${esc(raison)}</div>
-      ${P.competitif ? `<div class="small" style="margin-top:4px"><b>${t('palier.profil5')}</b>${esc(t('palier.profil5Aide', {liste: P.signaux.join(', ')}))}</div>`
-        : (P.signaux.length ? `<div class="small muted" style="margin-top:4px">${esc(t('palier.signaux', {liste: P.signaux.join(', ')}))}</div>` : '')}
+      ${P.competitif ? `<div class="small mt-1"><b>${t('palier.profil5')}</b>${esc(t('palier.profil5Aide', {liste: P.signaux.join(', ')}))}</div>`
+        : (P.signaux.length ? `<div class="small muted mt-1">${esc(t('palier.signaux', {liste: P.signaux.join(', ')}))}</div>` : '')}
     </div>
     <div class="scroll"><table class="tbl ana-tbl">
       <thead><tr><th>${t('palier.critere')}</th><th>${t('palier.nombre')}</th><th>${t('palier.palier')}</th><th>${t('ana.cartes')}</th></tr></thead>
@@ -59,5 +59,5 @@ function anaPalierVue(P) {
       <div><h4 class="ana-h4">${t('palier.manaRapide')} <span class="muted small">${t('palier.zeroOuUn')}</span></h4><div class="small">${anaNoms(P.rapides, 10)}</div></div>
       <div><h4 class="ana-h4">${t('palier.sortsGratuits')}</h4><div class="small">${anaNoms(P.gratuits, 10)}</div></div>
     </div>
-    <div class="small muted" style="margin-top:8px">${t('palier.note', {n: COMBOS_DEUX_CARTES.length})}</div>`;
+    <div class="small muted mt-2">${t('palier.note', {n: COMBOS_DEUX_CARTES.length})}</div>`;
 }

@@ -1,0 +1,58 @@
+/* =====================================================================
+   css/decks.css — La page « Decks », la liste d'achats, le mana du deck
+
+   Aucune couleur en dur — les variables disent le rôle, et les deux thèmes
+   les définissent chacun de son côté.
+   ===================================================================== */
+.decks-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--sp-3)}
+.deck-carte{
+  border:1px solid var(--line2);border-radius:var(--r-md);background:var(--bg2);
+  padding:var(--sp-3) var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)
+}
+/* Le deck ouvert se reconnaît au premier regard : c'est celui que tout le
+   reste de l'atelier montre. */
+.deck-carte.actif{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass-a2) inset}
+.deck-tete{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.deck-tete h4{margin:0;font-family:var(--display);font-size:var(--fs-4);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.deck-chiffres{line-height:1.5}
+.deck-gestes{flex-wrap:wrap;gap:var(--sp-2);margin-top:2px}
+/* Un deck rangé ou seulement pensé se dit d'une teinte plus sourde : c'est un
+   état, non une alerte. */
+.pill.statut-abouti{border-color:var(--ok-d);color:var(--ok-txt)}
+.pill.statut-archive{opacity:.7}
+.pill.statut-idee{border-color:var(--line2);color:var(--dim)}
+
+/* Les decks qui réclament une carte, sur sa ligne de la liste d'achats. */
+.wl-decks{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+/* Le nom d'un deck peut être long : sa pastille s'enroule plutôt que de
+   sortir de la ligne sur un téléphone. */
+.wl-decks .pill{cursor:pointer;white-space:normal;max-width:100%;text-align:left}
+.pill.actif{border-color:var(--brass);color:var(--brass)}
+
+@media (max-width:640px){
+  .decks-grille{grid-template-columns:1fr}
+  .deck-carte{padding:var(--sp-3)}
+}
+
+/* Le bloc « Mana coloré » de la section Deck : une ligne par couleur, deux
+   pistes — ce que le deck demande, ce qu'il produit — et le verdict de
+   l'écart. Le liseré de gauche est posé en style en ligne par `ligneMana()`
+   (js/mana.js), avec les mêmes variables que les jauges de rôle. */
+.mana-lignes{display:flex;flex-direction:column;gap:6px}
+.mana-ligne{
+  display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;
+  border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:var(--r-md);
+  background:var(--bg2);padding:var(--sp-2) var(--sp-3)
+}
+.mana-sym{line-height:0;flex:0 0 auto}
+.mana-pistes{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mana-chiffres{font-size:var(--fs-1);line-height:1.5;white-space:nowrap;text-align:right}
+.mana-verdict{font-size:var(--fs-1);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+
+/* Sous le point de rupture, les chiffres et le verdict passent sous les
+   pistes : quatre colonnes dont deux de texte ne tiennent pas en 400 px. */
+@media (max-width:640px){
+  .mana-ligne{grid-template-columns:auto 1fr;gap:6px 10px}
+  .mana-chiffres{grid-column:2;text-align:left}
+  .mana-verdict{grid-column:2}
+}

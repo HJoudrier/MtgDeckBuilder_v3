@@ -24,8 +24,8 @@ function ouvreJournal(idLot, k) {
     tours[tours.length - 1].push(l);
   });
   openDialog(t('journal.partie', {n: lot.parties[k][0] + 1}), `
-    <div class="small" style="margin-bottom:6px">${t('journal.ordre')} ${places.map((pj, s) => `${s + 1}. <b>${esc(noms[pj])}</b>${pj === 0 ? ' ' + t('journal.teste') : ''}`).join(' · ')}</div>
-    <div class="small" style="margin-bottom:8px"><b>${esc(issue)}</b> — ${P.joueurs.map(J => `${esc(J.nom)} : ${J.elimine ? esc(t('journal.elimine', {cause: CAUSES[J.raison] || J.raison})) : t('journal.pv', {n: J.vie})}`).join(' · ')}</div>
+    <div class="small mb-2">${t('journal.ordre')} ${places.map((pj, s) => `${s + 1}. <b>${esc(noms[pj])}</b>${pj === 0 ? ' ' + t('journal.teste') : ''}`).join(' · ')}</div>
+    <div class="small mb-2"><b>${esc(issue)}</b> — ${P.joueurs.map(J => `${esc(J.nom)} : ${J.elimine ? esc(t('journal.elimine', {cause: CAUSES[J.raison] || J.raison})) : t('journal.pv', {n: J.vie})}`).join(' · ')}</div>
     <div class="sim-journal">${tours.map(tr => `<div class="sim-journal-tour">${tr.map(l => estLigneTour(l)
       ? `<div class="sim-journal-titre">${esc(t(l.txt))}</div>`
       : `<div class="small"><span class="muted mono">${esc(NOMS_ETAPES[l.e] || l.e || '')}</span> ${esc(t(l.txt))}</div>`).join('')}</div>`).join('')}</div>`,

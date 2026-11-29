@@ -17,7 +17,7 @@ function anaFamillesVue() {
       ${anaBarre(t('anaFam.nourrissent'), g.nourrit, max, {couleur:g.couleur, titre: t('anaFam.nourrissentTitre', {n: g.nourrit, famille: g.label})})}
       <div class="small muted ana-famille-n">${g.noeuds.map(n => `${esc(n.label)} ${n.n}`).join(' · ') || '—'}</div>
     </div>`).join('')}</div>
-    <div class="small muted" style="margin-top:6px">${t('anaFam.note', {n: F.total})}</div>`;
+    <div class="small muted mt-2">${t('anaFam.note', {n: F.total})}</div>`;
 }
 
 function anaRolesVue() {
@@ -35,7 +35,7 @@ function anaRolesVue() {
       texte:`${v}${obj != null ? ` / ${obj} ${v >= obj ? 'ok' : `(−${obj - v})`}` : ''} · ${pctAna(v / taille)}`,
       titre: t('anaFam.roleTitre', {role: CATLABEL[r], n: v}) + (obj != null ? ', ' + t('anaFam.objectif', {n: obj}) : '') + ecart});
   }).join('')}</div>
-  <div class="small muted" style="margin-top:6px">${t('anaFam.noteRoles')}</div>`;
+  <div class="small muted mt-2">${t('anaFam.noteRoles')}</div>`;
 }
 
 function anaMotsClesVue() {

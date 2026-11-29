@@ -55,7 +55,7 @@ function tuileWishlist(e) {
     <div class="foot bot">
       <span title="${esc(t('wl.demandes', {n: l.besoin, possedes: l.possede}))}">×${l.manque}</span>
       <span class="mono">${l.inconnu ? t('wl.prixQ') : `≈ ${eur(l.total)}`}</span>
-      <div class="qty acts" style="margin-left:auto">
+      <div class="qty acts ml-auto">
         <a class="btn sm" data-act="lienExterne" href="${esc(cmLink(c))}" target="_blank" rel="noopener" title="${t('wl.voirCardmarket')}">↗</a>
         <button type="button" class="btn sm" data-act="commander" data-name="${esc(c.name)}"
           title="${t('wl.commandeeInfo')}">📦</button>
@@ -98,17 +98,17 @@ function renderJ() {
 
   const partages = clesDecks().filter(c => !S.decks[c].externe && S.decks[c].exemplairesPropres === false);
   corps.innerHTML = `
-    <div class="row" style="margin-bottom:8px">
+    <div class="row mb-2">
       <span class="pill">${t('wl.differentes', {n: b.lignes})}</span>
       <span class="pill">${t('acq.nEx', {n: b.exemplaires})}</span>
       <span class="pill">${t('wl.estimes', {total: eur(b.total)})}</span>
       ${b.inconnus ? `<span class="pill" title="${t('wl.sansPrixInfo')}">${t('decks.sansPrix', {n: b.inconnus})}</span>` : ''}
       ${b.plafonds ? `<span class="pill" title="${t('wl.plafondsInfo')}">${t('wl.plafonds', {total: eur(b.plafonds)})}</span>` : ''}
-      <button type="button" class="btn sm" data-act="toutCommander" style="margin-left:auto"
+      <button type="button" class="btn sm ml-auto" data-act="toutCommander"
         title="${t('wl.toutInfo')}">${t('wl.tout')}</button>
       <button type="button" class="btn sm" data-act="wantsTout">${t('deck.exporterWants')}</button>
     </div>
-    <div class="small muted" style="margin-bottom:8px">
+    <div class="small muted mb-2">
       ${partages.length ? t('wl.partages', {liste: partages.map(c => esc(S.decks[c].nom)).join(', ')}) : t('wl.aucunPartage')}
       ${t('wl.partagesFin')}
     </div>

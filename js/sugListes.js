@@ -69,7 +69,7 @@ function maxSug(section, g, plat, defaut) {
 function paginationListe(cle, total, max, defaut) {
   const reste = total - max;
   if (total <= defaut) return '';
-  return `<div class="row" style="justify-content:center;gap:6px;margin-top:8px">
+  return `<div class="row gap-2 mt-2" style="justify-content:center">
     ${reste > 0 ? `<button class="btn sm" data-act="pageType" data-type="${esc(cle)}" data-pas="30">${t('sl.plus', {n: Math.min(30, reste)})}</button>` : ''}
     ${reste > 30 ? `<button class="btn sm" data-act="pageType" data-type="${esc(cle)}" data-pas="tout">${t('sl.tout', {n: total})}</button>` : ''}
     ${max > defaut ? `<button class="btn sm" data-act="pageType" data-type="${esc(cle)}" data-pas="reduire">${t('sl.reduire')}</button>` : ''}
@@ -114,7 +114,7 @@ function listesSug(section, groupes, mode, titre, couleur) {
 /* Le renvoi au catalogue : les deux listes courtes ne montrent qu'un extrait
    du classement, et le dire évite de les croire exhaustives. */
 function renvoiCatalogue(quoi) {
-  return `<div class="small muted" style="margin-top:8px">${quoi} ${t('sl.renvoi', {bouton: `<button type="button" class="btn sm" data-onglet="catalogue">${t('sl.ongletCatalogue')}</button>`})}</div>`;
+  return `<div class="small muted mt-2">${quoi} ${t('sl.renvoi', {bouton: `<button type="button" class="btn sm" data-onglet="catalogue">${t('sl.ongletCatalogue')}</button>`})}</div>`;
 }
 
 /* Les visuels des vignettes qu'une section affiche. Chacune demande les

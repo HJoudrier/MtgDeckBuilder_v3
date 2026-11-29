@@ -24,8 +24,8 @@ body.table-ouverte{overflow:hidden}
 .tb-qr-grand{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .tb-qr-grand svg.qr{width:min(420px,90vw);height:auto}
 .tb-code{width:100%;max-width:420px;box-sizing:border-box;font-family:var(--mono)}
-.tb-code-long{font-size:13px;word-spacing:4px;line-height:1.6;max-width:420px;user-select:all}
-.tb-alerte{border:1px solid var(--warn);border-radius:6px;padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 6px}
+.tb-code-long{font-size:var(--fs-2);word-spacing:4px;line-height:1.6;max-width:420px;user-select:all}
+.tb-alerte{border:1px solid var(--warn);border-radius:var(--r-sm);padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 6px}
 .tb-invite{flex-wrap:wrap}
 
 /* ---------- La charpente de la partie ---------- */
@@ -33,20 +33,20 @@ body.table-ouverte{overflow:hidden}
   background:radial-gradient(900px 500px at 50% 0%, var(--halo) 0%, transparent 65%), var(--bg)}
 .tr[hidden]{display:none}
 .tr-haut{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto}
-.tr-haut [data-region="etape"]{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
-.tr-tour{font-family:var(--mono);font-weight:700}
+.tr-haut [data-region="etape"]{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-2)}
+.tr-tour{font-variant-numeric:tabular-nums;font-weight:700}
 .tr-etape{color:var(--dim)}
 .tr-actif{color:var(--brass);font-weight:600}
 .tr-actif::before{content:'· ';color:var(--dim);font-weight:400}
-.tr-btn{min-width:38px;height:32px;border:1px solid var(--line2);border-radius:8px;background:var(--panel2);color:var(--txt);font:inherit;font-size:13px;padding:0 10px;cursor:pointer;flex:0 0 auto}
+.tr-btn{min-width:38px;height:32px;border:1px solid var(--line2);border-radius:var(--r-md);background:var(--panel2);color:var(--txt);font:inherit;font-size:var(--fs-2);padding:0 10px;cursor:pointer;flex:0 0 auto}
 .tr-plateau{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 6px}
 .en-partie [data-region="front"],.en-partie [data-region="moi"],.en-partie [data-region="main"],.en-partie [data-region="question"],.en-partie [data-region="fin"]{flex:0 0 auto}
 .en-partie [data-region="moi"]{--tw:58px;border-top:1px solid var(--line2);background:var(--bg2);padding:2px 6px 0}
 .en-partie [data-region="main"]{--tw:66px;padding:0 6px}
 
-.tr-prio{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:99px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);font-size:12px}
+.tr-prio{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:var(--r-pill);border:1px solid var(--line2);background:var(--panel2);color:var(--txt);font-size:var(--fs-1)}
 .tr-prio.moi{border-color:var(--brass);background:var(--brass);color:var(--sur-brass);font-weight:700}
-.tj-prio{margin-left:2px;padding:1px 6px;border-radius:99px;background:var(--brass);color:var(--sur-brass);font-size:10px;font-weight:700;letter-spacing:.02em}
+.tj-prio{margin-left:2px;padding:1px 6px;border-radius:var(--r-pill);background:var(--brass);color:var(--sur-brass);font-size:var(--fs-1);font-weight:700;letter-spacing:.02em}
 .tj.prio .tj-vie,.ar-onglet.prio{animation:tb-prio 1.6s ease-in-out infinite}
 @keyframes tb-prio{50%{box-shadow:0 0 0 3px var(--brass-a3),0 0 10px var(--brass)}}
 .tj.actif .tj-nom b::before{content:'▶ ';color:var(--brass);font-size:.8em}
@@ -116,7 +116,7 @@ body.en-blocage{user-select:none;-webkit-user-select:none;cursor:grabbing}
 
 /* La vignette : l'illustration seule, le nom dessous. */
 .tc.vign{--w:var(--tvw,62px);--ih:calc(var(--w) * .73);--h:calc(var(--ih) + 14px)}
-.tc.vign .tc-corps{height:var(--ih);border-radius:6px}
+.tc.vign .tc-corps{height:var(--ih);border-radius:var(--r-sm)}
 .tc.vign .tc-cadre{font-size:max(8px,calc(var(--w) * .12))}
 .tc.vign .tc-cadre .tc-type{display:none}
 .tc-etiq{position:absolute;left:-2px;right:-2px;bottom:0;height:14px;font-size:10px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;color:var(--txt)}
@@ -133,18 +133,18 @@ body.en-blocage{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .tc-rang{display:flex;align-items:flex-end;gap:5px;overflow-x:auto;overflow-y:hidden;padding:4px 3px;min-height:calc(var(--tw) * 1.396 + 8px);
   scrollbar-width:thin;overscroll-behavior-x:contain}
 .tc-rang.arriere{--tw:44px;min-height:calc(44px * 1.396 + 8px)}
-.tc-vide{flex:1;align-self:stretch;border:1px dashed var(--line);border-radius:6px;min-width:40px;opacity:.6}
+.tc-vide{flex:1;align-self:stretch;border:1px dashed var(--line);border-radius:var(--r-sm);min-width:40px;opacity:.6}
 .co-couloir .tc-rang,.tt-joueur .tc-rang{min-height:0}
 .co-couloir .tc-vide{min-height:44px}
 
 /* ---------- Le cartouche d'un joueur ---------- */
 .tj{display:flex;align-items:center;gap:6px;min-width:0;padding:2px 0}
-.tj-nom{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto;border:1px solid transparent;border-radius:99px;background:none;
+.tj-nom{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto;border:1px solid transparent;border-radius:var(--r-pill);background:none;
   color:var(--txt);font:inherit;padding:1px 8px 1px 1px;cursor:pointer}
-.tj-nom b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.tj-nom b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-3)}
 .tj-nom.choix{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass-a3)}
 .tj-nom.choisi{border-color:var(--ok);background:var(--ok-bg)}
-.tj-vie{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 7px;box-sizing:border-box;border-radius:99px;
+.tj-vie{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 7px;box-sizing:border-box;border-radius:var(--r-pill);
   font:700 16px/1 var(--mono);background:var(--panel);border:1px solid var(--line2);color:var(--txt-vif)}
 .tj-vie::before{content:'♥';font-size:11px;margin-right:3px;color:var(--bad)}
 .tj-vie.moyen{border-color:var(--warn)}
@@ -156,17 +156,17 @@ body.en-blocage{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .tj-c.poison{color:var(--bad-txt)} .tj-c.cmd{color:var(--brass)}
 .tj-dos{display:inline-block;width:8px;height:11px;border-radius:2px;background:var(--brass-d);border:1px solid var(--brass)}
 .tj-dos.pile{box-shadow:2px -2px 0 -1px var(--brass-d)}
-button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:4px 6px;cursor:pointer}
+button.tj-zone{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);padding:4px 6px;cursor:pointer}
 .tj-reserve{display:inline-flex;align-items:center;gap:1px}
 .tj-reserve small{font:600 10px var(--mono);margin-right:3px}
-.tj-reserve.restreint{border:1px dashed var(--line,#888);border-radius:6px;padding:0 4px;margin-left:3px}
+.tj-reserve.restreint{border:1px dashed var(--line,#888);border-radius:var(--r-sm);padding:0 4px;margin-left:3px}
 .tj-reserve .tj-pour{font:500 10px var(--font,inherit);opacity:.75;margin-left:2px}
 
 /* ---------- Arène ---------- */
 .ar-onglets{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}
-.ar-onglet{flex:1 1 0;min-width:96px;display:flex;align-items:center;gap:5px;padding:2px 7px 2px 2px;border:1px solid var(--line);border-radius:99px;
-  background:var(--panel);color:var(--txt);font:inherit;font-size:12px;cursor:pointer}
-.ar-onglet .tj-vie{height:22px;min-width:30px;font-size:13px}
+.ar-onglet{flex:1 1 0;min-width:96px;display:flex;align-items:center;gap:5px;padding:2px 7px 2px 2px;border:1px solid var(--line);border-radius:var(--r-pill);
+  background:var(--panel);color:var(--txt);font:inherit;font-size:var(--fs-1);cursor:pointer}
+.ar-onglet .tj-vie{height:22px;min-width:30px;font-size:var(--fs-2)}
 .ar-nom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 .ar-onglet.vu{border-color:var(--brass);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--brass)}
 .ar-onglet.choix{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass-a3)}
@@ -190,11 +190,11 @@ button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--p
 .tt-joueur.actif{border-color:var(--brass);box-shadow:inset 0 3px 0 var(--brass)}
 .tt-joueur.ouvert{grid-column:1/-1}
 .tt-menaces{display:flex;flex-wrap:wrap;gap:4px;min-height:32px;align-items:flex-end;padding-top:3px}
-.tt-resume{border:0;background:none;color:var(--dim);font:inherit;font-size:12px;text-align:left;padding:2px 0;cursor:pointer}
+.tt-resume{border:0;background:none;color:var(--dim);font:inherit;font-size:var(--fs-1);text-align:left;padding:2px 0;cursor:pointer}
 .tt-plier{align-self:flex-start}
 
 /* ---------- La main ---------- */
-.tp-titre{writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;font-size:11px;color:var(--brass);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tp-titre{writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;font-size:var(--fs-1);color:var(--brass);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .mn{display:flex;align-items:stretch;gap:4px;border-top:1px solid var(--line2);background:var(--panel2);margin:0 -6px;padding:0 6px}
 .mn .tp-titre{color:var(--dim)}
 .mn .tc-rang{flex:1;min-width:0;gap:5px;padding-top:8px}
@@ -207,14 +207,14 @@ button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--p
    choisir — qui ne défile qu'à l'horizontale — se voyait rognée par le haut : de Sanar, Innovative
    First-Year, on ne voyait des cartes révélées que leur ligne de type. */
 .tq > *{flex-shrink:0}
-.tq-titre{font-size:13px;line-height:1.3}
+.tq-titre{font-size:var(--fs-2);line-height:1.3}
 .tq-actions{display:flex;gap:5px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
 .tq-actions .btn{flex:0 0 auto;max-width:72vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tq .row{gap:6px}
 .tq .row .btn{min-height:38px}
 .tq-passer{min-width:120px}
 .tq-choix{--tw:56px;padding-top:6px;min-height:0}
-.tq-mot{flex:0 0 auto;min-height:38px;padding:4px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--txt);font:inherit;font-size:13px;cursor:pointer}
+.tq-mot{flex:0 0 auto;min-height:38px;padding:4px 12px;border:1px solid var(--line2);border-radius:var(--r-md);background:var(--panel);color:var(--txt);font:inherit;font-size:var(--fs-2);cursor:pointer}
 .tq-mot.choix{border-color:var(--brass)} .tq-mot.choisi{border-color:var(--ok);background:var(--ok-bg);color:var(--ok-txt)}
 .tq-erreur{color:var(--bad-txt)}
 .tq-attente{min-height:18px}
@@ -224,13 +224,13 @@ button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--p
 /* ---------- Ce qui s'ouvre par-dessus : loupe, zone, menu ---------- */
 .tl-voile{position:fixed;inset:0;z-index:950;background:var(--voile-modal)}
 .tl,.tz,.tm{position:fixed;z-index:951;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;max-height:92vh;max-height:92dvh;overflow:auto;
-  background:var(--panel);border:1px solid var(--brass-d);border-radius:14px;box-shadow:0 12px 40px var(--ombre);padding:12px}
+  background:var(--panel);border:1px solid var(--brass-d);border-radius:var(--r-lg);box-shadow:0 12px 40px var(--ombre);padding:12px}
 .tl{width:min(94vw,720px);display:flex;gap:14px}
 .tl-carte{--w:min(300px,40vw);cursor:default}
-.tl-carte .tc-corps{border-radius:12px}
+.tl-carte .tc-corps{border-radius:var(--r-md)}
 .tl-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding-right:30px}
-.tl-titre{font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.tl-pt{font-family:var(--mono);color:var(--txt-vif)}
+.tl-titre{font-size:var(--fs-4);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tl-pt{font-variant-numeric:tabular-nums;color:var(--txt-vif)}
 .tl-etat{color:var(--brass)}
 .tl-oracle{line-height:1.45}
 .tl-actions{display:flex;flex-direction:column;gap:6px;margin-top:6px}
@@ -241,13 +241,13 @@ button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--p
 .tz-tete .btn{margin-left:auto}
 .tz-cartes{display:flex;flex-wrap:wrap;gap:8px;--tw:76px}
 .tm{width:min(94vw,440px);display:flex;flex-direction:column;gap:8px}
-.tm-disp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;
+.tm-disp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-md);
   background:var(--panel2);color:var(--txt);font:inherit;text-align:left;cursor:pointer}
 .tm-disp[aria-pressed="true"]{border-color:var(--brass);box-shadow:inset 3px 0 0 var(--brass)}
 
 /* Sur un téléphone, ce qui s'ouvre monte du bas, à portée du pouce. */
 @media (max-width:640px){
-  .tl,.tz,.tm{top:auto;bottom:0;transform:translateX(-50%);width:100vw;border-radius:16px 16px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom, 0px))}
+  .tl,.tz,.tm{top:auto;bottom:0;transform:translateX(-50%);width:100vw;border-radius:var(--r-lg) var(--r-lg) 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom, 0px))}
   .tl{flex-direction:column;align-items:center}
   .tl-carte{--w:min(62vw,300px)}
   .tl-info{padding-right:0;width:100%}
@@ -262,7 +262,7 @@ button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--p
 }
 
 /* Un grand écran : des cartes plus grandes, et les adversaires de l'Arène côte à côte. */
-@media (min-width:900px) and (min-height:600px){
+@media (min-width:1024px) and (min-height:600px){
   .table.en-partie{--tw:70px;--tvw:84px}
   .en-partie [data-region="moi"]{--tw:82px;--tvw:96px}
   .en-partie [data-region="main"]{--tw:96px}
@@ -284,9 +284,9 @@ button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--p
 .tq-ctx-corps{min-width:0;flex:1}
 .tq-ctx-texte{color:var(--txt);margin-top:2px}
 .tq-ctx-ligne{display:flex;align-items:baseline;gap:5px;width:100%;min-width:0;padding:4px 8px;border:0;border-left:3px solid var(--brass);background:var(--panel);
-  color:var(--txt);font:inherit;font-size:13px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden}
+  color:var(--txt);font:inherit;font-size:var(--fs-2);text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden}
 .tq-ctx-ligne b{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.tq-ctx-voir{margin-left:auto;padding-left:8px;flex:0 0 auto;color:var(--brass);font-weight:600;font-size:12px}
+.tq-ctx-voir{margin-left:auto;padding-left:8px;flex:0 0 auto;color:var(--brass);font-weight:600;font-size:var(--fs-1)}
 /* Un écran bas : la carte du contexte rapetisse, pour laisser voir le plateau. */
 @media (max-height:700px){.tq-ctx .tc{--tw:38px !important}.tq-ctx-texte{max-height:4.6em;overflow-y:auto}}
 
@@ -304,6 +304,6 @@ button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--p
 @container (max-width: 150px){.tc-oracle-fr{display:none}}
 /* Le bouton traduite / originale, à côté de la carte : sous la carte de la
    loupe, dans la colonne de la fiche. */
-.bascule-surcouche{min-width:40px;font-family:var(--mono);letter-spacing:.04em}
+.bascule-surcouche{min-width:40px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .bascule-surcouche[aria-pressed="true"]{border-color:var(--brass);color:var(--brass)}
 .tl-colcarte{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}

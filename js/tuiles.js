@@ -100,7 +100,7 @@ function cardTile(e, ctx) {
     <div class="foot bot">
       <span>${ctx==='collection'?t('tuile.nEx', {n: e.qty}):`×${e.qty}`}</span>
       <span class="mono">${eur(c.price)}</span>
-      <div class="qty acts" style="margin-left:auto">
+      <div class="qty acts ml-auto">
         ${ctx==='collection'
           ? `<button class="btn sm" data-act="toDeck" data-name="${esc(c.name)}" title="${t('tuile.ajouterDeck')}">▲</button>${boutonSupprCollection(c.name)}`
           : ANNEXES[ctx]
@@ -116,8 +116,8 @@ function cardRow(e, ctx) {
   const c = e.card, dispo = availableFor(c), isCmd = S.commander === c.name;
   const inDeck = S.deck.get(c.name) || 0;
   const note = ctx === 'deck' ? NOTES_DECK.get(c.name) : null;
-  const scoreBadge = note ? `<span class="mono small muted" style="margin-left:auto;margin-right:8px" title="${esc((note.reasons||[]).slice(0,3).map(r => t(r)).join(' · '))}">${t('tuile.score')} ${formatNombre(note.score, {minimumFractionDigits: 1, maximumFractionDigits: 1})}</span>` : '';
-  const dispoBadge = ctx === 'deck' && dispo < 0 ? `<span class="achatbadge" style="position:static;margin-left:6px">${t('tuile.aAcheter', {n: -dispo})}</span>` : '';
+  const scoreBadge = note ? `<span class="mono small muted ml-auto mr-2" title="${esc((note.reasons||[]).slice(0,3).map(r => t(r)).join(' · '))}">${t('tuile.score')} ${formatNombre(note.score, {minimumFractionDigits: 1, maximumFractionDigits: 1})}</span>` : '';
+  const dispoBadge = ctx === 'deck' && dispo < 0 ? `<span class="achatbadge ml-2" style="position:static">${t('tuile.aAcheter', {n: -dispo})}</span>` : '';
 
   return `<div class="lrow ${dispo<=0?'zero':''} ${isCmd?'cmd':''} ${ctx==='deck'&&dispo<0?'achat':''} ${ctx==='collection'&&inDeck>0?'audeck':''}" data-card="${esc(c.name)}" data-ctx="${ctx}">
     <span class="cname" data-act="fiche" data-name="${esc(c.name)}"${titreNomAnglais(c.name)}>${esc(nomAffiche(c.name))}</span>
@@ -151,7 +151,7 @@ function customPanel() {
       <label class="lab">${t('commun.max')}</label><input type="number" min="0" max="200" value="${S.custom.colorLimits[c].max}" data-clim="${c}" data-k="max">
     </div>`).join('');
 
-  return `<div class="group" style="margin-top:12px">
+  return `<div class="group mt-3">
     <h4>${t('tuile.formatPerso')}</h4>
     <div class="row">
       <div class="field"><label class="lab" for="cSz">${t('tuile.tailleDeck')}</label><input id="cSz" type="number" min="10" max="500" value="${S.custom.deckSize}" data-cst="deckSize" style="width:80px"></div>
@@ -229,7 +229,7 @@ function sugRow(s) {
     <div class="foot bot">
       ${inDeck ? `<span title="${esc(t('tuile.nDansDeck', {n: inDeck}))}">×${inDeck}</span>` : ''}
       <span class="mono">${s.source==='achat'?'≈ ':''}${eur(prix)}</span>
-      <span style="margin-left:auto">${acteSuggestion(s)}</span>
+      <span class="ml-auto">${acteSuggestion(s)}</span>
     </div>
   </div>`;
 }
@@ -250,7 +250,7 @@ function sugLigne(s) {
     <span class="costs">${manaHTML(c, true)}</span>
     <span class="small muted" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.type)}</span>
     <span class="tags">${tagsSuggestion(s, tagEdhrec(s))}</span>
-    <span class="mono small muted" style="margin-left:auto">${t('tuile.score')} ${formatNombre(s.score, {minimumFractionDigits: 1, maximumFractionDigits: 1})}</span>
+    <span class="mono small muted ml-auto">${t('tuile.score')} ${formatNombre(s.score, {minimumFractionDigits: 1, maximumFractionDigits: 1})}</span>
     ${inDeck ? `<span class="mono small" title="${esc(t('tuile.nDansDeck', {n: inDeck}))}">×${inDeck}</span>` : ''}
     <span class="mono small">${s.source === 'achat' ? '≈ ' : ''}${eur(prix)}</span>
     <div class="acts qty" style="margin-left:0">${acteSuggestion(s)}</div>

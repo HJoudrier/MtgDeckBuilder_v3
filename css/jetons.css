@@ -1,0 +1,128 @@
+/* =====================================================================
+   css/jetons.css — Les jetons de l'atelier
+
+   Tout ce qui se répète d'une règle à l'autre vit ici et nulle part
+   ailleurs : les couleurs des deux thèmes, l'échelle des tailles de texte,
+   celle des espacements, les rayons et les ombres. Une règle qui écrit une
+   valeur à la main au lieu d'un jeton recrée l'incohérence que cette feuille
+   a fait disparaître — vingt-trois tailles de texte, quinze rayons.
+
+   Les noms disent le rôle, jamais la couleur : `--sur-brass` est l'encre
+   qu'on pose sur du laiton, `--vide-img` le fond d'un visuel qui manque,
+   `--voile` le verre dépoli d'une étiquette posée sur une image. Un nom de
+   teinte — « or clair », « rouge pâle » — mentirait dans l'autre thème. Les
+   noms historiques sont gardés tels quels : le JavaScript en pose une
+   trentaine en style en ligne, et ils restent la seule interface.
+
+   Chaque encre a été mesurée contre les trois fonds de son thème (fond,
+   surface, surface secondaire) : toutes dépassent 4,5:1. C'est la raison
+   pour laquelle `--ok`, `--bad`, `--warn` et `--edh` sont foncés en clair —
+   le JavaScript les emploie aussi pour écrire du texte.
+   ===================================================================== */
+
+/* Le clair, celui de départ : un papier d'atelier, et le laiton assombri
+   pour qu'il s'y lise. */
+:root{
+  color-scheme:light;
+  --bg:#f6f3ec; --bg2:#faf8f3; --panel:#ffffff; --panel2:#efeae0;
+  --line:#ddd5c5; --line2:#c3b69a;
+  /* Le bord d'un champ de saisie : seul à devoir se voir contre son fond
+     (3:1), puisque c'est lui qui dit où taper. */
+  --line-champ:#8e836c;
+  --txt:#1f1b24; --dim:#5a5266; --dim2:#625a6f;
+  --txt-vif:#100c18;
+  --halo:#ebe2cc;
+  --top1:#fbf9f4; --top2:rgba(251,249,244,.96);
+  --brass:#7a5a12; --brass-d:#c3a05a; --sur-brass:#ffffff;
+  --brass-a1:rgba(122,90,18,.07); --brass-a2:rgba(122,90,18,.11); --brass-a3:rgba(122,90,18,.17);
+  /* Les couleurs du mana, en fond : assez claires pour que l'encre sombre
+     d'une pastille s'y lise (5,4:1 au moins). */
+  --W:#e3d29e; --U:#5c9ad6; --B:#9d82cb; --R:#e06a4e; --G:#53a56c; --C:#9aa1b3;
+  /* Les mêmes couleurs, mais en encre : un jaune de plaine se lit sur une
+     pastille, jamais sur du papier — les décomptes par couleur en sont écrits. */
+  --W-txt:#7a6220; --U-txt:#2a64a0; --B-txt:#6a46a0; --R-txt:#a8361f; --G-txt:#2a6c42; --C-txt:#5a6274;
+  --ok:#2a6e44; --warn:#8a5d00; --bad:#b4381f;
+  --ok-txt:#2a6e44; --ok-bg:rgba(42,110,68,.1); --ok-d:#7fb992;
+  --bad-txt:#b4381f; --bad-line:#d79b8c; --bad-a:rgba(180,56,31,.26);
+  --edh:#0f766e; --edh-d:#7fc0bc; --edh-txt:#0e6b64; --edh-bg:rgba(15,118,110,.09);
+  --gc:#6f3d99; --gc-txt:#6f3d99; --gc-bg:rgba(111,61,153,.09);
+  --annexe:#3f4a9e; --annexe-txt:#3f4a9e;
+  --tag-bg:#efe9dc; --tag-txt:#4f4763;
+  --vide-img:#ebe5d9; --att1:#eee8dc; --att2:#e2dbc9;
+  --voile:rgba(255,255,255,.92); --voile-modal:rgba(40,34,24,.45);
+  --graph1:#fbf9f4; --graph2:#ebe5d7;
+  --piste:#e4ddcc; --toast-bg:#ffffff;
+  --ombre:rgba(50,40,20,.18);
+  --elev-1:0 1px 2px rgba(50,40,20,.05),0 1px 6px rgba(50,40,20,.05);
+  --elev-2:0 4px 16px rgba(50,40,20,.12);
+  --elev-3:0 12px 36px rgba(50,40,20,.2);
+}
+
+/* Le sombre : un encrier violacé, le laiton y reprend son éclat. */
+:root[data-theme="sombre"]{
+  color-scheme:dark;
+  --bg:#121017; --bg2:#17141e; --panel:#1b1823; --panel2:#24202f;
+  --line:#353046; --line2:#4b4466;
+  --line-champ:#716990;
+  --txt:#ece8f3; --dim:#a69eba; --dim2:#958dab;
+  --txt-vif:#ffffff;
+  --halo:#231d33;
+  --top1:#17141f; --top2:rgba(23,20,31,.96);
+  --brass:#d9ae4e; --brass-d:#8a6c22; --sur-brass:#1a1526;
+  --brass-a1:rgba(217,174,78,.08); --brass-a2:rgba(217,174,78,.14); --brass-a3:rgba(217,174,78,.2);
+  --W:#efe0bc; --U:#5c9ad6; --B:#9d82cb; --R:#e06a4e; --G:#53a56c; --C:#9aa1b3;
+  --W-txt:#efe0bc; --U-txt:#6fa8e0; --B-txt:#b49be0; --R-txt:#ee8a78; --G-txt:#6cc48a; --C-txt:#a8afbf;
+  --ok:#6cc48a; --warn:#e0b44f; --bad:#ee8a78;
+  --ok-txt:#6cc48a; --ok-bg:rgba(108,196,138,.12); --ok-d:#2f6b46;
+  --bad-txt:#ee8a78; --bad-line:#6d3030; --bad-a:rgba(238,138,120,.32);
+  --edh:#5cc8c2; --edh-d:#2f6b68; --edh-txt:#5cc8c2; --edh-bg:rgba(92,200,194,.12);
+  --gc:#c29be3; --gc-txt:#c29be3; --gc-bg:rgba(194,155,227,.12);
+  --annexe:#9aa4e6; --annexe-txt:#9aa4e6;
+  --tag-bg:#2c2740; --tag-txt:#c3b8dd;
+  --vide-img:#17141e; --att1:#1b1825; --att2:#221d30;
+  --voile:rgba(18,16,23,.88); --voile-modal:rgba(6,5,10,.72);
+  --graph1:#211c2e; --graph2:#15121c;
+  --piste:#2e2940; --toast-bg:#211d2c;
+  --ombre:rgba(0,0,0,.55);
+  --elev-1:0 1px 2px rgba(0,0,0,.3),0 1px 8px rgba(0,0,0,.2);
+  --elev-2:0 6px 18px rgba(0,0,0,.45);
+  --elev-3:0 14px 40px rgba(0,0,0,.6);
+}
+
+/* Ce qui ne dépend pas du thème. */
+:root{
+  /* L'encre d'une pastille de mana : son fond est la couleur elle-même, et le
+     noir s'y lit dans les deux thèmes. */
+  --sur-mana:#1a1526;
+
+  /* Trois familles, toutes du système : rien à télécharger, l'atelier
+     s'ouvre hors ligne et se peint sans attendre une fonte. Le serif ne sert
+     qu'aux titres et aux noms de cartes ; les chiffres prennent les chasses
+     fixes du texte (`tabular-nums`) plutôt que la fonte à chasse fixe, qui
+     faisait passer un décompte pour du code. */
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  /* Sept tailles, et rien sous douze pixels. 1 : légendes, étiquettes ;
+     2 : texte secondaire ; 3 : listes et boutons ; 4 : texte courant ;
+     5 : titres de section ; 6 et 7 : chiffres et titres de page. La vedette
+     est réservée au score de synergie, seul chiffre qu'on lit de loin. */
+  --fs-1:12px; --fs-2:13px; --fs-3:14px; --fs-4:16px;
+  --fs-5:18px; --fs-6:22px; --fs-7:28px; --fs-vedette:44px;
+
+  /* L'espacement, de quatre en quatre. */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+
+  /* Un rayon par rôle : les marques (badges, images internes), les petits
+     contrôles, les contrôles et les vignettes, les grands cadres (sections,
+     fenêtres), et la pastille. `--r` reste l'alias historique. */
+  --r-xs:4px; --r-sm:6px; --r-md:10px; --r-lg:14px; --r-pill:999px;
+  --r:var(--r-md);
+
+  /* Les hauteurs de contrôle. Le pointeur grossier (le doigt) les rehausse
+     à 44 px : voir css/controles.css. */
+  --h-ctl:36px; --h-ctl-sm:28px;
+
+  --duree:.18s;
+}

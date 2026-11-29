@@ -1,0 +1,158 @@
+/* =====================================================================
+   css/entete.css — L'entête : le titre, les décomptes, les commandes du coin
+
+   Les pastilles (`.pill`) naissent ici parce que l'entête en porte le plus,
+   mais elles servent partout : un décompte, un statut, un lien vers un
+   réglage. Leurs chiffres prennent les chasses fixes du texte, non la fonte
+   à chasse fixe.
+   ===================================================================== */
+
+header.top{
+  position:sticky; top:0; z-index:40;
+  background:var(--top2);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(8px);
+}
+/* Une grille de trois colonnes : le titre, les décomptes, les commandes du
+   coin. Les décomptes s'enroulent dans la leur sur autant de lignes qu'il
+   leur en faut, et les commandes restent en haut à droite sans être posées
+   hors du flux : l'ancien ancrage absolu demandait de leur réserver à la
+   main une marge de 260 px, fausse dès qu'un libellé changeait de langue. */
+.top-in{
+  position:relative;max-width:1320px;margin:0 auto;padding:var(--sp-3) var(--sp-5);
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand stats actions";
+  gap:var(--sp-2) var(--sp-4);align-items:start
+}
+.brand{grid-area:brand;display:flex;align-items:baseline;gap:var(--sp-3);min-width:0;min-height:var(--h-ctl);padding-top:4px}
+.brand h1{font-size:var(--fs-5);white-space:nowrap}
+.brand .sub{color:var(--dim2);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase}
+.top-stats{grid-area:stats;min-width:0;min-height:var(--h-ctl);display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.head-actions{grid-area:actions;display:flex;align-items:center;gap:var(--sp-2);min-height:var(--h-ctl)}
+
+/* Le bouton du résumé n'existe que sur un téléphone (plus bas). */
+.head-resume{display:none}
+.head-param{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:var(--h-ctl);height:var(--h-ctl);padding:0;border-radius:var(--r-pill);border:1px solid var(--line2);
+  background:var(--panel);color:var(--dim);transition:color var(--duree) ease,border-color var(--duree) ease
+}
+.head-param:hover{color:var(--brass);border-color:var(--brass)}
+.head-actions svg{width:16px;height:16px;flex:0 0 auto;stroke-width:1.9}
+.head-param svg{width:18px;height:18px}
+
+.pill{
+  font-size:var(--fs-1);font-variant-numeric:tabular-nums;line-height:1.4;padding:var(--sp-1) 10px;border-radius:var(--r-pill);
+  border:1px solid var(--line2); background:var(--panel); color:var(--dim);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px
+}
+.pill b{color:var(--txt);font-weight:600}
+/* La pastille du deck ouvert, en tête de l'en-tête, et celle du budget quand
+   il est dépassé. */
+.pill.head-deck{cursor:pointer;border-color:var(--brass-d)}
+.pill.head-deck b{color:var(--brass)}
+.pill.depasse{border-color:var(--bad);color:var(--bad-txt)}
+
+/* barre de mana et filtre dans l'en-tête */
+.head-colors{display:inline-flex;align-items:center;gap:var(--sp-2);flex-wrap:nowrap}
+.head-mana-bar{display:inline-flex;align-items:center;gap:var(--sp-1)}
+.head-mana-bar .mana-btn{
+  width:28px;height:28px;min-width:28px;min-height:28px;padding:1px;
+  border-width:1.5px;border-radius:var(--r-pill);
+}
+.head-mana-bar .mana-btn img.msym, .head-mana-bar .mana-btn span.mana{font-size:var(--fs-1)}
+.head-combo{
+  background:var(--brass-a2);border-color:var(--brass-d);color:var(--brass);cursor:pointer;
+}
+.head-combo:hover{background:var(--brass-a3);border-color:var(--brass)}
+.head-format{cursor:pointer}
+.head-format:hover{border-color:var(--brass);color:var(--txt)}
+/* Les boutons « Affichage » et « Filtres ». Leur libellé reste lisible à
+   toutes les largeurs : une icône seule ne dit pas ce qu'on règle, et c'est
+   la réserve du coin qui s'élargit pour eux. */
+.head-filtre{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:var(--fs-2);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-pill);white-space:nowrap;
+}
+.head-filtre:hover{border-color:var(--brass);color:var(--brass)}
+.head-filtre.actif{border-color:var(--brass);color:var(--brass);background:var(--brass-a3)}
+.filtre-n{
+  font-variant-numeric:tabular-nums;font-size:var(--fs-1);line-height:1;padding:2px 6px;border-radius:var(--r-pill);
+  background:var(--brass);color:var(--sur-brass);font-weight:700
+}
+/* puces des filtres en vigueur, dans l'en-tête */
+.head-filtres{display:inline-flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap;min-width:0}
+.filtre-chip{
+  display:inline-flex;align-items:center;
+  border:1px solid var(--brass-d);border-radius:var(--r-pill);background:var(--brass-a2);
+  font-size:var(--fs-1);color:var(--brass);max-width:240px;overflow:hidden
+}
+.filtre-chip .chip-txt{
+  background:transparent;border:0;padding:var(--sp-1) 2px var(--sp-1) 10px;color:inherit;font:inherit;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px
+}
+.filtre-chip .chip-x{
+  background:transparent;border:0;padding:var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-1);color:var(--dim);font-size:var(--fs-1);line-height:1
+}
+.filtre-chip:hover{border-color:var(--brass)}
+.filtre-chip .chip-x:hover{color:var(--bad)}
+/* Une puce de restriction se lit comme une puce de filtre, mais ne s'efface
+   pas ici : le cadenas remplace la croix, et le texte mène à la configuration
+   du deck. La distinction est structurelle — `restrictionsActives()` ne rend
+   aucune clé à effacer — et cette règle ne fait que la rendre visible. */
+.filtre-chip.verrou{border-style:dashed}
+.filtre-chip .chip-cadenas{padding:var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-1);font-size:var(--fs-1);line-height:1;opacity:.7}
+
+.filtre-chip .ico{width:12px;height:12px;vertical-align:-1px}
+
+/* Sous le doigt, les pastilles de couleur et les pastilles qu'on touche
+   grandissent. */
+@media (pointer:coarse){
+  .head-mana-bar .mana-btn{width:32px;height:32px;min-width:32px;min-height:32px}
+  .head-param{width:44px;height:44px}
+  .top-stats .pill{min-height:var(--h-ctl-sm)}
+}
+
+/* La ligne de tête complète — le titre, les décomptes, les commandes —
+   demande 1 100 px en français sans le sous-titre, 1 330 avec : il ne
+   tiendrait jamais dans les 1 320 px de l'entête, et il reste donc dans la
+   page sans s'afficher. Sous 1 440 px, les décomptes passent sous le titre,
+   sur toute la largeur : coincés au milieu, ils s'empilaient sur trois
+   lignes. */
+.brand .sub{display:none}
+@media (min-width:641px) and (max-width:1439px){
+  .top-in{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "stats stats"}
+  .top-stats{justify-content:flex-start}
+}
+@media (min-width:641px) and (max-width:1023px){
+  .top-in, .onglets{padding-left:var(--sp-4);padding-right:var(--sp-4)}
+}
+
+/* Le téléphone. La ligne de tête ne porte plus que le résumé — le nom du
+   deck ouvert — et les commandes du coin ; les décomptes se replient
+   derrière le résumé et se déplient sous lui, sur toute la largeur. Le titre
+   de l'atelier reste dans la page pour les lecteurs d'écran, hors de la vue :
+   le nom du deck dit mieux où l'on est. */
+@media (max-width:640px){
+  .top-in{
+    padding:var(--sp-2);gap:var(--sp-2);
+    grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"resume actions" "stats stats"
+  }
+  .brand{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .head-resume{
+    grid-area:resume;display:inline-flex;align-items:center;gap:6px;justify-self:start;max-width:100%;min-width:0;
+    min-height:var(--h-ctl);padding:0 var(--sp-3);border:1px solid var(--line2);border-radius:var(--r-pill);
+    background:var(--panel);color:var(--dim);font-size:var(--fs-2)
+  }
+  .head-resume b{color:var(--brass);font-weight:600}
+  .head-resume-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .head-resume-ico{display:inline-flex;line-height:0;flex:0 0 auto}
+  .head-resume .ico{width:16px;height:16px;transition:transform var(--duree) ease}
+  .resume-ouvert .head-resume .ico{transform:rotate(180deg)}
+  .top-stats{display:none;gap:6px;justify-content:flex-start;padding-bottom:var(--sp-1)}
+  .resume-ouvert .top-stats{display:flex}
+  .head-actions{gap:var(--sp-1)}
+  .head-colors{gap:var(--sp-1)}
+  .head-mana-bar{gap:2px}
+  .filtre-chip{max-width:180px}
+  .filtre-chip .chip-txt{max-width:140px}
+}

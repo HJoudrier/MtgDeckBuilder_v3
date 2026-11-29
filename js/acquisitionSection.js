@@ -40,7 +40,7 @@ function renderL() {
     return;
   }
   corps.innerHTML = `
-    <div class="small muted" style="margin-bottom:8px">
+    <div class="small muted mb-2">
       ${t('acq.aide')}
     </div>
     <div class="list">${lignes.map(ligneAcquisition).join('')}</div>`;

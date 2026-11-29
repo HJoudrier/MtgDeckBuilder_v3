@@ -732,7 +732,8 @@ sequenceDiagram
     participant SUG as suggestions.js
     participant ANA as anaSection.js
 
-    U->>APP: clic sur un onglet (ou flèche du clavier)
+    U->>APP: clic sur un sous-onglet (ou flèche du clavier), ou sur un espace
+    Note over APP: un espace rouvre sa dernière vue :<br/>activerEspace(e) → activerOnglet(DERNIERE_VUE[e] ou la première)
     APP->>ENT: activerOnglet(cle)
     ENT->>ENT: POS_ONGLETS[ancien] = window.scrollY
     ENT->>ANA: rattraperAnalyse()
@@ -744,6 +745,8 @@ sequenceDiagram
     end
     ENT->>ENT: renderOnglets()
     Note over ENT: les pages changent d'attribut `hidden` ;<br/>l'onglet ouvert perd ses points « travaille » et « perime »
+    ENT->>ENT: renderEspaces() (js/espaces.js)
+    Note over ENT: l'espace de la vue devient courant, ses sous-onglets paraissent,<br/>les autres se masquent ; son point reprend ceux de ses vues
     ENT->>ENT: window.scrollTo(POS_ONGLETS[cle])
     ENT->>DIF: rattraperSuggestions()
     alt la page ne porte aucune liste de propositions, ou rien n'est périmé

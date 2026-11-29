@@ -96,7 +96,7 @@ function nuageCorpsDeconnecte() {
              placeholder="abcdef1234567890" autocomplete="off" spellcheck="false">
       <div class="small muted">${t('nuage.creerCle', {uri: esc(location.origin + location.pathname.replace(/index\.html$/, ''))})}</div>
     </div>`}
-    <div class="row" style="gap:6px;margin-top:6px">
+    <div class="row gap-2 mt-2">
       <button type="button" class="btn sm pri" data-act="nuageConnecter"
         ${(NUAGE_DBX_CLE || cle) ? '' : 'disabled'}>${t('nuage.connecter')}</button>
     </div>`;
@@ -118,12 +118,12 @@ function nuageCorpsConnecte() {
       NUAGE.octets ? ` · ${esc(nuagePoids(NUAGE.octets))}` : ''}</div>
     ${nuageDetail()}
     ${nuageConflits()}
-    <label class="row small" style="gap:8px;margin-top:6px">
+    <label class="row small gap-2 mt-2">
       <input type="checkbox" id="nuageAuto" ${NUAGE.auto ? 'checked' : ''} data-act="nuageAuto">
       ${t('nuage.auto')}
     </label>
     <div class="small muted">${t('nuage.autoAide')}</div>
-    <div class="row" style="gap:6px;margin-top:6px">
+    <div class="row gap-2 mt-2">
       <button type="button" class="btn sm pri" data-act="nuageMaintenant"
         ${NUAGE.enCours ? 'disabled' : ''}>${t('nuage.maintenant')}</button>
       <button type="button" class="btn sm" data-act="nuageVersions"

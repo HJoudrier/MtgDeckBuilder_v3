@@ -13,14 +13,14 @@ function ligneLecture(card) {
   const an = card.an || {};
   if (an.source !== 'forge') {
     return typeof lectureForgeActive === 'function' && lectureForgeActive()
-      ? `<div class="small muted" style="margin-top:6px">${t('fiche.luTexte')}</div>` : '';
+      ? `<div class="small muted mt-2">${t('fiche.luTexte')}</div>` : '';
   }
   const e = ecartLectures(card);
   const noms = l => l.map(n => esc(NODE[n] ? NODE[n].label : n)).join(', ');
   const plus = e.forgeSeul.length ? ' ' + t('fiche.texteNeVoyait', {liste: noms(e.forgeSeul)}) : '';
   const moins = e.texteSeul.length ? ' ' + t('fiche.texteVoyait', {liste: noms(e.texteSeul)}) : '';
   const repli = e.replis ? ' ' + t('fiche.replis', {n: e.replis}) : '';
-  return `<div class="small muted" style="margin-top:6px">${t('fiche.luForge')}${plus}${moins}${repli}</div>`;
+  return `<div class="small muted mt-2">${t('fiche.luForge')}${plus}${moins}${repli}</div>`;
 }
 
 function ficheHTML(card) {
@@ -69,9 +69,9 @@ function ficheHTML(card) {
     const tagContent = t('fiche.tagEdhrec', {pct, syn: synSign + synVal});
 
     if (isSelected) {
-      return `<span class="tag edhrec-tag selected" style="border-color:var(--edh);color:var(--edh);background:var(--edh-bg);font-weight:600;padding:3px 8px;font-size:11px;display:inline-flex;align-items:center;gap:4px" title="${esc(t('fiche.cmdSelectionne', {nom: erItem.commandant, pct, syn: synSign + synVal}))}">★ ${esc(erItem.commandant)} ${tagContent}</span>`;
+      return `<span class="tag edhrec-tag selected gap-1" style="border-color:var(--edh);color:var(--edh);background:var(--edh-bg);font-weight:600;padding:3px 8px;font-size:var(--fs-1);display:inline-flex;align-items:center" title="${esc(t('fiche.cmdSelectionne', {nom: erItem.commandant, pct, syn: synSign + synVal}))}">★ ${esc(erItem.commandant)} ${tagContent}</span>`;
     } else {
-      return `<span class="tag edhrec-tag" style="border-color:var(--edh-d);color:var(--edh-txt);background:var(--edh-bg);padding:3px 8px;font-size:11px;display:inline-flex;align-items:center;gap:4px" title="${esc(t('fiche.cmdSecondaire', {nom: erItem.commandant, pct, syn: synSign + synVal}))}">${esc(erItem.commandant)} ${tagContent}</span>`;
+      return `<span class="tag edhrec-tag gap-1" style="border-color:var(--edh-d);color:var(--edh-txt);background:var(--edh-bg);padding:3px 8px;font-size:var(--fs-1);display:inline-flex;align-items:center" title="${esc(t('fiche.cmdSecondaire', {nom: erItem.commandant, pct, syn: synSign + synVal}))}">${esc(erItem.commandant)} ${tagContent}</span>`;
     }
   });
 
@@ -139,7 +139,7 @@ function ficheHTML(card) {
             card.impressionKO ? ' — ' + t('fiche.inconnueScryfall') : ''}${
             autres.length ? ' · ' + t('fiche.aussi', {liste: autres.map(i => esc(i.set + (i.num ? ' ' + t('fiche.numero', {n: i.num}) : ''))).join(', ')}) : ''}</div>`;
         })()}
-        ${edhrecTags.length ? `<div class="tags edhrec-tags-modal" style="margin:8px 0 4px;gap:5px;flex-wrap:wrap">${edhrecTags.join('')}</div>` : ''}
+        ${edhrecTags.length ? `<div class="tags edhrec-tags-modal gap-1" style="margin:8px 0 4px;flex-wrap:wrap">${edhrecTags.join('')}</div>` : ''}
         ${(() => {
           const arch = archetypesCarte(card);
           if (!arch.length) return '';
@@ -166,7 +166,7 @@ function ficheHTML(card) {
       </div>
     </div>
     <div class="bloc"><h4>${t('fiche.apporte')}</h4>
-      <div class="small muted" style="margin-bottom:5px">${t('fiche.roles')}</div>
+      <div class="small muted mb-1">${t('fiche.roles')}</div>
       ${roles.join('') || `<div class="role-l"><span class="chip">${t('fiche.roleInconnu')}</span></div>`}
       <div class="small muted" style="margin:10px 0 5px">${t('fiche.branche')}</div>
       ${blocLiens(triD, 8, t('fiche.aucunePourLeMoment'))}</div>
@@ -177,9 +177,9 @@ function ficheHTML(card) {
         }).join('')
         : `<div class="arc muted">${t(card.an.source === 'forge' ? 'fiche.aucuneScript' : 'fiche.aucuneTexte')}</div>`}
       ${ligneLecture(card)}
-      ${noeuds.length ? `<div class="chips" style="margin-top:7px">${noeuds.map(n=>`<button type="button" class="chip" data-act="focusNodeFrom" data-node2="${n}">${esc(NODE[n].label)}</button>`).join('')}</div>
+      ${noeuds.length ? `<div class="chips mt-2">${noeuds.map(n=>`<button type="button" class="chip" data-act="focusNodeFrom" data-node2="${n}">${esc(NODE[n].label)}</button>`).join('')}</div>
         <div class="small muted">${t('fiche.toucherNoeud')}</div>` : ''}</div>
     <div class="bloc"><h4>${t('fiche.branchementsCollection')}</h4>
-      <div class="small muted" style="margin-bottom:5px">${t('fiche.collectionHorsDeck')}</div>
+      <div class="small muted mb-1">${t('fiche.collectionHorsDeck')}</div>
       ${blocLiens(triC, 6, t('fiche.aucune'))}</div>`;
 }

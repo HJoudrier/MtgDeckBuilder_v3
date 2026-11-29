@@ -1,0 +1,132 @@
+/* =====================================================================
+   css/sections.css — Les sections et ce qu'elles portent
+
+   Une section est le cadre d'un pan d'onglet : un titre, une indication à
+   droite, un corps. Les cadres sont plats — un filet et une ombre légère —
+   pour que la hiérarchie se lise par la typographie et non par des dégradés
+   qui se ressemblent tous.
+   ===================================================================== */
+section.sec{position:relative;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--elev-1);margin:var(--sp-4) 0;overflow:hidden;scroll-margin-top:var(--h-entete,110px)}
+/* Le liseré d'un recalcul de fond : posé par-dessus le bord haut de la
+   section, il n'entre pas dans le flux — rien ne bouge sous lui. */
+.sec-progres{position:absolute;left:0;top:0;width:100%;height:3px;background:var(--brass-a3);pointer-events:none;z-index:2}
+.sec-progres i{display:block;height:100%;width:0;background:var(--brass);transition:width .2s ease}
+.sec-head{
+  display:flex;align-items:center;gap:var(--sp-3);width:100%;
+  padding:var(--sp-3) var(--sp-4);background:var(--panel);
+  border:0;border-bottom:1px solid var(--line);text-align:left
+}
+.sec-head h2{font-size:var(--fs-5);line-height:1.3;flex:1;min-width:0}
+.sec-head .hint{color:var(--dim2);font-size:var(--fs-1);font-variant-numeric:tabular-nums}
+.sec-body{display:block;padding:var(--sp-4)}
+
+/* Les décomptes, les barres, les tableaux. */
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--sp-2)}
+.stat{border:1px solid var(--line);border-radius:var(--r-md);padding:8px 10px;background:var(--bg2)}
+.stat .v{font-family:var(--display);font-size:var(--fs-6);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .k{font-size:var(--fs-1);text-transform:uppercase;letter-spacing:.08em;color:var(--dim2)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:150px;padding:8px 4px 0;border-bottom:1px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;min-width:0}
+.bseg{width:100%;border-radius:2px}
+.bar .n{font-variant-numeric:tabular-nums;font-size:var(--fs-1);text-align:center;color:var(--dim)}
+.blabels{display:flex;gap:5px;padding:3px 4px}
+.blabels div{flex:1;text-align:center;font-variant-numeric:tabular-nums;font-size:var(--fs-1);color:var(--dim2)}
+table.tbl{width:100%;border-collapse:collapse;font-size:var(--fs-2)}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:right}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left}
+table.tbl th{color:var(--dim2);font-weight:500;font-size:var(--fs-1);text-transform:uppercase;letter-spacing:.06em}
+
+/* Le graphe des capacités. */
+.graphbox{background:radial-gradient(circle at 50% 50%,var(--graph1) 0%,var(--graph2) 70%);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-1)}
+.graphbox svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.lg{display:flex;align-items:center;gap:6px;font-size:var(--fs-1);color:var(--dim);background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-pill);padding:2px var(--sp-2)}
+.dot{width:9px;height:9px;border-radius:var(--r-pill);display:inline-block}
+/* Noms de cartes cliquables : un lien discret, jamais un bouton du
+   navigateur — son fond clair rendait le texte illisible. */
+.cardref, .cref{
+  background:transparent;border:0;border-bottom:1px dotted var(--brass-d);
+  padding:0;margin:0;font:inherit;color:var(--brass);cursor:pointer;
+  border-radius:0;text-align:left
+}
+.cardref:hover, .cref:hover{color:var(--txt);border-bottom:1px solid var(--brass)}
+.cref:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* Les jauges de rôle. */
+.gauge{display:grid;grid-template-columns:1fr;gap:3px;padding:7px 9px;border:1px solid var(--line);
+  border-radius:var(--r-md);background:var(--bg2);cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.gauge:hover{border-color:var(--brass)}
+.gauge.actif{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
+.gauge .top{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-2);gap:6px}
+/* Le mode modification des objectifs : la jauge cesse d'être un bouton — elle
+   porte un champ —, et son cadre le dit. */
+/* La fenêtre des objectifs : une ligne par rôle, le champ contre le bord. */
+.cibles-grille{display:flex;flex-direction:column;gap:6px}
+.cible-l{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid var(--line);border-radius:var(--r-md);padding:6px 9px;background:var(--bg2)}
+.cible-l .cible-nom label{font-size:var(--fs-3);color:var(--txt);cursor:pointer}
+.cible-champ{width:74px;padding:4px 6px;font-variant-numeric:tabular-nums;text-align:right}
+.cible-marque{color:var(--brass)}
+.titre-cibles{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cible-edit{display:inline-flex;align-items:center;gap:5px}
+.track{height:6px;border-radius:var(--r-pill);background:var(--piste);overflow:hidden}
+.fill{height:100%;border-radius:var(--r-pill)}
+
+/* Le panneau détail, le commandant, les parties repliables. */
+.detail{border:1px solid var(--brass-d);border-radius:var(--r-md);background:var(--bg2);padding:var(--sp-3);margin-top:var(--sp-3)}
+.detail h3{font-size:var(--fs-4);margin-bottom:2px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.chip{font-size:var(--fs-1);padding:2px var(--sp-2);border-radius:var(--r-pill);border:1px solid var(--line2);background:var(--panel2);color:var(--dim)}
+.chip.on{border-color:var(--brass);color:var(--brass)}
+.arc{font-variant-numeric:tabular-nums;font-size:var(--fs-1);color:var(--dim)}
+.arc b{color:var(--txt);font-weight:500}
+
+.cmdbox{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--brass-d);border-radius:var(--r-md);
+  padding:var(--sp-3);background:var(--bg2);margin:var(--sp-3) 0;flex-wrap:wrap}
+.cmdbox .visu{width:104px;border-radius:var(--r-sm);background:var(--vide-img);flex:0 0 auto}
+.cmdbox .vide{width:104px;height:145px;border-radius:var(--r-sm);border:1px dashed var(--line2);
+  display:grid;place-items:center;color:var(--dim2);font-size:var(--fs-1);text-align:center;padding:6px;flex:0 0 auto}
+.cmdbox .corps{flex:1;min-width:210px}
+.cardT .cmdbadge{position:absolute;right:5px;top:5px;font-size:var(--fs-1);padding:1px 5px;border-radius:var(--r-xs);
+  background:var(--brass);color:var(--sur-brass);font-weight:600}
+/* Les parties repliables de la section Deck : liste, réserve, étude. Le
+   chevron reprend celui des sections, à la même bascule. */
+/* Le titre d'un bloc dans le corps d'une section — « Courbe », « Mana
+   coloré », « Par couleur » : un cran sous le titre de la section. */
+.titre-bloc{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--fs-4)}
+.partie{margin:var(--sp-4) 0 0}
+.partie-tete{display:flex;align-items:center;gap:8px;width:100%;padding:2px 0;background:none;border:0;
+  color:var(--txt);cursor:pointer;text-align:left;font-family:inherit}
+.partie-tete h3{margin:0;font-size:var(--fs-4);font-family:var(--display);flex:0 0 auto}
+/* Le titre d'une catégorie repliable : celui de `.group>h4`, glissé dans le
+   bouton de pli, qui porte désormais la disposition. */
+.partie-tete h4{margin:0;font-size:var(--fs-3);font-family:var(--display);flex:0 0 auto}
+.partie-tete .small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.partie-tete:hover h3, .partie-tete:hover .chev-partie{color:var(--brass)}
+/* Son propre nom : les sections ne se replient plus — les onglets ont pris
+   ce rôle — mais le chevron d'une partie, lui, garde le sien. */
+.partie-tete .chev-partie{transition:transform var(--duree) ease;color:var(--dim);flex:0 0 auto}
+.partie.ouverte>.partie-tete .chev-partie{transform:rotate(90deg)}
+.partie-corps{display:none}
+.partie.ouverte>.partie-corps{display:block;margin-top:6px}
+.partie.group{padding:8px 10px 10px}
+.partie.group>.partie-tete{padding:0}
+
+.group{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3);background:var(--bg2);margin-bottom:var(--sp-2)}
+.group>h4{margin:0 0 var(--sp-2);font-family:var(--display);font-size:var(--fs-3);display:flex;gap:8px;align-items:center}
+.buy{color:var(--brass);font-variant-numeric:tabular-nums;font-size:var(--fs-1)}
+.warnbox{border:1px solid var(--brass-d);background:var(--brass-a1);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);font-size:var(--fs-2);margin:var(--sp-2) 0}
+.empty{color:var(--dim2);font-size:var(--fs-2);padding:var(--sp-4);text-align:center;border:1px dashed var(--line);border-radius:var(--r-md)}
+
+/* Sous le doigt, la tête d'une partie repliable devient une vraie ligne à
+   toucher. */
+@media (pointer:coarse){
+  .partie-tete{min-height:44px}
+}
+@media (max-width:640px){
+  section.sec{margin:var(--sp-3) 0}
+  .sec-head{padding:var(--sp-3);gap:var(--sp-2)}
+  .sec-head h2{font-size:var(--fs-4)}
+  .sec-body{padding:var(--sp-3);min-width:0;overflow-wrap:anywhere}
+  .bars{height:120px}
+}

@@ -31,7 +31,7 @@ function nuageVersionLigne(v, i) {
   const marques = [];
   if (i === 0) marques.push(t('vers.actuelle'));
   if (v.rev === NUAGE.rev && i !== 0) marques.push(t('vers.dernierAccord'));
-  return `<div class="row" style="gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)">
+  return `<div class="row gap-3" style="align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)">
     <div>
       <div>${esc(nuageVersionDate(v.date))}</div>
       <div class="small muted">${esc(nuagePoids(v.taille))}${marques.length ? ' · ' + esc(marques.join(' · ')) : ''}</div>
@@ -50,7 +50,7 @@ function nuageVersionsListe() {
     ${NUAGE_VERS.note ? `<div class="warnbox">${esc(NUAGE_VERS.note)}</div>` : ''}
     ${NUAGE_VERS.alerte ? `<div class="warnbox">${esc(NUAGE_VERS.alerte)}</div>` : ''}
     ${nuageVersionsEtat()}
-    <div style="margin-top:8px">${lignes}</div>`;
+    <div class="mt-2">${lignes}</div>`;
 }
 
 /* Les nombres d'une version face à ceux d'ici. Un écart saute ainsi aux yeux
@@ -64,9 +64,9 @@ function nuageVersionComparaison(ap) {
     : `<div class="small muted">${t('vers.aucunDeck')}</div>`;
   return `<div class="small">${t('vers.ecritePar', {nom: esc(a.par || t('vers.appareilInconnu'))})}
       · ${esc(nuagePoids(ap.octets))}</div>
-    <div style="margin-top:8px"><b>${t('stats.collection')}</b> : ${t('wl.differentes', {n: a.cartes})}, ${t('acq.nEx', {n: a.exemplaires})}
+    <div class="mt-2"><b>${t('stats.collection')}</b> : ${t('wl.differentes', {n: a.cartes})}, ${t('acq.nEx', {n: a.exemplaires})}
       <span class="muted">— ${t('vers.iciMaintenant', {a: nb(ici.cartes), b: nb(ici.exemplaires)})}</span></div>
-    <div style="margin-top:6px"><b>${t('vers.decks')}</b> : ${a.decks.length}
+    <div class="mt-2"><b>${t('vers.decks')}</b> : ${a.decks.length}
       <span class="muted">— ${t('vers.iciDecks', {n: ici.decks.length})}</span></div>
     ${decks}
     <div class="warnbox">${t('vers.restaurerAide')}</div>`;

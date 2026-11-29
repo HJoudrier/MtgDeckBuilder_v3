@@ -15,6 +15,8 @@ function signalerTravail(idSection, actif, texte) {
   b.classList.toggle('travaille', !!actif && S.onglet !== cle);
   if (actif && texte && S.onglet !== cle) b.title = texte;
   else if (!actif || S.onglet === cle) b.removeAttribute('title');
+  /* L'onglet est peut-être caché dans un autre espace : son espace reprend le point. */
+  if (typeof majPointsEspaces === 'function') majPointsEspaces();
 }
 
 function renderAll() {
@@ -32,6 +34,7 @@ function renderAll() {
   renderN();
   renderSuggestions();
   renderK();
+  renderP();
   renduTable();
   scheduleSave();
 }

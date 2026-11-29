@@ -1,0 +1,122 @@
+/* =====================================================================
+   css/controles.css — Les contrôles : champs, boutons, cases, mana
+
+   Un seul bouton, à deux tailles. Sous un pointeur fin (la souris), il
+   garde la densité d'un outil : 36 px, 28 px en petit. Sous le doigt, la
+   zone qu'on touche monte à 44 px — par la hauteur pour le bouton courant,
+   par une marge invisible pour le petit, qui vit dans des listes serrées et
+   dont le dessin ne doit pas grossir.
+   ===================================================================== */
+
+.row{display:flex;gap:var(--sp-3);flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:var(--sp-1)}
+label.lab{font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase;color:var(--dim2)}
+/* une case ou un bouton radio suivi de son libellé, sur une ligne cliquable
+   de bout en bout — la fenêtre « Affichage » les empile en colonne */
+.choix{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-3);color:var(--txt);cursor:pointer}
+/* deux choix exclusifs côte à côte — Liste ou Grille : les empiler laissait
+   croire à deux réglages séparés */
+.choix-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-5)}
+.choix input{width:auto;margin:0;accent-color:var(--brass)}
+
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea{
+  background:var(--bg2);color:var(--txt);border:1px solid var(--line-champ);border-radius:var(--r-md);
+  padding:7px 10px;min-width:0;min-height:var(--h-ctl);font-size:var(--fs-3)
+}
+textarea{width:100%;min-height:150px;font-family:var(--mono);font-size:var(--fs-1);line-height:1.5}
+/* le curseur des colonnes : pas de cadre ni de fond, le navigateur dessine
+   sa glissière — la teinte de l'atelier suffit à l'y rattacher */
+input[type=range]{width:100%;accent-color:var(--brass)}
+input::placeholder,textarea::placeholder{color:var(--dim2);opacity:1}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-offset:1px}
+
+/* Le bouton garde l'affichage du navigateur, qui centre déjà son contenu
+   dans sa hauteur : un `inline-flex` aurait fait de chaque morceau d'un
+   libellé mêlé (« Ajouter <b>3</b> cartes ») un élément à part, qui ne
+   s'enroule plus. Seuls un lien et une étiquette dessinés en bouton ont
+   besoin qu'on les centre. */
+.btn{
+  min-height:var(--h-ctl);padding:7px 14px;
+  background:var(--panel2);border:1px solid var(--line2);border-radius:var(--r-md);
+  font-size:var(--fs-3);line-height:1.4;color:var(--txt);text-decoration:none;
+  transition:border-color var(--duree) ease,background var(--duree) ease,color var(--duree) ease
+}
+a.btn,label.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--brass);color:var(--txt-vif)}
+.btn.pri{background:var(--brass);border-color:var(--brass);color:var(--sur-brass);font-weight:600}
+.btn.pri:hover{color:var(--sur-brass);filter:brightness(1.08)}
+.btn.danger{border-color:var(--bad-line);color:var(--bad-txt)}
+.btn.sm{min-height:var(--h-ctl-sm);padding:3px 10px;font-size:var(--fs-2);border-radius:var(--r-sm)}
+.btn[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:var(--sur-brass);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r-md);overflow:hidden}
+.seg button{background:transparent;border:0;min-height:var(--h-ctl-sm);padding:var(--sp-1) var(--sp-3);font-size:var(--fs-2);color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--panel2);color:var(--txt);box-shadow:inset 0 -2px 0 var(--brass)}
+
+/* La case à cocher, dessinée plutôt qu'empruntée au navigateur : un carré
+   arrondi qui se remplit du vert d'EDHREC, et la coche tracée en deux traits.
+   Celle du navigateur ne se colore pas, ne s'arrondit pas, et jurait au milieu
+   d'une ligne sombre. */
+.coche{
+  appearance:none;-webkit-appearance:none;flex:0 0 auto;margin:0;
+  width:18px;height:18px;border:1.5px solid var(--line-champ);border-radius:var(--r-xs);
+  background:var(--panel);cursor:pointer;position:relative;
+  transition:background var(--duree) ease,border-color var(--duree) ease
+}
+.coche:hover{border-color:var(--edh)}
+.coche:checked{background:var(--edh);border-color:var(--edh)}
+.coche:checked::after{
+  content:'';position:absolute;left:5px;top:1.5px;width:4px;height:9px;
+  border:solid var(--sur-brass);border-width:0 2px 2px 0;transform:rotate(42deg)
+}
+.coche:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* Les petits boutons de quantité d'une vignette. */
+.qty, .acts{display:inline-flex;align-items:center;gap:var(--sp-1);margin-left:auto}
+.qty button, .acts button{width:24px;height:24px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--panel);
+  line-height:1;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-1)}
+
+/* symboles de mana officiels, servis par Scryfall ; repli sur des pastilles dessinées en CSS */
+.msym{width:20px;height:20px;min-width:20px;min-height:20px;flex:0 0 auto;object-fit:contain;
+  display:inline-block;vertical-align:-4px;border-radius:var(--r-pill)}
+.msym.sm{width:15px;height:15px;min-width:15px;min-height:15px;vertical-align:-2px}
+.msym.lg{width:30px;height:30px;min-width:30px;min-height:30px;vertical-align:-7px}
+/* pastilles de mana (repli) : l'encre est sombre dans les deux thèmes, et
+   les fonds ont été éclaircis pour qu'elle s'y lise. */
+.mana{
+  width:24px;height:24px;border-radius:var(--r-pill);display:grid;place-items:center;
+  font-family:var(--display);font-weight:700;font-size:var(--fs-2);color:var(--sur-mana);
+  border:1px solid rgba(0,0,0,.35)
+}
+.mana.W{background:var(--W)} .mana.U{background:var(--U)} .mana.B{background:var(--B)}
+.mana.R{background:var(--R)} .mana.G{background:var(--G)} .mana.C{background:var(--C)}
+.mana.gen{background:var(--C)}
+.mana.sm{width:18px;height:18px;font-size:var(--fs-1)}
+.mana-btn{width:40px;height:40px;padding:2px;border:2px solid transparent;border-radius:var(--r-pill);
+  background:transparent;line-height:0;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+/* le symbole est peint en fond : il remplit le bouton sans dépendre du dimensionnement
+   des images remplacées, qui variait selon le navigateur */
+.mana-btn .symbg{width:100%;height:100%;display:block;border-radius:var(--r-pill);
+  background-size:contain;background-position:center;background-repeat:no-repeat}
+.mana-btn img.msym, .mana-btn span.mana{
+  width:100%;height:100%;min-width:0;min-height:0;vertical-align:middle;font-size:19px}
+.mana-btn[aria-pressed=true]{border-color:var(--brass);background:var(--brass-a3)}
+/* Une couleur écartée pâlit sans disparaître : c'est par elle qu'on la
+   rétablit. */
+.mana-btn[aria-pressed=false]{opacity:.42;filter:saturate(.5)}
+
+/* Le doigt : 44 px de zone utile. Les champs passent à 16 px, sans quoi iOS
+   agrandit la page à chaque saisie. */
+@media (pointer:coarse){
+  :root{--h-ctl:44px;--h-ctl-sm:36px}
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea{font-size:var(--fs-4)}
+  .btn.sm{position:relative}
+  .btn.sm::after{content:'';position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+  .qty button, .acts button{width:32px;height:32px}
+  .coche{width:22px;height:22px}
+  .choix input[type=checkbox], .choix input[type=radio]{width:20px;height:20px}
+  .coche:checked::after{left:7px;top:3px}
+}
+@media (max-width:640px){
+  input,select,textarea{font-size:var(--fs-4)}
+}

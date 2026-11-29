@@ -36,7 +36,7 @@ function corpsBudget() {
           <input id="bP" type="number" min="0" step="1" value="${S.budget.perCard}" data-bud="perCard" style="width:96px"></div>
       </div>
       <div class="small muted">${t('budget.chaqueDeck')}</div>
-      <h4 style="margin-top:12px">${t('budget.preferences')}</h4>
+      <h4 class="mt-3">${t('budget.preferences')}</h4>
       <div class="row">
         ${champBudget('bQ', t('budget.etat'), 'condition', CONDITIONS.map(([k, l]) => [k, `${k} — ${l}`]))}
         ${champBudget('bL', t('budget.langue'), 'lang', CM_LANGS)}
@@ -44,11 +44,11 @@ function corpsBudget() {
         ${champBudget('bC', t('budget.pays'), 'country', CM_COUNTRIES)}
       </div>
       <div class="small muted">${t('budget.tousDecks')}</div>
-      <div class="small muted" style="margin-top:6px" id="budLine">${ligneBudget()}</div>
-      <div class="small muted" style="margin-top:4px">${t('budget.prixRef')} <a class="small" style="color:var(--brass)" href="https://www.cardmarket.com/fr/Magic" target="_blank" rel="noopener">cardmarket.com ↗</a>${t('budget.viaLien')}</div>
+      <div class="small muted mt-2" id="budLine">${ligneBudget()}</div>
+      <div class="small muted mt-1">${t('budget.prixRef')} <a class="small" style="color:var(--brass)" href="https://www.cardmarket.com/fr/Magic" target="_blank" rel="noopener">cardmarket.com ↗</a>${t('budget.viaLien')}</div>
       <div class="warnbox">${t('budget.attend')}${achats ? ' ' + t('budget.rappel') : ''}</div>
       <div id="budBuys">${achats}</div>
-      <div class="small muted" style="margin-top:6px">${t('budget.pasConnexion')}</div>
+      <div class="small muted mt-2">${t('budget.pasConnexion')}</div>
     </div>`;
   });
 }

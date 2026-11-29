@@ -96,7 +96,6 @@ Object.assign(VERSION_EN, {
   'salon.invite': "Guest",
   'salon.automate': "Bot",
   'salon.joueurAuto': "automatic player",
-  'salon.titre': "New game",
   'salon.votreNom': "Your name",
   'salon.votreDeck': "Your deck",
   'salon.autresSieges': "The other seats",

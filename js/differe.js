@@ -46,6 +46,8 @@ function marqueOngletsPerimes(actif) {
       b.title = t('differe.perime');
     else if (!pose && !b.classList.contains('travaille')) b.removeAttribute('title');
   });
+  /* L'onglet est peut-être caché dans un autre espace : son espace reprend le point. */
+  if (typeof majPointsEspaces === 'function') majPointsEspaces();
 }
 
 /* Remettre la notation à plus tard, et le dire. Appelé partout où l'on

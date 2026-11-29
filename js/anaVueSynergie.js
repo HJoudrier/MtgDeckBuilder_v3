@@ -38,11 +38,11 @@ function anaSynergieVue(Y) {
         ${Y.pivots.length ? `<div class="ana-barres">${Y.pivots.map(p => anaBarre(anaNom(p.card), p.n, maxPivot)).join('')}</div>` : `<div class="small muted">${t('anaSyn.aucune')}</div>`}
       </div>
     </div>
-    ${Y.boucles.length ? `<div class="small" style="margin-top:8px"><b>${t('anaSyn.boucles')}</b> <span class="muted">— ${t('anaSyn.bouclesAide')}</span> ${anaNoms(Y.boucles, 10)}</div>` : ''}
-    ${Y.ponts.length ? `<div class="small" style="margin-top:4px"><b>${t('anaSyn.ponts')}</b> <span class="muted">— ${t('anaSyn.pontsAide')}</span> ${anaNoms(Y.ponts, 10)}</div>` : ''}
+    ${Y.boucles.length ? `<div class="small mt-2"><b>${t('anaSyn.boucles')}</b> <span class="muted">— ${t('anaSyn.bouclesAide')}</span> ${anaNoms(Y.boucles, 10)}</div>` : ''}
+    ${Y.ponts.length ? `<div class="small mt-1"><b>${t('anaSyn.ponts')}</b> <span class="muted">— ${t('anaSyn.pontsAide')}</span> ${anaNoms(Y.ponts, 10)}</div>` : ''}
     <h4 class="ana-h4">${t('anaSyn.isolees')} <span class="small muted">· ${t('anaSyn.isoleesAide', {n: Y.isoles.length})}</span></h4>
     <div class="small">${Y.isoles.length ? anaNoms(Y.isoles, 24) : `<span class="muted">${t('anaSyn.aucuneIsolee')}</span>`}</div>
-    <div class="small muted" style="margin-top:6px">${t('anaSyn.note')}</div>
+    <div class="small muted mt-2">${t('anaSyn.note')}</div>
     ${anaEdhrecVue(synergieEdhrec())}`;
 }
 
@@ -57,6 +57,6 @@ function anaEdhrecVue(E) {
       ${anaTuile(String(E.hautes.length), t('anaSyn.haute'), {sous: t('anaSyn.hauteAide')})}
       ${anaTuile(String(E.absentes.length), t('anaSyn.absentes'), {sous: t('anaSyn.originaux')})}
     </div>
-    ${E.hautes.length ? `<div class="small" style="margin-top:6px"><b>${t('anaSyn.propres')}</b> ${E.hautes.slice(0, 10).map(x => `${anaNom(x.card)} <span class="muted">${pct(x.synergy)}</span>`).join(', ')}</div>` : ''}
-    ${E.basses.length ? `<div class="small" style="margin-top:4px"><b>${t('anaSyn.negative')}</b> ${E.basses.slice(0, 10).map(x => `${anaNom(x.card)} <span class="muted">${pct(x.synergy)}</span>`).join(', ')}</div>` : ''}`;
+    ${E.hautes.length ? `<div class="small mt-2"><b>${t('anaSyn.propres')}</b> ${E.hautes.slice(0, 10).map(x => `${anaNom(x.card)} <span class="muted">${pct(x.synergy)}</span>`).join(', ')}</div>` : ''}
+    ${E.basses.length ? `<div class="small mt-1"><b>${t('anaSyn.negative')}</b> ${E.basses.slice(0, 10).map(x => `${anaNom(x.card)} <span class="muted">${pct(x.synergy)}</span>`).join(', ')}</div>` : ''}`;
 }

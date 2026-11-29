@@ -20,8 +20,8 @@ function openDialog(title, bodyHTML, actionsHTML, grande, entete) {
   dlg.classList.toggle('wide', !!grande);
   const headEl = document.getElementById('dlgTitle') || document.getElementById('dlgHead');
   if (headEl) {
-    headEl.innerHTML = entete || `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%">
-      <h3 style="margin:0;font-size:17px;font-family:var(--display);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(title)}</h3>
+    headEl.innerHTML = entete || `<div class="gap-3" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+      <h3 style="margin:0;font-size:var(--fs-5);font-family:var(--display);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(title)}</h3>
       <button type="button" class="btn sm dlg-close" data-act="closeDialog" style="flex:0 0 auto;padding:2px 8px;line-height:1" title="${t('dlg.fermer')}">✕</button>
     </div>`;
   }

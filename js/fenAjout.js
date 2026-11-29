@@ -67,14 +67,14 @@ function resultatsAjoutHTML(q, cible) {
     return `<div class="small muted">${esc(t('ajout.tapez', {cols, effets: effTxt}))}</div>`;
   const enLigne = [...scryRes.values()].filter(sc => { const c = find(sc.name); return !c || c.unknown; });
   const blocLigne = (() => {
-    if (scryEtat === 'chargement') return `<div class="small muted" style="margin-top:8px">${t('ajout.rechScry')}</div>`;
-    if (scryEtat === 'hors-ligne') return `<div class="small muted" style="margin-top:8px">${t('ajout.horsLigne')}</div>`;
+    if (scryEtat === 'chargement') return `<div class="small muted mt-2">${t('ajout.rechScry')}</div>`;
+    if (scryEtat === 'hors-ligne') return `<div class="small muted mt-2">${t('ajout.horsLigne')}</div>`;
     if (!enLigne.length) return '';
     return `<div class="small muted" style="margin:10px 0 4px">${t('ajout.trouvees')}</div>
       <div class="list">${enLigne.map(sc => `
         <button type="button" class="lrow" style="text-align:left" data-act="addScry" data-name="${esc(sc.name)}" data-cible="${cible}">
           <span class="cname">${esc(sc.name)}</span>
-          <span class="mono small muted" style="margin-left:auto">${t('rech.nEnCollection', {n: 0})}</span>
+          <span class="mono small muted ml-auto">${t('rech.nEnCollection', {n: 0})}</span>
         </button>`).join('')}</div>`;
   })();
 
@@ -83,12 +83,12 @@ function resultatsAjoutHTML(q, cible) {
       ? esc(t('ajout.aucuneCatalogue', {cols, effets: effTxt}))
       : esc(t('ajout.aucune', {cols, effets: effTxt}))}</div>${blocLigne}`;
 
-  return `<div class="small muted" style="margin-bottom:4px">${esc(t('ajout.resultats', {n: res.length, cols, effets: effTxt}))}</div>
+  return `<div class="small muted mb-1">${esc(t('ajout.resultats', {n: res.length, cols, effets: effTxt}))}</div>
     <div class="list">${res.map(c => {
       const poss = S.collection.get(c.name) || 0;
       return `<button type="button" class="lrow" style="text-align:left" data-act="addPick" data-name="${esc(c.name)}" data-cible="${cible}">
         <span class="cname" data-card-name="${esc(c.name)}">${esc(c.name)}</span>
-        <span class="mono small ${poss?'':'muted'}" style="margin-left:auto">${t('rech.nEnCollection', {n: poss})}</span>
+        <span class="mono small ${poss?'':'muted'} ml-auto">${t('rech.nEnCollection', {n: poss})}</span>
       </button>`;
     }).join('')}</div>${blocLigne}`;
 }
@@ -118,7 +118,7 @@ function openAdd(cible) {
        <div class="field"><label class="lab" for="addQ">${t('ajout.exemplaires')}</label>
          <input id="addQ" type="number" min="1" value="1" style="width:90px"></div>
      </div>
-     ${versDeck ? `<label class="row small" style="gap:6px"><input type="checkbox" id="addStock"> ${t('ajout.aussiCollection')}</label>` : ''}
+     ${versDeck ? `<label class="row small gap-2"><input type="checkbox" id="addStock"> ${t('ajout.aussiCollection')}</label>` : ''}
      ${annexe ? `<div class="small muted">${esc(annexe.aide)} ${t('ajout.annexeAide')}</div>` : ''}
      <div id="addRes">${resultatsAjoutHTML('', cible)}</div>`,
     `<button class="btn" value="cancel">${t('commun.fermer')}</button>`, true);

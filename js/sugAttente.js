@@ -67,7 +67,7 @@ function renoteSuggestions() {
 
 function bandeauAttente() {
   if (!suggestionsEnAttente() || SUG_MEMO.sig === signatureSuggestions()) return '';
-  return `<div class="bandeau-attente small" role="status" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+  return `<div class="bandeau-attente small gap-2 mb-2" role="status" style="display:flex;align-items:center;flex-wrap:wrap">
     ${t('sugAtt.change')}
     <button class="btn sm" data-act="majScores" title="${t('sugAtt.majAide')}">${t('sugAtt.maj')}</button>
   </div>`;

@@ -1,6 +1,10 @@
 /* =====================================================================
    js/tableSalon.js — Le salon : qui s'assoit à la table, avec quel deck
 
+   Il se peint dans la page « Jouer » (js/jouerSection.js), et non plus en
+   plein écran par-dessus l'atelier : on y voit en même temps ce que le
+   moteur comprend de son deck.
+
    Avant la partie, l'hôte choisit son nom et son deck, puis les autres
    sièges : un joueur automatique avec n'importe quel deck de l'atelier, le sien ou
    un deck externe, ou un invité qui rejoindra par QR code avec un
@@ -38,34 +42,40 @@ function siegesDuSalon() {
   return [moi, ...autres];
 }
 
-function salonHTML() {
-  const tb = S.table, sources = sourcesDeDecks();
+/* Le salon est prêt quand chaque autre siège a son deck : un automate
+   toujours, un invité une fois qu'il a envoyé le sien. */
+function salonPret() {
+  const tb = S.table;
+  return tb.sieges.length >= 1 && tb.sieges.length <= 5 && tb.sieges.every(s => s.mode !== 'distant' || (TABLE.distants && TABLE.distants[s.cle] && TABLE.distants[s.cle].fiches));
+}
+
+/* Soi-même : son nom et son deck. */
+function salonMoiHTML(sources) {
+  const tb = S.table;
+  return `<div class="row">
+      <label class="sim-champ">${t('salon.votreNom')} <input type="text" data-tsalon="nom" value="${esc(tb.nom || '')}" placeholder="${t('salon.moi')}"></label>
+      <label class="sim-champ">${t('salon.votreDeck')} <select data-tsalon="monDeck">${optionsHTML(sources, sourceDeMoi())}</select></label>
+    </div>`;
+}
+
+/* Les autres sièges : des automates avec un deck de l'atelier, ou des
+   invités qui rejoignent par QR code. */
+function salonSiegesHTML(sources) {
+  const tb = S.table;
   const siegeHTML = (s, i) => {
     if (s.mode === 'distant') return typeof siegeDistantHTML === 'function' ? siegeDistantHTML(s, i) : '';
     return `<div class="sim-ligne"><span class="pill">${t('salon.joueurAuto')}</span>
       <select data-tsalon="deck" data-i="${i}">${optionsHTML(sources, s.deck)}</select>
       <span class="sim-gestes"><button type="button" class="btn sm" data-act="tSupprSiege" data-i="${i}">${t('commun.retirer')}</button></span></div>`;
   };
-  const pret = tb.sieges.length >= 1 && tb.sieges.length <= 5 && tb.sieges.every(s => s.mode !== 'distant' || (TABLE.distants && TABLE.distants[s.cle] && TABLE.distants[s.cle].fiches));
-  return `<div class="tb-salon">
-    <div class="row"><h2 style="margin:0">${t('salon.titre')}</h2>
-      <button type="button" class="btn sm" data-act="tQuitter" style="margin-left:auto">${t('commun.fermer')}</button></div>
-    <div class="sim-bloc">
-      <label class="sim-champ">${t('salon.votreNom')} <input type="text" data-tsalon="nom" value="${esc(tb.nom || '')}" placeholder="${t('salon.moi')}"></label>
-      <label class="sim-champ">${t('salon.votreDeck')} <select data-tsalon="monDeck">${optionsHTML(sources, sourceDeMoi())}</select></label>
-    </div>
-    <div class="sim-bloc"><h3>${t('salon.autresSieges')}</h3>
+  return `<h3>${t('salon.autresSieges')}</h3>
       <div class="sim-liste">${tb.sieges.map(siegeHTML).join('') || `<div class="small muted">${t('salon.personne')}</div>`}</div>
-      <div class="row" style="margin-top:8px">
+      <div class="row mt-2">
         <button type="button" class="btn sm" data-act="tAjoutIA" ${tb.sieges.length >= 5 ? 'disabled' : ''}>+ ${t('salon.joueurAutoMaj')}</button>
         ${typeof siegeDistantHTML === 'function' ? `<button type="button" class="btn sm" data-act="tAjoutInvite" ${tb.sieges.length >= 5 ? 'disabled' : ''}>+ ${t('salon.inviteQR')}</button>` : ''}
       </div>
-    </div>
-    ${tb.sieges.some(s => s.mode === 'distant') && !adressePublique() ? `<div class="sim-bloc small">${t('salon.fichier')}
-      <input type="url" data-tsalon="adresse" value="${esc(tb.adresse || '')}" placeholder="https://…github.io/MtgDeckBuilder_v3/" class="tb-code"></div>` : ''}
-    <div class="row"><button type="button" class="btn pri" data-act="tCommencer" ${pret ? '' : 'disabled'}>${t('salon.commencer')}</button>
-      <span class="small muted">${t('salon.commencerAide')}</span></div>
-  </div>`;
+    ${tb.sieges.some(s => s.mode === 'distant') && !adressePublique() ? `<div class="small mt-2">${t('salon.fichier')}
+      <input type="url" data-tsalon="adresse" value="${esc(tb.adresse || '')}" placeholder="https://…github.io/MtgDeckBuilder_v3/" class="tb-code"></div>` : ''}`;
 }
 
 const ETATS_INVITE = tableTraduite(['preparation', 'attente', 'connexion', 'relie', 'pret', 'absent', 'perdu'], 'salon.etat.');
@@ -98,18 +108,28 @@ function alertesInvitesHTML() {
       ${s.confie ? '' : `<button type="button" class="btn sm" data-act="tConfier" data-cle="${esc(s.cle)}">${t('salon.confier')}</button>`}</div>`).join('');
 }
 
-function ouvreSalon() {
+/* Le salon n'est plus une fenêtre plein écran : c'est la page « Jouer »
+   (js/jouerSection.js). L'ouvrir, c'est y aller ; la table ne passe en plein
+   écran qu'une fois la partie commencée. */
+function preparerSalon() {
   if (!S.table.sieges.length) S.table.sieges = [{mode: 'ia', deck: (sourcesDeDecks().map(x => x[0]).find(k => k !== sourceDeMoi()) || sourceDeMoi())}];
-  Object.assign(TABLE, {ouverte: true, phase: 'salon', role: 'hote'});
-  renduTable();
+  if (!TABLE.ouverte) Object.assign(TABLE, {phase: 'salon', role: 'hote'});
 }
 
+function ouvreSalon() {
+  preparerSalon();
+  activerOnglet('jouer');
+  renderP();
+}
+
+/* Un champ de texte du salon ne repeint rien pendant qu'on tape : la page
+   réécrite recréait le champ, et le curseur partait à chaque lettre. */
 function reglageSalon(el) {
   const c = el.dataset.tsalon;
-  if (c === 'nom') S.table.nom = el.value.trim();
-  else if (c === 'monDeck') S.table.deck = el.value;
+  if (c === 'nom') { S.table.nom = el.value.trim(); scheduleSave(); return; }
+  if (c === 'adresse') { S.table.adresse = el.value.trim(); scheduleSave(); return; }
+  if (c === 'monDeck') S.table.deck = el.value;
   else if (c === 'deck') S.table.sieges[+el.dataset.i].deck = el.value;
-  else if (c === 'adresse') S.table.adresse = el.value.trim();
   else if (c === 'code') return;
   else if (typeof reglageInvite === 'function' && reglageInvite(c, el)) return;
   scheduleSave();
@@ -131,7 +151,13 @@ function retireSiege(i) {
   renduTable();
 }
 
-function commenceDepuisSalon() {
+/* La table passe en plein écran dès le bouton, sur son écran de
+   préparation : les cartes à chercher chez Scryfall peuvent prendre un
+   moment. Si un siège est vide, on revient à la page. */
+async function commenceDepuisSalon() {
   TABLE.sieges = siegesDuSalon();
-  commenceTable();
+  Object.assign(TABLE, {ouverte: true, vue: null});
+  renduTable();
+  await commenceTable();
+  if (TABLE.phase !== 'partie') { TABLE.ouverte = false; renduTable(); }
 }

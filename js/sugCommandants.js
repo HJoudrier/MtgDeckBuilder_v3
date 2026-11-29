@@ -68,14 +68,14 @@ function blocCommandants(principaux, secPossibles) {
             <button type="button" class="btn sm" data-onglet="deck">${t('cmdEdh.designer')}</button>
           </li>`}
     </ul>
-    <div class="cmd-titre small" style="margin-top:8px"><b>${t('cmdEdh.secondaires')}</b>
+    <div class="cmd-titre small mt-2"><b>${t('cmdEdh.secondaires')}</b>
       <span class="muted">${secPossibles.length
         ? '· ' + t('cmdEdh.retenus', {n: retenus, total: secPossibles.length})
         : '· ' + t('cmdEdh.aucunAutre')}</span></div>
     ${secPossibles.length ? `<ul class="cmd-rows">
       ${secPossibles.map(c => ligneCommandant(c, false)).join('')}
     </ul>
-    <div class="small muted" style="margin-top:4px">${t('cmdEdh.decocherAide')}</div>` : ''}
+    <div class="small muted mt-1">${t('cmdEdh.decocherAide')}</div>` : ''}
   </div>`;
 }
 
@@ -100,14 +100,14 @@ function panneauEdhrec() {
 
     if (e.status === 'error' && sansDonnees)
       return `<div class="small">${esc(t('cmdEdh.indispo', {erreur: e.error||''}))}</div>
-        <div class="row" style="gap:6px;margin-top:6px">
+        <div class="row gap-2 mt-2">
           <button class="btn sm" data-act="edhrec" data-force="1">${t('commun.reessayer')}</button>
           ${cmd ? `<a class="btn sm" href="https://edhrec.com/commanders/${esc(e.slug||edhrecSlug(cmd.name))}" target="_blank" rel="noopener">${t('cmdEdh.ouvrirPageBtn')} ↗</a>` : ''}
         </div>`;
 
     if (e.status !== 'ok' && sansDonnees)
       return `<div class="small muted">${esc(t('cmdEdh.croiser', {nom: cmd ? cmd.name : t('cmdEdh.vosCommandants')}))}${secCmds.length ? ' ' + t('cmdEdh.etSec', {n: secCmds.length}) : ''}.</div>
-        <div class="row" style="margin-top:6px"><button class="btn sm" data-act="edhrec">${t('cmdEdh.charger')}</button></div>`;
+        <div class="row mt-2"><button class="btn sm" data-act="edhrec">${t('cmdEdh.charger')}</button></div>`;
 
     const d = e.data;
     let absentes = [];
@@ -119,9 +119,9 @@ function panneauEdhrec() {
     }
 
     return `<div class="small muted">${t('cmdEdh.aide')}</div>
-      ${absentes.length ? `<div class="small" style="margin-top:8px">${esc(t('cmdEdh.frequentes', {nom: d.commandant}))}
+      ${absentes.length ? `<div class="small mt-2">${esc(t('cmdEdh.frequentes', {nom: d.commandant}))}
         ${absentes.map(r => `<span class="chip" title="${t('cmdEdh.synergie', {n: (r.synergy>=0?'+':'−') + Math.abs(Math.round(r.synergy*100))})}">${esc(r.name)} — ${Math.round(r.inclusion*100)} %</span>`).join(' ')}</div>` : ''}
-      <div class="row" style="gap:6px;margin-top:8px">
+      <div class="row gap-2 mt-2">
         <button class="btn sm" data-act="edhrec" data-force="1">${t('commun.rafraichir')}</button>
         ${d ? `<a class="btn sm" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(t('cmdEdh.page', {nom: d.commandant}))} ↗</a>` : ''}
       </div>`;

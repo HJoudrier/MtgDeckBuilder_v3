@@ -51,7 +51,7 @@ function etatArchetypes() {
   if (ARCH_BASE.etat === 'chargement') return t('listes.chargementThemes');
   if (ARCH_BASE.etat === 'erreur') {
     const essais = (ARCH_BASE.essais || []).length
-      ? `<div class="mono" style="font-size:10.5px;margin-top:4px;white-space:pre-line">${esc(ARCH_BASE.essais.join('\n'))}</div>`
+      ? `<div class="mono mt-1" style="font-size:var(--fs-1);white-space:pre-line">${esc(ARCH_BASE.essais.join('\n'))}</div>`
       : '';
     return esc(t('listes.erreurEdhrec', {erreur: ARCH_BASE.erreur})) + essais;
   }

@@ -55,7 +55,7 @@ function anaCouleurs(A) {
   const moyenne = A.jugees.length ? A.jugees.reduce((a, c) => a + (A.sim.aTemps.get(c.name) || 0), 0) / A.jugees.length : 0;
   const T = profilTerrains();
   return `${blocMana()}
-    ${lignes.length ? `<div class="scroll" style="margin-top:10px"><table class="tbl ana-tbl">
+    ${lignes.length ? `<div class="scroll mt-3"><table class="tbl ana-tbl">
       <thead><tr><th>${t('anaMana.couleur')}</th><th>${t('anaMana.sources')}</th><th>${t('anaMana.conseillees')}</th><th>${t('anaMana.exigeante')}</th><th>${t('anaMana.aTemps')}</th></tr></thead>
       <tbody>${lignes.map(l => {
         const manque = l.conseil === null || l.sources < l.conseil;
@@ -78,7 +78,7 @@ function anaCouleurs(A) {
       ${anaTuile(String(T.engages), t('anaMana.engages'), {sous: t('anaMana.saufCondition', {n: T.conditionnels})})}
       ${anaTuile(String(T.utilitaires), t('anaMana.utilitaires'), {titre:T.utiles.join(', ')})}
     </div>
-    <div class="small muted" style="margin-top:6px">${t('anaMana.noteCouleurs', {n: ANA_PARTIES})}</div>`;
+    <div class="small muted mt-2">${t('anaMana.noteCouleurs', {n: ANA_PARTIES})}</div>`;
 }
 
 function anaMains(A) {
@@ -110,7 +110,7 @@ function anaMains(A) {
       <tbody>${M.roles.map(r => `<tr><td>${esc(CATLABEL[r.r] || r.r)}</td><td class="mono">${r.K}</td>
         <td class="mono">${pctAna(r.main)}</td><td class="mono">${pctAna(r.t3)}</td><td class="mono">${pctAna(r.t5)}</td></tr>`).join('')}</tbody>
     </table></div>
-    <div class="small muted" style="margin-top:6px">${t('anaMana.noteMains1')}
+    <div class="small muted mt-2">${t('anaMana.noteMains1')}
       ${piocheSautee() ? t('anaMana.premier') : t('anaMana.multijoueur')}
       ${t('anaMana.noteMains2')}</div>
     <h4 class="ana-h4">${t('anaMana.mainEssai')}</h4>
@@ -134,5 +134,5 @@ function anaMiseEnPlace(A) {
       ${anaTuile(pctAna(R.rate[3] / R.parties), t('anaMana.rate3'), {sous: t('anaMana.pctAuTour', {pct: pctAna(R.rate[4] / R.parties), n: 4})})}
       ${cmd ? anaTuile(pctAna(R.cmdATemps / R.parties), t('anaMana.cmdATemps'), {sous: esc(t('anaMana.nomAuTour', {nom: cmd.name, n: Math.max(1, cmd.cmc)}))}) : ''}
     </div>
-    <div class="small muted" style="margin-top:6px">${t('anaMana.noteMiseEnPlace', {n: R.parties})}</div>`;
+    <div class="small muted mt-2">${t('anaMana.noteMiseEnPlace', {n: R.parties})}</div>`;
 }

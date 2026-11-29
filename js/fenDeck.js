@@ -66,7 +66,7 @@ function corpsDeck() {
     </div>
 
     <div class="field">
-      <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--txt);cursor:pointer">
+      <label class="choix">
         <input type="checkbox" data-deckchamp="externe" ${d.externe ? 'checked' : ''} style="width:auto;margin:0">
         ${t('fdeck.externe')}
       </label>
@@ -93,7 +93,7 @@ function corpsDeck() {
     <div class="small muted">${t('fdeck.engage', {total: `<b>${eur(cout.total)}</b>`})}${cout.inconnues ? ' ' + t('fdeck.sansPrix', {n: cout.inconnues}) : ''}. ${t('fdeck.prefsAide')}</div>
 
     <div class="field">
-      <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--txt);cursor:pointer">
+      <label class="choix">
         <input type="checkbox" data-deckchamp="exemplairesPropres" ${d.exemplairesPropres !== false ? 'checked' : ''} style="width:auto;margin:0">
         ${t('fdeck.propres')}
       </label>
@@ -101,15 +101,15 @@ function corpsDeck() {
     </div>
 
     <h4>${t('fdeck.restrictions')}</h4>
-    <div class="small muted" style="margin-bottom:8px">${t('fdeck.restrictionsAide')}</div>
+    <div class="small muted mb-2">${t('fdeck.restrictionsAide')}</div>
 
     <div class="field">
       <label class="lab">${t('fdeck.couleurs')}</label>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--txt);cursor:pointer;margin-bottom:6px">
+      <label class="choix mb-2">
         <input type="checkbox" data-restr="suitCommandant" ${r.suitCommandant ? 'checked' : ''} style="width:auto;margin:0">
         ${t('fdeck.suivreCmd')}
       </label>
-      <div class="head-mana-bar" style="margin-bottom:4px">
+      <div class="head-mana-bar mb-1">
         ${COLS.map(([c, title]) => `<button type="button" class="mana-btn sm" data-restrcoul="${c}"
           aria-pressed="${sel ? sel.has(c) : false}" ${r.suitCommandant ? 'disabled' : ''} title="${title}">${symBg(c)}</button>`).join('')}
       </div>
