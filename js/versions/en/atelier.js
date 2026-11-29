@@ -46,6 +46,7 @@ Object.assign(VERSION_EN, {
   'entete.deckActif': "You are working on “{nom}” (click for the decks page)",
   'entete.deckActifPlusieurs': "You are working on “{nom}” — {n} decks in all (click for the decks page)",
   'entete.deck': "Deck",
+  'entete.resumeInfo': "Show or fold the deck counters: colours, format, filters, budget",
   'entete.formatInfo': "Game format: {nom} (click to change it)",
   'entete.format': "Format",
   'entete.filtresActifs': "Active filters: {liste} (click to change them)",

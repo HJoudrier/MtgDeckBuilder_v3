@@ -1,56 +1,112 @@
 /* =====================================================================
-   css/navigation.css — La barre des onglets
+   css/navigation.css — Les cinq espaces et leurs sous-onglets
+
+   Trois formes d'une même barre (js/espaces.js) :
+   - jusqu'à 640 px, une barre fixe en bas, cinq destinations, icône sur
+     libellé : les cinq tiennent sans défilement ;
+   - de 641 à 1023 px, un rail à gauche, toujours icône sur libellé ;
+   - à partir de 1024 px, le rail s'élargit et pose le libellé à côté.
+   Le libellé ne disparaît à aucune largeur : une icône seule ne dit pas où
+   l'on va, et le doigt n'a pas de survol pour le demander.
+
+   Les sous-onglets vivent dans l'entête, qui est collante : on change de vue
+   sans remonter en haut de la page. La rangée disparaît pour un espace d'une
+   seule vue.
+
+   La hauteur de la barre basse et la largeur du rail sont des constantes
+   (`--h-barre`, `--l-rail`), dont la page tient compte : rien ne se mesure,
+   rien ne bouge au chargement.
    ===================================================================== */
-/* La barre des sept onglets est fixe, en bas de la fenêtre : elle ne quitte
-   jamais l'écran, et passer d'un pan de l'atelier à l'autre ne demande pas
-   de remonter. L'entête, seule en haut, reste collante aussi. Sa hauteur est
-   une constante (`--h-barre`), dont le bas de la page tient compte : rien ne
-   se mesure, rien ne bouge au chargement. */
-:root{--h-barre:64px}
-.onglets{
+
+:root{--h-barre:64px;--l-rail:0px}
+body{padding-bottom:calc(var(--h-barre) + env(safe-area-inset-bottom))}
+
+.espaces{
   position:fixed;z-index:80;left:0;right:0;bottom:0;
   height:calc(var(--h-barre) + env(safe-area-inset-bottom));
-  display:flex;justify-content:flex-start;align-items:stretch;gap:4px;
-  padding:6px clamp(6px,2vw,24px) calc(6px + env(safe-area-inset-bottom));
+  display:flex;gap:var(--sp-1);
+  padding:var(--sp-1) var(--sp-1) calc(var(--sp-1) + env(safe-area-inset-bottom));
   background:var(--top2);border-top:1px solid var(--line);box-shadow:var(--elev-2);
-  backdrop-filter:blur(14px);
-  overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity
+  backdrop-filter:blur(14px)
 }
-.onglets::-webkit-scrollbar{display:none}
-/* Centrés quand ils tiennent, alignés au début quand ils débordent : avec
-   `justify-content:center`, un contenu trop large est coupé des deux côtés, et
-   la gauche — « Cartes » — n'est plus atteignable par le défilement. Les marges
-   automatiques des extrémités centrent sans rien couper. */
-.onglet:first-child{margin-left:auto}
-.onglet:last-child{margin-right:auto}
-.onglet{
-  position:relative;flex:1 0 auto;min-width:64px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  padding:4px 8px 5px;white-space:nowrap;scroll-snap-align:center;
-  background:transparent;border:0;border-radius:var(--r-md);
-  font-family:var(--body);font-size:var(--fs-1);font-weight:600;line-height:1.15;color:var(--dim);
+.espace{
+  position:relative;flex:1 1 0;min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:var(--sp-1) 2px;border:0;border-radius:var(--r-md);background:transparent;
+  font-size:var(--fs-1);font-weight:600;line-height:1.2;color:var(--dim);
   transition:color var(--duree) ease, background var(--duree) ease
 }
-.onglet:hover{color:var(--txt)}
-.onglet[aria-selected=true]{color:var(--brass);background:var(--brass-a1)}
-.onglet:focus-visible{outline-offset:-3px}
-.onglet-icone{width:20px;height:20px;stroke-width:1.9;flex:0 0 auto}
-body{padding-bottom:calc(var(--h-barre) + env(safe-area-inset-bottom))}
-@media(min-width:641px){
-  :root{--h-barre:60px}
-  .onglet{flex:1 1 0;flex-direction:row;gap:8px;max-width:190px;font-size:var(--fs-3);padding:6px 14px}
+.espace:hover{color:var(--txt);background:var(--panel2)}
+.espace[aria-current=page]{color:var(--brass);background:var(--brass-a2)}
+.espace:focus-visible{outline-offset:-3px}
+.espace-ico{display:inline-flex;line-height:0}
+.espace .ico{width:22px;height:22px;stroke-width:1.9}
+.espace-t{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Les sous-onglets : des pastilles, sous la ligne de tête. */
+.onglets{
+  max-width:1320px;margin:0 auto;padding:0 var(--sp-5) var(--sp-2);
+  display:flex;gap:var(--sp-1);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain
 }
-/* Le point d'attente se pose au coin de l'onglet. */
-.onglet .onglet-pt{position:absolute;top:6px;right:calc(50% - 24px)}
-@media(min-width:641px){.onglet .onglet-pt{right:8px;top:8px}}
-.onglet .onglet-pt{width:6px;height:6px;border-radius:var(--r-pill);background:var(--brass);opacity:0;transition:opacity .2s ease}
-.onglet.travaille .onglet-pt{opacity:1;animation:battement 1.2s ease-in-out infinite}
+.onglets::-webkit-scrollbar{display:none}
+.onglets[hidden], .onglet[hidden]{display:none}
+.onglet{
+  position:relative;flex:0 0 auto;min-height:var(--h-ctl-sm);padding:var(--sp-1) var(--sp-4);
+  border:1px solid transparent;border-radius:var(--r-pill);background:transparent;
+  font-size:var(--fs-3);font-weight:600;line-height:1.3;color:var(--dim);white-space:nowrap;
+  transition:color var(--duree) ease, background var(--duree) ease, border-color var(--duree) ease
+}
+.onglet:hover{color:var(--txt);background:var(--panel2)}
+.onglet[aria-selected=true]{color:var(--brass);background:var(--brass-a2);border-color:var(--brass-d)}
+
+/* Le point d'attente : un travail de fond bat sur une vue qu'on ne regarde
+   pas, ou sa page a vieilli et sera reprise à son ouverture (js/differe.js).
+   Il est dessiné par le bouton lui-même et non par un élément enfant : le
+   libellé d'un onglet est réécrit en entier à chaque changement de langue,
+   et l'enfant partait avec. L'infobulle du bouton dit ce qui l'occupe. */
+.onglet.travaille::after, .onglet.perime::after,
+.espace.travaille::after, .espace.perime::after{
+  content:'';position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;
+  background:var(--brass);box-shadow:0 0 0 2px var(--top1)
+}
+.onglet.travaille::after, .espace.travaille::after{animation:battement 1.2s ease-in-out infinite}
+/* Posé : rien n'y travaille encore, d'où le point fixe et en retrait — un
+   battement annoncerait un calcul en cours. */
+.onglet.perime::after, .espace.perime::after{opacity:.55}
 @keyframes battement{0%,100%{opacity:1}50%{opacity:.25}}
-/* Le même point, posé : la page a vieilli et sera reprise à son ouverture
-   (js/differe.js). Rien n'y travaille encore, d'où le point fixe et en
-   retrait — un battement annoncerait un calcul en cours. */
-.onglet.perime .onglet-pt{opacity:.5}
 
 /* Une page masquée n'est pas mise en page : rien n'y est mesuré, et son
    contenu reste rendu, prêt à paraître d'un seul attribut. */
 .page[hidden]{display:none}
+
+/* Sous le doigt, un sous-onglet garde son dessin et étend sa zone tactile à
+   44 px par une marge invisible. */
+@media (pointer:coarse){
+  .onglet::before{content:'';position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+}
+@media (max-width:640px){
+  .onglets{padding:0 var(--sp-2) var(--sp-2)}
+  .onglet{flex:1 1 0;padding:var(--sp-1) var(--sp-2)}
+}
+
+/* Le rail. */
+@media (min-width:641px){
+  :root{--h-barre:0px;--l-rail:88px}
+  body{padding-bottom:0;padding-left:var(--l-rail)}
+  .espaces{
+    top:0;right:auto;width:var(--l-rail);height:auto;
+    flex-direction:column;gap:var(--sp-1);padding:var(--sp-3) var(--sp-2);
+    border-top:0;border-right:1px solid var(--line);box-shadow:none
+  }
+  .espace{flex:0 0 auto;min-height:64px}
+}
+@media (min-width:1024px){
+  :root{--l-rail:200px}
+  .espace{
+    flex-direction:row;justify-content:flex-start;gap:var(--sp-3);
+    min-height:44px;padding:0 var(--sp-4);font-size:var(--fs-3)
+  }
+  .espace .ico{width:20px;height:20px}
+  .espace[aria-current=page]{box-shadow:inset 3px 0 0 var(--brass)}
+  .espace.travaille::after, .espace.perime::after{top:50%;margin-top:-4px;right:var(--sp-3)}
+}

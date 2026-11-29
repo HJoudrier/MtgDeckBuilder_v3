@@ -1,18 +1,18 @@
 /* =====================================================================
-   js/entete.js — L'en-tête et la barre des onglets
+   js/entete.js — L'en-tête et les onglets
 
    Le bandeau du haut : la barre de mana et le nom de la combinaison, le format,
    le budget, les puces des filtres en vigueur ; au coin haut-droit, les boutons
-   « Affichage » et « Filtres », puis l'engrenage des paramètres. Puis les onglets, qui ne
-   redessinent rien en changeant — les cinq sections sont déjà peintes, on masque
-   et on démasque, chacun retrouvant son défilement.
+   « Affichage » et « Filtres », puis l'engrenage des paramètres. Puis les onglets
+   — les neuf vues, rangées en cinq espaces par js/espaces.js —, qui ne
+   redessinent rien en changeant : les sections sont déjà peintes, on masque
+   et on démasque, chacune retrouvant son défilement.
    ===================================================================== */
 
-const iconeEntete = nom => `<i data-lucide="${nom}" aria-hidden="true" focusable="false"></i>`;
-
-const FILTRE_ICONE = iconeEntete('sliders-horizontal');
-const AFFICHAGE_ICONE = iconeEntete('layout-grid');
-const PARAM_ICONE = iconeEntete('settings');
+/* Les dessins de l'entête, tracés sur place (js/icones.js). */
+const FILTRE_ICONE = icone('sliders-horizontal');
+const AFFICHAGE_ICONE = icone('layout-grid');
+const PARAM_ICONE = icone('settings');
 
 /* ---------------------------------------------------------------------
    Le bouton « Affichage », au coin haut-droit avec celui des filtres.
@@ -115,11 +115,11 @@ function renderTop() {
   const chips = [
     ...restrictions.map(a => `<span class="filtre-chip verrou" title="${esc(t('entete.restriction', {nom: deckCourant().nom, texte: a.texte}))}">
       <button type="button" class="chip-txt" data-act="configDeck">${esc(a.texte)}</button>
-      <span class="chip-cadenas" aria-hidden="true">🔒</span>
+      <span class="chip-cadenas" aria-hidden="true">${icone('lock')}</span>
     </span>`),
     ...actifs.map(a => `<span class="filtre-chip" title="${esc(a.texte)}">
       <button type="button" class="chip-txt" data-act="filtres">${esc(a.texte)}</button>
-      <button type="button" class="chip-x" data-act="dropFiltre" data-cles="${esc(a.cles.join(','))}" title="${t('entete.retirerFiltre')}" aria-label="${esc(t('entete.retirerFiltreNom', {texte: a.texte}))}">✕</button>
+      <button type="button" class="chip-x" data-act="dropFiltre" data-cles="${esc(a.cles.join(','))}" title="${t('entete.retirerFiltre')}" aria-label="${esc(t('entete.retirerFiltreNom', {texte: a.texte}))}">${icone('x')}</button>
     </span>`)
   ];
   const filtreChipsHTML = chips.length ? `
@@ -163,10 +163,11 @@ function renderTop() {
   if (param && !param.firstChild) param.innerHTML = PARAM_ICONE;
   const lucarne = document.getElementById('headFiltre');
   if (lucarne) lucarne.innerHTML = filtreBtnHTML;
+  /* Le bouton du résumé, sur un téléphone : il nomme le deck ouvert, les
+     décomptes repliés derrière lui (js/espaces.js). */
+  const resume = document.getElementById('resumeDeck');
+  if (resume) resume.innerHTML = `${t('entete.deck')} <b>${esc(deckCourant().nom)}</b>`;
   majBoutonAffichage();
-  if (window.lucide && typeof window.lucide.createIcons === 'function') {
-    window.lucide.createIcons({attrs:{'aria-hidden':'true',focusable:'false'}});
-  }
 
   majHauteurEntete();
 }
@@ -212,9 +213,8 @@ function renderOnglets() {
   /* Le bouton « Affichage » règle la liste de l'onglet ouvert : il change donc
      de cible en même temps que la page, sans que l'entête soit repeint. */
   majBoutonAffichage();
-  if (window.lucide && typeof window.lucide.createIcons === 'function') {
-    window.lucide.createIcons({attrs:{'aria-hidden':'true',focusable:'false'}});
-  }
+  /* Les sous-onglets de l'espace ouvert, et la barre des espaces. */
+  renderEspaces();
 }
 
 /* Passer d'un onglet à l'autre : rien n'est redessiné, les cinq sections

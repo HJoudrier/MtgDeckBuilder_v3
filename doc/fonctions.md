@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2265 fonctions**, 413 modules, 3006 Ko de JavaScript.
+**2271 fonctions**, 414 modules, 3016 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -15,10 +15,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/analyses.js`](#jsversions/fr/analysesjs) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/fr/analyses2.js`](#jsversions/fr/analyses2js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/fr/analyses3.js`](#jsversions/fr/analyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 112 |
-| [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
+| [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 269 |
 | [`versions/fr/atelier2.js`](#jsversions/fr/atelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
-| [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 58 |
+| [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 64 |
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 166 |
@@ -29,10 +29,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversions/en/analyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses3.js`](#jsversions/en/analyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 112 |
-| [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
+| [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 269 |
 | [`versions/en/atelier2.js`](#jsversions/en/atelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
-| [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 58 |
+| [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 64 |
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 166 |
@@ -352,10 +352,12 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions.js`](#jsversionsjs) | Les éditions d'une même carte | 14 | 173 |
 | [`tuiles.js`](#jstuilesjs) | Les rendus d'une carte dans une liste | 13 | 259 |
 | [`ancre.js`](#jsancrejs) | L'ancre de défilement | 3 | 57 |
-| [`differe.js`](#jsdifferejs) | Les propositions ne se notent que sous les yeux | 4 | 74 |
+| [`differe.js`](#jsdifferejs) | Les propositions ne se notent que sous les yeux | 4 | 76 |
 | [`recalcul.js`](#jsrecalculjs) | Les recalculs annoncés | 8 | 200 |
-| [`entete.js`](#jsentetejs) | L'en-tête et la barre des onglets | 8 | 259 |
-| [`rendu.js`](#jsrendujs) | Le rendu d'ensemble | 2 | 39 |
+| [`icones.js`](#jsiconesjs) | Les icônes de l'atelier, dessinées sur place | 2 | 89 |
+| [`entete.js`](#jsentetejs) | L'en-tête et les onglets | 7 | 259 |
+| [`espaces.js`](#jsespacesjs) | Les cinq espaces de l'atelier | 5 | 102 |
+| [`rendu.js`](#jsrendujs) | Le rendu d'ensemble | 2 | 41 |
 | [`fenFormat.js`](#jsfenformatjs) | Fenêtre « Format » | 5 | 63 |
 | [`fenNuage.js`](#jsfennuagejs) | La section « Synchronisation » de la fenêtre des paramètres | 9 | 143 |
 | [`fenVersions.js`](#jsfenversionsjs) | La fenêtre des versions synchronisées | 10 | 122 |
@@ -372,7 +374,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenJournal.js`](#jsfenjournaljs) | Revoir une partie d'un lot | 2 | 41 |
 | [`gestesDecks.js`](#jsgestesdecksjs) | Les gestes des decks | 3 | 159 |
 | [`gestesAcquisition.js`](#jsgestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
-| [`gestesVue.js`](#jsgestesvuejs) | Les gestes qui règlent la vue | 1 | 112 |
+| [`gestesVue.js`](#jsgestesvuejs) | Les gestes qui règlent la vue | 1 | 123 |
 | [`gestesReglages.js`](#jsgestesreglagesjs) | Les fenêtres de réglage et leurs boutons | 1 | 140 |
 | [`gestesDeck.js`](#jsgestesdeckjs) | Les gestes du deck, de ses annexes et de la fiche | 1 | 213 |
 | [`gestesDonnees.js`](#jsgestesdonneesjs) | Les gestes qui touchent aux données | 1 | 149 |
@@ -423,7 +425,6 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenArrets.js`](#jsfenarretsjs) | Les arrêts de la table | 5 | 55 |
 | [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 109 |
 | [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 347 |
-| [`icones.js`](#jsiconesjs) |  | 0 | 21 |
 
 ## js/langue.js
 
@@ -468,7 +469,7 @@ Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fo
 
 ## js/versions/fr/atelier.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 268 lignes, 19 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 269 lignes, 19 Ko.*
 
 ## js/versions/fr/atelier2.js
 
@@ -480,7 +481,7 @@ Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collec
 
 ## js/versions/fr/commun.js
 
-Le dictionnaire français : la page fixe, les onglets, les Paramètres. *0 fonctions, 58 lignes, 3.9 Ko.*
+Le dictionnaire français : la page fixe, les onglets, les Paramètres. *0 fonctions, 64 lignes, 4.1 Ko.*
 
 ## js/versions/fr/fenetres.js
 
@@ -524,7 +525,7 @@ Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonc
 
 ## js/versions/en/atelier.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 268 lignes, 17 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 269 lignes, 17 Ko.*
 
 ## js/versions/en/atelier2.js
 
@@ -536,7 +537,7 @@ Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collecti
 
 ## js/versions/en/commun.js
 
-Le dictionnaire anglais : la page fixe, les onglets, les Paramètres. *0 fonctions, 58 lignes, 3.7 Ko.*
+Le dictionnaire anglais : la page fixe, les onglets, les Paramètres. *0 fonctions, 64 lignes, 3.9 Ko.*
 
 ## js/versions/en/fenetres.js
 
@@ -5221,7 +5222,7 @@ L'ancre de défilement. *3 fonctions, 57 lignes, 2.5 Ko.*
 
 ## js/differe.js
 
-Les propositions ne se notent que sous les yeux. *4 fonctions, 74 lignes, 3.4 Ko.*
+Les propositions ne se notent que sous les yeux. *4 fonctions, 76 lignes, 3.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5258,13 +5259,25 @@ Les recalculs annoncés. *8 fonctions, 200 lignes, 8.5 Ko.*
 | `recalculEnCours` | Un recalcul à la fois. Un geste arrivé pendant qu'un autre travaille est retenu et repris ensuite : l'état qu'il lira sera le dernier, et le résultat le bon. |
 | `recalculSuivant` | — |
 
-## js/entete.js
+## js/icones.js
 
-L'en-tête et la barre des onglets. *8 fonctions, 259 lignes, 14 Ko.*
+Les icônes de l'atelier, dessinées sur place. *2 fonctions, 89 lignes, 6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `iconeEntete(nom)` | — |
+| `icone(nom, classe)` | Le SVG d'une icône, à la taille de la police qui l'entoure sauf si la feuille en décide autrement (`.ico`). |
+| `poseIcones(racine)` | Les icônes de la page fixe : la barre des espaces, l'engrenage. |
+
+| Donnée | Rôle |
+|---|---|
+| `ICONES` | — |
+
+## js/entete.js
+
+L'en-tête et les onglets. *7 fonctions, 259 lignes, 14 Ko.*
+
+| Fonction | Rôle |
+|---|---|
 | `listeDeLOngletCourant()` | — |
 | `majBoutonAffichage()` | — |
 | `majHauteurEntete()` | La hauteur de l'entête, publiée pour le CSS : les sections s'en servent comme marge de défilement et s'arrêtent sous elle plutôt que derrière. |
@@ -5275,14 +5288,32 @@ L'en-tête et la barre des onglets. *8 fonctions, 259 lignes, 14 Ko.*
 
 | Donnée | Rôle |
 |---|---|
-| `FILTRE_ICONE` | — |
+| `FILTRE_ICONE` | Les dessins de l'entête, tracés sur place (js/icones.js). |
 | `AFFICHAGE_ICONE` | — |
 | `PARAM_ICONE` | — |
 | `POS_ONGLETS` | Où l'on en était dans chaque onglet. Le défilement est celui du document, partagé par les trois pages : sans ce relevé, revenir au deck après une longue collection retomberait n'importe… |
 
+## js/espaces.js
+
+Les cinq espaces de l'atelier. *5 fonctions, 102 lignes, 4.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `espaceDe(cle)` | L'espace qui porte une vue. |
+| `activerEspace(e)` | Ouvrir un espace, c'est ouvrir sa dernière vue, ou la première. |
+| `renderEspaces()` | La barre des espaces et la rangée des sous-onglets suivent la vue ouverte. |
+| `majPointsEspaces()` | Le point d'un espace : une de ses vues travaille ou a vieilli pendant qu'on regarde ailleurs. |
+| `basculeResumeEntete()` | Sur un téléphone, les décomptes de l'entête — le deck, les couleurs, le format, le budget, les filtres — se replient derrière un bouton : déplié, l'entête mangeait un quart de l'écran… |
+
+| Donnée | Rôle |
+|---|---|
+| `ESPACES` | — |
+| `CLES_ESPACES` | — |
+| `DERNIERE_VUE` | La dernière vue ouverte dans chaque espace : revenir à « Suggestions » rouvre EDHREC si c'est là qu'on l'avait quitté. |
+
 ## js/rendu.js
 
-Le rendu d'ensemble. *2 fonctions, 39 lignes, 1.2 Ko.*
+Le rendu d'ensemble. *2 fonctions, 41 lignes, 1.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5535,7 +5566,7 @@ Les gestes de l'acquisition en cours. *2 fonctions, 59 lignes, 2 Ko.*
 
 ## js/gestesVue.js
 
-Les gestes qui règlent la vue. *1 fonctions, 112 lignes, 4 Ko.*
+Les gestes qui règlent la vue. *1 fonctions, 123 lignes, 4.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6453,6 +6484,4 @@ L'aiguillage et le démarrage. *1 fonctions, 347 lignes, 14 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `dlgEl` | Fermeture au clic sur l'arrière-plan (backdrop) |
-
-## js/icones.js
 

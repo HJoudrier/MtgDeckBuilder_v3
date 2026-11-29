@@ -15,7 +15,7 @@ css/jetons.css      les jetons : les deux palettes, les tailles de texte, l'espa
 css/base.css        la page, le texte courant, le focus, l'aperçu flottant, la notification
 css/controles.css   champs, boutons, cases, pastilles et boutons de mana
 css/entete.css      l'entête et les pastilles (`.pill`)
-css/navigation.css  la barre des onglets
+css/navigation.css  les cinq espaces (barre basse ou rail) et les sous-onglets
 css/sections.css    les sections, les décomptes, les jauges, le panneau détail
 css/cartes.css      vignettes, lignes de liste, recherche d'une section
 css/fenetres.css    la fenêtre modale commune et ce qu'elle accueille
@@ -353,7 +353,9 @@ js/                 modules, chargés dans cet ordre :
   ancre.js          garder sa place dans le défilement
   differe.js        ce qu'on ne calcule que sous les yeux
   recalcul.js       les recalculs annoncés, par tranches
-  entete.js         l'en-tête, seul en haut et collant, et les onglets, barre fixe en bas
+  icones.js         les icônes, tracés Lucide recopiés sur place : `icone(nom)`
+  entete.js         l'en-tête, seul en haut et collant, et les onglets
+  espaces.js        les cinq espaces qui rangent les neuf onglets, et le résumé replié du téléphone
   rendu.js          `renderAll()`, l'unique porte du repeint
 
   — les fenêtres —
@@ -430,12 +432,23 @@ js/                 modules, chargés dans cet ordre :
   app.js            l'aiguillage et le démarrage
 ```
 
-Les onze sections de la page se répartissent en neuf onglets, rangés dans une barre fixe au bas de la
-fenêtre — l'en-tête, seul en haut, reste collant, et rien d'autre ne se superpose au contenu. Sa
-hauteur est une constante CSS (`--h-barre`), dont le bas de la page et le toast tiennent compte.
-Sur un téléphone les neuf onglets ne tiennent pas : la barre défile latéralement, alignée au début
-(`justify-content:center` sur un contenu qui déborde coupe la gauche, hors de portée du défilement) et
-`renderOnglets()` ramène l'onglet ouvert au milieu. **Decks** porte la liste des decks, **Wishlist** l'acquisition en cours puis la liste d'achats commune,
+Les onze sections de la page se répartissent en neuf onglets, et les neuf onglets en cinq **espaces**
+(`ESPACES`, `js/espaces.js`) : **Collection** (Cartes, Achats), **Decks**, **Construire** (Liste,
+Analyse), **Suggestions** (Graphe, EDHREC, Catalogue) et **Jouer**. Neuf onglets à plat ne tenaient
+pas dans une barre : sur un téléphone, quatre restaient cachés derrière un défilement que rien ne
+signalait. La barre des espaces est fixe en bas jusqu'à 640 px, devient un rail à gauche au-delà, et
+pose ses libellés à côté des icônes à partir de 1024 px ; sa hauteur (`--h-barre`) et la largeur du
+rail (`--l-rail`) sont des constantes CSS, dont la page et le toast tiennent compte. Un espace qui
+porte plusieurs vues les montre en sous-onglets dans l'en-tête collante — ce sont les neuf boutons
+d'hier, ceux des autres espaces masqués —, et la rangée disparaît pour un espace d'une seule vue.
+Les onglets restent la seule vérité : `S.onglet` en nomme un, l'espace s'en déduit (`espaceDe()`),
+rien de neuf ne se sauvegarde, et une sauvegarde d'hier s'ouvre telle quelle. Ouvrir un espace
+rouvre la dernière vue qu'on y regardait (`DERNIERE_VUE`, gardée le temps de la séance comme le
+défilement de chaque page). Les decks externes restent sous les siens, sur la même page : les séparer
+ferait disparaître de l'écran le deck qu'on vient de marquer externe. Le point d'un travail de fond
+ou d'une page vieillie, posé sur un onglet, est repris par son espace (`majPointsEspaces()`) : il
+reste visible quand l'onglet est caché dans un autre espace. Il est dessiné par le bouton lui-même
+(`::after`) et non par un élément enfant, que la réécriture du libellé emportait. **Decks** porte la liste des decks, **Wishlist** l'acquisition en cours puis la liste d'achats commune,
 **Collection** porte les statistiques puis la collection, **Deck** porte le
 deck, **Analyse** l'analyse du deck ouvert (plus bas), **Graphe** porte le graphe des capacités puis les pistes branchées sur les nœuds qu'on y
 isole, **EDHREC** porte les statistiques du commandant et les cartes que les decks recensés
@@ -451,13 +464,14 @@ lisent une même notation qui coûte des secondes, et ne se calculent que sous l
 (`js/differe.js`, plus bas). L'analyse et la simulation suivent la même règle, chacune pour son compte. L'en-tête garde quatre pastilles — le deck ouvert, la barre de mana et le nom de la
 combinaison, le format, le budget — et trois commandes au coin haut-droit : le bouton de l'**affichage**, celui
 des **filtres** et l'**engrenage**, qui ouvre en une fenêtre la sauvegarde locale, l'apparence et le
-catalogue. Les trois voisinent parce qu'elles règlent la vue, non ce qu'elle montre ; le conteneur
-`.head-actions` les ancre, et la réserve qui leur laisse la place est portée par `.top-in` là où les
-pastilles partagent leur ligne, par `.brand` sous 640 px où les pastilles passent seules à la ligne.
-L'en-tête ne se replie plus : un bouton « Stats » basculait un mode compact qui, sous 640 px,
-s'allumait aussi tout seul — deux mécanismes pour une même chose, l'un en JavaScript et figé au
-chargement, l'autre en CSS et suivant le redimensionnement. Seul le second demeure, et la mise en
-page du téléphone tient désormais dans le bloc `@media (max-width:640px)`.
+catalogue. Les trois voisinent parce qu'elles règlent la vue, non ce qu'elle montre. L'en-tête est
+une grille — le titre, les décomptes, les commandes — et non plus un coin ancré hors du flux, dont la
+réserve de 260 px devenait fausse dès qu'un libellé changeait de langue ; sous 1440 px, les décomptes
+passent sous le titre, sur toute la largeur. Sous 640 px, les décomptes se replient derrière un
+bouton « Résumé » qui nomme le deck ouvert : dépliés, ils prenaient un quart de l'écran avant la
+première carte. Un bouton « Stats » avait été retiré pour avoir doublé un repli automatique en CSS ;
+celui-ci n'en double aucun : c'est le CSS seul qui décide où le repli existe, et le bouton ne fait
+qu'ouvrir et fermer, sans rien sauvegarder.
 Les pastilles suivent l'ordre des questions : sur quel deck travaille-t-on — elle précède tout, le
 format, les couleurs, le budget et les objectifs étant désormais ceux de ce deck-là —, puis quelles
 couleurs, quel format, puis les puces en vigueur et le budget. Le format
@@ -2912,7 +2926,11 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
   12 px : elles suivent la taille de la carte.
 - Un contrôle mesure 36 px sous la souris et 44 px sous le doigt (`pointer:coarse`) ; le petit bouton
   (`.btn.sm`) garde 36 px de dessin et étend sa zone tactile par une marge invisible.
-- Les seuils de largeur sont 640 et 1024 px, partout, table de jeu comprise.
+- Les seuils de largeur sont 640 et 1024 px, partout, table de jeu comprise ; seule l'en-tête en ajoute
+  un, 1440 px, où sa ligne de tête tient enfin sur une seule ligne.
+- Les icônes sont des tracés Lucide recopiés dans `js/icones.js`, avec la notice de leur licence
+  (ISC) : un CDN qui ne répond pas laissait l'engrenage vide. Une icône est décorative, c'est le
+  libellé qui dit à quoi sert le bouton, et aucun libellé de navigation ne s'efface à aucune largeur.
 - Une marge qui s'écrivait en style en ligne s'écrit en classe utilitaire. Ces classes sont
   `!important` et chargées les dernières : elles gardent ainsi la priorité du style en ligne qu'elles
   remplacent.

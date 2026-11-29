@@ -46,6 +46,17 @@ function gestesVue(act, b) {
     return true;
   }
 
+  /* Un espace ouvre sa dernière vue (js/espaces.js). */
+  if (act === 'espace') {
+    activerEspace(b.dataset.espace);
+    return true;
+  }
+
+  if (act === 'resumeEntete') {
+    basculeResumeEntete();
+    return true;
+  }
+
   /* Les onglets : rien n'est recalculé, les sections étant toujours rendues.
      La page voulue paraît, et c'est tout. */
   if (b.dataset.onglet) {
