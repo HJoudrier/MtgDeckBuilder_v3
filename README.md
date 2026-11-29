@@ -2577,7 +2577,7 @@ types avec eux (aucune n'a reculé). Chaque terrain avait sa propre mécanique :
   `CopySpellAbility` copie l'élément de pile d'une capacité, avec de nouvelles cibles. Exiler sept cartes du cimetière se paie sans choix, les premières.
 - **Arena** : l'emplacement de cible porte `choisisseur` — l'adversaire répond à la question, parmi ses propres créatures. **Stardew Valley** : le joueur choisi décide de prendre le contrôle,
   et lui seul (`Chooser$ ChosenPlayer`). **Elemental Teachings** : `Chooser$ Opponent` sur un `ChangeZone` fait désigner les cartes par un adversaire — le lanceur nomme lequel
-  s'ils sont plusieurs (`adversaireChoisisseur()`), et la question lui est posée à lui, pas au lanceur. **Sorrow's Path** : deux bloqueurs échangent leurs attaquants (`SwitchBlock`), si l'un et l'autre le peuvent.
+  s'ils sont plusieurs (`adversaireChoisisseur()`), et la question lui est posée à lui, pas au lanceur. `DifferentNames$ True` sur la recherche : une carte à la fois, parmi celles dont le nom n'est pas déjà pris. **Sorrow's Path** : deux bloqueurs échangent leurs attaquants (`SwitchBlock`), si l'un et l'autre le peuvent.
 - **Crucible of the Spirit Dragon, Throne of Makindi** : du mana restreint payé en marqueurs. Le solveur reçoit une option par quantité possible (jusqu'à cinq mana, chaque combinaison de
   couleurs), retire les marqueurs en payant, et ne les offre qu'aux sorts et capacités que `RestrictValid$` permet — y compris « kicked » (`kickePaiement`).
 - **Meld** (Hanweir Battlements, Gisela et Bruna, Urza, Mishra…) : la face fusionnée est la face arrière de la carte primaire ; le permanent est la primaire, entrée avec cette face, et la seconde

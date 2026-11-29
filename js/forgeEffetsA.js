@@ -138,6 +138,16 @@ forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'S
         const type = id => (obj(P, id).def.sousTypes || []).find(x => TERRAINS_DE_BASE.includes(x));
         pris = pris.concat(yield* choisitCartes(P, qui, ids.filter(id => id !== pris[0] && type(id) === type(pris[0])), n - 1, texte, 'cartes', 0));
       }
+    } else if (t.DifferentNames === 'True' && n > 1) {
+      /* « Up to four land cards with different names » (Elemental Teachings) : une carte à la fois, parmi celles dont le nom n'est pas déjà pris. */
+      pris = [];
+      while (pris.length < n) {
+        const noms = pris.map(id => obj(P, id).def.nom);
+        const reste = ids.filter(id => !pris.includes(id) && !noms.includes(obj(P, id).def.nom));
+        const un = yield* choisitCartes(P, qui, reste, 1, texte, 'cartes', t.Mandatory === 'True' ? 1 : 0);
+        if (!un.length) break;
+        pris.push(un[0]);
+      }
     } else if (chaqueFiltres(t.ChangeType)) pris = yield* choisitChacun(P, qui, ids, chaqueFiltres(t.ChangeType), env);
     else pris = yield* choisitCartes(P, qui, ids, n, texte, 'cartes', t.Mandatory === 'True' ? n : 0);
     objets = pris.map(id => obj(P, id));
