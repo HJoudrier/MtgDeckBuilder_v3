@@ -169,7 +169,7 @@ capaciteReduite = (g => function (P, j, o, k) {
   if (!k.cout || !k.cout.mana || k.genre === 'mana' || k.genre === 'loyaute') return r;
   let n = 0;
   for (const x of statiquesMode(P, 'ReduceCost')) {
-    const t = x.s.t, env = envStatique(x.src, x.s);
+    const t = x.s.t, env = envCout(x.src, x.s);
     if (!reduitCapaciteTenable(t) || (t.ValidSpell === 'Activated.YouCtrl' && j !== x.src.ctrl) || !objetOuRien(P, o, t.ValidCard, x.src, env) || !conditionForge(P, t, env)) continue;
     n += +t.Amount;
   }

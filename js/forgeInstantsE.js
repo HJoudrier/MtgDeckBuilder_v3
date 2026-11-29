@@ -90,7 +90,7 @@ reductionParCibles = (g => function (P, j, o, effets) {
   for (const s of o.def.statiques || []) {
     const t = s.t;
     if (s.s !== 'forge' || !t || t.Mode !== 'ReduceCost' || t.Relative !== 'True' || t.ValidTarget || t.ValidCard !== 'Card.Self') continue;
-    const env = {face: s.face, ctx: {cibles: effets.length ? effets[0].cibles : [], memo: [], memoJ: []}, src: o, ctrl: j, op: {slot: 0}, base: true};
+    const env = {face: s.face, ctx: {cibles: effets.length ? effets[0].cibles : [], memo: [], memoJ: []}, src: o, ctrl: j, op: {slot: 0}, base: false};
     if (conditionForge(P, t, env)) n += forgeNombre(P, t.Amount || 1, env);
   }
   return n;
@@ -102,7 +102,7 @@ reductionPossible = (g => function (P, j, o) {
     const t = s.t;
     if (s.s !== 'forge' || !t || t.Mode !== 'ReduceCost' || t.Relative !== 'True' || t.ValidTarget || t.ValidCard !== 'Card.Self') continue;
     for (const it of P.pile.filter(x => x.sort)) {
-      const env = {face: s.face, ctx: {cibles: [[it.id]], memo: [], memoJ: []}, src: o, ctrl: j, op: {slot: 0}, base: true};
+      const env = {face: s.face, ctx: {cibles: [[it.id]], memo: [], memoJ: []}, src: o, ctrl: j, op: {slot: 0}, base: false};
       if (conditionForge(P, t, env)) n = Math.max(n, forgeNombre(P, t.Amount || 1, env));
     }
   }

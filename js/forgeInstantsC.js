@@ -120,7 +120,7 @@ coutSort = (g => function (P, j, o, depuis, imprime) {
   for (const s of o.def.statiques || []) {
     const t = s.t;
     if (s.s !== 'forge' || !t || t.Mode !== 'ReduceCost' || !t.Color || t.ValidCard !== 'Card.Self') continue;
-    if (!conditionForge(P, t, {face: s.face, ctx: {cibles: [], memo: [], memoJ: []}, src: o, ctrl: j, op: {}, base: true})) continue;
+    if (!conditionForge(P, t, {face: s.face, ctx: {cibles: [], memo: [], memoJ: []}, src: o, ctrl: j, op: {}, base: false})) continue;
     const couleurs = {};
     String(t.Color).split(/\s+/).forEach(k => { if (/^[WUBRGC]$/.test(k)) couleurs[k] = (couleurs[k] || 0) + 1; });
     c = moinsMana(c, {generique: 0, couleurs});

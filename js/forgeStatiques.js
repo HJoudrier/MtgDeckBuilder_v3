@@ -94,6 +94,14 @@ function envStatique(src, s) {
   return {face: s.face, ctx: {cibles: [], memo: src.memo || [], memoJ: src.memoJ || [], x: 0}, src, ctrl: src.ctrl, op: {}, base: true};
 }
 
+/* Le contexte d'une statique qui fixe un coût : le coût se calcule hors
+   des couches, si bien que rien n'oblige à juger sur les caractéristiques
+   imprimées. Temur Battlecrier compte la créature qu'un marqueur +1/+1 a
+   menée à la force 4 ; sur la seule force imprimée, il l'oublierait. */
+function envCout(src, s) {
+  return {...envStatique(src, s), base: false};
+}
+
 /* La statique vise-t-elle cet objet, et ses conditions tiennent-elles ? */
 function viseForge(P, src, s, o, cle) {
   const env = envStatique(src, s);
@@ -187,7 +195,7 @@ function coutsForge(P, j, o) {
     if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src)) continue;
     /* « The first creature spell you cast each turn » : aucun sort pareil lancé avant. */
     if (t.OnlyFirstSpell === 'True' && P.joueurs[j].sortsTour.some(d => !t.ValidCard || forgeValideDef(d, t.ValidCard, src.ctrl, j))) continue;
-    const env = envStatique(src, s);
+    const env = envCout(src, s);
     if (!conditionForge(P, t, env)) continue;
     const n = forgeNombre(P, t.Amount || 1, env);
     if (t.Mode === 'ReduceCost') moins += n; else plus += n;
@@ -208,7 +216,7 @@ function reductionParCibles(P, j, o, effets) {
     if (s.s !== 'forge' || (t.Mode !== 'ReduceCost' && t.Mode !== 'RaiseCost') || !t.ValidTarget || t.Cost || (t.Type && t.Type !== 'Spell')) continue;
     if ((t.Activator === 'You' && j !== src.ctrl) || (t.Activator === 'Opponent' && j === src.ctrl)) continue;
     if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id)) continue;
-    const env = envStatique(src, s);
+    const env = envCout(src, s);
     if (!cibles.some(c => c.j != null ? forgeValideJoueur(P, c.j, t.ValidTarget, src.ctrl, env) : forgeValideObjet(P, c, t.ValidTarget, src, src.ctrl, env, true))) continue;
     if (conditionForge(P, t, env)) n += (t.Mode === 'ReduceCost' ? 1 : -1) * forgeNombre(P, t.Amount || 1, env);
   }
@@ -222,7 +230,7 @@ function reductionPossible(P, j, o) {
   for (const s of o.def.statiques) {
     const t = s.t;
     if (s.s !== 'forge' || !t || t.Mode !== 'ReduceCost' || !t.ValidTarget || (t.Type && t.Type !== 'Spell')) continue;
-    const env = envStatique(o, s);
+    const env = envCout(o, s);
     const existe = P.champ.some(id => forgeValideObjet(P, obj(P, id), t.ValidTarget, o, j, env, true)) ||
       P.joueurs.some(J => !J.elimine && forgeValideJoueur(P, J.i, t.ValidTarget, j, env));
     if (existe) n += forgeNombre(P, t.Amount || 1, env);
