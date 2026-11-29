@@ -128,7 +128,9 @@ function forgeExpression(P, expr, env, prof) {
   if (tete === 'PlayerCountOpponents') return adversaires(P, ctrl).length;
   if (tete !== 'Count') return 0;
   let k;
-  if (q === 'xPaid') return ctx.x || (src && src.xAnnonce) || 0;
+  /* Le X payé d'un sort de permanent reste sur le permanent (`metEnJeu()`, js/jeuOpsB.js) : son déclencheur d'entrée le relit là,
+     comme Champions from Beyond (« create X 1/1 Hero tokens »). Seule une capacité déclenchée le fait — une capacité activée a payé son propre X. */
+  if (q === 'xPaid') return ctx.x || (src && src.xAnnonce) || (ctx.evt && src && src.zone === 'champ' && src.x) || 0;
   if ((k = /^Valid(Graveyard|Hand|Exile|Library|All)? ([^$]+)(?:\$(\w+))?$/.exec(q))) {
     const zone = {Graveyard: 'cimetiere', Hand: 'main', Exile: 'exil', Library: 'bibliotheque'}[k[1]] || 'champ';
     const l = objetsZone(P, zone).filter(o => forgeValideObjet(P, o, k[2], src, ctrl, env));

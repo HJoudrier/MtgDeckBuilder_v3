@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2283 fonctions**, 415 modules, 3029 Ko de JavaScript.
+**2284 fonctions**, 416 modules, 3032 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -117,7 +117,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuArrets.js`](#jsjeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
 | [`forgeValide.js`](#jsforgevalidejs) | Le langage de filtres de Forge | 13 | 309 |
 | [`forgeDescripteurs.js`](#jsforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
-| [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 176 |
+| [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 178 |
 | [`forgeExprB.js`](#jsforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
 | [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 6 | 154 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
@@ -232,6 +232,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeManaRestreintB.js`](#jsforgemanarestreintbjs) | Engager à la main une source de mana restreint | 2 | 60 |
 | [`forgeClones.js`](#jsforgeclonesjs) | Un clone qui garde les marqueurs de son modèle | 0 | 34 |
 | [`forgeFiltresE.js`](#jsforgefiltresejs) | Des filtres et des désignations qui n'étaient lus de personne | 6 | 241 |
+| [`forgeVieDuTour.js`](#jsforgeviedutourjs) | Les joueurs que la vie perdue ce tour désigne | 0 | 19 |
 | [`forgeRituels.js`](#jsforgerituelsjs) | Les rituels d'EDHREC | 0 | 187 |
 | [`forgeRituelsB.js`](#jsforgerituelsbjs) | Les rituels d'EDHREC : boucles, votes, saisons | 2 | 190 |
 | [`forgeArtefacts.js`](#jsforgeartefactsjs) | Les artefacts d'EDHREC | 0 | 79 |
@@ -257,7 +258,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEnchantementsG.js`](#jsforgeenchantementsgjs) | Les enchantements d'EDHREC : le déphasage | 1 | 83 |
 | [`forgeEnchantementsH.js`](#jsforgeenchantementshjs) | Les enchantements d'EDHREC : les types notés | 2 | 73 |
 | [`forgeBlocMultiple.js`](#jsforgeblocmultiplejs) | Un bloqueur qui arrête plusieurs attaquants | 4 | 47 |
-| [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 5 | 117 |
+| [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`iaValeur.js`](#jsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 127 |
 | [`iaPriorite.js`](#jsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -2002,7 +2003,7 @@ Ce que les filtres de Forge deviennent pour. *4 fonctions, 80 lignes, 5.8 Ko.*
 
 ## js/forgeExpr.js
 
-Les quantités de Forge. *8 fonctions, 176 lignes, 11 Ko.*
+Les quantités de Forge. *8 fonctions, 178 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3417,6 +3418,10 @@ Des filtres et des désignations qui n'étaient lus de personne. *6 fonctions, 2
 | `SOUSTYPES_TERRAIN_F` | Les sous-types de terrain (hors basiques) : Desert, Gate, Locus, Urza's… sans les confondre avec ceux d'une créature. |
 | `TYPES_AU_CHOIX` | Giver of Runes : « protection from colorless or from the color of your choice » ; Pippin : « from the card type of your choice ». |
 
+## js/forgeVieDuTour.js
+
+Les joueurs que la vie perdue ce tour désigne. *0 fonctions, 19 lignes, 1.2 Ko.*
+
 ## js/forgeRituels.js
 
 Les rituels d'EDHREC. *0 fonctions, 187 lignes, 12 Ko.*
@@ -3604,15 +3609,20 @@ Un bloqueur qui arrête plusieurs attaquants. *4 fonctions, 47 lignes, 2.2 Ko.*
 
 ## js/forgeCiblesPile.js
 
-Viser une capacité sur la pile. *5 fonctions, 117 lignes, 6.2 Ko.*
+Viser une capacité sur la pile. *6 fonctions, 126 lignes, 7.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `capacitePile(P, id)` | L'élément de pile d'une capacité, par son identifiant. |
+| `sortDuType(P, id, types)` | Le sort visé est-il d'un des types que l'emplacement nomme ? |
 | `ciblesDeCapacite(it)` | — |
 | `capaciteVisable(P, it, d, src, ctrl)` | Cette capacité répond-elle à l'emplacement ? Son genre, son contrôleur, et, si le filtre en dit plus que « Card », sa source. |
 | `elementsVises(P, t, env)` | Les éléments de pile visés par l'effet : sorts et capacités. |
 | `changeCibles(P, t, env)` | « Change the target of target spell or ability » : chaque emplacement à une cible en reçoit une autre, légale pour celui qui contrôle l'élément. |
+
+| Donnée | Rôle |
+|---|---|
+| `TYPES_DE_SORT_VISE` | Ce que `TargetType$` laisse viser sur la pile. |
 
 ## js/iaValeur.js
 

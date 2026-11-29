@@ -198,6 +198,7 @@ js/                 modules, chargés dans cet ordre :
   jeuRevelations.js       montrer toutes les cartes révélées, les non choisissables grisées
   tableAnnuler.js         « Annuler » : rejouer la partie sans la dernière réponse
   forgeFiltresE.js        filtres et désignations qui n'étaient lus de personne : extrêmes, ce tour, lot d'un déclencheur, ce que le coût a payé, protection au choix
+  forgeVieDuTour.js       les joueurs que la vie perdue ce tour désigne (`Opponent.LostLifeThisTurn GE3`, Davros, Dalek Creator)
   forgeRituels.js         les rituels d'EDHREC : cibles qui dépendent de X, éclair payant, terrains gelés, joueurs désignés, votes, boucles
   forgeRituelsB.js        les saisons (modes à pattes), animation des cartes revenues, ce qui a quitté le champ, éclair qui borne X, quantités sur les joueurs
   forgeArtefacts.js       les artefacts d'EDHREC : exil de retour, lot d'un déclencheur, initiative, marqueurs interdits, défenseurs
@@ -2774,6 +2775,16 @@ Les écarts : **`SetName`** (Witness Protection, Honest Work) ne change que le n
 **Une propriété de filtre inconnue ne laisse rien passer**, une condition inconnue est fausse, un
 morceau de coût inconnu fait écarter la capacité : un script mal compris rend la carte plus faible,
 jamais plus forte.
+
+**Correctif : trois cartes qui ne jouaient pas** (`js/forgeExpr.js`, `js/forgeCiblesPile.js`, `js/forgeVieDuTour.js`).
+- **Champions from Beyond** : le X payé reste sur le permanent (`o.x`, posé par `metEnJeu()`), mais `Count$xPaid` ne le lisait que dans
+  le contexte d'un sort ou d'une capacité activée — la capacité déclenchée d'entrée créait zéro jeton. Elle le relit désormais sur sa source,
+  si elle est sur le champ et qu'un évènement l'a déclenchée.
+- **Spider-Sense** : `TargetType$ Instant,Sorcery,Triggered` ne dit jamais « Spell » ; les types nomment des sorts. Le moteur n'y voyait que les
+  capacités déclenchées, et la carte ne se proposait contre aucun sort. `emplacementForge()` lit maintenant ces types comme des sorts visables,
+  restreints à ces types (`pile.typesSort`, jugés au choix des cibles comme à la résolution).
+- **Davros, Dalek Creator** : `Defined$ Opponent.LostLifeThisTurn GE3` désigne les adversaires qui ont perdu au moins trois points de vie
+  ce tour (l'historique du tour, `quantiteJoueur()`) ; chacun fait le choix cruel, les autres ne sont pas interrogés.
 
 ## La synchronisation entre appareils
 

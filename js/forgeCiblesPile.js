@@ -23,14 +23,22 @@ function capacitePile(P, id) {
   return typeof id === 'number' && !obj(P, id) ? P.pile.find(it => it.id === id && !it.sort) || null : null;
 }
 
-/* Ce que `TargetType$` laisse viser sur la pile. Sans capacité nommée,
-   rien ne change : seuls les sorts. */
+/* Ce que `TargetType$` laisse viser sur la pile. Sans capacité nommée ni type de sort,
+   rien ne change : seuls les sorts. « Instant,Sorcery,Triggered » (Spider-Sense : « counter target
+   instant spell, sorcery spell, or triggered ability ») ne dit jamais « Spell » : les types
+   nomment des sorts, et les restreignent à ces types. */
+const TYPES_DE_SORT_VISE = /\b(Instant|Sorcery|Creature|Artifact|Enchantment|Planeswalker|Battle)\b/g;
+
 emplacementForge = (g => function (t, face) {
   const r = g(t, face), tt = String(t.TargetType || '');
-  if (!/Activated|Triggered/.test(tt)) return r;
-  r.desc = {...r.desc, genre: 'sort', zone: 'pile', pile: {sorts: /Spell/.test(tt), activees: /Activated/.test(tt), declenchees: /Triggered/.test(tt)}};
+  const typesSort = (tt.match(TYPES_DE_SORT_VISE) || []).map(x => x.toLowerCase());
+  if (!/Activated|Triggered/.test(tt) && !typesSort.length) return r;
+  r.desc = {...r.desc, genre: 'sort', zone: 'pile', pile: {sorts: /Spell/.test(tt) || typesSort.length > 0, activees: /Activated/.test(tt), declenchees: /Triggered/.test(tt), typesSort}};
   return r;
 })(emplacementForge);
+
+/* Le sort visé est-il d'un des types que l'emplacement nomme ? */
+const sortDuType = (P, id, types) => !types || !types.length || (!!obj(P, id) && types.some(k => obj(P, id).def.types.includes(k)));
 
 const ciblesDeCapacite = it => (it.effets || []).reduce((s, ef) => s + (ef.cibles || []).reduce((u, cs) => u + cs.length, 0), 0);
 
@@ -53,13 +61,14 @@ function capaciteVisable(P, it, d, src, ctrl) {
 ciblesLegales = (g => function (P, slot, src, ctrl, couleurs) {
   const r = g(P, slot, src, ctrl, couleurs), d = slot.desc;
   if (!d || d.genre !== 'sort' || !d.pile) return r;
-  const sorts = d.pile.sorts ? r : r.filter(c => typeof c === 'object');
+  const sorts = (d.pile.sorts ? r : r.filter(c => typeof c === 'object')).filter(c => typeof c !== 'number' || sortDuType(P, c, d.pile.typesSort));
   return [...sorts, ...P.pile.filter(it => !it.sort && capaciteVisable(P, it, d, src, ctrl)).map(it => it.id)];
 })(ciblesLegales);
 
 cibleEncoreLegale = (g => function (P, cand, slot, src, ctrl, couleurs) {
   const it = slot && slot.desc && slot.desc.pile ? capacitePile(P, cand) : null;
   if (it) return capaciteVisable(P, it, slot.desc, src, ctrl);
+  if (slot && slot.desc && slot.desc.pile && typeof cand === 'number' && !sortDuType(P, cand, slot.desc.pile.typesSort)) return false;
   return g(P, cand, slot, src, ctrl, couleurs);
 })(cibleEncoreLegale);
 
