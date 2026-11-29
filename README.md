@@ -2786,6 +2786,11 @@ jamais plus forte.
 - **Davros, Dalek Creator** : `Defined$ Opponent.LostLifeThisTurn GE3` désigne les adversaires qui ont perdu au moins trois points de vie
   ce tour (l'historique du tour, `quantiteJoueur()`) ; chacun fait le choix cruel, les autres ne sont pas interrogés.
 
+**Correctif : le libellé du mana restreint** (`js/forgeManaRestreintB.js`). Les boutons de couleur de Herd Heirloom (et de toute source de mana
+restreint payée à la main) affichaient « [object Object] ([object Object]) » : le libellé est un message codé (`msg()`), et l'on y accolait
+la restriction avec `+`. Un message codé ne se concatène jamais à du texte — on l'emboîte dans les paramètres d'un autre message
+(`act.engagerManaRestreint`). Au passage, les types de la restriction portent leur préposition (« sorts d'instant ou de rituel seulement »).
+
 ## La synchronisation entre appareils
 
 Un même atelier sur deux PC, par un dossier d'application Dropbox — aucun serveur de l'atelier
