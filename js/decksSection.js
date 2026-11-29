@@ -103,7 +103,7 @@ function renderI() {
       + (montes < miens.length ? ' · ' + t('decks.encoreVides', {n: miens.length - montes}) : '');
   }
   corps.innerHTML = `
-    <div class="row" style="margin-bottom:10px">
+    <div class="row mb-3">
       <button type="button" class="btn pri" data-act="nouveauDeck">${t('decks.nouveau')}</button>
       <span class="small muted">${t('decks.aide')}</span>
     </div>
@@ -120,7 +120,7 @@ function renderM(externes) {
   externes = externes || clesDecks().filter(c => S.decks[c].externe);
   if (indice) indice.textContent = t('decks.nDecks', {n: externes.length});
   corps.innerHTML = `
-    <div class="row" style="margin-bottom:10px">
+    <div class="row mb-3">
       <button type="button" class="btn" data-act="nouveauDeckExterne">${t('decks.nouveauExterne')}</button>
       <span class="small muted">${t('decks.externesAide')}</span>
     </div>

@@ -29,11 +29,11 @@ function blocGraphe(sel) {
   visuelsGroupes('graphe', groupes, mode);
   const titre = t('sgr.autour', {noms});
 
-  return `<div class="row" style="margin-bottom:10px">
+  return `<div class="row mb-3">
       <span class="small muted">${t('sug.nPistes', {n: picks.length})} · ${t('sug.nNoeuds', {n: actifs.length})}${noteMultiple(mode)}</span>
     </div>
     ${bandeauAttente()}
-    ${plat ? '' : `<div class="small muted" style="margin-bottom:8px">${titre}</div>`}
+    ${plat ? '' : `<div class="small muted mb-2">${titre}</div>`}
     ${listesSug('graphe', groupes, mode, titre, 'var(--brass-d)')}
     ${renvoiCatalogue(t('sgr.renvoi'))}`;
 }

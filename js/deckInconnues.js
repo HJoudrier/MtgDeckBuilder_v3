@@ -82,5 +82,5 @@ function blocInconnues() {
   const n = inconnuesDuDeck().length;
   if (!n) return '';
   return `<div class="warnbox">${t('inconnues.avert', {n})}
-    <button class="btn sm" data-act="enrich" style="margin-left:6px">${t('inconnues.completer')}</button></div>`;
+    <button class="btn sm ml-2" data-act="enrich">${t('inconnues.completer')}</button></div>`;
 }

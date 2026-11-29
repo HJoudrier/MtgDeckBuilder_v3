@@ -111,7 +111,7 @@ function couvertureCollectionHTML() {
   const ouvertes = ['partielle', 'injouable'].filter(e => COUV_COLL_OUVERTE[e] && v.listes[e].length);
   return `<div class="sim-bloc">
     <h3>${t('simColl.titre')}</h3>
-    <div class="row" style="margin-bottom:6px">
+    <div class="row mb-2">
       ${badgeCouverture(v.taux, t('simColl.badge'))}
       <span class="small">${t('simColl.couvertes', {n: v.n, complete: v.complete})}</span>
       ${listeCouvertureCollection(v, 'partielle', t('simColl.partielles'))}
@@ -121,7 +121,7 @@ function couvertureCollectionHTML() {
       ${t('simColl.note')}</div>
     ${ouvertes.map(e => {
       const l = v.listes[e];
-      return `<div class="sim-liste" style="margin-top:8px"><b class="small">${e === 'partielle' ? t('simColl.partiellement') : t('simColl.injouablesMaj')}</b>
+      return `<div class="sim-liste mt-2"><b class="small">${e === 'partielle' ? t('simColl.partiellement') : t('simColl.injouablesMaj')}</b>
         ${l.slice(0, COUV_COLL_MAX).map(ligneCouvertureCollection).join('')}
         ${l.length > COUV_COLL_MAX ? `<div class="small muted">${t('simColl.etAutres', {n: l.length - COUV_COLL_MAX})}</div>` : ''}</div>`;
     }).join('')}

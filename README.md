@@ -11,9 +11,19 @@ présent document dit ce que fait chaque fonction ; celui-là, l'ordre où elles
 
 ```
 index.html          page et structure des sept sections
-css/atelier.css     styles
-css/table.css       styles de la table interactive
+css/jetons.css      les jetons : les deux palettes, les tailles de texte, l'espacement, les rayons, les ombres
+css/base.css        la page, le texte courant, le focus, l'aperçu flottant, la notification
+css/controles.css   champs, boutons, cases, pastilles et boutons de mana
+css/entete.css      l'entête et les pastilles (`.pill`)
+css/navigation.css  la barre des onglets
+css/sections.css    les sections, les décomptes, les jauges, le panneau détail
+css/cartes.css      vignettes, lignes de liste, recherche d'une section
+css/fenetres.css    la fenêtre modale commune et ce qu'elle accueille
+css/decks.css       la page Decks, la liste d'achats, le mana du deck
+css/simulation.css  la section Simulation
+css/table.css       styles de la table interactive (avec tableFront.css et tableEffets.css)
 css/analyse.css     styles de l'onglet Analyse
+css/utilitaires.css l'échelle d'espacement en classes (`.mt-2`, `.gap-2`…), chargée la dernière
 outils/genDoc.js    écrit doc/fonctions.md à partir des sources
 outils/compareLectures.js  confronte les deux lectures du graphe sur un dépôt de Forge cloné
 outils/verifLangues.js  les deux dictionnaires se tiennent-ils, et que reste-t-il écrit en dur
@@ -2892,6 +2902,20 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
 
 ## Repères
 
+- L'apparence tient dans des jetons (`css/jetons.css`) et rien d'autre ne pose de valeur à la main :
+  sept tailles de texte, de 12 à 28 px (et une vedette pour le score de synergie), un espacement de
+  quatre en quatre, quatre rayons et la pastille, trois ombres. Chaque encre des deux thèmes est mesurée
+  contre les trois fonds de son thème et dépasse 4,5:1 ; c'est pourquoi `--ok`, `--bad`, `--warn` et
+  `--edh` sont foncés en clair — le JavaScript s'en sert aussi pour écrire du texte. Les fontes sont
+  celles du système, pour que l'atelier s'ouvre hors ligne sans rien télécharger. Seules les annotations
+  posées sur une carte de la table de jeu (marqueurs, compteurs, étiquettes) gardent des tailles sous
+  12 px : elles suivent la taille de la carte.
+- Un contrôle mesure 36 px sous la souris et 44 px sous le doigt (`pointer:coarse`) ; le petit bouton
+  (`.btn.sm`) garde 36 px de dessin et étend sa zone tactile par une marge invisible.
+- Les seuils de largeur sont 640 et 1024 px, partout, table de jeu comprise.
+- Une marge qui s'écrivait en style en ligne s'écrit en classe utilitaire. Ces classes sont
+  `!important` et chargées les dernières : elles gardent ainsi la priorité du style en ligne qu'elles
+  remplacent.
 - L'état applicatif tient dans l'objet `S` de `etat.js` ; aucune autre variable globale mutable n'est partagée entre modules, hormis les caches explicites (`CAT`, `NOTES_DECK`, `VISUELS_CHARGES`, et pour le mode de jeu `DEFS`, `SIM_CARTES`, `SIM_RES`, `COUV_TABLE`), `SIM`, l'avancement du lot en cours, et `TABLE`, la table interactive ouverte — deux états qui ne survivent pas à la page (la partie hébergée, elle, se rejoue depuis IndexedDB). L'état d'une partie, lui, vit dans son propre objet `P`, que le moteur ne partage avec personne.
 - Les évènements de l'interface passent tous par la délégation en place dans `app.js`, sur les attributs `data-act`, `data-card`, `data-node`, `data-onglet`, `data-filtre` et `data-card-name`.
 - La fenêtre des paramètres porte trois sections : la sauvegarde locale, l'apparence, le catalogue.

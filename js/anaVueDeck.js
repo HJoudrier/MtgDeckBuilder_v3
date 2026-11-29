@@ -101,5 +101,5 @@ function anaPrix(A) {
     ${cheres.length ? `<h4 class="ana-h4">${t('ana.plusCheres')}</h4>
       <div class="list">${cheres.map(e => `<div class="lrow"><span class="dot" style="background:${stripeColor(e.card)}"></span>
         <span class="cname">${anaNom(e.card)}</span><span class="mono small">${eur(e.card.price)}${e.qty > 1 ? ` ×${e.qty}` : ''}</span></div>`).join('')}</div>` : ''}
-    ${inconnues ? `<div class="small muted" style="margin-top:6px">${t('ana.sansPrix', {n: inconnues})}</div>` : ''}`;
+    ${inconnues ? `<div class="small muted mt-2">${t('ana.sansPrix', {n: inconnues})}</div>` : ''}`;
 }

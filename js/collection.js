@@ -127,22 +127,22 @@ function renderB() {
   const bodyEl = document.getElementById('bodyB');
   if (bodyEl) {
     bodyEl.innerHTML = `
-      <div class="row" style="margin-bottom:10px">
+      <div class="row mb-3">
         <button class="btn" data-act="import">${t('commun.importer')}</button>
         <button class="btn" data-act="exporter" data-cible="collection">${t('commun.exporter')}</button>
         <button class="btn danger" data-act="wipe">${t('commun.vider')}</button>
       </div>
       ${champRecherche('collection')}
-      <div class="small muted" style="margin-bottom:8px">${t('collection.retenues', {n: list.length, total: collectionCards().length})} · ${t('collection.exemplaires', {n: shown, total})} · ${ligneCausesCollection()}${rest>0?` · ${t('collection.affichees', {n: page.length})}`:''}${noteMultiple(mode)}</div>
+      <div class="small muted mb-2">${t('collection.retenues', {n: list.length, total: collectionCards().length})} · ${t('collection.exemplaires', {n: shown, total})} · ${ligneCausesCollection()}${rest>0?` · ${t('collection.affichees', {n: page.length})}`:''}${noteMultiple(mode)}</div>
       ${unk ? `<div class="warnbox">${t('collection.inconnues', {n: unk})}
-        <button class="btn sm" data-act="enrich" style="margin-left:6px">${t('collection.completer', {n: unk})}</button></div>` : ''}
+        <button class="btn sm ml-2" data-act="enrich">${t('collection.completer', {n: unk})}</button></div>` : ''}
       ${pageGroupes.length ? rendGroupes('collection', pageGroupes, mode, ents => vueDe('collection') === 'grid'
         ? `${ouvreGrille('collection', 'grid')}${ents.map(e => cardTile(e, 'collection')).join('')}</div>`
         : `<div class="list">${ents.map(e => cardRow(e, 'collection')).join('')}</div>`)
         : (total === 0
           ? `<div class="empty">${t('collection.vide')}</div>`
           : `<div class="empty">${t(actifs.length ? 'collection.aucuneFiltres' : 'collection.aucuneCouleurs')}</div>`)}
-      ${rest > 0 ? `<div style="text-align:center;margin-top:10px"><button class="btn" data-act="moreB">${t('collection.plus', {n: Math.min(PAGE, rest), reste: rest})}</button></div>` : ''}`;
+      ${rest > 0 ? `<div class="mt-3" style="text-align:center"><button class="btn" data-act="moreB">${t('collection.plus', {n: Math.min(PAGE, rest), reste: rest})}</button></div>` : ''}`;
   }
 
   restaureRecherche('collection');

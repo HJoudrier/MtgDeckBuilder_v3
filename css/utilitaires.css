@@ -1,0 +1,19 @@
+/* =====================================================================
+   css/utilitaires.css — L'échelle d'espacement, en classes
+
+   Ces classes remplacent les marges qu'on écrivait en style en ligne dans
+   le JavaScript, chacune à sa valeur : elles suivent l'échelle des jetons,
+   de quatre en quatre. Un style en ligne l'emportait sur toute règle ; pour
+   que la conversion ne change rien à cette priorité, la feuille est chargée
+   la dernière et chaque classe est `!important`. Sans cela, `.row` imposait
+   son propre écart à un `.gap-2`, et `.param-sec>h4` sa marge à un `.mt-3`.
+   ===================================================================== */
+
+.mt-0{margin-top:0!important}.mt-1{margin-top:var(--sp-1)!important}.mt-2{margin-top:var(--sp-2)!important}
+.mt-3{margin-top:var(--sp-3)!important}.mt-4{margin-top:var(--sp-4)!important}
+.mb-0{margin-bottom:0!important}.mb-1{margin-bottom:var(--sp-1)!important}.mb-2{margin-bottom:var(--sp-2)!important}
+.mb-3{margin-bottom:var(--sp-3)!important}.mb-4{margin-bottom:var(--sp-4)!important}
+.ml-1{margin-left:var(--sp-1)!important}.ml-2{margin-left:var(--sp-2)!important}.ml-3{margin-left:var(--sp-3)!important}
+.ml-auto{margin-left:auto!important}
+.mr-1{margin-right:var(--sp-1)!important}.mr-2{margin-right:var(--sp-2)!important}
+.gap-1{gap:var(--sp-1)!important}.gap-2{gap:var(--sp-2)!important}.gap-3{gap:var(--sp-3)!important}

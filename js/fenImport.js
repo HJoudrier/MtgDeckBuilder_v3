@@ -94,16 +94,16 @@ function openImport(cible) {
   const versDeck = cible === 'deck';
   openDialog(versDeck ? t('import.deck') : t('import.liste'),
     `<p class="small muted">${t('import.aide')} ${versDeck ? t('import.aideDeck') : t('import.aideCollection')}</p>
-     <div class="row" style="gap:8px;align-items:center">
+     <div class="row gap-2" style="align-items:center">
        <label class="btn" for="impFile" style="margin:0;cursor:pointer">${t('import.fichier')}</label>
        <input id="impFile" type="file" accept=".txt,.dec,.dek,.mwDeck,.cod,text/plain" multiple class="fichier-cache">
        <span class="small muted" id="impInfo">${t('import.deposer')}</span>
      </div>
      <textarea id="imp" placeholder="1 Sol Ring (LTC) 344&#10;1 Rhystic Study&#10;4 Lightning Bolt (2X2) 117"></textarea>
-     ${versDeck ? `<label class="row small" style="gap:6px"><input type="checkbox" id="impReplace" checked> ${t('import.vider')}</label>
-       <label class="row small" style="gap:6px"><input type="checkbox" id="impStock"> ${t('import.possede')}</label>
+     ${versDeck ? `<label class="row small gap-2"><input type="checkbox" id="impReplace" checked> ${t('import.vider')}</label>
+       <label class="row small gap-2"><input type="checkbox" id="impStock"> ${t('import.possede')}</label>
        <div class="small muted">${t('import.sinon')}</div>` : ''}
-     <label class="row small" style="gap:6px"><input type="checkbox" id="impEnrich" checked> ${t('import.completer')}</label>`,
+     <label class="row small gap-2"><input type="checkbox" id="impEnrich" checked> ${t('import.completer')}</label>`,
     `<button class="btn" value="cancel">${t('commun.annuler')}</button><button class="btn pri" id="okImp" value="ok">${t('commun.importer')}</button>`);
 
   const ta = document.getElementById('imp'), info = document.getElementById('impInfo');

@@ -95,7 +95,7 @@ function menuHTML() {
         <button type="button" class="btn pri" data-act="tQuitter">${t('menu.quitter')}</button></div></div>`;
   return `<div class="tl-voile" data-act="tFermeMenu"></div>
     <div class="tm" role="dialog"><div class="row"><b>${t('menu.disposition')}</b>
-      <button type="button" class="btn sm" data-act="tFermeMenu" style="margin-left:auto">✕</button></div>
+      <button type="button" class="btn sm ml-auto" data-act="tFermeMenu">✕</button></div>
       ${Object.entries(DISPOSITIONS).map(([k, x]) => `<button type="button" class="tm-disp" data-act="tDisposition" data-d="${k}" aria-pressed="${k === d}">
         <b>${esc(x.nom)}</b><span class="small muted">${esc(x.desc)}</span></button>`).join('')}
       <div class="row"><b>${t('menu.vitesse')}</b></div>

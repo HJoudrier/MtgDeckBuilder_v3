@@ -116,7 +116,7 @@ function perteHoteHTML() {
 
 function rejoindreHTML() {
   const e = TABLE.etapeInvite, tete = `<div class="row"><h2 style="margin:0">${t('simSec.rejoindre')}</h2>
-    <button type="button" class="btn sm" data-act="tQuitter" style="margin-left:auto">${t('commun.fermer')}</button></div>`;
+    <button type="button" class="btn sm ml-auto" data-act="tQuitter">${t('commun.fermer')}</button></div>`;
   if (e === 'scanner') return `<div class="tb-salon">${tete}<div class="sim-bloc">
     <div class="small">${t('inv.visez')} ${CAMERA.erreur ? `<b>${esc(CAMERA.erreur)}</b> — ${t('inv.collezPlutot')}` : t('inv.ouCollez')}</div>
     <input type="url" data-tsalon="lienOffre" class="tb-code" placeholder="https://…#rejoindre=…">

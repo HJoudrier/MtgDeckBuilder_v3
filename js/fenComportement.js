@@ -28,7 +28,7 @@ function aideFormules() {
 function lectureHTML(fiche, texte) {
   const def = compileDefinition(fiche, texte);
   const c = def.couverture;
-  return `<div class="small" style="margin-bottom:4px">${t('comp.lecture')} <span class="sim-etat ${c.etat}">${t('couv.' + c.etat)}</span> ${badgeCouverture(c.taux)}</div>
+  return `<div class="small mb-1">${t('comp.lecture')} <span class="sim-etat ${c.etat}">${t('couv.' + c.etat)}</span> ${badgeCouverture(c.taux)}</div>
     ${c.lignes.map(l => `<div class="sim-ligne-lue"><span class="sim-etat ${l.etat}">${ETATS_LIGNE[l.etat] || l.etat}</span>
       <span class="mono small">${esc(l.texte)}</span>${l.etat !== 'compris' && l.rates.length ? `<div class="small muted">${t('comp.nonLu')} ${esc(l.rates.join(' · '))}</div>` : ''}</div>`).join('')
       || `<div class="small muted">${t('comp.aucune')}</div>`}`;
@@ -42,12 +42,12 @@ function ouvreComportement(nom) {
   FICHE_COMPORTEMENT = f;
   const actuel = S.comportements[f.nom] || '';
   openDialog(t('comp.titre', {nom: f.nom}), `
-    <div class="small muted" style="margin-bottom:6px">${esc(f.type)} ${f.cout ? '· ' + esc(f.cout) : ''}</div>
+    <div class="small muted mb-2">${esc(f.type)} ${f.cout ? '· ' + esc(f.cout) : ''}</div>
     <div class="sim-grille">
       <div><h4>${t('comp.oracle')}</h4>${lectureHTML(f, undefined)}</div>
       <div><h4>${t('comp.main')}</h4>
         <textarea id="compTexte" data-comportement rows="8" class="sim-texte" placeholder="When ~ enters, draw two cards.">${esc(actuel || String(f.texte || '').replace(/ \/\/ /g, '\n'))}</textarea>
-        <div id="compApercu" style="margin-top:6px"></div></div>
+        <div id="compApercu" class="mt-2"></div></div>
     </div>
     ${aideFormules()}`,
     `${actuel ? `<button type="button" class="btn" data-act="simCompEfface" data-carte="${esc(f.nom)}">${t('comp.revenir')}</button>` : ''}

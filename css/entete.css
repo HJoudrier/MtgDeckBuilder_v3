@@ -1,0 +1,126 @@
+/* =====================================================================
+   css/entete.css — L'entête : le titre, les décomptes, les commandes du coin
+
+   Les pastilles (`.pill`) naissent ici parce que l'entête en porte le plus,
+   mais elles servent partout : un décompte, un statut, un lien vers un
+   réglage. Leurs chiffres prennent les chasses fixes du texte, non la fonte
+   à chasse fixe.
+   ===================================================================== */
+
+header.top{
+  position:sticky; top:0; z-index:40;
+  background:var(--top2);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(8px);
+}
+.top-in{max-width:1320px;margin:0 auto;padding:var(--sp-3) var(--sp-5);display:flex;gap:var(--sp-2) var(--sp-3);align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:var(--sp-3);min-width:0}
+.brand h1{font-size:var(--fs-5);white-space:nowrap}
+.brand .sub{color:var(--dim2);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase}
+
+/* `min-width:0` : les décomptes s'enroulent d'eux-mêmes, et leur boîte peut
+   donc se rétrécir pour laisser l'engrenage sur la même ligne qu'eux. Sans
+   cela, elle occupait toute la largeur restante et le bouton tombait seul sur
+   une ligne, à gauche. */
+.top-stats{margin-left:auto;min-width:0;display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;justify-content:flex-end}
+/* L'engrenage des paramètres, ancré au coin haut-droit de l'entête. Il est
+   posé hors du flux : les décomptes s'enroulent sur autant de lignes qu'il
+   leur en faut, et le bouton reste à la même place — dans le flux, il
+   retombait sous eux, à gauche, dès que leur boîte prenait toute la largeur.
+   La marge droite de l'entête lui réserve sa place, pour que rien ne passe
+   dessous. */
+.top-in{position:relative;padding-right:260px}
+/* Les commandes du coin, côte à côte. C'est le conteneur qui est ancré, non
+   chaque bouton — un seul point à déplacer d'une largeur d'écran à l'autre. */
+.head-actions{position:absolute;right:var(--sp-5);top:var(--sp-3);display:flex;align-items:center;gap:var(--sp-2)}
+.head-param{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:var(--h-ctl);height:var(--h-ctl);padding:0;border-radius:var(--r-pill);border:1px solid var(--line2);
+  background:var(--panel);color:var(--dim);transition:color var(--duree) ease,border-color var(--duree) ease
+}
+.head-param:hover{color:var(--brass);border-color:var(--brass)}
+.head-actions svg{width:16px;height:16px;flex:0 0 auto;stroke-width:1.9}
+.head-param svg{width:18px;height:18px}
+
+.pill{
+  font-size:var(--fs-1);font-variant-numeric:tabular-nums;line-height:1.4;padding:var(--sp-1) 10px;border-radius:var(--r-pill);
+  border:1px solid var(--line2); background:var(--panel); color:var(--dim);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px
+}
+.pill b{color:var(--txt);font-weight:600}
+/* La pastille du deck ouvert, en tête de l'en-tête, et celle du budget quand
+   il est dépassé. */
+.pill.head-deck{cursor:pointer;border-color:var(--brass-d)}
+.pill.head-deck b{color:var(--brass)}
+.pill.depasse{border-color:var(--bad);color:var(--bad-txt)}
+
+/* barre de mana et filtre dans l'en-tête */
+.head-colors{display:inline-flex;align-items:center;gap:var(--sp-2);flex-wrap:nowrap}
+.head-mana-bar{display:inline-flex;align-items:center;gap:var(--sp-1)}
+.head-mana-bar .mana-btn{
+  width:28px;height:28px;min-width:28px;min-height:28px;padding:1px;
+  border-width:1.5px;border-radius:var(--r-pill);
+}
+.head-mana-bar .mana-btn img.msym, .head-mana-bar .mana-btn span.mana{font-size:var(--fs-1)}
+.head-combo{
+  background:var(--brass-a2);border-color:var(--brass-d);color:var(--brass);cursor:pointer;
+}
+.head-combo:hover{background:var(--brass-a3);border-color:var(--brass)}
+.head-format{cursor:pointer}
+.head-format:hover{border-color:var(--brass);color:var(--txt)}
+/* Les boutons « Affichage » et « Filtres ». Leur libellé reste lisible à
+   toutes les largeurs : une icône seule ne dit pas ce qu'on règle, et c'est
+   la réserve du coin qui s'élargit pour eux. */
+.head-filtre{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:var(--fs-2);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-pill);white-space:nowrap;
+}
+.head-filtre:hover{border-color:var(--brass);color:var(--brass)}
+.head-filtre.actif{border-color:var(--brass);color:var(--brass);background:var(--brass-a3)}
+.filtre-n{
+  font-variant-numeric:tabular-nums;font-size:var(--fs-1);line-height:1;padding:2px 6px;border-radius:var(--r-pill);
+  background:var(--brass);color:var(--sur-brass);font-weight:700
+}
+/* puces des filtres en vigueur, dans l'en-tête */
+.head-filtres{display:inline-flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap;min-width:0}
+.filtre-chip{
+  display:inline-flex;align-items:center;
+  border:1px solid var(--brass-d);border-radius:var(--r-pill);background:var(--brass-a2);
+  font-size:var(--fs-1);color:var(--brass);max-width:240px;overflow:hidden
+}
+.filtre-chip .chip-txt{
+  background:transparent;border:0;padding:var(--sp-1) 2px var(--sp-1) 10px;color:inherit;font:inherit;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px
+}
+.filtre-chip .chip-x{
+  background:transparent;border:0;padding:var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-1);color:var(--dim);font-size:var(--fs-1);line-height:1
+}
+.filtre-chip:hover{border-color:var(--brass)}
+.filtre-chip .chip-x:hover{color:var(--bad)}
+/* Une puce de restriction se lit comme une puce de filtre, mais ne s'efface
+   pas ici : le cadenas remplace la croix, et le texte mène à la configuration
+   du deck. La distinction est structurelle — `restrictionsActives()` ne rend
+   aucune clé à effacer — et cette règle ne fait que la rendre visible. */
+.filtre-chip.verrou{border-style:dashed}
+.filtre-chip .chip-cadenas{padding:var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-1);font-size:var(--fs-1);line-height:1;opacity:.7}
+
+/* Sous le doigt, les pastilles de couleur grandissent. */
+@media (pointer:coarse){
+  .head-mana-bar .mana-btn{width:32px;height:32px;min-width:32px;min-height:32px}
+  .head-param{width:44px;height:44px}
+}
+@media (max-width:640px){
+  .brand .sub{display:none}
+  /* Ici les pastilles passent à la ligne (`width:100%` plus bas), si bien que
+     la première ligne ne porte que le titre : c'est à lui de réserver le coin,
+     et non à l'entête entière — une réserve sur `.top-in` amputerait aussi la
+     rangée des pastilles. */
+  .top-in{padding:var(--sp-2);gap:var(--sp-2)}
+  .brand{padding-right:236px}
+  .head-actions{right:var(--sp-2);top:var(--sp-2);gap:var(--sp-1)}
+  .top-stats{gap:6px;width:100%;justify-content:flex-start;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+  .head-colors{gap:var(--sp-1)}
+  .head-mana-bar{gap:2px}
+  .filtre-chip{max-width:180px}
+  .filtre-chip .chip-txt{max-width:140px}
+}

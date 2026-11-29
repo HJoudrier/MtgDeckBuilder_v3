@@ -1,0 +1,128 @@
+/* =====================================================================
+   css/cartes.css — Les cartes : vignettes, lignes de liste, recherche
+
+   Une carte se montre de trois façons — vignette de la collection,
+   proposition du catalogue, ligne de liste — et ses liserés disent la même
+   chose dans les trois : laiton pour une carte liée, rouge pour une carte à
+   acheter ou hors collection, vert pour une carte déjà au deck.
+   ===================================================================== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:var(--sp-2)}
+/* Un nombre de colonnes choisi (`S.colonnes`) : la grille de la collection et
+   celle du catalogue le portent chacune. La règle a deux classes, elle
+   l'emporte donc sur les `.grid` et `.sugrid` des requêtes de média : le choix
+   vaut à toutes les largeurs, y compris sur un téléphone où l'on veut
+   justement une seule carte par ligne.
+
+   La largeur d'une colonne est bornée par `--col-max` : à une ou deux
+   colonnes sur un écran large, le visuel serait sans cela agrandi bien
+   au-delà de sa définition (488 px de large chez Scryfall), et l'on gagnerait
+   du flou, non de la lisibilité. `--col-gap` reprend l'écart de la grille
+   qu'on borne, sans quoi la borne tomberait à côté de quelques pixels. */
+.grid.cols, .sugrid.cols{
+  --col-max:460px;
+  --col-gap:8px;
+  grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  max-width:calc(var(--cols) * var(--col-max) + (var(--cols) - 1) * var(--col-gap))
+}
+.sugrid.cols{--col-gap:12px}
+.cardT, .card{
+  position:relative;border:1px solid var(--line);border-radius:var(--r-md);padding:6px var(--sp-2);
+  background:var(--bg2);text-align:left;width:100%;
+  display:flex;flex-direction:column;gap:var(--sp-1);min-height:84px;
+  transition:border-color var(--duree) ease
+}
+.cardT:hover, .card:hover{border-color:var(--brass)}
+.cardT.sel, .card.sel{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
+.cimg{width:100%;aspect-ratio:488/680;object-fit:cover;border-radius:var(--r-xs);background:var(--vide-img);display:block}
+.cardT.withimg, .card.withimg{padding:var(--sp-1);gap:var(--sp-1)}
+.cardT.achat, .card.achat{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad-a) inset}
+.cardT.audeck, .card.audeck{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok-bg) inset}
+.sugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--sp-3)}
+.sugT{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-2);border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--bg2);cursor:pointer;text-align:left;position:relative;transition:border-color var(--duree) ease}
+.sugT:hover{border-color:var(--brass)}
+.sugT.lie{border-color:var(--brass-d)}
+.sugT.hors{border-color:var(--bad-line)}
+.sugT .cimg{border-radius:var(--r-sm)}
+.sugT .score-line{font-variant-numeric:tabular-nums;font-size:var(--fs-1);color:var(--dim2);margin-top:2px}
+.sugT .tags{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.cimg.attente{background:repeating-linear-gradient(135deg,var(--att1),var(--att1) 8px,var(--att2) 8px,var(--att2) 16px)}
+.sugT .titre{font-family:var(--display);font-size:var(--fs-2);line-height:1.2}
+.sugT .bas{margin-top:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:var(--sp-2)}
+  .sugrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--sp-2)}
+}
+.cardT .achatbadge, .card .achatbadge{position:absolute;right:4px;bottom:4px;font-size:var(--fs-1);padding:1px 6px;border-radius:var(--r-xs);
+  background:var(--voile);border:1px solid var(--bad);color:var(--bad-txt)}
+.lrow.achat{border-color:var(--bad)}
+/* les lignes des propositions, aux mêmes liserés que leurs vignettes */
+.lrow.lie{border-color:var(--brass-d)}
+.lrow.hors{border-color:var(--bad-line)}
+.lrow.audeck{border-color:var(--ok)}
+.cardT.withimg .cname, .card.withimg .cname{font-size:var(--fs-1);line-height:1.2}
+.imgwrap{position:relative}
+.imgwrap .badge{position:absolute;left:4px;top:4px;font-size:var(--fs-1);padding:1px 6px;border-radius:var(--r-xs);
+  background:var(--voile);border:1px solid var(--brass);color:var(--brass);cursor:pointer}
+.cardT .cname, .card .cname{font-family:var(--display);font-size:var(--fs-2);line-height:1.15;padding-right:2px;overflow:hidden;text-overflow:ellipsis}
+.cardT .costs, .card .costs{display:flex;gap:2px;flex-wrap:wrap}
+/* Le pied passe à la ligne plutôt que de déborder : dans une colonne étroite,
+   les boutons de quantité descendent sous le prix. */
+.cardT .foot, .card .foot, .card .bot, .sugT .foot, .sugT .bot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-variant-numeric:tabular-nums;font-size:var(--fs-1);color:var(--dim)}
+.tags{display:flex;gap:3px;flex-wrap:wrap}
+.tag{font-size:var(--fs-1);line-height:1.4;letter-spacing:.02em;padding:0 6px;border-radius:var(--r-xs);background:var(--tag-bg);color:var(--tag-txt);border:1px solid var(--line)}
+
+/* Le champ de recherche d'une section.
+   Le champ tient toute la largeur, ses propositions s'alignent dessous. Une
+   proposition est une ligne de liste ordinaire : le nom occupe toute la place
+   qui reste et se clique de bout en bout, le compteur garde la sienne à
+   droite. */
+.rech{display:flex;flex-direction:column;gap:var(--sp-2);margin-bottom:var(--sp-3)}
+.rech-champ{width:100%}
+.rech-liste{max-height:min(46vh,420px);overflow:auto}
+.rech-l{gap:8px}
+.rech-n{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+  background:transparent;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.rech-n:hover .cname{color:var(--brass)}
+/* Le nom s'efface s'il est trop long, le coût de mana ne s'enroule jamais :
+   sans cela ses pastilles s'empilent et la ligne triple de hauteur. */
+.rech-n .cname{flex:0 1 auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rech-n .costs{flex:0 0 auto;display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
+.rech-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rech-autre{flex:0 0 auto;white-space:nowrap}
+.rech-cpt{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px}
+.rech-cpt .rech-n-val{min-width:18px;text-align:center;font-size:var(--fs-2)}
+.rech-cpt .btn{width:28px;min-height:28px;padding:0;text-align:center;line-height:1}
+.rech-pied, .rech-vide{padding:2px}
+@media (max-width:640px){
+  .rech-t, .rech-autre{display:none}
+}
+.list{display:flex;flex-direction:column;gap:4px}
+.lrow{display:flex;align-items:center;gap:var(--sp-2);padding:6px var(--sp-2);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg2)}
+.lrow .cname{font-family:var(--display);font-size:var(--fs-3);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* La liste des commandants du deck, en tête de l'onglet EDHREC : deux listes
+   — les principaux, puis les secondaires —, une ligne par carte. La marque à
+   gauche (l'étoile d'un principal, la case d'un secondaire), le nom au milieu,
+   le nombre de decks à droite, qui est aussi le lien vers EDHREC. Une ligne
+   décochée pâlit sans disparaître : c'est par elle qu'on la rétablit. */
+.cmd-bloc{margin:8px 0;padding-top:6px;border-top:1px dashed var(--line2)}
+.cmd-titre{margin-bottom:2px}
+.cmd-rows{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.cmd-l{display:flex;align-items:center;gap:var(--sp-2);padding:6px var(--sp-2);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg2)}
+.cmd-l.on{border-color:var(--edh-d)}
+.cmd-l .cmd-b{flex:0 0 auto;width:17px;text-align:center;font-size:var(--fs-2)}
+.cmd-l .etoile{color:var(--brass)}
+.cmd-l .cmd-n{flex:1;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;
+  font-family:var(--display);font-size:var(--fs-3);color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmd-l .cmd-n:hover{color:var(--brass)}
+.cmd-l.off .cmd-n{color:var(--dim2)}
+.cmd-l .cmd-d{flex:0 0 auto;font-variant-numeric:tabular-nums;font-size:var(--fs-1);color:var(--edh);text-decoration:none;white-space:nowrap}
+.cmd-l .cmd-d:hover{text-decoration:underline}
+.cmd-l.off .cmd-d{color:var(--dim2)}
+
+
+@media (max-width:640px){
+  .cmd-l{flex-wrap:wrap}
+  .cmd-l .cmd-d{width:100%;padding-left:26px}
+}

@@ -52,7 +52,7 @@ function tableHTML(cfg) {
       ${enCours ? `<button type="button" class="btn danger" data-act="simArreter">${t('simSec.arreter')}</button>`
         : `<button type="button" class="btn pri" data-act="simLancer">${t('simSec.lancer', {n: cfg.parties})}</button>`}
       <span class="small muted">${t('simSec.lancerAide')}</span>
-      <span class="row" style="margin-left:auto"><button type="button" class="btn" data-act="tOuvrirSalon" title="${t('simSec.jouerAide')}">${t('simSec.jouer')}</button>
+      <span class="row ml-auto"><button type="button" class="btn" data-act="tOuvrirSalon" title="${t('simSec.jouerAide')}">${t('simSec.jouer')}</button>
         <button type="button" class="btn" data-act="tRejoindre" title="${t('simSec.rejoindreAide')}">${t('simSec.rejoindre')}</button>
         ${typeof TABLE_SAUVEE !== 'undefined' && TABLE_SAUVEE ? `<button type="button" class="btn pri" data-act="tReprendre"
           title="${esc(t('simSec.reprendreAide', {date: new Date(TABLE_SAUVEE.date).toLocaleString(localeAffichage())}))}">${t('simSec.reprendre')}</button>` : ''}</span>
@@ -76,7 +76,7 @@ function couvertureHTML(cfg) {
   if (!cv.length) return '';
   return `<div class="sim-bloc">
     <h3>${t('simSec.comprend')}</h3>
-    <div class="small muted" style="margin-bottom:6px">${t('simSec.comprendAide')}</div>
+    <div class="small muted mb-2">${t('simSec.comprendAide')}</div>
     ${cv.map(x => `<details class="sim-couv"${x.teste ? ' open' : ''}>
       <summary><b>${esc(x.nom)}</b> ${badgeCouverture(x.c.taux)}
         <span class="small muted">${t('simSec.bilan', {c: x.c.complete, p: x.c.partielle, i: x.c.injouable})}${x.c.manquantes.length ? ' · ' + t('simSec.inconnues', {n: x.c.manquantes.length}) : ''}${x.c.forge ? ' · ' + t('simSec.forge', {n: x.c.forge}) : ''}</span></summary>

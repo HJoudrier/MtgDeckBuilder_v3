@@ -28,12 +28,12 @@ function corpsSauvegarde() {
     <div class="small">${etat ? etat() : ''}</div>
     <div class="small muted">${t('sauv.local')}
       ${saveState==='desactive'?'':`<br>${t('sauv.espace', {taille})}`}</div>
-    <label class="row small" style="gap:8px;margin-top:4px">
+    <label class="row small gap-2 mt-1">
       <input type="checkbox" id="saveSwitch" ${saveState==='desactive'?'':'checked'} ${storageOK?'':'disabled'}>
       ${t('sauv.switch')}
     </label>
     <div class="small muted">${t('sauv.switchAide')}</div>
-    <div class="row" style="gap:6px;margin-top:6px">
+    <div class="row gap-2 mt-2">
       <button type="button" class="btn sm" data-act="saveNow">${t('sauv.maintenant')}</button>
       <button type="button" class="btn sm" data-act="saveExport">${t('sauv.exporter')}</button>
       <label class="btn sm" for="saveFile" style="margin:0;cursor:pointer">${t('sauv.restaurer')}</label>
@@ -55,12 +55,12 @@ function blocCatalogue() {
     erreur: () => t('sauv.echec')
   }[CAT.etat];
 
-  return `<div class="bloc" id="blocCatalogue" style="border-top:1px solid var(--line);padding-top:9px;margin-top:4px">
-    <h4 style="margin:0 0 6px;font-family:var(--display);font-size:14px">${t('sauv.gestion')}</h4>
+  return `<div class="bloc mt-1" id="blocCatalogue" style="border-top:1px solid var(--line);padding-top:9px">
+    <h4 style="margin:0 0 6px;font-family:var(--display);font-size:var(--fs-3)">${t('sauv.gestion')}</h4>
     <div class="small">${dispo
       ? t('sauv.idb')
       : t('sauv.idbIndispo')}</div>
-    <div class="scroll" style="margin-top:6px"><table class="tbl">
+    <div class="scroll mt-2"><table class="tbl">
       <tbody>
         <tr><td>${t('sauv.etat')}</td><td>${esc(etat ? etat() : CAT.etat)}</td></tr>
         ${CAT.detail ? `<tr><td>${t('sauv.detail')}</td><td>${esc(CAT.detail)}</td></tr>` : ''}
@@ -74,13 +74,13 @@ function blocCatalogue() {
         <tr><td>${t('sauv.dernier')}</td><td>${esc(vue)}</td></tr>
         <tr><td>${t('sauv.prixLe')}</td><td>${S.prixMaj ? esc(new Date(S.prixMaj).toLocaleDateString(localeAffichage())) : t('sauv.jamaisPrix')}</td></tr>
       </tbody></table></div>
-    <label class="row small" style="gap:8px;margin-top:6px">
+    <label class="row small gap-2 mt-2">
       <input type="checkbox" id="catSwitch" ${S.catalogueActif?'checked':''} ${dispo?'':'disabled'}>
       ${t('sauv.archiver')}
     </label>
     <div class="small muted">${CAT.taille ? t('sauv.environ', {n: Math.round(CAT.taille/1048576)}) : t('sauv.unTelechargement')} ${t('sauv.uneFois')}</div>
-    <div class="small muted" style="margin-top:6px">${t('sauv.majAide')}</div>
-    <div class="row" style="gap:6px;margin-top:6px">
+    <div class="small muted mt-2">${t('sauv.majAide')}</div>
+    <div class="row gap-2 mt-2">
       <label class="btn sm" for="catFile" style="margin:0;cursor:pointer">${t('sauv.chargerArchive')}</label>
       <input id="catFile" type="file" accept=".gz,.json,.jsonl,application/json,application/gzip" class="fichier-cache">
       <button type="button" class="btn sm" data-act="catalogueTelecharger" ${dispo&&S.catalogueActif?'':'disabled'}>${t('sauv.telechargerExtraire')}</button>
@@ -90,12 +90,12 @@ function blocCatalogue() {
     ${(!CAT.etat || catalogueObsolete()) ? `<div class="warnbox" style="margin:8px 0">
       ${CAT.etat ? esc(t('sauv.dateArchive', {maj, dispo: CAT.majDispo ? new Date(CAT.majDispo).toLocaleDateString(localeAffichage()) : ''}))
                 : t('sauv.aucuneArchive')}
-      ${CAT.uri ? `<div class="row" style="gap:6px;margin-top:6px">
+      ${CAT.uri ? `<div class="row gap-2 mt-2">
         <a class="btn sm pri" href="${esc(CAT.uri)}" download target="_blank" rel="noopener">${t('sauv.telechargerOracle')}${CAT.taille ? ` — ${t('commun.mo', {n: Math.round(CAT.taille/1048576)})}` : ''}</a>
         <span class="small muted">${t('sauv.compressee')}${CAT.tailleBrute ? ', ' + t('sauv.decompressee', {n: Math.round(CAT.tailleBrute/1048576)}) : ''} — ${t('sauv.telleQuelle')}</span></div>`
-        : `<div class="small muted" style="margin-top:4px">${t('sauv.adresseNonVerifiee')}</div>`}
+        : `<div class="small muted mt-1">${t('sauv.adresseNonVerifiee')}</div>`}
     </div>` : ''}
-    <div class="small muted" style="margin-top:4px">${t('sauv.fichierLocal', {noms: esc(FICHIERS_LOCAUX.slice(0,4).join(', '))})}</div>
+    <div class="small muted mt-1">${t('sauv.fichierLocal', {noms: esc(FICHIERS_LOCAUX.slice(0,4).join(', '))})}</div>
   </div>`;
 }
 

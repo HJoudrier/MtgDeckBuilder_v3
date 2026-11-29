@@ -142,16 +142,16 @@ function manquesHTML() {
   if (!FORGE.textes.size) {
     return `<div class="sim-bloc"><h3>${t('forge.manque')}</h3>
       <div class="small muted">${t('forge.manqueAide')}</div>
-      <div class="row" style="margin-top:6px">${FORGE.etat === 'liste' || FORGE.etat === 'telecharge'
+      <div class="row mt-2">${FORGE.etat === 'liste' || FORGE.etat === 'telecharge'
         ? `<span class="small">${esc(etatForgeTexte())}</span>`
         : `<button type="button" class="btn sm pri" data-act="forgeTelecharge">${t('forge.telechargerForge')}</button>`}</div></div>`;
   }
   const d = manquesDecks(), b = MANQUES.base;
   return `<div class="sim-bloc"><h3>${t('forge.manque')}</h3>
-    <div class="small muted" style="margin-bottom:6px">${t('forge.avecScript', {avec: d.avec, n: d.n})}${d.sans.length ? ' ' + esc(t('forge.sansScript', {liste: d.sans.slice(0, 6).join(', ') + (d.sans.length > 6 ? '…' : '')})) : ''} ;
+    <div class="small muted mb-2">${t('forge.avecScript', {avec: d.avec, n: d.n})}${d.sans.length ? ' ' + esc(t('forge.sansScript', {liste: d.sans.slice(0, 6).join(', ') + (d.sans.length > 6 ? '…' : '')})) : ''} ;
       ${t('forge.completes', {n: d.completes})}</div>
     ${d.manques.length ? listeManques(d.manques, 'carte') : `<div class="small">${t('forge.rien')}</div>`}
-    <div class="small" style="margin-top:8px"><b>${t('forge.toute')}</b></div>
+    <div class="small mt-2"><b>${t('forge.toute')}</b></div>
     ${b ? `<div class="small muted" style="margin:4px 0">${t('forge.base', {n: b.completes, total: b.n})}</div>${listeManques(b.manques, 'carte')}`
       : MANQUES.mesure ? `<div class="small">${t('forge.mesure')}</div>`
       : `<button type="button" class="btn sm" data-act="forgeMesure">${t('forge.mesurer')}</button>`}

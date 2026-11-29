@@ -200,7 +200,7 @@ function blocMana() {
     return `<div class="small muted">${t('mana.rien')}</div>`;
   }
   return `<div class="mana-lignes">${b.lignes.map(ligneMana).join('')}</div>
-    <div class="small muted" style="margin-top:6px">
+    <div class="small muted mt-2">
       ${t('mana.bilanSymboles', {n: nombreMana(b.totalPips), k: b.totalPips})}${b.generique ? `, ${t('mana.bilanGeneriques', {n: nombreMana(b.generique), k: b.generique})}` : ''}${b.x ? `, ${nombreMana(b.x)} {X}` : ''} ·
       ${t('mana.bilanSources', {terrains: b.terrains, acc: b.accelerateurs})}
       ${t('mana.bilanAide')}

@@ -41,11 +41,11 @@ function blocEdhrec(sel) {
   const plat = GROUPES[mode].plat;
   visuelsGroupes('edhrec', groupes, mode);
 
-  return `<div class="row" style="margin-bottom:10px">
+  return `<div class="row mb-3">
       <span class="small muted">${t('sug.nRecommandations', {n: total})}${noteMultiple(mode)} · ${budInfo}</span>
     </div>
     ${attente}
-    ${plat ? '' : `<div class="small muted" style="margin-bottom:8px">${titreEDH}</div>`}
+    ${plat ? '' : `<div class="small muted mb-2">${titreEDH}</div>`}
     ${listesSug('edhrec', groupes, mode, titreEDH, 'var(--edh-d)')}
     ${renvoiCatalogue(t('edh.etiquette'))}`;
 }

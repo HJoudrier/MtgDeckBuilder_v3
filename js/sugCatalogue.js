@@ -18,7 +18,7 @@ function listeSuggestions(sel) {
   visuelsGroupes('suggestions', groupes, mode);
 
   return `
-    <div class="row" style="margin-bottom:10px">
+    <div class="row mb-3">
       <span class="small muted">${t('sug.nPistes', {n: sug.length})}${noteMultiple(mode)}</span>
     </div>
     ${bandeauAttente()}

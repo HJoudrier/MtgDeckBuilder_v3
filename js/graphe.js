@@ -113,18 +113,18 @@ function renderD() {
           }</div>`).join('')
         : `<div class="arc muted">${t('graphe.aucun')}</div>`;
 
-      return `<div class="bloc" style="margin-bottom:8px">
-        <h3 style="font-size:15px">${esc(NODE[n].label)}
-          <button class="btn sm" data-act="unfocusNode" data-node2="${n}" style="margin-left:6px">${t('graphe.retirer')}</button></h3>
+      return `<div class="bloc mb-2">
+        <h3 style="font-size:var(--fs-4)">${esc(NODE[n].label)}
+          <button class="btn sm ml-2" data-act="unfocusNode" data-node2="${n}">${t('graphe.retirer')}</button></h3>
         <div class="row" style="align-items:flex-start;gap:16px">
-          <div style="flex:1;min-width:220px"><div class="lab" style="margin-bottom:4px">${t('graphe.declenche')}</div>${fmtList(inb, 'in')}</div>
-          <div style="flex:1;min-width:220px"><div class="lab" style="margin-bottom:4px">${t('graphe.declencheePar')}</div>${fmtList(outb, 'out')}</div>
+          <div style="flex:1;min-width:220px"><div class="lab mb-1">${t('graphe.declenche')}</div>${fmtList(inb, 'in')}</div>
+          <div style="flex:1;min-width:220px"><div class="lab mb-1">${t('graphe.declencheePar')}</div>${fmtList(outb, 'out')}</div>
         </div>
       </div>`;
     };
 
     return `<div class="detail">
-      <div class="small muted" style="margin-bottom:8px">${
+      <div class="small muted mb-2">${
         actifs.length === 1
           ? t('graphe.unNoeud')
           : t('graphe.noeuds', {n: actifs.length, cartes: cards.length})
@@ -142,7 +142,7 @@ function renderD() {
   const bodyEl = document.getElementById('bodyD');
   if (bodyEl) {
     bodyEl.innerHTML = `
-      <div class="row" style="margin-bottom:10px">
+      <div class="row mb-3">
         <div class="seg">
           ${pairesTraduites(['collection', 'deck', 'suggestions', 'all'], 'graphe.source.').map(([k,l]) =>
             `<button data-gsrc="${k}" aria-pressed="${S.graphSource===k}">${l}</button>`).join('')}
@@ -151,15 +151,15 @@ function renderD() {
         ${actifs.length ? `<button class="btn" data-act="clearFocus">${t('graphe.toutAfficher', {n: actifs.length})}</button>` : ''}
         <span class="small muted">${t('graphe.compte', {cartes: cards.length + (actifs.length ? ` / ${formatNombre(toutes.length)}` : ''), arcs: g.edges.size})}</span>
       </div>
-      ${cards.length ? '' : `<div class="empty" style="margin-bottom:10px">${emptyMsg}</div>`}
+      ${cards.length ? '' : `<div class="empty mb-3">${emptyMsg}</div>`}
       <div class="graphbox">${svgGraph(g)}</div>
       <div class="legend">${Object.entries(GROUPS).map(([k,v]) => `<span class="lg"><span class="dot" style="background:${v.color}"></span>${v.label}</span>`).join('')}</div>
       ${focusInfo}
       <!-- Les pistes branchées sur les nœuds isolés sont juste dessous, dans
            la même page (secG) ; sans nœud isolé, il n'y a rien à y distinguer
            et le bouton mène au classement complet, dans l'onglet Catalogue. -->
-      <div style="margin-top:8px"><button class="btn" data-act="allerSection" data-sec="${actifs.length ? 'secG' : 'secF'}">${actifs.length ? t('graphe.voirPistes') : t('graphe.voirCatalogue')}</button></div>
-      <div class="small muted" style="margin-top:8px">${t('graphe.note', {n: NODES.length})}</div>`;
+      <div class="mt-2"><button class="btn" data-act="allerSection" data-sec="${actifs.length ? 'secG' : 'secF'}">${actifs.length ? t('graphe.voirPistes') : t('graphe.voirCatalogue')}</button></div>
+      <div class="small muted mt-2">${t('graphe.note', {n: NODES.length})}</div>`;
   }
 
   const hintEl = document.getElementById('hintD');

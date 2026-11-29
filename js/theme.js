@@ -5,7 +5,7 @@
    entier, en option : un papier clair par défaut, le sombre pour qui le
    préfère — case « Mode sombre » de la fenêtre des paramètres. Tout tient dans
    l'attribut `data-theme` de la racine, que les deux palettes de
-   `css/atelier.css` lisent ; aucun rendu n'est à refaire, le navigateur
+   `css/jetons.css` lisent ; aucun rendu n'est à refaire, le navigateur
    recalcule les couleurs lui-même.
 
    La préférence vit dans `S.sombre` comme le reste de l'état, mais s'écrit

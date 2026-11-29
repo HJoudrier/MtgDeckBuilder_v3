@@ -1,0 +1,62 @@
+/* =====================================================================
+   css/base.css — Le fond commun : la page, le texte, le focus
+
+   Ce que toutes les autres feuilles supposent : la page, le texte courant,
+   le focus, l'aperçu flottant d'une carte et la notification.
+   ===================================================================== */
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--txt); font-family:var(--body); font-size:var(--fs-4); line-height:1.5;
+  -webkit-text-size-adjust:100%;
+}
+/* Le serif ne se pose qu'une fois, ici, et à une seule graisse. */
+h1,h2,h3{font-family:var(--display); font-weight:600; margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.wrap{max-width:1320px;margin:0 auto;padding:var(--sp-5) var(--sp-5) 64px}
+
+/* Le focus se voit partout, au clavier seulement : un anneau de laiton,
+   décollé du bord pour ne pas se confondre avec un cadre. */
+button:focus-visible,[role="button"]:focus-visible,a:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+.muted{color:var(--dim2)}
+.small{font-size:var(--fs-2)}
+.mono{font-family:var(--mono)}
+.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* L'aperçu flottant d'une carte, au survol d'un nom. */
+#cardPreview{position:fixed;z-index:1000;pointer-events:none;display:none;width:236px;max-width:250px;
+  border-radius:var(--r-md);box-shadow:var(--elev-3);border:1px solid var(--brass-d);overflow:hidden;background:var(--panel)}
+#cardPreview img{display:block;width:240px;height:auto;border-radius:var(--r-sm)}
+#cardPreview .txt{padding:var(--sp-2) var(--sp-3)}
+#cardPreview .txt .n{font-family:var(--display);font-size:var(--fs-3)}
+
+/* Au-dessus de la barre des onglets, non derrière elle. */
+#toast{position:fixed;bottom:calc(var(--h-barre) + env(safe-area-inset-bottom) + 14px);left:50%;transform:translateX(-50%);
+  background:var(--toast-bg);color:var(--txt);border:1px solid var(--brass);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-pill);
+  font-size:var(--fs-2);box-shadow:var(--elev-2);z-index:999;opacity:0;pointer-events:none;
+  transition:opacity .2s ease, transform .2s ease;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+
+/* L'icône de chargement commune. */
+.spin{width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);
+  border-top-color:var(--brass);animation:tourne .8s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+
+@media (max-width:640px){
+  .wrap{padding:var(--sp-2) var(--sp-2) var(--sp-4)}
+}
+@media (hover:none){
+  button,.btn{-webkit-tap-highlight-color:transparent}
+}
+/* Le mouvement réduit coupe tout, sauf la roue de chargement, qui ralentit :
+   figée, elle ne dirait plus qu'on attend. */
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .spin{animation:tourne 2.4s linear infinite!important}
+}

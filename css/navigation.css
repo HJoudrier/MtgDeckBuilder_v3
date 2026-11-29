@@ -1,0 +1,56 @@
+/* =====================================================================
+   css/navigation.css — La barre des onglets
+   ===================================================================== */
+/* La barre des sept onglets est fixe, en bas de la fenêtre : elle ne quitte
+   jamais l'écran, et passer d'un pan de l'atelier à l'autre ne demande pas
+   de remonter. L'entête, seule en haut, reste collante aussi. Sa hauteur est
+   une constante (`--h-barre`), dont le bas de la page tient compte : rien ne
+   se mesure, rien ne bouge au chargement. */
+:root{--h-barre:64px}
+.onglets{
+  position:fixed;z-index:80;left:0;right:0;bottom:0;
+  height:calc(var(--h-barre) + env(safe-area-inset-bottom));
+  display:flex;justify-content:flex-start;align-items:stretch;gap:4px;
+  padding:6px clamp(6px,2vw,24px) calc(6px + env(safe-area-inset-bottom));
+  background:var(--top2);border-top:1px solid var(--line);box-shadow:var(--elev-2);
+  backdrop-filter:blur(14px);
+  overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity
+}
+.onglets::-webkit-scrollbar{display:none}
+/* Centrés quand ils tiennent, alignés au début quand ils débordent : avec
+   `justify-content:center`, un contenu trop large est coupé des deux côtés, et
+   la gauche — « Cartes » — n'est plus atteignable par le défilement. Les marges
+   automatiques des extrémités centrent sans rien couper. */
+.onglet:first-child{margin-left:auto}
+.onglet:last-child{margin-right:auto}
+.onglet{
+  position:relative;flex:1 0 auto;min-width:64px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:4px 8px 5px;white-space:nowrap;scroll-snap-align:center;
+  background:transparent;border:0;border-radius:var(--r-md);
+  font-family:var(--body);font-size:var(--fs-1);font-weight:600;line-height:1.15;color:var(--dim);
+  transition:color var(--duree) ease, background var(--duree) ease
+}
+.onglet:hover{color:var(--txt)}
+.onglet[aria-selected=true]{color:var(--brass);background:var(--brass-a1)}
+.onglet:focus-visible{outline-offset:-3px}
+.onglet-icone{width:20px;height:20px;stroke-width:1.9;flex:0 0 auto}
+body{padding-bottom:calc(var(--h-barre) + env(safe-area-inset-bottom))}
+@media(min-width:641px){
+  :root{--h-barre:60px}
+  .onglet{flex:1 1 0;flex-direction:row;gap:8px;max-width:190px;font-size:var(--fs-3);padding:6px 14px}
+}
+/* Le point d'attente se pose au coin de l'onglet. */
+.onglet .onglet-pt{position:absolute;top:6px;right:calc(50% - 24px)}
+@media(min-width:641px){.onglet .onglet-pt{right:8px;top:8px}}
+.onglet .onglet-pt{width:6px;height:6px;border-radius:var(--r-pill);background:var(--brass);opacity:0;transition:opacity .2s ease}
+.onglet.travaille .onglet-pt{opacity:1;animation:battement 1.2s ease-in-out infinite}
+@keyframes battement{0%,100%{opacity:1}50%{opacity:.25}}
+/* Le même point, posé : la page a vieilli et sera reprise à son ouverture
+   (js/differe.js). Rien n'y travaille encore, d'où le point fixe et en
+   retrait — un battement annoncerait un calcul en cours. */
+.onglet.perime .onglet-pt{opacity:.5}
+
+/* Une page masquée n'est pas mise en page : rien n'y est mesuré, et son
+   contenu reste rendu, prêt à paraître d'un seul attribut. */
+.page[hidden]{display:none}

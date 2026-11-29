@@ -52,7 +52,7 @@ function exportModal(cible) {
 
   const exemplaires = entries.reduce((n, e) => n + e.qty, 0);
   openDialog(versDeck ? t('export.deck') : t('export.collection'),
-    `<div class="row" style="margin-bottom:8px">
+    `<div class="row mb-2">
        ${versDeck ? `<span class="pill">${t('entete.format')} <b>${f.label}</b></span>
        ${S.commander ? `<span class="pill">${t('tuile.commandant')} <b>${esc(S.commander)}</b></span>` : ''}
        <span class="pill">${t('export.nCartes', {n: deckSize()})}</span>`
@@ -68,7 +68,7 @@ function exportModal(cible) {
          <button data-exp="json" aria-pressed="false">JSON</button>
        </div>
      </div>
-     <textarea id="expArea" readonly style="height:220px;margin-top:8px">${esc(txt)}</textarea>`,
+     <textarea id="expArea" readonly class="mt-2" style="height:220px">${esc(txt)}</textarea>`,
     `<button class="btn" id="expCopy">${t('export.copier')}</button>
      <button class="btn pri" id="expDl">${t('export.telecharger')}</button>
      <button class="btn" value="ok">${t('commun.fermer')}</button>`);
@@ -121,7 +121,7 @@ function openWantsModal(tout) {
   const txt = buys.map(l => `${l.qty} ${l.card.name}`).join('\n');
 
   openDialog(tout ? t('export.wantsTous') : t('export.wantsDeck', {nom: deckCourant().nom}),
-    `<div class="row" style="margin-bottom:8px">
+    `<div class="row mb-2">
        <span class="pill">${t('export.nEx', {n: nb})}</span>
        <span class="pill">${t('export.nDifferentes', {n: buys.length})}</span>
        <span class="pill">${t('export.estimation')} <b>${eur(total)}</b></span>
@@ -131,7 +131,7 @@ function openWantsModal(tout) {
        : esc(t('export.pourSeul', {nom: deckCourant().nom}))}
        ${t('export.copiezWants')}</p>
      <textarea id="wantsArea" readonly style="height:180px">${esc(txt)}</textarea>
-     <div class="small muted" style="margin-top:6px">${t('export.formatReconnu')}</div>`,
+     <div class="small muted mt-2">${t('export.formatReconnu')}</div>`,
     `<button class="btn" id="wantsCopy">${t('export.copierListe')}</button>
      <a class="btn pri" href="https://www.cardmarket.com/fr/Magic/Wants" target="_blank" rel="noopener">${t('export.ouvrirWants')} ↗</a>
      <button class="btn" value="ok">${t('commun.fermer')}</button>`);

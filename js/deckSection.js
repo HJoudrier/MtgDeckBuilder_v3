@@ -18,10 +18,10 @@ function blocAchats() {
     <h4>${t('deck.aAcheter')} <span class="small muted">${t('deck.aAcheterResume', {n: nb, total: eur(total)})}</span></h4>
     ${budget > 0
       ? `<div class="track" style="margin:2px 0 8px"><div class="fill" style="width:${Math.min(100,Math.round(total/budget*100))}%;background:${depasse?'var(--bad)':'var(--ok)'}"></div></div>
-         <div class="small ${depasse?'':'muted'}" style="margin-bottom:6px">${depasse
+         <div class="small ${depasse?'':'muted'} mb-2">${depasse
             ? t('deck.budgetDepasse', {trop: eur(total-budget), budget: eur(budget)})
             : t('deck.budgetReste', {budget: eur(budget), reste: eur(budget-total)})}</div>`
-      : `<div class="small" style="margin-bottom:6px">${t('deck.sansBudget')}</div>`}
+      : `<div class="small mb-2">${t('deck.sansBudget')}</div>`}
     <div class="list">${lignes.slice(0, 12).map(l => `
       <div class="lrow">
         <span class="dot" style="background:${stripeColor(l.card)}"></span>
@@ -32,8 +32,8 @@ function blocAchats() {
         <button class="btn sm" data-act="fromDeck" data-name="${esc(l.card.name)}" title="${t('deck.retirerUn')}">−</button>
         <button class="btn sm" data-act="ownIt" data-name="${esc(l.card.name)}" title="${t('deck.jeLaPossede')}">✓</button>
       </div>`).join('')}</div>
-    ${lignes.length > 12 ? `<div class="small muted" style="margin-top:6px">${t('commun.etAutres', {n: lignes.length-12})}</div>` : ''}
-    <div class="row" style="margin-top:8px"><button class="btn sm" data-act="wants">${t('deck.exporterWants')}</button></div>
+    ${lignes.length > 12 ? `<div class="small muted mt-2">${t('commun.etAutres', {n: lignes.length-12})}</div>` : ''}
+    <div class="row mt-2"><button class="btn sm" data-act="wants">${t('deck.exporterWants')}</button></div>
   </div>`;
 }
 
@@ -48,7 +48,7 @@ function zoneCommandant() {
     return `<div class="cmdbox">
       <div class="vide">${t('deck.emplacementCmd')}</div>
       <div class="corps">
-        <h3 style="font-size:15px">${t('deck.aucunCmd')}</h3>
+        <h3 style="font-size:var(--fs-4)">${t('deck.aucunCmd')}</h3>
         <div class="small muted" style="margin:4px 0 8px">${eligibles.length
           ? t('deck.eligibles', {n: eligibles.length})
           : t('deck.aucuneLegendaire')}</div>
@@ -62,13 +62,13 @@ function zoneCommandant() {
       ? `<img class="visu" src="${esc(cmd.imgL||cmd.imgN||cmd.img)}" alt="${esc(cmd.name)}">`
       : `<div class="vide">${esc(cmd.name)}</div>`}
     <div class="corps">
-      <h3 style="font-size:16px">${esc(cmd.name)}</h3>
+      <h3 style="font-size:var(--fs-4)">${esc(cmd.name)}</h3>
       <div class="small muted">${esc(cmd.type)} · ${t('commun.cmc')} ${cmd.cmc}</div>
-      <div class="row" style="gap:4px;margin:6px 0">
+      <div class="row gap-1" style="margin:6px 0">
         ${ident.map(c => symIcon(c, 'sm')).join('')}
         <span class="small muted">${horsIdentite ? t('deck.identiteHors', {n: horsIdentite}) : t('deck.identiteRespectee')}</span>
       </div>
-      <div class="row" style="gap:6px;margin-bottom:6px">
+      <div class="row gap-2 mb-2">
         <button class="btn sm" data-act="fiche" data-name="${esc(cmd.name)}">${t('commun.fiche')}</button>
         <button class="btn sm" data-act="cmdColors">${t('deck.alignerCouleurs')}</button>
         <button class="btn sm" data-act="unsetCmd">${t('deck.retirerRole')}</button>
@@ -124,8 +124,8 @@ function blocAnnexe(cle) {
   const masquees = n - entries.reduce((x, e) => x + e.qty, 0);
   const valeur = toutes.reduce((x, e) => x + (e.card.price || 0) * e.qty, 0);
 
-  const corps = `<div class="small muted" style="margin-bottom:6px">${esc(a.aide)}</div>
-    <div class="row" style="margin-bottom:8px">
+  const corps = `<div class="small muted mb-2">${esc(a.aide)}</div>
+    <div class="row mb-2">
       <button class="btn sm" data-act="addCard" data-cible="${cle}">${t('commun.ajouter')}</button>
       ${n ? `<button class="btn sm danger" data-act="clearAnnexe" data-liste="${cle}">${t('commun.vider')}</button>` : ''}
     </div>
@@ -164,7 +164,7 @@ function renderE() {
   const bodyEl = document.getElementById('bodyE');
   if (bodyEl) {
     bodyEl.innerHTML = `
-      <div class="row" style="margin-bottom:10px">
+      <div class="row mb-3">
         ${masquees ? `<button type="button" class="pill head-format" data-act="filtres" title="${t('deck.filtreesInfo')}" style="border-color:var(--brass-d);color:var(--brass)">${t('deck.filtrees')} <b>${n - masquees}</b> · ${t('deck.nMasquees', {n: masquees})}</button>` : ''}
         <span class="pill" title="${masquees ? t('deck.affichees') : t('deck.entier')}">${t('deck.cmcMoyen')} <b>${formatNombre(avg, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</b></span>
         <span class="pill" title="${masquees ? t('deck.affichees') : t('deck.entier')}">${t('commun.valeur')} <b>${eur(price)}</b></span>
@@ -183,7 +183,7 @@ function renderE() {
           const qte = a.reduce((x, l) => x + l.qty, 0);
           return qte ? `<button type="button" class="pill" data-act="wants" style="border-color:var(--bad);cursor:pointer" title="${t('deck.aAcquerirInfo')}"><span class="dot" style="background:var(--bad)"></span> ${t('deck.nAAcheter', {n: qte})} · ${eur(spent())}</button>` : '';
         })()}
-        <button class="btn" style="margin-left:auto" data-act="import" data-cible="deck">${t('commun.importer')}</button>
+        <button class="btn ml-auto" data-act="import" data-cible="deck">${t('commun.importer')}</button>
         <button class="btn" data-act="exporter" data-cible="deck">${t('commun.exporter')}</button>
         <button class="btn danger" data-act="clearDeck">${t('commun.vider')}</button>
       </div>
@@ -193,11 +193,11 @@ function renderE() {
       ${ligneGameChangers()}
       ${f.commander ? zoneCommandant() : ''}
       ${blocAchats()}
-      <h3 style="margin:12px 0 6px;font-size:15px">${t('deck.courbe')}</h3>
+      <h3 class="titre-bloc">${t('deck.courbe')}</h3>
       ${histogram(cmcSplit, true)}
-      <h3 style="margin:14px 0 6px;font-size:15px">${t('deck.manaColore')}</h3>
+      <h3 class="titre-bloc">${t('deck.manaColore')}</h3>
       ${blocMana()}
-      <h3 class="titre-cibles" style="margin:14px 0 6px;font-size:15px">${t('deck.equilibreRoles')} ${boutonCibles()}</h3>
+      <h3 class="titre-cibles titre-bloc">${t('deck.equilibreRoles')} ${boutonCibles()}</h3>
       <div class="statgrid">${Object.keys(tgt).map(k => gauge(CATLABEL[k]||k, cnt[k]||0, tgt[k], k)).join('')}</div>
       ${partieDeck('liste', t('deck.liste'),
         `${t('commun.nCartes', {n})}${masquees ? ` · ${t('deck.masquees', {n: masquees})}` : ''}${price ? ` · ${eur(price)}` : ''}${noteMultiple(mode)}`,
@@ -207,7 +207,7 @@ function renderE() {
           g => g.entrees.reduce((a,e)=>a+e.qty,0))
         : (n ? `<div class="empty">${t('deck.toutMasque', {n})}</div>`
              : `<div class="empty">${t('deck.vide')} <button type="button" class="btn sm" data-onglet="catalogue">${t('deck.videLien')}</button>.</div>`))}
-      <h3 style="margin:16px 0 6px;font-size:15px">${t('deck.horsListeTitre')}</h3>
+      <h3 class="titre-bloc">${t('deck.horsListeTitre')}</h3>
       <div class="small muted">${t('deck.horsListeAide')}</div>
       ${CLES_ANNEXES.map(blocAnnexe).join('')}`;
   }

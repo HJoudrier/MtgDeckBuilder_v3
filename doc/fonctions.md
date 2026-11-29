@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2265 fonctions**, 413 modules, 3008 Ko de JavaScript.
+**2265 fonctions**, 413 modules, 3006 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -3885,7 +3885,7 @@ La sauvegarde locale. *9 fonctions, 307 lignes, 13 Ko.*
 
 ## js/fenSauvegarde.js
 
-Les sections « Sauvegarde » et « Catalogue » des paramètres. *6 fonctions, 200 lignes, 9.9 Ko.*
+Les sections « Sauvegarde » et « Catalogue » des paramètres. *6 fonctions, 200 lignes, 9.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4222,7 +4222,7 @@ Les cartes importées sans fiche, complétées par l'archive. *3 fonctions, 77 l
 
 ## js/graphe.js
 
-Visualisation circulaire interactive des capacités. *4 fonctions, 168 lignes, 8.9 Ko.*
+Visualisation circulaire interactive des capacités. *4 fonctions, 168 lignes, 8.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4233,7 +4233,7 @@ Visualisation circulaire interactive des capacités. *4 fonctions, 168 lignes, 8
 
 ## js/stats.js
 
-Statistiques, répartitions & courbes de mana. *5 fonctions, 113 lignes, 5.4 Ko.*
+Statistiques, répartitions & courbes de mana. *5 fonctions, 113 lignes, 5.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4312,7 +4312,7 @@ Un ajout au deck ne renote pas sans qu'on le demande. *6 fonctions, 75 lignes, 3
 
 ## js/sugCommandants.js
 
-Les commandants du deck, en tête de l'onglet EDHREC. *4 fonctions, 138 lignes, 7.7 Ko.*
+Les commandants du deck, en tête de l'onglet EDHREC. *4 fonctions, 138 lignes, 7.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4345,7 +4345,7 @@ Le fond commun des trois listes de propositions. *11 fonctions, 141 lignes, 6.8 
 
 ## js/sugGraphe.js
 
-La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 40 lignes, 1.9 Ko.*
+La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 40 lignes, 1.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4353,7 +4353,7 @@ La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 40 lignes
 
 ## js/sugEdhrec.js
 
-La section EDHREC : ce que les decks recensés recommandent. *1 fonctions, 52 lignes, 2.7 Ko.*
+La section EDHREC : ce que les decks recensés recommandent. *1 fonctions, 52 lignes, 2.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4406,7 +4406,7 @@ Les sections « Mes decks » et « Decks externes ». *5 fonctions, 130 lignes, 
 
 ## js/wishlistSection.js
 
-La section « Liste d'achats ». *5 fonctions, 119 lignes, 6.4 Ko.*
+La section « Liste d'achats ». *5 fonctions, 119 lignes, 6.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4467,7 +4467,7 @@ Importer une liste de cartes. *4 fonctions, 228 lignes, 11 Ko.*
 
 ## js/fenAjout.js
 
-Ajouter une carte à la main. *5 fonctions, 126 lignes, 5.9 Ko.*
+Ajouter une carte à la main. *5 fonctions, 126 lignes, 5.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4697,7 +4697,7 @@ La synthèse, la courbe et les types, le prix. *3 fonctions, 106 lignes, 6.7 Ko.
 
 ## js/anaVuePalier.js
 
-Le bloc du palier : l'échelle, les critères, les combos. *4 fonctions, 64 lignes, 3.8 Ko.*
+Le bloc du palier : l'échelle, les critères, les combos. *4 fonctions, 64 lignes, 3.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4708,7 +4708,7 @@ Le bloc du palier : l'échelle, les critères, les combos. *4 fonctions, 64 lign
 
 ## js/anaVueMana.js
 
-Couleurs, mains de départ, mise en place. *5 fonctions, 139 lignes, 9.2 Ko.*
+Couleurs, mains de départ, mise en place. *5 fonctions, 139 lignes, 9.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4735,7 +4735,7 @@ Les blocs des familles de capacités et des rôles. *4 fonctions, 59 lignes, 3.5
 
 ## js/anaVueSynergie.js
 
-Le bloc de la synergie. *3 fonctions, 63 lignes, 4.3 Ko.*
+Le bloc de la synergie. *3 fonctions, 63 lignes, 4.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5015,7 +5015,7 @@ Les scripts de cartes de Forge, téléchargés et gardés. *15 fonctions, 215 li
 
 ## js/forgeVue.js
 
-Les cartes Forge sous les yeux. *11 fonctions, 171 lignes, 8.2 Ko.*
+Les cartes Forge sous les yeux. *11 fonctions, 171 lignes, 8.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5191,7 +5191,7 @@ Les éditions d'une même carte. *14 fonctions, 173 lignes, 6.9 Ko.*
 
 ## js/tuiles.js
 
-Les rendus d'une carte dans une liste. *13 fonctions, 259 lignes, 17 Ko.*
+Les rendus d'une carte dans une liste. *13 fonctions, 259 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5341,7 +5341,7 @@ La fenêtre des versions synchronisées. *10 fonctions, 122 lignes, 6.1 Ko.*
 
 ## js/fenParametres.js
 
-Fenêtre « Paramètres ». *10 fonctions, 137 lignes, 6.1 Ko.*
+Fenêtre « Paramètres ». *10 fonctions, 137 lignes, 6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6313,7 +6313,7 @@ Les cartes voyagent. *11 fonctions, 138 lignes, 6.8 Ko.*
 
 ## js/tableSalon.js
 
-Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 138 lignes, 7.5 Ko.*
+Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 138 lignes, 7.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|

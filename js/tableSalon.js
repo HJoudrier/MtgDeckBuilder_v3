@@ -49,14 +49,14 @@ function salonHTML() {
   const pret = tb.sieges.length >= 1 && tb.sieges.length <= 5 && tb.sieges.every(s => s.mode !== 'distant' || (TABLE.distants && TABLE.distants[s.cle] && TABLE.distants[s.cle].fiches));
   return `<div class="tb-salon">
     <div class="row"><h2 style="margin:0">${t('salon.titre')}</h2>
-      <button type="button" class="btn sm" data-act="tQuitter" style="margin-left:auto">${t('commun.fermer')}</button></div>
+      <button type="button" class="btn sm ml-auto" data-act="tQuitter">${t('commun.fermer')}</button></div>
     <div class="sim-bloc">
       <label class="sim-champ">${t('salon.votreNom')} <input type="text" data-tsalon="nom" value="${esc(tb.nom || '')}" placeholder="${t('salon.moi')}"></label>
       <label class="sim-champ">${t('salon.votreDeck')} <select data-tsalon="monDeck">${optionsHTML(sources, sourceDeMoi())}</select></label>
     </div>
     <div class="sim-bloc"><h3>${t('salon.autresSieges')}</h3>
       <div class="sim-liste">${tb.sieges.map(siegeHTML).join('') || `<div class="small muted">${t('salon.personne')}</div>`}</div>
-      <div class="row" style="margin-top:8px">
+      <div class="row mt-2">
         <button type="button" class="btn sm" data-act="tAjoutIA" ${tb.sieges.length >= 5 ? 'disabled' : ''}>+ ${t('salon.joueurAutoMaj')}</button>
         ${typeof siegeDistantHTML === 'function' ? `<button type="button" class="btn sm" data-act="tAjoutInvite" ${tb.sieges.length >= 5 ? 'disabled' : ''}>+ ${t('salon.inviteQR')}</button>` : ''}
       </div>

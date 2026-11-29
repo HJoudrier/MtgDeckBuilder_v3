@@ -61,7 +61,7 @@ function corpsCatalogue() {
       <div class="small muted">${t('parametres.catMaxAide')}</div>
     </div>
     <div class="field">
-      <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--txt);cursor:pointer">
+      <label class="choix">
         <input type="checkbox" data-act="catNumeriques" ${S.catalogueNumeriques ? 'checked' : ''} style="width:auto;margin:0">
         ${t('parametres.numeriques')}
       </label>

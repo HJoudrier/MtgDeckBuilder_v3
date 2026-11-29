@@ -72,7 +72,7 @@ function classementDecale() {
 
 function bandeauReclassement() {
   if (!classementDecale()) return '';
-  return `<div class="small muted" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+  return `<div class="small muted gap-2 mb-2" style="display:flex;align-items:center;flex-wrap:wrap">
     ${t('sugOrdre.change')}
     <button class="btn sm" data-act="reclasser" title="${t('sugOrdre.reclasserAide')}">${t('sugOrdre.reclasser')}</button>
   </div>`;

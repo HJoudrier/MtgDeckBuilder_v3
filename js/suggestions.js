@@ -9,7 +9,7 @@
 
 function ligneCatalogue() {
   if (CAT.etat === 'chargement')
-    return `<div class="small muted" style="margin-top:4px">${esc(t('sug.catChargement', {source: CAT.source||''}))}</div>`;
+    return `<div class="small muted mt-1">${esc(t('sug.catChargement', {source: CAT.source||''}))}</div>`;
   if (CAT.etat === 'ok') {
     const st = statsCandidats() || {};
     const maj = CAT.maj ? new Date(CAT.maj).toLocaleDateString(localeAffichage()) : '';
@@ -30,7 +30,7 @@ function ligneCatalogue() {
     if (st.noeuds) causes.push(t('sug.parEffets', {n: st.noeuds, liste: noeuds.map(x =>
       (typeof NODE !== 'undefined' && NODE[x] && NODE[x].label) || x).join(' + ')}));
 
-    return `<div class="small muted" style="margin-top:4px">
+    return `<div class="small muted mt-1">
       ${maj ? t('sug.catCompletDate', {n: CAT.cartes.length, date: maj}) : t('sug.catComplet', {n: CAT.cartes.length})}
       ${t('sug.candidates', {n: st.retenus || 0})}${causes.length ? ` — ${t('collection.ecartees', {liste: causes.join(', ')})}` : ` : ${t('collection.rienEcarte')}`}.
       ${st.coupes ? t('sug.coupes', {n: st.coupes, max: S.candidatsMax}) : ''}
@@ -42,18 +42,18 @@ function ligneCatalogue() {
     </div>`;
   }
   if (!CAT.etat && typeof indexedDB !== 'undefined' && typeof fetch === 'function')
-    return `<div class="small muted" style="margin-top:4px">
+    return `<div class="small muted mt-1">
       ${t('sug.limitees')}
       ${CAT.uri ? `<a class="btn sm" href="${esc(CAT.uri)}" download target="_blank" rel="noopener">${t('sug.telechargerFichier')}${CAT.taille?` — ${t('commun.mo', {n: Math.round(CAT.taille/1048576)})}`:''}</a>` : ''}
-      <button class="btn sm" data-act="saveDialog" style="margin-left:6px">${t('sug.chargerAtelier')}</button>
+      <button class="btn sm ml-2" data-act="saveDialog">${t('sug.chargerAtelier')}</button>
     </div>`;
 
   const dispo = S.exploreTotal ? ' ' + t('sug.surLegales', {n: S.exploreTotal}) : '';
   if (S.exploreEtat === 'chargement')
-    return `<div class="small muted" style="margin-top:4px">${t('sug.chargementScryfall', {n: S.exploreCharge})}${dispo}…</div>`;
+    return `<div class="small muted mt-1">${t('sug.chargementScryfall', {n: S.exploreCharge})}${dispo}…</div>`;
 
   const etat = {'hors-ligne': 'horsLigne', erreur: 'erreur', aucune: 'aucuneFormat'}[S.exploreEtat];
-  if (etat) return `<div class="small muted" style="margin-top:4px">${esc(t('sug.' + etat))}</div>`;
+  if (etat) return `<div class="small muted mt-1">${esc(t('sug.' + etat))}</div>`;
 
   const hors = DB.filter(c => c.externe && !(S.collection.get(c.name) > 0)).length;
   if (!hors) return '';
@@ -66,11 +66,11 @@ function ligneCatalogue() {
     if (!o || o.price > reste) ecartees++;
   });
 
-  return `<div class="small muted" style="margin-top:4px">
+  return `<div class="small muted mt-1">
     ${t('sug.catalogueCharge', {n: S.exploreCharge})}${dispo}.
     ${ecartees ? t('sug.ecarteesPrix', {n: ecartees, max: eur(S.budget.perCard), reste: eur(Math.max(0,reste))}) : ''}
     ${t('sug.visuelsEnsuite')}
-    ${S.exploreReste ? `<button class="btn sm" data-act="catalogueSuite" style="margin-left:6px">${t('sug.chargerSuite')}</button>` : ''}
+    ${S.exploreReste ? `<button class="btn sm ml-2" data-act="catalogueSuite">${t('sug.chargerSuite')}</button>` : ''}
   </div>`;
 }
 
@@ -88,8 +88,8 @@ function ligneBudget() {
 function ligneAchats() {
   const buys = aAcheter();
   if (!buys.length) return '';
-  return `<div class="small" style="margin-top:6px">${t('sug.aAcheter')} ${buys.map(l => `<a href="${esc(cmLink(l.card))}" target="_blank" rel="noopener" style="color:var(--brass)">${esc(l.card.name)}</a> ×${l.qty} (${eur(l.total)})`).join(' · ')}</div>
-     <div class="row" style="margin-top:6px"><button class="btn" data-act="wants">${t('deck.exporterWants')}</button></div>`;
+  return `<div class="small mt-2">${t('sug.aAcheter')} ${buys.map(l => `<a href="${esc(cmLink(l.card))}" target="_blank" rel="noopener" style="color:var(--brass)">${esc(l.card.name)}</a> ×${l.qty} (${eur(l.total)})`).join(' · ')}</div>
+     <div class="row mt-2"><button class="btn" data-act="wants">${t('deck.exporterWants')}</button></div>`;
 }
 
 let visuelsEnCours = false;
