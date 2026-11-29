@@ -18,7 +18,7 @@ function gestesDecks(act, b) {
     const cle = creerDeck('Deck', {format: S.format});
     activerDeck(cle);
     openDeckModal(cle);
-    toast(`« ${S.decks[cle].nom} » créé : nommez-le et posez ses règles.`);
+    toast(t('gdecks.cree', {nom: S.decks[cle].nom}));
     return true;
   }
 
@@ -27,7 +27,7 @@ function gestesDecks(act, b) {
     const cle = creerDeck('Deck externe', {format: S.format, externe: true});
     activerDeck(cle);
     openDeckModal(cle);
-    toast(`« ${S.decks[cle].nom} » créé : nommez-le, et collez ou ajoutez ses cartes.`);
+    toast(t('gdecks.creeExterne', {nom: S.decks[cle].nom}));
     return true;
   }
 
@@ -39,14 +39,13 @@ function gestesDecks(act, b) {
     invaliderAchats();
     scheduleSave();
     renderAll();
-    toast(d.externe ? `« ${d.nom} » est maintenant un deck externe : il ne compte plus dans la liste d'achats.`
-      : `« ${d.nom} » est maintenant un de vos decks : ses cartes manquantes rejoignent la liste d'achats.`);
+    toast(t(d.externe ? 'gdecks.devenuExterne' : 'gdecks.devenuMien', {nom: d.nom}));
     return true;
   }
 
   if (act === 'activerDeck') {
     const cle = b.dataset.deck;
-    if (activerDeck(cle)) toast(`Vous travaillez sur « ${S.decks[cle].nom} ».`);
+    if (activerDeck(cle)) toast(t('gdecks.travaille', {nom: S.decks[cle].nom}));
     return true;
   }
 
@@ -55,7 +54,7 @@ function gestesDecks(act, b) {
 
   if (act === 'reinitRestrictions') {
     modifieBrouillon(() => reinitRestrictions());
-    apresReglage('Restrictions levées : les cartes qu\'elles écartaient reviennent.');
+    apresReglage(t('gdecks.restrictionsLevees'));
     majResumeDeck();
     return true;
   }
@@ -64,7 +63,7 @@ function gestesDecks(act, b) {
     const cle = dupliquerDeck(b.dataset.deck);
     if (!cle) return true;
     renderI();
-    toast(`« ${S.decks[cle].nom} » créé à partir de « ${S.decks[b.dataset.deck].nom} ».`);
+    toast(t('gdecks.duplique', {nom: S.decks[cle].nom, source: S.decks[b.dataset.deck].nom}));
     scheduleSave();
     return true;
   }
@@ -77,11 +76,11 @@ function gestesDecks(act, b) {
     const d = S.decks[cle];
     if (!d) return true;
     const bl = bilanDeck(cle);
-    openDialog(`Supprimer « ${d.nom} » ?`,
-      `<p>Ce deck emporte ses <b>${bl.cartes} carte(s)</b>${bl.annexes ? ` et les ${bl.annexes} de sa réserve et de son étude` : ''}, son format, son budget et ses restrictions.</p>
-       <p class="small muted">Votre collection n'est pas touchée : les exemplaires que vous possédez y restent. Les autres decks non plus — mais la liste d'achats se réduira d'autant, puisque ce deck ne demandera plus rien.</p>`,
-      `<button type="button" class="btn" data-act="closeDialog">Annuler</button>
-       <button type="button" class="btn danger" data-act="supprimerDeckOui" data-deck="${esc(cle)}">Supprimer ce deck</button>`);
+    openDialog(t('gdecks.supprimerTitre', {nom: d.nom}),
+      `<p>${t(bl.annexes ? 'gdecks.emporteAnnexes' : 'gdecks.emporte', {n: bl.cartes, annexes: bl.annexes})}</p>
+       <p class="small muted">${t('gdecks.supprimerAide')}</p>`,
+      `<button type="button" class="btn" data-act="closeDialog">${t('commun.annuler')}</button>
+       <button type="button" class="btn danger" data-act="supprimerDeckOui" data-deck="${esc(cle)}">${t('decks.supprimerInfo')}</button>`);
     return true;
   }
 
@@ -90,9 +89,9 @@ function gestesDecks(act, b) {
     const nom = S.decks[cle] ? S.decks[cle].nom : '';
     if (supprimerDeck(cle)) {
       closeDialog();
-      recalculerAvecProgression(`« ${nom} » supprimé : les suggestions sont reprises pour « ${deckCourant().nom} ».`);
+      recalculerAvecProgression(t('gdecks.supprimeReprise', {nom, courant: deckCourant().nom}));
       renderAll();
-      toast(`« ${nom} » supprimé.`);
+      toast(t('gdecks.supprime', {nom}));
     }
     return true;
   }

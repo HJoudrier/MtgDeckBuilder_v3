@@ -142,7 +142,7 @@ async function chargerArchetypesEdhrec() {
   if (ARCH_BASE.etat === 'chargement') return;
   if (typeof fetch !== 'function') {
     ARCH_BASE.etat = 'erreur';
-    ARCH_BASE.erreur = 'ce navigateur ne sait pas interroger EDHREC';
+    ARCH_BASE.erreur = t('edh.navigateur');
     return;
   }
   const avant = signatureArchetypes(ARCH_BASE.liste);
@@ -159,7 +159,7 @@ async function chargerArchetypesEdhrec() {
     ARCH_BASE.etat = 'ok';
     sauverArchetypesEdhrec();
     if (change && avant && typeof toast === 'function') {
-      toast(`Liste EDHREC actualisée : ${liste.length.toLocaleString(localeAffichage())} thèmes.`);
+      toast(t('edh.themesMaj', {n: liste.length}));
     }
     for (const slug of archetypesAChargerEdhrec()) await chargerThemeEdhrec(slug);
   } else if (avant) {
@@ -170,8 +170,8 @@ async function chargerArchetypesEdhrec() {
     const hoteOK = await temoinEdhrec();
     ARCH_BASE.etat = 'erreur';
     ARCH_BASE.erreur = hoteOK
-      ? "la liste des thèmes n'est pas à l'adresse attendue (l'hôte répond pourtant pour les commandants)"
-      : 'EDHREC injoignable depuis ce navigateur (hors ligne, CORS ou accès bloqué)';
+      ? t('edh.themesAdresse')
+      : t('edh.injoignable');
   }
   if (typeof majFenetreFiltres === 'function') majFenetreFiltres();
   if (typeof renderAllSiApplique === 'function') renderAllSiApplique();

@@ -7,19 +7,23 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2242 fonctions**, 392 modules, 2770 Ko de JavaScript.
+**2243 fonctions**, 396 modules, 2802 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
 | [`langue.js`](#jslanguejs) | L'atelier en français ou en anglais | 11 | 108 |
 | [`versions/fr/analyses.js`](#jsversions/fr/analysesjs) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 110 |
-| [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 423 |
+| [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
+| [`versions/fr/atelier2.js`](#jsversions/fr/atelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
+| [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 122 |
 | [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 56 |
-| [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 30 |
+| [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 46 |
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 110 |
-| [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 423 |
+| [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
+| [`versions/en/atelier2.js`](#jsversions/en/atelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
+| [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 122 |
 | [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 56 |
-| [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 30 |
+| [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 46 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 275 |
 | [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 258 |
 | [`synergies.js`](#jssynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
@@ -267,8 +271,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`edhrecThemes.js`](#jsedhrecthemesjs) | L'index des thèmes EDHREC | 10 | 179 |
 | [`sets.js`](#jssetsjs) | Les sets publiés par Scryfall | 8 | 156 |
 | [`gameChangers.js`](#jsgamechangersjs) | La liste des « Game Changers » | 4 | 77 |
-| [`archive.js`](#jsarchivejs) | Lire l'archive Scryfall | 11 | 229 |
-| [`catalogue.js`](#jscataloguejs) | Tenir le catalogue à jour | 10 | 232 |
+| [`archive.js`](#jsarchivejs) | Lire l'archive Scryfall | 11 | 228 |
+| [`catalogue.js`](#jscataloguejs) | Tenir le catalogue à jour | 10 | 229 |
 | [`candidats.js`](#jscandidatsjs) | Des enregistrements de l'archive aux cartes candidates | 14 | 249 |
 | [`inconnues.js`](#jsinconnuesjs) | Les cartes importées sans fiche, complétées par l'archive | 3 | 77 |
 | [`graphe.js`](#jsgraphejs) | Visualisation circulaire interactive des capacités | 4 | 169 |
@@ -277,12 +281,12 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`vivier.js`](#jsvivierjs) | Le vivier des candidates, et son empreinte | 9 | 207 |
 | [`sugOrdre.js`](#jssugordrejs) | L'ordre gelé des propositions | 6 | 80 |
 | [`sugAttente.js`](#jssugattentejs) | Un ajout au deck ne renote pas sans qu'on le demande | 6 | 75 |
-| [`sugCommandants.js`](#jssugcommandantsjs) | Les commandants du deck, en tête de l'onglet EDHREC | 4 | 139 |
+| [`sugCommandants.js`](#jssugcommandantsjs) | Les commandants du deck, en tête de l'onglet EDHREC | 4 | 138 |
 | [`sugListes.js`](#jssuglistesjs) | Le fond commun des trois listes de propositions | 11 | 142 |
-| [`sugGraphe.js`](#jssuggraphejs) | La section du graphe : ce qui se branche sur les nœuds | 1 | 42 |
-| [`sugEdhrec.js`](#jssugedhrecjs) | La section EDHREC : ce que les decks recensés recommandent | 1 | 54 |
-| [`sugCatalogue.js`](#jssugcataloguejs) | La section du catalogue : tout le classement | 1 | 35 |
-| [`suggestions.js`](#jssuggestionsjs) | Les trois sections des propositions | 13 | 252 |
+| [`sugGraphe.js`](#jssuggraphejs) | La section du graphe : ce qui se branche sur les nœuds | 1 | 40 |
+| [`sugEdhrec.js`](#jssugedhrecjs) | La section EDHREC : ce que les decks recensés recommandent | 1 | 52 |
+| [`sugCatalogue.js`](#jssugcataloguejs) | La section du catalogue : tout le classement | 1 | 33 |
+| [`suggestions.js`](#jssuggestionsjs) | Les trois sections des propositions | 13 | 245 |
 | [`decksSection.js`](#jsdeckssectionjs) | Les sections « Mes decks » et « Decks externes » | 5 | 130 |
 | [`wishlistSection.js`](#jswishlistsectionjs) | La section « Liste d'achats » | 5 | 119 |
 | [`acquisitionSection.js`](#jsacquisitionsectionjs) | La section « Acquisition en cours » | 2 | 48 |
@@ -290,7 +294,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenImport.js`](#jsfenimportjs) | Importer une liste de cartes | 4 | 227 |
 | [`fenAjout.js`](#jsfenajoutjs) | Ajouter une carte à la main | 5 | 126 |
 | [`rechercheSection.js`](#jsrecherchesectionjs) | Le champ de recherche d'une section | 11 | 176 |
-| [`annexes.js`](#jsannexesjs) | La réserve et l'étude | 9 | 117 |
+| [`annexes.js`](#jsannexesjs) | La réserve et l'étude | 9 | 115 |
 | [`deck.js`](#jsdeckjs) | Ce qu'il y a dans le deck, et les gestes qui l'y mettent | 9 | 115 |
 | [`legalite.js`](#jslegalitejs) | Ce que le format exige, et l'équilibre des rôles | 13 | 178 |
 | [`deckSection.js`](#jsdecksectionjs) | La section Deck | 6 | 222 |
@@ -327,7 +331,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`theme.js`](#jsthemejs) | Le thème clair et le thème sombre | 4 | 59 |
 | [`dialogue.js`](#jsdialoguejs) | La fenêtre modale, une à la fois | 2 | 42 |
 | [`brouillon.js`](#jsbrouillonjs) | Le brouillon des fenêtres à « Appliquer » | 13 | 153 |
-| [`couleurs.js`](#jscouleursjs) | Le vocabulaire des couleurs | 1 | 77 |
+| [`couleurs.js`](#jscouleursjs) | Le vocabulaire des couleurs | 2 | 72 |
 | [`apercu.js`](#jsapercujs) | L'aperçu volant sous le curseur | 7 | 101 |
 | [`versions.js`](#jsversionsjs) | Les éditions d'une même carte | 14 | 173 |
 | [`tuiles.js`](#jstuilesjs) | Les rendus d'une carte dans une liste | 13 | 259 |
@@ -346,17 +350,17 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenAffichage.js`](#jsfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 186 |
 | [`fenCibles.js`](#jsfenciblesjs) | Fenêtre « Objectifs par rôle » | 5 | 82 |
 | [`fenListes.js`](#jsfenlistesjs) | Les deux listes déroulantes des filtres | 6 | 125 |
-| [`boiteCatalogue.js`](#jsboitecataloguejs) | Boîte de chargement de l'archive Scryfall | 6 | 75 |
+| [`boiteCatalogue.js`](#jsboitecataloguejs) | Boîte de chargement de l'archive Scryfall | 6 | 72 |
 | [`fenExport.js`](#jsfenexportjs) | Fenêtres d'export et d'effacement | 3 | 179 |
 | [`fenComportement.js`](#jsfencomportementjs) | Décrire à la main ce que fait une carte | 6 | 84 |
 | [`fenJournal.js`](#jsfenjournaljs) | Revoir une partie d'un lot | 1 | 38 |
-| [`gestesDecks.js`](#jsgestesdecksjs) | Les gestes des decks | 3 | 160 |
+| [`gestesDecks.js`](#jsgestesdecksjs) | Les gestes des decks | 3 | 159 |
 | [`gestesAcquisition.js`](#jsgestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
 | [`gestesVue.js`](#jsgestesvuejs) | Les gestes qui règlent la vue | 1 | 112 |
 | [`gestesReglages.js`](#jsgestesreglagesjs) | Les fenêtres de réglage et leurs boutons | 1 | 140 |
 | [`gestesDeck.js`](#jsgestesdeckjs) | Les gestes du deck, de ses annexes et de la fiche | 1 | 206 |
-| [`gestesDonnees.js`](#jsgestesdonneesjs) | Les gestes qui touchent aux données | 1 | 152 |
-| [`gestesNuage.js`](#jsgestesnuagejs) | Les gestes de la synchronisation | 2 | 99 |
+| [`gestesDonnees.js`](#jsgestesdonneesjs) | Les gestes qui touchent aux données | 1 | 149 |
+| [`gestesNuage.js`](#jsgestesnuagejs) | Les gestes de la synchronisation | 2 | 97 |
 | [`gestesGraphe.js`](#jsgestesgraphejs) | Les gestes du graphe et des listes | 1 | 108 |
 | [`gestesSimulation.js`](#jsgestessimulationjs) | Les gestes de la section « Simulation » | 2 | 40 |
 | [`gestesAnalyse.js`](#jsgestesanalysejs) | Les gestes de l'onglet Analyse | 1 | 26 |
@@ -434,7 +438,15 @@ Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fo
 
 ## js/versions/fr/atelier.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 423 lignes, 29 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 268 lignes, 19 Ko.*
+
+## js/versions/fr/atelier2.js
+
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 268 lignes, 19 Ko.*
+
+## js/versions/fr/atelier3.js
+
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 122 lignes, 11 Ko.*
 
 ## js/versions/fr/commun.js
 
@@ -442,7 +454,7 @@ Le dictionnaire français : la page fixe, les onglets, les Paramètres. *0 fonct
 
 ## js/versions/fr/fenetres.js
 
-Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 30 lignes, 1.6 Ko.*
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 46 lignes, 2.8 Ko.*
 
 ## js/versions/en/analyses.js
 
@@ -450,7 +462,15 @@ Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonc
 
 ## js/versions/en/atelier.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 423 lignes, 27 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 268 lignes, 17 Ko.*
+
+## js/versions/en/atelier2.js
+
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 268 lignes, 18 Ko.*
+
+## js/versions/en/atelier3.js
+
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 122 lignes, 10 Ko.*
 
 ## js/versions/en/commun.js
 
@@ -458,7 +478,7 @@ Le dictionnaire anglais : la page fixe, les onglets, les Paramètres. *0 fonctio
 
 ## js/versions/en/fenetres.js
 
-Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 30 lignes, 1.5 Ko.*
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 46 lignes, 2.6 Ko.*
 
 ## js/reglesEffets.js
 
@@ -3948,7 +3968,7 @@ Revenir à une version d'hier. *6 fonctions, 186 lignes, 7.1 Ko.*
 
 ## js/edhrec.js
 
-Les statistiques d'EDHREC pour un commandant. *6 fonctions, 242 lignes, 8.6 Ko.*
+Les statistiques d'EDHREC pour un commandant. *6 fonctions, 242 lignes, 8.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3989,7 +4009,7 @@ Deviner la forme des pages de thèmes d'EDHREC. *7 fonctions, 142 lignes, 5.5 Ko
 
 ## js/edhrecThemes.js
 
-L'index des thèmes EDHREC. *10 fonctions, 179 lignes, 7.2 Ko.*
+L'index des thèmes EDHREC. *10 fonctions, 179 lignes, 7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4046,7 +4066,7 @@ La liste des « Game Changers ». *4 fonctions, 77 lignes, 2.9 Ko.*
 
 ## js/archive.js
 
-Lire l'archive Scryfall. *11 fonctions, 229 lignes, 10 Ko.*
+Lire l'archive Scryfall. *11 fonctions, 228 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4069,7 +4089,7 @@ Lire l'archive Scryfall. *11 fonctions, 229 lignes, 10 Ko.*
 
 ## js/catalogue.js
 
-Tenir le catalogue à jour. *10 fonctions, 232 lignes, 11 Ko.*
+Tenir le catalogue à jour. *10 fonctions, 229 lignes, 9.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4211,7 +4231,7 @@ Un ajout au deck ne renote pas sans qu'on le demande. *6 fonctions, 75 lignes, 3
 
 ## js/sugCommandants.js
 
-Les commandants du deck, en tête de l'onglet EDHREC. *4 fonctions, 139 lignes, 8.5 Ko.*
+Les commandants du deck, en tête de l'onglet EDHREC. *4 fonctions, 138 lignes, 7.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4244,7 +4264,7 @@ Le fond commun des trois listes de propositions. *11 fonctions, 142 lignes, 6.8 
 
 ## js/sugGraphe.js
 
-La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 42 lignes, 2.1 Ko.*
+La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 40 lignes, 1.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4252,7 +4272,7 @@ La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 42 lignes
 
 ## js/sugEdhrec.js
 
-La section EDHREC : ce que les decks recensés recommandent. *1 fonctions, 54 lignes, 2.9 Ko.*
+La section EDHREC : ce que les decks recensés recommandent. *1 fonctions, 52 lignes, 2.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4260,7 +4280,7 @@ La section EDHREC : ce que les decks recensés recommandent. *1 fonctions, 54 li
 
 ## js/sugCatalogue.js
 
-La section du catalogue : tout le classement. *1 fonctions, 35 lignes, 2.2 Ko.*
+La section du catalogue : tout le classement. *1 fonctions, 33 lignes, 1.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4268,7 +4288,7 @@ La section du catalogue : tout le classement. *1 fonctions, 35 lignes, 2.2 Ko.*
 
 ## js/suggestions.js
 
-Les trois sections des propositions. *13 fonctions, 252 lignes, 13 Ko.*
+Les trois sections des propositions. *13 fonctions, 245 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4401,7 +4421,7 @@ Le champ de recherche d'une section. *11 fonctions, 176 lignes, 8.2 Ko.*
 
 ## js/annexes.js
 
-La réserve et l'étude. *9 fonctions, 117 lignes, 5 Ko.*
+La réserve et l'étude. *9 fonctions, 115 lignes, 4.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4417,7 +4437,7 @@ La réserve et l'étude. *9 fonctions, 117 lignes, 5 Ko.*
 
 ## js/deck.js
 
-Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 115 lignes, 4.8 Ko.*
+Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 115 lignes, 4.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5036,16 +5056,17 @@ Le brouillon des fenêtres à « Appliquer ». *13 fonctions, 153 lignes, 6.9 Ko
 
 ## js/couleurs.js
 
-Le vocabulaire des couleurs. *1 fonctions, 77 lignes, 2.2 Ko.*
+Le vocabulaire des couleurs. *2 fonctions, 72 lignes, 2.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `nomCombinaisonCouleurs(sel)` | — |
+| `pairesTraduites(cles, prefixe)` | Des paires [clé, libellé] dont le libellé se lit dans la langue de l'affichage (js/langue.js) à chaque lecture. |
 
 | Donnée | Rôle |
 |---|---|
 | `MTG_COMBINAISONS` | — |
-| `COLS` | Couleurs proposées par l'en-tête et par la fenêtre des filtres. |
+| `COLS` | — |
 | `MODES_COULEUR` | — |
 
 ## js/apercu.js
@@ -5360,7 +5381,7 @@ Les deux listes déroulantes des filtres. *6 fonctions, 125 lignes, 6.8 Ko.*
 
 ## js/boiteCatalogue.js
 
-Boîte de chargement de l'archive Scryfall. *6 fonctions, 75 lignes, 3.6 Ko.*
+Boîte de chargement de l'archive Scryfall. *6 fonctions, 72 lignes, 3.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5413,7 +5434,7 @@ Revoir une partie d'un lot. *1 fonctions, 38 lignes, 2.2 Ko.*
 
 ## js/gestesDecks.js
 
-Les gestes des decks. *3 fonctions, 160 lignes, 6 Ko.*
+Les gestes des decks. *3 fonctions, 159 lignes, 5.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5423,7 +5444,7 @@ Les gestes des decks. *3 fonctions, 160 lignes, 6 Ko.*
 
 ## js/gestesAcquisition.js
 
-Les gestes de l'acquisition en cours. *2 fonctions, 59 lignes, 2.3 Ko.*
+Les gestes de l'acquisition en cours. *2 fonctions, 59 lignes, 2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5432,7 +5453,7 @@ Les gestes de l'acquisition en cours. *2 fonctions, 59 lignes, 2.3 Ko.*
 
 ## js/gestesVue.js
 
-Les gestes qui règlent la vue. *1 fonctions, 112 lignes, 4.3 Ko.*
+Les gestes qui règlent la vue. *1 fonctions, 112 lignes, 4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5440,7 +5461,7 @@ Les gestes qui règlent la vue. *1 fonctions, 112 lignes, 4.3 Ko.*
 
 ## js/gestesReglages.js
 
-Les fenêtres de réglage et leurs boutons. *1 fonctions, 140 lignes, 4.6 Ko.*
+Les fenêtres de réglage et leurs boutons. *1 fonctions, 140 lignes, 4.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5456,7 +5477,7 @@ Les gestes du deck, de ses annexes et de la fiche. *1 fonctions, 206 lignes, 7.7
 
 ## js/gestesDonnees.js
 
-Les gestes qui touchent aux données. *1 fonctions, 152 lignes, 5 Ko.*
+Les gestes qui touchent aux données. *1 fonctions, 149 lignes, 4.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5464,7 +5485,7 @@ Les gestes qui touchent aux données. *1 fonctions, 152 lignes, 5 Ko.*
 
 ## js/gestesNuage.js
 
-Les gestes de la synchronisation. *2 fonctions, 99 lignes, 3.7 Ko.*
+Les gestes de la synchronisation. *2 fonctions, 97 lignes, 3.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|

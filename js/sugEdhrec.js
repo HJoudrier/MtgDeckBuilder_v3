@@ -13,25 +13,23 @@ function blocEdhrec(sel) {
   const f = fmt();
   const attente = bandeauAttente();
   if (!f.commander)
-    return `<div class="empty">Ce format n'a pas de commandant : EDHREC ne recense que les decks Commander.
-      Les suggestions de l'atelier restent dans <button type="button" class="btn sm" data-onglet="catalogue">l'onglet Catalogue</button>.</div>`;
+    return `<div class="empty">${t('edh.sansCommandant')} <button type="button" class="btn sm" data-onglet="catalogue">${t('edh.ongletCatalogue')}</button>.</div>`;
 
   const edhrecPicks = sel.edhrecPicks;
   if (!edhrecPicks.length) {
     if (S.edhrec && S.edhrec.status === 'ok' && (S.commander || commandantsSecondaires().length))
-      return `<div class="empty">Aucune carte recommandée par EDHREC ne correspond à votre budget actuel
-        (${S.budget.total > 0 ? `${eur(S.budget.perCard)} max / carte` : 'collection uniquement'}) ou à vos filtres.</div>`;
+      return `<div class="empty">${t('edh.aucune', {budget: S.budget.total > 0 ? t('edh.maxCarte', {prix: eur(S.budget.perCard)}) : t('edh.collectionSeule')})}</div>`;
     return '';
   }
 
   const total = edhrecPicks.length;
   const cmdNom = (S.edhrec && S.edhrec.data && S.edhrec.data.commandant) || S.commander || '';
   const secList = (S.edhrec.secondaires || []).map(s => s.commandant);
-  const budInfo = S.budget.total > 0 ? `budget max ${eur(S.budget.perCard)} / carte` : 'collection uniquement';
+  const budInfo = S.budget.total > 0 ? t('edh.budgetMax', {prix: eur(S.budget.perCard)}) : t('edh.collectionSeule');
 
   const titreEDH = cmdNom
-    ? `Recommandées pour ${esc(cmdNom)}${secList.length ? ` & ${secList.length} cmd 2nd` : ''}`
-    : `Recommandées par les commandants secondaires (${secList.map(esc).join(', ')})`;
+    ? esc(t('edh.pour', {nom: cmdNom})) + (secList.length ? ' ' + t('edh.etSecondaires', {n: secList.length}) : '')
+    : esc(t('edh.parSecondaires', {liste: secList.join(', ')}));
 
   /* Comme au catalogue, le tri « score » ne retrie rien : la liste arrive
      dans l'ordre des scores, ou dans l'ordre gelé qu'un ajout a retenu. Tout
@@ -44,10 +42,10 @@ function blocEdhrec(sel) {
   visuelsGroupes('edhrec', groupes, mode);
 
   return `<div class="row" style="margin-bottom:10px">
-      <span class="small muted">${total} recommandation(s)${noteMultiple(mode)} · ${budInfo}</span>
+      <span class="small muted">${t('sug.nRecommandations', {n: total})}${noteMultiple(mode)} · ${budInfo}</span>
     </div>
     ${attente}
     ${plat ? '' : `<div class="small muted" style="margin-bottom:8px">${titreEDH}</div>`}
     ${listesSug('edhrec', groupes, mode, titreEDH, 'var(--edh-d)')}
-    ${renvoiCatalogue('Ces cartes portent l\'étiquette <b>edhrec</b> partout où elles paraissent.')}`;
+    ${renvoiCatalogue(t('edh.etiquette'))}`;
 }

@@ -13,9 +13,9 @@ function gestesNuage(act, b) {
     save();
     const champ = document.getElementById('nuageCle');
     const cle = (NUAGE_DBX_CLE || (champ && champ.value.trim()) || NUAGE.appKey || '').trim();
-    if (!cle) { toast("Renseignez d'abord la clé de l'application Dropbox."); return true; }
+    if (!cle) { toast(t('gnuage.cleDabord')); return true; }
     if (location.protocol === 'file:') {
-      toast("Impossible depuis un fichier local : Dropbox ne peut pas revenir sur une adresse file://.");
+      toast(t('gnuage.fichierLocal'));
       return true;
     }
     dbxConnexion(cle).catch(err => {
@@ -46,13 +46,11 @@ function gestesNuage(act, b) {
   if (act === 'nuageVersionsParametres') { openParametresModal(); return true; }
 
   if (act === 'nuageDeconnecter') {
-    openDialog('Déconnecter la synchronisation',
-      `<p class="small">Cet appareil cessera de suivre le dossier Dropbox. <b>Rien n'est effacé</b> :
-        ni la collection d'ici, ni le fichier de là-bas — l'autre appareil continue comme avant.</p>
-       <p class="small muted">Vous pourrez reconnecter à tout moment ; la fusion repartira alors
-        d'une comparaison à deux côtés, et signalera les écarts au lieu de les trancher seule.</p>`,
-      `<button type="button" class="btn" data-act="closeDialog">Annuler</button>
-       <button type="button" class="btn danger" data-act="nuageDeconnecterOk">Déconnecter</button>`);
+    openDialog(t('gnuage.deconnecterTitre'),
+      `<p class="small">${t('gnuage.deconnecterAide')}</p>
+       <p class="small muted">${t('gnuage.reconnecter')}</p>`,
+      `<button type="button" class="btn" data-act="closeDialog">${t('commun.annuler')}</button>
+       <button type="button" class="btn danger" data-act="nuageDeconnecterOk">${t('gnuage.deconnecter')}</button>`);
     return true;
   }
 

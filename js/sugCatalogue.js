@@ -19,16 +19,14 @@ function listeSuggestions(sel) {
 
   return `
     <div class="row" style="margin-bottom:10px">
-      <span class="small muted">${sug.length} piste(s)${noteMultiple(mode)}</span>
+      <span class="small muted">${t('sug.nPistes', {n: sug.length})}${noteMultiple(mode)}</span>
     </div>
     ${bandeauAttente()}
     ${bandeauReclassement()}
-    ${sug.length ? listesSug('suggestions', groupes, mode, 'Toutes les pistes')
-      : '<div class="empty">Aucune suggestion. Ajoutez des cartes à la collection, élargissez les couleurs ou augmentez le budget.</div>'}
-    <div class="small muted">Le score combine les branchements avec le deck (un effet produit ici déclenche une capacité là-bas), les rôles manquants, la courbe de mana et la densité de capacités. Les cartes hors collection sont pénalisées et limitées par le budget.
-      <br>Les pistes tirées des nœuds isolés du graphe sont réunies dans <button type="button" class="btn sm" data-onglet="graphe">l'onglet Graphe</button>,
-      celles que recommandent les decks recensés dans <button type="button" class="btn sm" data-onglet="edhrec">l'onglet EDHREC</button> : toutes figurent aussi ici.
-      <br>Le budget, le prix maximum par carte et les préférences d'achat (état, langue, vendeur, pays) se règlent
-      dans la fenêtre « Achats sur Cardmarket », qu'ouvre la pastille « Budget » de l'en-tête, et n'y prennent
-      effet qu'au bouton « Appliquer ».</div>`;
+    ${sug.length ? listesSug('suggestions', groupes, mode, t('sug.toutes'))
+      : `<div class="empty">${t('sug.aucune')}</div>`}
+    <div class="small muted">${t('sug.scoreAide')}
+      <br>${t('sug.renvoiA')} <button type="button" class="btn sm" data-onglet="graphe">${t('sug.ongletGraphe')}</button>,
+      ${t('sug.renvoiB')} <button type="button" class="btn sm" data-onglet="edhrec">${t('sug.ongletEdhrec')}</button> ${t('sug.renvoiC')}
+      <br>${t('sug.budgetAide')}</div>`;
 }

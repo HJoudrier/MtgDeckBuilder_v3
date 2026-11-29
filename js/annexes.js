@@ -48,7 +48,7 @@ function deplacerCarte(nom, cible) {
     const f = fmt();
     const max = /^Basic Land/i.test(c.type) ? n : Math.max(0, f.maxCopies - (S.deck.get(nom) || 0));
     n = Math.min(n, max);
-    if (n <= 0) { toast(`${nom} : limite de ${f.maxCopies} copie(s) atteinte dans le deck.`); return 0; }
+    if (n <= 0) { toast(t('annexes.limite', {nom, n: f.maxCopies})); return 0; }
     S.deck.set(nom, (S.deck.get(nom) || 0) + n);
   } else {
     annexeListe(cible).set(nom, (annexeListe(cible).get(nom) || 0) + n);
@@ -86,24 +86,22 @@ function versAnnexe(nom, cle, qty) {
   const reste = demande - (deplaces || 0);
   if (reste > 0) l.set(nom, (l.get(nom) || 0) + reste);
 
-  recalculerAvecProgression(`${nom} placée dans ${a.article} : les suggestions tiennent compte du nouveau deck.`);
+  recalculerAvecProgression(t('annexes.placee', {nom, lieu: a.article}));
   const total = l.get(nom) || 0;
-  toast(source === 'deck' ? `${nom} quitte le deck pour ${a.article} (×${total}).`
-    : source && source !== cle ? `${nom} déplacée vers ${a.article} (×${total}).`
-    : `${nom} dans ${a.article} : ×${total}.`);
+  toast(t(source === 'deck' ? 'annexes.quitteDeck' : source && source !== cle ? 'annexes.deplacee' : 'annexes.dans', {nom, lieu: a.article, n: total}));
 }
 
 /* Un exemplaire retiré d'une liste annexe ; le dernier retire la carte. */
 function retirerAnnexe(nom, cle) {
   const l = annexeListe(cle), cur = l.get(nom) || 0;
   if (cur <= 1) l.delete(nom); else l.set(nom, cur - 1);
-  recalculerAvecProgression(`${nom} retirée de ${ANNEXES[cle].article} : les suggestions sont reprises.`);
+  recalculerAvecProgression(t('annexes.retiree', {nom, lieu: ANNEXES[cle].article}));
 }
 
 function viderAnnexe(cle) {
   annexeListe(cle).clear();
-  recalculerAvecProgression(`${ANNEXES[cle].titre} : liste vidée, les suggestions sont reprises.`);
-  toast(`${ANNEXES[cle].titre} : liste vidée.`);
+  recalculerAvecProgression(t('annexes.videeReprise', {titre: ANNEXES[cle].titre}));
+  toast(t('annexes.videe', {titre: ANNEXES[cle].titre}));
 }
 
 /* Le tag que portent, partout ailleurs, les cartes garées dans une annexe :

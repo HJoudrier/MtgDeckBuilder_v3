@@ -42,15 +42,15 @@ const MTG_COMBINAISONS = {
   'WBRG': 'Sans-Bleu (Dune-Brood)',
   'UBRG': 'Sans-Blanc (Glint-Eye)',
   // 5 couleurs
-  'WUBRG': '5 Couleurs (WUBRG)'
+  get 'WUBRG'() { return t('couleurs.cinq'); }
 };
 
 function nomCombinaisonCouleurs(sel) {
-  if (!sel || sel.size === 0) return 'Aucune';
+  if (!sel || sel.size === 0) return t('couleurs.aucune');
   const hasC = sel.has('C');
   const wubrg = ['W', 'U', 'B', 'R', 'G'].filter(c => sel.has(c)).join('');
-  if (!wubrg && hasC) return 'Incolore';
-  if (!wubrg && !hasC) return 'Aucune';
+  if (!wubrg && hasC) return t('couleurs.C');
+  if (!wubrg && !hasC) return t('couleurs.aucune');
   /* Le nom de la guilde, seul. L'incolore coché en plus des couleurs allongeait
      ce nom d'un « (+ Incolore) » qui le noyait, et le pion `C` de la barre de
      mana le dit déjà : allumé, il est retenu ; éteint, il est écarté. Coché
@@ -59,18 +59,13 @@ function nomCombinaisonCouleurs(sel) {
 }
 
 /* Couleurs proposées par l'en-tête et par la fenêtre des filtres. */
-const COLS = [
-  ['W', 'Blanc ({W})'],
-  ['U', 'Bleu ({U})'],
-  ['B', 'Noir ({B})'],
-  ['R', 'Rouge ({R})'],
-  ['G', 'Vert ({G})'],
-  ['C', 'Incolore ({C})']
-];
-
-const MODES_COULEUR = [
-  ['identity', 'Identité couleur (EDH)'],
-  ['atleast', 'Au moins une'],
-  ['exact', 'Exactement']
-];
+/* Des paires [clé, libellé] dont le libellé se lit dans la langue de
+   l'affichage (js/langue.js) à chaque lecture. */
+const pairesTraduites = (cles, prefixe) => cles.map(k => {
+  const p = [k];
+  Object.defineProperty(p, 1, {get: () => t(prefixe + k), enumerable: true});
+  return p;
+});
+const COLS = pairesTraduites(['W', 'U', 'B', 'R', 'G', 'C'], 'couleurs.bouton.');
+const MODES_COULEUR = pairesTraduites(['identity', 'atleast', 'exact'], 'couleurs.mode.');
 

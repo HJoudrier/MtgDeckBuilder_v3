@@ -52,20 +52,20 @@ function addToDeck(name) {
     const n = deplacerCarte(name, 'deck');
     if (!n) return;
     if (f.commander && !S.commander && peutCommander(c)) S.commander = name;
-    deckChange(`${name} ajoutée au deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
-    toast(`${name} ×${n} quitte ${ANNEXES[annexe].article} pour le deck.`);
+    deckChange(t('deck.ajoutee', {nom: name}));
+    toast(t('deck.quitteAnnexe', {nom: name, n, lieu: ANNEXES[annexe].article}));
     return;
   }
   const cur = S.deck.get(name) || 0;
-  if (!/^Basic Land/i.test(c.type) && cur >= f.maxCopies) { toast(`${name} : limite de ${f.maxCopies} copie(s) atteinte.`); return; }
+  if (!/^Basic Land/i.test(c.type) && cur >= f.maxCopies) { toast(t('deck.limite', {nom: name, n: f.maxCopies})); return; }
   const aPayer = availableFor(c) <= 0;
   S.deck.set(name, cur + 1);
   if (aPayer) {
     const prix = cmEstimate(c);
-    toast(`${name} n'est pas dans votre collection : ajoutée au deck et comptée à l'achat${prix?` (≈ ${eur(prix)})`:''}.`);
+    toast(t(prix ? 'deck.horsCollectionPrix' : 'deck.horsCollection', {nom: name, prix: prix ? eur(prix) : ''}));
   }
   if (f.commander && !S.commander && peutCommander(c)) S.commander = name;
-  deckChange(`${name} ajoutée au deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
+  deckChange(t('deck.ajoutee', {nom: name}));
 }
 
 function deckAdd(card, qty, opts) {
@@ -96,7 +96,7 @@ function removeFromDeck(name) {
     S.deck.delete(name);
     if (S.commander === name) S.commander = null;
   } else S.deck.set(name, cur - 1);
-  deckChange(`${name} retirée du deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
+  deckChange(t('deck.retiree', {nom: name}));
 }
 
 function buyCard(name) {
@@ -106,9 +106,9 @@ function buyCard(name) {
   }
   const c = find(name);
   const o = bestOffer(c);
-  if (!o) { toast("Aucune offre ne passe vos filtres d'état, de langue ou de prix maximum."); return; }
+  if (!o) { toast(t('deck.aucuneOffre')); return; }
   if (spent() + o.price > S.budget.total) { toast('Budget dépassé. Augmentez-le, ou retirez une carte à acheter du deck.'); return; }
   deckAdd(c, 1, {force:true});
-  deckChange(`${name} ajoutée au deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
-  toast(`${name} ajoutée au deck, comptée à l'achat : ${eur(o.price)} estimés (${o.condition} ou mieux, ${o.lang}).`);
+  deckChange(t('deck.ajoutee', {nom: name}));
+  toast(t('deck.ajouteeAchat', {nom: name, prix: eur(o.price), etat: o.condition, langue: o.lang}));
 }
