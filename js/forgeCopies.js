@@ -35,7 +35,7 @@ function* aCopier(P, t, env) {
   if (env.op.slot != null || t.Defined) return objetsForge(P, t, env, 'Targeted');
   if (!t.Choices) return [];
   const ids = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices, env.src, env.ctrl, env)).map(o => o.id);
-  return (yield* choisitCartes(P, env.ctrl, ids, 1, 'Copier', 'cartes', 1)).map(id => obj(P, id));
+  return (yield* choisitCartes(P, env.ctrl, ids, 1, msg('qv.copier'), 'cartes', 1)).map(id => obj(P, id));
 }
 
 forgeEffet('CopyPermanent', ['NumCopies', 'AddTypes', 'AddKeywords', 'PumpKeywords', 'SetPower', 'SetToughness', 'SetColor', 'SetCreatureTypes', 'AtEOT', 'AtEOTTrig', 'Choices',

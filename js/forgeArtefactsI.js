@@ -81,7 +81,7 @@ FORGE_API.GainControl.gen = (g => function* (P, t, env) {
   if (!/RememberedPlayerCtrl/.test(t.Choices || '')) return yield* g(P, t, env);
   const ids = objetsZone(P, 'champ').filter(o => env.ctx.memoJ.includes(o.ctrl) && forgeValideObjet(P, o, t.Choices.replace(/\.?RememberedPlayerCtrl/, '') || 'Card', env.src, env.ctrl, env)).map(o => o.id);
   if (!ids.length) return;
-  const [id] = yield* choisitCartes(P, env.ctrl, ids, 1, t.ChoiceTitle || 'Choisir', 'cartes', 1);
+  const [id] = yield* choisitCartes(P, env.ctrl, ids, 1, t.ChoiceTitle || msg('qv.choisir'), 'cartes', 1);
   if (id == null) return;
   yield* g(P, {...t, Choices: undefined, _ids: [id]}, env);
   if (t.RememberControlled === 'True') retiensForge(env.ctx, id);

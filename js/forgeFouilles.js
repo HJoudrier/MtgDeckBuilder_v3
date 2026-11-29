@@ -29,7 +29,7 @@ fouilleForge = (g => function* (P, t, env, j) {
 })(fouilleForge);
 
 choisitCartes = (g => function* (P, j, ids, n, texte, q, min) {
-  if (texte === 'Chercher') emet(P, {t: 'cherche', joueur: j, siennes: true});
+  if (cleDe(texte) === 'qv.chercher') emet(P, {t: 'cherche', joueur: j, siennes: true});
   return yield* g(P, j, ids, n, texte, q, min);
 })(choisitCartes);
 

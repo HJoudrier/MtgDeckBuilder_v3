@@ -96,7 +96,7 @@ forgeEffet('Vote', ['Defined', 'Choices', 'VoteTiedAbility', 'StoreVoteNum', 'Se
   const voix = ch.choix.map(() => 0);
   for (const j of votants) {
     const notes = ch.choix.map(c => (j === env.ctrl ? 1 : -1) * scoreEffet(P, env.ctrl, c.effet, env.src));
-    voix[yield* choisitUn(P, j, ch.choix.map(c => c.texte), 'Voter', notes.indexOf(Math.max(...notes)), env.src && env.src.id)]++;
+    voix[yield* choisitUn(P, j, ch.choix.map(c => c.texte), msg('q.voter'), notes.indexOf(Math.max(...notes)), env.src && env.src.id)]++;
   }
   jn(P, 'jn.vote', {liste: ch.choix.map((c, i) => `${c.texte} ${voix[i]}`).join(', ')});
   if (t.StoreVoteNum === 'True') {

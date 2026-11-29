@@ -118,7 +118,7 @@ forgeEffet('ChooseCard', ['Choices', 'ChoiceZone', 'Amount', 'Mandatory', 'Remem
   const n = forgeNombre(P, t.Amount || 1, env);
   /* `MinAmount$ 0` : « jusqu'à N » — on peut en choisir moins. */
   const min = t.MinAmount != null ? Math.min(n, forgeNombre(P, t.MinAmount, env)) : n;
-  const pris = yield* choisitCartes(P, j, ids, n, 'Choisir', 'cartes', min);
+  const pris = yield* choisitCartes(P, j, ids, n, msg('qv.choisir'), 'cartes', min);
   choixDe(P, env.src).cartes = pris;
   if (t.RememberChosen === 'True') pris.forEach(id => retiensForge(env.ctx, id));
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
@@ -141,7 +141,7 @@ forgeEffet('GenericChoice', ['Choices', 'ShowChoice', 'TempRemember'], function*
   };
   const notes = modes.map(m => payable(m) ? scoreEffet(P, env.ctrl, m.effet, env.src) : -Infinity);
   const pref = j === env.ctrl ? notes.indexOf(Math.max(...notes)) : notes.indexOf(Math.min(...notes));
-  const i = yield* choisitUn(P, j, modes.map(m => m.texte), 'Choisir', pref, env.ctx.source);
+  const i = yield* choisitUn(P, j, modes.map(m => m.texte), msg('qv.choisir'), pref, env.ctx.source);
   yield* executeOps(P, modes[i].effet.ops, env.ctx);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; }, {
   prepare(t, op) {

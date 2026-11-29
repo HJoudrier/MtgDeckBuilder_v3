@@ -28,7 +28,7 @@ function* fouilleForge(P, t, env, j) {
   const libre = t.AnyNumber === 'True' || t.Optional === 'True';
   /* « An opponent chooses one of them » (`Choser$ Player.Opponent`, Karn, Scion of Urza). */
   const chooser = t.Choser ? joueurDe(forgeDefinis(P, t.Choser, env)[0]) : null;
-  const pris = yield* choisitCartes(P, chooser != null ? chooser : env.ctrl, ok, k, 'Prendre', 'cartes', libre ? 0 : k);
+  const pris = yield* choisitCartes(P, chooser != null ? chooser : env.ctrl, ok, k, msg('qv.prendre'), 'cartes', libre ? 0 : k);
   const d1 = zoneForge(t.DestinationZone) || 'main', d2 = zoneForge(t.DestinationZone2) || 'bibliotheque';
   for (const id of pris) {
     const nid = yield* deplaceForge(P, obj(P, id), d1, env, {dessous: t.LibraryPosition === '-1', marqueurs: t.WithCounters ? {[genreMarqueur(t.WithCounters)]: 1} : null});

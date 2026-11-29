@@ -19,7 +19,7 @@ function* choisitChacun(P, qui, ids, filtres, env) {
   const pris = [];
   for (const f of filtres) {
     const l = ids.filter(id => !pris.includes(id) && forgeValideObjet(P, obj(P, id), f, env.src, env.ctrl, env));
-    pris.push(...yield* choisitCartes(P, qui, l, 1, 'Chercher', 'cartes', 0));
+    pris.push(...yield* choisitCartes(P, qui, l, 1, msg('qv.chercher'), 'cartes', 0));
   }
   return pris;
 }

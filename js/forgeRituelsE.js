@@ -82,7 +82,7 @@ capaciteForge = (g => function (def, face, t, jetons) {
 forgeSait('kw', 'Demonstrate');
 motCleForge = (g => function (def, k, face, jetons) {
   if (k !== 'Demonstrate') return g(def, k, face, jetons);
-  def.capacites.push({genre: 'declenchee', ecoutes: [{evt: 'lanceSoi'}], texte: 'Demonstrate', effet: {ops: [{op: 'demontre', hostile: false}], cibles: [], modes: null}});
+  def.capacites.push({genre: 'declenchee', ecoutes: [{evt: 'lanceSoi'}], texte: msg('cap.demonstration'), effet: {ops: [{op: 'demontre', hostile: false}], cibles: [], modes: null}});
   return true;
 })(motCleForge);
 /* On peut copier le sort ; si on le fait, un adversaire au choix en copie un aussi, qu'il contrôle. */

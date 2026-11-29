@@ -167,7 +167,7 @@ Object.assign(VERSION_FR, {
   'qv.garderMain': "La garder en main",
   'q.miracle': "Miracle",
   'qv.convoquer': "Convoquer",
-  'qv.explorer': "Explorer",
+  'qv.explorer': "Exiler (delve)",
   'cap.evocation': "Évoqué : sacrifié",
   'cap.echo': "Écho",
   'q.echo': "Payer l'écho de {carte} ?",

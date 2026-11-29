@@ -208,7 +208,7 @@ FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
     for (const grp of groupes) {
       const ids = grp.map(o => o.id).filter(id => !deja.has(id));
       if (!ids.length) continue;
-      const pris = yield* choisitCartes(P, t.ControlledByPlayer === 'Remembered' ? env.ctrl : j, ids, 1, 'Choisir', 'cartes', t.Mandatory === 'True' ? 1 : 0);
+      const pris = yield* choisitCartes(P, t.ControlledByPlayer === 'Remembered' ? env.ctrl : j, ids, 1, msg('qv.choisir'), 'cartes', t.Mandatory === 'True' ? 1 : 0);
       pris.forEach(id => { deja.add(id); cumul.push(id); });
     }
   }

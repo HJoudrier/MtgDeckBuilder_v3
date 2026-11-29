@@ -217,7 +217,7 @@ forgeEffet('Incubate', ['Amount', 'Times'], function* (P, t, env) {
   for (let k = 0; k < fois; k++) {
     const def = {nom: 'Incubator', cout: coutManaVide(), mv: 0, types: ['artifact'], sousTypes: ['incubator'], supers: [], couleurs: [], force: null,
       endurance: null, mots: 0, params: {}, sort: null, statiques: [], jeton: true, typeLigne: 'Token Artifact — Incubator', couverture: {etat: 'complete'},
-      capacites: [{genre: 'activee', cout: {mana: coutMana('{2}')}, texte: 'Transform — {2}', effet: {ops: [{op: 'incube', hostile: false}], cibles: [], modes: null}}]};
+      capacites: [{genre: 'activee', cout: {mana: coutMana('{2}')}, texte: msg('cap.transformer', {cout: '{2}'}), effet: {ops: [{op: 'incube', hostile: false}], cibles: [], modes: null}}]};
     const o = creeObjet(P, nouvelleCarte(P, def, env.ctrl, false, true), env.ctrl, 'champ');
     P.champ.push(o.id); P.ver++;
     emet(P, {t: 'entre', id: o.id, ctrl: env.ctrl, jeton: true});
@@ -238,7 +238,7 @@ forgeEffet('Manifest', ['Amount', 'RememberManifested'], function* (P, t, env) {
 forgeEffet('ManifestDread', ['RememberManifested'], function* (P, t, env) {
   const B = P.joueurs[env.ctrl].bibliotheque, deux = B.slice(-2).reverse();
   if (!deux.length) return;
-  const pris = yield* choisitCartes(P, env.ctrl, deux, 1, 'Manifester', 'cartes', 1);
+  const pris = yield* choisitCartes(P, env.ctrl, deux, 1, msg('qv.manifester'), 'cartes', 1);
   const n = yield* manifeste(P, env.ctrl, pris[0] != null ? pris[0] : deux[0]);
   deux.filter(id => id !== pris[0] && obj(P, id) && obj(P, id).zone === 'bibliotheque').forEach(id => deplace(P, id, 'cimetiere'));
   if (n != null && t.RememberManifested === 'True') retiensForge(env.ctx, n);

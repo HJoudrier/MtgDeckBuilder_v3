@@ -63,7 +63,7 @@ forgeEffet('DigMultiple', ['DigNum', 'ChangeValid', 'Optional', 'DestinationZone
       const valides = sortHorsPile(v);
       const ok = dessus.filter(id => !pris.includes(id) && valides.some(w => forgeValideObjet(P, obj(P, id), w, env.src, env.ctrl, env)));
       if (!ok.length) continue;
-      pris.push(...(yield* choisitCartes(P, j, ok, 1, 'Prendre', 'cartes', t.Optional === 'True' ? 0 : 1)));
+      pris.push(...(yield* choisitCartes(P, j, ok, 1, msg('qv.prendre'), 'cartes', t.Optional === 'True' ? 0 : 1)));
     }
     for (const id of pris) yield* deplaceForge(P, obj(P, id), 'main', env, {});
     const reste = dessus.filter(id => !pris.includes(id));

@@ -102,7 +102,7 @@ forgeEffet('Apparier', ['Avec'], function* (P, t, env) {
   if (!s || s.lki || s.zone !== 'champ' || paireDe(P, s)) return;
   const libre = o => !!o && o.id !== s.id && o.zone === 'champ' && estCreature(o) && o.ctrl === s.ctrl && !paireDe(P, o);
   const ids = (t.Avec === 'Triggered' ? [objetEvt(P, env.ctx)] : champDe(P, s.ctrl)).filter(libre).map(o => o.id);
-  const pris = yield* choisitCartes(P, s.ctrl, ids, 1, 'Apparier', 'cartes', 0);
+  const pris = yield* choisitCartes(P, s.ctrl, ids, 1, msg('qv.apparier'), 'cartes', 0);
   if (!pris.length) return;
   const o = obj(P, pris[0]);
   s.paire = o.id; o.paire = s.id; P.ver++;

@@ -139,7 +139,7 @@ FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
       pris = pris.filter(id => (total += force(id)) <= limite);
     } else {
       const n = forgeNombre(P, t.Amount || 1, env), libre = t.Optional === 'True' || t.Mandatory !== 'True' && /Optional/.test(t.Optional || '');
-      pris = yield* choisitCartes(P, j, ids, n, t.ChoiceTitle || 'Choisir', 'cartes', libre ? 0 : n);
+      pris = yield* choisitCartes(P, j, ids, n, t.ChoiceTitle || msg('qv.choisir'), 'cartes', libre ? 0 : n);
     }
     tous.push(...pris);
   }

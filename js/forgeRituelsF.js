@@ -86,7 +86,7 @@ FORGE_API.DigMultiple.gen = (g => function* (P, t, env) {
     if (t.Reveal === 'True') jn(P, 'jn.revele', {jo: P.joueurs[j].nom, cartes: dessus.map(id => obj(P, id).def.nom).join(', ')});
     for (const v of String(t.ChangeValid || 'Card').split(',').map(x => x.trim()).filter(Boolean)) {
       const ok = dessus.filter(id => !pris.includes(id) && forgeValideObjet(P, obj(P, id), v, env.src, env.ctrl, env));
-      if (ok.length) pris.push(...(yield* choisitCartes(P, j, ok, 1, 'Prendre', 'cartes', 0)));
+      if (ok.length) pris.push(...(yield* choisitCartes(P, j, ok, 1, msg('qv.prendre'), 'cartes', 0)));
     }
     if (t.RememberChanged === 'True') pris.forEach(id => retiensForge(env.ctx, id));
     if (t.ImprintRest === 'True') dessus.filter(id => !pris.includes(id)).forEach(id => retiensEmpreinte(empreinteDe(P, env.ctx, env.src), id));

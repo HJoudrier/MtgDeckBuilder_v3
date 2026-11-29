@@ -154,7 +154,7 @@ statiqueForge = (g => function (face, t, jetons) {
   if (rippleTenable(t)) return {s: 'forge', t, face, ripple: +/(\d+)/.exec(t.AddKeyword)[1]};
   return g(face, t, jetons);
 })(statiqueForge);
-const CAP_RIPPLE = n => ({genre: 'declenchee', ecoutes: [], texte: 'Ripple ' + n, effet: {ops: [{op: 'ripple', n, hostile: false}], cibles: [], modes: null}});
+const CAP_RIPPLE = n => ({genre: 'declenchee', ecoutes: [], texte: msg('cap.ondulation', {n}), effet: {ops: [{op: 'ripple', n, hostile: false}], cibles: [], modes: null}});
 noteHistorique = (g => function (P, e) {
   g(P, e);
   if (e.t !== 'lance') return;

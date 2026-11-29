@@ -55,7 +55,7 @@ FORGE_API.Clone.gen = (g => function* (P, t, env) {
   if (!t.CloneTarget) return yield* g(P, t, env);
   const cands = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices || 'Card', env.src, env.ctrl, env)).map(o => o.id);
   if (!cands.length) return;
-  const [id] = yield* choisitCartes(P, env.ctrl, cands, 1, t.ChoiceTitle || 'Choisir', 'cartes', t.ChoiceOptional === 'True' ? 0 : 1);
+  const [id] = yield* choisitCartes(P, env.ctrl, cands, 1, t.ChoiceTitle || msg('qv.choisir'), 'cartes', t.ChoiceOptional === 'True' ? 0 : 1);
   const m = id != null ? obj(P, id) : null;
   if (!m) return;
   const cibles = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, String(t.CloneTarget).replace(/^Valid /, ''), env.src, env.ctrl, env) && (t.ExcludeChosen !== 'True' || o.id !== m.id));

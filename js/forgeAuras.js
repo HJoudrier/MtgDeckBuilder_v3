@@ -90,7 +90,7 @@ forgeSait('filtre', 'EnchantedPlayerCtrl', 'EnchantedPlayerOwn');
 FORGE_API.Attach.gen = (g => function* (P, t, env) {
   if (!t.Choices) return yield* g(P, t, env);
   const cands = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices, env.src, env.ctrl, env)).map(o => o.id);
-  const pris = yield* choisitCartes(P, env.ctrl, cands, 1, 'Attacher', 'cartes', t.Optional === 'True' ? 0 : 1);
+  const pris = yield* choisitCartes(P, env.ctrl, cands, 1, msg('qv.attacher'), 'cartes', t.Optional === 'True' ? 0 : 1);
   if (!pris.length) return;
   const designe = v => (env.op.slot != null && !t.Object ? ciblesForge(P, env, false) : forgeDefinis(P, v, env))[0];
   const s = t.Object ? designe(t.Object) : obj(P, pris[0]), h = t.Object ? obj(P, pris[0]) : designe(t.Defined || 'Self');

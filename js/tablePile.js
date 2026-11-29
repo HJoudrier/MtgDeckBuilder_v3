@@ -140,7 +140,7 @@ function descPileHTML(v, e, k, n) {
     : n > 1 ? `<span class="tpi-geste">${t('pile.glissez')}</span>` : '';
   return `<div class="tpi-quand"><span>${quand}</span>${n > 1 ? `<span class="tpi-rang">${k + 1}/${n}</span>` : ''}</div>
     <div class="tpi-nom">${esc(it.nom)}</div>
-    <div class="tpi-meta"><span class="pill">${esc(it.genreLibelle)}</span> ${qui}${it.kicked ? ' · kicker' : ''}${it.x ? ' · X = ' + it.x : ''}</div>
+    <div class="tpi-meta"><span class="pill">${esc(it.genreLibelle)}</span> ${qui}${it.kicked ? ' · ' + t('variante.kicker') : ''}${it.x ? ' · X = ' + it.x : ''}</div>
     ${it.texte ? `<div class="tpi-texte">${esc(t(it.texte))}</div>` : ''}
     ${it.permanent ? `<div class="tpi-note">${t('pile.entre')}</div>` : ''}
     ${it.cibles && it.cibles.length ? `<div class="tpi-cible">→ ${esc(it.cibles.join(', '))}</div>` : ''}${geste}`;

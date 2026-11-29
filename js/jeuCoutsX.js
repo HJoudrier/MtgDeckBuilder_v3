@@ -71,7 +71,7 @@ function* paieAutreX(P, j, o, c) {
   if (c.ajoute) poseMarqueurs(P, o, c.ajoute.genre, c.ajoute.n, o);
   if (c.exileChamp) {
     const ids = champDe(P, j).filter(x => correspond(P, x, c.exileChamp.desc, o, j)).map(x => x.id);
-    (yield* choisitCartes(P, j, ids, c.exileChamp.n, 'Exiler', 'sacrifice')).forEach(id => deplace(P, id, 'exil'));
+    (yield* choisitCartes(P, j, ids, c.exileChamp.n, msg('qv.exiler'), 'sacrifice')).forEach(id => deplace(P, id, 'exil'));
   }
   if (c.mainVersBib) {
     const ids = J.main.filter(id => id !== o.id && correspond(P, obj(P, id), c.mainVersBib.desc, o, j));

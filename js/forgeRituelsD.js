@@ -41,7 +41,7 @@ FORGE_API.Vote.gen = (g => function* (P, t, env) {
   const ch = env.op.votes.choix, voteurs = [];
   for (const j of votants) {
     const notes = ch.map(c => (j === env.ctrl ? 1 : -1) * scoreEffet(P, env.ctrl, c.effet, env.src));
-    voteurs.push({j, i: yield* choisitUn(P, j, ch.map(c => c.texte), 'Voter', notes.indexOf(Math.max(...notes)), src)});
+    voteurs.push({j, i: yield* choisitUn(P, j, ch.map(c => c.texte), msg('q.voter'), notes.indexOf(Math.max(...notes)), src)});
   }
   jn(P, 'jn.vote', {liste: ch.map((c, i) => `${c.texte} ${voteurs.filter(v => v.i === i).length}`).join(', ')});
   const avant = env.ctx.memoJ;

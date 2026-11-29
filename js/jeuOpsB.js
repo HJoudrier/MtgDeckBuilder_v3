@@ -57,7 +57,7 @@ OPS.cherche = function* (P, op, ctx) {
   if (j == null) return;
   const src = sourceCtx(P, ctx);
   const ids = P.joueurs[j].bibliotheque.filter(id => correspond(P, obj(P, id), op.desc, src, j));
-  ctx.trouves = yield* choisitCartes(P, j, ids, op.n, 'Chercher', 'cartes', 0);
+  ctx.trouves = yield* choisitCartes(P, j, ids, op.n, msg('qv.chercher'), 'cartes', 0);
   melangeHasard(P.rng, P.joueurs[j].bibliotheque);
 };
 OPS.engage = function* (P, op, ctx) {

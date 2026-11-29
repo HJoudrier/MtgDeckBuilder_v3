@@ -160,7 +160,7 @@ FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
   const j = joueursForge(P, t, env)[0];
   if (j == null) return;
   const ids = forgeDefinis(P, t.DefinedCards, env).filter(x => x && x.j == null).map(x => x.id);
-  const pris = ids.length ? yield* choisitCartes(P, j, ids, 1, 'Choisir', 'cartes', t.Mandatory === 'True' ? 1 : 0) : [];
+  const pris = ids.length ? yield* choisitCartes(P, j, ids, 1, msg('qv.choisir'), 'cartes', t.Mandatory === 'True' ? 1 : 0) : [];
   choixDe(P, env.src).cartes = pris;
   if (t.RememberChosen === 'True') pris.forEach(id => retiensForge(env.ctx, id));
 })(FORGE_API.ChooseCard.gen);
@@ -200,7 +200,7 @@ forgeEffet('DigMultiple', ['DigNum', 'Reveal', 'ChangeValid', 'DestinationZone',
   const prises = [];
   for (const v of String(t.ChangeValid || 'Card').split(',')) {
     const l = dessus.filter(id => !prises.includes(id) && forgeValideObjet(P, obj(P, id), v.trim(), env.src, env.ctrl, env));
-    if (l.length) prises.push(...yield* choisitCartes(P, j, l, 1, 'Prendre', 'cartes', t.Optional === 'True' ? 0 : 1));
+    if (l.length) prises.push(...yield* choisitCartes(P, j, l, 1, msg('qv.prendre'), 'cartes', t.Optional === 'True' ? 0 : 1));
   }
   const d1 = zoneForge(t.DestinationZone) || 'main', d2 = zoneForge(t.DestinationZone2) || 'bibliotheque';
   for (const id of prises) yield* deplaceForge(P, obj(P, id), d1, env, {});

@@ -79,14 +79,14 @@ function motCleTraineB(def, k, face, jetons, tete, reste) {
           {FaneRet: `DB$ RemoveCounter | Defined$ Self | CounterType$ ${g} | CounterNum$ 1`, FaneN: `Count$CardCounters.${g}`});
     }
     case 'Living Weapon':
-      def.capacites.push({genre: 'declenchee', ecoutes: [{evt: 'entre', sujet: 'soi'}], texte: 'Living weapon',
+      def.capacites.push({genre: 'declenchee', ecoutes: [{evt: 'entre', sujet: 'soi'}], texte: msg('cap.armeVivante'),
         effet: {ops: [{op: 'germe', hostile: false}], cibles: [], modes: null}});
       return true;
     case 'Umbra armor': case 'Totem armor': def.params.armure = true; return true;
     case 'Unleash': marqueursEntree(def, 1, '+1/+1'); def.params.dechaine = true; return true;
     case 'Partner with':
       def.params.partenaire = reste.join(':');
-      def.capacites.push({genre: 'declenchee', ecoutes: [{evt: 'entre', sujet: 'soi'}], texte: 'Partner with ' + def.params.partenaire,
+      def.capacites.push({genre: 'declenchee', ecoutes: [{evt: 'entre', sujet: 'soi'}], texte: msg('cap.partenaireAvec', {nom: def.params.partenaire}),
         effet: {ops: [{op: 'cherchenom', nom: def.params.partenaire, hostile: false}], cibles: [], modes: null}});
       return true;
     case 'Choose a Background': case "Doctor's companion": case 'Friends forever': return true;

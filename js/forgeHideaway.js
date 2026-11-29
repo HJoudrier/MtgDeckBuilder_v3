@@ -14,7 +14,7 @@ forgeEffet('Hideaway', ['DigNum'], function* (P, t, env) {
   const j = env.ctrl, B = P.joueurs[j].bibliotheque, n = forgeNombre(P, t.DigNum || 4, env);
   const dessus = B.slice(-n).reverse();
   if (!dessus.length) return;
-  const [pris] = yield* choisitCartes(P, j, dessus, 1, 'Cacher', 'cartes', 1);
+  const [pris] = yield* choisitCartes(P, j, dessus, 1, msg('qv.cacher'), 'cartes', 1);
   const reste = dessus.filter(id => id !== pris);
   /* Le reste passe sous la bibliothèque, dans un ordre tiré. */
   melangeHasard(P.rng, reste);

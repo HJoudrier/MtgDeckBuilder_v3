@@ -41,7 +41,7 @@ function* genresMarqueurs(P, o, type, j, src) {
   if (type !== 'Any' && type) return [genreMarqueur(type)];
   if (!l.length) return [];
   const pref = l.indexOf(l.slice().sort((a, b) => o.marq[b] - o.marq[a])[0]);
-  return [l[yield* choisitUn(P, j, l, 'Quel marqueur ?', pref, src)]];
+  return [l[yield* choisitUn(P, j, l, msg('q.quelMarqueur'), pref, src)]];
 }
 
 /* Déplacer des marqueurs : d'une source (`Source$`, une au choix parmi

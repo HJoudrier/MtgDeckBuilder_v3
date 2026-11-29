@@ -147,7 +147,7 @@ OPS.mentor = function* (P, op, ctx) {
 OPS.greffe = function* (P, op, ctx) {
   const s = sourceCtx(P, ctx), c = ctx.evt && obj(P, ctx.evt.id);
   if (!s || s.lki || !c || c.zone !== 'champ' || !(s.marq['+1/+1'] > 0)) return;
-  if ((yield* choisitUn(P, ctx.ctrl, [msg('qv.deplacerMarqueur'), msg('qv.non')], 'Graft', c.ctrl === ctx.ctrl ? 0 : 1, ctx.source)) !== 0) return;
+  if ((yield* choisitUn(P, ctx.ctrl, [msg('qv.deplacerMarqueur'), msg('qv.non')], msg('q.greffe'), c.ctrl === ctx.ctrl ? 0 : 1, ctx.source)) !== 0) return;
   s.marq['+1/+1']--; P.ver++;
   poseMarqueurs(P, c, '+1/+1', 1, s);
 };

@@ -65,14 +65,14 @@ FORGE_API.Pump.prepare = (p => function (t, op) { return t.KW === 'Persist' || !
 capacitesDe = (g => function (P, o) {
   const r = g(P, o);
   if (!o || o.zone !== 'cimetiere' || o.embaumeTemp !== P.tour || !estCreature(o)) return r;
-  if (!o._capEmbaume) o._capEmbaume = {genre: 'activee', zone: 'cimetiere', texte: 'Embalm', cout: {mana: o.def.cout, exileSoi: true}, vitesse: 'rituel',
+  if (!o._capEmbaume) o._capEmbaume = {genre: 'activee', zone: 'cimetiere', texte: msg('cap.embaumement'), cout: {mana: o.def.cout, exileSoi: true}, vitesse: 'rituel',
     effet: {ops: [{op: 'embaume', eternel: false, hostile: false}], cibles: [], modes: null}};
   return r.includes(o._capEmbaume) ? r : r.concat([o._capEmbaume]);
 })(capacitesDe);
 
 /* —— Persist ————————————————————————————————————————————————— */
 
-const CAP_PERSIST = id => ({genre: 'declenchee', ecoutes: [], texte: 'Persist', effet: {ops: [{op: 'persistRevient', id, hostile: false}], cibles: [], modes: null}});
+const CAP_PERSIST = id => ({genre: 'declenchee', ecoutes: [], texte: msg('cap.persistance'), effet: {ops: [{op: 'persistRevient', id, hostile: false}], cibles: [], modes: null}});
 noteHistorique = (g => function (P, e) {
   g(P, e);
   const pa = P.persistAccorde;

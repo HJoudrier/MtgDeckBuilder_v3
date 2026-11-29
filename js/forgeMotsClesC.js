@@ -183,7 +183,7 @@ OPS.transmute = function* (P, op, ctx) {
   const d = carteDuCout(P, ctx), B = P.joueurs[ctx.ctrl].bibliotheque;
   if (!d) return;
   const ids = B.filter(id => obj(P, id).def.mv === d.mv);
-  const pris = yield* choisitCartes(P, ctx.ctrl, ids, 1, 'Chercher', 'cartes', 0);
+  const pris = yield* choisitCartes(P, ctx.ctrl, ids, 1, msg('qv.chercher'), 'cartes', 0);
   pris.forEach(id => deplace(P, id, 'main'));
   melangeHasard(P.rng, B);
 };

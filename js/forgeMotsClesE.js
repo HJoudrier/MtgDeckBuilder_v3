@@ -154,14 +154,14 @@ coutAutrePossible = (g => function (P, j, o, c) {
 })(coutAutrePossible);
 paieAutre = (g => function* (P, j, o, c) {
   if (!c || (!c.conspire && c.sacId == null)) return yield* g(P, j, o, c);
-  if (c.conspire) (yield* choisitCartes(P, j, conspirateurs(P, j, o).map(x => x.id), 2, 'Engager (conspire)', 'cartes', 2)).forEach(id => engageObjet(P, obj(P, id)));
+  if (c.conspire) (yield* choisitCartes(P, j, conspirateurs(P, j, o).map(x => x.id), 2, msg('qv.engagerConspire'), 'cartes', 2)).forEach(id => engageObjet(P, obj(P, id)));
   if (c.sacId != null && obj(P, c.sacId)) sacrifie(P, c.sacId);
   const r = {...c}; delete r.conspire; delete r.sacId;
   return yield* g(P, j, o, r);
 })(paieAutre);
 
 /* Conspire : « when you do, copy it » — un déclencheur au lancement. */
-const CAP_CONSPIRE = {genre: 'declenchee', texte: 'Conspire', effet: {ops: [{op: 'conspire', hostile: false}], cibles: [], modes: null}};
+const CAP_CONSPIRE = {genre: 'declenchee', texte: msg('cap.conspiration'), effet: {ops: [{op: 'conspire', hostile: false}], cibles: [], modes: null}};
 OPS.conspire = function* (P, op, ctx) {
   const it = P.pile.find(x => x.id === ctx.source);
   if (it) yield* copieSort(P, ctx.ctrl, obj(P, it.id), it, true);
@@ -193,7 +193,7 @@ function* epissures(P, j, s, d, cout, effets) {
   const ok = P.joueurs[j].main.map(id => obj(P, id)).filter(o => o && o.def.epissure && o.def.epissure.sur.some(t => types.includes(t)) &&
     payableAvec(P, j, s, sommeMana(cout, o.def.epissure.cout), 0));
   if (!ok.length) return cout;
-  for (const id of yield* choisitCartes(P, j, ok.map(o => o.id), ok.length, 'Greffer (splice)', 'cartes', 0)) {
+  for (const id of yield* choisitCartes(P, j, ok.map(o => o.id), ok.length, msg('qv.greffer'), 'cartes', 0)) {
     const o = obj(P, id), c2 = sommeMana(cout, o.def.epissure.cout);
     if (!payableAvec(P, j, s, c2, 0)) continue;
     const e = yield* prepareEffets(P, j, s, o.def.sort, d.couleurs);
@@ -251,7 +251,7 @@ function* encodeChiffre(P, item) {
   jn(P, 'jn.encode', {carte: o.def.nom, cible: c.def.nom});
   return true;
 }
-const CAP_CHIFFRE = {genre: 'declenchee', ecoutes: [{evt: 'degatsJoueur', sujet: 'soi', combat: true}], texte: 'Cipher',
+const CAP_CHIFFRE = {genre: 'declenchee', ecoutes: [{evt: 'degatsJoueur', sujet: 'soi', combat: true}], texte: msg('cap.chiffrement'),
   effet: {ops: [{op: 'chiffre', hostile: false}], cibles: [], modes: null}};
 
 /* Lancer une copie de chaque carte encodée sur la créature, sans payer. */
