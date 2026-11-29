@@ -120,7 +120,8 @@ function scoreTerrain(P, j, o) {
   sourcesMana(P, j).forEach(s => s.couleurs.forEach(k => deja.add(k)));
   const prod = o.def.capacites.filter(k => k.genre === 'mana').reduce((t, k) => t.concat(k.options.join('').split('')), []);
   let v = 1 + prod.filter(k => besoin.has(k) && !deja.has(k)).length * 2 + new Set(prod).size * 0.3;
-  if (o.def.entree && o.def.entree.engagee && !o.def.entree.payeVie) v -= 0.8;
+  /* Engagé à l'entrée, sauf si sa condition tient déjà (un terrain lent avec deux autres terrains). */
+  if (o.def.entree && o.def.entree.engagee && !o.def.entree.payeVie && entreeConditionnee(P, j, o, o.def.entree) !== false) v -= 0.8;
   return v;
 }
 

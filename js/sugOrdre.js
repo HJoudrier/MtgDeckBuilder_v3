@@ -73,7 +73,7 @@ function classementDecale() {
 function bandeauReclassement() {
   if (!classementDecale()) return '';
   return `<div class="small muted" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-    Les scores ont changé ; les vignettes gardent leur place pour ne pas vous faire perdre le fil.
-    <button class="btn sm" data-act="reclasser" title="Reclasser les suggestions par score">Reclasser</button>
+    ${t('sugOrdre.change')}
+    <button class="btn sm" data-act="reclasser" title="${t('sugOrdre.reclasserAide')}">${t('sugOrdre.reclasser')}</button>
   </div>`;
 }

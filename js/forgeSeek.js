@@ -24,7 +24,7 @@ forgeEffet('Seek', ['Type', 'Num', 'RememberFound'], function* (P, t, env) {
 
 /* —— Une capacité limitée à la partie —————————————————————————————— */
 
-const cleLimite = (o, k) => o.cid + '|' + (k.texte || '');
+const cleLimite = (o, k) => o.cid + '|' + (k.texte && typeof k.texte === 'object' ? JSON.stringify(k.texte) : k.texte || '');
 
 activationInterdite = (g => function (P, j, o, k) {
   if (k.limitePartie && ((P.limites || {})[cleLimite(o, k)] || 0) >= k.limitePartie) return true;

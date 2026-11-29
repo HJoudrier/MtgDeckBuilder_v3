@@ -125,7 +125,7 @@ function infligeUnePart(P, src, cible, n, combat) {
   }
   if (P.cartes[src.cid]) P.cartes[src.cid].st.degats += n;
   if (mots & MOT.LIEN) gagneVie(P, ctrl, n);
-  jn(P, `${src.def.nom} inflige ${n} à ${cible.j != null ? P.joueurs[cible.j].nom : cible.def.nom}`);
+  jn(P, 'jn.inflige', {carte: src.def.nom, n, cible: cible.j != null ? P.joueurs[cible.j].nom : cible.def.nom});
   return n;
 }
 
@@ -169,19 +169,19 @@ OPS.meule = function* (P, op, ctx) {
 OPS.defausse = function* (P, op, ctx) {
   const n = valeur(P, op.n, ctx);
   for (const j of joueursDe(P, op.qui, ctx)) {
-    const choix = yield* choisitCartes(P, j, P.joueurs[j].main.slice(), n, 'Défausser', 'defausse');
+    const choix = yield* choisitCartes(P, j, P.joueurs[j].main.slice(), n, msg('qv.defausser'), 'defausse');
     choix.forEach(id => defausseCarte(P, id, j));
   }
 };
 OPS.detruit = function* (P, op, ctx) {
   const cibles = resous(P, op.a, ctx).filter(o => o.j == null && o.zone === 'champ' && !aMot(P, o, MOT.INDESTRUCTIBLE));
-  if (cibles.length) jn(P, `Détruit : ${cibles.map(o => o.def.nom).join(', ')}`);
+  if (cibles.length) jn(P, 'jn.detruit', {cartes: cibles.map(o => o.def.nom).join(', ')});
   cibles.forEach(o => detruitObjet(P, o));
 };
 OPS.exile = function* (P, op, ctx) {
   resous(P, op.a, ctx).filter(o => o.j == null && !o.lki).forEach(o => {
     if (o.zone === 'pile') retireDeLaPile(P, o.id);
-    jn(P, `Exilé : ${o.def.nom}`);
+    jn(P, 'jn.exile', {carte: o.def.nom});
     deplace(P, o.id, 'exil');
   });
 };
@@ -189,7 +189,7 @@ OPS.contre = function* (P, op, ctx) {
   resous(P, op.a, ctx).filter(o => o.j == null && o.zone === 'pile' && !incontrecarrable(P, o)).forEach(o => {
     retireDeLaPile(P, o.id);
     deplace(P, o.id, 'cimetiere');
-    jn(P, `${o.def.nom} est contrecarré`);
+    jn(P, 'jn.contrecarre', {carte: o.def.nom});
     emet(P, {t: 'contre', joueur: o.ctrl, cause: ctx.ctrl, lki: o});
   });
 };
@@ -197,7 +197,7 @@ OPS.sacrifie = function* (P, op, ctx) {
   const src = sourceCtx(P, ctx);
   for (const j of joueursDe(P, op.qui, ctx)) {
     const ids = champDe(P, j).filter(o => correspond(P, o, op.desc, src, j)).map(o => o.id);
-    const choix = yield* choisitCartes(P, j, ids, op.n, 'Sacrifier', 'sacrifice');
+    const choix = yield* choisitCartes(P, j, ids, op.n, msg('qv.sacrifier'), 'sacrifice');
     choix.forEach(id => sacrifie(P, id));
   }
 };
@@ -220,7 +220,7 @@ OPS.suite = function* (P, op, ctx) { yield* executeOps(P, op.ops, ctx); };
 OPS.peut = function* (P, op, ctx) {
   const j = op.qui ? (joueursDe(P, op.qui, ctx)[0]) : ctx.ctrl;
   if (j == null) { ctx.fait = false; return; }
-  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: 'Le faire ?', source: ctx.source, extra: {ops: op.ops}});
+  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.leFaire'), source: ctx.source, extra: {ops: op.ops}});
   ctx.fait = r === 1;
   if (ctx.fait) yield* executeOps(P, op.ops, ctx);
 };

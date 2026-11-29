@@ -118,7 +118,7 @@ async function nuageTour(rejoue) {
     NUAGE.conflits = [];
     nuageEcrire();
     await nuageBaseEcrire(local.fond);
-    return {resume: `Premier dépôt : ${nuagePoids(ecrit.octets)} envoyés.`, verse: false};
+    return {resume: t('nuage.premierDepot', {poids: nuagePoids(ecrit.octets)}), verse: false};
   }
 
   const base = await nuageBaseLire();
@@ -164,14 +164,14 @@ async function nuageTour(rejoue) {
   await nuageBaseEcrire(nuagePaquet(NUAGE.appareil).fond);
 
   const dits = [];
-  if (f.venu) dits.push(`${f.venu} carte${f.venu > 1 ? 's' : ''} reçue${f.venu > 1 ? 's' : ''}`);
-  if (f.donne) dits.push(`${f.donne} envoyée${f.donne > 1 ? 's' : ''}`);
-  if (f.conflits.length) dits.push(`${f.conflits.length} réglage${f.conflits.length > 1 ? 's' : ''} en conflit`);
-  return {resume: dits.length ? dits.join(', ') + '.' : 'Déjà à jour.', verse};
+  if (f.venu) dits.push(t('nuage.recues', {n: f.venu}));
+  if (f.donne) dits.push(t('nuage.envoyees', {n: f.donne}));
+  if (f.conflits.length) dits.push(t('nuage.enConflit', {n: f.conflits.length}));
+  return {resume: dits.length ? dits.join(', ') + '.' : t('nuage.dejaAJour'), verse};
 }
 
 function nuagePoids(o) {
-  return o > 1048576 ? (o / 1048576).toFixed(1) + ' Mo' : Math.round(o / 1024) + ' Ko';
+  return o > 1048576 ? t('commun.mo', {n: formatNombre(o / 1048576, {maximumFractionDigits: 1})}) : t('commun.ko', {n: Math.round(o / 1024)});
 }
 
 /* Le tour, habillé : un seul à la fois, l'état rendu à la fenêtre si elle est
@@ -180,7 +180,7 @@ async function nuageSynchro(manuel) {
   if (NUAGE.enCours || !nuageConnecte()) return;
   NUAGE.enCours = true;
   NUAGE.etat = 'marche';
-  NUAGE.msg = 'Synchronisation…';
+  NUAGE.msg = t('nuage.synchro');
   majFenetreParametres();
   try {
     const r = await nuageTour(false);
@@ -188,19 +188,19 @@ async function nuageSynchro(manuel) {
     NUAGE.msg = r.resume;
     NUAGE.detail = '';
     if (manuel) toast(r.resume);
-    else if (r.verse) toast('Synchronisation : ' + r.resume);
+    else if (r.verse) toast(t('nuage.synchroToast', {resume: r.resume}));
   } catch(err) {
     NUAGE.etat = 'erreur';
-    NUAGE.msg = err.message || 'échec de la synchronisation';
-    NUAGE.detail = err.detail || (err.reseau ? 'aucune réponse : barrière CORS ou réseau' : '');
+    NUAGE.msg = err.message || t('nuage.echecSynchro');
+    NUAGE.detail = err.detail || (err.reseau ? t('nuage.cors') : '');
     /* Un jeton mort n'est pas une panne : c'est une connexion à refaire, et il
        vaut mieux le dire que réessayer toutes les quinze secondes. */
     if (err.jetonMort) {
       NUAGE.jeton = ''; NUAGE.rafraichir = '';
       nuageEcrire();
-      NUAGE.msg = 'Dropbox a révoqué l\'accès : reconnectez cet appareil.';
+      NUAGE.msg = t('nuage.revoque');
     }
-    if (manuel || err.reseau) toast('Synchronisation impossible : ' + NUAGE.msg);
+    if (manuel || err.reseau) toast(t('nuage.impossible', {raison: NUAGE.msg}));
   } finally {
     NUAGE.enCours = false;
     majFenetreParametres();
@@ -221,12 +221,12 @@ async function nuageDemarrer() {
     if (retour) {
       NUAGE.compte = await dbxCompte().catch(() => '');
       nuageEcrire();
-      toast(NUAGE.compte ? `Dropbox connecté : ${NUAGE.compte}.` : 'Dropbox connecté.');
+      toast(NUAGE.compte ? t('nuage.connecteCompte', {nom: NUAGE.compte}) : t('nuage.connecteToast'));
     }
   } catch(err) {
     NUAGE.etat = 'erreur';
-    NUAGE.msg = err.message || 'échec de la connexion';
-    toast('Connexion Dropbox : ' + NUAGE.msg);
+    NUAGE.msg = err.message || t('nuage.echecConnexion');
+    toast(t('nuage.connexionToast', {raison: NUAGE.msg}));
   }
 
   /* Le seul tour automatique : celui de l'ouverture. Ensuite, c'est l'utilisateur qui le demande. */

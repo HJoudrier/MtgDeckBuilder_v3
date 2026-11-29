@@ -19,23 +19,23 @@ function* paieAutre(P, j, o, c) {
   if (c.engageAutres) {
     const ids = champDe(P, j).filter(x => !x.engage && x.id !== o.id && correspond(P, x, c.engageAutres.desc, o, j)).map(x => x.id);
     /* Les créatures engagées : Station compte leur force (js/forgePaliers.js). */
-    P.engagesCout = yield* choisitCartes(P, j, ids, c.engageAutres.n, 'Engager');
+    P.engagesCout = yield* choisitCartes(P, j, ids, c.engageAutres.n, msg('qv.engager'));
     P.engagesCout.forEach(id => engageObjet(P, obj(P, id)));
   }
   if (c.degageAutres) {
     const ids = champDe(P, j).filter(x => x.engage && x.id !== o.id && correspond(P, x, c.degageAutres.desc, o, j)).map(x => x.id);
-    (yield* choisitCartes(P, j, ids, c.degageAutres.n, 'Dégager')).forEach(id => degageObjet(P, obj(P, id)));
+    (yield* choisitCartes(P, j, ids, c.degageAutres.n, msg('qv.degager'))).forEach(id => degageObjet(P, obj(P, id)));
   }
   if (c.sac) {
     const ids = champDe(P, j).filter(x => correspond(P, x, c.sac.desc, o, j) && !sacrificeInterdit(P, x, true)).map(x => x.id);
-    const choisis = c.sac.tout ? ids : yield* choisitCartes(P, j, ids, c.sac.n, 'Sacrifier', 'sacrifice');
+    const choisis = c.sac.tout ? ids : yield* choisitCartes(P, j, ids, c.sac.n, msg('qv.sacrifier'), 'sacrifice');
     /* « Equal to that creature's power » : ce que le coût a sacrifié, par son instantané (`Spawner>Sacrificed`, js/forgeFiltresE.js). */
     P.coutPaye = {...(P.coutPaye || {}), sacrifies: choisis.map(id => instantane(P, obj(P, id)))};
     choisis.forEach(id => sacrifie(P, id));
   }
   if (c.defausse) {
     const ids = P.joueurs[j].main.filter(id => id !== o.id && (!c.defausse.desc || correspond(P, obj(P, id), c.defausse.desc, o, j)));
-    const pris = yield* choisitCartes(P, j, ids, c.defausse.n, c.defausse.exil ? 'Exiler de la main' : 'Défausser', 'defausse');
+    const pris = yield* choisitCartes(P, j, ids, c.defausse.n, c.defausse.exil ? msg('qv.exilerMain') : msg('qv.defausser'), 'defausse');
     /* « If the discarded card was a creature card » : ce que le coût a défaussé se lit à la résolution (`Discarded`, js/forgeFiltresE.js). */
     P.coutPaye = {...(P.coutPaye || {}), defausses: pris.map(id => { if (c.defausse.exil) return deplace(P, id, 'exil'); return defausseCarte(P, id, j); })};
   }
@@ -43,11 +43,11 @@ function* paieAutre(P, j, o, c) {
   if (c.defausseTout) J.main.slice().forEach(id => defausseCarte(P, id, j));
   if (c.exileCimetiere) {
     const ids = J.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.exileCimetiere.desc, o, j));
-    (yield* choisitCartes(P, j, ids, c.exileCimetiere.n, 'Exiler du cimetière')).forEach(id => deplace(P, id, 'exil'));
+    (yield* choisitCartes(P, j, ids, c.exileCimetiere.n, msg('qv.exilerCimetiere'))).forEach(id => deplace(P, id, 'exil'));
   }
   if (c.renvoie) {
     const ids = champDe(P, j).filter(x => correspond(P, x, c.renvoie.desc, o, j)).map(x => x.id);
-    const rendues = yield* choisitCartes(P, j, ids, c.renvoie.n, 'Renvoyer en main');
+    const rendues = yield* choisitCartes(P, j, ids, c.renvoie.n, msg('qv.renvoyerMain'));
     P.coutPaye = {...(P.coutPaye || {}), renvoyes: rendues.map(id => deplace(P, id, 'main'))};
   }
   if (c.energie) J.energie -= c.energie;
@@ -175,7 +175,7 @@ function* lanceSort(P, j, a) {
   if (!st.tourLancee) st.tourLancee = J.tours;
   J.stats.sorts++;
   J.sortsTour.push(d);
-  jn(P, `${J.nom} lance ${d.nom}`);
+  jn(P, 'jn.lance', {jo: J.nom, carte: d.nom});
   emet(P, {t: 'lance', joueur: j, def: d, id: nid, depuis: a.depuis});
   emetCibles(P, j, s, effets);
   declencheursDeLancement(P, item);
@@ -234,7 +234,7 @@ function* activeCapacite(P, j, a) {
     if (k.cycle) { if (lki) P.partis.push(lki); emet(P, {t: 'cycle', joueur: j, lki}); }
   }
   P.pile.push({id: P.prochainId++, capacite: true, source: o.id, lki, ctrl: j, effets, x, nom: o.def.nom, texte: k.texte || '', retires, engages: P.engagesCout || null, coutPaye: P.coutPaye || null, manaDeSources: pourC ? pourC.sources : null, manaDepense: pourC ? pourC.depense || null : null});
-  jn(P, `${P.joueurs[j].nom} active ${o.def.nom}`);
+  jn(P, 'jn.active', {jo: P.joueurs[j].nom, carte: o.def.nom});
   emet(P, {t: 'active', id: o.id, joueur: j, loyaute: k.genre === 'loyaute', lki});
   emetCibles(P, j, o, effets);
   return true;
@@ -248,7 +248,7 @@ function* equipe(P, j, a) {
   if (!c || !c[0].length || (o.def.equipeAutre && !coutAutrePossible(P, j, o, o.def.equipeAutre)) || !paieMana(P, j, coutEquipement(P, j, o), 0, {capacite: o})) return false;
   if (o.def.equipeAutre) yield* paieAutre(P, j, o, o.def.equipeAutre);
   emet(P, {t: 'active', id: o.id, joueur: j, equip: true, loyaute: false, lki: instantane(P, o)});
-  P.pile.push({id: P.prochainId++, capacite: true, source: o.id, ctrl: j, x: 0, nom: o.def.nom, texte: 'Équiper : attache cet équipement à la créature visée.',
+  P.pile.push({id: P.prochainId++, capacite: true, source: o.id, ctrl: j, x: 0, nom: o.def.nom, texte: msg('cap.equiper'),
     effets: [{ops: [{op: 'attache', a: {cible: 0}}], slots: [slot], cibles: c}]});
   return true;
 }
@@ -264,7 +264,7 @@ OPS.attache = function* (P, op, ctx) {
 function* joueTerrain(P, j, a) {
   P.joueurs[j].terrainsJoues++;
   if (a.depuis) permisUtilise(P, j, obj(P, a.id));
-  jn(P, `${P.joueurs[j].nom} joue ${nomObj(P, a.id)}`);
+  jn(P, 'jn.joue', {jo: P.joueurs[j].nom, carte: nomObj(P, a.id)});
   const n = yield* metEnJeu(P, a.id, j, a.variante === 'dos' ? {face: obj(P, a.id).def.dos, terrainJoue: true} : {terrainJoue: true});
   emet(P, {t: 'terrainJoue', id: n, joueur: j, depuis: a.depuis || 'main'});
   return true;

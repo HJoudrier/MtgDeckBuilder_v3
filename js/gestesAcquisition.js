@@ -21,8 +21,8 @@ function gestesAcquisition(act, b) {
     const l = wishlist().find(x => x.card.name === b.dataset.name);
     if (!l) return true;
     mettreEnCommande(l);
-    toast(`${l.card.name} : ${l.manque} exemplaire(s) en acquisition en cours.`);
-    recalculerAvecProgression(`${l.card.name} commandée : elle ne pèse plus sur le budget.`);
+    toast(t('acq.enCours', {nom: l.card.name, n: l.manque}));
+    recalculerAvecProgression(t('acq.commandeeReprise', {nom: l.card.name}));
     return true;
   }
 
@@ -31,8 +31,8 @@ function gestesAcquisition(act, b) {
     if (!lignes.length) return true;
     const n = lignes.reduce((t, l) => t + l.manque, 0);
     lignes.forEach(mettreEnCommande);
-    toast(`${n} exemplaire(s) passés en acquisition en cours.`);
-    recalculerAvecProgression('La liste d\'achats est commandée : elle ne pèse plus sur le budget.');
+    toast(t('acq.toutPasse', {n}));
+    recalculerAvecProgression(t('acq.listeCommandee'));
     return true;
   }
 
@@ -41,16 +41,16 @@ function gestesAcquisition(act, b) {
     if (!qty) return true;
     S.enCours.delete(nom);
     ajouteACollection(nom, qty);
-    toast(`${nom} : ${qty} exemplaire(s) reçus, ajoutés à la collection.`);
-    recalculerAvecProgression(`${nom} reçue : ${qty} exemplaire(s) de plus en collection.`);
+    toast(t('acq.recus', {nom, n: qty}));
+    recalculerAvecProgression(t('acq.recueReprise', {nom, n: qty}));
     return true;
   }
 
   if (act === 'annulerCommande') {
     const nom = b.dataset.name;
     if (!S.enCours.delete(nom)) return true;
-    toast(`${nom} : commande annulée, la carte retourne dans la liste d'achats.`);
-    recalculerAvecProgression(`${nom} : commande annulée, le budget la compte de nouveau.`);
+    toast(t('acq.annulee', {nom}));
+    recalculerAvecProgression(t('acq.annuleeReprise', {nom}));
     return true;
   }
 

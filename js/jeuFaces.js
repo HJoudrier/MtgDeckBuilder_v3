@@ -22,7 +22,7 @@ function defFaceCachee(d) {
   const g = d.morph && d.morph.garde;
   d._faceCachee = {nom: 'Face cachée', cout: coutManaVide(), mv: 0, types: ['creature'], sousTypes: [], supers: [], couleurs: [],
     force: 2, endurance: 2, loyaute: null, mots: g ? MOT.GARDE : 0, params: g ? {garde: 2} : {}, sort: null, capacites: [],
-    statiques: [], entree: null, aura: null, equipe: null, couverture: d.couverture, coutTexte: '', typeLigne: 'Créature',
+    statiques: [], entree: null, aura: null, equipe: null, couverture: d.couverture, coutTexte: '', typeLigne: 'Creature',
     texteOracle: '', faceCachee: true};
   return d._faceCachee;
 }
@@ -66,7 +66,7 @@ function retourneFace(P, o) {
   o.def = o.vraieDef; o.faceCachee = false;
   if (o.def.morph && o.def.morph.mega) poseMarqueurs(P, o, '+1/+1', 1, o);
   P.ver++;
-  jn(P, `${o.def.nom} est retourné`);
+  jn(P, 'jn.retourne', {carte: o.def.nom});
   emet(P, {t: 'retourne', id: o.id, ctrl: o.ctrl});
 }
 
@@ -77,7 +77,7 @@ function transforme(P, o) {
   if (!k || !k.def.dos || !/^(DoubleFaced|Flip)$/.test(k.def.modeFaces) || o.zone !== 'champ') return;
   o.def = o.def === k.def ? k.def.dos : k.def;
   P.ver++;
-  jn(P, `${o.def.nom} se transforme`);
+  jn(P, 'jn.transforme', {carte: o.def.nom});
   emet(P, {t: 'transforme', id: o.id, ctrl: o.ctrl});
 }
 
@@ -91,7 +91,7 @@ function ajouteLore(P, o, n) {
     o.marq.lore = (o.marq.lore || 0) + 1;
     const i = o.marq.lore - 1;
     if (ch[i]) P.enAttente.push({src: o.id, ctrl: o.ctrl, evt: {t: 'chapitre', n: i + 1},
-      cap: {genre: 'declenchee', effet: ch[i], texte: `Chapitre ${i + 1}`}});
+      cap: {genre: 'declenchee', effet: ch[i], texte: msg('cap.chapitre', {n: i + 1})}});
     /* Le dernier chapitre se déclenche : Historian's Boon l'écoute (js/forgeEnchantementsB.js). */
     if (ch[i]) emet(P, {t: 'chapitreDeclenche', id: o.id, n: i + 1, dernier: i === ch.length - 1});
   }
@@ -121,7 +121,7 @@ function equipagePossible(P, j, o, n) {
 
 function* paieEquipage(P, j, o, n) {
   const cands = equipiers(P, j, o);
-  const ids = yield* choisitCartes(P, j, cands.map(x => x.id), cands.length, 'Équipage', 'cartes', 1);
+  const ids = yield* choisitCartes(P, j, cands.map(x => x.id), cands.length, msg('qv.equipage'), 'cartes', 1);
   const pris = ids.map(id => obj(P, id));
   let total = pris.reduce((s, x) => s + Math.max(0, car(P, x).force), 0);
   /* Trop peu choisi : on complète par les plus faibles. */

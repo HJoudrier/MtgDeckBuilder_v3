@@ -51,7 +51,7 @@ forgeEffet('RepeatEach', ['RepeatSubAbility', 'RepeatPlayers', 'RepeatCards', 'Z
       /* Une offre tentante : chaque joueur de la boucle décide pour lui seul s'il
          en profite ; ceux qui refusent ne passent pas par la suite. */
       if (t.RepeatOptionalForEachPlayer === 'True' && x.j != null &&
-        (yield question(P, x.j, 'oui', ['non', 'oui'], {texte: t.RepeatOptionalMessage || 'Le faire ?', source: ctx.source})) !== 1) continue;
+        (yield question(P, x.j, 'oui', ['non', 'oui'], {texte: t.RepeatOptionalMessage || msg('q.leFaire'), source: ctx.source})) !== 1) continue;
       const l = x.j != null ? ctx.memoJ : t.UseImprinted === 'True' ? empreinteDe(P, ctx, env.src) : ctx.memo, v = x.j != null ? x.j : x.id;
       const ajoute = !l.includes(v);
       if (ajoute) l.push(v);
@@ -67,7 +67,7 @@ forgeEffet('Repeat', ['RepeatSubAbility', 'RepeatCheckSVar', 'RepeatSVarCompare'
   function* (P, t, env) {
     const max = t.MaxRepeat ? forgeNombre(P, t.MaxRepeat, env) : 20;
     for (let k = 0; k < Math.min(max, 20) && !P.fin; k++) {
-      if (t.RepeatOptional === 'True' && k > 0 && (yield* choisitUn(P, env.ctrl, ['Arrêter', 'Recommencer'], 'Recommencer ?', 1, env.ctx.source)) !== 1) return;
+      if (t.RepeatOptional === 'True' && k > 0 && (yield* choisitUn(P, env.ctrl, [msg('qv.arreter'), msg('qv.recommencer')], msg('q.recommencer'), 1, env.ctx.source)) !== 1) return;
       yield* joueSous(P, env, t.RepeatSubAbility);
       const cond = {CheckSVar: t.RepeatCheckSVar, SVarCompare: t.RepeatSVarCompare, IsPresent: t.RepeatPresent, PresentCompare: t.RepeatCompare};
       /* `RepeatDefined$` : recommencer tant que la désignation porte de quoi
@@ -101,7 +101,7 @@ forgeEffet('RollDice', ['Sides', 'Amount', 'Modifier', 'ResultSVar', 'ResultSubA
   let total = forgeNombre(P, t.Modifier || 0, env);
   for (let k = 0; k < n; k++) total += 1 + entierHasard(P.rng, faces);
   if (n === 1) total = yield* modifieJet(P, env.ctrl, total, faces);
-  jn(P, `${P.joueurs[env.ctrl].nom} lance un dé : ${total}`);
+  jn(P, 'jn.lanceDe', {jo: P.joueurs[env.ctrl].nom, n: total});
   if (t.ResultSVar) varsDe(env.ctx)[t.ResultSVar] = total;
   emet(P, {t: 'de', joueur: env.ctrl, n: total});
   const tr = tranchesDe(t.ResultSubAbilities).find(x => total >= x.a && total <= x.b);
@@ -110,7 +110,7 @@ forgeEffet('RollDice', ['Sides', 'Amount', 'Modifier', 'ResultSVar', 'ResultSubA
 
 forgeEffet('FlipCoin', ['WinSubAbility', 'LoseSubAbility', 'HeadsSubAbility', 'TailsSubAbility', 'NoCall'], function* (P, t, env) {
   const gagne = entierHasard(P.rng, 2) === 0;
-  jn(P, `Pile ou face : ${gagne ? 'gagné' : 'perdu'}`);
+  jn(P, 'jn.pileOuFace', {res: msg(gagne ? 'jn.gagneRes' : 'jn.perdu')});
   yield* joueSous(P, env, gagne ? t.WinSubAbility || t.HeadsSubAbility : t.LoseSubAbility || t.TailsSubAbility);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; },
 {prepare: (t, op) => !t.Amount && !t.FlipUntilYouLose && sousEffets(op, [t.WinSubAbility, t.LoseSubAbility, t.HeadsSubAbility, t.TailsSubAbility])});
@@ -119,7 +119,7 @@ forgeEffet('FlipCoin', ['WinSubAbility', 'LoseSubAbility', 'HeadsSubAbility', 'T
 
 forgeEffet('BecomeMonarch', [], function* (P, t, env) {
   const j = joueursForge(P, t, env)[0];
-  if (j != null) { const avant = P.monarque; P.monarque = j; jn(P, `${P.joueurs[j].nom} devient le monarque`); if (avant !== j) emet(P, {t: 'monarque', joueur: j, avant}); }
+  if (j != null) { const avant = P.monarque; P.monarque = j; jn(P, 'jn.monarque', {jo: P.joueurs[j].nom}); if (avant !== j) emet(P, {t: 'monarque', joueur: j, avant}); }
 }, (t, op) => { op.op = 'pioche'; op.n = 1; op.qui = {vous: 1}; op.hostile = false; });
 
 /* Le monarque pioche à son étape de fin (js/jeuTour.js). */
@@ -217,7 +217,7 @@ forgeEffet('Incubate', ['Amount', 'Times'], function* (P, t, env) {
   for (let k = 0; k < fois; k++) {
     const def = {nom: 'Incubator', cout: coutManaVide(), mv: 0, types: ['artifact'], sousTypes: ['incubator'], supers: [], couleurs: [], force: null,
       endurance: null, mots: 0, params: {}, sort: null, statiques: [], jeton: true, typeLigne: 'Token Artifact — Incubator', couverture: {etat: 'complete'},
-      capacites: [{genre: 'activee', cout: {mana: coutMana('{2}')}, texte: 'Transform — {2}', effet: {ops: [{op: 'incube', hostile: false}], cibles: [], modes: null}}]};
+      capacites: [{genre: 'activee', cout: {mana: coutMana('{2}')}, texte: msg('cap.transformer', {cout: '{2}'}), effet: {ops: [{op: 'incube', hostile: false}], cibles: [], modes: null}}]};
     const o = creeObjet(P, nouvelleCarte(P, def, env.ctrl, false, true), env.ctrl, 'champ');
     P.champ.push(o.id); P.ver++;
     emet(P, {t: 'entre', id: o.id, ctrl: env.ctrl, jeton: true});
@@ -238,7 +238,7 @@ forgeEffet('Manifest', ['Amount', 'RememberManifested'], function* (P, t, env) {
 forgeEffet('ManifestDread', ['RememberManifested'], function* (P, t, env) {
   const B = P.joueurs[env.ctrl].bibliotheque, deux = B.slice(-2).reverse();
   if (!deux.length) return;
-  const pris = yield* choisitCartes(P, env.ctrl, deux, 1, 'Manifester', 'cartes', 1);
+  const pris = yield* choisitCartes(P, env.ctrl, deux, 1, msg('qv.manifester'), 'cartes', 1);
   const n = yield* manifeste(P, env.ctrl, pris[0] != null ? pris[0] : deux[0]);
   deux.filter(id => id !== pris[0] && obj(P, id) && obj(P, id).zone === 'bibliotheque').forEach(id => deplace(P, id, 'cimetiere'));
   if (n != null && t.RememberManifested === 'True') retiensForge(env.ctx, n);
@@ -255,7 +255,7 @@ forgeEffet('RingTemptsYou', [], function* (P, t, env) {
   champDe(P, env.ctrl).forEach(o => { o.porteAnneau = false; });
   if (!l.length) return;
   const pref = l.map(o => o.id).sort((a, b) => car(P, obj(P, b)).force - car(P, obj(P, a)).force)[0];
-  const pris = yield* choisitCartes(P, env.ctrl, l.map(o => o.id), 1, 'Porteur de l’Anneau', 'cartes', 1);
+  const pris = yield* choisitCartes(P, env.ctrl, l.map(o => o.id), 1, msg('qv.porteurAnneau'), 'cartes', 1);
   const porteur = pris[0] != null ? pris[0] : pref;
   obj(P, porteur).porteAnneau = true;
   P.ver++;

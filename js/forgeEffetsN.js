@@ -21,8 +21,8 @@ forgeSait('param', 'PutCounterAll.ValidCards2', 'PutCounterAll.CounterType2', 'P
 
 FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
   if (t.DestinationAlternative && (!t.DestAltSVar || forgeNombre(P, t.DestAltSVar, env) > 0)) {
-    const noms = {Hand: 'la main', Graveyard: 'le cimetière', Battlefield: 'le champ de bataille', Exile: 'l\'exil', Library: 'la bibliothèque'};
-    const r = yield question(P, env.ctrl, 'oui', ['non', 'oui'], {texte: `Plutôt ${noms[t.DestinationAlternative] || t.DestinationAlternative} que ${noms[t.Destination] || t.Destination} ?`, source: env.ctx.source});
+    const zone = z => ['Hand', 'Graveyard', 'Battlefield', 'Exile', 'Library'].includes(z) ? msg('zone.vers.' + z) : z;
+    const r = yield question(P, env.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.plutotQue', {a: zone(t.DestinationAlternative), b: zone(t.Destination)}), source: env.ctx.source});
     if (r === 1) return yield* g(P, {...t, Destination: t.DestinationAlternative, DestinationAlternative: undefined}, env);
   }
   return yield* g(P, t, env);

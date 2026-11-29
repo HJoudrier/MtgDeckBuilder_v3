@@ -120,6 +120,6 @@ async function nuageDeballe(octets) {
   const p = JSON.parse(await nuageDecomprime(octets));
   if (!p || typeof p !== 'object') throw new Error('paquet illisible');
   if (p.v > NUAGE_PAQUET_V)
-    throw new Error(`paquet écrit par une version plus récente de l'atelier (format ${p.v})`);
+    throw new Error(t('paquet.recent', {v: p.v}));
   return p;
 }

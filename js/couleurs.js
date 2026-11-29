@@ -36,21 +36,21 @@ const MTG_COMBINAISONS = {
   'URG': 'Temur',
   'BRG': 'Jund',
   // 4 couleurs (Nephilim)
-  'WUBR': 'Sans-Vert (Yore-Tiller)',
-  'WUBG': 'Sans-Rouge (Witch-Maw)',
-  'WURG': 'Sans-Noir (Ink-Treader)',
-  'WBRG': 'Sans-Bleu (Dune-Brood)',
-  'UBRG': 'Sans-Blanc (Glint-Eye)',
+  get 'WUBR'() { return t('couleurs.sansG'); },
+  get 'WUBG'() { return t('couleurs.sansR'); },
+  get 'WURG'() { return t('couleurs.sansB'); },
+  get 'WBRG'() { return t('couleurs.sansU'); },
+  get 'UBRG'() { return t('couleurs.sansW'); },
   // 5 couleurs
-  'WUBRG': '5 Couleurs (WUBRG)'
+  get 'WUBRG'() { return t('couleurs.cinq'); }
 };
 
 function nomCombinaisonCouleurs(sel) {
-  if (!sel || sel.size === 0) return 'Aucune';
+  if (!sel || sel.size === 0) return t('couleurs.aucune');
   const hasC = sel.has('C');
   const wubrg = ['W', 'U', 'B', 'R', 'G'].filter(c => sel.has(c)).join('');
-  if (!wubrg && hasC) return 'Incolore';
-  if (!wubrg && !hasC) return 'Aucune';
+  if (!wubrg && hasC) return t('couleurs.C');
+  if (!wubrg && !hasC) return t('couleurs.aucune');
   /* Le nom de la guilde, seul. L'incolore coché en plus des couleurs allongeait
      ce nom d'un « (+ Incolore) » qui le noyait, et le pion `C` de la barre de
      mana le dit déjà : allumé, il est retenu ; éteint, il est écarté. Coché
@@ -59,18 +59,6 @@ function nomCombinaisonCouleurs(sel) {
 }
 
 /* Couleurs proposées par l'en-tête et par la fenêtre des filtres. */
-const COLS = [
-  ['W', 'Blanc ({W})'],
-  ['U', 'Bleu ({U})'],
-  ['B', 'Noir ({B})'],
-  ['R', 'Rouge ({R})'],
-  ['G', 'Vert ({G})'],
-  ['C', 'Incolore ({C})']
-];
-
-const MODES_COULEUR = [
-  ['identity', 'Identité couleur (EDH)'],
-  ['atleast', 'Au moins une'],
-  ['exact', 'Exactement']
-];
+const COLS = pairesTraduites(['W', 'U', 'B', 'R', 'G', 'C'], 'couleurs.bouton.');
+const MODES_COULEUR = pairesTraduites(['identity', 'atleast', 'exact'], 'couleurs.mode.');
 

@@ -13,11 +13,14 @@
    cible, payer — puisse dire à quoi elle se rapporte.
    ===================================================================== */
 
-const GENRES_PILE = {sort: 'Sort', declenchee: 'Capacité déclenchée', activee: 'Capacité activée', copie: 'Copie de sort'};
+/* Le genre d'un élément de pile, en message codé : la vue part chez chaque joueur. */
+const GENRES_PILE = {sort: msg('pile.genre.sort'), declenchee: msg('pile.genre.declenchee'), activee: msg('pile.genre.activee'), copie: msg('pile.genre.copie')};
 
-/* Un texte de carte lisible d'une ligne : les retours à la ligne se lisent « // » dans les définitions. */
-function texteCourt(t, max = 420) {
-  const s = String(t || '').replace(/\s*\/\/\s*/g, ' · ').replace(/\s+/g, ' ').trim();
+/* Un texte de carte lisible d'une ligne : les retours à la ligne se lisent « // » dans les définitions.
+   Un message codé (une capacité que le moteur décrit lui-même) passe tel quel. */
+function texteCourt(txt, max = 420) {
+  if (txt && typeof txt === 'object') return txt;
+  const s = String(txt || '').replace(/\s*\/\/\s*/g, ' · ').replace(/\s+/g, ' ').trim();
   return s.length > max ? s.slice(0, max - 1) + '…' : s;
 }
 
@@ -67,7 +70,7 @@ function enAgissant(g, decrit) {
 const decritObjet = (o, j, genre, texte) => o && {nom: o.def.nom, genreLibelle: GENRES_PILE[genre], texte: texteCourt(texte), ctrl: j, def: o.def};
 lanceSort = enAgissant(lanceSort, (P, j, a) => { const o = obj(P, a.id); return decritObjet(o, j, 'sort', o && o.def.texteOracle); });
 activeCapacite = enAgissant(activeCapacite, (P, j, a) => { const o = obj(P, a.id); return decritObjet(o, j, 'activee', o && (capacitesDe(P, o)[a.i] || {}).texte); });
-equipe = enAgissant(equipe, (P, j, a) => decritObjet(obj(P, a.id), j, 'activee', 'Équiper : attache cet équipement à la créature visée.'));
+equipe = enAgissant(equipe, (P, j, a) => decritObjet(obj(P, a.id), j, 'activee', msg('cap.equiper')));
 prepareDeclencheur = enAgissant(prepareDeclencheur, (P, t) => decritObjet(obj(P, t.src) || t.lki, t.ctrl, 'declenchee', t.cap.texte));
 
 /* À quoi se rapporte une question de choix : la carte et ce qu'elle fait. Le sort ou la capacité
@@ -88,7 +91,7 @@ function contexteQuestion(P, q) {
   } else if (q.source && obj(P, q.source)) {
     const o = obj(P, q.source);
     def = o.def;
-    c = {nom: o.def.nom, genreLibelle: 'Carte', texte: texteCourt(o.def.texteOracle), ctrl: o.ctrl};
+    c = {nom: o.def.nom, genreLibelle: msg('pile.genre.carte'), texte: texteCourt(o.def.texteOracle), ctrl: o.ctrl};
   }
   return c && def ? {...c, fiche: ficheVue(def)} : null;
 }

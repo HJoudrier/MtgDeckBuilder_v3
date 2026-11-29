@@ -32,7 +32,7 @@ function* entreesAutres(P, no) {
     for (const e of p.def.entreeAutres) {
       if (!forgeValideObjet(P, no, e.valid, p, p.ctrl, null, true)) continue;
       if (e.optionnel) {
-        const r = yield question(P, p.ctrl, 'oui', ['non', 'oui'], {texte: `${p.def.nom} : pour ${no.def.nom} ?`, source: p.id});
+        const r = yield question(P, p.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.pour', {carte: p.def.nom, autre: no.def.nom}), source: p.id});
         if (r !== 1) continue;
       }
       yield* executeOps(P, e.effet.ops, {source: p.id, ctrl: p.ctrl, cibles: [], trouves: [], x: 0, evt: {t: 'entre', id: no.id}});
@@ -88,7 +88,7 @@ function* payeAvantEntree(P, id, j, pa) {
   const ids = pa.sac ? champDe(P, j).filter(x => forgeValideObjet(P, x, pa.valid, o, j, null, true)).map(x => x.id)
     : P.joueurs[j].main.filter(x => x !== id && forgeValideObjet(P, obj(P, x), pa.valid, o, j, null, true));
   if (!ids.length) return false;
-  const pris = yield* choisitCartes(P, j, ids, 1, pa.sac ? 'Sacrifier' : 'Défausser', pa.sac ? 'sacrifice' : 'defausse', 1);
+  const pris = yield* choisitCartes(P, j, ids, 1, pa.sac ? msg('qv.sacrifier') : msg('qv.defausser'), pa.sac ? 'sacrifice' : 'defausse', 1);
   if (!pris.length) return false;
   if (pa.sac) sacrifie(P, pris[0]); else defausseCarte(P, pris[0], j);
   return true;
@@ -117,7 +117,7 @@ FORGE_API.Clone.gen = (g => function* (P, t, env) {
   const c = forgeDefinis(P, t.CloneTarget, env).find(x => x && x.j == null && !x.lki && x.zone === 'champ');
   if (!m || !c || m.id === c.id) return;
   c.def = defCopie(m.def, t); c.copie = true; P.ver++;
-  jn(P, `${P.cartes[c.cid].def.nom} devient une copie de ${m.def.nom}`);
+  jn(P, 'jn.devientCopie', {carte: P.cartes[c.cid].def.nom, modele: m.def.nom});
 })(FORGE_API.Clone.gen);
 
 /* —— Les restrictions de cible ——————————————————————————————————————— */

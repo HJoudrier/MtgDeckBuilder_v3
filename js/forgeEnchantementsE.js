@@ -66,7 +66,7 @@ FORGE_API.Tap.gen = (g => function* (P, t, env) {
   if (!t.CardChoices) return yield* g(P, t, env);
   const ids = objetsZone(P, 'champ').filter(o => !o.engage && forgeValideObjet(P, o, t.CardChoices, env.src, env.ctrl, env)).map(o => o.id);
   if (!ids.length) return;
-  const pris = yield* choisitCartes(P, env.ctrl, ids, t.AnyNumber === 'True' ? ids.length : 1, 'Engager', 'cartes', 0);
+  const pris = yield* choisitCartes(P, env.ctrl, ids, t.AnyNumber === 'True' ? ids.length : 1, msg('qv.engager'), 'cartes', 0);
   pris.forEach(id => { const o = obj(P, id); if (o && !o.engage) { engageObjet(P, o); if (t.RememberTapped === 'True') retiensForge(env.ctx, id); } });
 })(FORGE_API.Tap.gen);
 FORGE_API.Tap.prepare = (p => function (t, op) { return !!t.CardChoices || !p || p.call(this, t, op); })(FORGE_API.Tap.prepare);

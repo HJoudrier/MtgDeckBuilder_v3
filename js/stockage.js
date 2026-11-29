@@ -105,6 +105,8 @@ function snapshot() {
     filtres: S.filtres,
     vues: {...S.vues},
     sombre: S.sombre,
+    langue: S.langue || langue(),
+    surcouche: S.surcouche,
     onglet: S.onglet,
     graphSource: S.graphSource,
     showImplicit: S.showImplicit,
@@ -139,17 +141,17 @@ function save() {
       const leger = {...snap, enrich:[], cartes:snap.cartes.map(c => ({...c, x:'', X:0, g:'', G:'', L:''}))};
       ecrire(leger);
       saveState = 'partiel';
-      saveError = 'visuels et textes importés non conservés (espace insuffisant)';
+      saveError = t('stock.partiel');
     } catch(err2) {
       saveState = 'plein';
-      saveError = err2.message || 'espace de stockage saturé';
+      saveError = err2.message || t('stock.sature');
     }
   }
   if (saveState !== 'ok' && saveState !== dernierEtatSignale) {
     dernierEtatSignale = saveState;
     toast(saveState === 'partiel'
-      ? "Espace de stockage limité : les visuels et les textes des cartes importées ne sont pas conservés, les quantités et le deck le restent."
-      : "Sauvegarde impossible : le stockage du navigateur est saturé. Exportez un fichier depuis la fenêtre de sauvegarde pour ne rien perdre.");
+      ? t('stock.limite')
+      : t('stock.impossible'));
   }
   if (saveState === 'ok') dernierEtatSignale = 'ok';
 }
@@ -256,6 +258,11 @@ function restore(d) {
   /* Le thème. Une sauvegarde d'hier ne le porte pas : `null` laisse le
      démarrage suivre la clé du thème, puis la préférence du système. */
   if (typeof d.sombre === 'boolean') S.sombre = d.sombre;
+  /* La langue. Une sauvegarde d'avant ce réglage a été faite en français :
+     elle le reste, au lieu de suivre un navigateur réglé autrement. */
+  if (VERSIONS[d.langue]) S.langue = d.langue; else if (!S.langue) S.langue = 'fr';
+  /* La surcouche : une sauvegarde d'hier ne la porte pas, elle reste posée. */
+  if (typeof d.surcouche === 'boolean') S.surcouche = d.surcouche;
   if (typeof d.showImplicit === 'boolean') S.showImplicit = d.showImplicit;
   if (d.custom) S.custom = {...S.custom, ...d.custom, colorLimits:{...S.custom.colorLimits, ...(d.custom.colorLimits||{})}};
   if (d.filtres) S.filtres = {...FILTRES_VIDE, ...d.filtres};

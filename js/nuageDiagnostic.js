@@ -23,10 +23,10 @@ const NUAGE_TEMOIN = '/atelier-essai-connexion.txt';
 async function nuageEtape(nom, faire) {
   try {
     const dit = await faire();
-    return {nom, ok: true, dit: dit || 'réussi'};
+    return {nom, ok: true, dit: dit || t('diag.reussi')};
   } catch(err) {
     return {nom, ok: false, dit: err.message || String(err),
-            detail: err.detail || (err.reseau ? 'aucune réponse : barrière CORS ou réseau' : '')};
+            detail: err.detail || (err.reseau ? t('nuage.cors') : '')};
   }
 }
 
@@ -37,57 +37,56 @@ async function nuageEffaceTemoin() {
   const r = await dbxAppel(`${DBX_API}/files/delete_v2`,
     {'Content-Type': 'application/json'}, JSON.stringify({path: NUAGE_TEMOIN}));
   const j = await dbxJson(r);
-  if (!r.ok) throw dbxErreur(r, j, 'suppression du témoin');
-  return 'témoin effacé';
+  if (!r.ok) throw dbxErreur(r, j, t('diag.suppressionTemoin'));
+  return t('diag.temoinEfface');
 }
 
 async function nuageDiagnostic() {
   const etapes = [];
-  etapes.push(await nuageEtape('Jeton d\'accès', async () => {
+  etapes.push(await nuageEtape(t('diag.jeton'), async () => {
     await dbxJetonValide();
     const reste = Math.round((NUAGE.expire - Date.now()) / 60000);
-    return `valide encore ${reste} min${NUAGE.rafraichir ? ', renouvelable' : ', sans renouvellement'}`;
+    return t(NUAGE.rafraichir ? 'diag.valideRenouvelable' : 'diag.valide', {n: reste});
   }));
 
   if (etapes[0].ok) {
-    etapes.push(await nuageEtape('Compte', async () => {
+    etapes.push(await nuageEtape(t('diag.compte'), async () => {
       const nom = await dbxCompte();
       NUAGE.compte = nom;
       nuageEcrire();
-      return nom || 'compte joint';
+      return nom || t('diag.compteJoint');
     }));
 
-    etapes.push(await nuageEtape(`Lecture de ${NUAGE.chemin}`, async () => {
+    etapes.push(await nuageEtape(t('diag.lecture', {chemin: NUAGE.chemin}), async () => {
       const d = await dbxLire(NUAGE.chemin);
-      return d ? `fichier lu, ${nuagePoids(d.octets)}, rev ${d.rev}`
-               : 'aucun fichier encore déposé (ce qui est normal avant le premier accord)';
+      return d ? t('diag.lu', {poids: nuagePoids(d.octets), rev: d.rev})
+               : t('diag.aucunFichier');
     }));
 
-    etapes.push(await nuageEtape('Écriture d\'un fichier témoin', async () => {
+    etapes.push(await nuageEtape(t('diag.ecriture'), async () => {
       const octets = new TextEncoder().encode('essai ' + new Date().toISOString());
       const e = await dbxEcrire(NUAGE_TEMOIN, octets, '');
-      return `témoin déposé, rev ${e.rev}`;
+      return t('diag.depose', {rev: e.rev});
     }));
 
     /* Si le témoin existait déjà — un diagnostic interrompu la fois d'avant —,
        sa création est refusée en conflit : on l'efface tout de même. */
     if (etapes[3].ok || /conflict/.test(etapes[3].dit))
-      etapes.push(await nuageEtape('Suppression du témoin', nuageEffaceTemoin));
+      etapes.push(await nuageEtape(t('diag.suppression'), nuageEffaceTemoin));
   }
 
   /* L'historique est une permission à part (`files.metadata.read`) : qu'elle
      manque ne gêne pas la synchronisation, mais empêche de revenir en arrière. */
-  if (etapes[0].ok) etapes.push(await nuageEtape('Historique des versions', async () => {
+  if (etapes[0].ok) etapes.push(await nuageEtape(t('diag.historique'), async () => {
     const l = await dbxVersions(NUAGE.chemin);
-    return l.length ? `${l.length} version${l.length > 1 ? 's' : ''} gardée${l.length > 1 ? 's' : ''}`
-                    : 'aucune version encore';
+    return l.length ? t('diag.versions', {n: l.length}) : t('diag.aucuneVersion');
   }));
 
   const rate = etapes.find(e => !e.ok);
   NUAGE.etat = rate ? 'erreur' : 'ok';
-  NUAGE.msg = rate ? `${rate.nom} : ${rate.dit}` : 'Connexion éprouvée de bout en bout.';
+  NUAGE.msg = rate ? `${rate.nom} : ${rate.dit}` : t('diag.bout');
   NUAGE.detail = etapes.map(e => `${e.ok ? '✓' : '✗'} ${e.nom} — ${e.dit}`
     + (e.detail ? '\n' + e.detail.split('\n').map(l => '    ' + l).join('\n') : '')).join('\n');
   majFenetreParametres();
-  toast(rate ? `Échec à l'étape « ${rate.nom} ».` : 'Connexion Dropbox éprouvée : tout répond.');
+  toast(rate ? t('diag.echecEtape', {nom: rate.nom}) : t('diag.toutRepond'));
 }

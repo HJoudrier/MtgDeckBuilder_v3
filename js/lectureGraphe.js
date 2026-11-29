@@ -100,15 +100,15 @@ function relisGraphe() {
     MAJ_CARTES++;
     if (typeof invaliderCandidats === 'function') invaliderCandidats();
     recalculerAvecProgression(active
-      ? 'Les scripts de Forge sont là : le graphe et les rôles relisent chaque carte dans son script.'
-      : 'Le graphe et les rôles relisent chaque carte dans son texte.', {fond: true});
+      ? t('lecture.relitForge')
+      : t('lecture.relitTexte'), {fond: true});
   };
   avance();
 }
 
 /* La ligne de la section « Cartes Forge » qui dit ce que lit le graphe. */
 function etatLectureGraphe() {
-  if (!lectureForgeVoulue()) return 'Le graphe lit le texte des cartes.';
-  if (lectureForgeActive()) return 'Le graphe et les rôles lisent les scripts ; une carte que Forge ne connaît pas est lue dans son texte.';
-  return 'Le graphe lira les scripts quand ils seront presque tous sur l\'appareil ; d\'ici là, il lit le texte des cartes.';
+  if (!lectureForgeVoulue()) return t('lecture.texte');
+  if (lectureForgeActive()) return t('lecture.scripts');
+  return t('lecture.bientot');
 }

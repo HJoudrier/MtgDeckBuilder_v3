@@ -53,14 +53,9 @@ function familles() {
 /* Les mots-clés qui se lisent sur une ligne à eux : « Flying, haste », « Ward
    {2} », « Protection from red ». Une ligne qui n'est faite que de mots-clés
    les donne ; « destroy target creature with flying » n'en donne aucun. */
-const MOTS_CLES_ANALYSE = [
-  ['flying', 'Vol'], ['trample', 'Piétinement'], ['haste', 'Célérité'], ['vigilance', 'Vigilance'],
-  ['deathtouch', 'Contact mortel'], ['lifelink', 'Lien de vie'], ['first strike', 'Initiative'],
-  ['double strike', 'Double initiative'], ['menace', 'Menace'], ['reach', 'Portée'],
-  ['hexproof', 'Défense talismanique'], ['ward', 'Garde'], ['indestructible', 'Indestructible'],
-  ['flash', 'Flash'], ['defender', 'Défenseur'], ['protection', 'Protection'],
-  ['prowess', 'Prouesse'], ['infect', 'Infection'], ['toxic', 'Toxique'], ['cascade', 'Cascade']
-];
+const MOTS_CLES_ANALYSE = pairesTraduites(['flying', 'trample', 'haste', 'vigilance', 'deathtouch', 'lifelink', 'first strike',
+  'double strike', 'menace', 'reach', 'hexproof', 'ward', 'indestructible', 'flash', 'defender', 'protection',
+  'prowess', 'infect', 'toxic', 'cascade'], 'kw.');
 
 function motsClesDe(card) {
   const out = new Set();
@@ -85,10 +80,7 @@ function motsClesDuDeck() {
 /* Le profil d'interaction : par quel moyen le deck répond, à quelle vitesse,
    et s'il vise une carte ou toute la table. La vitesse d'un éphémère vaut
    aussi pour une carte à flash. */
-const MOYENS_INTERACTION = [
-  ['DESTRUCTION', 'Destruction'], ['EXIL', 'Exil'], ['BOUNCE', 'Renvoi en main'],
-  ['CONTRESORT', 'Contresort'], ['DEGATS', 'Dégâts'], ['MIS_EN_BIBLIO', 'Mise en bibliothèque']
-];
+const MOYENS_INTERACTION = pairesTraduites(['DESTRUCTION', 'EXIL', 'BOUNCE', 'CONTRESORT', 'DEGATS', 'MIS_EN_BIBLIO'], 'anaInter.');
 
 function profilInteraction() {
   const lignes = deckEntries().filter(e => e.card.cats.has('interaction') || e.card.cats.has('wipe'));

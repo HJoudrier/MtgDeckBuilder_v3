@@ -6,10 +6,10 @@
    que Scryfall lui donne dans ses recherches. Limité et Personnalisé
    n'imposent aucune légalité — leur `legal` est vide. */
 const FORMATS = {
-  edh:      {label:'Commander (EDH)', size:100, commander:true,  maxCopies:1,  lands:36, legal:'c', scry:'commander'},
-  standard: {label:'Standard',        size:60,  commander:false, maxCopies:4,  lands:24, legal:'s', scry:'standard'},
-  limite:   {label:'Limité',          size:40,  commander:false, maxCopies:99, lands:17, legal:'',  scry:''},
-  perso:    {label:'Personnalisé',    size:100, commander:false, maxCopies:1,  lands:36, legal:'',  scry:''}
+  edh: {get label() { return t('formats.edh'); }, size:100, commander:true,  maxCopies:1,  lands:36, legal:'c', scry:'commander'},
+  standard: {get label() { return t('formats.standard'); }, size:60,  commander:false, maxCopies:4,  lands:24, legal:'s', scry:'standard'},
+  limite: {get label() { return t('formats.limite'); }, size:40,  commander:false, maxCopies:99, lands:17, legal:'',  scry:''},
+  perso: {get label() { return t('formats.perso'); }, size:100, commander:false, maxCopies:1,  lands:36, legal:'',  scry:''}
 };
 
 /* Les deux listes annexes de la section Deck : la réserve — le sideboard —
@@ -21,16 +21,14 @@ const FORMATS = {
    ni ses achats : ce sont des listes d'attente, pas le deck. */
 const ANNEXES = {
   sideboard: {
-    titre: 'Réserve', anglais: 'sideboard', article: 'la réserve',
-    poser: 'Mettre en réserve', retirer: 'Retirer de la réserve',
-    aide: "Les cartes tenues prêtes à côté du deck, comme la réserve d'un tournoi.",
-    vide: "La réserve est vide : les cartes envoyées ici quittent la liste principale sans quitter le deck des yeux."
+    get titre() { return t('annexes.sideboard.titre'); }, anglais: 'sideboard', get article() { return t('annexes.sideboard.article'); },
+    get poser() { return t('annexes.sideboard.poser'); }, get retirer() { return t('annexes.sideboard.retirer'); },
+    get aide() { return t('annexes.sideboard.aide'); }, get vide() { return t('annexes.sideboard.vide'); }
   },
   considering: {
-    titre: "À l'étude", anglais: 'considering', article: "l'étude",
-    poser: "Mettre à l'étude", retirer: "Retirer de l'étude",
-    aide: "Les cartes qu'on hésite à jouer : elles attendent ici sans peser sur le deck.",
-    vide: "Aucune carte à l'étude : posez-y les pistes que vous n'avez pas encore tranchées."
+    get titre() { return t('annexes.considering.titre'); }, anglais: 'considering', get article() { return t('annexes.considering.article'); },
+    get poser() { return t('annexes.considering.poser'); }, get retirer() { return t('annexes.considering.retirer'); },
+    get aide() { return t('annexes.considering.aide'); }, get vide() { return t('annexes.considering.vide'); }
   }
 };
 const CLES_ANNEXES = Object.keys(ANNEXES);
@@ -58,15 +56,15 @@ const CLES_ANNEXES = Object.keys(ANNEXES);
    — la liste ou la grille, les colonnes, le groupement, le tri. L'onglet
    « Simulation » n'en montre aucune : `liste` y est nul aussi. */
 const ONGLETS = {
-  decks:      {label:'Decks',      sections:['secI', 'secM'], liste:null},
-  wishlist:   {label:'Wishlist',   sections:['secL','secJ'], liste:'achats'},
-  collection: {label:'Collection', sections:['secC','secB'], liste:'collection'},
-  deck:       {label:'Deck',       sections:['secE'],        liste:'deck'},
-  analyse:    {label:'Analyse',    sections:['secN'],        liste:null},
-  graphe:     {label:'Graphe',     sections:['secD','secG'], liste:'graphe'},
-  edhrec:     {label:'EDHREC',     sections:['secH'],        liste:'edhrec'},
-  catalogue:  {label:'Catalogue',  sections:['secF'],        liste:'suggestions'},
-  simulation: {label:'Simulation', sections:['secK'],        liste:null}
+  decks: {get label() { return t('ongletsNom.decks'); }, sections:['secI', 'secM'], liste:null},
+  wishlist: {get label() { return t('ongletsNom.wishlist'); }, sections:['secL','secJ'], liste:'achats'},
+  collection: {get label() { return t('ongletsNom.collection'); }, sections:['secC','secB'], liste:'collection'},
+  deck: {get label() { return t('ongletsNom.deck'); }, sections:['secE'],        liste:'deck'},
+  analyse: {get label() { return t('ongletsNom.analyse'); }, sections:['secN'],        liste:null},
+  graphe: {get label() { return t('ongletsNom.graphe'); }, sections:['secD','secG'], liste:'graphe'},
+  edhrec: {get label() { return t('ongletsNom.edhrec'); }, sections:['secH'],        liste:'edhrec'},
+  catalogue: {get label() { return t('ongletsNom.catalogue'); }, sections:['secF'],        liste:'suggestions'},
+  simulation: {get label() { return t('ongletsNom.simulation'); }, sections:['secK'],        liste:null}
 };
 const CLES_ONGLETS = Object.keys(ONGLETS);
 
@@ -103,12 +101,12 @@ const COLONNES = [0, 1, 2, 3, 4, 5, 6, 8];
    listes annexes du deck — la réserve, l'étude — suivent le deck, dont elles
    partagent le réglage. */
 const LISTES_AFFICHAGE = {
-  collection:  {titre:'Affichage de la collection', libelle:'la collection'},
-  deck:        {titre:'Affichage du deck',          libelle:'le deck'},
-  graphe:      {titre:'Affichage des pistes du graphe', libelle:'les pistes du graphe'},
-  edhrec:      {titre:'Affichage des recommandations d\'EDHREC', libelle:'les recommandations d\'EDHREC'},
-  suggestions: {titre:'Affichage du catalogue',     libelle:'le catalogue'},
-  achats:      {titre:'Affichage de la liste d\'achats', libelle:'la liste d\'achats'}
+  collection: {get titre() { return t('affichage.collection.titre'); }, get libelle() { return t('affichage.collection.libelle'); }},
+  deck: {get titre() { return t('affichage.deck.titre'); }, get libelle() { return t('affichage.deck.libelle'); }},
+  graphe: {get titre() { return t('affichage.graphe.titre'); }, get libelle() { return t('affichage.graphe.libelle'); }},
+  edhrec: {get titre() { return t('affichage.edhrec.titre'); }, get libelle() { return t('affichage.edhrec.libelle'); }},
+  suggestions: {get titre() { return t('affichage.suggestions.titre'); }, get libelle() { return t('affichage.suggestions.libelle'); }},
+  achats: {get titre() { return t('affichage.achats.titre'); }, get libelle() { return t('affichage.achats.libelle'); }}
 };
 const CLES_AFFICHAGE = Object.keys(LISTES_AFFICHAGE);
 
@@ -166,6 +164,13 @@ const S = {
      `null` tant que rien n'a été choisi : le démarrage suit alors la
      préférence du système (`js/theme.js`). */
   sombre: null,
+  /* La langue de l'affichage, 'fr' ou 'en' (js/langue.js). `null` tant que
+     rien n'est choisi : l'atelier suit alors le navigateur. */
+  langue: null,
+  /* La surcouche traduite des cartes (js/cartesFr.js) : posée sur leur image
+     originale, ou non. Le réglage de l'atelier ; une partie peut avoir le
+     sien (`S.table.surcouche`). */
+  surcouche: true,
   onglet: 'collection',      // l'onglet ouvert : une préférence d'affichage, conservée
   graphSource: 'collection',
   showImplicit: true,
@@ -203,7 +208,9 @@ const S = {
      Les effets (son, vibrations, mouvements) aussi : un téléphone vibre, un
      ordinateur non. Le son est coupé au départ. */
   table: {nom: '', deck: '', sieges: [], adresse: '', disposition: 'arene', vitesse: 'normale', paiementManuel: false,
-    son: false, vibre: true, mouvements: true},
+    son: false, vibre: true, mouvements: true,
+    /* `null` : la partie suit le réglage de l'atelier (`S.surcouche`). */
+    surcouche: null},
   arrets: {}
 };
 

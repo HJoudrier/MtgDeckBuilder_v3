@@ -62,13 +62,13 @@ function enteteFiche(nom) {
   const bouton = (pas, glyphe, sens, touche) => {
     const v = voisin(pas);
     return `<button type="button" class="btn sm dlg-nav" data-act="ficheNav" data-pas="${pas}"
-      ${v ? '' : 'disabled'} aria-label="Carte ${sens}"
-      title="${v ? `Carte ${sens} (${touche}) : ${esc(v)}` : `Aucune carte ${sens} dans la liste parcourue`}">${glyphe}</button>`;
+      ${v ? '' : 'disabled'} aria-label="${esc(t('parcours.' + sens))}"
+      title="${esc(v ? t(`parcours.${sens}Nom`, {touche, nom: nomAffiche(v)}) : t(`parcours.aucune${sens}`))}">${glyphe}</button>`;
   };
   return `<div class="dlg-h-nav">
-    ${bouton(-1, '‹', 'précédente', '←')}
-    <h3 class="dlg-titre">${esc(nom)}${noms.length ? `<span class="small muted"> · ${i + 1} / ${noms.length}</span>` : ''}</h3>
-    ${bouton(1, '›', 'suivante', '→')}
+    ${bouton(-1, '‹', 'Precedente', '←')}
+    <h3 class="dlg-titre"${titreNomAnglais(nom)}>${esc(nomAffiche(nom))}${noms.length ? `<span class="small muted"> · ${i + 1} / ${noms.length}</span>` : ''}</h3>
+    ${bouton(1, '›', 'Suivante', '→')}
   </div>`;
 }
 
@@ -85,17 +85,17 @@ function openCardModal(name) {
   const annexe = annexeDe(card.name);
   const actions = [
     annexe
-      ? `<button type="button" class="btn pri" data-act="toDeck" data-name="${esc(card.name)}">Remonter dans le deck</button>`
+      ? `<button type="button" class="btn pri" data-act="toDeck" data-name="${esc(card.name)}">${t('tuile.remonter')}</button>`
       : dispo > 0
-      ? `<button type="button" class="btn pri" data-act="toDeck" data-name="${esc(card.name)}">Ajouter au deck</button>`
-      : (offre ? `<button type="button" class="btn pri" data-act="buy" data-name="${esc(card.name)}">Acheter + ajouter</button>` : ''),
-    (S.deck.get(card.name) || 0) ? `<button type="button" class="btn" data-act="fromDeck" data-name="${esc(card.name)}">Retirer du deck</button>` : '',
+      ? `<button type="button" class="btn pri" data-act="toDeck" data-name="${esc(card.name)}">${t('tuile.ajouterDeck')}</button>`
+      : (offre ? `<button type="button" class="btn pri" data-act="buy" data-name="${esc(card.name)}">${t('parcours.acheterAjouter')}</button>` : ''),
+    (S.deck.get(card.name) || 0) ? `<button type="button" class="btn" data-act="fromDeck" data-name="${esc(card.name)}">${t('deck.retirerDuDeck')}</button>` : '',
     /* Les deux listes annexes : y poser la carte, ou l'en retirer. */
     ...CLES_ANNEXES.map(cle => annexeDe(card.name) === cle
       ? `<button type="button" class="btn" data-act="dropAnnexe" data-liste="${cle}" data-name="${esc(card.name)}">${esc(ANNEXES[cle].retirer)}</button>`
       : `<button type="button" class="btn" data-act="toAnnexe" data-liste="${cle}" data-name="${esc(card.name)}" title="${esc(ANNEXES[cle].aide)}">${esc(ANNEXES[cle].poser)}</button>`),
     `<a class="btn" href="${esc(cmLink(card))}" target="_blank" rel="noopener">Cardmarket ↗</a>`,
-    `<button type="button" class="btn" data-act="closeDialog">Fermer</button>`
+    `<button type="button" class="btn" data-act="closeDialog">${t('commun.fermer')}</button>`
   ].filter(Boolean).join('');
   /* Le fil de lecture suit la carte affichée : une fiche rouverte sur place —
      après un ajout au deck, une face retournée, une réponse de Scryfall —
@@ -105,5 +105,5 @@ function openCardModal(name) {
   if (rang >= 0) PARCOURS_FICHE.i = rang;
   else if (PARCOURS_FICHE.noms.length) PARCOURS_FICHE = {noms: [], i: -1};
 
-  openDialog(card.name, ficheHTML(card), actions, true, enteteFiche(card.name));
+  openDialog(nomAffiche(card.name), ficheHTML(card), actions, true, enteteFiche(card.name));
 }

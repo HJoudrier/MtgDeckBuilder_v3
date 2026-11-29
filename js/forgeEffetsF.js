@@ -57,7 +57,7 @@ etendEffet('Pump', ['AtEOT', 'KWChoice'], (P, t) => t, function* (P, t, env, tou
 FORGE_API.Pump.gen = (g => function* (P, t, env) {
   if (!t.KWChoice) return yield* g(P, t, env);
   const mots = t.KWChoice.split(',').map(x => x.trim());
-  const i = yield* choisitUn(P, env.ctrl, mots, 'Choisir un mot-clé', 0, env.ctx.source);
+  const i = yield* choisitUn(P, env.ctrl, mots, msg('q.motCle'), 0, env.ctx.source);
   yield* g(P, {...t, KW: [t.KW, mots[i] || mots[0]].filter(Boolean).join(' & ')}, env);
 })(FORGE_API.Pump.gen);
 FORGE_API.PumpAll.prepare = t => !t.PumpZone || t.PumpZone === 'Battlefield';
@@ -123,7 +123,7 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
     const l = champDe(P, env.ctrl).filter(estCreature);
     if (!l.length) return;
     const min = Math.min(...l.map(o => car(P, o).endurance));
-    const pris = yield* choisitCartes(P, env.ctrl, l.filter(o => car(P, o).endurance === min).map(o => o.id), 1, 'Renforcer', 'cartes', 1);
+    const pris = yield* choisitCartes(P, env.ctrl, l.filter(o => car(P, o).endurance === min).map(o => o.id), 1, msg('qv.renforcer'), 'cartes', 1);
     pris.forEach(id => poseMarqueurs(P, obj(P, id), g2, n(), env.src));
     return;
   }
@@ -134,7 +134,7 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
   }
   if (t.Choices) {
     const ids = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices, env.src, env.ctrl, env)).map(o => o.id);
-    const pris = yield* choisitCartes(P, env.ctrl, ids, 1, 'Marqueurs', 'cartes', ids.length ? 1 : 0);
+    const pris = yield* choisitCartes(P, env.ctrl, ids, 1, msg('qv.marqueurs'), 'cartes', ids.length ? 1 : 0);
     pris.forEach(id => poseMarqueurs(P, obj(P, id), g2, n(), env.src));
     return;
   }
@@ -178,7 +178,7 @@ etendEffet('ChangeZone', ['Transformed'], null, function* (P, t, env, touches, n
 etendEffet('ChangeZone', ['StaticEffect', 'Imprint', 'NoShuffle', 'ExileFaceDown', 'AlreadyRevealed'], null, function* (P, t, env, touches, nouveaux) {
   if (!t.StaticEffect || !nouveaux.length) return;
   const s = statiqueForge(env.op.face, forgeTable(env.op.face.svars[t.StaticEffect] || ''), env.op.jetons);
-  if (s) poseEffet(P, {ctrl: env.ctrl, statiques: [s], memo: nouveaux.map(o => o.id), fin: null, srcId: env.src ? env.src.id : null, nom: 'Effet'});
+  if (s) poseEffet(P, {ctrl: env.ctrl, statiques: [s], memo: nouveaux.map(o => o.id), fin: null, srcId: env.src ? env.src.id : null, nom: 'Effect'});
 });
 FORGE_API.ChangeZone.prepare = (p0 => (t, op) => (!p0 || p0(t, op)) &&
   (!t.StaticEffect || !!(op.face.svars[t.StaticEffect] && statiqueForge(op.face, forgeTable(op.face.svars[t.StaticEffect]), op.jetons))))(FORGE_API.ChangeZone.prepare);

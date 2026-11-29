@@ -164,7 +164,7 @@ function* exertsAttaque(P, j, choisis) {
     const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Exercer ${o.def.nom} ?`, source: id});
     if (r !== 1) continue;
     o.exerce = true;
-    jn(P, `${o.def.nom} est exercé`);
+    jn(P, 'jn.exerce', {carte: o.def.nom});
     if (s.reflexe) P.enAttente.push({src: id, ctrl: j, cap: {genre: 'declenchee', ecoutes: [], texte: 'Exert', effet: s.reflexe}, evt: {t: 'attaque', id}});
   }
 }
@@ -193,7 +193,7 @@ function coutEquipement(P, j, o) {
     const t = s.t;
     if (t.ValidSpell !== 'Activated.Equip' || (t.Activator === 'You' && j !== src.ctrl)) continue;
     if (t.ValidCard && !forgeValideObjet(P, o, t.ValidCard, src, src.ctrl, envStatique(src, s), true)) continue;
-    if (conditionForge(P, t, envStatique(src, s))) moins += forgeNombre(P, t.Amount || 1, envStatique(src, s));
+    if (conditionForge(P, t, envCout(src, s))) moins += forgeNombre(P, t.Amount || 1, envCout(src, s));
   }
   return moins ? moinsGenerique(c, moins) : c;
 }

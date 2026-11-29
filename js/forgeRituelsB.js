@@ -22,7 +22,7 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
   for (const j of qui) {
     const ids = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices, env.src, env.ctrl, env)).map(o => o.id);
     if (!ids.length) continue;
-    const [id] = yield* choisitCartes(P, j, ids, 1, 'Choisir une créature', 'cartes', 1);
+    const [id] = yield* choisitCartes(P, j, ids, 1, msg('qv.choisirCreature'), 'cartes', 1);
     const o = obj(P, id != null ? id : ids[0]);
     poseMarqueurs(P, o, genreMarqueur(t.CounterType), forgeNombre(P, t.CounterNum || 1, env), env.src);
     if (t.RememberCards === 'True') retiensForge(env.ctx, o.id);
@@ -121,8 +121,8 @@ prepareEffets = (g => function* (P, j, src, effet, couleurs, extra) {
   for (let k = 0; k < 20 && reste > 0; k++) {
     const ok = m.options.filter(o => o.pp <= reste && o.cibles.every(sl => ciblesLegales(P, sl, src, j, couleurs).length >= sl.min));
     if (!ok.length) break;
-    const texte = ok.map(o => `${o.texte} (${o.pp} patte${o.pp > 1 ? 's' : ''})`).concat([options.length ? 'Terminer' : 'Ne rien choisir']);
-    const r = yield question(P, j, 'modes', texte, {min: 1, max: 1, multi: true, source: src && src.id, texte: `Il reste ${reste} patte${reste > 1 ? 's' : ''}`, defaut: [options.length ? ok.length : 0], extra: {options: ok}});
+    const texte = ok.map(o => msg('qv.pattes', {texte: o.texte, n: o.pp})).concat([msg(options.length ? 'qv.terminer' : 'qv.rienChoisir')]);
+    const r = yield question(P, j, 'modes', texte, {min: 1, max: 1, multi: true, source: src && src.id, texte: msg('q.pattesRestent', {n: reste}), defaut: [options.length ? ok.length : 0], extra: {options: ok}});
     const i = (Array.isArray(r) ? r : [r])[0];
     if (i == null || i >= ok.length) break;
     options.push(ok[i]); reste -= ok[i].pp;

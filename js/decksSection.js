@@ -52,41 +52,41 @@ function vignetteDeck(cle) {
     : (() => {
         const n = filtresActifs(d.restrictions).length
                 + (d.restrictions.suitCommandant || d.restrictions.couleurs ? 1 : 0);
-        return n ? [{texte:`${n} restriction${n > 1 ? 's' : ''}`}] : [];
+        return n ? [{texte: t('decks.nRestrictions', {n})}] : [];
       })();
 
   return `<div class="deck-carte${actif ? ' actif' : ''}">
     <div class="deck-tete">
-      <h4>${esc(d.nom)}${actif ? ' <span class="small muted">— ouvert</span>' : ''}</h4>
+      <h4>${esc(d.nom)}${actif ? ` <span class="small muted">— ${t('decks.ouvert')}</span>` : ''}</h4>
       ${puceStatut(d)}
       <span class="pill">${esc(b.format.label)}</span>
-      ${d.externe ? '<span class="pill" title="Un deck que vous n\'avez pas monté : il ne pèse pas sur la liste d\'achats.">externe</span>' : ''}
-      ${!d.externe && d.exemplairesPropres === false ? '<span class="pill" title="Ce deck se contente des exemplaires que vous possédez déjà : il partage la collection avec les autres.">exemplaires partagés</span>' : ''}
+      ${d.externe ? `<span class="pill" title="${t('decks.externeInfo')}">${t('decks.externe')}</span>` : ''}
+      ${!d.externe && d.exemplairesPropres === false ? `<span class="pill" title="${t('decks.partagesInfo')}">${t('decks.partages')}</span>` : ''}
     </div>
-    <div class="track" title="${b.cartes} carte(s) sur ${b.format.size}"><div class="fill" style="width:${pct}%;background:${col}"></div></div>
+    <div class="track" title="${esc(t('decks.cartesSur', {n: b.cartes, taille: b.format.size}))}"><div class="fill" style="width:${pct}%;background:${col}"></div></div>
     <div class="small muted deck-chiffres">
-      <span class="mono">${b.cartes}/${b.format.size}</span> cartes ·
-      ${b.possede} possédée(s) ·
-      ${d.externe ? (b.manque ? `${b.manque} hors de votre collection` : 'toutes dans votre collection')
-        : `${b.manque ? `<b>${b.manque} à acheter</b>` : 'aucune à acheter'}
+      <span class="mono">${b.cartes}/${b.format.size}</span> ${t('decks.cartes', {n: b.cartes})} ·
+      ${t('decks.possedees', {n: b.possede})} ·
+      ${d.externe ? (b.manque ? t('decks.horsCollection', {n: b.manque}) : t('decks.toutesCollection'))
+        : `${b.manque ? `<b>${t('decks.nAAcheter', {n: b.manque})}</b>` : t('decks.aucuneAAcheter')}
       ${cout.total ? ` · ≈ ${eur(cout.total)}` : ''}
-      ${cout.inconnues ? ` · ${cout.inconnues} sans prix` : ''}`}
-      ${b.annexes ? ` · ${b.annexes} en réserve ou à l'étude` : ''}
-      ${d.commander ? ` · commandant : ${esc(d.commander)}` : ''}
+      ${cout.inconnues ? ` · ${t('decks.sansPrix', {n: cout.inconnues})}` : ''}`}
+      ${b.annexes ? ` · ${t('decks.annexes', {n: b.annexes})}` : ''}
+      ${d.commander ? ` · ${t('decks.commandant')} ${esc(d.commander)}` : ''}
     </div>
-    ${plafond > 0 && !d.externe ? `<div class="small ${depasse ? '' : 'muted'}">Budget ${eur(plafond)} — ${depasse
-        ? `dépassement de ${eur(cout.total - plafond)}`
-        : `reste ${eur(plafond - cout.total)}`}</div>` : ''}
-    ${rest.length ? `<div class="small muted">Restrictions : ${esc(rest.map(a => a.texte).join(' · '))}</div>` : ''}
+    ${plafond > 0 && !d.externe ? `<div class="small ${depasse ? '' : 'muted'}">${depasse
+        ? t('decks.budgetDepasse', {budget: eur(plafond), trop: eur(cout.total - plafond)})
+        : t('decks.budgetReste', {budget: eur(plafond), reste: eur(plafond - cout.total)})}</div>` : ''}
+    ${rest.length ? `<div class="small muted">${t('decks.restrictions')} ${esc(rest.map(a => a.texte).join(' · '))}</div>` : ''}
     <div class="row deck-gestes">
       ${actif
-        ? `<button type="button" class="btn sm" data-act="ongletDeck">Ouvrir l'onglet Deck</button>`
-        : `<button type="button" class="btn sm pri" data-act="activerDeck" data-deck="${esc(cle)}">Travailler dessus</button>`}
-      <button type="button" class="btn sm" data-act="configDeck" data-deck="${esc(cle)}">Configurer</button>
-      <button type="button" class="btn sm" data-act="basculeExterne" data-deck="${esc(cle)}" title="${d.externe ? 'Le ranger parmi vos decks : ses cartes manquantes rejoindront la liste d\'achats.' : 'Le ranger parmi les decks externes : il ne comptera plus dans la liste d\'achats.'}">${d.externe ? 'C\'est le mien' : 'Marquer externe'}</button>
-      <button type="button" class="btn sm" data-act="dupliquerDeck" data-deck="${esc(cle)}" title="Repartir de ce deck sans y toucher">Dupliquer</button>
+        ? `<button type="button" class="btn sm" data-act="ongletDeck">${t('decks.ouvrirOnglet')}</button>`
+        : `<button type="button" class="btn sm pri" data-act="activerDeck" data-deck="${esc(cle)}">${t('decks.travailler')}</button>`}
+      <button type="button" class="btn sm" data-act="configDeck" data-deck="${esc(cle)}">${t('decks.configurer')}</button>
+      <button type="button" class="btn sm" data-act="basculeExterne" data-deck="${esc(cle)}" title="${d.externe ? t('decks.versMiensInfo') : t('decks.versExternesInfo')}">${d.externe ? t('decks.cestLeMien') : t('decks.marquerExterne')}</button>
+      <button type="button" class="btn sm" data-act="dupliquerDeck" data-deck="${esc(cle)}" title="${t('decks.dupliquerInfo')}">${t('decks.dupliquer')}</button>
       <button type="button" class="btn sm" data-act="supprimerDeck" data-deck="${esc(cle)}"
-        ${clesDecks().length <= 1 ? 'disabled title="Le dernier deck ne se supprime pas : l\'atelier travaille toujours sur l\'un d\'eux."' : 'title="Supprimer ce deck"'}>Supprimer</button>
+        ${clesDecks().length <= 1 ? `disabled title="${t('decks.dernierInfo')}"` : `title="${t('decks.supprimerInfo')}"`}>${t('commun.supprimer')}</button>
     </div>
   </div>`;
 }
@@ -99,16 +99,16 @@ function renderI() {
   const miens = cles.filter(c => !S.decks[c].externe), externes = cles.filter(c => S.decks[c].externe);
   if (indice) {
     const montes = miens.filter(c => S.decks[c].deck.size).length;
-    indice.textContent = `${miens.length} deck${miens.length > 1 ? 's' : ''}`
-      + (montes < miens.length ? ` · ${miens.length - montes} encore vide${miens.length - montes > 1 ? 's' : ''}` : '');
+    indice.textContent = t('decks.nDecks', {n: miens.length})
+      + (montes < miens.length ? ' · ' + t('decks.encoreVides', {n: miens.length - montes}) : '');
   }
   corps.innerHTML = `
     <div class="row" style="margin-bottom:10px">
-      <button type="button" class="btn pri" data-act="nouveauDeck">Nouveau deck</button>
-      <span class="small muted">Un deck porte ses propres cartes, son format, son budget et ses restrictions. La collection, elle, est commune à tous.</span>
+      <button type="button" class="btn pri" data-act="nouveauDeck">${t('decks.nouveau')}</button>
+      <span class="small muted">${t('decks.aide')}</span>
     </div>
     ${miens.length ? `<div class="decks-grille">${miens.map(vignetteDeck).join('')}</div>`
-      : `<div class="empty">Aucun deck à vous pour l'instant : créez-en un, ou rangez un deck externe parmi les vôtres avec « C'est le mien ».</div>`}`;
+      : `<div class="empty">${t('decks.aucunMien')}</div>`}`;
   renderM(externes);
 }
 
@@ -118,12 +118,12 @@ function renderM(externes) {
   const indice = document.getElementById('hintM');
   if (!corps) return;
   externes = externes || clesDecks().filter(c => S.decks[c].externe);
-  if (indice) indice.textContent = `${externes.length} deck${externes.length > 1 ? 's' : ''}`;
+  if (indice) indice.textContent = t('decks.nDecks', {n: externes.length});
   corps.innerHTML = `
     <div class="row" style="margin-bottom:10px">
-      <button type="button" class="btn" data-act="nouveauDeckExterne">Nouveau deck externe</button>
-      <span class="small muted">Des decks de tournoi, d'un ami, trouvés en ligne : on les ouvre, on étudie leurs cartes, on y ajoute les siennes, on les joue et on les simule comme les autres — mais ils n'ajoutent rien à la liste d'achats.</span>
+      <button type="button" class="btn" data-act="nouveauDeckExterne">${t('decks.nouveauExterne')}</button>
+      <span class="small muted">${t('decks.externesAide')}</span>
     </div>
     ${externes.length ? `<div class="decks-grille">${externes.map(vignetteDeck).join('')}</div>`
-      : `<div class="small muted">Aucun deck externe. « Marquer externe » sur la vignette d'un deck l'range ici.</div>`}`;
+      : `<div class="small muted">${t('decks.aucunExterne')}</div>`}`;
 }

@@ -94,7 +94,7 @@ forgeEffet('Untap', [], function* (P, t, env) { objetsForge(P, t, env).filter(o 
    qui est à elle. */
 forgeEffet('TapOrUntap', [], function* (P, t, env) {
   for (const o of objetsForge(P, t, env).filter(x => x.zone === 'champ' && !x.lki)) {
-    const i = yield* choisitUn(P, env.ctrl, ['Engager', 'Dégager'], `${o.def.nom} : engager ou dégager ?`, o.ctrl === env.ctrl ? 1 : 0, env.ctx.source);
+    const i = yield* choisitUn(P, env.ctrl, [msg('qv.engager'), msg('qv.degager')], msg('q.engagerDegager', {carte: o.def.nom}), o.ctrl === env.ctrl ? 1 : 0, env.ctx.source);
     if (i === 0) engageObjet(P, o); else degageObjet(P, o);
   }
 }, (t, op) => { op.op = 'engage'; op.a = op.slot != null ? {cible: op.slot} : {soi: 1}; op.hostile = op.slot != null; });

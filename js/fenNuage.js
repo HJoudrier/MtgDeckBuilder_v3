@@ -13,22 +13,19 @@
 
 /* « il y a trois minutes » se lit mieux qu'un horodatage quand on vient de
    cliquer, et une date quand cela remonte à hier. */
-function nuageQuand(t) {
-  if (!t) return 'jamais';
-  const s = Math.round((Date.now() - t) / 1000);
-  if (s < 60) return "à l'instant";
-  if (s < 3600) return `il y a ${Math.round(s / 60)} min`;
-  const d = new Date(t);
+function nuageQuand(quand) {
+  if (!quand) return t('nuage.jamais');
+  const s = Math.round((Date.now() - quand) / 1000);
+  if (s < 60) return t('nuage.instant');
+  if (s < 3600) return t('nuage.ilYa', {n: Math.round(s / 60)});
+  const d = new Date(quand);
   const aujourdhui = new Date().toDateString() === d.toDateString();
-  const heure = d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
-  return aujourdhui ? `aujourd'hui à ${heure}` : `le ${d.toLocaleDateString('fr-FR')} à ${heure}`;
+  const heure = d.toLocaleTimeString(localeAffichage(), {hour: '2-digit', minute: '2-digit'});
+  return aujourdhui ? t('nuage.aujourdhui', {heure}) : t('nuage.leA', {date: d.toLocaleDateString(localeAffichage()), heure});
 }
 
-const NUAGE_LISTES = {collection: 'collection', enCours: 'acquisitions en cours', deck: 'deck', sideboard: 'réserve', considering: 'étude'};
-const NUAGE_CHAMPS = {commander: 'commandant', format: 'format', custom: 'format personnalisé',
-  budget: 'budget', ciblesRoles: 'objectifs par rôle', achats: 'préférences d\'achat',
-  nom: 'nom du deck', statut: 'avancement', restrictions: 'restrictions',
-  exemplairesPropres: 'exemplaires propres'};
+const NUAGE_LISTES = tableTraduite(['collection', 'enCours', 'deck', 'sideboard', 'considering'], 'nuage.liste.');
+const NUAGE_CHAMPS = tableTraduite(['commander', 'format', 'custom', 'budget', 'ciblesRoles', 'achats', 'nom', 'statut', 'restrictions', 'exemplairesPropres'], 'nuage.champ.');
 
 /* Un désaccord porte le deck où il a eu lieu : « Sol Ring » ne dit rien si
    l'on en joue dans trois decks. */
@@ -43,22 +40,21 @@ function nuageConflits() {
   if (!NUAGE.conflits.length) return '';
   const lignes = NUAGE.conflits.slice(0, 10).map(c => c.nom
     ? `<div class="puce">${esc(c.nom)} <span class="muted">(${esc(NUAGE_LISTES[c.liste] || c.liste)})</span>${nuageOu(c)} :
-        ici ${c.local}, là-bas ${c.distant} — retenu <b>${c.retenu}</b></div>`
-    : `<div class="puce">${esc(NUAGE_CHAMPS[c.champ] || c.champ)}${nuageOu(c)} : les deux appareils en donnaient
-        un différent — celui de cet appareil est conservé</div>`);
+        ${t('nuage.conflitQte', {local: c.local, distant: c.distant, retenu: c.retenu})}</div>`
+    : `<div class="puce">${esc(NUAGE_CHAMPS[c.champ] || c.champ)}${nuageOu(c)} : ${t('nuage.conflitChamp')}</div>`);
   const reste = NUAGE.conflits.length - 10;
   return `<div class="warnbox">
-    <b>${NUAGE.conflits.length} désaccord${NUAGE.conflits.length > 1 ? 's' : ''} au dernier accord.</b>
-    La quantité la plus grande a été retenue, et rien n'a été perdu — mais vérifiez ces cartes.
+    <b>${t('nuage.desaccords', {n: NUAGE.conflits.length})}</b>
+    ${t('nuage.desaccordsAide')}
     ${lignes.join('')}
-    ${reste > 0 ? `<div class="small muted">…et ${reste} autre${reste > 1 ? 's' : ''}.</div>` : ''}
+    ${reste > 0 ? `<div class="small muted">…${t('commun.etAutres', {n: reste})}</div>` : ''}
   </div>`;
 }
 
 /* L'état en une ligne, avec sa pastille. */
 function nuageEtatLigne() {
   const teintes = {repos: 'muted', marche: '', ok: 'ok-txt', erreur: 'bad-txt'};
-  const mots = {repos: 'au repos', marche: 'synchronisation en cours…', ok: 'à jour', erreur: 'en échec'};
+  const mots = tableTraduite(['repos', 'marche', 'ok', 'erreur'], 'nuage.etat.');
   const cls = teintes[NUAGE.etat] || 'muted';
   return `<div class="small"><span class="${cls === 'muted' ? 'muted' : ''}"
     style="${cls === 'ok-txt' ? 'color:var(--ok-txt)' : cls === 'bad-txt' ? 'color:var(--bad-txt)' : ''}">
@@ -80,13 +76,10 @@ function nuageDetail() {
 function nuageAvertissementOrigine() {
   if (location.protocol !== 'file:') return '';
   return `<div class="warnbox">
-    <b>L'atelier est ouvert en fichier local.</b> La connexion à Dropbox demande une adresse
-    <code>http</code>, qu'il puisse enregistrer comme adresse de retour. Deux façons :
-    <div class="puce">publier l'atelier sur GitHub Pages, et l'ouvrir par son adresse — le même
-      atelier à jour sur tous vos PC, sans rien recopier ;</div>
-    <div class="puce">ou lancer <code>python3 -m http.server 8123</code> à la racine du projet, puis
-      ouvrir <code>http://localhost:8123/</code>.</div>
-    Tout le reste de l'atelier fonctionne sans cela.
+    ${t('nuage.fichierLocal')}
+    <div class="puce">${t('nuage.githubPages')}</div>
+    <div class="puce">${t('nuage.serveurLocal')}</div>
+    ${t('nuage.resteFonctionne')}
   </div>`;
 }
 
@@ -96,66 +89,52 @@ function nuageAvertissementOrigine() {
 function nuageCorpsDeconnecte() {
   const cle = NUAGE.appKey || '';
   return `${nuageAvertissementOrigine()}
-    <div class="small muted">Vos données ne passent par aucun serveur de l'atelier : elles vont de
-      ce navigateur au dossier d'application de votre Dropbox, et en reviennent. L'atelier ne voit
-      rien d'autre de votre Dropbox que ce dossier.</div>
+    <div class="small muted">${t('nuage.aucunServeur')}</div>
     ${NUAGE_DBX_CLE ? '' : `<div class="field">
-      <label class="lab" for="nuageCle">Clé de l'application Dropbox</label>
+      <label class="lab" for="nuageCle">${t('nuage.cle')}</label>
       <input id="nuageCle" type="text" value="${esc(cle)}" data-act="nuageCle"
              placeholder="abcdef1234567890" autocomplete="off" spellcheck="false">
-      <div class="small muted">À créer une fois sur <code>dropbox.com/developers/apps</code> :
-        « Create app » → API « Scoped access » → accès « App folder » → un nom. Dans l'onglet
-        « Permissions », cocher <code>files.content.read</code>, <code>files.content.write</code> et
-        <code>files.metadata.read</code> (cette dernière pour lister les versions antérieures).
-        Dans « Settings », ajouter comme <i>Redirect URI</i> exactement :
-        <code>${esc(location.origin + location.pathname.replace(/index\.html$/, ''))}</code>.
-        La clé (« App key ») n'est pas un secret : le flux employé n'en utilise aucun.</div>
+      <div class="small muted">${t('nuage.creerCle', {uri: esc(location.origin + location.pathname.replace(/index\.html$/, ''))})}</div>
     </div>`}
     <div class="row" style="gap:6px;margin-top:6px">
       <button type="button" class="btn sm pri" data-act="nuageConnecter"
-        ${(NUAGE_DBX_CLE || cle) ? '' : 'disabled'}>Connecter cet appareil à Dropbox</button>
+        ${(NUAGE_DBX_CLE || cle) ? '' : 'disabled'}>${t('nuage.connecter')}</button>
     </div>`;
 }
 
 /* Connecté : qui, quand, combien, et les gestes. */
 function nuageCorpsConnecte() {
-  return `<div class="small">Compte : <b>${esc(NUAGE.compte || 'connecté')}</b></div>
+  return `<div class="small">${t('nuage.compte')} <b>${esc(NUAGE.compte || t('nuage.connecte'))}</b></div>
     <div class="field">
-      <label class="lab" for="nuageNom">Nom de cet appareil</label>
+      <label class="lab" for="nuageNom">${t('nuage.nomAppareil')}</label>
       <input id="nuageNom" type="text" value="${esc(NUAGE.appareil)}" data-act="nuageNom"
              style="width:220px" autocomplete="off">
-      <div class="small muted">Il sert à dire quel appareil a écrit en dernier, et à nommer les
-        désaccords. Donnez-en un différent sur chaque PC.</div>
+      <div class="small muted">${t('nuage.nomAide')}</div>
     </div>
     ${nuageEtatLigne()}
-    <div class="small muted">Dernier accord : ${esc(nuageQuand(NUAGE.dernier))}${
+    <div class="small muted">${t('nuage.dernier')} ${esc(nuageQuand(NUAGE.dernier))}${
       NUAGE.dernierPar && NUAGE.dernierPar !== NUAGE.appareil
-        ? `, écrit par « ${esc(NUAGE.dernierPar)} »` : ''}${
+        ? ', ' + esc(t('nuage.ecritPar', {nom: NUAGE.dernierPar})) : ''}${
       NUAGE.octets ? ` · ${esc(nuagePoids(NUAGE.octets))}` : ''}</div>
     ${nuageDetail()}
     ${nuageConflits()}
     <label class="row small" style="gap:8px;margin-top:6px">
       <input type="checkbox" id="nuageAuto" ${NUAGE.auto ? 'checked' : ''} data-act="nuageAuto">
-      Synchroniser à l'ouverture
+      ${t('nuage.auto')}
     </label>
-    <div class="small muted">Un seul tour automatique, au démarrage de l'atelier ; ensuite, rien ne part
-      chez Dropbox sans que vous le demandiez. Décochée, seul le bouton ci-dessous agit.</div>
+    <div class="small muted">${t('nuage.autoAide')}</div>
     <div class="row" style="gap:6px;margin-top:6px">
       <button type="button" class="btn sm pri" data-act="nuageMaintenant"
-        ${NUAGE.enCours ? 'disabled' : ''}>Synchroniser maintenant</button>
+        ${NUAGE.enCours ? 'disabled' : ''}>${t('nuage.maintenant')}</button>
       <button type="button" class="btn sm" data-act="nuageVersions"
-        ${NUAGE.enCours ? 'disabled' : ''}>Versions antérieures…</button>
+        ${NUAGE.enCours ? 'disabled' : ''}>${t('nuage.versions')}</button>
       <button type="button" class="btn sm" data-act="nuageTester"
-        ${NUAGE.enCours ? 'disabled' : ''}>Tester la connexion</button>
-      <button type="button" class="btn sm danger" data-act="nuageDeconnecter">Déconnecter</button>
+        ${NUAGE.enCours ? 'disabled' : ''}>${t('nuage.tester')}</button>
+      <button type="button" class="btn sm danger" data-act="nuageDeconnecter">${t('gnuage.deconnecter')}</button>
     </div>
-    <div class="small muted">« Versions antérieures » liste les dates auxquelles Dropbox a gardé le fichier, et
-      permet de revenir à l'une d'elles.</div>
-    <div class="small muted">« Tester » éprouve le jeton, le compte, la lecture puis l'écriture, et
-      s'arrête au premier refus en rendant la réponse entière de Dropbox — un échec de synchronisation
-      ne dit pas, à lui seul, laquelle des quatre a cédé.</div>
-    <div class="small muted">Déconnecter n'efface rien, ni ici ni chez Dropbox : cet appareil cesse
-      simplement de suivre.</div>`;
+    <div class="small muted">${t('nuage.versionsAide')}</div>
+    <div class="small muted">${t('nuage.testerAide')}</div>
+    <div class="small muted">${t('nuage.deconnecterAide')}</div>`;
 }
 
 function corpsNuage() {

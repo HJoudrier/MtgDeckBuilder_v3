@@ -22,7 +22,7 @@ forgeEffet('ChangeX', ['Value'], function* (P, t, env) {
   const e = (env.ctx && env.ctx.evt) || {}, it = P.pile.find(x => x.id === e.id);
   if (!it || !/xPaid\/Twice/.test(t.Value || '')) return;
   it.x = (it.x || 0) * 2;
-  jn(P, `${it.nom || 'Le sort'} : X devient ${it.x}`);
+  jn(P, 'jn.xDevient', {quoi: it.nom || msg('jn.leSort'), x: it.x});
   P.ver++;
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
@@ -63,7 +63,7 @@ formeRemplacementB = (g => function (r) {
 FORGE_API.Explore.gen = (g => function* (P, t, env) {
   for (const o of objetsForge(P, t, env).filter(x => x.zone === 'champ' && !x.lki)) {
     const rem = remplacementsEnJeu(P).find(({src, r}) => r.forme === 'explorePlus' && src.ctrl === o.ctrl && (!r.t.ValidExplorer || forgeValideObjet(P, o, r.t.ValidExplorer, src, src.ctrl, envRemplacement(src, r))));
-    if (rem) { jn(P, `${rem.src.def.nom} : ${P.joueurs[o.ctrl].nom} surveille 1 avant l'exploration`); yield* regardeForge(P, o.ctrl, 1, false); }
+    if (rem) { jn(P, 'jn.surveilleExplore', {carte: rem.src.def.nom, jo: P.joueurs[o.ctrl].nom}); yield* regardeForge(P, o.ctrl, 1, false); }
     yield* g(P, {...t, Defined: 'Remembered', ValidTgts: undefined}, {...env, op: {}, ctx: {...env.ctx, memo: [o.id], memoJ: []}});
   }
 })(FORGE_API.Explore.gen);
@@ -79,7 +79,7 @@ FORGE_API.FlipCoin.gen = (g => function* (P, t, env) {
   if (t.FlipUntilYouLose !== 'True') return yield* g(P, t, env);
   let victoires = 0;
   while (entierHasard(P.rng, 2) === 0 && victoires < 50) victoires++;
-  jn(P, `Pile ou face jusqu'à perdre : ${victoires} gagné(s)`);
+  jn(P, 'jn.jusquaPerdre', {n: victoires});
   varsDe(env.ctx).Wins = victoires;
   if (victoires > 0 && t.WinSubAbility) yield* joueSous(P, env, t.WinSubAbility);
   if (t.LoseSubAbility) yield* joueSous(P, env, t.LoseSubAbility);
@@ -93,7 +93,7 @@ forgeSait('expr', 'ReplaceCount$Ignore');
 FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   const rem = remplacementsEnJeu(P).find(({src, r}) => r.forme === 'desPlus' && src.ctrl === env.ctrl);
   if (!rem || forgeNombre(P, t.Amount || 1, env) < 1) return yield* g(P, t, env);
-  jn(P, `${rem.src.def.nom} : un dé de plus, le plus bas est ignoré`);
+  jn(P, 'jn.deDePlus', {carte: rem.src.def.nom});
   return yield* g(P, {...t, Amount: String(forgeNombre(P, t.Amount || 1, env) + 1), IgnoreLower: String((t.IgnoreLower ? forgeNombre(P, t.IgnoreLower, env) : 0) + 1)}, env);
 })(FORGE_API.RollDice.gen);
 
@@ -109,12 +109,12 @@ motCleForge = (g => function (def, k, face, jetons) {
 function* modifieJet(P, j, total, faces) {
   const src = P.champ.map(id => obj(P, id)).find(o => o.ctrl === j && o.def.params && o.def.params.modifieDe && o.deTour !== P.tour);
   if (!src || P.joueurs[j].vie < 2) return total;
-  if ((yield question(P, j, 'oui', ['non', 'oui'], {texte: `${src.def.nom} : payer 1 vie pour modifier le dé (${total}) ?`, source: src.id, defaut: 0})) !== 1) return total;
-  const i = yield* choisitUn(P, j, ['+1', '-1'], 'Augmenter ou diminuer le résultat', total >= faces ? 1 : 0, src.id);
+  if ((yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.pv.modifierDe', {carte: src.def.nom, n: total}), source: src.id, defaut: 0})) !== 1) return total;
+  const i = yield* choisitUn(P, j, ['+1', '-1'], msg('q.augmenterDiminuer'), total >= faces ? 1 : 0, src.id);
   src.deTour = P.tour;
   P.joueurs[j].vie -= 1; emet(P, {t: 'perteVie', joueur: j, n: 1});
   const nouveau = Math.min(faces, Math.max(1, total + (i === 0 ? 1 : -1)));
-  jn(P, `${src.def.nom} : le dé passe de ${total} à ${nouveau}`);
+  jn(P, 'jn.dePasse', {carte: src.def.nom, de: total, a: nouveau});
   return nouveau;
 }
 

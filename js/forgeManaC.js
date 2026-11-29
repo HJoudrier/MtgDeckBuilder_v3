@@ -69,7 +69,7 @@ function* remplacementsOptionnels(P, o) {
   if (!o || !(P.effets || []).length) return;
   const x = exilsApplicables(P, o, 'pile').find(y => y.r.t.Optional === 'True');
   if (!x) return;
-  const r = yield question(P, x.src.ctrl, 'oui', ['non', 'oui'], {texte: x.r.t.Description || `Exiler ${o.def.nom} au lieu de le mettre au cimetière ?`, source: o.id});
+  const r = yield question(P, x.src.ctrl, 'oui', ['non', 'oui'], {texte: x.r.t.Description || msg('q.exilerPlutot', {carte: o.def.nom}), source: o.id});
   if (r !== 1) { o.refuseRemp = true; P.ver++; }
 }
 

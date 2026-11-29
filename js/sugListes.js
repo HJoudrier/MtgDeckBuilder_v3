@@ -70,9 +70,9 @@ function paginationListe(cle, total, max, defaut) {
   const reste = total - max;
   if (total <= defaut) return '';
   return `<div class="row" style="justify-content:center;gap:6px;margin-top:8px">
-    ${reste > 0 ? `<button class="btn sm" data-act="pageType" data-type="${esc(cle)}" data-pas="30">Afficher ${Math.min(30, reste)} de plus</button>` : ''}
-    ${reste > 30 ? `<button class="btn sm" data-act="pageType" data-type="${esc(cle)}" data-pas="tout">Tout afficher (${total})</button>` : ''}
-    ${max > defaut ? `<button class="btn sm" data-act="pageType" data-type="${esc(cle)}" data-pas="reduire">Réduire</button>` : ''}
+    ${reste > 0 ? `<button class="btn sm" data-act="pageType" data-type="${esc(cle)}" data-pas="30">${t('sl.plus', {n: Math.min(30, reste)})}</button>` : ''}
+    ${reste > 30 ? `<button class="btn sm" data-act="pageType" data-type="${esc(cle)}" data-pas="tout">${t('sl.tout', {n: total})}</button>` : ''}
+    ${max > defaut ? `<button class="btn sm" data-act="pageType" data-type="${esc(cle)}" data-pas="reduire">${t('sl.reduire')}</button>` : ''}
   </div>`;
 }
 
@@ -102,20 +102,19 @@ function listesSug(section, groupes, mode, titre, couleur) {
     if (!g) return '';
     const {max, html} = corpsSug(section, g, true, defaut);
     return `<div class="group"${couleur ? ` style="border-color:${couleur}"` : ''}>
-      <h4>${titre} <span class="small muted">${max} sur ${g.total}</span></h4>
+      <h4>${titre} <span class="small muted">${t('sl.surTotal', {n: max, total: g.total})}</span></h4>
       ${html}</div>`;
   }
   return groupes.map(g => {
     const {max, html} = corpsSug(section, g, false, defaut);
-    return enveloppeGroupe(section, mode, g, g.libelle, `${max} sur ${g.total}`, html);
+    return enveloppeGroupe(section, mode, g, g.libelle, t('sl.surTotal', {n: max, total: g.total}), html);
   }).join('');
 }
 
 /* Le renvoi au catalogue : les deux listes courtes ne montrent qu'un extrait
    du classement, et le dire évite de les croire exhaustives. */
 function renvoiCatalogue(quoi) {
-  return `<div class="small muted" style="margin-top:8px">${quoi} Le classement complet, groupé et paginé, est dans
-    <button type="button" class="btn sm" data-onglet="catalogue">l'onglet Catalogue</button>.</div>`;
+  return `<div class="small muted" style="margin-top:8px">${quoi} ${t('sl.renvoi', {bouton: `<button type="button" class="btn sm" data-onglet="catalogue">${t('sl.ongletCatalogue')}</button>`})}</div>`;
 }
 
 /* Les visuels des vignettes qu'une section affiche. Chacune demande les

@@ -132,7 +132,7 @@ FORGE_API.Play.gen = (g => function* (P, t, env) {
   const j = env.ctrl, n = forgeNombre(P, t.Amount || 1, env);
   for (const modele of forgeDefinis(P, t.Defined, env).filter(x => x && x.j == null && x.def)) {
     for (let k = 0; k < n; k++) {
-      if (t.Optional === 'True' && (yield question(P, j, 'oui', ['non', 'oui'], {texte: `Lancer une copie de ${modele.def.nom} sans payer ?`, source: env.ctx.source})) !== 1) continue;
+      if (t.Optional === 'True' && (yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.copieGratuite', {carte: modele.def.nom}), source: env.ctx.source})) !== 1) continue;
       const c = conjure(P, j, modele.def);
       c.jeton = true; P.cartes[c.cid].jeton = true; P.cartes[c.cid].copieSort = true;
       const ok = yield* lanceDepuisEffet(P, j, c, true);
@@ -160,7 +160,7 @@ FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
   const j = joueursForge(P, t, env)[0];
   if (j == null) return;
   const ids = forgeDefinis(P, t.DefinedCards, env).filter(x => x && x.j == null).map(x => x.id);
-  const pris = ids.length ? yield* choisitCartes(P, j, ids, 1, 'Choisir', 'cartes', t.Mandatory === 'True' ? 1 : 0) : [];
+  const pris = ids.length ? yield* choisitCartes(P, j, ids, 1, msg('qv.choisir'), 'cartes', t.Mandatory === 'True' ? 1 : 0) : [];
   choixDe(P, env.src).cartes = pris;
   if (t.RememberChosen === 'True') pris.forEach(id => retiensForge(env.ctx, id));
 })(FORGE_API.ChooseCard.gen);
@@ -200,7 +200,7 @@ forgeEffet('DigMultiple', ['DigNum', 'Reveal', 'ChangeValid', 'DestinationZone',
   const prises = [];
   for (const v of String(t.ChangeValid || 'Card').split(',')) {
     const l = dessus.filter(id => !prises.includes(id) && forgeValideObjet(P, obj(P, id), v.trim(), env.src, env.ctrl, env));
-    if (l.length) prises.push(...yield* choisitCartes(P, j, l, 1, 'Prendre', 'cartes', t.Optional === 'True' ? 0 : 1));
+    if (l.length) prises.push(...yield* choisitCartes(P, j, l, 1, msg('qv.prendre'), 'cartes', t.Optional === 'True' ? 0 : 1));
   }
   const d1 = zoneForge(t.DestinationZone) || 'main', d2 = zoneForge(t.DestinationZone2) || 'bibliotheque';
   for (const id of prises) yield* deplaceForge(P, obj(P, id), d1, env, {});
@@ -271,7 +271,7 @@ FORGE_API.Attach.gen = (g => function* (P, t, env) {
   const cands = forgeDefinis(P, t.PlayerChoices, env).filter(x => x && x.j != null).map(x => x.j);
   if (!cands.length) return;
   for (const o of forgeDefinis(P, t.Object || 'Self', env).filter(x => x && x.j == null && !x.lki && x.zone === 'champ')) {
-    const j = cands[yield* choisitUn(P, env.ctrl, cands.map(i => P.joueurs[i].nom), 'Attacher à quel adversaire ?', 0, env.ctx.source)];
+    const j = cands[yield* choisitUn(P, env.ctrl, cands.map(i => P.joueurs[i].nom), msg('q.attacherAdversaire'), 0, env.ctx.source)];
     o.att = null; o.attJoueur = j; P.ver++;
   }
 })(FORGE_API.Attach.gen);

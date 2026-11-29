@@ -70,7 +70,7 @@ function niveauForge(def, reste, face, jetons) {
       else { const st = statiqueForge(face, t, jetons); if (!st) return false; def.statiques.push(st); }
     }
   }
-  def.capacites.push({genre: 'activee', vitesse: 'rituel', texte: 'Niveau ' + n, palier: n, cout: {mana: coutComplet(c).mana},
+  def.capacites.push({genre: 'activee', vitesse: 'rituel', texte: msg('cap.niveau', {n}), palier: n, cout: {mana: coutComplet(c).mana},
     effet: {ops: [{op: 'niveau', n, hostile: false}], cibles: [], modes: null}});
   return true;
 }
@@ -88,7 +88,7 @@ OPS.niveau = function* (P, op, ctx) {
   const s = sourceCtx(P, ctx);
   if (!s || s.lki || s.zone !== 'champ' || (s.niveau || 1) !== op.n - 1) return;
   s.niveau = op.n; P.ver++;
-  jn(P, `${s.def.nom} passe au niveau ${op.n}`);
+  jn(P, 'jn.niveau', {carte: s.def.nom, n: op.n});
   emet(P, {t: 'niveau', id: s.id, n: op.n, ctrl: s.ctrl});
 };
 forgeMode('ClassLevelGained', ['ValidCard', 'ClassLevel'], (P, t, e, s, env) => e.t === 'niveau' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) &&
@@ -102,7 +102,7 @@ forgeMode('ClassLevelGained', ['ValidCard', 'ClassLevel'], (P, t, e, s, env) => 
 function portesRoom(def) {
   const d = def.dos;
   if (!d || !def.sousTypes.includes('room') || !d.sousTypes.includes('room')) return;
-  const porte = (a, b, cote) => a.capacites.push({genre: 'activee', vitesse: 'rituel', texte: 'Déverrouiller ' + b.nom, porte: cote, cout: {mana: b.cout},
+  const porte = (a, b, cote) => a.capacites.push({genre: 'activee', vitesse: 'rituel', texte: msg('cap.deverrouiller', {porte: b.nom}), porte: cote, cout: {mana: b.cout},
     effet: {ops: [{op: 'deverrouille', cote, hostile: false}], cibles: [], modes: null}});
   porte(def, d, 'dos');
   porte(d, def, 'avant');
@@ -126,7 +126,7 @@ OPS.deverrouille = function* (P, op, ctx) {
   const ouverte = op.cote === 'dos' ? k.def.dos : k.def;
   if (s.def !== (op.cote === 'dos' ? k.def : k.def.dos)) return;
   s.def = defRoomOuverte(k); P.ver++;
-  jn(P, `${s.def.nom} : la porte ${ouverte.nom} s'ouvre`);
+  jn(P, 'jn.porte', {carte: s.def.nom, porte: ouverte.nom});
   emet(P, {t: 'porte', id: s.id, joueur: s.ctrl, ouverte, complet: true});
 };
 /* « When you unlock this door » : le déclencheur de la moitié ouverte. */
@@ -150,7 +150,7 @@ function vitesseMonte(P, e) {
   const J = P.joueurs[P.actif];
   if (!J || J.vitesse == null || J.vitesse >= 4 || J.vitesseTour === P.tour || e.joueur === P.actif || !(e.n > 0)) return;
   J.vitesse++; J.vitesseTour = P.tour; P.ver++;
-  jn(P, `${J.nom} passe à la vitesse ${J.vitesse}`);
+  jn(P, 'jn.vitesse', {jo: J.nom, n: J.vitesse});
 }
 
 FORGE_CONDITIONS.MaxSpeed = (P, env) => P.joueurs[env.ctrl].vitesse === 4;

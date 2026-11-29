@@ -16,7 +16,13 @@ css/table.css       styles de la table interactive
 css/analyse.css     styles de l'onglet Analyse
 outils/genDoc.js    écrit doc/fonctions.md à partir des sources
 outils/compareLectures.js  confronte les deux lectures du graphe sur un dépôt de Forge cloné
+outils/verifLangues.js  les deux dictionnaires se tiennent-ils, et que reste-t-il écrit en dur
 js/                 modules, chargés dans cet ordre :
+
+  — les langues —
+  langue.js         t(clé), la langue courante, les formats de nombres et de dates
+  versions/fr/*.js  le dictionnaire français, zone par zone (commun, atelier, table…)
+  versions/en/*.js  le dictionnaire anglais, mêmes zones, mêmes clés
 
   — le fond —
   reglesEffets.js   le vocabulaire du graphe : nœuds, effets, déclencheurs
@@ -207,6 +213,7 @@ js/                 modules, chargés dans cet ordre :
   forgeEnchantementsG.js  le déphasage lié à un hôte : Out of Time, The Phasing of Zhalfir
   forgeEnchantementsH.js  types notés (Long List of the Ents), Triple Triad, RememberedPlayer
   forgeBlocMultiple.js  un bloqueur qui arrête plusieurs attaquants (CanBlockAmount)
+  forgeCiblesPile.js  viser une capacité sur la pile : détourner (Deflecting Swat), contrecarrer (Stifle)
   forgeDephasage.js  le phasing : hors du champ sans le quitter, de retour au dégagement
   forgeFouilles.js  fouiller sa bibliothèque : SearchedLibrary, cartes révélées
   forgeCapacitesAccordees.js  GainsAbilitiesOf : avoir les capacités activées des autres
@@ -379,19 +386,24 @@ js/                 modules, chargés dans cet ordre :
   liaisonSdp.js     lire une description WebRTC, en rebâtir une
   liaison.js        deux navigateurs reliés sans serveur
   tableHote.js      la partie que ce navigateur héberge
-  tableImages.js    le visuel d'une carte à la table, cherché par lots
+  visuels.js        le visuel de chaque face par son nom : versos, jetons, emblèmes
+  visuelsLocaux.js  les visuels gardés dans IndexedDB, chargés d'avance (decks, partie)
+  cartesFr.js       les cartes en français : nom, type et texte imprimés, la surcouche
+  tableImages.js    le visuel d'une carte à la table : gardé, connu, ou demandé par lots
   tableCartes.js    une carte posée sur la table : visuel, force, marqueurs, engagement
   tableJoueurs.js   le cartouche d'un joueur : vie, main, bibliothèque, cimetière
   tableDispositions.js  Arène, Couloirs, Tour de table : trois façons de disposer la table
   tableLoupe.js     voir une carte en grand, d'un appui long
   tablePhases.js    les phases du tour en points, et qui a la priorité
   tableFleches.js   ce qui vise quoi : les liens d'or de la pile, les flèches du combat
+  tableEclairs.js   les liens d'or en arcs électriques, qui crépitent
   tableRendu.js     la table, peinte depuis une vue, région par région
   tableQuestions.js répondre à une question du moteur, à la main
   tableCombat.js    attaquer au doigt ; l'état d'une carte pendant un combat
   tableBloque.js    bloquer en glissant une créature sur son attaquant
   tableFront.js     la ligne de front : la pile et le bouton de tour
   tablePile.js      la pile en profondeur, un tunnel qu'on fait défiler d'un glissé
+  tableDecale.js    descendre la ligne de front sur son propre champ, d'une poignée
   tableEclats.js    ce que l'œil voit d'un coup : élan, entaille, éclats, carte tranchée
   tableCoups.js     les coups qui portent, lus d'une vue à la suivante
   tableLever.js     lever une carte puis la jouer, ou la pousser vers le haut
@@ -551,6 +563,56 @@ qu'on cherche à éviter, et sans elles un atelier réglé en sombre clignerait 
 visite. Tant que rien n'a été choisi, `S.sombre` vaut `null` et l'atelier suit la préférence du
 système.
 
+## Les langues
+
+L'atelier existe en **français** et en **anglais**, au choix dans les Paramètres (`js/langue.js`).
+Aucun texte visible n'est écrit dans le code : il est rangé par clé dans un dictionnaire par langue —
+`VERSION_FR` et `VERSION_EN`, remplis par `js/versions/fr/*.js` et `js/versions/en/*.js`, découpés
+par zone — et le code le demande par `t('onglets.decks', params)`. Une entrée est une phrase à
+paramètres (`{n}`, `{nom}`), un pluriel `{un, plusieurs}` (le français met zéro au singulier,
+l'anglais au pluriel), ou une fonction pour ce qu'une phrase ne sait pas dire. Les deux langues sont
+chargées ensemble : `changeLangue()` repeint l'atelier, la fenêtre ouverte et la table sans recharger.
+Le texte fixe d'`index.html` porte des attributs `data-t`, `data-t-title`, `data-t-aria`,
+`data-t-placeholder`, appliqués par `appliqueLangueStatique()`.
+
+La langue vit dans `S.langue`, sauvegardée. Tant que rien n'est choisi, elle suit le navigateur ;
+une sauvegarde d'avant ce réglage reste en français. Une clé que l'anglais ne connaît pas encore se
+dit en français, une clé inconnue de tous se montre telle quelle. `outils/verifLangues.js` échoue sur
+une clé absente d'une langue, et compte ce qui reste écrit en dur.
+
+Le moteur de jeu n'écrit pas de phrase : il range des **messages codés** `{cle, p}` (`msg()`), traduits
+à l'affichage — à une table, chaque joueur lit sa propre langue, et un journal rejoué se lit dans
+celle d'aujourd'hui. Le moteur raisonne toujours en anglais : noms de cartes, scripts Forge, Oracle.
+Le journal (`jn(P, cle, p)`), les libellés d'actions (`libelleAction()`), les textes de questions et
+d'options, les capacités que le moteur se donne lui-même : tout part en messages codés. À
+l'arrivée, `lisMessages()` change chaque message d'une vue ou d'une question en un champ qui se lit
+dans la langue de l'écran — la table n'a qu'à afficher, et changer de langue la retraduit sans
+attendre le coup suivant. `lisMessages()` ne descend jamais dans une définition de carte (`def`) :
+elle appartient au moteur.
+
+Piège : les textes de questions servaient aussi de **codes** — l'IA reconnaissait « Défausser » ou
+« Dégager » pour choisir quoi faire (`js/iaChoix.js`). Elle compare désormais la clé (`cleDe()`), et
+une question qui fait payer des points de vie a sa clé sous `q.pv.`. Un texte qu'on montre ne doit
+plus jamais décider d'un coup.
+
+Les **cartes** gardent leur visuel anglais. En français, `js/cartesFr.js` demande à Scryfall
+l'impression française de chaque carte des decks et de la table (`lang:fr`, une à une, pendant la
+tournée des visuels), en garde le nom, le type et le texte imprimés — en mémoire et dans IndexedDB,
+sous `traductions-fr`, que `idbVider()` épargne — et pose le texte sur la zone de texte du visuel
+(`surcoucheFr()`, `.tc-oracle-fr`). La surcouche se mesure à la largeur de la carte (`cqw`) et
+disparaît sous 150 pixels : la loupe, la fiche et l'aperçu la montrent, pas les miniatures. Les
+listes et la fiche montrent le nom français (`nomAffiche()`), l'anglais en infobulle ; le moteur,
+les recherches et les clés de l'atelier gardent le nom anglais. Une carte sans impression française
+reste en anglais, sans surcouche.
+
+La surcouche se désactive à trois endroits, qui répondent à la même question — `surcoucheActive(ctx)` :
+la case des Paramètres (`S.surcouche`, section Langue), le menu ☰ de la table (`S.table.surcouche`,
+propre à la partie, `null` tant qu'on n'y a pas touché : elle suit alors l'atelier), et le petit
+bouton FR/EN posé à côté de la carte dans la fiche et la loupe de la table (`boutonSurcouche()`,
+`data-act="surcoucheBascule"`), qui bascule le réglage du lieu où l'on est. L'aperçu au survol n'a pas
+de bouton — il ne reçoit pas le clic — et suit l'atelier. Sans traduction connue, ou hors du français,
+le bouton n'existe pas : il n'y a rien à basculer.
+
 ## Plusieurs decks, un seul atelier
 
 Un deck est un **dossier** : son nom, son avancement, ses trois listes, son commandant, son format,
@@ -674,9 +736,19 @@ exception assumée à « `renderAll()` unique porte », puisqu'elle se repeint �
 partie. Elle ne réécrit donc que les **régions** qui ont changé (`peinsRegions()`) : une charpente
 fixe porte les boutons qui ne changent jamais, et une région repeinte garde la position de ses
 rangées qui défilent — un toucher pendant qu'un automate joue n'est plus perdu, la rangée qu'on
-parcourait n'est plus renvoyée au début. Les cartes s'y montrent par leur **visuel**, cherché à
-l'atelier, à l'archive, puis chez Scryfall par lots de soixante-quinze noms (`js/tableImages.js`) ;
-sous lui, un cadre de texte aux couleurs du coût reste lisible sans réseau. Par-dessus, la force du
+parcourait n'est plus renvoyée au début. Les cartes s'y montrent par leur **visuel**
+(`js/tableImages.js`). La table nomme une carte par la face qu'elle montre — « Insectile
+Aberration » pour un Delver retourné, « Soldier » pour un jeton — : un **index par face**
+(`js/visuels.js`) range chaque face sous son nom, avec les clés de ses sœurs (`fam`), rempli par
+l'atelier, l'archive, puis Scryfall par lots de soixante-quinze noms ; les jetons et les emblèmes,
+que la collection de Scryfall ne trouve pas par leur nom, se cherchent un par un d'après leur
+couleur et leur force. Les images elles-mêmes sont **gardées sur l'appareil** (`js/visuelsLocaux.js`) :
+chaque face des decks — les siens comme les externes —, en grand et en illustration, dort dans
+IndexedDB (`visuel:<face>:n|a`, et l'index sous `visuels-index`), téléchargée au calme après le
+démarrage ou une sauvegarde. Une partie charge dès son début les visuels de tous les sièges,
+jetons et emblèmes compris ; l'hôte en envoie la liste à ses invités avec le message `debut`.
+Une face sortie de tous les decks et qu'aucune partie n'a montrée depuis trente jours est oubliée ;
+`idbVider()` épargne les visuels. Sous le visuel, un cadre de texte aux couleurs du coût reste lisible sans réseau. Par-dessus, la force du
 moment, les blessures, les marqueurs, l'engagement (la carte se couche) et le combat. Un **appui
 long** ouvre la carte en grand, avec ce qu'on peut en faire (`js/tableLoupe.js`) ; le clic qui le
 termine est avalé. Trois **dispositions** se choisissent au menu de la table, retenues dans
@@ -686,14 +758,16 @@ en cartouches qu'on déplie.
 
 **Le bouton de tour** (`js/tableFront.js`, `js/tableLever.js`). On décidait au pied de l'écran, dans
 un bandeau sous sa main, loin des cartes. Une **ligne de front** court maintenant entre les
-adversaires et son propre champ : l'étape à gauche, en points, la pile au centre, et à droite, sous
+adversaires et son propre champ : l'étape à gauche, en points, la dernière ligne du journal dessous
+— ce qui vient de se passer, qu'un toucher ouvre en entier (`filHTML()`) —, la pile au centre, et à droite, sous
 le pouce, un bouton rond dont le libellé dit ce qui va se passer — « Combat », « Laisser résoudre »,
 « Attaquer (2) », « Bloquer (1) », « Fin du tour » —, une phrase dessous le précisant
 (`actionTour()`). Des puces au-dessus portent le reste : « Toutes », « Aucune », l'adversaire visé,
 les blocages à défaire, « Jusqu'à mon tour », et ce qu'aucune carte visible ne porte (un flashback
 depuis le cimetière). Le bandeau des questions ne garde que les questions qui ne tiennent pas dans un
-bouton : une cible prise dans une liste, X, les modes, oui ou non, le mulligan, et le mana qu'on
-engage à la main. Un toucher sur une carte qui n'a qu'une façon de se jouer la **lève** au lieu de la
+bouton : une cible prise dans une liste, X, les modes, oui ou non, le mulligan. Le mana qu'on engage
+à la main n'a plus de bandeau : on touche le terrain, la loupe dit ce qu'il produit quand il a le
+choix. Un toucher sur une carte qui n'a qu'une façon de se jouer la **lève** au lieu de la
 jouer (`TABLE.leve`, valable pour la seule question où elle a été levée) : le bouton dit alors
 « Lancer », « Jouer », « Activer », et un second toucher ou le bouton la joue — on ne lance plus rien
 en parcourant sa main du doigt. Pousser une carte de la main vers le haut la joue d'un geste ; la
@@ -795,8 +869,12 @@ les **phases** du tour en points, de l'entretien à la fin, et écrit en entier 
 carte qui s'active à sa capacité, l'attaquant au joueur qu'il attaque, le bloqueur à l'attaquant
 (`js/tableFleches.js`) ; pour les tracer, la vue de la pile porte ses cibles et sa source, réduites
 à ce qui est public (`refPublique()`). Ceux de la pile sont des **liens d'or** : le trait arrive puis
-s'enroule autour de la carte ou du cartouche visé, une lueur y circule. Ils se gardent d'un tracé à
-l'autre, rangés par ce qu'ils relient, et ne se dessinent qu'à leur naissance.
+s'enroule autour de la carte ou du cartouche visé, en **arc électrique** : deux éclairs se tordent
+autour du trajet lisse et se retordent sans cesse, des étincelles y courent (`js/tableEclairs.js`).
+L'éclair rayonne du même flou que le halo des cartes et se calme autour de la carte visée, pour se
+fondre dans son halo. Ils se gardent d'un tracé à l'autre, rangés par ce qu'ils relient, et ne se dessinent qu'à leur
+naissance. Les flèches du combat sont fines et vivent sur un calque à part, sous la ligne de front :
+une pile pleine passe devant elles, et les liens d'or devant tout.
 
 **La pile en profondeur** (`js/tablePile.js`). Au centre de la ligne de front, un tunnel : l'objet de
 devant en grand, ceux du dessous qui reculent et montent derrière lui, leur nom dépassant ; l'objet qu'on
@@ -812,6 +890,13 @@ pas sur le bandeau. La partie hébergée est rangée à chaque réponse dans Ind
 étant déterministe, la graine, les fiches et les réponses suffisent à la **rejouer à l'identique**
 après un rechargement.
 
+**Descendre la ligne de front** (`js/tableDecale.js`). Une pile haute ou un bandeau de question
+font grandir le centre, et le plateau adverse — qui prend la place qui reste — se réduit. Une poignée
+en haut de la ligne la descend d'un glissé par-dessus son propre champ, ou d'un toucher tout en bas.
+Le décalage n'est qu'une **marge négative** sous la ligne (`--decale`) : le plateau s'allonge d'autant,
+le champ et la main restent en place, recouverts par le haut, jamais au-delà de la hauteur du champ.
+Il vit le temps de la page (`TABLE.decale`).
+
 **Payer son mana soi-même** (`js/jeuManaManuel.js`). Par défaut le solveur de `js/jeuMana.js` paie à la
 place du joueur, et choisit les terrains qu'il engage. Un siège humain peut passer au **paiement
 manuel** (`J.manuel`) : `planPaiement()` ne lui laisse plus que la réserve, chaque source devient une
@@ -820,7 +905,7 @@ se propose que lorsque le mana engagé le paie. La bascule est elle-même une ac
 donc une réponse comme une autre : rangée avec les autres, elle laisse la partie rejouable à
 l'identique, ce qu'un réglage posé hors du moteur casserait. Le menu de la table (`S.table.paiementManuel`)
 dit comment *commence* le siège de l'hôte ; un invité commence à l'automatique et bascule depuis le
-menu de sa table, ou depuis le bandeau de son mana quand il paie déjà à la main. Un siège confié à l'automate revient d'abord à l'automatique (`reponseAutomate()`) : l'automate
+menu de sa table. Un siège confié à l'automate revient d'abord à l'automatique (`reponseAutomate()`) : l'automate
 n'engage aucune source. Les capacités de mana qui coûtent elles-mêmes du mana (Selvala, Signets,
 terrains-filtres, Cabal Coffers) sont des actions `{k: 'manaFiltre'}` : le coût se paie **sur la
 réserve** — on engage d'abord une source pour lui, le solveur n'étant plus là —, puis le permanent
@@ -2531,7 +2616,7 @@ qu'il dirige ; Critical Hit lit tout jet de dé comme naturel (le moteur ne modi
 - **Montrer toutes les cartes révélées** (Sanar, Etali). `DigUntil` et `Dig` notent ce qu'ils révèlent (`noteRevelation()`, `P.revelees`, valable pour la résolution en cours) ; le choix de cartes qui en touche une
   (`choisitCartes()`) et la question « le faire ? » d'un effet optionnel emportent la liste (`extra.revelees`), suivie à travers les déplacements (`suit()`). L'interface montre toutes les cartes, grise celles qu'on ne
   peut pas prendre (`tGrise`). Limite : un choix à un seul candidat obligatoire se fait sans question, donc sans cette liste ; les révélations d'un adversaire ne sont montrées que dans une question qu'on se voit poser.
-- **Annuler.** Le moteur étant déterministe, `annuleTable()` rejoue la partie avec les réponses qui précèdent la dernière de ce siège (`TABLE.points`, relevés par `recoitReponse()`) ; le bouton « ↶ Annuler » paraît quand une
+- **Annuler.** Le moteur étant déterministe, `annuleTable()` rejoue la partie avec les réponses qui précèdent la dernière de ce siège (`TABLE.points`, relevés par `recoitReponse()`) ; le bouton « ↶ Annuler », dans l'entête à côté de « Journal », paraît quand une
   question attend le joueur et qu'aucun autre humain ne joue à la table. Les automates sont refaits avec un agent neuf : ils peuvent jouer autrement qu'avant.
 
 **Correctif : les Umbra** (`js/forgeInstantsE.js`). `AffectedDefined$ AttachedBy Self`, qu'écrivent une cinquantaine de cartes (Snake Umbra, Hyena Umbra…), n'était pas une désignation que le moteur sût lire : la

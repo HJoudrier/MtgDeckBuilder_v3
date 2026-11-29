@@ -105,7 +105,7 @@ function restaureDates(brut) {
 /* « 12/11/2026 » */
 function dateFr(d) {
   const [a, m, j] = d.split('-');
-  return `${j}/${m}/${a}`;
+  return langue() === 'fr' ? `${j}/${m}/${a}` : `${j}/${m}/${a}`;
 }
 
 /* Ce que la ligne et la vignette disent : la première date, et combien d'autres. */
@@ -118,9 +118,9 @@ function resumeDates(nom) {
 /* Le détail, pour l'infobulle et la fiche : une ligne par date. */
 function detailDates(nom) {
   const q = S.collection.get(nom) || 0, l = S.collectionDates.get(nom) || [];
-  const lignes = l.map(([d, n]) => `${n} ex. le ${dateFr(d)}`);
+  const lignes = l.map(([d, n]) => t('dates.le', {n, date: dateFr(d)}));
   const inconnus = q - nbDates(nom);
-  if (inconnus > 0) lignes.push(`${inconnus} ex. à date inconnue`);
+  if (inconnus > 0) lignes.push(t('dates.inconnue', {n: inconnus}));
   return lignes;
 }
 

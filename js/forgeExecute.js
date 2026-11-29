@@ -20,7 +20,7 @@ function* paieUnlessForge(P, t, env) {
     if (c.cout.vie && P.joueurs[j].vie <= c.cout.vie) continue;
     if (autre && !coutAutrePossible(P, j, porteur, autre)) continue;
     if (!planPaiement(P, j, c.cout.mana, 0)) continue;
-    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Payer ${t.UnlessCost} ?`, source: env.ctx.source,
+    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.payer', {cout: t.UnlessCost}), source: env.ctx.source,
       extra: {saufForge: {contre: t.UnlessSwitched !== 'True'}}});
     if (r === 1 && paieMana(P, j, c.cout.mana, 0)) { if (autre) yield* paieAutre(P, j, porteur, autre); return true; }
   }
@@ -62,7 +62,7 @@ function* executeForge(P, op, ctx) {
       (!c.cout.exileDeclencheur || (!!decl && decl.zone === 'cimetiere'));
     /* `Mandatory` : le coût se paie sans qu'on le demande, s'il le peut. */
     const r = !ok ? 0 : /\bMandatory\b/.test(op.coutInterne) ? 1
-      : yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: `Payer ${op.coutInterne} ?`, source: ctx.source, extra: {ops: [op]}});
+      : yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.payer', {cout: op.coutInterne}), source: ctx.source, extra: {ops: [op]}});
     if (r === 1 && payeX) {
       const max = maxX(P, ctx.ctrl, brut.cout.mana), opts = Array.from({length: max + 1}, (_, i) => i);
       ctx.x = opts[(yield question(P, ctx.ctrl, 'x', opts, {defaut: max, source: ctx.source}))] || 0;
@@ -84,7 +84,7 @@ function* executeForge(P, op, ctx) {
     if (j == null) return;
     /* Ce qu'on a révélé juste avant (Etali : les cartes exilées) se montre avec la question (js/jeuRevelations.js). */
     const rev = revelationPour(P, null);
-    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: op.texte || 'Le faire ?', source: ctx.source, extra: {ops: [op], ...(rev ? {revelees: rev} : {})}});
+    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: op.texte || msg('q.leFaire'), source: ctx.source, extra: {ops: [op], ...(rev ? {revelees: rev} : {})}});
     if (r !== 1) return;
   }
   if (t.UnlessCost) {

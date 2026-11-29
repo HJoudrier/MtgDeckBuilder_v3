@@ -42,7 +42,7 @@ function* paieAutreB(P, j, o, c) {
   if (c.exileDessus) for (let k = 0; k < c.exileDessus && J.bibliotheque.length; k++) deplace(P, J.bibliotheque[J.bibliotheque.length - 1], 'exil');
   if (c.exileTousCim) {
     const ids = [].concat(...P.joueurs.map(K => K.cimetiere)).filter(id => id !== o.id && correspond(P, obj(P, id), c.exileTousCim.desc, o, j));
-    (yield* choisitCartes(P, j, ids, c.exileTousCim.n, 'Exiler d’un cimetière')).forEach(id => deplace(P, id, 'exil'));
+    (yield* choisitCartes(P, j, ids, c.exileTousCim.n, msg('qv.exilerUnCimetiere'))).forEach(id => deplace(P, id, 'exil'));
   }
   if (c.retireAny) {
     let reste = c.retireAny.n;
@@ -67,11 +67,11 @@ function* paieAutreB(P, j, o, c) {
   }
   if (c.exilVersCim) {
     const ids = J.exil.filter(id => correspond(P, obj(P, id), c.exilVersCim.desc, o, j));
-    (yield* choisitCartes(P, j, ids, c.exilVersCim.n, 'Du l’exil au cimetière')).forEach(id => deplace(P, id, 'cimetiere'));
+    (yield* choisitCartes(P, j, ids, c.exilVersCim.n, msg('qv.exilVersCimetiere'))).forEach(id => deplace(P, id, 'cimetiere'));
   }
   if (c.versBib) {
     const ids = J.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.versBib.desc, o, j));
-    (yield* choisitCartes(P, j, ids, c.versBib.n, 'Sous la bibliothèque')).forEach(id => deplace(P, id, 'dessous'));
+    (yield* choisitCartes(P, j, ids, c.versBib.n, msg('qv.sousBibliotheque'))).forEach(id => deplace(P, id, 'dessous'));
   }
   yield* paieAutreX(P, j, o, c);
 }

@@ -31,9 +31,9 @@ function voisinDansLeSens(P, j, sens) {
 }
 
 forgeEffet('ChooseDirection', [], function* (P, t, env) {
-  const i = yield* choisitUn(P, env.ctrl, ['Gauche', 'Droite'], 'Choisir un sens', 0, env.ctx.source);
+  const i = yield* choisitUn(P, env.ctrl, [msg('qv.gauche'), msg('qv.droite')], msg('q.choisirSens'), 0, env.ctx.source);
   choixDe(P, env.src).sens = i === 0 ? 1 : -1;
-  jn(P, `${P.joueurs[env.ctrl].nom} choisit la ${i === 0 ? 'gauche' : 'droite'}`);
+  jn(P, 'jn.choisitCote', {jo: P.joueurs[env.ctrl].nom, cote: msg(i === 0 ? 'jn.gauche' : 'jn.droite')});
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 /* « Each player gains control of all nonland permanents controlled by the next player in the chosen direction » : le permanent d'un
@@ -71,7 +71,7 @@ FORGE_API.DealDamage.gen = (g => function* (P, t, env) {
   if (t.PlayerChoices) P.joueurs.filter(J => !J.elimine).forEach(J => cands.push({j: J.i, nom: J.nom, hostile: J.i !== env.ctrl}));
   if (!cands.length) return;
   const pref = Math.max(0, cands.findIndex(c => c.hostile));
-  const i = yield* choisitUn(P, env.ctrl, cands.map(c => c.nom), 'Choisir qui subit les dégâts', pref, env.ctx.source);
+  const i = yield* choisitUn(P, env.ctrl, cands.map(c => c.nom), msg('q.quiSubit'), pref, env.ctx.source);
   const c = cands[i] || cands[0], n = forgeNombre(P, t.NumDmg || 0, env);
   infligeAvecExces(P, t, env, sourceDegats(P, t, env), c.o || {j: c.j}, n);
 })(FORGE_API.DealDamage.gen);
@@ -97,7 +97,7 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
   /* Une seule cible, ou aucune : sans elle rien n'est posé, et rien n'est demandé. */
   const cible = objetsForge(P, t, env, 'Targeted').find(o => o && o.zone === 'champ' && !o.lki);
   if (!cible) return;
-  const i = liste.length > 1 ? yield* choisitUn(P, env.ctrl, liste, 'Choisir un marqueur', 0, env.ctx.source) : 0;
+  const i = liste.length > 1 ? yield* choisitUn(P, env.ctrl, liste, msg('q.choisirMarqueur'), 0, env.ctx.source) : 0;
   for (const ty of [...fixes, liste[i]]) yield* g(P, {...t, CounterTypes: undefined, TypeList: undefined, CounterType: ty}, env);
 })(FORGE_API.PutCounter.gen);
 forgeSait('param', 'PutCounter.TypeList');
@@ -154,8 +154,8 @@ paieTaxesAttaque = (g => function* (P, j, choisis) {
   /* On ne paie pas plus de vie qu'on n'en a : les attaquants les plus chers restent à terre. */
   while (taxes.length && total >= P.joueurs[j].vie) { const [id, n] = taxes.pop(); choisis.delete(id); total -= n; }
   if (!taxes.length) return;
-  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Payer ${total} PV pour attaquer ?`, extra: {taxeAttaque: total}});
-  if (r === 1 && !payerVieInterdit(P, j)) { payeVie(P, j, total, false); jn(P, `${P.joueurs[j].nom} paie ${total} PV pour attaquer`); return; }
+  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.pv.attaquer', {n: total}), extra: {taxeAttaque: total}});
+  if (r === 1 && !payerVieInterdit(P, j)) { payeVie(P, j, total, false); jn(P, 'jn.paiePourAttaquer', {jo: P.joueurs[j].nom, n: total}); return; }
   taxes.forEach(([id]) => choisis.delete(id));
 })(paieTaxesAttaque);
 
@@ -169,7 +169,7 @@ capaciteReduite = (g => function (P, j, o, k) {
   if (!k.cout || !k.cout.mana || k.genre === 'mana' || k.genre === 'loyaute') return r;
   let n = 0;
   for (const x of statiquesMode(P, 'ReduceCost')) {
-    const t = x.s.t, env = envStatique(x.src, x.s);
+    const t = x.s.t, env = envCout(x.src, x.s);
     if (!reduitCapaciteTenable(t) || (t.ValidSpell === 'Activated.YouCtrl' && j !== x.src.ctrl) || !objetOuRien(P, o, t.ValidCard, x.src, env) || !conditionForge(P, t, env)) continue;
     n += +t.Amount;
   }
@@ -208,7 +208,7 @@ FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
     for (const grp of groupes) {
       const ids = grp.map(o => o.id).filter(id => !deja.has(id));
       if (!ids.length) continue;
-      const pris = yield* choisitCartes(P, t.ControlledByPlayer === 'Remembered' ? env.ctrl : j, ids, 1, 'Choisir', 'cartes', t.Mandatory === 'True' ? 1 : 0);
+      const pris = yield* choisitCartes(P, t.ControlledByPlayer === 'Remembered' ? env.ctrl : j, ids, 1, msg('qv.choisir'), 'cartes', t.Mandatory === 'True' ? 1 : 0);
       pris.forEach(id => { deja.add(id); cumul.push(id); });
     }
   }

@@ -140,7 +140,7 @@ function vieReduite(P, j, n, degats) {
    instead » (js/jeuPartie.js). */
 function tourEnPlusSaute(P, j) {
   const ok = remplacementsPour(P, 'tourSaute', j).length > 0;
-  if (ok) jn(P, `${P.joueurs[j].nom} saute son tour en plus`);
+  if (ok) jn(P, 'jn.sauteTourEnPlus', {jo: P.joueurs[j].nom});
   return ok;
 }
 

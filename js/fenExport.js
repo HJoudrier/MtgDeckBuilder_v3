@@ -51,27 +51,27 @@ function exportModal(cible) {
   }, null, 2);
 
   const exemplaires = entries.reduce((n, e) => n + e.qty, 0);
-  openDialog(versDeck ? 'Exporter le deck' : 'Exporter la collection',
+  openDialog(versDeck ? t('export.deck') : t('export.collection'),
     `<div class="row" style="margin-bottom:8px">
-       ${versDeck ? `<span class="pill">Format <b>${f.label}</b></span>
-       ${S.commander ? `<span class="pill">Commandant <b>${esc(S.commander)}</b></span>` : ''}
-       <span class="pill"><b>${deckSize()}</b> cartes</span>`
-       : `<span class="pill"><b>${entries.length}</b> cartes différentes</span>
-       <span class="pill"><b>${exemplaires}</b> exemplaires</span>`}
-       ${annexes.map(x => `<span class="pill" title="Exportée sous l'en-tête « ${esc(x.a.anglais)} »">${esc(x.a.titre)} <b>${x.entries.reduce((n, e) => n + e.qty, 0)}</b></span>`).join('')}
-       <span class="pill">Valeur <b>${eur(entries.reduce((a,e)=>a+e.card.price*e.qty,0))}</b></span>
+       ${versDeck ? `<span class="pill">${t('entete.format')} <b>${f.label}</b></span>
+       ${S.commander ? `<span class="pill">${t('tuile.commandant')} <b>${esc(S.commander)}</b></span>` : ''}
+       <span class="pill">${t('export.nCartes', {n: deckSize()})}</span>`
+       : `<span class="pill">${t('export.nDifferentes', {n: entries.length})}</span>
+       <span class="pill">${t('export.nEx', {n: exemplaires})}</span>`}
+       ${annexes.map(x => `<span class="pill" title="${esc(t('export.sousEntete', {nom: x.a.anglais}))}">${esc(x.a.titre)} <b>${x.entries.reduce((n, e) => n + e.qty, 0)}</b></span>`).join('')}
+       <span class="pill">${t('commun.valeur')} <b>${eur(entries.reduce((a,e)=>a+e.card.price*e.qty,0))}</b></span>
      </div>
-     <div class="field"><label class="lab">Format d'export</label>
+     <div class="field"><label class="lab">${t('export.format')}</label>
        <div class="seg" id="expSeg">
-         <button data-exp="txt" aria-pressed="true">Texte MTGO (.txt)</button>
-         <button data-exp="csv" aria-pressed="false">Tableur CSV</button>
+         <button data-exp="txt" aria-pressed="true">${t('export.txt')}</button>
+         <button data-exp="csv" aria-pressed="false">${t('export.csv')}</button>
          <button data-exp="json" aria-pressed="false">JSON</button>
        </div>
      </div>
      <textarea id="expArea" readonly style="height:220px;margin-top:8px">${esc(txt)}</textarea>`,
-    `<button class="btn" id="expCopy">Copier dans le presse-papier</button>
-     <button class="btn pri" id="expDl">Télécharger le fichier</button>
-     <button class="btn" value="ok">Fermer</button>`);
+    `<button class="btn" id="expCopy">${t('export.copier')}</button>
+     <button class="btn pri" id="expDl">${t('export.telecharger')}</button>
+     <button class="btn" value="ok">${t('commun.fermer')}</button>`);
 
   let mode = 'txt';
   const data = () => mode === 'txt' ? txt : (mode === 'csv' ? csv : json);
@@ -89,7 +89,7 @@ function exportModal(cible) {
 
   const expCopy = document.getElementById('expCopy');
   if (expCopy) expCopy.onclick = () => {
-    navigator.clipboard.writeText(data()).then(() => toast(`${versDeck ? 'Deck' : 'Collection'} copié${versDeck ? '' : 'e'} dans le presse-papier.`));
+    navigator.clipboard.writeText(data()).then(() => toast(t(versDeck ? 'export.deckCopie' : 'export.collectionCopiee')));
   };
 
   const expDl = document.getElementById('expDl');
@@ -112,33 +112,33 @@ function openWantsModal(tout) {
     : aAcheter();
   if (!buys.length) {
     toast(tout
-      ? 'Aucune carte à acheter : tout ce que vos decks demandent, vous le possédez déjà.'
-      : 'Aucune carte à acheter : toutes les cartes du deck sont déjà dans votre collection.');
+      ? t('wl.vide')
+      : t('export.wantsDeckVide'));
     return;
   }
   const total = buys.reduce((t, l) => t + l.total, 0);
   const nb = buys.reduce((n, l) => n + l.qty, 0);
   const txt = buys.map(l => `${l.qty} ${l.card.name}`).join('\n');
 
-  openDialog(tout ? 'Liste d\'achats de tous les decks (Wants)' : `Liste d\'achats de « ${deckCourant().nom} » (Wants)`,
+  openDialog(tout ? t('export.wantsTous') : t('export.wantsDeck', {nom: deckCourant().nom}),
     `<div class="row" style="margin-bottom:8px">
-       <span class="pill"><b>${nb}</b> exemplaire(s)</span>
-       <span class="pill"><b>${buys.length}</b> carte(s) différentes</span>
-       <span class="pill">Estimation <b>${eur(total)}</b></span>
+       <span class="pill">${t('export.nEx', {n: nb})}</span>
+       <span class="pill">${t('export.nDifferentes', {n: buys.length})}</span>
+       <span class="pill">${t('export.estimation')} <b>${eur(total)}</b></span>
      </div>
      <p class="small muted">${tout
-       ? 'Tous decks confondus, ce que vous possédez déjà déduit.'
-       : `Pour « ${esc(deckCourant().nom)} » seul.`}
-       Copiez cette liste et collez-la directement dans une Wants List sur Cardmarket, ou utilisez le lien direct de chaque carte.</p>
+       ? t('export.tousDecks')
+       : esc(t('export.pourSeul', {nom: deckCourant().nom}))}
+       ${t('export.copiezWants')}</p>
      <textarea id="wantsArea" readonly style="height:180px">${esc(txt)}</textarea>
-     <div class="small muted" style="margin-top:6px">Format reconnu : « 1 Sol Ring » (une carte par ligne).</div>`,
-    `<button class="btn" id="wantsCopy">Copier la liste</button>
-     <a class="btn pri" href="https://www.cardmarket.com/fr/Magic/Wants" target="_blank" rel="noopener">Ouvrir Cardmarket Wants ↗</a>
-     <button class="btn" value="ok">Fermer</button>`);
+     <div class="small muted" style="margin-top:6px">${t('export.formatReconnu')}</div>`,
+    `<button class="btn" id="wantsCopy">${t('export.copierListe')}</button>
+     <a class="btn pri" href="https://www.cardmarket.com/fr/Magic/Wants" target="_blank" rel="noopener">${t('export.ouvrirWants')} ↗</a>
+     <button class="btn" value="ok">${t('commun.fermer')}</button>`);
 
   const wantsCopy = document.getElementById('wantsCopy');
   if (wantsCopy) wantsCopy.onclick = () => {
-    navigator.clipboard.writeText(txt).then(() => toast('Liste copiée dans le presse-papier.'));
+    navigator.clipboard.writeText(txt).then(() => toast(t('export.listeCopiee')));
   };
 }
 
@@ -153,17 +153,12 @@ function openWipeModal() {
   const cartes = collectionCards();
   const ex = cartes.reduce((n, e) => n + e.qty, 0);
   const auDeck = deckEntries().filter(e => (S.collection.get(e.card.name) || 0) > 0).length;
-  openDialog('Vider la collection',
-    `<p class="small">Cette action retire les ${ex.toLocaleString('fr-FR')} exemplaire(s) de votre collection,
-       soit ${cartes.length.toLocaleString('fr-FR')} carte(s) différente(s). Le deck, la réserve et les cartes
-       à l'étude sont conservés.</p>
-     ${auDeck ? `<p class="small muted">${auDeck} carte(s) du deck viennent de votre collection : elles y restent,
-       et seront désormais comptées à l'achat.</p>` : ''}
-     <p class="small muted">Pensez à faire une sauvegarde avant si vous souhaitez conserver la liste de vos cartes.
-       Pour tout reprendre à zéro — collection, deck et listes annexes —, la fenêtre des paramètres a
-       « Effacer les données locales ».</p>`,
-    `<button class="btn" value="cancel">Annuler</button>
-     <button class="btn danger" id="confirmWipe" value="ok">Vider la collection</button>`);
+  openDialog(t('export.viderCollection'),
+    `<p class="small">${t('export.viderAide', {ex, n: cartes.length})}</p>
+     ${auDeck ? `<p class="small muted">${t('export.viderAuDeck', {n: auDeck})}</p>` : ''}
+     <p class="small muted">${t('export.viderSauvegarde')}</p>`,
+    `<button class="btn" value="cancel">${t('commun.annuler')}</button>
+     <button class="btn danger" id="confirmWipe" value="ok">${t('export.viderCollection')}</button>`);
 
   const confirmWipe = document.getElementById('confirmWipe');
   if (confirmWipe) confirmWipe.onclick = () => {
@@ -171,8 +166,8 @@ function openWipeModal() {
     closeDialog();
     /* La collection commande les candidates — ce qu'on possède, ce qu'il faut
        acheter : elles sont à rebâtir, comme après un import. */
-    recalculerAvecProgression('Collection vidée : les cartes retenues et les suggestions sont reprises.');
-    toast('Collection vidée. Le deck et les listes annexes sont conservés.');
+    recalculerAvecProgression(t('export.videeReprise'));
+    toast(t('export.videe'));
   };
 }
 

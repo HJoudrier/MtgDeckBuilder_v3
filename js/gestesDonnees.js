@@ -9,7 +9,7 @@
 function gestesDonnees(act, b) {
   if (act === 'saveNow') {
     save();
-    toast(saveState === 'ok' ? 'Données enregistrées dans ce navigateur.' : (saveError || 'Enregistré.'));
+    toast(saveState === 'ok' ? t('gdon.enregistrees') : (saveError || t('gdon.enregistre')));
     return true;
   }
 
@@ -23,13 +23,10 @@ function gestesDonnees(act, b) {
   }
 
   if (act === 'saveWipe') {
-    openDialog('Effacer les données locales',
-      `<p class="small">Cette action supprime la collection, le deck et les préférences enregistrés dans ce navigateur. Elle est irréversible, sauf si vous avez exporté un fichier.</p>
-       ${nuageConnecte() ? `<div class="warnbox">La synchronisation est branchée sur Dropbox. Elle sera
-         <b>déconnectée</b> en même temps : sans cela, l'effacement se propagerait à votre autre
-         appareil, ou tout reviendrait au prochain accord. Le fichier de là-bas, lui, reste
-         intact.</div>` : ''}`,
-      '<button class="btn" value="cancel" onclick="closeDialog()">Annuler</button><button class="btn danger" id="okWipeLocal" value="ok">Effacer définitivement</button>');
+    openDialog(t('gdon.effacerTitre'),
+      `<p class="small">${t('gdon.effacerAide')}</p>
+       ${nuageConnecte() ? `<div class="warnbox">${t('gdon.effacerNuage')}</div>` : ''}`,
+      `<button class="btn" value="cancel" onclick="closeDialog()">${t('commun.annuler')}</button><button class="btn danger" id="okWipeLocal" value="ok">${t('gdon.effacerDef')}</button>`);
     const okWipeLocal = document.getElementById('okWipeLocal');
     if (okWipeLocal) okWipeLocal.onclick = () => {
       /* Avant tout le reste : un effacement local ne doit pas voyager. */
@@ -46,7 +43,7 @@ function gestesDonnees(act, b) {
       saveError = '';
       closeDialog();
       renderAll();
-      toast('Données locales effacées.');
+      toast(t('gdon.effacees'));
     };
     return true;
   }
@@ -74,7 +71,7 @@ function gestesDonnees(act, b) {
     S.majIgnoree = CAT.majDispo;
     scheduleSave();
     closeDialog();
-    toast("Mise à jour reportée : elle reste accessible dans les paramètres (l'engrenage de l'entête).");
+    toast(t('gdon.majReportee'));
     return true;
   }
 
@@ -85,9 +82,9 @@ function gestesDonnees(act, b) {
       CAT.octets = 0;
       CAT.date = null;
       invaliderCandidats();
-      recalculerAvecProgression('Archive effacée : les suggestions se limitent de nouveau à votre collection.');
+      recalculerAvecProgression(t('gdon.archiveEffaceeReprise'));
       rafraichirFenetreSauvegarde();
-      toast("Archive du catalogue effacée.");
+      toast(t('gdon.archiveEffacee'));
     });
     return true;
   }
@@ -128,16 +125,16 @@ function gestesDonnees(act, b) {
   }
 
   if (act === 'clearDeck') {
-    openDialog('Vider le deck',
-      '<p class="small">Cette action retire toutes les cartes de la liste principale. La collection, la réserve et les cartes à l\'étude sont conservées — chaque liste annexe a son propre bouton « Vider ».</p>',
-      '<button class="btn" value="cancel" onclick="closeDialog()">Annuler</button><button class="btn danger" id="okClear" value="ok">Vider</button>');
+    openDialog(t('gdon.viderDeck'),
+      `<p class="small">${t('gdon.viderDeckAide')}</p>`,
+      `<button class="btn" value="cancel" onclick="closeDialog()">${t('commun.annuler')}</button><button class="btn danger" id="okClear" value="ok">${t('commun.vider')}</button>`);
     const okClear = document.getElementById('okClear');
     if (okClear) okClear.onclick = () => {
       S.deck.clear();
       S.commander = null;
       closeDialog();
-      recalculerAvecProgression('Liste principale vidée : les suggestions repartent d\'un deck vide.');
-      toast('Deck vidé. La collection et les listes annexes sont conservées.');
+      recalculerAvecProgression(t('gdon.listeVidee'));
+      toast(t('gdon.deckVide'));
     };
     return true;
   }

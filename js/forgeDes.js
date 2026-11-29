@@ -28,7 +28,7 @@ FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   else if (t.IgnoreLower) gardes = jets.slice().sort((a, b) => a - b).slice(Math.min(jets.length, forgeNombre(P, t.IgnoreLower, env)));
   let total = gardes.reduce((s, x) => s + x, 0) + forgeNombre(P, t.Modifier || 0, env);
   if (t.ChosenSVar && jets.length) {
-    const i = yield* choisitUn(P, env.ctrl, jets.map(String), 'Choisir un résultat', jets.indexOf(Math.max(...jets)), env.ctx.source);
+    const i = yield* choisitUn(P, env.ctrl, jets.map(String), msg('q.choisirResultat'), jets.indexOf(Math.max(...jets)), env.ctx.source);
     vars[t.ChosenSVar] = jets[i];
     if (t.OtherSVar) vars[t.OtherSVar] = jets.reduce((s, x, k) => s + (k === i ? 0 : x), 0);
     total = jets[i];
@@ -37,7 +37,7 @@ FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   if (t.DifferentResults) vars.DifferentResults = new Set(jets).size;
   if (t.MaxRollsResults) vars.MaxRolls = jets.filter(x => x === faces).length;
   if (jets.length === 1 && !t.ChosenSVar) total = yield* modifieJet(P, env.ctrl, total, faces);
-  jn(P, `${P.joueurs[env.ctrl].nom} lance ${jets.length > 1 ? jets.length + ' dés' : 'un dé'} : ${jets.join(', ')}${gardes.length !== jets.length || t.ChosenSVar ? ' → ' + total : ''}`);
+  jn(P, 'jn.lanceDes', {jo: P.joueurs[env.ctrl].nom, n: jets.length, jets: jets.join(', ') + (gardes.length !== jets.length || t.ChosenSVar ? ' → ' + total : '')});
   if (t.ResultSVar) vars[t.ResultSVar] = total;
   emet(P, {t: 'de', joueur: env.ctrl, n: total});
   const tr = tranchesDe(t.ResultSubAbilities).find(x => total >= x.a && total <= x.b);

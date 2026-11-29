@@ -35,7 +35,8 @@ function sousTypesCarte(card) {
 /* La couleur d'une carte, ramenée aux sept cases qu'on lit d'un coup d'œil :
    les cinq couleurs, le multicolore, l'incolore. L'identité fait foi — c'est
    elle qui commande en Commander, et c'est elle que les filtres emploient. */
-const COULEUR_LABEL = {W:'Blanc', U:'Bleu', B:'Noir', R:'Rouge', G:'Vert', M:'Multicolore', C:'Incolore'};
+const COULEUR_LABEL = {};
+['W', 'U', 'B', 'R', 'G', 'M', 'C'].forEach(k => Object.defineProperty(COULEUR_LABEL, k, {get: () => t('couleurs.' + k), enumerable: true}));
 const COULEUR_ORDRE = ['W', 'U', 'B', 'R', 'G', 'M', 'C'];
 
 /* Le seau de coût, celui de la courbe de mana : au-delà de sept, tout
@@ -59,26 +60,26 @@ const SANS = '—';   // la clé des cartes qu'un regroupement ne sait pas range
    --------------------------------------------------------------------- */
 const GROUPES = {
   aucun: {
-    label: 'Pas de groupe',
+    get label() { return t('groupes.mode.aucun'); },
     plat: true,
     cles: () => [''],
     libelle: () => ''
   },
   type: {
-    label: 'Type',
+    get label() { return t('groupes.mode.type'); },
     cles: c => [mainType(c)],
-    libelle: id => id,
+    libelle: id => nomType(id),
     rang: id => TYPE_ORDER.indexOf(id)
   },
   sousType: {
-    label: 'Sous-type',
+    get label() { return t('groupes.mode.sousType'); },
     multiple: true,
     cles: c => { const s = sousTypesCarte(c); return s.length ? s : [SANS]; },
-    libelle: id => id === SANS ? 'Sans sous-type' : id,
+    libelle: id => id === SANS ? t('groupes.sansSousType') : id,
     rang: id => id === SANS ? 1 : 0
   },
   couleur: {
-    label: 'Couleur',
+    get label() { return t('groupes.mode.couleur'); },
     cles: c => {
       const id = (c && c.identity) || [];
       if (!id.length) return ['C'];
@@ -88,25 +89,25 @@ const GROUPES = {
     rang: id => COULEUR_ORDRE.indexOf(id)
   },
   cmc: {
-    label: 'Coût de mana',
+    get label() { return t('groupes.mode.cmc'); },
     cles: c => [seauCmc(c)],
-    libelle: id => id === '7' ? 'Coût 7 et plus' : `Coût ${id}`,
+    libelle: id => id === '7' ? t('groupes.cout7') : t('groupes.cout', {n: id}),
     rang: id => parseInt(id, 10)
   },
   role: {
-    label: 'Rôle',
+    get label() { return t('groupes.mode.role'); },
     multiple: true,
     cles: c => { const r = [...((c && c.cats) || [])]; return r.length ? r : [SANS]; },
-    libelle: id => id === SANS ? 'Sans rôle' : (CATLABEL[id] || id),
+    libelle: id => id === SANS ? t('groupes.sansRole') : (CATLABEL[id] || id),
     rang: id => id === SANS ? 99 : Object.keys(CATLABEL).indexOf(id)
   },
   set: {
-    label: 'Édition',
+    get label() { return t('groupes.mode.set'); },
     cles: c => [c && c.set ? String(c.set).toUpperCase() : SANS],
     /* Le nom complet de l'édition n'est connu que si Scryfall l'a rapporté ;
        la première carte du groupe qui le porte le donne pour tout le groupe. */
     libelle: (id, entrees) => {
-      if (id === SANS) return 'Édition inconnue';
+      if (id === SANS) return t('groupes.editionInconnue');
       const nomme = (entrees || []).find(e => e.card.setName);
       return nomme ? `${nomme.card.setName} (${id})` : id;
     },
@@ -133,24 +134,24 @@ function tauxEdhrec(e, champ) {
 }
 
 const TRIS = {
-  alpha: {label:'Nom (A→Z)', cmp: (a, b) => a.card.name.localeCompare(b.card.name)},
-  cmc:   {label:'Coût de mana', cmp: (a, b) => (a.card.cmc || 0) - (b.card.cmc || 0) || a.card.name.localeCompare(b.card.name)},
-  price: {label:'Prix (décroissant)', cmp: (a, b) => (b.card.price || 0) - (a.card.price || 0) || a.card.name.localeCompare(b.card.name)},
+  alpha: {get label() { return t('tris.alpha'); }, cmp: (a, b) => a.card.name.localeCompare(b.card.name)},
+  cmc: {get label() { return t('tris.cmc'); }, cmp: (a, b) => (a.card.cmc || 0) - (b.card.cmc || 0) || a.card.name.localeCompare(b.card.name)},
+  price: {get label() { return t('tris.price'); }, cmp: (a, b) => (b.card.price || 0) - (a.card.price || 0) || a.card.name.localeCompare(b.card.name)},
   /* Ce que la carte coûte à acheter, tous exemplaires manquants compris : le
      tri d'origine de la liste d'achats, qui met en tête ce qui pèse le plus.
      Il ne vaut que là, seule liste dont les entrées portent une `ligne`. */
-  achat: {label:'Coût à acheter (décroissant)', cmp: (a, b) => ((b.ligne && b.ligne.total) || 0) - ((a.ligne && a.ligne.total) || 0) || a.card.name.localeCompare(b.card.name, 'fr')},
+  achat: {get label() { return t('tris.achat'); }, cmp: (a, b) => ((b.ligne && b.ligne.total) || 0) - ((a.ligne && a.ligne.total) || 0) || a.card.name.localeCompare(b.card.name, localeAffichage())},
   /* La date d'ajout la plus récente d'abord ; une carte sans date, que seule une collection saisie
      avant les dates peut porter, passe en dernier. */
-  ajout: {label:"Date d'ajout (récente d'abord)", cmp: (a, b) => { const x = derniereDate(a.card.name), y = derniereDate(b.card.name);
+  ajout: {get label() { return t('tris.ajout'); }, cmp: (a, b) => { const x = derniereDate(a.card.name), y = derniereDate(b.card.name);
     return (x && !y) ? -1 : (!x && y) ? 1 : x < y ? 1 : x > y ? -1 : a.card.name.localeCompare(b.card.name); }},
-  qty:   {label:'Quantité', cmp: (a, b) => (b.qty || 0) - (a.qty || 0) || a.card.name.localeCompare(b.card.name)},
-  type:  {label:'Type', cmp: (a, b) => TYPE_ORDER.indexOf(mainType(a.card)) - TYPE_ORDER.indexOf(mainType(b.card))
+  qty: {get label() { return t('tris.qty'); }, cmp: (a, b) => (b.qty || 0) - (a.qty || 0) || a.card.name.localeCompare(b.card.name)},
+  type: {get label() { return t('tris.type'); }, cmp: (a, b) => TYPE_ORDER.indexOf(mainType(a.card)) - TYPE_ORDER.indexOf(mainType(b.card))
            || (a.card.cmc || 0) - (b.card.cmc || 0) || a.card.name.localeCompare(b.card.name)},
-  score: {label:'Score', cmp: (a, b) => scoreEntree(b) - scoreEntree(a) || a.card.name.localeCompare(b.card.name)},
-  inclusion: {label:"Taux d'inclusion EDHREC",
+  score: {get label() { return t('tris.score'); }, cmp: (a, b) => scoreEntree(b) - scoreEntree(a) || a.card.name.localeCompare(b.card.name)},
+  inclusion: {get label() { return t('tris.inclusion'); },
     cmp: (a, b) => tauxEdhrec(b, 'inclusion') - tauxEdhrec(a, 'inclusion') || a.card.name.localeCompare(b.card.name)},
-  synergie:  {label:'Synergie EDHREC',
+  synergie: {get label() { return t('tris.synergie'); },
     cmp: (a, b) => tauxEdhrec(b, 'synergy') - tauxEdhrec(a, 'synergy') || a.card.name.localeCompare(b.card.name)}
 };
 

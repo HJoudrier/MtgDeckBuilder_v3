@@ -41,7 +41,7 @@ function* genresMarqueurs(P, o, type, j, src) {
   if (type !== 'Any' && type) return [genreMarqueur(type)];
   if (!l.length) return [];
   const pref = l.indexOf(l.slice().sort((a, b) => o.marq[b] - o.marq[a])[0]);
-  return [l[yield* choisitUn(P, j, l, 'Quel marqueur ?', pref, src)]];
+  return [l[yield* choisitUn(P, j, l, msg('q.quelMarqueur'), pref, src)]];
 }
 
 /* Déplacer des marqueurs : d'une source (`Source$`, une au choix parmi
@@ -56,7 +56,7 @@ forgeEffet('MoveCounter', ['Source', 'ValidSource', 'CounterType', 'CounterNum']
     dest = cibles.length ? cibles : forgeDefinis(P, t.Defined || 'Self', env);
     const cands = objetsZone(P, 'champ').filter(o => !dest.includes(o) && Object.values(o.marq).some(n => n > 0) &&
       forgeValideObjet(P, o, t.ValidSource, env.src, env.ctrl, env)).map(o => o.id);
-    const ch = yield* choisitCartes(P, env.ctrl, cands, 1, 'Déplacer les marqueurs de…', 'cartes');
+    const ch = yield* choisitCartes(P, env.ctrl, cands, 1, msg('qv.deplacerMarqueursDe'), 'cartes');
     src = obj(P, ch[0]);
   } else if (t.Defined) { src = cibles[0]; dest = forgeDefinis(P, t.Defined, env); }
   else { src = cibles[0]; dest = cibles.slice(1); }
@@ -92,7 +92,7 @@ forgeEffet('AddOrRemoveCounter', ['CounterType', 'CounterNum'], function* (P, t,
   for (const o of surChampForge(P, env.op.slot != null ? ciblesForge(P, env, false) : forgeDefinis(P, t.Defined || 'Self', env))) {
     const aMoi = o.ctrl === env.ctrl, genant = MARQUEURS_GENANTS.has(g);
     const pref = (o.marq[g] || 0) > 0 && aMoi === genant ? 1 : 0;
-    const i = (o.marq[g] || 0) > 0 ? yield* choisitUn(P, env.ctrl, ['Ajouter', 'Retirer'], `Marqueurs ${g} sur ${o.def.nom}`, pref, env.ctx.source) : 0;
+    const i = (o.marq[g] || 0) > 0 ? yield* choisitUn(P, env.ctrl, [msg('qv.ajouter'), msg('qv.retirer')], msg('q.marqueursSur', {genre: g, carte: o.def.nom}), pref, env.ctx.source) : 0;
     if (i === 0) poseMarqueurs(P, o, g, n, env.src);
     else { o.marq[g] = Math.max(0, o.marq[g] - n); P.ver++; }
   }
@@ -117,9 +117,9 @@ forgeEffet('NameCard', ['ValidCards', 'ValidDescription', 'AtRandom'], function*
   if (j == null) return;
   const noms = nomsDesignables(P, j, t.ValidCards);
   if (!noms.length) return;
-  const i = t.AtRandom === 'True' ? entierHasard(P.rng, noms.length) : yield* choisitUn(P, j, noms, 'Nommer une carte', 0, env.ctx.source);
+  const i = t.AtRandom === 'True' ? entierHasard(P.rng, noms.length) : yield* choisitUn(P, j, noms, msg('q.nommerCarte'), 0, env.ctx.source);
   choixDe(P, env.src).nom = noms[i];
-  jn(P, `${P.joueurs[j].nom} nomme ${noms[i]}`);
+  jn(P, 'jn.nomme', {jo: P.joueurs[j].nom, nom: noms[i]});
 }, (t, op) => { op.op = 'forge'; op.hostile = false; }, {prepare: t => !t.Defined || /^(You|Player\.\w+|Targeted|TargetedPlayer)$/.test(t.Defined)});
 
 /* Oublier ce qu'on a désigné : le nom, le joueur, la carte, le type, la
@@ -195,7 +195,7 @@ forgeEffet('Endure', ['Num'], function* (P, t, env) {
   const n = forgeNombre(P, t.Num || 1, env);
   if (n <= 0) return;
   const o = forgeDefinis(P, t.Defined || 'Self', env).find(x => x && x.j == null && x.zone === 'champ' && !x.lki);
-  const i = o ? yield* choisitUn(P, env.ctrl, [`${n} marqueur(s) +1/+1`, `Un Esprit ${n}/${n}`], 'Endurer', 0, env.ctx.source) : 1;
+  const i = o ? yield* choisitUn(P, env.ctrl, [msg('qv.marqueursPlus', {n}), msg('qv.esprit', {n})], msg('q.endurer'), 0, env.ctx.source) : 1;
   if (i === 0) poseMarqueurs(P, o, '+1/+1', n, env.src);
   else yield* creeJetonsForge(P, [defJetonCreature('Spirit', 'spirit', n, n, ['W'])], 1, [env.ctrl], false, env, false);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
@@ -208,8 +208,8 @@ forgeEffet('Learn', [], function* (P, t, env) {
   if (!J.main.length) return;
   const terrains = champDe(P, j).filter(o => estType(o, 'land')).length;
   const pref = terrains >= 5 && J.main.some(id => estType(obj(P, id), 'land')) ? 0 : 1;
-  if ((yield* choisitUn(P, j, ['Défausser une carte, puis piocher', 'Ne rien faire'], 'Apprendre', pref, env.ctx.source)) !== 0) return;
-  const ch = yield* choisitCartes(P, j, J.main.slice(), 1, 'Défausser', 'defausse');
+  if ((yield* choisitUn(P, j, [msg('qv.defausserPiocher'), msg('qv.rienFaire')], msg('q.apprendre'), pref, env.ctx.source)) !== 0) return;
+  const ch = yield* choisitCartes(P, j, J.main.slice(), 1, msg('qv.defausser'), 'defausse');
   if (!ch.length) return;
   defausseCarte(P, ch[0], j);
   yield* pioche(P, j, 1);
@@ -219,33 +219,10 @@ forgeEffet('Learn', [], function* (P, t, env) {
 
 const memeCible = (a, b) => (a && typeof a === 'object' ? 'j' + a.j : a) === (b && typeof b === 'object' ? 'j' + b.j : b);
 
-/* « Change the target of target spell with a single target » : chaque
-   emplacement à une cible en reçoit une autre, légale pour le lanceur du
-   sort. `DefinedMagnet$` impose la nouvelle (Spellskite) ; sinon qui
-   résout choisit — l'IA, comme si elle lançait le sort. */
+/* « Change the target of target spell or ability » : l'effet vit dans
+   js/forgeCiblesPile.js, qui sait aussi viser une capacité sur la pile. */
 forgeEffet('ChangeTargets', ['Optional', 'DefinedMagnet', 'ChangeSingleTarget'], function* (P, t, env) {
-  const sorts = (env.op.slot != null ? ciblesForge(P, env, false) : forgeDefinis(P, t.Defined || 'Targeted', env)).filter(o => o && o.j == null && o.zone === 'pile');
-  const aimant = t.DefinedMagnet ? forgeDefinis(P, t.DefinedMagnet, env)[0] : null;
-  for (const s of sorts) {
-    const item = P.pile.find(it => it.sort && it.id === s.id), so = item && obj(P, item.id);
-    if (!item || !so) continue;
-    for (const ef of item.effets) for (let si = 0; si < (ef.slots || []).length; si++) {
-      const avant = ef.cibles[si] || [];
-      if (avant.length !== 1) continue;
-      const cands = ciblesLegales(P, ef.slots[si], so, item.ctrl, so.def.couleurs).filter(c => !memeCible(c, avant[0]));
-      if (!cands.length) continue;
-      let k = -1;
-      if (aimant) k = cands.findIndex(c => memeCible(c, aimant.j != null ? {j: aimant.j} : aimant.id));
-      else {
-        const r = yield question(P, env.ctrl, 'cibles', cands, {min: t.Optional === 'True' ? 0 : 1, max: 1, multi: true,
-          source: env.src && env.src.id, extra: {slot: ef.slots[si], indice: si, ops: ef.ops}});
-        k = Array.isArray(r) ? (r.length ? r[0] : -1) : r;
-      }
-      if (k == null || k < 0 || cands[k] == null) continue;
-      ef.cibles[si] = [cands[k]];
-      jn(P, `${so.def.nom} change de cible`);
-    }
-  }
+  yield* changeCibles(P, t, env);
 }, (t, op) => { op.op = 'forge'; op.hostile = true; });
 
 /* —— Une phase de plus ——————————————————————————————————————————— */
@@ -270,7 +247,7 @@ function ajoutePhase(P, t, n) {
   if (apres >= 0) i = apres;
   else if (t.ExtraPhase !== 'Upkeep') while (i + 1 < file.length && !FINS_DE_PHASE.has(file[i])) i++;
   for (let k = 0; k < Math.min(n, 5); k++) file.splice(i + 1, 0, ...ajout, ...(t.FollowedBy ? PHASES_FORGE[t.FollowedBy] || [] : []));
-  jn(P, `Une phase de plus : ${t.ExtraPhase}`);
+  jn(P, 'jn.phaseDePlus', {phase: t.ExtraPhase});
 }
 
 /* La même phase de plus, lue dans l'oracle (« After this combat phase, there

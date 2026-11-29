@@ -36,7 +36,7 @@ async function chargerGameChangers() {
   if (GC_BASE.etat === 'chargement') return;
   if (typeof fetch !== 'function') {
     GC_BASE.etat = 'erreur';
-    GC_BASE.erreur = 'ce navigateur ne sait pas interroger Scryfall';
+    GC_BASE.erreur = t('commun.sansScryfall');
     return;
   }
   if (!GC_BASE.noms.size) await reprendreGameChangers();
@@ -70,7 +70,7 @@ async function chargerGameChangers() {
   } catch(err) {
     /* Une liste déjà en cache vaut mieux qu'un message d'erreur. */
     GC_BASE.etat = GC_BASE.noms.size ? 'ok' : 'erreur';
-    GC_BASE.erreur = err.message || 'échec réseau';
+    GC_BASE.erreur = err.message || t('commun.echecReseau');
   }
   if (typeof renderAll === 'function') renderAll();
 }

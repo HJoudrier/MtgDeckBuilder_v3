@@ -154,14 +154,14 @@ coutAutrePossible = (g => function (P, j, o, c) {
 })(coutAutrePossible);
 paieAutre = (g => function* (P, j, o, c) {
   if (!c || (!c.conspire && c.sacId == null)) return yield* g(P, j, o, c);
-  if (c.conspire) (yield* choisitCartes(P, j, conspirateurs(P, j, o).map(x => x.id), 2, 'Engager (conspire)', 'cartes', 2)).forEach(id => engageObjet(P, obj(P, id)));
+  if (c.conspire) (yield* choisitCartes(P, j, conspirateurs(P, j, o).map(x => x.id), 2, msg('qv.engagerConspire'), 'cartes', 2)).forEach(id => engageObjet(P, obj(P, id)));
   if (c.sacId != null && obj(P, c.sacId)) sacrifie(P, c.sacId);
   const r = {...c}; delete r.conspire; delete r.sacId;
   return yield* g(P, j, o, r);
 })(paieAutre);
 
 /* Conspire : « when you do, copy it » — un déclencheur au lancement. */
-const CAP_CONSPIRE = {genre: 'declenchee', texte: 'Conspire', effet: {ops: [{op: 'conspire', hostile: false}], cibles: [], modes: null}};
+const CAP_CONSPIRE = {genre: 'declenchee', texte: msg('cap.conspiration'), effet: {ops: [{op: 'conspire', hostile: false}], cibles: [], modes: null}};
 OPS.conspire = function* (P, op, ctx) {
   const it = P.pile.find(x => x.id === ctx.source);
   if (it) yield* copieSort(P, ctx.ctrl, obj(P, it.id), it, true);
@@ -193,13 +193,13 @@ function* epissures(P, j, s, d, cout, effets) {
   const ok = P.joueurs[j].main.map(id => obj(P, id)).filter(o => o && o.def.epissure && o.def.epissure.sur.some(t => types.includes(t)) &&
     payableAvec(P, j, s, sommeMana(cout, o.def.epissure.cout), 0));
   if (!ok.length) return cout;
-  for (const id of yield* choisitCartes(P, j, ok.map(o => o.id), ok.length, 'Greffer (splice)', 'cartes', 0)) {
+  for (const id of yield* choisitCartes(P, j, ok.map(o => o.id), ok.length, msg('qv.greffer'), 'cartes', 0)) {
     const o = obj(P, id), c2 = sommeMana(cout, o.def.epissure.cout);
     if (!payableAvec(P, j, s, c2, 0)) continue;
     const e = yield* prepareEffets(P, j, s, o.def.sort, d.couleurs);
     if (!e) continue;
     effets.push(...e); cout = c2;
-    jn(P, `${P.joueurs[j].nom} greffe ${o.def.nom} sur ${d.nom}`);
+    jn(P, 'jn.greffe', {jo: P.joueurs[j].nom, carte: o.def.nom, cible: d.nom});
   }
   return cout;
 }
@@ -211,10 +211,10 @@ function* epissures(P, j, s, d, cout, effets) {
 function* donneCadeau(P, d, id, ctx) {
   const opp = adversaires(P, ctx.ctrl);
   if (!d.cadeau || !opp.length) return;
-  const i = opp.length > 1 ? yield* choisitUn(P, ctx.ctrl, opp.map(k => P.joueurs[k].nom), 'Promettre le cadeau à', 0, id) : 0;
+  const i = opp.length > 1 ? yield* choisitUn(P, ctx.ctrl, opp.map(k => P.joueurs[k].nom), msg('q.cadeau'), 0, id) : 0;
   ctx.promis = opp[i];
   if (obj(P, id)) obj(P, id).cadeauPromis = true;
-  jn(P, `${P.joueurs[ctx.ctrl].nom} promet un cadeau à ${P.joueurs[ctx.promis].nom}`);
+  jn(P, 'jn.cadeau', {jo: P.joueurs[ctx.ctrl].nom, autre: P.joueurs[ctx.promis].nom});
   yield* executeOps(P, d.cadeau.ops, ctx);
 }
 OPS.cadeau = function* (P, op, ctx) {
@@ -242,16 +242,16 @@ function* encodeChiffre(P, item) {
   if (!o || P.cartes[o.cid].copieSort) return false;
   const cs = champDe(P, j).filter(estCreature);
   if (!cs.length) return false;
-  const pris = yield* choisitCartes(P, j, cs.map(x => x.id), 1, 'Encoder sur', 'cartes', 0);
+  const pris = yield* choisitCartes(P, j, cs.map(x => x.id), 1, msg('qv.encoder'), 'cartes', 0);
   if (!pris.length) return false;
   const n = deplace(P, item.id, 'exil'), c = obj(P, pris[0]);
   if (n == null) return true;
   obj(P, n).encodeSur = c.id;
   (c.anime = c.anime || []).push({fin: 'jamais', capacites: [CAP_CHIFFRE]}); P.ver++;
-  jn(P, `${o.def.nom} est encodé sur ${c.def.nom}`);
+  jn(P, 'jn.encode', {carte: o.def.nom, cible: c.def.nom});
   return true;
 }
-const CAP_CHIFFRE = {genre: 'declenchee', ecoutes: [{evt: 'degatsJoueur', sujet: 'soi', combat: true}], texte: 'Cipher',
+const CAP_CHIFFRE = {genre: 'declenchee', ecoutes: [{evt: 'degatsJoueur', sujet: 'soi', combat: true}], texte: msg('cap.chiffrement'),
   effet: {ops: [{op: 'chiffre', hostile: false}], cibles: [], modes: null}};
 
 /* Lancer une copie de chaque carte encodée sur la créature, sans payer. */

@@ -13,13 +13,13 @@
    n'annonce donc jamais mieux que « 1 ou 2 », et le 5 n'est qu'un signal.
    ===================================================================== */
 
-const PALIERS = {
-  1: {nom:'Exposition', anglais:'Exhibition', aide:'Decks à thème, pour le plaisir de la partie avant celui de gagner.'},
-  2: {nom:'Essentiel', anglais:'Core', aide:'Le niveau d\'un deck préconstruit récent : pas de Game Changer, pas de combo à deux cartes.'},
-  3: {nom:'Amélioré', anglais:'Upgraded', aide:'Jusqu\'à trois Game Changers, pas de combo à deux cartes qui gagne tôt.'},
-  4: {nom:'Optimisé', anglais:'Optimized', aide:'Aucune restriction hors de la liste des cartes bannies.'},
-  5: {nom:'Compétitif', anglais:'cEDH', aide:'Le deck le plus fort possible, construit pour un méta compétitif.'}
-};
+/* Le nom anglais est celui que Wizards publie : on le garde à côté du nom
+   français, puisque c'est sous lui que les tables en parlent. */
+const PALIERS = Object.fromEntries(['Exhibition', 'Core', 'Upgraded', 'Optimized', 'cEDH'].map((anglais, i) => [i + 1, {
+  anglais,
+  get nom() { return t(`palier.nom${i + 1}`); },
+  get aide() { return t(`palier.aide${i + 1}`); }
+}]));
 
 /* Les cartes qui détruisent, renvoient ou gèlent les terrains de toute la
    table, ou changent le mana qu'ils produisent. Le texte en reconnaît la
@@ -86,21 +86,21 @@ function criteresPalier() {
   const crit = [];
   crit.push({cle:'gc', label:'Game Changers', n:gc.length, cartes:gc, inconnu:!gcConnus,
     plancher: !gcConnus ? null : (gc.length > 3 ? 4 : (gc.length ? 3 : 1)),
-    regle:'Aucun aux paliers 1 et 2, trois au plus au palier 3.'});
-  crit.push({cle:'mld', label:'Destruction massive de terrains', n:mld.length, cartes:mld,
-    plancher: mld.length ? 4 : 1, regle:'Interdite jusqu\'au palier 3.'});
-  crit.push({cle:'tours', label:'Tours supplémentaires', n:tours.length, cartes:tours,
+    regle: t('palier.regle.gc')});
+  crit.push({cle:'mld', label: t('palier.crit.mld'), n:mld.length, cartes:mld,
+    plancher: mld.length ? 4 : 1, regle: t('palier.regle.mld')});
+  crit.push({cle:'tours', label: t('palier.crit.tours'), n:tours.length, cartes:tours,
     plancher: tours.length >= 3 ? 4 : (tours.length ? 2 : 1),
-    regle:'Absents au palier 1, en petit nombre et jamais enchaînés aux paliers 2 et 3.'});
-  crit.push({cle:'tuteurs', label:'Tuteurs (hors terrains)', n:tuteurs.length, cartes:tuteurs,
-    plancher: tuteurs.length > 3 ? 3 : 1, regle:'Rares aux paliers 1 et 2.'});
+    regle: t('palier.regle.tours')});
+  crit.push({cle:'tuteurs', label: t('palier.crit.tuteurs'), n:tuteurs.length, cartes:tuteurs,
+    plancher: tuteurs.length > 3 ? 3 : 1, regle: t('palier.regle.tuteurs')});
   /* Un combo dont les deux pièces coûtent six mana ou moins peut gagner tôt :
      c'est la frontière que le palier 3 trace. */
   const tot = combos.filter(x => x.cout <= 6);
-  crit.push({cle:'combos', label:'Combos à deux cartes reconnus', n:combos.length, combos,
+  crit.push({cle:'combos', label: t('palier.crit.combos'), n:combos.length, combos,
     cartes:[...new Set(combos.flatMap(x => [x.a, x.b]))].map(find).filter(Boolean),
     plancher: tot.length ? 4 : (combos.length ? 3 : 1),
-    regle:'Aucun aux paliers 1 et 2 ; au palier 3, seulement s\'il ne gagne pas tôt.'});
+    regle: t('palier.regle.combos')});
   return {crit, rapides, gratuits, gc, combos};
 }
 
@@ -117,11 +117,11 @@ function estimePalier() {
   const tuteurs = r.crit.find(c => c.cle === 'tuteurs').n;
   const signaux = [
     r.gc.length >= 6 && `${r.gc.length} Game Changers`,
-    r.rapides.length >= 5 && `${r.rapides.length} sources de mana à 0 ou 1`,
-    tuteurs >= 5 && `${tuteurs} tuteurs`,
-    r.combos.some(x => x.cout <= 4) && 'un combo à quatre mana ou moins',
-    r.gratuits.length >= 2 && `${r.gratuits.length} sorts de protection gratuits`,
-    qte && cmcMoyen <= 2.6 && `un coût moyen de ${cmcMoyen.toFixed(2)}`
+    r.rapides.length >= 5 && t('palier.signal.rapides', {n: r.rapides.length}),
+    tuteurs >= 5 && t('palier.signal.tuteurs', {n: tuteurs}),
+    r.combos.some(x => x.cout <= 4) && t('palier.signal.combo'),
+    r.gratuits.length >= 2 && t('palier.signal.gratuits', {n: r.gratuits.length}),
+    qte && cmcMoyen <= 2.6 && t('palier.signal.cout', {n: nombreAna(cmcMoyen)})
   ].filter(Boolean);
   const competitif = palier === 4 && signaux.length >= 4;
   return {palier, competitif, signaux, raisons, ...r, inconnu: r.crit.some(c => c.inconnu)};

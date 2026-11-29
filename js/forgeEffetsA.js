@@ -129,13 +129,13 @@ forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'S
     /* « Up to two basic land cards that share a land type » (Myriad Landscape) :
        la première se choisit librement, la seconde parmi celles de son type. */
     if (t.ShareLandType === 'True' && n > 1) {
-      pris = yield* choisitCartes(P, qui, ids, 1, 'Chercher', 'cartes', 0);
+      pris = yield* choisitCartes(P, qui, ids, 1, msg('qv.chercher'), 'cartes', 0);
       if (pris.length) {
         const type = id => (obj(P, id).def.sousTypes || []).find(x => TERRAINS_DE_BASE.includes(x));
-        pris = pris.concat(yield* choisitCartes(P, qui, ids.filter(id => id !== pris[0] && type(id) === type(pris[0])), n - 1, 'Chercher', 'cartes', 0));
+        pris = pris.concat(yield* choisitCartes(P, qui, ids.filter(id => id !== pris[0] && type(id) === type(pris[0])), n - 1, msg('qv.chercher'), 'cartes', 0));
       }
     } else if (chaqueFiltres(t.ChangeType)) pris = yield* choisitChacun(P, qui, ids, chaqueFiltres(t.ChangeType), env);
-    else pris = yield* choisitCartes(P, qui, ids, n, 'Chercher', 'cartes', t.Mandatory === 'True' ? n : 0);
+    else pris = yield* choisitCartes(P, qui, ids, n, msg('qv.chercher'), 'cartes', t.Mandatory === 'True' ? n : 0);
     objets = pris.map(id => obj(P, id));
     if (zones.includes('bibliotheque') && t.Shuffle !== 'False' && t.NoShuffle !== 'True') ctx._melange = j;
   } else objets = objetsForge(P, t, env).filter(o => dansOrigine(o, t.Origin));
@@ -195,8 +195,8 @@ forgeEffet('Discard', ['NumCards', 'Mode', 'DiscardValid', 'RememberDiscarded'],
     let ids;
     if (t.Mode === 'Hand') ids = main;
     else if (t.Mode === 'Random') ids = melangeHasard(P.rng, main.slice()).slice(0, n);
-    else if (t.Mode === 'RevealYouChoose') ids = yield* choisitCartes(P, env.ctrl, main, n, 'Faire défausser', 'defausse');
-    else if (!t.Mode || t.Mode === 'TgtChoose') ids = yield* choisitCartes(P, j, main, n, 'Défausser', 'defausse');
+    else if (t.Mode === 'RevealYouChoose') ids = yield* choisitCartes(P, env.ctrl, main, n, msg('qv.faireDefausser'), 'defausse');
+    else if (!t.Mode || t.Mode === 'TgtChoose') ids = yield* choisitCartes(P, j, main, n, msg('qv.defausser'), 'defausse');
     else return;
     ids.forEach(id => { const nid = defausseCarte(P, id, j); if (t.RememberDiscarded === 'True') retiensForge(env.ctx, nid); });
   }

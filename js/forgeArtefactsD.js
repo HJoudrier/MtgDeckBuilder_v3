@@ -27,7 +27,7 @@ function valeurEquipage(P, x) {
 equipagePossible = function (P, j, o, n) { return equipiers(P, j, o).reduce((s, x) => s + valeurEquipage(P, x), 0) >= n; };
 paieEquipage = function* (P, j, o, n) {
   const cands = equipiers(P, j, o);
-  const ids = yield* choisitCartes(P, j, cands.map(x => x.id), cands.length, 'Équipage', 'cartes', 1);
+  const ids = yield* choisitCartes(P, j, cands.map(x => x.id), cands.length, msg('qv.equipage'), 'cartes', 1);
   const pris = ids.map(id => obj(P, id));
   let total = pris.reduce((s, x) => s + valeurEquipage(P, x), 0);
   /* Trop peu choisi : on complète par les plus faibles. */

@@ -83,10 +83,10 @@ function restrictionsActives() {
   const actives = [];
   const sel = couleursRestriction(rest);
   if (sel) {
-    const mode = rest.modeCouleurs === 'atleast' ? 'au moins une de '
-               : rest.modeCouleurs === 'exact' ? 'exactement ' : '';
-    actives.push({texte: `Couleurs : ${mode}${nomCombinaisonCouleurs(sel)}`
-                       + (rest.suitCommandant ? ' (du commandant)' : '')});
+    const mode = rest.modeCouleurs === 'atleast' ? t('restr.auMoins')
+               : rest.modeCouleurs === 'exact' ? t('restr.exactement') : '';
+    actives.push({texte: t('restr.couleurs', {mode, nom: nomCombinaisonCouleurs(sel)})
+                       + (rest.suitCommandant ? ' ' + t('restr.duCommandant') : '')});
   }
   filtresActifs(rest).forEach(a => actives.push({texte:a.texte}));
   return actives;

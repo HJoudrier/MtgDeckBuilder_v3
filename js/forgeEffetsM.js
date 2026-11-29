@@ -31,9 +31,9 @@ forgeEffet('Exploit', [], function* (P, t, env) {
   if (!s) return;
   const ids = champDe(P, j).filter(estCreature).map(x => x.id);
   if (!ids.length) return;
-  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: 'Exploit : sacrifier une créature ?', source: s.id});
+  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.exploit'), source: s.id});
   if (r !== 1) return;
-  const [id] = yield* choisitCartes(P, j, ids, 1, 'Sacrifier', 'sacrifice', 1);
+  const [id] = yield* choisitCartes(P, j, ids, 1, msg('qv.sacrifier'), 'sacrifice', 1);
   const o = id != null ? obj(P, id) : null;
   if (!o) return;
   const lki = instantane(P, o), lkiSource = s.zone === 'champ' ? instantane(P, s) : s.lki || s;

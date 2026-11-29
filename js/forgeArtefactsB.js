@@ -33,7 +33,7 @@ paieTaxesAttaque = (g => function* (P, j, choisis) {
       const vide = coutManaVide(), blanc = {...vide, couleurs: {...vide.couleurs, W: 1}, total: 1};
       const peutMana = !!planPaiement(P, j, blanc, 0), peutVie = P.joueurs[j].vie > 2 && !payerVieInterdit(P, j);
       if (!peutMana && !peutVie) { choisis.delete(id); break; }
-      const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Payer {W/P} pour attaquer avec ${nomObj(P, id)} ?`, extra: {taxeAttaque: 1}});
+      const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.pv.phyrexian', {carte: nomObj(P, id)}), extra: {taxeAttaque: 1}});
       if (r !== 1) { choisis.delete(id); break; }
       if (peutMana && paieMana(P, j, blanc, 0)) continue;
       if (peutVie) payeVie(P, j, 2, false); else { choisis.delete(id); break; }

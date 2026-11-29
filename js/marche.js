@@ -8,21 +8,13 @@ const CONDITIONS = [
 ];
 const COND_MULT = {MT:1.35, NM:1.15, EX:1.00, GD:0.88, LP:0.78, PL:0.68, PO:0.50};
 
-const CM_LANGS = [
-  ['any','Indifférente'], ['FR','Français'], ['EN','Anglais'], ['DE','Allemand'],
-  ['ES','Espagnol'], ['IT','Italien'], ['JP','Japonais']
-];
+const CM_LANGS = pairesTraduites(['any', 'FR', 'EN', 'DE', 'ES', 'IT', 'JP'], 'cm.langue.');
 const LANG_MULT = {any:1, FR:1.06, EN:1.00, DE:0.98, ES:0.95, IT:0.95, JP:1.12};
 
-const SELLER_TYPES = [
-  ['any','Indifférent'], ['private','Particulier'], ['commercial','Professionnel'], ['powerseller','Powerseller']
-];
+const SELLER_TYPES = pairesTraduites(['any', 'private', 'commercial', 'powerseller'], 'cm.vendeur.');
 const SELLER_MULT = {any:1, private:0.97, commercial:1.05, powerseller:1.03};
 
-const CM_COUNTRIES = [
-  ['any','Indifférent'], ['FR','France'], ['BE','Belgique'], ['DE','Allemagne'],
-  ['ES','Espagne'], ['IT','Italie'], ['NL','Pays-Bas']
-];
+const CM_COUNTRIES = pairesTraduites(['any', 'FR', 'BE', 'DE', 'ES', 'IT', 'NL'], 'cm.pays.');
 
 function cmLink(card) {
   return card.cmUrl || 'https://www.cardmarket.com/fr/Magic/Products/Search?searchString=' + encodeURIComponent(card.name);
@@ -54,14 +46,14 @@ function cmEstimate(card) {
 function bestOffer(card) {
   const price = cmEstimate(card);
   if (price === null || price > S.budget.perCard) return null;
-  const langLabel = (CM_LANGS.find(l => l[0] === S.achats.lang) || ['','Indifférente'])[1];
-  const typeLabel = (SELLER_TYPES.find(t => t[0] === S.achats.sellerType) || ['','Indifférent'])[1];
+  const langLabel = (CM_LANGS.find(l => l[0] === S.achats.lang) || CM_LANGS[0])[1];
+  const typeLabel = (SELLER_TYPES.find(v => v[0] === S.achats.sellerType) || SELLER_TYPES[0])[1];
   return {
     price,
     condition: S.achats.condition,
     lang: langLabel,
     seller: typeLabel,
-    country: (CM_COUNTRIES.find(c => c[0] === S.achats.country) || ['','Indifférent'])[1],
+    country: (CM_COUNTRIES.find(c => c[0] === S.achats.country) || CM_COUNTRIES[0])[1],
     estimate: true
   };
 }

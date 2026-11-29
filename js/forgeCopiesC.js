@@ -57,7 +57,7 @@ aCopier = (g => function* (P, t, env) {
   if (!t.ChoiceZone || !zone || zone === 'champ' || !t.Choices || env.op.slot != null || t.Defined) return yield* g(P, t, env);
   const ids = objetsZone(P, zone).filter(o => forgeValideObjet(P, o, t.Choices, env.src, env.ctrl, env)).map(o => o.id);
   if (!ids.length) return [];
-  return (yield* choisitCartes(P, env.ctrl, ids, 1, 'Copier', 'cartes', 1)).map(id => obj(P, id));
+  return (yield* choisitCartes(P, env.ctrl, ids, 1, msg('qv.copier'), 'cartes', 1)).map(id => obj(P, id));
 })(aCopier);
 
 /* `Clone` lit déjà ce que `defCopie()` fait de ces paramètres (js/forgeCopiesB.js) ; `AddSVars$` ne dit rien de plus

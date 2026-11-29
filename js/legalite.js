@@ -24,10 +24,9 @@ function ligneGameChangers() {
   const n = gc.reduce((x, e) => x + e.qty, 0);
   if (!n) return '';
   return `<div class="small muted" style="margin:8px 0 0">
-    ${n} carte(s) classée(s) <b style="color:var(--gc-txt)">Game Changer</b> par Wizards :
+    ${t('legal.gcClassees', {n})}
     ${gc.map(e => esc(e.card.name)).join(', ')}.
-    ${n > 3 ? 'Au-delà de trois, le deck relève des paliers 4 ou 5.'
-            : 'Le palier 2 n\'en admet aucune, le palier 3 jusqu\'à trois.'}</div>`;
+    ${n > 3 ? t('legal.gcAuDela') : t('legal.gcPaliers')}</div>`;
 }
 
 /* Ce que le format propose, à la taille du deck. C'est le point de départ :
@@ -99,7 +98,7 @@ const PINCEAU_ICONE = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidd
 function boutonCibles() {
   const n = Object.keys(ciblesReglees()).length;
   return `<button type="button" class="btn sm cible-edit" data-act="cibles"
-    title="Modifier les objectifs par rôle${n ? ` — ${n} réglé(s) à la main` : ''}">
+    title="${n ? t('legal.objectifsRegles', {n}) : t('legal.objectifs')}">
     ${PINCEAU_ICONE} Modifier</button>`;
 }
 
@@ -123,47 +122,46 @@ function gauge(label, val, tgt, role) {
      une jauge qui suit le format d'une qui suit ce qu'on lui a demandé. */
   const regle = typeof ciblesReglees()[role] === 'number';
   return `<button type="button" class="gauge ${actif?'actif':''}" data-act="toggleRole" data-role="${esc(role||'')}"
-      aria-pressed="${actif}" title="${actif ? 'Retirer ce rôle des filtres' : 'Ne garder que les cartes tenant ce rôle, partout'}">
-    <div class="top"><span>${label}${regle ? ' <span class="cible-marque" title="Objectif réglé à la main">•</span>' : ''}</span>
+      aria-pressed="${actif}" title="${actif ? t('legal.retirerRole') : t('legal.garderRole')}">
+    <div class="top"><span>${label}${regle ? ` <span class="cible-marque" title="${t('legal.objectifMain')}">•</span>` : ''}</span>
       <span class="mono">${val} / ${tgt} ${ecartJauge(val, tgt)}</span></div>
     <div class="track"><div class="fill" style="width:${pct}%;background:${col}"></div></div></button>`;
 }
 
 function legality() {
   const f = fmt(), n = deckSize(), msgs = [];
-  if (n > f.size) msgs.push(`${n-f.size} carte(s) de trop (${n}/${f.size}).`);
-  if (n < f.size) msgs.push(`Il manque ${f.size-n} carte(s) pour atteindre ${f.size}.`);
+  if (n > f.size) msgs.push(t('legal.trop', {n: n-f.size, compte: `${n}/${f.size}`}));
+  if (n < f.size) msgs.push(t('legal.manque', {n: f.size-n, taille: f.size}));
   deckEntries().forEach(e => {
     if (e.qty > f.maxCopies && !/^Basic Land/i.test(e.card.type))
-      msgs.push(`${e.card.name} : ${e.qty} copies pour ${f.maxCopies} autorisée(s).`);
+      msgs.push(t('legal.copies', {nom: e.card.name, n: e.qty, max: f.maxCopies}));
   });
-  if (f.commander && !S.commander) msgs.push('Aucun commandant désigné.');
+  if (f.commander && !S.commander) msgs.push(t('legal.sansCmd'));
   const jetons = deckEntries().filter(e => e.card.isToken);
-  if (jetons.length) msgs.push(`${jetons.length} jeton(s) dans le deck (${jetons.slice(0,3).map(e=>e.card.name).join(', ')}) : un jeton ne se joue pas depuis la main.`);
+  if (jetons.length) msgs.push(t('legal.jetons', {n: jetons.length, liste: jetons.slice(0,3).map(e=>e.card.name).join(', ')}));
   /* Le deck ne masque jamais une carte illégale — elle doit rester retirable —
      donc c'est ici qu'elle se signale. */
   const illegales = deckEntries().filter(e => carteLegale(e.card) === false);
-  if (illegales.length) msgs.push(`${illegales.length} carte(s) non légale(s) en ${f.label} : ${
-    illegales.slice(0,3).map(e => e.card.name).join(', ')}${illegales.length > 3 ? '…' : ''}.`);
+  if (illegales.length) msgs.push(t('legal.illegales', {n: illegales.length, format: f.label,
+    liste: illegales.slice(0,3).map(e => e.card.name).join(', ') + (illegales.length > 3 ? '…' : '')}));
   /* Pour la même raison, la restriction du deck ne masque pas ses propres
      cartes : elle les signale ici. */
   const hors = cartesHorsRestriction();
-  if (hors.length) msgs.push(`${hors.length} carte(s) hors des restrictions de ce deck (${
-    texteRestrictionsActives(', ')}) : ${
-    hors.slice(0,3).map(e => e.card.name).join(', ')}${hors.length > 3 ? '…' : ''}.`);
+  if (hors.length) msgs.push(t('legal.horsRestrictions', {n: hors.length, restr: texteRestrictionsActives(', '),
+    liste: hors.slice(0,3).map(e => e.card.name).join(', ') + (hors.length > 3 ? '…' : '')}));
   deckEntries().forEach(e => {
     const possede = S.collection.get(e.card.name) || 0;
     if (e.qty > possede && S.budget.total <= 0)
-      msgs.push(`${e.card.name} : ${e.qty-possede} exemplaire(s) à acheter, alors que le budget est à zéro.`);
+      msgs.push(t('legal.achatSansBudget', {nom: e.card.name, n: e.qty-possede}));
   });
   const panier = spent();
   if (panier > S.budget.total && S.budget.total > 0)
-    msgs.push(`Cartes à acheter : ${eur(panier)} pour un budget de ${eur(S.budget.total)}.`);
+    msgs.push(t('legal.panier', {panier: eur(panier), budget: eur(S.budget.total)}));
   if (S.commander) {
     const cmd = find(S.commander);
     deckEntries().forEach(e => {
       const bad = e.card.identity.filter(c => !cmd.identity.includes(c));
-      if (bad.length) msgs.push(`${e.card.name} sort de l'identité couleur du commandant (${bad.join('')}).`);
+      if (bad.length) msgs.push(t('legal.horsIdentite', {nom: e.card.name, couleurs: bad.join('')}));
     });
   }
   if (S.format === 'perso') {
@@ -171,8 +169,8 @@ function legality() {
       if (!S.colors.has(c)) return;
       const n2 = deckEntries().filter(e => e.card.identity.includes(c)).reduce((a, e) => a + e.qty, 0);
       const l = S.custom.colorLimits[c];
-      if (n2 < l.min) msgs.push(`Couleur ${c} : ${n2} carte(s) pour un minimum de ${l.min}.`);
-      if (n2 > l.max) msgs.push(`Couleur ${c} : ${n2} carte(s) pour un maximum de ${l.max}.`);
+      if (n2 < l.min) msgs.push(t('legal.couleurMin', {c, n: n2, lim: l.min}));
+      if (n2 > l.max) msgs.push(t('legal.couleurMax', {c, n: n2, lim: l.max}));
     });
   }
   return msgs;

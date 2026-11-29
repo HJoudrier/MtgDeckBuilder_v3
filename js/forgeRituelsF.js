@@ -67,7 +67,7 @@ coutAutrePossibleB = (g => function (P, j, o, c) {
 paieAutreB = (g => function* (P, j, o, c) {
   if (c.choisitType && c.contempleType) {
     const types = typesContemplables(P, j, o, c.contempleType.n);
-    if (types.length) choixDe(P, o).type = types[yield* choisitUn(P, j, types, 'Choisir un type de créature', 0, o.id)];
+    if (types.length) choixDe(P, o).type = types[yield* choisitUn(P, j, types, msg('q.typeCreature'), 0, o.id)];
   }
   yield* g(P, j, o, c);
 })(paieAutreB);
@@ -83,10 +83,10 @@ FORGE_API.DigMultiple.gen = (g => function* (P, t, env) {
   for (const j of joueursForge(P, t, env)) {
     const dessus = P.joueurs[j].bibliotheque.slice(-n).reverse(), pris = [];
     if (!dessus.length) continue;
-    if (t.Reveal === 'True') jn(P, `${P.joueurs[j].nom} révèle ${dessus.map(id => obj(P, id).def.nom).join(', ')}`);
+    if (t.Reveal === 'True') jn(P, 'jn.revele', {jo: P.joueurs[j].nom, cartes: dessus.map(id => obj(P, id).def.nom).join(', ')});
     for (const v of String(t.ChangeValid || 'Card').split(',').map(x => x.trim()).filter(Boolean)) {
       const ok = dessus.filter(id => !pris.includes(id) && forgeValideObjet(P, obj(P, id), v, env.src, env.ctrl, env));
-      if (ok.length) pris.push(...(yield* choisitCartes(P, j, ok, 1, 'Prendre', 'cartes', 0)));
+      if (ok.length) pris.push(...(yield* choisitCartes(P, j, ok, 1, msg('qv.prendre'), 'cartes', 0)));
     }
     if (t.RememberChanged === 'True') pris.forEach(id => retiensForge(env.ctx, id));
     if (t.ImprintRest === 'True') dessus.filter(id => !pris.includes(id)).forEach(id => retiensEmpreinte(empreinteDe(P, env.ctx, env.src), id));
@@ -123,7 +123,7 @@ FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
       const ids = objetsZone(P, 'champ').filter(o => pour.includes(o.ctrl) && forgeValideObjet(P, o, t.Choices || 'Permanent', env.src, env.ctrl, env) &&
         forgeValideObjet(P, o, sorte, env.src, env.ctrl, env)).map(o => o.id);
       if (!ids.length) continue;
-      const pris = yield* choisitCartes(P, j, ids, 1, `Choisir : ${sorte}`, 'cartes', 1);
+      const pris = yield* choisitCartes(P, j, ids, 1, msg('qv.choisirSorte', {sorte}), 'cartes', 1);
       if (t.RememberChosen === 'True') pris.forEach(id => retiensForge(env.ctx, id));
     }
   }
@@ -152,9 +152,9 @@ forgeEffet('ChangeText', ['Defined', 'ChangeTypeWord', 'Duration'], function* (P
     const types = (o.def.sousTypes || []).filter(x => x.toLowerCase() !== vers.toLowerCase());
     if (!types.length) continue;
     const noms = types.map(x => x.charAt(0).toUpperCase() + x.slice(1));
-    const de = noms[yield* choisitUn(P, env.ctrl, noms, `Quel type de créature de ${o.def.nom} remplacer par ${vers} ?`, 0, env.ctx.source)];
+    const de = noms[yield* choisitUn(P, env.ctrl, noms, msg('q.remplacerType', {carte: o.def.nom, vers}), 0, env.ctx.source)];
     o.def = defTexteChange(o.def, de, vers);
     P.ver++;
-    jn(P, `${o.def.nom} : « ${de} » devient « ${vers} »`);
+    jn(P, 'jn.motDevient', {carte: o.def.nom, de, vers});
   }
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });

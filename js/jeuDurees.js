@@ -29,7 +29,7 @@ function durees(P) {
 function poseEffet(P, e) {
   durees(P);
   const ef = {id: P.prochainId++, zone: 'effet', att: null, marq: {}, mods: [], memo: [], memoJ: [], pose: P.tour, ...e};
-  ef.def = {nom: e.nom || 'Effet', capacites: e.capacites || [], statiques: e.statiques || [], couleurs: [], types: [],
+  ef.def = {nom: e.nom || 'Effect', capacites: e.capacites || [], statiques: e.statiques || [], couleurs: [], types: [],
     sousTypes: [], supers: [], mots: 0, params: {}};
   P.effets.push(ef);
   P.ver++;
@@ -137,7 +137,7 @@ function detruitObjet(P, o, sansRegen) {
   if (o.regen > 0 && !sansRegeneration) {
     o.regen--; o.engage = true; o.bless = 0; o.toucheMortel = false;
     if (P.combat) { P.combat.attaquants.delete(o.id); P.combat.bloqueurs.delete(o.id); P.combat.bloquesPar.delete(o.id); }
-    jn(P, `${o.def.nom} se régénère`);
+    jn(P, 'jn.regenere', {carte: o.def.nom});
     P.ver++;
     return false;
   }

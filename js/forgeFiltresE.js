@@ -155,7 +155,6 @@ forgeSait('filtre', 'DrawnThisTurn', 'leastPower', 'leastToughness', 'leastTough
    choice ». `Choices$ AnyColor,colorless` / `CardType`. Une couleur se garde comme avant (`protTemp`), l'incolore et un type
    se gardent comme un filtre sur la source (`protFiltresTemp`). */
 const TYPES_AU_CHOIX = ['Artifact', 'Battle', 'Creature', 'Enchantment', 'Instant', 'Land', 'Planeswalker', 'Sorcery'];
-const NOMS_TYPES_FR = {Artifact: 'artefact', Battle: 'bataille', Creature: 'créature', Enchantment: 'enchantement', Instant: 'éphémère', Land: 'terrain', Planeswalker: 'planeswalker', Sorcery: 'rituel'};
 FORGE_API.Protection.gen = (g => function* (P, t, env) {
   const ch = String(t.Choices || '');
   if (!/CardType|colorless/.test(ch) || !/Choice/.test(t.Gains || '')) return yield* g(P, t, env);
@@ -163,11 +162,11 @@ FORGE_API.Protection.gen = (g => function* (P, t, env) {
   for (const part of ch.split(',').map(x => x.trim())) {
     if (part === 'AnyColor') ['White', 'Blue', 'Black', 'Red', 'Green'].forEach(c => options.push({texte: c, couleur: FORGE_COULEURS[c]}));
     else if (FORGE_COULEURS[part]) options.push({texte: part, couleur: FORGE_COULEURS[part]});
-    else if (part === 'colorless') options.push({texte: 'Incolore', filtre: 'Card.colorless'});
-    else if (part === 'CardType') TYPES_AU_CHOIX.forEach(c => options.push({texte: 'Type : ' + (NOMS_TYPES_FR[c] || c), filtre: c}));
+    else if (part === 'colorless') options.push({texte: msg('couleur.C'), filtre: 'Card.colorless'});
+    else if (part === 'CardType') TYPES_AU_CHOIX.forEach(c => options.push({texte: msg('qv.type', {type: msg('typeCarte.' + c)}), filtre: c}));
   }
   if (!options.length) return;
-  const i = yield* choisitUn(P, env.ctrl, options.map(o => o.texte), 'Protection contre…', 0, env.ctx.source), x = options[i] || options[0];
+  const i = yield* choisitUn(P, env.ctrl, options.map(o => o.texte), msg('q.protection'), 0, env.ctx.source), x = options[i] || options[0];
   objetsForge(P, t, env).filter(o => o.zone === 'champ' && !o.lki).forEach(o => {
     if (x.couleur) o.protTemp = [...(o.protTemp || []), x.couleur]; else o.protFiltresTemp = [...(o.protFiltresTemp || []), x.filtre];
     P.ver++;

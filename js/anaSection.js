@@ -16,11 +16,7 @@
 
 let ANA_PERIME = true;
 
-const ANA_BLOCS = [
-  ['synthese', 'Synthèse'], ['palier', 'Palier'], ['courbe', 'Courbe et types'], ['couleurs', 'Couleurs'],
-  ['mains', 'Mains de départ'], ['miseenplace', 'Mise en place'], ['familles', 'Familles de capacités'],
-  ['roles', 'Rôles'], ['synergie', 'Synergie'], ['prix', 'Prix']
-];
+const ANA_BLOCS = pairesTraduites(['synthese', 'palier', 'courbe', 'couleurs', 'mains', 'miseenplace', 'familles', 'roles', 'synergie', 'prix'], 'ana.sommaire.');
 
 /* Le contexte de l'analyse, bâti une fois par rendu : chaque bloc y lit ce
    qu'il lui faut, et rien n'est compté deux fois. */
@@ -52,35 +48,35 @@ function contexteAnalyse() {
 }
 
 function anaSommaire() {
-  return `<nav class="ana-sommaire" aria-label="Sommaire de l'analyse">${ANA_BLOCS
+  return `<nav class="ana-sommaire" aria-label="${t('ana.sommaire')}">${ANA_BLOCS
     .filter(([id]) => id !== 'palier' || fmt().commander)
-    .map(([id, t]) => `<button type="button" class="pill" data-act="anaAller" data-cible="ana-${id}">${t}</button>`).join('')}</nav>`;
+    .map(([id, lib]) => `<button type="button" class="pill" data-act="anaAller" data-cible="ana-${id}">${lib}</button>`).join('')}</nav>`;
 }
 
 function anaPage(A) {
   const f = fmt();
   return `${anaSommaire()}
-    ${anaBloc('synthese', 'Synthèse', `Le deck entier, ${f.label} — la réserve, l'étude et les filtres de l'en-tête n'y entrent pas.`, anaSynthese(A))}
-    ${f.commander ? anaBloc('palier', 'Palier du Commander', 'Le palier (« bracket ») que les critères publiés par Wizards permettent de revendiquer.', anaPalierVue(A.palier)) : ''}
-    ${anaBloc('courbe', 'Courbe de mana et types', 'Les terrains sont exclus de la courbe ; un coût de 7 ou plus se range dans la dernière colonne.', anaCourbe(A))}
-    ${anaBloc('couleurs', 'Couleurs et base de mana', 'Ce que les coûts demandent, ce que les sources servent, et ce qui risque de rester en main.', anaCouleurs(A))}
-    ${anaBloc('mains', 'Mains de départ et pioche', 'Ce que la main de sept cartes réserve, et la chance de voir chaque rôle tôt dans la partie.', anaMains(A))}
-    ${anaBloc('miseenplace', 'Mise en place', 'Le mana dont le deck dispose, tour après tour, joué seul sur des milliers de mélanges.', anaMiseEnPlace(A))}
-    ${anaBloc('familles', 'Familles de capacités', 'Ce que les capacités du deck produisent, et ce dont elles se nourrissent, famille par famille.', anaFamillesVue())}
-    ${anaBloc('roles', 'Rôles, mots-clés et interaction', '', `${anaRolesVue()}<h4 class="ana-h4">Mots-clés</h4>${anaMotsClesVue()}<h4 class="ana-h4">Interaction</h4>${anaInteractionVue()}`)}
-    ${anaBloc('synergie', 'Synergie', 'À quel point les cartes du deck se nourrissent les unes les autres, d\'après le graphe des capacités.', anaSynergieVue(A.syn))}
-    ${anaBloc('prix', 'Prix et collection', 'Les prix estimés de Cardmarket, et ce qui manque encore à la collection.', anaPrix(A))}`;
+    ${anaBloc('synthese', t('ana.synthese'), esc(t('ana.syntheseAide', {format: f.label})), anaSynthese(A))}
+    ${f.commander ? anaBloc('palier', t('ana.palier'), t('ana.palierAide'), anaPalierVue(A.palier)) : ''}
+    ${anaBloc('courbe', t('ana.courbe'), t('ana.courbeAide'), anaCourbe(A))}
+    ${anaBloc('couleurs', t('ana.couleurs'), t('ana.couleursAide'), anaCouleurs(A))}
+    ${anaBloc('mains', t('ana.mains'), t('ana.mainsAide'), anaMains(A))}
+    ${anaBloc('miseenplace', t('ana.miseEnPlace'), t('ana.miseEnPlaceAide'), anaMiseEnPlace(A))}
+    ${anaBloc('familles', t('ana.familles'), t('ana.famillesAide'), anaFamillesVue())}
+    ${anaBloc('roles', t('ana.roles'), '', `${anaRolesVue()}<h4 class="ana-h4">${t('ana.motsCles')}</h4>${anaMotsClesVue()}<h4 class="ana-h4">${t('ana.interaction')}</h4>${anaInteractionVue()}`)}
+    ${anaBloc('synergie', t('ana.synergie'), t('ana.synergieAide'), anaSynergieVue(A.syn))}
+    ${anaBloc('prix', t('ana.prix'), t('ana.prixAide'), anaPrix(A))}`;
 }
 
 function renderN() {
   const corps = document.getElementById('bodyN'), indice = document.getElementById('hintN');
   if (!corps) return;
   const n = deckSize();
-  if (indice) indice.textContent = n ? `${deckCourant().nom || 'deck ouvert'} · ${n} carte(s), deck entier` : 'deck vide';
+  if (indice) indice.textContent = n ? t('ana.indice', {nom: deckCourant().nom || t('ana.deckOuvert'), n}) : t('ana.deckVide');
   if (S.onglet !== 'analyse') { ANA_PERIME = true; return; }
   ANA_PERIME = false;
   if (!n) {
-    corps.innerHTML = '<div class="empty">Le deck est vide : ajoutez-y des cartes depuis l\'onglet Cartes ou Construction pour en voir l\'analyse.</div>';
+    corps.innerHTML = `<div class="empty">${t('ana.vide')}</div>`;
     return;
   }
   const ancre = releveAncre();

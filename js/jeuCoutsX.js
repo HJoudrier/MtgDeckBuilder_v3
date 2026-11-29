@@ -71,11 +71,11 @@ function* paieAutreX(P, j, o, c) {
   if (c.ajoute) poseMarqueurs(P, o, c.ajoute.genre, c.ajoute.n, o);
   if (c.exileChamp) {
     const ids = champDe(P, j).filter(x => correspond(P, x, c.exileChamp.desc, o, j)).map(x => x.id);
-    (yield* choisitCartes(P, j, ids, c.exileChamp.n, 'Exiler', 'sacrifice')).forEach(id => deplace(P, id, 'exil'));
+    (yield* choisitCartes(P, j, ids, c.exileChamp.n, msg('qv.exiler'), 'sacrifice')).forEach(id => deplace(P, id, 'exil'));
   }
   if (c.mainVersBib) {
     const ids = J.main.filter(id => id !== o.id && correspond(P, obj(P, id), c.mainVersBib.desc, o, j));
-    (yield* choisitCartes(P, j, ids, c.mainVersBib.n, 'Mettre dessus', 'defausse')).forEach(id => deplace(P, id, 'dessus'));
+    (yield* choisitCartes(P, j, ids, c.mainVersBib.n, msg('qv.mettreDessus'), 'defausse')).forEach(id => deplace(P, id, 'dessus'));
   }
 }
 
@@ -117,7 +117,7 @@ function coutUnless(P, v, env) {
 function* cumulEffet(P, ctx, s) {
   const f = s.def.cumulFx, k = s.marq.age, J = P.joueurs[ctx.ctrl];
   if (f.genre === 'mana') { J.pool[f.couleur] += f.n * k; P.ver++; return; }
-  const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: `Payer l'entretien de ${s.def.nom} (${k}) : un adversaire gagne ${f.n * k} PV ?`, source: s.id,
+  const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.entretienAdverse', {carte: s.def.nom, k, n: f.n * k}), source: s.id,
     extra: {saufForge: {contre: false}}});
   const adv = r === 1 ? adversaires(P, ctx.ctrl)[0] : null;
   if (adv != null) gagneVie(P, adv, f.n * k); else sacrifie(P, s.id);
@@ -129,7 +129,7 @@ function* cumulAutre(P, ctx, s) {
   const a = s.def.cumulAutre, k = s.marq.age;
   const c = {...(a.vie ? {vie: a.vie * k} : {}), ...(a.sac ? {sac: {...a.sac, n: a.sac.n * k}} : {})};
   if (coutAutrePossible(P, ctx.ctrl, s, c) && !(c.vie && P.joueurs[ctx.ctrl].vie <= c.vie)) {
-    const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: `Payer l'entretien de ${s.def.nom} (${k}) ?`, source: s.id,
+    const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.entretien', {carte: s.def.nom, k}), source: s.id,
       extra: {saufForge: {contre: false}}});
     if (r === 1) { yield* paieAutre(P, ctx.ctrl, s, c); return; }
   }

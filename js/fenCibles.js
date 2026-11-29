@@ -23,11 +23,11 @@ function ligneCible(role, val, tgt, defaut) {
   return `<div class="cible-l">
     <div class="cible-nom">
       <label for="${id}">${esc(CATLABEL[role] || role)}${regle
-        ? ' <span class="cible-marque" title="Objectif réglé à la main">•</span>' : ''}</label>
-      <div class="small muted">${val} dans le deck · ${defaut} proposé${defaut > 1 ? 's' : ''} par ${esc(fmt().label)}</div>
+        ? ` <span class="cible-marque" title="${t('legal.objectifMain')}">•</span>` : ''}</label>
+      <div class="small muted">${esc(t('cibles.ligne', {n: val, defaut, format: fmt().label}))}</div>
     </div>
     <input type="number" id="${id}" class="cible-champ" data-role-cible="${esc(role)}"
-      min="0" max="${fmt().size}" step="1" value="${tgt}" aria-label="Objectif : ${esc(CATLABEL[role] || role)}">
+      min="0" max="${fmt().size}" step="1" value="${tgt}" aria-label="${esc(t('cibles.objectif', {role: CATLABEL[role] || role}))}">
   </div>`;
 }
 
@@ -40,12 +40,8 @@ function corpsCibles() {
     return `<div class="cibles-grille">
         ${Object.keys(base).map(r => ligneCible(r, cnt[r] || 0, tgt[r], base[r])).join('')}
       </div>
-      <div class="small muted">Ces objectifs ne sont pas une règle : ils disent ce que le deck vise, et l'atelier
-        s'en sert deux fois — les jauges les montrent, et la notation en tire ce qui manque au deck pour
-        classer les suggestions. Ils appartiennent au format en cours (${esc(fmt().label)}) : un autre format
-        garde les siens.</div>
-      <div class="small muted">${n ? `${n} objectif(s) réglé(s) à la main.` : 'Aucun objectif réglé : tous suivent le format.'}
-        « Réinitialiser » les rend tous à ce que le format propose.</div>`;
+      <div class="small muted">${esc(t('cibles.aide', {format: fmt().label}))}</div>
+      <div class="small muted">${n ? t('cibles.regles', {n}) : t('cibles.aucunRegle')} ${t('cibles.reinitAide')}</div>`;
   });
 }
 
@@ -71,10 +67,10 @@ async function appliquerCibles() {
 }
 
 function openCiblesModal() {
-  openDialog('Objectifs par rôle', corpsCibles(),
-    `<button type="button" class="btn foot-g" data-act="reinitCibles">Réinitialiser</button>
-     <button type="button" class="btn" data-act="closeDialog">Annuler</button>
-     <button type="button" class="btn pri" data-act="appliquerCibles">Appliquer</button>
+  openDialog(t('cibles.titre'), corpsCibles(),
+    `<button type="button" class="btn foot-g" data-act="reinitCibles">${t('commun.reinitialiser')}</button>
+     <button type="button" class="btn" data-act="closeDialog">${t('commun.annuler')}</button>
+     <button type="button" class="btn pri" data-act="appliquerCibles">${t('commun.appliquer')}</button>
      ${zoneProgression()}`);
   /* Après `openDialog`, qui remet le brouillon à zéro. */
   ouvreBrouillon(['ciblesRoles'], majFenetreCibles);

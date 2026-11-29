@@ -76,12 +76,12 @@ async function chargerListeArchetypesEdhrec() {
       if (!r.ok) { ARCH_BASE.essais.push(`index ${candidat} → HTTP ${r.status}`); continue; }
       const themes = themesPageEdhrec(await r.json())
         .filter(t => t.slug && !/^(commanders?|cards?|decks?|articles?)$/i.test(t.slug));
-      ARCH_BASE.essais.push(`index ${candidat} → ${themes.length} thème(s)`);
+      ARCH_BASE.essais.push(`index ${candidat} → ${t('edhTh.themes', {n: themes.length})}`);
       if (themes.length >= 5) {
         return themes.sort((a, b) => (b.n || 0) - (a.n || 0) || a.label.localeCompare(b.label));
       }
     } catch(err) {
-      ARCH_BASE.essais.push(`index ${candidat} → ${err.message || 'échec réseau'}`);
+      ARCH_BASE.essais.push(`index ${candidat} → ${err.message || t('commun.echecReseau')}`);
     }
     await pauseEdhrec();
   }
@@ -108,7 +108,7 @@ async function chargerThemeEdhrec(slug) {
     ARCH_BASE.maj = Date.now();
     sauverArchetypesEdhrec();
   } catch(err) {
-    ARCH_BASE.themes[slug] = {n:0, erreur:err.message || 'échec'};
+    ARCH_BASE.themes[slug] = {n:0, erreur:err.message || t('commun.echec')};
   } finally {
     ARCH_BASE.enCours.delete(slug);
     if (typeof majFenetreFiltres === 'function') majFenetreFiltres();
@@ -142,7 +142,7 @@ async function chargerArchetypesEdhrec() {
   if (ARCH_BASE.etat === 'chargement') return;
   if (typeof fetch !== 'function') {
     ARCH_BASE.etat = 'erreur';
-    ARCH_BASE.erreur = 'ce navigateur ne sait pas interroger EDHREC';
+    ARCH_BASE.erreur = t('edh.navigateur');
     return;
   }
   const avant = signatureArchetypes(ARCH_BASE.liste);
@@ -159,7 +159,7 @@ async function chargerArchetypesEdhrec() {
     ARCH_BASE.etat = 'ok';
     sauverArchetypesEdhrec();
     if (change && avant && typeof toast === 'function') {
-      toast(`Liste EDHREC actualisée : ${liste.length.toLocaleString('fr-FR')} thèmes.`);
+      toast(t('edh.themesMaj', {n: liste.length}));
     }
     for (const slug of archetypesAChargerEdhrec()) await chargerThemeEdhrec(slug);
   } else if (avant) {
@@ -170,8 +170,8 @@ async function chargerArchetypesEdhrec() {
     const hoteOK = await temoinEdhrec();
     ARCH_BASE.etat = 'erreur';
     ARCH_BASE.erreur = hoteOK
-      ? "la liste des thèmes n'est pas à l'adresse attendue (l'hôte répond pourtant pour les commandants)"
-      : 'EDHREC injoignable depuis ce navigateur (hors ligne, CORS ou accès bloqué)';
+      ? t('edh.themesAdresse')
+      : t('edh.injoignable');
   }
   if (typeof majFenetreFiltres === 'function') majFenetreFiltres();
   if (typeof renderAllSiApplique === 'function') renderAllSiApplique();

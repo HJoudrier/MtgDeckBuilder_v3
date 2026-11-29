@@ -9,7 +9,8 @@
    prend ce que le moteur lui a désigné (`extra.prefere`).
    ===================================================================== */
 
-const NOMS_COULEURS = {W: 'Blanc', U: 'Bleu', B: 'Noir', R: 'Rouge', G: 'Vert'};
+/* Des messages codés : la question part chez un joueur qui la lit dans sa langue. */
+const NOMS_COULEURS = {W: msg('couleur.W'), U: msg('couleur.U'), B: msg('couleur.B'), R: msg('couleur.R'), G: msg('couleur.G')};
 
 /* La mémoire des choix d'une carte. */
 function choixDe(P, src) {
@@ -53,7 +54,7 @@ forgeEffet('ChooseColor', ['Exclude', 'Random', 'InstantSpeed', 'TwoColors', 'Up
     for (let k = 0; k < 2; k++) {
       const dispo = ['W', 'U', 'B', 'R', 'G'].filter(c => !choisies.includes(c) && dans(c));
       if (!dispo.length) break;
-      const i = yield* choisitUn(P, j, [...dispo.map(c => NOMS_COULEURS[c]), 'Aucune de plus'], 'Choisir une couleur de votre main', 0, env.ctx.source);
+      const i = yield* choisitUn(P, j, [...dispo.map(c => NOMS_COULEURS[c]), msg('qv.aucuneDePlus')], msg('q.couleurMain'), 0, env.ctx.source);
       if (i >= dispo.length) break;
       choisies.push(dispo[i]);
     }
@@ -68,7 +69,7 @@ forgeEffet('ChooseColor', ['Exclude', 'Random', 'InstantSpeed', 'TwoColors', 'Up
   /* « Choose a color other than green » (les terrains Thriving) : `Exclude$`. */
   const exclus = String(t.Exclude || '').split(',').map(c => FORGE_COULEURS[majuscule(c.trim())]).filter(Boolean);
   const options = ['W', 'U', 'B', 'R', 'G'].filter(c => !exclus.includes(c));
-  const i = yield* choisitUn(P, j, options.map(c => NOMS_COULEURS[c]), 'Choisir une couleur', Math.max(0, options.indexOf(ordre.find(c => options.includes(c)))), env.ctx.source);
+  const i = yield* choisitUn(P, j, options.map(c => NOMS_COULEURS[c]), msg('q.choisirCouleur'), Math.max(0, options.indexOf(ordre.find(c => options.includes(c)))), env.ctx.source);
   choixDe(P, env.src).couleur = options[i];
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
@@ -81,12 +82,12 @@ forgeEffet('ChooseType', ['Type'], function* (P, t, env) {
     const qui = /Opp|Human|Curse/.test(t.AILogic || '') ? adversaires(P, j) : [j], n = {};
     P.cartes.forEach(k => { if (qui.includes(k.prop)) (k.def.sousTypes || []).forEach(s => { if (MANA_DES_TYPES[s]) n[s] = (n[s] || 0) + 1; }); });
     const opts = ['plains', 'island', 'swamp', 'mountain', 'forest'].sort((a, b) => (n[b] || 0) - (n[a] || 0));
-    choixDe(P, env.src).type = opts[yield* choisitUn(P, j, opts.map(majuscule), 'Choisir un type de terrain de base', 0, env.ctx.source)];
+    choixDe(P, env.src).type = opts[yield* choisitUn(P, j, opts.map(majuscule), msg('q.typeTerrainBase'), 0, env.ctx.source)];
     return;
   }
   const types = /Opp|Human/.test(t.AILogic || '') ? adversaires(P, j).flatMap(x => typesFrequents(P, x)) : typesFrequents(P, j);
   const options = (types.length ? types : ['human']).slice(0, 12);
-  const i = yield* choisitUn(P, j, options.map(majuscule), 'Choisir un type de créature', 0, env.ctx.source);
+  const i = yield* choisitUn(P, j, options.map(majuscule), msg('q.typeCreature'), 0, env.ctx.source);
   choixDe(P, env.src).type = options[i];
 }, (t, op) => { op.op = 'forge'; op.hostile = false; }, {prepare: t => !t.Type || /^(Creature|Basic Land|Land)$/.test(t.Type)});
 
@@ -97,7 +98,7 @@ forgeEffet('ChoosePlayer', ['Choices'], function* (P, t, env) {
   if (!cands.length) return;
   /* L'IA désigne l'adversaire le plus faible. */
   const pref = cands.reduce((b, x, i) => (P.joueurs[x].vie < P.joueurs[cands[b]].vie && x !== j ? i : b), Math.max(0, cands.findIndex(x => x !== j)));
-  const i = yield* choisitUn(P, j, cands.map(x => P.joueurs[x].nom), 'Choisir un joueur', pref, env.ctx.source);
+  const i = yield* choisitUn(P, j, cands.map(x => P.joueurs[x].nom), msg('q.choisirJoueur'), pref, env.ctx.source);
   choixDe(P, env.src).joueur = cands[i];
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
@@ -106,7 +107,7 @@ forgeEffet('ChooseNumber', ['Max', 'Min'], function* (P, t, env) {
   if (j == null) return;
   const min = forgeNombre(P, t.Min || 0, env), max = Math.min(forgeNombre(P, t.Max || 0, env), min + 30);
   const options = Array.from({length: Math.max(1, max - min + 1)}, (_, k) => String(min + k));
-  choixDe(P, env.src).nombre = min + (yield* choisitUn(P, j, options, 'Choisir un nombre', options.length - 1, env.ctx.source));
+  choixDe(P, env.src).nombre = min + (yield* choisitUn(P, j, options, msg('q.choisirNombre'), options.length - 1, env.ctx.source));
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 forgeEffet('ChooseCard', ['Choices', 'ChoiceZone', 'Amount', 'Mandatory', 'RememberChosen', 'MinAmount'], function* (P, t, env) {
@@ -117,7 +118,7 @@ forgeEffet('ChooseCard', ['Choices', 'ChoiceZone', 'Amount', 'Mandatory', 'Remem
   const n = forgeNombre(P, t.Amount || 1, env);
   /* `MinAmount$ 0` : « jusqu'à N » — on peut en choisir moins. */
   const min = t.MinAmount != null ? Math.min(n, forgeNombre(P, t.MinAmount, env)) : n;
-  const pris = yield* choisitCartes(P, j, ids, n, 'Choisir', 'cartes', min);
+  const pris = yield* choisitCartes(P, j, ids, n, msg('qv.choisir'), 'cartes', min);
   choixDe(P, env.src).cartes = pris;
   if (t.RememberChosen === 'True') pris.forEach(id => retiensForge(env.ctx, id));
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
@@ -140,7 +141,7 @@ forgeEffet('GenericChoice', ['Choices', 'ShowChoice', 'TempRemember'], function*
   };
   const notes = modes.map(m => payable(m) ? scoreEffet(P, env.ctrl, m.effet, env.src) : -Infinity);
   const pref = j === env.ctrl ? notes.indexOf(Math.max(...notes)) : notes.indexOf(Math.min(...notes));
-  const i = yield* choisitUn(P, j, modes.map(m => m.texte), 'Choisir', pref, env.ctx.source);
+  const i = yield* choisitUn(P, j, modes.map(m => m.texte), msg('qv.choisir'), pref, env.ctx.source);
   yield* executeOps(P, modes[i].effet.ops, env.ctx);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; }, {
   prepare(t, op) {
@@ -175,7 +176,7 @@ function* effetsEntree(P, no) {
   for (const e of l) {
     if (e.valid && !forgeValideObjet(P, no, e.valid, no, no.ctrl, null, true)) continue;
     if (e.optionnel) {
-      const r = yield question(P, no.ctrl, 'oui', ['non', 'oui'], {texte: `${no.def.nom} : le faire ?`, source: no.id});
+      const r = yield question(P, no.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.carteLeFaire', {carte: no.def.nom}), source: no.id});
       if (r !== 1) continue;
     }
     yield* executeOps(P, e.effet.ops, {source: no.id, ctrl: no.ctrl, cibles: [], trouves: [], x: no.x || 0, evt: {t: 'entre', id: no.id}});

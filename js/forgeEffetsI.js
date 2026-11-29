@@ -36,15 +36,15 @@ forgeEffet('TwoPiles', ['Defined', 'DefinedCards', 'Separator', 'Chooser', 'Chos
     const cartes = (t.DefinedCards ? forgeDefinis(P, t.DefinedCards, env).filter(x => x && x.j == null)
       : objetsZone(P, ZONES_FORGE[t.Zone] || 'champ').filter(o => forgeValideObjet(P, o, t.ValidCards || 'Card', env.src, env.ctrl, env))).map(o => o.id);
     if (sep == null || !cartes.length) return;
-    const r = yield question(P, sep, 'cartes', cartes, {min: 0, max: cartes.length, multi: true, texte: 'Séparer en deux piles', source: env.src && env.src.id});
+    const r = yield question(P, sep, 'cartes', cartes, {min: 0, max: cartes.length, multi: true, texte: msg('qv.separer'), source: env.src && env.src.id});
     const un = (Array.isArray(r) ? r : [r]).map(i => cartes[i]).filter(x => x != null);
     piles = [un, cartes.filter(id => !un.includes(id))];
   }
   const noms = l => l.map(id => obj(P, id) ? obj(P, id).def.nom : '?').join(', ') || 'vide';
   const v = l => l.reduce((s, id) => s + (obj(P, id) ? valeurDef(obj(P, id).def) : 0), 0);
-  const i = yield* choisitUn(P, qui, piles.map((l, k) => `Pile ${k + 1} : ${noms(l)}`), 'Choisir une pile', v(piles[0]) >= v(piles[1]) ? 0 : 1, env.src && env.src.id);
+  const i = yield* choisitUn(P, qui, piles.map((l, k) => msg('qv.pileN', {n: k + 1, cartes: noms(l)})), msg('q.choisirPile'), v(piles[0]) >= v(piles[1]) ? 0 : 1, env.src && env.src.id);
   const pris = piles[i] || [], laisses = piles[1 - i] || [];
-  jn(P, `${P.joueurs[qui].nom} choisit : ${noms(pris)}`);
+  jn(P, 'jn.choisit', {jo: P.joueurs[qui].nom, choix: noms(pris)});
   if (t.RememberChosen === 'True') pris.forEach(id => retiensForge(env.ctx, id));
   const sous = env.op.sous || {};
   if (t.ChosenPile) yield* executeOps(P, sous[t.ChosenPile], {...env.ctx, memo: pris.slice()});
@@ -63,15 +63,15 @@ forgeEffet('TwoPiles', ['Defined', 'DefinedCards', 'Separator', 'Chooser', 'Chos
 forgeEffet('Clash', ['WinSubAbility', 'OtherwiseSubAbility', 'RememberClasher'], function* (P, t, env) {
   const j = env.ctrl, opp = adversaires(P, j);
   if (!opp.length) return;
-  const o = opp.length > 1 ? opp[yield* choisitUn(P, j, opp.map(k => P.joueurs[k].nom), 'Clash avec', 0, env.src && env.src.id)] : opp[0];
+  const o = opp.length > 1 ? opp[yield* choisitUn(P, j, opp.map(k => P.joueurs[k].nom), msg('q.clashAvec'), 0, env.src && env.src.id)] : opp[0];
   const haut = k => { const B = P.joueurs[k].bibliotheque; return B.length ? obj(P, B[B.length - 1]) : null; };
   const a = haut(j), b = haut(o), gagne = !!a && (!b || mvDe(a) > mvDe(b));
-  jn(P, `Clash : ${a ? a.def.nom : 'rien'} contre ${b ? b.def.nom : 'rien'} — ${gagne ? 'gagné' : 'perdu'}`);
+  jn(P, 'jn.clash', {a: a ? a.def.nom : msg('jn.rien'), b: b ? b.def.nom : msg('jn.rien'), res: msg(gagne ? 'jn.gagneRes' : 'jn.perdu')});
   if (t.RememberClasher === 'True') retiensForge(env.ctx, {j: o});
   for (const [k, c] of [[j, a], [o, b]]) {
     if (!c) continue;
     const L = champDe(P, k).filter(x => estType(x, 'land')).length, dessous = estType(c, 'land') ? L >= 6 : mvDe(c) > L + 2;
-    if ((yield* choisitUn(P, k, ['Laisser dessus', 'Mettre dessous'], 'Clash : ' + c.def.nom, dessous ? 1 : 0, c.id)) === 1) {
+    if ((yield* choisitUn(P, k, [msg('qv.laisserDessus'), msg('qv.mettreDessous')], 'Clash : ' + c.def.nom, dessous ? 1 : 0, c.id)) === 1) {
       const B = P.joueurs[k].bibliotheque; retireDe(B, c.id); B.unshift(c.id);
     }
   }
@@ -96,9 +96,9 @@ forgeEffet('Vote', ['Defined', 'Choices', 'VoteTiedAbility', 'StoreVoteNum', 'Se
   const voix = ch.choix.map(() => 0);
   for (const j of votants) {
     const notes = ch.choix.map(c => (j === env.ctrl ? 1 : -1) * scoreEffet(P, env.ctrl, c.effet, env.src));
-    voix[yield* choisitUn(P, j, ch.choix.map(c => c.texte), 'Voter', notes.indexOf(Math.max(...notes)), env.src && env.src.id)]++;
+    voix[yield* choisitUn(P, j, ch.choix.map(c => c.texte), msg('q.voter'), notes.indexOf(Math.max(...notes)), env.src && env.src.id)]++;
   }
-  jn(P, 'Vote : ' + ch.choix.map((c, i) => `${c.texte} ${voix[i]}`).join(', '));
+  jn(P, 'jn.vote', {liste: ch.choix.map((c, i) => `${c.texte} ${voix[i]}`).join(', ')});
   if (t.StoreVoteNum === 'True') {
     for (let i = 0; i < ch.choix.length; i++) if (voix[i]) yield* executeOps(P, ch.choix[i].effet.ops, {...env.ctx, vars: {...(env.ctx.vars || {}), VoteNum: voix[i]}});
     return;
@@ -137,7 +137,7 @@ etapeSautee = (g => function (P, e) {
   if (k >= 0) {
     const s = P.sauts.splice(k, 1)[0];
     if (s.e === 'combat') P.combatSaute = P.tour;
-    jn(P, `${P.joueurs[P.actif].nom} saute ${e === 'debutCombat' ? 'le combat' : 'l’étape'}`);
+    jn(P, 'jn.saute', {jo: P.joueurs[P.actif].nom, quoi: msg(e === 'debutCombat' ? 'jn.leCombat' : 'jn.lEtape')});
     return true;
   }
   return g(P, e);
@@ -150,7 +150,7 @@ etapeSautee = (g => function (P, e) {
    son entretien, et qui blesse au combat le joueur qui l'a la lui prend. */
 function* prendInitiative(P, j, env) {
   P.initiative = j;
-  jn(P, `${P.joueurs[j].nom} prend l'initiative`);
+  jn(P, 'jn.initiative', {jo: P.joueurs[j].nom});
   yield* FORGE_API.Venture.gen(P, {}, {...env, ctrl: j});
 }
 forgeEffet('TakeInitiative', [], function* (P, t, env) { yield* prendInitiative(P, env.ctrl, env); }, (t, op) => { op.op = 'forge'; op.hostile = false; });
@@ -174,7 +174,7 @@ function initiativeVolee(P, e) {
 /* Earthbend N : un terrain qu'on contrôle devient une créature 0/0 avec
    la célérité, et reçoit N marqueurs +1/+1 ; mort ou exilé, il revient
    engagé. Forge le fait cibler ; il est choisi ici à la résolution. */
-const CAP_TERRE = {genre: 'declenchee', ecoutes: [{evt: 'quitte'}], texte: 'Earthbend : revient engagé', effet: {ops: [{op: 'terreRevient', hostile: false}], cibles: [], modes: null}};
+const CAP_TERRE = {genre: 'declenchee', ecoutes: [{evt: 'quitte'}], texte: msg('cap.earthbend'), effet: {ops: [{op: 'terreRevient', hostile: false}], cibles: [], modes: null}};
 forgeEffet('Earthbend', ['Num'], function* (P, t, env) {
   const n = forgeNombre(P, t.Num || 1, env), terres = champDe(P, env.ctrl).filter(o => estType(o, 'land'));
   const [id] = yield* choisitCartes(P, env.ctrl, terres.map(o => o.id), 1, 'Earthbend', 'cartes', 1);
@@ -237,7 +237,7 @@ FORGE_API.Play.gen = (g => function* (P, t, env) {
   const l = t.Valid ? [].concat(...String(t.ValidZone || 'Hand').split(',').map(z => objetsZone(P, ZONES_FORGE[z.trim()] || 'main')))
     .filter(o => forgeValideObjet(P, o, t.Valid, env.src, env.ctrl, env)) : objetsForge(P, t, env, 'Targeted');
   for (const o of l.filter(x => x && x.j == null && !estType(x, 'land'))) {
-    if (t.Optional === 'True' && (yield question(P, j, 'oui', ['non', 'oui'], {texte: `Lancer une copie de ${o.def.nom} ?`, source: o.id})) !== 1) continue;
+    if (t.Optional === 'True' && (yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.lancerCopie', {carte: o.def.nom}), source: o.id})) !== 1) continue;
     const cid = nouvelleCarte(P, P.cartes[o.cid].def, j, false, true);
     P.cartes[cid].copieSort = true;
     const c = creeObjet(P, cid, j, 'main');
@@ -261,7 +261,7 @@ FORGE_API.Discard.gen = (g => function* (P, t, env) {
   if (t.AnyNumber !== 'True') return yield* g(P, t, env);
   for (const j of joueursForge(P, t, env)) {
     const ids = P.joueurs[j].main.filter(id => !t.DiscardValid || forgeValideObjet(P, obj(P, id), t.DiscardValid, env.src, env.ctrl, env));
-    for (const id of yield* choisitCartes(P, j, ids, ids.length, 'Défausser', 'defausse', 0)) {
+    for (const id of yield* choisitCartes(P, j, ids, ids.length, msg('qv.defausser'), 'defausse', 0)) {
       const n = defausseCarte(P, id, j);
       if (n != null && t.RememberDiscarded === 'True') retiensForge(env.ctx, n);
     }

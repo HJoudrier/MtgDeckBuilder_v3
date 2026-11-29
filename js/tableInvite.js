@@ -50,7 +50,7 @@ async function scanneOffre() {
 function lienOffreColle() {
   const c = document.querySelector('[data-tsalon="lienOffre"]');
   const o = c && lisOffreTexte(c.value);
-  if (!o) { toast('Ce lien ne contient pas d\'invitation.'); return; }
+  if (!o) { toast(t('inv.pasInvitation')); return; }
   fermeCamera(); montreVideo(false);
   ouvreRejoindre(o);
 }
@@ -82,18 +82,22 @@ async function pret() {
 function etatHote(e) {
   if (e === 'ouvert') {
     TABLE.liaisonPerdue = false;
-    TABLE.k.envoie({t: 'bonjour', nom: S.table.nom || 'Invité', deck: TABLE.deckEnvoi, arrets: S.arrets});
+    TABLE.k.envoie({t: 'bonjour', nom: S.table.nom || t('salon.invite'), deck: TABLE.deckEnvoi, arrets: S.arrets});
     if (TABLE.phase === 'rejoindre') TABLE.etapeInvite = 'attente';
   } else if (e === 'perdu' || e === 'absent') TABLE.liaisonPerdue = e;
   renduTable();
 }
 
 function recoitHote(m) {
-  if (m.t === 'debut') { TABLE.phase = 'partie'; TABLE.moi = m.siege; TABLE.journal = []; }
+  if (m.t === 'debut') {
+    TABLE.phase = 'partie'; TABLE.moi = m.siege; TABLE.journal = [];
+    /* Les visuels de toute la table, que l'hôte a listés : les decks des autres ne sont pas chez soi. */
+    if (m.visuels) prechargeVisuels(m.visuels.noms || [], m.visuels.jetons || [], true).catch(() => {});
+  }
   else if (m.t === 'vue' || m.t === 'question') {
-    TABLE.vue = m.v;
+    TABLE.vue = lisMessages(m.v);
     if (m.journal) TABLE.journal = (TABLE.journal || []).concat(m.journal).slice(-400);
-    if (m.t === 'question') { TABLE.question = m.q; TABLE.sel = null; TABLE.erreur = ''; TABLE.attenteNom = ''; }
+    if (m.t === 'question') { TABLE.question = lisMessages(m.q); TABLE.sel = null; TABLE.erreur = ''; TABLE.attenteNom = ''; }
     else TABLE.attenteNom = m.attente || '';
   } else if (m.t === 'erreur') TABLE.erreur = m.err;
   renduTable();
@@ -105,30 +109,30 @@ function envoiePasseTour() { if (TABLE.k) TABLE.k.envoie({t: 'passeTour'}); }
 
 /* Chez l'invité, la liaison perdue : il faut le QR de reprise de l'hôte. */
 function perteHoteHTML() {
-  return `<div class="tb-alerte small"><b>${TABLE.liaisonPerdue === 'absent' ? 'L\'hôte ne répond plus' : 'Liaison perdue'}</b> —
-    demandez à l'hôte un « QR de reprise », puis lisez-le.
-    <button type="button" class="btn sm" data-act="tRejoindre">Lire le QR de reprise</button></div>`;
+  return `<div class="tb-alerte small"><b>${TABLE.liaisonPerdue === 'absent' ? t('inv.hoteMuet') : t('inv.liaisonPerdue')}</b> —
+    ${t('inv.demandezReprise')}
+    <button type="button" class="btn sm" data-act="tRejoindre">${t('inv.lireReprise')}</button></div>`;
 }
 
 function rejoindreHTML() {
-  const e = TABLE.etapeInvite, tete = `<div class="row"><h2 style="margin:0">Rejoindre une table</h2>
-    <button type="button" class="btn sm" data-act="tQuitter" style="margin-left:auto">Fermer</button></div>`;
+  const e = TABLE.etapeInvite, tete = `<div class="row"><h2 style="margin:0">${t('simSec.rejoindre')}</h2>
+    <button type="button" class="btn sm" data-act="tQuitter" style="margin-left:auto">${t('commun.fermer')}</button></div>`;
   if (e === 'scanner') return `<div class="tb-salon">${tete}<div class="sim-bloc">
-    <div class="small">Visez le QR affiché par l'hôte. ${CAMERA.erreur ? `<b>${esc(CAMERA.erreur)}</b> — collez plutôt le lien :` : 'Ou collez le lien :'}</div>
+    <div class="small">${t('inv.visez')} ${CAMERA.erreur ? `<b>${esc(CAMERA.erreur)}</b> — ${t('inv.collezPlutot')}` : t('inv.ouCollez')}</div>
     <input type="url" data-tsalon="lienOffre" class="tb-code" placeholder="https://…#rejoindre=…">
-    <button type="button" class="btn sm" data-act="tLienOffre">Rejoindre</button></div></div>`;
+    <button type="button" class="btn sm" data-act="tLienOffre">${t('inv.rejoindre')}</button></div></div>`;
   if (e === 'deck') {
-    const decks = clesDecks().map(k => [k, S.decks[k].nom + (S.decks[k].externe ? ' (externe)' : '') + ' · ' + ((FORMATS[S.decks[k].format] || {}).label || '')]);
+    const decks = clesDecks().map(k => [k, S.decks[k].nom + (S.decks[k].externe ? ' ' + t('inv.externe') : '') + ' · ' + ((FORMATS[S.decks[k].format] || {}).label || '')]);
     return `<div class="tb-salon">${tete}<div class="sim-bloc">
-      <label class="sim-champ">Votre nom <input type="text" data-tsalon="inviteNom" value="${esc(S.table.nom || '')}" placeholder="Votre prénom"></label>
-      <label class="sim-champ">Votre deck <select data-tsalon="inviteDeck">${optionsHTML(decks, cleDeckDeMoi())}</select></label>
-      <div class="row"><button type="button" class="btn pri" data-act="tPret">Prêt</button>
-        <span class="small muted">Votre deck part chez l'hôte, cartes comprises : il n'a pas besoin de les connaître.</span></div></div></div>`;
+      <label class="sim-champ">${t('salon.votreNom')} <input type="text" data-tsalon="inviteNom" value="${esc(S.table.nom || '')}" placeholder="${t('inv.votrePrenom')}"></label>
+      <label class="sim-champ">${t('salon.votreDeck')} <select data-tsalon="inviteDeck">${optionsHTML(decks, cleDeckDeMoi())}</select></label>
+      <div class="row"><button type="button" class="btn pri" data-act="tPret">${t('inv.pret')}</button>
+        <span class="small muted">${t('inv.deckPart')}</span></div></div></div>`;
   }
   if (e === 'reponse') return `<div class="tb-salon">${tete}<div class="sim-bloc tb-qr-grand">
-    ${TABLE.reponse ? `${qrSVG(qrEcrit(base45(TABLE.reponse)), 'QR à présenter à l\'hôte')}
-      <div class="small"><b>Présentez cet écran à la caméra de l'hôte.</b> Sans caméra, il tape ce code :</div>
-      <div class="mono tb-code-long">${esc(codeATaper(TABLE.reponse))}</div>` : '<div class="small muted">Préparation de la réponse…</div>'}
+    ${TABLE.reponse ? `${qrSVG(qrEcrit(base45(TABLE.reponse)), t('inv.qrHote'))}
+      <div class="small"><b>${t('inv.presentez')}</b> ${t('inv.sansCamera')}</div>
+      <div class="mono tb-code-long">${esc(codeATaper(TABLE.reponse))}</div>` : `<div class="small muted">${t('inv.preparation')}</div>`}
     </div></div>`;
-  return `<div class="tb-salon">${tete}<div class="sim-bloc">Relié à l'hôte : la partie commence dès que toute la table est prête.</div></div>`;
+  return `<div class="tb-salon">${tete}<div class="sim-bloc">${t('inv.relie')}</div></div>`;
 }

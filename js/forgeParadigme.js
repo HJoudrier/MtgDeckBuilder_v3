@@ -27,7 +27,7 @@ function* paradigmesDebutPrincipale(P) {
   for (const id of J.exil.slice()) {
     const e = obj(P, id);
     if (!e || !e.paradigme || e.prop !== j) continue;
-    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Lancer une copie de ${e.def.nom} sans payer ?`, source: id, defaut: 1});
+    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.copieGratuite', {carte: e.def.nom}), source: id, defaut: 1});
     if (r !== 1) continue;
     const cid = nouvelleCarte(P, P.cartes[e.cid].def, j, false, true);
     P.cartes[cid].copieSort = true;

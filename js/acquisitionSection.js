@@ -16,11 +16,11 @@ function ligneAcquisition(l) {
     <span class="dot" style="background:${stripeColor(l.card)}"></span>
     <button type="button" class="cname cref" data-act="fiche" data-name="${esc(l.card.name)}">${esc(l.card.name)}</button>
     <span class="mono small">×${l.qty}</span>
-    <span class="mono small">${l.inconnu ? 'prix inconnu' : `≈ ${eur(l.total)}`}</span>
+    <span class="mono small">${l.inconnu ? t('commun.prixInconnu') : `≈ ${eur(l.total)}`}</span>
     <button type="button" class="btn sm" data-act="recue" data-name="${esc(l.card.name)}"
-      title="Le colis est arrivé : verser ${l.qty} exemplaire(s) à la collection">Reçue ✓</button>
+      title="${esc(t('acq.recueInfo', {n: l.qty}))}">${t('acq.recue')} ✓</button>
     <button type="button" class="btn sm" data-act="annulerCommande" data-name="${esc(l.card.name)}"
-      title="La commande n'a pas eu lieu : la carte retourne dans la liste d'achats">Annuler</button>
+      title="${t('acq.annulerInfo')}">${t('commun.annuler')}</button>
   </div>`;
 }
 
@@ -32,16 +32,16 @@ function renderL() {
   const exemplaires = lignes.reduce((n, l) => n + l.qty, 0);
   const total = lignes.reduce((t, l) => t + l.total, 0);
   if (indice) indice.textContent = lignes.length
-    ? `${exemplaires} exemplaire(s) · ${eur(total)}`
-    : 'aucune commande en route';
+    ? `${t('acq.nEx', {n: exemplaires})} · ${eur(total)}`
+    : t('acq.aucune');
 
   if (!lignes.length) {
-    corps.innerHTML = `<div class="small muted">Aucune commande en route. « Commandée », sur une ligne de la liste d'achats, l'amène ici le temps que le colis arrive.</div>`;
+    corps.innerHTML = `<div class="small muted">${t('acq.vide')}</div>`;
     return;
   }
   corps.innerHTML = `
     <div class="small muted" style="margin-bottom:8px">
-      Commandées, pas encore reçues : hors de la collection, hors de la liste d'achats, et elles ne pèsent plus sur le budget des decks.
+      ${t('acq.aide')}
     </div>
     <div class="list">${lignes.map(ligneAcquisition).join('')}</div>`;
 }

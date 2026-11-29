@@ -16,8 +16,7 @@
 
 let MANQUES = {cle: null, val: null, base: null, mesure: false};
 
-const GENRES_FORGE = {api: 'effet', trig: 'déclencheur', stat: 'statique', repl: 'remplacement', kw: 'mot-clé',
-  param: 'paramètre', cout: 'coût', expr: 'expression', filtre: 'filtre', defini: 'désignation', construction: 'forme non jouée'};
+const GENRES_FORGE = tableTraduite(['api', 'trig', 'stat', 'repl', 'kw', 'param', 'cout', 'expr', 'filtre', 'defini', 'construction'], 'forge.genre.');
 
 /* Les scripts ont changé : ce qu'on en avait tiré est périmé, le graphe
    compris, qui les lit peut-être (js/lectureGraphe.js). */
@@ -29,15 +28,15 @@ function forgeChange() {
 }
 
 function etatForgeTexte() {
-  const n = FORGE.textes.size.toLocaleString('fr-FR');
-  const quand = FORGE.date ? new Date(FORGE.date).toLocaleDateString('fr-FR') : '';
+  const n = FORGE.textes.size.toLocaleString(localeAffichage());
+  const quand = FORGE.date ? new Date(FORGE.date).toLocaleDateString(localeAffichage()) : '';
   switch (FORGE.etat) {
-    case 'liste': return 'Lecture de la liste des fichiers sur GitHub…';
-    case 'telecharge': return `Téléchargement : ${FORGE.fait.toLocaleString('fr-FR')} / ${FORGE.total.toLocaleString('fr-FR')} fichiers — vos cartes d'abord.`;
-    case 'erreur': return `Interrompu (${FORGE.erreur}). ${n} scripts sur l'appareil.`;
-    case 'pause': return `${n} scripts sur l'appareil ; le reste viendra à la reprise.`;
-    case 'ok': return `${n} scripts sur l'appareil, état de Forge du ${quand} (${FORGE.commit.slice(0, 7)}).`;
-    default: return 'Aucun script sur l\'appareil.';
+    case 'liste': return t('forge.liste');
+    case 'telecharge': return t('forge.telecharge', {fait: FORGE.fait, total: FORGE.total});
+    case 'erreur': return t('forge.erreur', {erreur: FORGE.erreur, n});
+    case 'pause': return t('forge.pause', {n});
+    case 'ok': return t('forge.ok', {n, quand, commit: FORGE.commit.slice(0, 7)});
+    default: return t('forge.aucun');
   }
 }
 
@@ -49,18 +48,16 @@ function corpsForge() {
     <div class="small" id="forgeEtat">${esc(etatForgeTexte())}</div>
     <div class="track" ${enCours ? '' : 'hidden'}><div class="fill" style="width:${pct}%;background:var(--brass)"></div></div>
     <div class="row" style="margin:6px 0">
-      ${enCours ? '<button type="button" class="btn sm" data-act="forgeArret">Arrêter</button>'
-        : `<button type="button" class="btn sm pri" data-act="forgeTelecharge">${FORGE.textes.size ? 'Vérifier les mises à jour' : 'Télécharger les scripts'}</button>`}
-      ${FORGE.textes.size && !enCours ? '<button type="button" class="btn sm" data-act="forgeOublier">Effacer de l\'appareil</button>' : ''}
+      ${enCours ? `<button type="button" class="btn sm" data-act="forgeArret">${t('forge.arreter')}</button>`
+        : `<button type="button" class="btn sm pri" data-act="forgeTelecharge">${FORGE.textes.size ? t('forge.verifier') : t('forge.telecharger')}</button>`}
+      ${FORGE.textes.size && !enCours ? `<button type="button" class="btn sm" data-act="forgeOublier">${t('forge.effacer')}</button>` : ''}
     </div>
     <label class="choix"><input type="checkbox" data-sim="forgeAuto" ${S.simulation.forgeAuto !== false ? 'checked' : ''}>
-      Reprendre et tenir à jour au démarrage</label>
+      ${t('forge.auto')}</label>
     <label class="choix"><input type="checkbox" data-sim="grapheForge" ${S.simulation.grapheForge !== false ? 'checked' : ''}>
-      Lire le graphe et les rôles dans les scripts</label>
+      ${t('forge.graphe')}</label>
     <div class="small muted" id="forgeLecture">${esc(typeof etatLectureGraphe === 'function' ? etatLectureGraphe() : '')}</div>
-    <div class="small muted">Scripts : projet Forge (Card-Forge/forge sur GitHub), sous licence GPL-3.0. Environ
-      trente-quatre mille fichiers, une quinzaine de mégaoctets, téléchargés sur cet appareil seulement — l'atelier n'en
-      contient aucun. Ensuite, seuls les fichiers modifiés sont relus, une fois par semaine.</div>
+    <div class="small muted">${t('forge.licence')}</div>
   </div>`;
 }
 
@@ -136,31 +133,28 @@ function libelleElement(e) {
 function listeManques(manques, unite) {
   return `<div class="sim-liste">${manques.slice(0, 30).map(m => `<div class="sim-ligne">
       ${libelleElement(m.element)}
-      <span class="small muted">${m.cartes} ${unite}${m.cartes > 1 ? 's' : ''} — ${esc(m.exemples.join(', '))}</span>
+      <span class="small muted">${t('commun.nCartes', {n: m.cartes})} — ${esc(m.exemples.join(', '))}</span>
     </div>`).join('')}</div>`;
 }
 
 /* Le bloc « Ce qu'il manque au moteur » de l'onglet Simulation. */
 function manquesHTML() {
   if (!FORGE.textes.size) {
-    return `<div class="sim-bloc"><h3>Ce qu'il manque au moteur</h3>
-      <div class="small muted">Les scripts de cartes du projet Forge disent exactement ce que chaque carte fait. Une fois
-        téléchargés sur cet appareil, ce bloc classe ce que le moteur ne sait pas encore jouer, vos decks d'abord.</div>
+    return `<div class="sim-bloc"><h3>${t('forge.manque')}</h3>
+      <div class="small muted">${t('forge.manqueAide')}</div>
       <div class="row" style="margin-top:6px">${FORGE.etat === 'liste' || FORGE.etat === 'telecharge'
         ? `<span class="small">${esc(etatForgeTexte())}</span>`
-        : '<button type="button" class="btn sm pri" data-act="forgeTelecharge">Télécharger les scripts de Forge</button>'}</div></div>`;
+        : `<button type="button" class="btn sm pri" data-act="forgeTelecharge">${t('forge.telechargerForge')}</button>`}</div></div>`;
   }
   const d = manquesDecks(), b = MANQUES.base;
-  return `<div class="sim-bloc"><h3>Ce qu'il manque au moteur</h3>
-    <div class="small muted" style="margin-bottom:6px">${d.avec} des ${d.n} cartes de vos decks ont un script
-      Forge${d.sans.length ? ` (sans script : ${esc(d.sans.slice(0, 6).join(', '))}${d.sans.length > 6 ? '…' : ''})` : ''} ;
-      ${d.completes} sont entièrement comprises. Ce qui manque, par nombre de vos cartes touchées :</div>
-    ${d.manques.length ? listeManques(d.manques, 'carte') : '<div class="small">Rien : toutes vos cartes à script sont comprises.</div>'}
-    <div class="small" style="margin-top:8px"><b>Dans toute la base de Forge</b></div>
-    ${b ? `<div class="small muted" style="margin:4px 0">${b.completes.toLocaleString('fr-FR')} cartes sur
-        ${b.n.toLocaleString('fr-FR')} entièrement comprises.</div>${listeManques(b.manques, 'carte')}`
-      : MANQUES.mesure ? '<div class="small">Mesure en cours…</div>'
-      : '<button type="button" class="btn sm" data-act="forgeMesure">Mesurer toutes les cartes</button>'}
+  return `<div class="sim-bloc"><h3>${t('forge.manque')}</h3>
+    <div class="small muted" style="margin-bottom:6px">${t('forge.avecScript', {avec: d.avec, n: d.n})}${d.sans.length ? ' ' + esc(t('forge.sansScript', {liste: d.sans.slice(0, 6).join(', ') + (d.sans.length > 6 ? '…' : '')})) : ''} ;
+      ${t('forge.completes', {n: d.completes})}</div>
+    ${d.manques.length ? listeManques(d.manques, 'carte') : `<div class="small">${t('forge.rien')}</div>`}
+    <div class="small" style="margin-top:8px"><b>${t('forge.toute')}</b></div>
+    ${b ? `<div class="small muted" style="margin:4px 0">${t('forge.base', {n: b.completes, total: b.n})}</div>${listeManques(b.manques, 'carte')}`
+      : MANQUES.mesure ? `<div class="small">${t('forge.mesure')}</div>`
+      : `<button type="button" class="btn sm" data-act="forgeMesure">${t('forge.mesurer')}</button>`}
     ${FORGE.etat === 'telecharge' ? `<div class="small muted">${esc(etatForgeTexte())}</div>` : ''}
   </div>`;
 }

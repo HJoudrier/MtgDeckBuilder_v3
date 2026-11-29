@@ -65,7 +65,7 @@ quantiteRemplacee = (g => function (P, evenement, n, quoi) {
 /* Détacher : l'Équipement (ou l'Aura) cesse d'être attaché. */
 forgeEffet('Unattach', ['Defined', 'Object'], function* (P, t, env) {
   forgeDefinis(P, t.Defined || 'Self', env).filter(o => o && o.j == null && !o.lki && o.zone === 'champ' && o.att != null)
-    .forEach(o => { o.att = null; P.ver++; jn(P, `${o.def.nom} est détaché`); });
+    .forEach(o => { o.att = null; P.ver++; jn(P, 'jn.detache', {carte: o.def.nom}); });
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 /* Finir le tour : la pile s'exile, et le tour saute à son nettoyage (`suiteDuTour()`). */
@@ -73,7 +73,7 @@ forgeEffet('EndTurn', [], function* (P) {
   P.pile.forEach(it => { if (it.sort && obj(P, it.id)) deplace(P, it.id, 'exil'); });
   P.pile.length = 0;
   P.finTour = true; P.finTourEffet = true; P.ver++;
-  jn(P, 'Le tour se termine');
+  jn(P, 'jn.finTour');
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 suiteDuTour = (g => function* (P) {

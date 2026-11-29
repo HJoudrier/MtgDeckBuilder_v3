@@ -9,58 +9,51 @@
 
 function ligneCatalogue() {
   if (CAT.etat === 'chargement')
-    return `<div class="small muted" style="margin-top:4px">Catalogue complet en cours de chargement (${esc(CAT.source||'')})… le classement fonctionne déjà avec vos cartes.</div>`;
+    return `<div class="small muted" style="margin-top:4px">${esc(t('sug.catChargement', {source: CAT.source||''}))}</div>`;
   if (CAT.etat === 'ok') {
     const st = statsCandidats() || {};
-    const maj = CAT.maj ? new Date(CAT.maj).toLocaleDateString('fr-FR') : '';
+    const maj = CAT.maj ? new Date(CAT.maj).toLocaleDateString(localeAffichage()) : '';
     const noeuds = noeudsActifs();
-    const n = x => (x || 0).toLocaleString('fr-FR');
+    const n = x => formatNombre(x || 0);
 
     /* Chaque cause d'écart est nommée avec son nombre : c'est la seule façon
        de comprendre pourquoi le catalogue se réduit à ce qu'on propose. */
     const causes = [];
-    if (st.legalite) causes.push(`${n(st.legalite)} hors ${esc(fmt().label)}`);
-    if (st.identite) causes.push(`${n(st.identite)} hors identité du commandant`);
-    if (st.couleurs) causes.push(`${n(st.couleurs)} par vos couleurs`);
-    if (st.possedees) causes.push(`${n(st.possedees)} déjà dans votre collection`);
-    if (st.prix) causes.push(`${n(st.prix)} au-dessus de ${eur(S.budget.perCard)}`);
-    if (st.numeriques) causes.push(`${n(st.numeriques)} numériques`);
-    if (st.filtres) causes.push(`${n(st.filtres)} par vos filtres`);
-    if (st.restriction) causes.push(`${n(st.restriction)} par les restrictions de « ${esc(deckCourant().nom)} »`);
-    if (st.noeuds) causes.push(`${n(st.noeuds)} par les effets sélectionnés (${noeuds.map(x =>
-      (typeof NODE !== 'undefined' && NODE[x] && NODE[x].label) || x).join(' + ')})`);
+    if (st.legalite) causes.push(esc(t('sug.horsFormat', {n: st.legalite, format: fmt().label})));
+    if (st.identite) causes.push(t('sug.horsIdentite', {n: st.identite}));
+    if (st.couleurs) causes.push(t('sug.parCouleurs', {n: st.couleurs}));
+    if (st.possedees) causes.push(t('sug.possedees', {n: st.possedees}));
+    if (st.prix) causes.push(t('sug.auDessus', {n: st.prix, prix: eur(S.budget.perCard)}));
+    if (st.numeriques) causes.push(t('sug.numeriques', {n: st.numeriques}));
+    if (st.filtres) causes.push(t('sug.parFiltres', {n: st.filtres}));
+    if (st.restriction) causes.push(esc(t('sug.parRestrictions', {n: st.restriction, nom: deckCourant().nom})));
+    if (st.noeuds) causes.push(t('sug.parEffets', {n: st.noeuds, liste: noeuds.map(x =>
+      (typeof NODE !== 'undefined' && NODE[x] && NODE[x].label) || x).join(' + ')}));
 
     return `<div class="small muted" style="margin-top:4px">
-      Catalogue complet : ${n(CAT.cartes.length)} cartes en cache${maj ? ` (Scryfall, ${maj})` : ''}.
-      <b>${n(st.retenus)}</b> candidate(s)${causes.length ? ` — écartées : ${causes.join(', ')}` : ' : rien n\'est écarté'}.
-      ${st.coupes ? `Les ${n(st.coupes)} moins bien classées par EDHREC ne sont pas examinées,
-        le maximum étant fixé à ${n(S.candidatsMax)} (réglable dans les paramètres,
-        section « Catalogue des cartes » — l'engrenage de l'entête).` : ''}
-      ${st.sansPrix ? `${n(st.sansPrix)} candidate(s) restent sans prix connu : elles comptent ici,
-        mais ne peuvent pas être proposées à l'achat.` : ''}
-      Les visuels se chargent ensuite, par score décroissant.
-      ${catalogueObsolete() ? `<br><b>Une version plus récente du ${esc(new Date(CAT.majDispo).toLocaleDateString('fr-FR'))} est disponible.</b>
-        ${CAT.uri ? `<a class="btn sm" href="${esc(CAT.uri)}" download target="_blank" rel="noopener">La télécharger</a>` : ''}
-        <button class="btn sm" data-act="saveDialog">La charger</button>` : ''}
+      ${maj ? t('sug.catCompletDate', {n: CAT.cartes.length, date: maj}) : t('sug.catComplet', {n: CAT.cartes.length})}
+      ${t('sug.candidates', {n: st.retenus || 0})}${causes.length ? ` — ${t('collection.ecartees', {liste: causes.join(', ')})}` : ` : ${t('collection.rienEcarte')}`}.
+      ${st.coupes ? t('sug.coupes', {n: st.coupes, max: S.candidatsMax}) : ''}
+      ${st.sansPrix ? t('sug.sansPrix', {n: st.sansPrix}) : ''}
+      ${t('sug.visuelsEnsuite')}
+      ${catalogueObsolete() ? `<br><b>${esc(t('sug.versionRecente', {date: formatDate(CAT.majDispo)}))}</b>
+        ${CAT.uri ? `<a class="btn sm" href="${esc(CAT.uri)}" download target="_blank" rel="noopener">${t('sug.laTelecharger')}</a>` : ''}
+        <button class="btn sm" data-act="saveDialog">${t('sug.laCharger')}</button>` : ''}
     </div>`;
   }
   if (!CAT.etat && typeof indexedDB !== 'undefined' && typeof fetch === 'function')
     return `<div class="small muted" style="margin-top:4px">
-      Les suggestions se limitent à votre collection et aux cartes déjà connues.
-      ${CAT.uri ? `<a class="btn sm" href="${esc(CAT.uri)}" download target="_blank" rel="noopener">Télécharger le fichier des cartes${CAT.taille?` — ${(CAT.taille/1048576).toFixed(0)} Mo`:''}</a>` : ''}
-      <button class="btn sm" data-act="saveDialog" style="margin-left:6px">Le charger dans l'atelier</button>
+      ${t('sug.limitees')}
+      ${CAT.uri ? `<a class="btn sm" href="${esc(CAT.uri)}" download target="_blank" rel="noopener">${t('sug.telechargerFichier')}${CAT.taille?` — ${t('commun.mo', {n: Math.round(CAT.taille/1048576)})}`:''}</a>` : ''}
+      <button class="btn sm" data-act="saveDialog" style="margin-left:6px">${t('sug.chargerAtelier')}</button>
     </div>`;
 
-  const dispo = S.exploreTotal ? ` sur ${S.exploreTotal.toLocaleString('fr-FR')} légales dans vos couleurs` : '';
+  const dispo = S.exploreTotal ? ' ' + t('sug.surLegales', {n: S.exploreTotal}) : '';
   if (S.exploreEtat === 'chargement')
-    return `<div class="small muted" style="margin-top:4px">Chargement du catalogue Scryfall : ${S.exploreCharge.toLocaleString('fr-FR')} carte(s)${dispo}…</div>`;
+    return `<div class="small muted" style="margin-top:4px">${t('sug.chargementScryfall', {n: S.exploreCharge})}${dispo}…</div>`;
 
-  const msg = {
-    'hors-ligne': 'Scryfall injoignable : seules vos cartes sont proposées.',
-    erreur: 'Scryfall a répondu par une erreur ; seules vos cartes sont proposées.',
-    aucune: 'Aucune carte ne correspond à ce format et à cette identité couleur.'
-  }[S.exploreEtat];
-  if (msg) return `<div class="small muted" style="margin-top:4px">${esc(msg)}</div>`;
+  const etat = {'hors-ligne': 'horsLigne', erreur: 'erreur', aucune: 'aucuneFormat'}[S.exploreEtat];
+  if (etat) return `<div class="small muted" style="margin-top:4px">${esc(t('sug.' + etat))}</div>`;
 
   const hors = DB.filter(c => c.externe && !(S.collection.get(c.name) > 0)).length;
   if (!hors) return '';
@@ -74,10 +67,10 @@ function ligneCatalogue() {
   });
 
   return `<div class="small muted" style="margin-top:4px">
-    Catalogue : ${S.exploreCharge.toLocaleString('fr-FR')} carte(s) chargées${dispo}.
-    ${ecartees ? `${ecartees.toLocaleString('fr-FR')} écartée(s) par le prix maximum (${eur(S.budget.perCard)}) ou le budget restant (${eur(Math.max(0,reste))}).` : ''}
-    Les visuels se chargent ensuite, par score décroissant.
-    ${S.exploreReste ? `<button class="btn sm" data-act="catalogueSuite" style="margin-left:6px">Charger la suite</button>` : ''}
+    ${t('sug.catalogueCharge', {n: S.exploreCharge})}${dispo}.
+    ${ecartees ? t('sug.ecarteesPrix', {n: ecartees, max: eur(S.budget.perCard), reste: eur(Math.max(0,reste))}) : ''}
+    ${t('sug.visuelsEnsuite')}
+    ${S.exploreReste ? `<button class="btn sm" data-act="catalogueSuite" style="margin-left:6px">${t('sug.chargerSuite')}</button>` : ''}
   </div>`;
 }
 
@@ -88,15 +81,15 @@ function ligneCatalogue() {
 function ligneBudget() {
   const left = S.budget.total - spent();
   return S.budget.total > 0 && S.budget.perCard > 0
-    ? `Dépensé ${eur(spent())} · reste ${eur(Math.max(0, left))}`
-    : 'Budget à zéro : seules les cartes de votre collection sont proposées.';
+    ? t('sug.depense', {depense: eur(spent()), reste: eur(Math.max(0, left))})
+    : t('sug.budgetZero');
 }
 
 function ligneAchats() {
   const buys = aAcheter();
   if (!buys.length) return '';
-  return `<div class="small" style="margin-top:6px">À acheter : ${buys.map(l => `<a href="${esc(cmLink(l.card))}" target="_blank" rel="noopener" style="color:var(--brass)">${esc(l.card.name)}</a> ×${l.qty} (${eur(l.total)})`).join(' · ')}</div>
-     <div class="row" style="margin-top:6px"><button class="btn" data-act="wants">Exporter la liste de wants Cardmarket</button></div>`;
+  return `<div class="small" style="margin-top:6px">${t('sug.aAcheter')} ${buys.map(l => `<a href="${esc(cmLink(l.card))}" target="_blank" rel="noopener" style="color:var(--brass)">${esc(l.card.name)}</a> ×${l.qty} (${eur(l.total)})`).join(' · ')}</div>
+     <div class="row" style="margin-top:6px"><button class="btn" data-act="wants">${t('deck.exporterWants')}</button></div>`;
 }
 
 let visuelsEnCours = false;
@@ -171,7 +164,7 @@ function filetSuggestions() {
   if (suggestionsAJour() || recalculEnCours
       || typeof recalculLong !== 'function' || !recalculLong()) return false;
   setTimeout(() => recalculerAvecProgression(
-    'Les suggestions se recalculent après un changement de l\'atelier.', {fond:true}), 0);
+    t('sug.recalcul'), {fond:true}), 0);
   return true;
 }
 
@@ -205,8 +198,8 @@ function renderG(sel) {
   poseCorps('bodyG', [['grapheList', blocGraphe(s)]]);
   const actifs = noeudsActifs();
   majHint('secG', actifs.length
-    ? `${s.graphPicks.length} piste(s) · ${actifs.length} nœud(s) isolé(s)`
-    : 'aucun nœud isolé');
+    ? `${t('sug.nPistes', {n: s.graphPicks.length})} · ${t('sug.nNoeuds', {n: actifs.length})}`
+    : t('sug.aucunNoeud'));
 }
 
 /* La section EDHREC (onglet EDHREC) : le panneau du commandant, puis les
@@ -216,9 +209,9 @@ function renderH(sel) {
   const s = sel || selectionSuggestions();
   poseCorps('bodyH', [['edhrecPanneau', panneauEdhrec()], ['edhrecList', blocEdhrec(s)]]);
   const e = S.edhrec || {};
-  majHint('secH', !fmt().commander ? 'hors Commander'
-    : e.status === 'loading' ? 'chargement…'
-    : `${s.edhrecPicks.length} recommandation(s)${e.data ? ` · ${e.data.total.toLocaleString('fr-FR')} decks recensés` : ''}`);
+  majHint('secH', !fmt().commander ? t('sug.horsCommander')
+    : e.status === 'loading' ? t('commun.chargement')
+    : t('sug.nRecommandations', {n: s.edhrecPicks.length}) + (e.data ? ' · ' + t('sug.decksRecenses', {n: e.data.total}) : ''));
   lanceEdhrecSiBesoin();
 }
 
@@ -228,7 +221,7 @@ function renderF(sel) {
   if (filetSuggestions()) return;
   const s = sel || selectionSuggestions();
   poseCorps('bodyF', [['catLine', ligneCatalogue()], ['sugList', listeSuggestions(s)]]);
-  majHint('secF', `${s.sug.length} pistes`);
+  majHint('secF', t('sug.nPistes', {n: s.sug.length}));
 }
 
 /* Rafraîchir sans rien recalculer : la pagination d'une liste, un

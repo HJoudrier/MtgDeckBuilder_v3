@@ -29,7 +29,9 @@ forgeSait('kwval', KW_PROTEGE_TOUT, KW_PROTEGE_COULEURS, ...Object.keys(COULEURS
 /* —— Les joueurs ————————————————————————————————————————————————————— */
 
 /* Un joueur est-il protégé de tout en ce moment ? « Until your next turn »
-   tient jusqu'au début du prochain tour de celui qui l'a posé. */
+   tient jusqu'au début du prochain tour de celui qui l'a posé, et pas
+   au-delà : le début de ce tour lève la protection pour de bon (plus bas),
+   sans quoi elle renaîtrait au tour de l'adversaire suivant. */
 function joueurProtegeTout(P, j) {
   const p = P.joueurs[j].protTout;
   /* Teferi's Reproach : une statique d'effet, « Affected$ You | AddKeyword$ Protection from everything ». */
@@ -37,6 +39,16 @@ function joueurProtegeTout(P, j) {
     !t.AffectedZone && joueurStatique(P, j, 'You', src, env));
   return p.fin === 'tour' ? P.tour === p.tour : !(P.actif === p.par && P.tour > p.tour);
 }
+
+/* Au début d'un tour, la protection de tout que ce joueur avait posée
+   « jusqu'à son prochain tour » tombe, et celle d'un seul tour aussi. */
+debutDuTour = (g => function (P) {
+  g(P);
+  P.joueurs.forEach(J => {
+    const p = J.protTout;
+    if (p && (p.fin === 'tour' ? P.tour !== p.tour : p.par === P.actif && P.tour > p.tour)) { J.protTout = null; P.ver++; }
+  });
+})(debutDuTour);
 
 /* Un joueur est-il à l'abri de cette source (de ses couleurs) ? */
 function joueurLinceulDe(P, j, ctrl, couleurs) {

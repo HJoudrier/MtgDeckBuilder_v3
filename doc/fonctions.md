@@ -7,12 +7,41 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2187 fonctions**, 378 modules, 2661 Ko de JavaScript.
+**2265 fonctions**, 413 modules, 3008 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
-| [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 273 |
-| [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 258 |
+| [`langue.js`](#jslanguejs) | L'atelier en français ou en anglais | 16 | 146 |
+| [`versions/fr/analyses.js`](#jsversions/fr/analysesjs) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
+| [`versions/fr/analyses2.js`](#jsversions/fr/analyses2js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
+| [`versions/fr/analyses3.js`](#jsversions/fr/analyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 112 |
+| [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
+| [`versions/fr/atelier2.js`](#jsversions/fr/atelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
+| [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
+| [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 58 |
+| [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
+| [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
+| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 166 |
+| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 138 |
+| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 268 |
+| [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 105 |
+| [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 241 |
+| [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
+| [`versions/en/analyses2.js`](#jsversions/en/analyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
+| [`versions/en/analyses3.js`](#jsversions/en/analyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 112 |
+| [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
+| [`versions/en/atelier2.js`](#jsversions/en/atelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
+| [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
+| [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 58 |
+| [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
+| [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
+| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 166 |
+| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 138 |
+| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 268 |
+| [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 105 |
+| [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 241 |
+| [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
+| [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
 | [`synergies.js`](#jssynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
 | [`cartesBrutes.js`](#jscartesbrutesjs) | La base livrée avec l'atelier | 0 | 141 |
 | [`analyse.js`](#jsanalysejs) | Lire une carte : coût, capacités, déclencheurs, effets | 9 | 190 |
@@ -20,24 +49,24 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`grapheForgeTables.js`](#jsgrapheforgetablesjs) | Le vocabulaire de Forge dans celui du graphe | 11 | 252 |
 | [`grapheForgeMotsCles.js`](#jsgrapheforgemotsclesjs) | Les mots-clés, statiques et remplacements de Forge dans le graphe | 4 | 133 |
 | [`grapheForge.js`](#jsgrapheforgejs) | Lire le graphe d'une carte dans son script de Forge | 13 | 294 |
-| [`archetypesLibelles.js`](#jsarchetypeslibellesjs) | Le nom français des thèmes EDHREC | 0 | 83 |
+| [`archetypesLibelles.js`](#jsarchetypeslibellesjs) | Le nom français des thèmes EDHREC | 0 | 18 |
 | [`categories.js`](#jscategoriesjs) | Les rôles d'une carte | 2 | 131 |
-| [`mana.js`](#jsmanajs) | Ce qu'une carte demande en mana, et ce qu'elle en produit | 11 | 211 |
+| [`mana.js`](#jsmanajs) | Ce qu'une carte demande en mana, et ce qu'elle en produit | 11 | 209 |
 | [`impressions.js`](#jsimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 7 | 74 |
-| [`cartes.js`](#jscartesjs) | La base de cartes et ses index | 19 | 227 |
+| [`cartes.js`](#jscartesjs) | La base de cartes et ses index | 20 | 231 |
 | [`liens.js`](#jsliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
-| [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 211 |
+| [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 218 |
 | [`collectionDates.js`](#jscollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 153 |
 | [`decks.js`](#jsdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 200 |
-| [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 173 |
+| [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 174 |
 | [`rarete.js`](#jsraretejs) | La rareté d'une carte, et son filtre | 5 | 46 |
-| [`filtres.js`](#jsfiltresjs) | Les critères de la fenêtre « Filtres » | 14 | 162 |
+| [`filtres.js`](#jsfiltresjs) | Les critères de la fenêtre « Filtres » | 14 | 163 |
 | [`restrictions.js`](#jsrestrictionsjs) | La restriction d'un deck | 12 | 128 |
 | [`retenue.js`](#jsretenuejs) | Ce qui reste après les filtres | 11 | 137 |
 | [`catalogueEtat.js`](#jscatalogueetatjs) | L'archive en mémoire, et les nœuds qu'elle touche | 5 | 72 |
-| [`groupes.js`](#jsgroupesjs) | Grouper et trier les listes de cartes | 7 | 241 |
+| [`groupes.js`](#jsgroupesjs) | Grouper et trier les listes de cartes | 7 | 242 |
 | [`barreGroupes.js`](#jsbarregroupesjs) | L'enveloppe d'un groupe, et la mise en page d'une liste | 8 | 118 |
-| [`marche.js`](#jsmarchejs) | Marché Cardmarket, estimations & panier d'achat | 5 | 69 |
+| [`marche.js`](#jsmarchejs) | Marché Cardmarket, estimations & panier d'achat | 5 | 61 |
 | [`achats.js`](#jsachatsjs) | Ce qu'il reste à acheter | 12 | 177 |
 | [`oracleTexte.js`](#jsoracletextejs) | Préparer le texte oracle pour le compilateur | 7 | 123 |
 | [`oracleMotsCles.js`](#jsoraclemotsclesjs) | Les mots-clés que le moteur sait jouer | 3 | 75 |
@@ -46,13 +75,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`oracleEffetsA.js`](#jsoracleeffetsajs) | Les motifs d'effet : dégâts, vie, cartes, retraits | 3 | 140 |
 | [`oracleEffetsB.js`](#jsoracleeffetsbjs) | Les motifs d'effet : jetons, marqueurs, pompes, | 4 | 206 |
 | [`oracleDeclencheurs.js`](#jsoracledeclencheursjs) | Lire ce qui déclenche une capacité | 4 | 88 |
-| [`oracleStatiques.js`](#jsoraclestatiquesjs) | Lire une capacité statique, et la façon d'entrer | 4 | 85 |
+| [`oracleStatiques.js`](#jsoraclestatiquesjs) | Lire une capacité statique, et la façon d'entrer | 4 | 94 |
 | [`oracleLignes.js`](#jsoraclelignesjs) | Ranger chaque ligne d'une carte | 7 | 155 |
 | [`definitions.js`](#jsdefinitionsjs) | D'une carte à sa définition de jeu | 12 | 191 |
 | [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 8 | 126 |
 | [`forgeCouverture.js`](#jsforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 198 |
 | [`jeuHasard.js`](#jsjeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
-| [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 240 |
+| [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 243 |
 | [`jeuGestes.js`](#jsjeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeuHistorique.js`](#jsjeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 79 |
 | [`jeuCaracteristiques.js`](#jsjeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 9 | 173 |
@@ -60,7 +89,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuMana.js`](#jsjeumanajs) | La réserve de mana, et le paiement automatique | 13 | 285 |
 | [`jeuManaChoix.js`](#jsjeumanachoixjs) | Choisir quel mana de la réserve paie le générique | 2 | 48 |
 | [`jeuOpsA.js`](#jsjeuopsajs) | Exécuter les opérations : références, dégâts, vie, | 10 | 228 |
-| [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 3 | 189 |
+| [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 201 |
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 2 | 99 |
 | [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 267 |
@@ -75,16 +104,16 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuDurees.js`](#jsjeudureesjs) | Ce qui dure : effets, déclencheurs retardés, retours | 11 | 162 |
 | [`jeuFaces.js`](#jsjeufacesjs) | Les faces d'une carte, et les objets qui changent de | 13 | 144 |
 | [`jeuFacesB.js`](#jsjeufacesbjs) | Les faces, suite : jour et nuit, loups-garous, | 7 | 75 |
-| [`jeuPermis.js`](#jsjeupermisjs) | Jouer une carte depuis une autre zone | 8 | 95 |
+| [`jeuPermis.js`](#jsjeupermisjs) | Jouer une carte depuis une autre zone | 8 | 94 |
 | [`jeuPrepare.js`](#jsjeupreparejs) | Lancer le sort d'une créature préparée | 2 | 37 |
 | [`jeuPile.js`](#jsjeupilejs) | La priorité, la pile, la résolution | 5 | 153 |
 | [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 13 | 234 |
 | [`jeuTour.js`](#jsjeutourjs) | Les étapes d'un tour | 6 | 133 |
-| [`jeuPartie.js`](#jsjeupartiejs) | Une partie, du mélange à la fin | 4 | 78 |
+| [`jeuPartie.js`](#jsjeupartiejs) | Une partie, du mélange à la fin | 4 | 79 |
 | [`jeuPilote.js`](#jsjeupilotejs) | Dérouler une partie, question après question | 6 | 99 |
 | [`jeuCopie.js`](#jsjeucopiejs) | Copier une partie, et la reprendre | 7 | 118 |
-| [`jeuVue.js`](#jsjeuvuejs) | Ce qu'un joueur voit de la partie | 8 | 140 |
-| [`jeuPileExplique.js`](#jsjeupileexpliquejs) | Dire ce qui est sur la pile, et ce qui se résout | 7 | 96 |
+| [`jeuVue.js`](#jsjeuvuejs) | Ce qu'un joueur voit de la partie | 9 | 163 |
+| [`jeuPileExplique.js`](#jsjeupileexpliquejs) | Dire ce qui est sur la pile, et ce qui se résout | 7 | 99 |
 | [`jeuArrets.js`](#jsjeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
 | [`forgeValide.js`](#jsforgevalidejs) | Le langage de filtres de Forge | 13 | 309 |
 | [`forgeDescripteurs.js`](#jsforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 77 |
@@ -101,7 +130,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 210 |
 | [`forgeEffetsE.js`](#jsforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 149 |
 | [`forgeBatailles.js`](#jsforgebataillesjs) | Les batailles (Siege) : points de défense, | 4 | 63 |
-| [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 184 |
+| [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 185 |
 | [`forgeCopies.js`](#jsforgecopiesjs) | Les copies de Forge : un jeton copie d'un | 4 | 134 |
 | [`forgeTraine.js`](#jsforgetrainejs) | La traîne : des mots-clés et des effets moins | 2 | 105 |
 | [`forgeEffetsF.js`](#jsforgeeffetsfjs) | Les paramètres de plus des effets courants | 4 | 219 |
@@ -109,14 +138,14 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeCopiesC.js`](#jsforgecopiescjs) | Des copies de plus, III (lot F89) | 0 | 66 |
 | [`forgeEffetsG.js`](#jsforgeeffetsgjs) | Les mécaniques de partie de Forge | 10 | 284 |
 | [`forgeDephasage.js`](#jsforgedephasagejs) | Le phasing : hors du champ sans le quitter | 1 | 30 |
-| [`forgeEffetsH.js`](#jsforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 283 |
+| [`forgeEffetsH.js`](#jsforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 260 |
 | [`forgeEntrees.js`](#jsforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 9 | 159 |
 | [`forgeDurees.js`](#jsforgedureesjs) | Ce qui dure sur un objet, et les attributs | 7 | 146 |
 | [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 206 |
 | [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 126 |
 | [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 10 | 149 |
 | [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 127 |
-| [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 10 | 232 |
+| [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 11 | 240 |
 | [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 33 | 297 |
 | [`jeuCouches.js`](#jsjeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 116 |
 | [`forgeStatiquesB.js`](#jsforgestatiquesbjs) | Les statiques hors du champ | 18 | 203 |
@@ -132,7 +161,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeMotsClesE.js`](#jsforgemotsclesejs) | Les mots-clés de lancement, II | 10 | 279 |
 | [`forgeEffetsI.js`](#jsforgeeffetsijs) | Les effets nouveaux, II | 4 | 287 |
 | [`forgeAuras.js`](#jsforgeaurasjs) | Les auras de joueur, Bestow, Reconfigure | 3 | 103 |
-| [`forgeDefinition.js`](#jsforgedefinitionjs) | D'un script de Forge à une définition de jeu | 13 | 324 |
+| [`forgeDefinition.js`](#jsforgedefinitionjs) | D'un script de Forge à une définition de jeu | 13 | 328 |
 | [`forgeDeclencheursC.js`](#jsforgedeclencheurscjs) | Les déclencheurs qui butaient encore | 2 | 94 |
 | [`forgeDegagements.js`](#jsforgedegagementsjs) | Dégager et piocher « jusqu'à » | 2 | 79 |
 | [`forgeRemplacementsD.js`](#jsforgeremplacementsdjs) | Les remplacements, IV | 7 | 188 |
@@ -157,7 +186,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDeclencheursE.js`](#jsforgedeclencheursejs) | Des paramètres de déclencheurs de plus | 3 | 96 |
 | [`forgeRadiation.js`](#jsforgeradiationjs) | Les marqueurs de radiation | 0 | 44 |
 | [`forgeAnneau.js`](#jsforgeanneaujs) | L'Anneau vous tente, aux quatre niveaux | 2 | 51 |
-| [`forgeProtections.js`](#jsforgeprotectionsjs) | Se protéger : de tout, de chaque couleur, d'une | 6 | 110 |
+| [`forgeProtections.js`](#jsforgeprotectionsjs) | Se protéger : de tout, de chaque couleur, d'une | 6 | 122 |
 | [`forgeFiltresC.js`](#jsforgefiltrescjs) | Des propriétés de filtre de plus | 1 | 58 |
 | [`forgeFiltresD.js`](#jsforgefiltresdjs) | Des propriétés de filtre de plus, II | 2 | 102 |
 | [`forgeHideaway.js`](#jsforgehideawayjs) | Hideaway : cacher une carte, la jouer plus tard | 0 | 35 |
@@ -202,13 +231,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeInstantsG.js`](#jsforgeinstantsgjs) | Les instants : un nombre de cibles annoncé | 3 | 69 |
 | [`forgeManaRestreintB.js`](#jsforgemanarestreintbjs) | Engager à la main une source de mana restreint | 2 | 60 |
 | [`forgeClones.js`](#jsforgeclonesjs) | Un clone qui garde les marqueurs de son modèle | 0 | 34 |
-| [`forgeFiltresE.js`](#jsforgefiltresejs) | Des filtres et des désignations qui n'étaient lus de personne | 6 | 242 |
+| [`forgeFiltresE.js`](#jsforgefiltresejs) | Des filtres et des désignations qui n'étaient lus de personne | 6 | 241 |
 | [`forgeRituels.js`](#jsforgerituelsjs) | Les rituels d'EDHREC | 0 | 187 |
 | [`forgeRituelsB.js`](#jsforgerituelsbjs) | Les rituels d'EDHREC : boucles, votes, saisons | 2 | 190 |
 | [`forgeArtefacts.js`](#jsforgeartefactsjs) | Les artefacts d'EDHREC | 0 | 79 |
 | [`forgeArtefactsB.js`](#jsforgeartefactsbjs) | Les artefacts d'EDHREC : coûts, joueurs, mots-clés | 1 | 138 |
 | [`forgeRituelsC.js`](#jsforgerituelscjs) | Les rituels d'EDHREC : les derniers, premier lot | 1 | 64 |
-| [`forgeRituelsD.js`](#jsforgerituelsdjs) | Les rituels d'EDHREC : votes, groupes, choix secrets | 0 | 178 |
+| [`forgeRituelsD.js`](#jsforgerituelsdjs) | Les rituels d'EDHREC : votes, groupes, choix secrets | 0 | 179 |
 | [`forgeRituelsE.js`](#jsforgerituelsejs) | Les rituels d'EDHREC : les mots-clés qui changent le coût | 4 | 156 |
 | [`forgeRituelsF.js`](#jsforgerituelsfjs) | Les rituels d'EDHREC : les derniers choix | 2 | 161 |
 | [`forgeArtefactsC.js`](#jsforgeartefactscjs) | Les artefacts d'EDHREC : de petites pièces | 0 | 102 |
@@ -228,9 +257,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEnchantementsG.js`](#jsforgeenchantementsgjs) | Les enchantements d'EDHREC : le déphasage | 1 | 83 |
 | [`forgeEnchantementsH.js`](#jsforgeenchantementshjs) | Les enchantements d'EDHREC : les types notés | 2 | 73 |
 | [`forgeBlocMultiple.js`](#jsforgeblocmultiplejs) | Un bloqueur qui arrête plusieurs attaquants | 4 | 47 |
+| [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 5 | 117 |
 | [`iaValeur.js`](#jsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
-| [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 124 |
-| [`iaPriorite.js`](#jsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 228 |
+| [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 127 |
+| [`iaPriorite.js`](#jsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
 | [`iaCombat.js`](#jsiacombatjs) | Attaquer et bloquer, pour le joueur automatique | 6 | 95 |
 | [`iaEvaluation.js`](#jsiaevaluationjs) | Ce que vaut une position | 6 | 92 |
 | [`iaCombatCalcul.js`](#jsiacombatcalculjs) | Le combat calculé | 10 | 208 |
@@ -240,66 +270,66 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`symboles.js`](#jssymbolesjs) | Les symboles de mana | 7 | 72 |
 | [`champsJeu.js`](#jschampsjeujs) | Ce que le moteur de jeu demande à une carte | 7 | 91 |
 | [`scryfallApplique.js`](#jsscryfallappliquejs) | Verser une réponse de Scryfall dans une carte | 2 | 150 |
-| [`scryfall.js`](#jsscryfalljs) | La file d'attente vers Scryfall | 7 | 181 |
+| [`scryfall.js`](#jsscryfalljs) | La file d'attente vers Scryfall | 7 | 182 |
 | [`recherches.js`](#jsrecherchesjs) | Les recherches nommées chez Scryfall | 10 | 210 |
 | [`decksStockage.js`](#jsdecksstockagejs) | Les dossiers de deck, rangés et relus | 4 | 125 |
-| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 300 |
+| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 307 |
 | [`fenSauvegarde.js`](#jsfensauvegardejs) | Les sections « Sauvegarde » et « Catalogue » des paramètres | 6 | 200 |
-| [`idb.js`](#jsidbjs) | Le magasin IndexedDB | 6 | 75 |
+| [`idb.js`](#jsidbjs) | Le magasin IndexedDB | 6 | 76 |
 | [`nuagePaquet.js`](#jsnuagepaquetjs) | Ce qui voyage d'un appareil à l'autre | 7 | 126 |
 | [`nuageFusion.js`](#jsnuagefusionjs) | Fusionner deux appareils sans rien perdre | 11 | 238 |
-| [`nuageDropbox.js`](#jsnuagedropboxjs) | L'adaptateur Dropbox | 18 | 265 |
+| [`nuageDropbox.js`](#jsnuagedropboxjs) | L'adaptateur Dropbox | 18 | 262 |
 | [`nuage.js`](#jsnuagejs) | La synchronisation : sa configuration, et son calendrier | 11 | 245 |
-| [`nuageDiagnostic.js`](#jsnuagediagnosticjs) | Éprouver la connexion, étape par étape | 3 | 94 |
-| [`nuageVersions.js`](#jsnuageversionsjs) | Revenir à une version d'hier | 6 | 186 |
+| [`nuageDiagnostic.js`](#jsnuagediagnosticjs) | Éprouver la connexion, étape par étape | 3 | 93 |
+| [`nuageVersions.js`](#jsnuageversionsjs) | Revenir à une version d'hier | 6 | 181 |
 | [`edhrec.js`](#jsedhrecjs) | Les statistiques d'EDHREC pour un commandant | 6 | 242 |
 | [`edhrecForme.js`](#jsedhrecformejs) | Deviner la forme des pages de thèmes d'EDHREC | 7 | 142 |
 | [`edhrecThemes.js`](#jsedhrecthemesjs) | L'index des thèmes EDHREC | 10 | 179 |
 | [`sets.js`](#jssetsjs) | Les sets publiés par Scryfall | 8 | 156 |
 | [`gameChangers.js`](#jsgamechangersjs) | La liste des « Game Changers » | 4 | 77 |
-| [`archive.js`](#jsarchivejs) | Lire l'archive Scryfall | 11 | 229 |
-| [`catalogue.js`](#jscataloguejs) | Tenir le catalogue à jour | 10 | 232 |
+| [`archive.js`](#jsarchivejs) | Lire l'archive Scryfall | 11 | 228 |
+| [`catalogue.js`](#jscataloguejs) | Tenir le catalogue à jour | 10 | 229 |
 | [`candidats.js`](#jscandidatsjs) | Des enregistrements de l'archive aux cartes candidates | 14 | 249 |
 | [`inconnues.js`](#jsinconnuesjs) | Les cartes importées sans fiche, complétées par l'archive | 3 | 77 |
-| [`graphe.js`](#jsgraphejs) | Visualisation circulaire interactive des capacités | 4 | 169 |
+| [`graphe.js`](#jsgraphejs) | Visualisation circulaire interactive des capacités | 4 | 168 |
 | [`stats.js`](#jsstatsjs) | Statistiques, répartitions & courbes de mana | 5 | 113 |
 | [`notation.js`](#jsnotationjs) | La note d'une carte candidate | 5 | 239 |
 | [`vivier.js`](#jsvivierjs) | Le vivier des candidates, et son empreinte | 9 | 207 |
 | [`sugOrdre.js`](#jssugordrejs) | L'ordre gelé des propositions | 6 | 80 |
 | [`sugAttente.js`](#jssugattentejs) | Un ajout au deck ne renote pas sans qu'on le demande | 6 | 75 |
-| [`sugCommandants.js`](#jssugcommandantsjs) | Les commandants du deck, en tête de l'onglet EDHREC | 4 | 139 |
-| [`sugListes.js`](#jssuglistesjs) | Le fond commun des trois listes de propositions | 11 | 142 |
-| [`sugGraphe.js`](#jssuggraphejs) | La section du graphe : ce qui se branche sur les nœuds | 1 | 42 |
-| [`sugEdhrec.js`](#jssugedhrecjs) | La section EDHREC : ce que les decks recensés recommandent | 1 | 54 |
-| [`sugCatalogue.js`](#jssugcataloguejs) | La section du catalogue : tout le classement | 1 | 35 |
-| [`suggestions.js`](#jssuggestionsjs) | Les trois sections des propositions | 13 | 252 |
+| [`sugCommandants.js`](#jssugcommandantsjs) | Les commandants du deck, en tête de l'onglet EDHREC | 4 | 138 |
+| [`sugListes.js`](#jssuglistesjs) | Le fond commun des trois listes de propositions | 11 | 141 |
+| [`sugGraphe.js`](#jssuggraphejs) | La section du graphe : ce qui se branche sur les nœuds | 1 | 40 |
+| [`sugEdhrec.js`](#jssugedhrecjs) | La section EDHREC : ce que les decks recensés recommandent | 1 | 52 |
+| [`sugCatalogue.js`](#jssugcataloguejs) | La section du catalogue : tout le classement | 1 | 33 |
+| [`suggestions.js`](#jssuggestionsjs) | Les trois sections des propositions | 13 | 245 |
 | [`decksSection.js`](#jsdeckssectionjs) | Les sections « Mes decks » et « Decks externes » | 5 | 130 |
-| [`wishlistSection.js`](#jswishlistsectionjs) | La section « Liste d'achats » | 5 | 122 |
+| [`wishlistSection.js`](#jswishlistsectionjs) | La section « Liste d'achats » | 5 | 119 |
 | [`acquisitionSection.js`](#jsacquisitionsectionjs) | La section « Acquisition en cours » | 2 | 48 |
-| [`collection.js`](#jscollectionjs) | La section Collection | 12 | 194 |
-| [`fenImport.js`](#jsfenimportjs) | Importer une liste de cartes | 4 | 227 |
+| [`collection.js`](#jscollectionjs) | La section Collection | 12 | 193 |
+| [`fenImport.js`](#jsfenimportjs) | Importer une liste de cartes | 4 | 228 |
 | [`fenAjout.js`](#jsfenajoutjs) | Ajouter une carte à la main | 5 | 126 |
-| [`rechercheSection.js`](#jsrecherchesectionjs) | Le champ de recherche d'une section | 11 | 178 |
-| [`annexes.js`](#jsannexesjs) | La réserve et l'étude | 9 | 117 |
+| [`rechercheSection.js`](#jsrecherchesectionjs) | Le champ de recherche d'une section | 11 | 176 |
+| [`annexes.js`](#jsannexesjs) | La réserve et l'étude | 9 | 115 |
 | [`deck.js`](#jsdeckjs) | Ce qu'il y a dans le deck, et les gestes qui l'y mettent | 9 | 115 |
-| [`legalite.js`](#jslegalitejs) | Ce que le format exige, et l'équilibre des rôles | 13 | 180 |
-| [`deckSection.js`](#jsdecksectionjs) | La section Deck | 6 | 225 |
+| [`legalite.js`](#jslegalitejs) | Ce que le format exige, et l'équilibre des rôles | 13 | 178 |
+| [`deckSection.js`](#jsdecksectionjs) | La section Deck | 6 | 222 |
 | [`anaTirages.js`](#jsanatiragesjs) | Ce que le hasard réserve au deck : mains, pioches, mana | 16 | 244 |
 | [`anaCombos.js`](#jsanacombosjs) | Les combos infinis à deux cartes les plus connus | 1 | 92 |
 | [`anaPalier.js`](#jsanapalierjs) | Le palier du Commander qu'un deck peut revendiquer | 7 | 129 |
-| [`anaFamilles.js`](#jsanafamillesjs) | Ce que le deck fait : familles, mots-clés, interaction, terrains | 7 | 138 |
+| [`anaFamilles.js`](#jsanafamillesjs) | Ce que le deck fait : familles, mots-clés, interaction, terrains | 7 | 130 |
 | [`anaSynergie.js`](#jsanasynergiejs) | À quel point les cartes du deck se parlent | 5 | 111 |
-| [`anaGraphiques.js`](#jsanagraphiquesjs) | Les pièces dont l'onglet Analyse est fait | 9 | 97 |
+| [`anaGraphiques.js`](#jsanagraphiquesjs) | Les pièces dont l'onglet Analyse est fait | 9 | 99 |
 | [`anaVueDeck.js`](#jsanavuedeckjs) | La synthèse, la courbe et les types, le prix | 3 | 106 |
-| [`anaVuePalier.js`](#jsanavuepalierjs) | Le bloc du palier : l'échelle, les critères, les combos | 3 | 59 |
-| [`anaVueMana.js`](#jsanavuemanajs) | Couleurs, mains de départ, mise en place | 5 | 143 |
-| [`anaVueFamilles.js`](#jsanavuefamillesjs) | Les blocs des familles de capacités et des rôles | 4 | 61 |
-| [`anaVueSynergie.js`](#jsanavuesynergiejs) | Le bloc de la synergie | 3 | 66 |
+| [`anaVuePalier.js`](#jsanavuepalierjs) | Le bloc du palier : l'échelle, les critères, les combos | 4 | 64 |
+| [`anaVueMana.js`](#jsanavuemanajs) | Couleurs, mains de départ, mise en place | 5 | 139 |
+| [`anaVueFamilles.js`](#jsanavuefamillesjs) | Les blocs des familles de capacités et des rôles | 4 | 59 |
+| [`anaVueSynergie.js`](#jsanavuesynergiejs) | Le bloc de la synergie | 3 | 63 |
 | [`anaMain.js`](#jsanamainjs) | La main d'essai | 5 | 59 |
-| [`anaSection.js`](#jsanasectionjs) | L'onglet Analyse | 6 | 105 |
-| [`deckInconnues.js`](#jsdeckinconnuesjs) | Les cartes du deck que l'atelier ne connaît que de nom | 5 | 88 |
+| [`anaSection.js`](#jsanasectionjs) | L'onglet Analyse | 6 | 101 |
+| [`deckInconnues.js`](#jsdeckinconnuesjs) | Les cartes du deck que l'atelier ne connaît que de nom | 5 | 87 |
 | [`ficheVisuel.js`](#jsfichevisueljs) | Le visuel de la fiche, et ses éditions | 5 | 116 |
-| [`fiche.js`](#jsfichejs) | La fiche détaillée d'une carte | 2 | 187 |
+| [`fiche.js`](#jsfichejs) | La fiche détaillée d'une carte | 2 | 186 |
 | [`ficheParcours.js`](#jsficheparcoursjs) | Ouvrir une fiche, et feuilleter la liste d'où elle vient | 4 | 110 |
 | [`simCartes.js`](#jssimcartesjs) | D'un nom de carte à sa fiche de jeu | 10 | 132 |
 | [`simSources.js`](#jssimsourcesjs) | Ce qui peut s'asseoir à un siège de la simulation | 9 | 48 |
@@ -307,46 +337,46 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`simStats.js`](#jssimstatsjs) | Ce qu'on retient d'une partie, et d'un lot | 5 | 98 |
 | [`simStockage.js`](#jssimstockagejs) | Les résultats des lots, gardés et comparés | 9 | 67 |
 | [`simulation.js`](#jssimulationjs) | Un lot de parties, par tranches | 11 | 145 |
-| [`simSection.js`](#jssimsectionjs) | La section « Simulation » | 6 | 110 |
+| [`simSection.js`](#jssimsectionjs) | La section « Simulation » | 6 | 108 |
 | [`simCollection.js`](#jssimcollectionjs) | Ce que le moteur comprend de la collection | 8 | 130 |
 | [`forgeDepot.js`](#jsforgedepotjs) | Les scripts de cartes de Forge, téléchargés et gardés | 15 | 215 |
-| [`forgeVue.js`](#jsforgevuejs) | Les cartes Forge sous les yeux | 11 | 177 |
+| [`forgeVue.js`](#jsforgevuejs) | Les cartes Forge sous les yeux | 11 | 171 |
 | [`lectureGraphe.js`](#jslecturegraphejs) | Quelle lecture pour le graphe : le script ou le texte | 8 | 115 |
 | [`simResultats.js`](#jssimresultatsjs) | Les résultats d'un lot, l'historique, le classement | 8 | 111 |
-| [`outils.js`](#jsoutilsjs) | Menue monnaie de l'atelier | 5 | 52 |
+| [`outils.js`](#jsoutilsjs) | Menue monnaie de l'atelier | 5 | 53 |
 | [`theme.js`](#jsthemejs) | Le thème clair et le thème sombre | 4 | 59 |
 | [`dialogue.js`](#jsdialoguejs) | La fenêtre modale, une à la fois | 2 | 42 |
 | [`brouillon.js`](#jsbrouillonjs) | Le brouillon des fenêtres à « Appliquer » | 13 | 153 |
-| [`couleurs.js`](#jscouleursjs) | Le vocabulaire des couleurs | 1 | 77 |
+| [`couleurs.js`](#jscouleursjs) | Le vocabulaire des couleurs | 1 | 65 |
 | [`apercu.js`](#jsapercujs) | L'aperçu volant sous le curseur | 7 | 101 |
 | [`versions.js`](#jsversionsjs) | Les éditions d'une même carte | 14 | 173 |
-| [`tuiles.js`](#jstuilesjs) | Les rendus d'une carte dans une liste | 12 | 253 |
+| [`tuiles.js`](#jstuilesjs) | Les rendus d'une carte dans une liste | 13 | 259 |
 | [`ancre.js`](#jsancrejs) | L'ancre de défilement | 3 | 57 |
 | [`differe.js`](#jsdifferejs) | Les propositions ne se notent que sous les yeux | 4 | 74 |
-| [`recalcul.js`](#jsrecalculjs) | Les recalculs annoncés | 8 | 202 |
+| [`recalcul.js`](#jsrecalculjs) | Les recalculs annoncés | 8 | 200 |
 | [`entete.js`](#jsentetejs) | L'en-tête et la barre des onglets | 8 | 259 |
 | [`rendu.js`](#jsrendujs) | Le rendu d'ensemble | 2 | 39 |
 | [`fenFormat.js`](#jsfenformatjs) | Fenêtre « Format » | 5 | 63 |
-| [`fenNuage.js`](#jsfennuagejs) | La section « Synchronisation » de la fenêtre des paramètres | 9 | 164 |
-| [`fenVersions.js`](#jsfenversionsjs) | La fenêtre des versions synchronisées | 10 | 129 |
-| [`fenParametres.js`](#jsfenparametresjs) | Fenêtre « Paramètres » | 9 | 133 |
-| [`fenBudget.js`](#jsfenbudgetjs) | Fenêtre « Budget » | 6 | 107 |
+| [`fenNuage.js`](#jsfennuagejs) | La section « Synchronisation » de la fenêtre des paramètres | 9 | 143 |
+| [`fenVersions.js`](#jsfenversionsjs) | La fenêtre des versions synchronisées | 10 | 122 |
+| [`fenParametres.js`](#jsfenparametresjs) | Fenêtre « Paramètres » | 10 | 137 |
+| [`fenBudget.js`](#jsfenbudgetjs) | Fenêtre « Budget » | 6 | 105 |
 | [`fenDeck.js`](#jsfendeckjs) | Fenêtre « Configuration du deck » | 9 | 215 |
 | [`fenFiltres.js`](#jsfenfiltresjs) | Fenêtre « Filtres » | 10 | 215 |
-| [`fenAffichage.js`](#jsfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 188 |
-| [`fenCibles.js`](#jsfenciblesjs) | Fenêtre « Objectifs par rôle » | 5 | 82 |
-| [`fenListes.js`](#jsfenlistesjs) | Les deux listes déroulantes des filtres | 6 | 125 |
-| [`boiteCatalogue.js`](#jsboitecataloguejs) | Boîte de chargement de l'archive Scryfall | 6 | 75 |
-| [`fenExport.js`](#jsfenexportjs) | Fenêtres d'export et d'effacement | 3 | 179 |
+| [`fenAffichage.js`](#jsfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 186 |
+| [`fenCibles.js`](#jsfenciblesjs) | Fenêtre « Objectifs par rôle » | 5 | 78 |
+| [`fenListes.js`](#jsfenlistesjs) | Les deux listes déroulantes des filtres | 6 | 121 |
+| [`boiteCatalogue.js`](#jsboitecataloguejs) | Boîte de chargement de l'archive Scryfall | 6 | 72 |
+| [`fenExport.js`](#jsfenexportjs) | Fenêtres d'export et d'effacement | 3 | 174 |
 | [`fenComportement.js`](#jsfencomportementjs) | Décrire à la main ce que fait une carte | 6 | 84 |
-| [`fenJournal.js`](#jsfenjournaljs) | Revoir une partie d'un lot | 1 | 38 |
-| [`gestesDecks.js`](#jsgestesdecksjs) | Les gestes des decks | 3 | 160 |
+| [`fenJournal.js`](#jsfenjournaljs) | Revoir une partie d'un lot | 2 | 41 |
+| [`gestesDecks.js`](#jsgestesdecksjs) | Les gestes des decks | 3 | 159 |
 | [`gestesAcquisition.js`](#jsgestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
 | [`gestesVue.js`](#jsgestesvuejs) | Les gestes qui règlent la vue | 1 | 112 |
 | [`gestesReglages.js`](#jsgestesreglagesjs) | Les fenêtres de réglage et leurs boutons | 1 | 140 |
-| [`gestesDeck.js`](#jsgestesdeckjs) | Les gestes du deck, de ses annexes et de la fiche | 1 | 206 |
-| [`gestesDonnees.js`](#jsgestesdonneesjs) | Les gestes qui touchent aux données | 1 | 152 |
-| [`gestesNuage.js`](#jsgestesnuagejs) | Les gestes de la synchronisation | 2 | 99 |
+| [`gestesDeck.js`](#jsgestesdeckjs) | Les gestes du deck, de ses annexes et de la fiche | 1 | 213 |
+| [`gestesDonnees.js`](#jsgestesdonneesjs) | Les gestes qui touchent aux données | 1 | 149 |
+| [`gestesNuage.js`](#jsgestesnuagejs) | Les gestes de la synchronisation | 2 | 97 |
 | [`gestesGraphe.js`](#jsgestesgraphejs) | Les gestes du graphe et des listes | 1 | 108 |
 | [`gestesSimulation.js`](#jsgestessimulationjs) | Les gestes de la section « Simulation » | 2 | 40 |
 | [`gestesAnalyse.js`](#jsgestesanalysejs) | Les gestes de l'onglet Analyse | 1 | 26 |
@@ -360,39 +390,185 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`liaisonCode.js`](#jsliaisoncodejs) | Ce que les deux QR codes transportent, au plus court | 10 | 127 |
 | [`liaisonSdp.js`](#jsliaisonsdpjs) | Lire une description WebRTC, en rebâtir une | 5 | 75 |
 | [`liaison.js`](#jsliaisonjs) | Deux navigateurs reliés sans serveur | 7 | 114 |
-| [`tableHote.js`](#jstablehotejs) | La partie que ce navigateur héberge | 20 | 264 |
-| [`tableImages.js`](#jstableimagesjs) | Le visuel d'une carte, à la table | 4 | 84 |
+| [`tableHote.js`](#jstablehotejs) | La partie que ce navigateur héberge | 20 | 266 |
+| [`visuels.js`](#jsvisuelsjs) | Le visuel de chaque face, par son nom | 12 | 143 |
+| [`visuelsLocaux.js`](#jsvisuelslocauxjs) | Les visuels gardés sur l'appareil, et chargés d'avance | 12 | 167 |
+| [`cartesFr.js`](#jscartesfrjs) | Les cartes en français : nom, type et texte imprimés | 15 | 193 |
+| [`tableImages.js`](#jstableimagesjs) | Le visuel d'une carte, à la table | 3 | 49 |
 | [`tableCartes.js`](#jstablecartesjs) | Une carte posée sur la table | 12 | 129 |
 | [`tableJoueurs.js`](#jstablejoueursjs) | Ce qu'on sait d'un joueur, d'un coup d'œil | 4 | 62 |
-| [`tableDispositions.js`](#jstabledispositionsjs) | Trois façons de disposer la table | 14 | 145 |
+| [`tableDispositions.js`](#jstabledispositionsjs) | Trois façons de disposer la table | 14 | 142 |
 | [`tableLoupe.js`](#jstableloupejs) | Voir une carte en grand | 13 | 150 |
-| [`tablePhases.js`](#jstablephasesjs) | Où en est le tour, et qui a la main | 2 | 51 |
-| [`tableFleches.js`](#jstableflechesjs) | Ce qui vise quoi : des liens d'or, des flèches | 13 | 190 |
-| [`tableRendu.js`](#jstablerendujs) | La table, peinte depuis une vue | 10 | 163 |
-| [`tableQuestions.js`](#jstablequestionsjs) | Répondre à une question du moteur, à la main | 14 | 179 |
+| [`tablePhases.js`](#jstablephasesjs) | Où en est le tour, et qui a la main | 2 | 46 |
+| [`tableFleches.js`](#jstableflechesjs) | Ce qui vise quoi : des liens d'or, des flèches | 13 | 199 |
+| [`tableEclairs.js`](#jstableeclairsjs) | Les liens d'or, en arcs électriques | 5 | 111 |
+| [`tableRendu.js`](#jstablerendujs) | La table, peinte depuis une vue | 10 | 170 |
+| [`tableQuestions.js`](#jstablequestionsjs) | Répondre à une question du moteur, à la main | 14 | 169 |
 | [`tableCombat.js`](#jstablecombatjs) | Attaquer et bloquer, au doigt | 4 | 49 |
 | [`tableBloque.js`](#jstablebloquejs) | Bloquer en glissant une créature sur son attaquant | 9 | 129 |
-| [`tableFront.js`](#jstablefrontjs) | La ligne de front et le bouton de tour | 8 | 134 |
+| [`tableFront.js`](#jstablefrontjs) | La ligne de front et le bouton de tour | 8 | 135 |
 | [`tablePile.js`](#jstablepilejs) | La pile en profondeur | 15 | 219 |
+| [`tableDecale.js`](#jstabledecalejs) | Descendre la ligne de front sur son propre champ | 6 | 75 |
 | [`tableEclats.js`](#jstableeclatsjs) | Ce que l'œil voit d'un coup | 15 | 224 |
 | [`tableCoups.js`](#jstablecoupsjs) | Les coups qui portent | 18 | 256 |
 | [`tableLever.js`](#jstableleverjs) | Lever une carte, puis la jouer | 7 | 113 |
 | [`tableSons.js`](#jstablesonsjs) | Les sons et les vibrations de la table | 7 | 128 |
 | [`tableRessenti.js`](#jstableressentijs) | Ce qu'on entend et ce qu'on sent, d'une vue à la | 3 | 66 |
 | [`tableMouvements.js`](#jstablemouvementsjs) | Les cartes voyagent | 11 | 138 |
-| [`tableSalon.js`](#jstablesalonjs) | Le salon : qui s'assoit à la table, avec quel deck | 13 | 141 |
+| [`tableSalon.js`](#jstablesalonjs) | Le salon : qui s'assoit à la table, avec quel deck | 13 | 138 |
 | [`tableLiaison.js`](#jstableliaisonjs) | Les invités de l'hôte | 23 | 188 |
-| [`tableInvite.js`](#jstableinvitejs) | Rejoindre la table d'un autre | 14 | 135 |
-| [`tableReprise.js`](#jstablereprisejs) | Reprendre une partie après un rechargement | 4 | 70 |
+| [`tableInvite.js`](#jstableinvitejs) | Rejoindre la table d'un autre | 14 | 139 |
+| [`tableReprise.js`](#jstablereprisejs) | Reprendre une partie après un rechargement | 4 | 71 |
 | [`tableAnnuler.js`](#jstableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenArrets.js`](#jsfenarretsjs) | Les arrêts de la table | 5 | 55 |
-| [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 107 |
-| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 329 |
+| [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 109 |
+| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 347 |
 | [`icones.js`](#jsiconesjs) |  | 0 | 21 |
+
+## js/langue.js
+
+L'atelier en français ou en anglais. *16 fonctions, 146 lignes, 6.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `langue()` | La langue de l'affichage : le choix, sinon celle du navigateur. |
+| `pluriel(l, n)` | Le pluriel d'une langue : en français, zéro et un sont au singulier. |
+| `t(cle, p)` | Le texte d'une clé, ou d'un message codé `{cle, p}`. |
+| `remplit(s, p)` | Les paramètres d'une phrase : un message codé s'y traduit à son tour. |
+| `pairesTraduites(cles, prefixe)` | Des paires [clé, libellé] — les listes des sélecteurs — dont le libellé se lit dans la langue de l'affichage à chaque lecture. |
+| `tableTraduite(cles, prefixe)` | Une table dont chaque clé se lit dans la langue de l'affichage. |
+| `msg(cle, p)` | Un message codé, pour le moteur : traduit plus tard, chez chacun. |
+| `cleDe(x)` | La clé d'un message codé, ou le texte tel quel : ce que le moteur compare pour savoir de quoi il s'agit, sans dépendre de la langue. |
+| `estMessage(x)` | — |
+| `lisMessages(x)` | Une vue ou une question venue du moteur porte des messages codés : chacun devient un champ qui se lit dans la langue de l'affichage, à chaque lecture — changer de langue retraduit la… |
+| `localeAffichage()` | Les nombres, les dates et l'ordre alphabétique suivent la langue. |
+| `formatNombre(n, o)` | — |
+| `formatDate(d, o)` | — |
+| `formatHeure(d, o)` | — |
+| `appliqueLangueStatique()` | Le texte fixe de la page : `data-t` pour le contenu, `data-t-title`, `data-t-aria` et `data-t-placeholder` pour les attributs. |
+| `changeLangue(l)` | Changer de langue : la page fixe, l'atelier, la fenêtre ouverte et la table se repeignent dans la nouvelle. |
+
+| Donnée | Rôle |
+|---|---|
+| `VERSION_FR` | — |
+| `VERSIONS` | — |
+| `LANGUES` | — |
+
+## js/versions/fr/analyses.js
+
+Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 15 Ko.*
+
+## js/versions/fr/analyses2.js
+
+Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 16 Ko.*
+
+## js/versions/fr/analyses3.js
+
+Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 112 lignes, 6.2 Ko.*
+
+## js/versions/fr/atelier.js
+
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 268 lignes, 19 Ko.*
+
+## js/versions/fr/atelier2.js
+
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 268 lignes, 19 Ko.*
+
+## js/versions/fr/atelier3.js
+
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 168 lignes, 14 Ko.*
+
+## js/versions/fr/commun.js
+
+Le dictionnaire français : la page fixe, les onglets, les Paramètres. *0 fonctions, 58 lignes, 3.9 Ko.*
+
+## js/versions/fr/fenetres.js
+
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 268 lignes, 18 Ko.*
+
+## js/versions/fr/fenetres2.js
+
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 268 lignes, 19 Ko.*
+
+## js/versions/fr/fenetres3.js
+
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 166 lignes, 11 Ko.*
+
+## js/versions/fr/magic.js
+
+Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 138 lignes, 5.1 Ko.*
+
+## js/versions/fr/moteur.js
+
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 268 lignes, 12 Ko.*
+
+## js/versions/fr/moteur2.js
+
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 105 lignes, 4.2 Ko.*
+
+## js/versions/fr/table.js
+
+Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 241 lignes, 11 Ko.*
+
+## js/versions/en/analyses.js
+
+Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 14 Ko.*
+
+## js/versions/en/analyses2.js
+
+Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 15 Ko.*
+
+## js/versions/en/analyses3.js
+
+Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 112 lignes, 5.8 Ko.*
+
+## js/versions/en/atelier.js
+
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 268 lignes, 17 Ko.*
+
+## js/versions/en/atelier2.js
+
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 268 lignes, 18 Ko.*
+
+## js/versions/en/atelier3.js
+
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 168 lignes, 13 Ko.*
+
+## js/versions/en/commun.js
+
+Le dictionnaire anglais : la page fixe, les onglets, les Paramètres. *0 fonctions, 58 lignes, 3.7 Ko.*
+
+## js/versions/en/fenetres.js
+
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 268 lignes, 17 Ko.*
+
+## js/versions/en/fenetres2.js
+
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 268 lignes, 18 Ko.*
+
+## js/versions/en/fenetres3.js
+
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 166 lignes, 9.8 Ko.*
+
+## js/versions/en/magic.js
+
+Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 138 lignes, 4.8 Ko.*
+
+## js/versions/en/moteur.js
+
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 268 lignes, 12 Ko.*
+
+## js/versions/en/moteur2.js
+
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 105 lignes, 4 Ko.*
+
+## js/versions/en/table.js
+
+Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 241 lignes, 10 Ko.*
 
 ## js/reglesEffets.js
 
-Le vocabulaire du graphe : nœuds, effets, déclencheurs. *0 fonctions, 273 lignes, 14 Ko.*
+Le vocabulaire du graphe : nœuds, effets, déclencheurs. *0 fonctions, 276 lignes, 13 Ko.*
 
 | Donnée | Rôle |
 |---|---|
@@ -405,7 +581,7 @@ Le vocabulaire du graphe : nœuds, effets, déclencheurs. *0 fonctions, 273 lign
 
 ## js/effets.js
 
-Qualifier un déclencheur, un effet, et les accorder. *11 fonctions, 258 lignes, 16 Ko.*
+Qualifier un déclencheur, un effet, et les accorder. *11 fonctions, 264 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -568,7 +744,7 @@ Lire le graphe d'une carte dans son script de Forge. *13 fonctions, 294 lignes, 
 
 ## js/archetypesLibelles.js
 
-Le nom français des thèmes EDHREC. *0 fonctions, 83 lignes, 6.7 Ko.*
+Le nom français des thèmes EDHREC. *0 fonctions, 18 lignes, 1.9 Ko.*
 
 | Donnée | Rôle |
 |---|---|
@@ -577,7 +753,7 @@ Le nom français des thèmes EDHREC. *0 fonctions, 83 lignes, 6.7 Ko.*
 
 ## js/categories.js
 
-Les rôles d'une carte. *2 fonctions, 131 lignes, 7.2 Ko.*
+Les rôles d'une carte. *2 fonctions, 131 lignes, 7.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -586,11 +762,11 @@ Les rôles d'une carte. *2 fonctions, 131 lignes, 7.2 Ko.*
 
 | Donnée | Rôle |
 |---|---|
-| `CATLABEL` | — |
+| `CATLABEL` | Le nom de chaque rôle, dans la langue de l'affichage (js/langue.js) : lu à chaque fois, il suit un changement de langue sans rien rebâtir. |
 
 ## js/mana.js
 
-Ce qu'une carte demande en mana, et ce qu'elle en produit. *11 fonctions, 211 lignes, 10 Ko.*
+Ce qu'une carte demande en mana, et ce qu'elle en produit. *11 fonctions, 209 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -627,7 +803,7 @@ Les éditions d'une carte, et celle qu'on possède. *7 fonctions, 74 lignes, 2.9
 
 ## js/cartes.js
 
-La base de cartes et ses index. *19 fonctions, 227 lignes, 9.1 Ko.*
+La base de cartes et ses index. *20 fonctions, 231 lignes, 9.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -645,6 +821,7 @@ La base de cartes et ses index. *19 fonctions, 227 lignes, 9.1 Ko.*
 | `commandantsSecondairesPossibles()` | Toutes les cartes du deck qui pourraient commander, les commandants principaux mis à part : la liste que l'onglet EDHREC affiche, cochées ou non. |
 | `commandantsSecondaires()` | Celles qu'on traite effectivement comme commandants secondaires : les autres ont été décochées dans l'onglet EDHREC (`S.secondairesOff`). |
 | `mainType(c)` | — |
+| `nomType(id)` | Le nom d'un type principal à l'affichage : `mainType()` rend un identifiant (sa forme française d'origine), qui sert de clé aux groupes et aux tris. |
 | `carteLivree(line)` | Une ligne de la base livrée devient une carte. |
 | `initBuiltin()` | — |
 | `frontFace(n)` | — |
@@ -675,7 +852,7 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 ## js/etat.js
 
-État global de l'application & utilitaires. *1 fonctions, 211 lignes, 12 Ko.*
+État global de l'application & utilitaires. *1 fonctions, 218 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -700,7 +877,7 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 ## js/collectionDates.js
 
-Les dates d'ajout des cartes de la collection. *15 fonctions, 153 lignes, 6 Ko.*
+Les dates d'ajout des cartes de la collection. *15 fonctions, 153 lignes, 6.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -750,7 +927,7 @@ Les decks, et celui sur lequel on travaille. *12 fonctions, 200 lignes, 8.5 Ko.*
 
 ## js/archetypesSets.js
 
-Deux vocabulaires venus du dehors. *12 fonctions, 173 lignes, 7.7 Ko.*
+Deux vocabulaires venus du dehors. *12 fonctions, 174 lignes, 7.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -770,7 +947,7 @@ Deux vocabulaires venus du dehors. *12 fonctions, 173 lignes, 7.7 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `FILTRES_VIDE` | — |
-| `FILTRES_BORNES` | Bornes numériques : [clé min, clé max, champ de la carte, libellé]. |
+| `FILTRES_BORNES` | Bornes numériques : [clé min, clé max, champ de la carte]. |
 | `ARCH_BASE` | — |
 | `SETS_BASE` | — |
 
@@ -792,7 +969,7 @@ La rareté d'une carte, et son filtre. *5 fonctions, 46 lignes, 1.9 Ko.*
 
 ## js/filtres.js
 
-Les critères de la fenêtre « Filtres ». *14 fonctions, 162 lignes, 6.9 Ko.*
+Les critères de la fenêtre « Filtres ». *14 fonctions, 163 lignes, 7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -875,7 +1052,7 @@ L'archive en mémoire, et les nœuds qu'elle touche. *5 fonctions, 72 lignes, 3.
 
 ## js/groupes.js
 
-Grouper et trier les listes de cartes. *7 fonctions, 241 lignes, 11 Ko.*
+Grouper et trier les listes de cartes. *7 fonctions, 242 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -900,7 +1077,7 @@ Grouper et trier les listes de cartes. *7 fonctions, 241 lignes, 11 Ko.*
 
 ## js/barreGroupes.js
 
-L'enveloppe d'un groupe, et la mise en page d'une liste. *8 fonctions, 118 lignes, 5.9 Ko.*
+L'enveloppe d'un groupe, et la mise en page d'une liste. *8 fonctions, 118 lignes, 5.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -919,7 +1096,7 @@ L'enveloppe d'un groupe, et la mise en page d'une liste. *8 fonctions, 118 ligne
 
 ## js/marche.js
 
-Marché Cardmarket, estimations & panier d'achat. *5 fonctions, 69 lignes, 2.8 Ko.*
+Marché Cardmarket, estimations & panier d'achat. *5 fonctions, 61 lignes, 2.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1077,7 +1254,7 @@ Lire ce qui déclenche une capacité. *4 fonctions, 88 lignes, 5.2 Ko.*
 
 ## js/oracleStatiques.js
 
-Lire une capacité statique, et la façon d'entrer. *4 fonctions, 85 lignes, 4.2 Ko.*
+Lire une capacité statique, et la façon d'entrer. *4 fonctions, 94 lignes, 4.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1190,7 +1367,7 @@ Le hasard semé du moteur. *5 fonctions, 52 lignes, 1.8 Ko.*
 
 ## js/jeuEtat.js
 
-Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 240 lignes, 12 Ko.*
+Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 243 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1205,7 +1382,7 @@ Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 240 lignes, 12 K
 | `deplace(P, id, vers, opts = {})` | Déplacer un objet. Rend l'identifiant du nouvel objet, ou `null` pour un jeton qui quitte le champ (il cesse d'exister). `vers` : une zone, ou `dessus` / `dessous` de la bibliothèque. |
 | `noteEntree(P, de, vers, o)` | Ce qui est arrivé dans une zone ce tour, pour « the number of creatures that died this turn » : l'instantané d'un objet parti du champ, l'objet lui-même sinon. |
 | `emet(P, e)` | Un évènement, que la collecte des déclencheurs lira (js/jeuDeclencheurs.js). |
-| `jn(P, txt)` | Une ligne de journal — rien du tout quand la partie ne se journalise pas, ce qui est le cas de toutes celles d'un lot. |
+| `jn(P, cle, p)` | Une ligne de journal — rien du tout quand la partie ne se journalise pas, ce qui est le cas de toutes celles d'un lot. |
 | `nomObj(P, id)` | — |
 | `vivants(P)` | — |
 | `suivantVivant(P, i)` | Le joueur suivant encore en lice, dans l'ordre des sièges. |
@@ -1304,7 +1481,7 @@ La réserve de mana, et le paiement automatique. *13 fonctions, 285 lignes, 15 K
 
 ## js/jeuManaChoix.js
 
-Choisir quel mana de la réserve paie le générique. *2 fonctions, 48 lignes, 2.6 Ko.*
+Choisir quel mana de la réserve paie le générique. *2 fonctions, 48 lignes, 2.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1338,10 +1515,11 @@ Exécuter les opérations : références, dégâts, vie,. *10 fonctions, 228 lig
 
 ## js/jeuOpsB.js
 
-Exécuter les opérations : jetons, marqueurs, pompes,. *3 fonctions, 189 lignes, 10 Ko.*
+Exécuter les opérations : jetons, marqueurs, pompes,. *4 fonctions, 201 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
+| `entreeConditionnee(P, ctrl, o, ent)` | Ce que les conditions d'une entrée engagée disent, sur le champ d'à présent : vrai pour engagé, faux pour dégagé, `null` sans condition. |
 | `metEnJeu(P, id, ctrl, opts = {})` | Un permanent arrive sur le champ, avec sa façon d'entrer : engagé, engagé sauf si, en payant de la vie, avec des marqueurs, et la loyauté d'un planeswalker. |
 | `proposePaiement(P, op, ctx)` | Proposer à un joueur de payer pour empêcher une opération (« unless that player pays {1} »). |
 | `executeOps(P, ops, ctx)` | Dérouler une liste d'opérations. |
@@ -1371,7 +1549,7 @@ Des évènements aux capacités déclenchées. *7 fonctions, 150 lignes, 7.6 Ko.
 
 ## js/jeuEtatsDeJeu.js
 
-Les actions d'état, et un joueur qui perd. *2 fonctions, 99 lignes, 4.4 Ko.*
+Les actions d'état, et un joueur qui perd. *2 fonctions, 99 lignes, 4.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1606,7 +1784,7 @@ Les faces, suite : jour et nuit, loups-garous,. *7 fonctions, 75 lignes, 3.3 Ko.
 
 ## js/jeuPermis.js
 
-Jouer une carte depuis une autre zone. *8 fonctions, 95 lignes, 4.5 Ko.*
+Jouer une carte depuis une autre zone. *8 fonctions, 94 lignes, 4.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1619,10 +1797,6 @@ Jouer une carte depuis une autre zone. *8 fonctions, 95 lignes, 4.5 Ko.*
 | `autrePermis(d, x)` | La part non-mana d'un sort joué avec une permission : son coût additionnel, et celui que la permission ajoute (« by removing six counters »). |
 | `permisUtilise(P, j, o)` | Une permission « une fois par tour » a servi. |
 
-| Donnée | Rôle |
-|---|---|
-| `ZONES_DEPUIS` | — |
-
 ## js/jeuPrepare.js
 
 Lancer le sort d'une créature préparée. *2 fonctions, 37 lignes, 1.7 Ko.*
@@ -1634,7 +1808,7 @@ Lancer le sort d'une créature préparée. *2 fonctions, 37 lignes, 1.7 Ko.*
 
 ## js/jeuPile.js
 
-La priorité, la pile, la résolution. *5 fonctions, 153 lignes, 8.8 Ko.*
+La priorité, la pile, la résolution. *5 fonctions, 153 lignes, 8.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1687,7 +1861,7 @@ Les étapes d'un tour. *6 fonctions, 133 lignes, 5.7 Ko.*
 
 ## js/jeuPartie.js
 
-Une partie, du mélange à la fin. *4 fonctions, 78 lignes, 3 Ko.*
+Une partie, du mélange à la fin. *4 fonctions, 79 lignes, 3.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1729,7 +1903,7 @@ Copier une partie, et la reprendre. *7 fonctions, 118 lignes, 5.2 Ko.*
 
 ## js/jeuVue.js
 
-Ce qu'un joueur voit de la partie. *8 fonctions, 140 lignes, 9.5 Ko.*
+Ce qu'un joueur voit de la partie. *9 fonctions, 163 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1739,20 +1913,22 @@ Ce qu'un joueur voit de la partie. *8 fonctions, 140 lignes, 9.5 Ko.*
 | `libelleRef(P, c)` | Le libellé d'une cible ou d'un joueur. |
 | `refPublique(P, c)` | — |
 | `vue(P, j)` | La vue du joueur `j`. |
-| `libelleAction(P, a)` | Le libellé d'une action de priorité. |
+| `suffixeLancer(P, o, a)` | Ce qu'ajoute au nom d'un sort la façon de le lancer : la zone d'où il part, puis la variante. |
+| `libelleAction(P, a)` | Le libellé d'une action de priorité, en message codé : l'hôte le calcule, chaque joueur le lit dans sa langue. |
 | `questionPourUI(P, q)` | Une question telle qu'un humain la reçoit : des libellés, des références, des bornes — et rien de ce que le moteur garde pour lui (définitions, opérations, descripteurs). |
 
 | Donnée | Rôle |
 |---|---|
 | `ZONES_PUBLIQUES` | Une cible ou une source qu'on peut montrer du doigt : un joueur, ou un objet d'une zone publique. |
+| `NOMS_VARIANTES` | Les façons de lancer qui se nomment d'un mot. |
 
 ## js/jeuPileExplique.js
 
-Dire ce qui est sur la pile, et ce qui se résout. *7 fonctions, 96 lignes, 5.4 Ko.*
+Dire ce qui est sur la pile, et ce qui se résout. *7 fonctions, 99 lignes, 5.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `texteCourt(t, max = 420)` | Un texte de carte lisible d'une ligne : les retours à la ligne se lisent « // » dans les définitions. |
+| `texteCourt(txt, max = 420)` | Un texte de carte lisible d'une ligne : les retours à la ligne se lisent « // » dans les définitions. |
 | `descriptionPile(P, it)` | Un élément de pile tel qu'on le décrit à un humain. |
 | `resolvantDe(P)` | — |
 | `agissantDe(P)` | — |
@@ -1762,7 +1938,7 @@ Dire ce qui est sur la pile, et ce qui se résout. *7 fonctions, 96 lignes, 5.4 
 
 | Donnée | Rôle |
 |---|---|
-| `GENRES_PILE` | — |
+| `GENRES_PILE` | Le genre d'un élément de pile, en message codé : la vue part chez chaque joueur. |
 | `RESOLVANTS` | Le temps d'une résolution, l'élément est noté ici : les questions s'y rapportent. |
 | `AGISSANTS` | Ce qu'on fait avant que ce soit sur la pile : lancer un sort (modes, cibles, X, coûts à choisir), activer une capacité, mettre un déclencheur en pile (ses cibles). |
 
@@ -2003,7 +2179,7 @@ Les effets de Forge qui durent : régénération,. *8 fonctions, 210 lignes, 13 
 
 ## js/forgeEffetsE.js
 
-Les effets de Forge : la bibliothèque et ce qu'on. *1 fonctions, 149 lignes, 9.9 Ko.*
+Les effets de Forge : la bibliothèque et ce qu'on. *1 fonctions, 149 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2026,7 +2202,7 @@ Les batailles (Siege) : points de défense,. *4 fonctions, 63 lignes, 2.7 Ko.*
 
 ## js/forgeChoix.js
 
-Les choix de Forge : une couleur, un type, une. *7 fonctions, 184 lignes, 10 Ko.*
+Les choix de Forge : une couleur, un type, une. *7 fonctions, 185 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2040,7 +2216,7 @@ Les choix de Forge : une couleur, un type, une. *7 fonctions, 184 lignes, 10 Ko.
 
 | Donnée | Rôle |
 |---|---|
-| `NOMS_COULEURS` | — |
+| `NOMS_COULEURS` | Des messages codés : la question part chez un joueur qui la lit dans sa langue. |
 
 ## js/forgeCopies.js
 
@@ -2116,7 +2292,7 @@ Le phasing : hors du champ sans le quitter. *1 fonctions, 30 lignes, 1.6 Ko.*
 
 ## js/forgeEffetsH.js
 
-Les marqueurs qu'on double ou déplace, le nom. *8 fonctions, 283 lignes, 18 Ko.*
+Les marqueurs qu'on double ou déplace, le nom. *8 fonctions, 260 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2139,7 +2315,7 @@ Les marqueurs qu'on double ou déplace, le nom. *8 fonctions, 283 lignes, 18 Ko.
 
 ## js/forgeEntrees.js
 
-Ce qui se passe en entrant, et qui le décide. *9 fonctions, 159 lignes, 8.8 Ko.*
+Ce qui se passe en entrant, et qui le décide. *9 fonctions, 159 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2196,7 +2372,7 @@ Les dégâts remplacés. *12 fonctions, 206 lignes, 11 Ko.*
 
 ## js/jeuPioche.js
 
-La pioche remplacée, Dredge, Miracle. *7 fonctions, 126 lignes, 6.4 Ko.*
+La pioche remplacée, Dredge, Miracle. *7 fonctions, 126 lignes, 6.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2255,7 +2431,7 @@ Les déclencheurs de Forge, suite : engager,. *6 fonctions, 127 lignes, 8.1 Ko.*
 
 ## js/forgeStatiques.js
 
-Les capacités statiques de Forge. *10 fonctions, 232 lignes, 15 Ko.*
+Les capacités statiques de Forge. *11 fonctions, 240 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2264,6 +2440,7 @@ Les capacités statiques de Forge. *10 fonctions, 232 lignes, 15 Ko.*
 | `statiqueTenable(t)` | Les valeurs qu'on sait tenir dans une statique. |
 | `forgeStatique(mode, params, f)` | — |
 | `envStatique(src, s)` | Le contexte d'une statique : sa source en est le seul repère. |
+| `envCout(src, s)` | Le contexte d'une statique qui fixe un coût : le coût se calcule hors des couches, si bien que rien n'oblige à juger sur les caractéristiques imprimées. |
 | `viseForge(P, src, s, o, cle)` | La statique vise-t-elle cet objet, et ses conditions tiennent-elles ? |
 | `statiquesForgeSur(P, o)` | Ce que les statiques de Forge font à un objet : bonus, mots-clés, force fixée, interdictions. |
 | `coutsForge(P, j, o)` | Les réductions et les hausses de coût de Forge pour un sort que `j` lance : `[plus, moins]`. |
@@ -2458,7 +2635,7 @@ Les mots-clés des permanents, suite. *5 fonctions, 170 lignes, 11 Ko.*
 
 ## js/forgeMotsClesC.js
 
-Les mots-clés de lancement, suite. *14 fonctions, 219 lignes, 11 Ko.*
+Les mots-clés de lancement, suite. *14 fonctions, 219 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2553,7 +2730,7 @@ Les auras de joueur, Bestow, Reconfigure. *3 fonctions, 103 lignes, 5.6 Ko.*
 
 ## js/forgeDefinition.js
 
-D'un script de Forge à une définition de jeu. *13 fonctions, 324 lignes, 19 Ko.*
+D'un script de Forge à une définition de jeu. *13 fonctions, 328 lignes, 19 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2675,7 +2852,7 @@ Ce que les terrains font de plus. *4 fonctions, 210 lignes, 12 Ko.*
 
 ## js/forgeSeek.js
 
-Chercher au hasard, et ne le faire qu'une fois la partie. *2 fonctions, 42 lignes, 1.9 Ko.*
+Chercher au hasard, et ne le faire qu'une fois la partie. *2 fonctions, 42 lignes, 2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2719,7 +2896,7 @@ Copier un sort ou une capacité qu'on vient de payer. *0 fonctions, 37 lignes, 2
 
 ## js/forgeChoisisseur.js
 
-La cible que choisit quelqu'un d'autre. *1 fonctions, 39 lignes, 2.2 Ko.*
+La cible que choisit quelqu'un d'autre. *1 fonctions, 39 lignes, 2.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2836,13 +3013,13 @@ L'Anneau vous tente, aux quatre niveaux. *2 fonctions, 51 lignes, 2.8 Ko.*
 
 ## js/forgeProtections.js
 
-Se protéger : de tout, de chaque couleur, d'une. *6 fonctions, 110 lignes, 5.8 Ko.*
+Se protéger : de tout, de chaque couleur, d'une. *6 fonctions, 122 lignes, 6.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `motsCaches(t)` | — |
 | `linceulsDe(t)` | — |
-| `joueurProtegeTout(P, j)` | Un joueur est-il protégé de tout en ce moment ? « Until your next turn » tient jusqu'au début du prochain tour de celui qui l'a posé. |
+| `joueurProtegeTout(P, j)` | Un joueur est-il protégé de tout en ce moment ? « Until your next turn » tient jusqu'au début du prochain tour de celui qui l'a posé, et pas au-delà : le début de ce tour lève la… |
 | `joueurLinceulDe(P, j, ctrl, couleurs)` | Un joueur est-il à l'abri de cette source (de ses couleurs) ? |
 | `joueursPompe(P, t, env)` | Les joueurs qu'une pompe désigne : ses cibles, ou ce que `Defined$` nomme. |
 | `vieFigee(P, j)` | — |
@@ -2980,11 +3157,11 @@ Des statiques que le moteur ne connaissait pas. *10 fonctions, 164 lignes, 8.8 K
 
 ## js/forgeEffetsM.js
 
-Des effets et des déclencheurs de plus. *0 fonctions, 57 lignes, 3.2 Ko.*
+Des effets et des déclencheurs de plus. *0 fonctions, 57 lignes, 3.1 Ko.*
 
 ## js/forgeEffetsN.js
 
-Des paramètres d'effets de plus. *0 fonctions, 43 lignes, 2.6 Ko.*
+Des paramètres d'effets de plus. *0 fonctions, 43 lignes, 2.5 Ko.*
 
 ## js/forgeEffetsO.js
 
@@ -3083,7 +3260,7 @@ Des effets et des conditions de plus (lot F82). *2 fonctions, 141 lignes, 7.1 Ko
 
 ## js/forgeZonesC.js
 
-Chercher, creuser, déplacer : des paramètres de plus. *0 fonctions, 82 lignes, 5.1 Ko.*
+Chercher, creuser, déplacer : des paramètres de plus. *0 fonctions, 82 lignes, 5 Ko.*
 
 ## js/forgeChoixMultiples.js
 
@@ -3220,7 +3397,7 @@ Un clone qui garde les marqueurs de son modèle. *0 fonctions, 34 lignes, 1.9 Ko
 
 ## js/forgeFiltresE.js
 
-Des filtres et des désignations qui n'étaient lus de personne. *6 fonctions, 242 lignes, 18 Ko.*
+Des filtres et des désignations qui n'étaient lus de personne. *6 fonctions, 241 lignes, 18 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3237,7 +3414,6 @@ Des filtres et des désignations qui n'étaient lus de personne. *6 fonctions, 2
 | `TYPES_PARTAGES` | — |
 | `SOUSTYPES_TERRAIN_F` | Les sous-types de terrain (hors basiques) : Desert, Gate, Locus, Urza's… sans les confondre avec ceux d'une créature. |
 | `TYPES_AU_CHOIX` | Giver of Runes : « protection from colorless or from the color of your choice » ; Pippin : « from the card type of your choice ». |
-| `NOMS_TYPES_FR` | — |
 
 ## js/forgeRituels.js
 
@@ -3266,7 +3442,7 @@ Les artefacts d'EDHREC : coûts, joueurs, mots-clés. *1 fonctions, 138 lignes, 
 
 ## js/forgeRituelsC.js
 
-Les rituels d'EDHREC : les derniers, premier lot. *1 fonctions, 64 lignes, 4 Ko.*
+Les rituels d'EDHREC : les derniers, premier lot. *1 fonctions, 64 lignes, 3.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3274,11 +3450,11 @@ Les rituels d'EDHREC : les derniers, premier lot. *1 fonctions, 64 lignes, 4 Ko.
 
 ## js/forgeRituelsD.js
 
-Les rituels d'EDHREC : votes, groupes, choix secrets. *0 fonctions, 178 lignes, 11 Ko.*
+Les rituels d'EDHREC : votes, groupes, choix secrets. *0 fonctions, 179 lignes, 11 Ko.*
 
 ## js/forgeRituelsE.js
 
-Les rituels d'EDHREC : les mots-clés qui changent le coût. *4 fonctions, 156 lignes, 9 Ko.*
+Les rituels d'EDHREC : les mots-clés qui changent le coût. *4 fonctions, 156 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3390,7 +3566,7 @@ Les enchantements d'EDHREC : des effets au détail (suite). *0 fonctions, 127 li
 
 ## js/forgeEnchantementsF.js
 
-Les enchantements d'EDHREC : le hasard et la pile. *1 fonctions, 124 lignes, 7.4 Ko.*
+Les enchantements d'EDHREC : le hasard et la pile. *1 fonctions, 124 lignes, 7.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3406,7 +3582,7 @@ Les enchantements d'EDHREC : le déphasage. *1 fonctions, 83 lignes, 4.2 Ko.*
 
 ## js/forgeEnchantementsH.js
 
-Les enchantements d'EDHREC : les types notés. *2 fonctions, 73 lignes, 5 Ko.*
+Les enchantements d'EDHREC : les types notés. *2 fonctions, 73 lignes, 4.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3423,6 +3599,18 @@ Un bloqueur qui arrête plusieurs attaquants. *4 fonctions, 47 lignes, 2.2 Ko.*
 | `blocSupplementaire(P, cb, b, a)` | Un deuxième blocage de `b`, contre un attaquant qu'il n'arrête pas déjà. |
 | `retireBloc(cb, b, a)` | Un bloqueur ne bloque plus cet attaquant ; il garde les autres. |
 | `repartitionBloqueur(P, b, a, force)` | Les coups d'un bloqueur : un seul attaquant, ou sa force répartie. |
+
+## js/forgeCiblesPile.js
+
+Viser une capacité sur la pile. *5 fonctions, 117 lignes, 6.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `capacitePile(P, id)` | L'élément de pile d'une capacité, par son identifiant. |
+| `ciblesDeCapacite(it)` | — |
+| `capaciteVisable(P, it, d, src, ctrl)` | Cette capacité répond-elle à l'emplacement ? Son genre, son contrôleur, et, si le filtre en dit plus que « Card », sa source. |
+| `elementsVises(P, t, env)` | Les éléments de pile visés par l'effet : sorts et capacités. |
+| `changeCibles(P, t, env)` | « Change the target of target spell or ability » : chaque emplacement à une cible en reçoit une autre, légale pour celui qui contrôle l'élément. |
 
 ## js/iaValeur.js
 
@@ -3446,7 +3634,7 @@ Ce que vaut une carte, un permanent, un adversaire. *8 fonctions, 85 lignes, 3.9
 
 ## js/iaChoix.js
 
-Les choix du joueur automatique hors de la priorité. *7 fonctions, 124 lignes, 5.7 Ko.*
+Les choix du joueur automatique hors de la priorité. *7 fonctions, 127 lignes, 6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3460,7 +3648,7 @@ Les choix du joueur automatique hors de la priorité. *7 fonctions, 124 lignes, 
 
 ## js/iaPriorite.js
 
-Ce que le joueur automatique fait de sa priorité. *12 fonctions, 228 lignes, 11 Ko.*
+Ce que le joueur automatique fait de sa priorité. *12 fonctions, 229 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3621,7 +3809,7 @@ Verser une réponse de Scryfall dans une carte. *2 fonctions, 150 lignes, 7 Ko.*
 
 ## js/scryfall.js
 
-La file d'attente vers Scryfall. *7 fonctions, 181 lignes, 7.7 Ko.*
+La file d'attente vers Scryfall. *7 fonctions, 182 lignes, 7.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3640,7 +3828,7 @@ La file d'attente vers Scryfall. *7 fonctions, 181 lignes, 7.7 Ko.*
 
 ## js/recherches.js
 
-Les recherches nommées chez Scryfall. *10 fonctions, 210 lignes, 8.8 Ko.*
+Les recherches nommées chez Scryfall. *10 fonctions, 210 lignes, 8.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3672,7 +3860,7 @@ Les dossiers de deck, rangés et relus. *4 fonctions, 125 lignes, 6.3 Ko.*
 
 ## js/stockage.js
 
-La sauvegarde locale. *9 fonctions, 300 lignes, 13 Ko.*
+La sauvegarde locale. *9 fonctions, 307 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3697,7 +3885,7 @@ La sauvegarde locale. *9 fonctions, 300 lignes, 13 Ko.*
 
 ## js/fenSauvegarde.js
 
-Les sections « Sauvegarde » et « Catalogue » des paramètres. *6 fonctions, 200 lignes, 12 Ko.*
+Les sections « Sauvegarde » et « Catalogue » des paramètres. *6 fonctions, 200 lignes, 9.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3710,7 +3898,7 @@ Les sections « Sauvegarde » et « Catalogue » des paramètres. *6 fonctions, 
 
 ## js/idb.js
 
-Le magasin IndexedDB. *6 fonctions, 75 lignes, 3.1 Ko.*
+Le magasin IndexedDB. *6 fonctions, 76 lignes, 3.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3773,7 +3961,7 @@ Fusionner deux appareils sans rien perdre. *11 fonctions, 238 lignes, 11 Ko.*
 
 ## js/nuageDropbox.js
 
-L'adaptateur Dropbox. *18 fonctions, 265 lignes, 12 Ko.*
+L'adaptateur Dropbox. *18 fonctions, 262 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3806,7 +3994,7 @@ L'adaptateur Dropbox. *18 fonctions, 265 lignes, 12 Ko.*
 
 ## js/nuage.js
 
-La synchronisation : sa configuration, et son calendrier. *11 fonctions, 245 lignes, 9 Ko.*
+La synchronisation : sa configuration, et son calendrier. *11 fonctions, 245 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3830,7 +4018,7 @@ La synchronisation : sa configuration, et son calendrier. *11 fonctions, 245 lig
 
 ## js/nuageDiagnostic.js
 
-Éprouver la connexion, étape par étape. *3 fonctions, 94 lignes, 4.3 Ko.*
+Éprouver la connexion, étape par étape. *3 fonctions, 93 lignes, 4.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3844,11 +4032,11 @@ La synchronisation : sa configuration, et son calendrier. *11 fonctions, 245 lig
 
 ## js/nuageVersions.js
 
-Revenir à une version d'hier. *6 fonctions, 186 lignes, 7.1 Ko.*
+Revenir à une version d'hier. *6 fonctions, 181 lignes, 6.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `nuageVersMsg(err)` | — |
+| `nuageVersMsg(err)` | La permission qu'un jeton accordé avant qu'on la coche ne porte pas : on le dit en toutes lettres, avec le remède, plutôt qu'un « 401 » sans issue. |
 | `nuageVersionsCharge()` | La liste, du plus récent au plus ancien. |
 | `nuageResume(paquet)` | Ce qu'un paquet contient, en quelques nombres qu'on puisse comparer à l'état d'ici : sans eux, « restaurer » demande de choisir sur une date seule. |
 | `nuageVersionVoir(rev)` | Lire une version pour la montrer. Elle est gardée en mémoire : c'est exactement ce qui sera restauré si l'on confirme, et non une seconde lecture qu'une écriture venue entre-temps aurait… |
@@ -3858,11 +4046,10 @@ Revenir à une version d'hier. *6 fonctions, 186 lignes, 7.1 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `NUAGE_VERS` | — |
-| `NUAGE_VERS_PORTEE` | La permission qu'un jeton accordé avant qu'on la coche ne porte pas : on le dit en toutes lettres, avec le remède, plutôt qu'un « 401 » sans issue. |
 
 ## js/edhrec.js
 
-Les statistiques d'EDHREC pour un commandant. *6 fonctions, 242 lignes, 8.6 Ko.*
+Les statistiques d'EDHREC pour un commandant. *6 fonctions, 242 lignes, 8.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3903,7 +4090,7 @@ Deviner la forme des pages de thèmes d'EDHREC. *7 fonctions, 142 lignes, 5.5 Ko
 
 ## js/edhrecThemes.js
 
-L'index des thèmes EDHREC. *10 fonctions, 179 lignes, 7.2 Ko.*
+L'index des thèmes EDHREC. *10 fonctions, 179 lignes, 7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3960,7 +4147,7 @@ La liste des « Game Changers ». *4 fonctions, 77 lignes, 2.9 Ko.*
 
 ## js/archive.js
 
-Lire l'archive Scryfall. *11 fonctions, 229 lignes, 10 Ko.*
+Lire l'archive Scryfall. *11 fonctions, 228 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3983,7 +4170,7 @@ Lire l'archive Scryfall. *11 fonctions, 229 lignes, 10 Ko.*
 
 ## js/catalogue.js
 
-Tenir le catalogue à jour. *10 fonctions, 232 lignes, 11 Ko.*
+Tenir le catalogue à jour. *10 fonctions, 229 lignes, 9.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4035,7 +4222,7 @@ Les cartes importées sans fiche, complétées par l'archive. *3 fonctions, 77 l
 
 ## js/graphe.js
 
-Visualisation circulaire interactive des capacités. *4 fonctions, 169 lignes, 9.4 Ko.*
+Visualisation circulaire interactive des capacités. *4 fonctions, 168 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4058,7 +4245,7 @@ Statistiques, répartitions & courbes de mana. *5 fonctions, 113 lignes, 5.4 Ko.
 
 ## js/notation.js
 
-La note d'une carte candidate. *5 fonctions, 239 lignes, 11 Ko.*
+La note d'une carte candidate. *5 fonctions, 239 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4090,7 +4277,7 @@ Le vivier des candidates, et son empreinte. *9 fonctions, 207 lignes, 9 Ko.*
 
 ## js/sugOrdre.js
 
-L'ordre gelé des propositions. *6 fonctions, 80 lignes, 3.7 Ko.*
+L'ordre gelé des propositions. *6 fonctions, 80 lignes, 3.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4107,7 +4294,7 @@ L'ordre gelé des propositions. *6 fonctions, 80 lignes, 3.7 Ko.*
 
 ## js/sugAttente.js
 
-Un ajout au deck ne renote pas sans qu'on le demande. *6 fonctions, 75 lignes, 3.5 Ko.*
+Un ajout au deck ne renote pas sans qu'on le demande. *6 fonctions, 75 lignes, 3.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4125,7 +4312,7 @@ Un ajout au deck ne renote pas sans qu'on le demande. *6 fonctions, 75 lignes, 3
 
 ## js/sugCommandants.js
 
-Les commandants du deck, en tête de l'onglet EDHREC. *4 fonctions, 139 lignes, 8.5 Ko.*
+Les commandants du deck, en tête de l'onglet EDHREC. *4 fonctions, 138 lignes, 7.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4136,7 +4323,7 @@ Les commandants du deck, en tête de l'onglet EDHREC. *4 fonctions, 139 lignes, 
 
 ## js/sugListes.js
 
-Le fond commun des trois listes de propositions. *11 fonctions, 142 lignes, 6.8 Ko.*
+Le fond commun des trois listes de propositions. *11 fonctions, 141 lignes, 6.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4158,7 +4345,7 @@ Le fond commun des trois listes de propositions. *11 fonctions, 142 lignes, 6.8 
 
 ## js/sugGraphe.js
 
-La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 42 lignes, 2.1 Ko.*
+La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 40 lignes, 1.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4166,7 +4353,7 @@ La section du graphe : ce qui se branche sur les nœuds. *1 fonctions, 42 lignes
 
 ## js/sugEdhrec.js
 
-La section EDHREC : ce que les decks recensés recommandent. *1 fonctions, 54 lignes, 2.9 Ko.*
+La section EDHREC : ce que les decks recensés recommandent. *1 fonctions, 52 lignes, 2.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4174,7 +4361,7 @@ La section EDHREC : ce que les decks recensés recommandent. *1 fonctions, 54 li
 
 ## js/sugCatalogue.js
 
-La section du catalogue : tout le classement. *1 fonctions, 35 lignes, 2.2 Ko.*
+La section du catalogue : tout le classement. *1 fonctions, 33 lignes, 1.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4182,7 +4369,7 @@ La section du catalogue : tout le classement. *1 fonctions, 35 lignes, 2.2 Ko.*
 
 ## js/suggestions.js
 
-Les trois sections des propositions. *13 fonctions, 252 lignes, 13 Ko.*
+Les trois sections des propositions. *13 fonctions, 245 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4207,7 +4394,7 @@ Les trois sections des propositions. *13 fonctions, 252 lignes, 13 Ko.*
 
 ## js/decksSection.js
 
-Les sections « Mes decks » et « Decks externes ». *5 fonctions, 130 lignes, 7.7 Ko.*
+Les sections « Mes decks » et « Decks externes ». *5 fonctions, 130 lignes, 7.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4219,7 +4406,7 @@ Les sections « Mes decks » et « Decks externes ». *5 fonctions, 130 lignes, 
 
 ## js/wishlistSection.js
 
-La section « Liste d'achats ». *5 fonctions, 122 lignes, 6.9 Ko.*
+La section « Liste d'achats ». *5 fonctions, 119 lignes, 6.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4231,7 +4418,7 @@ La section « Liste d'achats ». *5 fonctions, 122 lignes, 6.9 Ko.*
 
 ## js/acquisitionSection.js
 
-La section « Acquisition en cours ». *2 fonctions, 48 lignes, 2.4 Ko.*
+La section « Acquisition en cours ». *2 fonctions, 48 lignes, 2.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4240,7 +4427,7 @@ La section « Acquisition en cours ». *2 fonctions, 48 lignes, 2.4 Ko.*
 
 ## js/collection.js
 
-La section Collection. *12 fonctions, 194 lignes, 10 Ko.*
+La section Collection. *12 fonctions, 193 lignes, 9.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4263,7 +4450,7 @@ La section Collection. *12 fonctions, 194 lignes, 10 Ko.*
 
 ## js/fenImport.js
 
-Importer une liste de cartes. *4 fonctions, 227 lignes, 12 Ko.*
+Importer une liste de cartes. *4 fonctions, 228 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4280,7 +4467,7 @@ Importer une liste de cartes. *4 fonctions, 227 lignes, 12 Ko.*
 
 ## js/fenAjout.js
 
-Ajouter une carte à la main. *5 fonctions, 126 lignes, 6.3 Ko.*
+Ajouter une carte à la main. *5 fonctions, 126 lignes, 5.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4292,7 +4479,7 @@ Ajouter une carte à la main. *5 fonctions, 126 lignes, 6.3 Ko.*
 
 ## js/rechercheSection.js
 
-Le champ de recherche d'une section. *11 fonctions, 178 lignes, 8.3 Ko.*
+Le champ de recherche d'une section. *11 fonctions, 176 lignes, 8.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4315,7 +4502,7 @@ Le champ de recherche d'une section. *11 fonctions, 178 lignes, 8.3 Ko.*
 
 ## js/annexes.js
 
-La réserve et l'étude. *9 fonctions, 117 lignes, 5 Ko.*
+La réserve et l'étude. *9 fonctions, 115 lignes, 4.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4331,7 +4518,7 @@ La réserve et l'étude. *9 fonctions, 117 lignes, 5 Ko.*
 
 ## js/deck.js
 
-Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 115 lignes, 4.8 Ko.*
+Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 115 lignes, 4.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4347,7 +4534,7 @@ Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 115 lign
 
 ## js/legalite.js
 
-Ce que le format exige, et l'équilibre des rôles. *13 fonctions, 180 lignes, 8.9 Ko.*
+Ce que le format exige, et l'équilibre des rôles. *13 fonctions, 178 lignes, 8.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4371,7 +4558,7 @@ Ce que le format exige, et l'équilibre des rôles. *13 fonctions, 180 lignes, 8
 
 ## js/deckSection.js
 
-La section Deck. *6 fonctions, 225 lignes, 14 Ko.*
+La section Deck. *6 fonctions, 222 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4418,7 +4605,7 @@ Ce que le hasard réserve au deck : mains, pioches, mana. *16 fonctions, 244 lig
 
 ## js/anaCombos.js
 
-Les combos infinis à deux cartes les plus connus. *1 fonctions, 92 lignes, 5.6 Ko.*
+Les combos infinis à deux cartes les plus connus. *1 fonctions, 92 lignes, 4.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4430,7 +4617,7 @@ Les combos infinis à deux cartes les plus connus. *1 fonctions, 92 lignes, 5.6 
 
 ## js/anaPalier.js
 
-Le palier du Commander qu'un deck peut revendiquer. *7 fonctions, 129 lignes, 7.9 Ko.*
+Le palier du Commander qu'un deck peut revendiquer. *7 fonctions, 129 lignes, 7.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4444,12 +4631,12 @@ Le palier du Commander qu'un deck peut revendiquer. *7 fonctions, 129 lignes, 7.
 
 | Donnée | Rôle |
 |---|---|
-| `PALIERS` | — |
+| `PALIERS` | Le nom anglais est celui que Wizards publie : on le garde à côté du nom français, puisque c'est sous lui que les tables en parlent. |
 | `DESTRUCTION_TERRAINS_NOMS` | Les cartes qui détruisent, renvoient ou gèlent les terrains de toute la table, ou changent le mana qu'ils produisent. |
 
 ## js/anaFamilles.js
 
-Ce que le deck fait : familles, mots-clés, interaction, terrains. *7 fonctions, 138 lignes, 6.5 Ko.*
+Ce que le deck fait : familles, mots-clés, interaction, terrains. *7 fonctions, 130 lignes, 6.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4468,7 +4655,7 @@ Ce que le deck fait : familles, mots-clés, interaction, terrains. *7 fonctions,
 
 ## js/anaSynergie.js
 
-À quel point les cartes du deck se parlent. *5 fonctions, 111 lignes, 5.3 Ko.*
+À quel point les cartes du deck se parlent. *5 fonctions, 111 lignes, 5.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4480,7 +4667,7 @@ Ce que le deck fait : familles, mots-clés, interaction, terrains. *7 fonctions,
 
 ## js/anaGraphiques.js
 
-Les pièces dont l'onglet Analyse est fait. *9 fonctions, 97 lignes, 4.5 Ko.*
+Les pièces dont l'onglet Analyse est fait. *9 fonctions, 99 lignes, 4.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4496,7 +4683,7 @@ Les pièces dont l'onglet Analyse est fait. *9 fonctions, 97 lignes, 4.5 Ko.*
 
 ## js/anaVueDeck.js
 
-La synthèse, la courbe et les types, le prix. *3 fonctions, 106 lignes, 6.6 Ko.*
+La synthèse, la courbe et les types, le prix. *3 fonctions, 106 lignes, 6.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4510,17 +4697,18 @@ La synthèse, la courbe et les types, le prix. *3 fonctions, 106 lignes, 6.6 Ko.
 
 ## js/anaVuePalier.js
 
-Le bloc du palier : l'échelle, les critères, les combos. *3 fonctions, 59 lignes, 3.9 Ko.*
+Le bloc du palier : l'échelle, les critères, les combos. *4 fonctions, 64 lignes, 3.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `anaEchellePaliers(P)` | — |
+| `anaNomAnglais(i, autour)` | Le nom que Wizards publie, sous le nom français ; en anglais, il le répète. |
 | `anaLignePlancher(c)` | — |
 | `anaPalierVue(P)` | — |
 
 ## js/anaVueMana.js
 
-Couleurs, mains de départ, mise en place. *5 fonctions, 143 lignes, 9.7 Ko.*
+Couleurs, mains de départ, mise en place. *5 fonctions, 139 lignes, 9.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4536,7 +4724,7 @@ Couleurs, mains de départ, mise en place. *5 fonctions, 143 lignes, 9.7 Ko.*
 
 ## js/anaVueFamilles.js
 
-Les blocs des familles de capacités et des rôles. *4 fonctions, 61 lignes, 3.9 Ko.*
+Les blocs des familles de capacités et des rôles. *4 fonctions, 59 lignes, 3.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4547,7 +4735,7 @@ Les blocs des familles de capacités et des rôles. *4 fonctions, 61 lignes, 3.9
 
 ## js/anaVueSynergie.js
 
-Le bloc de la synergie. *3 fonctions, 66 lignes, 5 Ko.*
+Le bloc de la synergie. *3 fonctions, 63 lignes, 4.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4557,7 +4745,7 @@ Le bloc de la synergie. *3 fonctions, 66 lignes, 5 Ko.*
 
 ## js/anaMain.js
 
-La main d'essai. *5 fonctions, 59 lignes, 2.9 Ko.*
+La main d'essai. *5 fonctions, 59 lignes, 3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4573,7 +4761,7 @@ La main d'essai. *5 fonctions, 59 lignes, 2.9 Ko.*
 
 ## js/anaSection.js
 
-L'onglet Analyse. *6 fonctions, 105 lignes, 5.8 Ko.*
+L'onglet Analyse. *6 fonctions, 101 lignes, 4.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4591,7 +4779,7 @@ L'onglet Analyse. *6 fonctions, 105 lignes, 5.8 Ko.*
 
 ## js/deckInconnues.js
 
-Les cartes du deck que l'atelier ne connaît que de nom. *5 fonctions, 88 lignes, 4.3 Ko.*
+Les cartes du deck que l'atelier ne connaît que de nom. *5 fonctions, 87 lignes, 4.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4607,7 +4795,7 @@ Les cartes du deck que l'atelier ne connaît que de nom. *5 fonctions, 88 lignes
 
 ## js/ficheVisuel.js
 
-Le visuel de la fiche, et ses éditions. *5 fonctions, 116 lignes, 5.6 Ko.*
+Le visuel de la fiche, et ses éditions. *5 fonctions, 116 lignes, 5.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4619,7 +4807,7 @@ Le visuel de la fiche, et ses éditions. *5 fonctions, 116 lignes, 5.6 Ko.*
 
 ## js/fiche.js
 
-La fiche détaillée d'une carte. *2 fonctions, 187 lignes, 12 Ko.*
+La fiche détaillée d'une carte. *2 fonctions, 186 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4628,7 +4816,7 @@ La fiche détaillée d'une carte. *2 fonctions, 187 lignes, 12 Ko.*
 
 ## js/ficheParcours.js
 
-Ouvrir une fiche, et feuilleter la liste d'où elle vient. *4 fonctions, 110 lignes, 6.1 Ko.*
+Ouvrir une fiche, et feuilleter la liste d'où elle vient. *4 fonctions, 110 lignes, 6.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4736,7 +4924,7 @@ Les résultats des lots, gardés et comparés. *9 fonctions, 67 lignes, 2.8 Ko.*
 
 ## js/simulation.js
 
-Un lot de parties, par tranches. *11 fonctions, 145 lignes, 6.6 Ko.*
+Un lot de parties, par tranches. *11 fonctions, 145 lignes, 6.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4759,14 +4947,14 @@ Un lot de parties, par tranches. *11 fonctions, 145 lignes, 6.6 Ko.*
 
 ## js/simSection.js
 
-La section « Simulation ». *6 fonctions, 110 lignes, 7.8 Ko.*
+La section « Simulation ». *6 fonctions, 108 lignes, 7.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `couvertureTable(cfg)` | La couverture des decks de la table, recalculée seulement quand un deck, un autre deck de la table, un comportement ou les sources de cartes ont changé. |
 | `optionsHTML(paires, choisi)` | — |
 | `tableHTML(cfg)` | La table : les réglages d'un lot. |
-| `badgeCouverture(t, titre)` | Le badge d'un taux de couverture. |
+| `badgeCouverture(taux, titre)` | Le badge d'un taux de couverture. |
 | `couvertureHTML(cfg)` | Ce que le moteur comprend des decks de la table. |
 | `renderK()` | — |
 
@@ -4777,7 +4965,7 @@ La section « Simulation ». *6 fonctions, 110 lignes, 7.8 Ko.*
 
 ## js/simCollection.js
 
-Ce que le moteur comprend de la collection. *8 fonctions, 130 lignes, 6.9 Ko.*
+Ce que le moteur comprend de la collection. *8 fonctions, 130 lignes, 6.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4827,7 +5015,7 @@ Les scripts de cartes de Forge, téléchargés et gardés. *15 fonctions, 215 li
 
 ## js/forgeVue.js
 
-Les cartes Forge sous les yeux. *11 fonctions, 177 lignes, 9.1 Ko.*
+Les cartes Forge sous les yeux. *11 fonctions, 171 lignes, 8.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4850,7 +5038,7 @@ Les cartes Forge sous les yeux. *11 fonctions, 177 lignes, 9.1 Ko.*
 
 ## js/lectureGraphe.js
 
-Quelle lecture pour le graphe : le script ou le texte. *8 fonctions, 115 lignes, 5.4 Ko.*
+Quelle lecture pour le graphe : le script ou le texte. *8 fonctions, 115 lignes, 5.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4869,7 +5057,7 @@ Quelle lecture pour le graphe : le script ou le texte. *8 fonctions, 115 lignes,
 
 ## js/simResultats.js
 
-Les résultats d'un lot, l'historique, le classement. *8 fonctions, 111 lignes, 7.8 Ko.*
+Les résultats d'un lot, l'historique, le classement. *8 fonctions, 111 lignes, 7.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4889,7 +5077,7 @@ Les résultats d'un lot, l'historique, le classement. *8 fonctions, 111 lignes, 
 
 ## js/outils.js
 
-Menue monnaie de l'atelier. *5 fonctions, 52 lignes, 1.8 Ko.*
+Menue monnaie de l'atelier. *5 fonctions, 53 lignes, 1.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4925,7 +5113,7 @@ La fenêtre modale, une à la fois. *2 fonctions, 42 lignes, 2.1 Ko.*
 
 ## js/brouillon.js
 
-Le brouillon des fenêtres à « Appliquer ». *13 fonctions, 153 lignes, 6.9 Ko.*
+Le brouillon des fenêtres à « Appliquer ». *13 fonctions, 153 lignes, 6.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4950,7 +5138,7 @@ Le brouillon des fenêtres à « Appliquer ». *13 fonctions, 153 lignes, 6.9 Ko
 
 ## js/couleurs.js
 
-Le vocabulaire des couleurs. *1 fonctions, 77 lignes, 2.2 Ko.*
+Le vocabulaire des couleurs. *1 fonctions, 65 lignes, 2.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4964,7 +5152,7 @@ Le vocabulaire des couleurs. *1 fonctions, 77 lignes, 2.2 Ko.*
 
 ## js/apercu.js
 
-L'aperçu volant sous le curseur. *7 fonctions, 101 lignes, 3.3 Ko.*
+L'aperçu volant sous le curseur. *7 fonctions, 101 lignes, 3.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5003,7 +5191,7 @@ Les éditions d'une même carte. *14 fonctions, 173 lignes, 6.9 Ko.*
 
 ## js/tuiles.js
 
-Les rendus d'une carte dans une liste. *12 fonctions, 253 lignes, 16 Ko.*
+Les rendus d'une carte dans une liste. *13 fonctions, 259 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5015,7 +5203,8 @@ Les rendus d'une carte dans une liste. *12 fonctions, 253 lignes, 16 Ko.*
 | `cardRow(e, ctx)` | — |
 | `customPanel()` | — |
 | `tagEdhrec(s)` | Ce qu'EDHREC dit d'une proposition : son taux d'inclusion dans les decks du commandant et sa synergie, ou le commandant secondaire qui la recommande. |
-| `tagsSuggestion(s, edhrecTag)` | Ce qu'une proposition dit d'elle-même : ses interactions avec le deck, sa légalité, son appartenance à la collection, ce qu'EDHREC en pense. |
+| `tagInteractions(n, larges, liens, famillesLarges)` | Le tag des interactions d'une carte avec le deck : celles qui la lient précisément, et celles que seul un déclencheur large relie. |
+| `tagsSuggestion(s, edhrecTag)` | — |
 | `acteSuggestion(s)` | Le bouton du pied d'une proposition : l'ajouter au deck, ou l'acheter quand elle n'est pas dans la collection et qu'une offre la porte. |
 | `sugRow(s)` | La vignette d'une proposition : la carte, sa note et ce qui la justifie — ses interactions, ce qu'EDHREC en dit, son prix. |
 | `sugLigne(s)` | La ligne d'une proposition : la même carte, lue en ligne. |
@@ -5032,7 +5221,7 @@ L'ancre de défilement. *3 fonctions, 57 lignes, 2.5 Ko.*
 
 ## js/differe.js
 
-Les propositions ne se notent que sous les yeux. *4 fonctions, 74 lignes, 3.6 Ko.*
+Les propositions ne se notent que sous les yeux. *4 fonctions, 74 lignes, 3.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5047,7 +5236,7 @@ Les propositions ne se notent que sous les yeux. *4 fonctions, 74 lignes, 3.6 Ko
 
 ## js/recalcul.js
 
-Les recalculs annoncés. *8 fonctions, 202 lignes, 8.8 Ko.*
+Les recalculs annoncés. *8 fonctions, 200 lignes, 8.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5102,7 +5291,7 @@ Le rendu d'ensemble. *2 fonctions, 39 lignes, 1.2 Ko.*
 
 ## js/fenFormat.js
 
-Fenêtre « Format ». *5 fonctions, 63 lignes, 3.2 Ko.*
+Fenêtre « Format ». *5 fonctions, 63 lignes, 2.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5114,11 +5303,11 @@ Fenêtre « Format ». *5 fonctions, 63 lignes, 3.2 Ko.*
 
 ## js/fenNuage.js
 
-La section « Synchronisation » de la fenêtre des paramètres. *9 fonctions, 164 lignes, 9.3 Ko.*
+La section « Synchronisation » de la fenêtre des paramètres. *9 fonctions, 143 lignes, 7.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `nuageQuand(t)` | « il y a trois minutes » se lit mieux qu'un horodatage quand on vient de cliquer, et une date quand cela remonte à hier. |
+| `nuageQuand(quand)` | « il y a trois minutes » se lit mieux qu'un horodatage quand on vient de cliquer, et une date quand cela remonte à hier. |
 | `nuageOu(c)` | Un désaccord porte le deck où il a eu lieu : « Sol Ring » ne dit rien si l'on en joue dans trois decks. |
 | `nuageConflits()` | Les désaccords que la fusion n'a pas pu trancher seule. |
 | `nuageEtatLigne()` | L'état en une ligne, avec sa pastille. |
@@ -5135,11 +5324,11 @@ La section « Synchronisation » de la fenêtre des paramètres. *9 fonctions, 1
 
 ## js/fenVersions.js
 
-La fenêtre des versions synchronisées. *10 fonctions, 129 lignes, 6.8 Ko.*
+La fenêtre des versions synchronisées. *10 fonctions, 122 lignes, 6.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `nuageVersionDate(t)` | Une date qu'on lit d'un coup d'œil : « samedi 28 novembre 2026 à 14:03 ». |
+| `nuageVersionDate(quand)` | Une date qu'on lit d'un coup d'œil : « samedi 28 novembre 2026 à 14:03 ». |
 | `nuageVersionsEtat()` | — |
 | `nuageVersionLigne(v, i)` | Une ligne : la date, le poids, et ce qui la distingue — la plus récente est celle que l'autre appareil lira, celle de notre dernier accord est celle qu'on a soi-même vue passer. |
 | `nuageVersionsListe()` | — |
@@ -5152,12 +5341,13 @@ La fenêtre des versions synchronisées. *10 fonctions, 129 lignes, 6.8 Ko.*
 
 ## js/fenParametres.js
 
-Fenêtre « Paramètres ». *9 fonctions, 133 lignes, 6.1 Ko.*
+Fenêtre « Paramètres ». *10 fonctions, 137 lignes, 6.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `sectionParametres(titre, chapeau, corps)` | Une section de la fenêtre : un titre, une phrase qui dit ce qu'elle règle, et son contenu. |
 | `corpsApparence()` | L'apparence : le thème sombre, le dessin d'origine de l'atelier, ou le papier clair. |
+| `corpsLangue()` | La langue : deux boutons radio qui agissent au clic, comme le thème — une langue se juge à l'œil (js/langue.js). |
 | `corpsCatalogue()` | — |
 | `corpsParametres()` | Le corps entier, les trois sections à la suite. |
 | `majFenetreParametres()` | La fenêtre reste ouverte pendant qu'une archive se charge ou qu'un réglage change : son corps est réécrit sur place, le défilement gardé, et les champs de fichier rebranchés — l'ancien… |
@@ -5168,7 +5358,7 @@ Fenêtre « Paramètres ». *9 fonctions, 133 lignes, 6.1 Ko.*
 
 ## js/fenBudget.js
 
-Fenêtre « Budget ». *6 fonctions, 107 lignes, 6.1 Ko.*
+Fenêtre « Budget ». *6 fonctions, 105 lignes, 5.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5181,7 +5371,7 @@ Fenêtre « Budget ». *6 fonctions, 107 lignes, 6.1 Ko.*
 
 ## js/fenDeck.js
 
-Fenêtre « Configuration du deck ». *9 fonctions, 215 lignes, 12 Ko.*
+Fenêtre « Configuration du deck ». *9 fonctions, 215 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5201,7 +5391,7 @@ Fenêtre « Configuration du deck ». *9 fonctions, 215 lignes, 12 Ko.*
 
 ## js/fenFiltres.js
 
-Fenêtre « Filtres ». *10 fonctions, 215 lignes, 12 Ko.*
+Fenêtre « Filtres ». *10 fonctions, 215 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5218,7 +5408,7 @@ Fenêtre « Filtres ». *10 fonctions, 215 lignes, 12 Ko.*
 
 ## js/fenAffichage.js
 
-Fenêtre « Affichage » d'une liste de cartes. *9 fonctions, 188 lignes, 9.2 Ko.*
+Fenêtre « Affichage » d'une liste de cartes. *9 fonctions, 186 lignes, 9.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5240,7 +5430,7 @@ Fenêtre « Affichage » d'une liste de cartes. *9 fonctions, 188 lignes, 9.2 Ko
 
 ## js/fenCibles.js
 
-Fenêtre « Objectifs par rôle ». *5 fonctions, 82 lignes, 4 Ko.*
+Fenêtre « Objectifs par rôle ». *5 fonctions, 78 lignes, 3.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5252,7 +5442,7 @@ Fenêtre « Objectifs par rôle ». *5 fonctions, 82 lignes, 4 Ko.*
 
 ## js/fenListes.js
 
-Les deux listes déroulantes des filtres. *6 fonctions, 125 lignes, 6.7 Ko.*
+Les deux listes déroulantes des filtres. *6 fonctions, 121 lignes, 6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5272,7 +5462,7 @@ Les deux listes déroulantes des filtres. *6 fonctions, 125 lignes, 6.7 Ko.*
 
 ## js/boiteCatalogue.js
 
-Boîte de chargement de l'archive Scryfall. *6 fonctions, 75 lignes, 3.6 Ko.*
+Boîte de chargement de l'archive Scryfall. *6 fonctions, 72 lignes, 3.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5285,7 +5475,7 @@ Boîte de chargement de l'archive Scryfall. *6 fonctions, 75 lignes, 3.6 Ko.*
 
 ## js/fenExport.js
 
-Fenêtres d'export et d'effacement. *3 fonctions, 179 lignes, 9.8 Ko.*
+Fenêtres d'export et d'effacement. *3 fonctions, 174 lignes, 9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5295,7 +5485,7 @@ Fenêtres d'export et d'effacement. *3 fonctions, 179 lignes, 9.8 Ko.*
 
 ## js/fenComportement.js
 
-Décrire à la main ce que fait une carte. *6 fonctions, 84 lignes, 4.4 Ko.*
+Décrire à la main ce que fait une carte. *6 fonctions, 84 lignes, 4.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5313,11 +5503,12 @@ Décrire à la main ce que fait une carte. *6 fonctions, 84 lignes, 4.4 Ko.*
 
 ## js/fenJournal.js
 
-Revoir une partie d'un lot. *1 fonctions, 38 lignes, 2.2 Ko.*
+Revoir une partie d'un lot. *2 fonctions, 41 lignes, 2.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `ouvreJournal(idLot, k)` | — |
+| `estLigneTour(l)` | Une ligne du journal qui ouvre un tour : un message codé `journal.tour`, ou, dans une partie d'avant les langues, un texte « — Tour n : … — ». |
 
 | Donnée | Rôle |
 |---|---|
@@ -5325,7 +5516,7 @@ Revoir une partie d'un lot. *1 fonctions, 38 lignes, 2.2 Ko.*
 
 ## js/gestesDecks.js
 
-Les gestes des decks. *3 fonctions, 160 lignes, 6 Ko.*
+Les gestes des decks. *3 fonctions, 159 lignes, 5.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5335,7 +5526,7 @@ Les gestes des decks. *3 fonctions, 160 lignes, 6 Ko.*
 
 ## js/gestesAcquisition.js
 
-Les gestes de l'acquisition en cours. *2 fonctions, 59 lignes, 2.3 Ko.*
+Les gestes de l'acquisition en cours. *2 fonctions, 59 lignes, 2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5344,7 +5535,7 @@ Les gestes de l'acquisition en cours. *2 fonctions, 59 lignes, 2.3 Ko.*
 
 ## js/gestesVue.js
 
-Les gestes qui règlent la vue. *1 fonctions, 112 lignes, 4.3 Ko.*
+Les gestes qui règlent la vue. *1 fonctions, 112 lignes, 4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5352,7 +5543,7 @@ Les gestes qui règlent la vue. *1 fonctions, 112 lignes, 4.3 Ko.*
 
 ## js/gestesReglages.js
 
-Les fenêtres de réglage et leurs boutons. *1 fonctions, 140 lignes, 4.6 Ko.*
+Les fenêtres de réglage et leurs boutons. *1 fonctions, 140 lignes, 4.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5360,7 +5551,7 @@ Les fenêtres de réglage et leurs boutons. *1 fonctions, 140 lignes, 4.6 Ko.*
 
 ## js/gestesDeck.js
 
-Les gestes du deck, de ses annexes et de la fiche. *1 fonctions, 206 lignes, 8.1 Ko.*
+Les gestes du deck, de ses annexes et de la fiche. *1 fonctions, 213 lignes, 8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5368,7 +5559,7 @@ Les gestes du deck, de ses annexes et de la fiche. *1 fonctions, 206 lignes, 8.1
 
 ## js/gestesDonnees.js
 
-Les gestes qui touchent aux données. *1 fonctions, 152 lignes, 5 Ko.*
+Les gestes qui touchent aux données. *1 fonctions, 149 lignes, 4.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5376,7 +5567,7 @@ Les gestes qui touchent aux données. *1 fonctions, 152 lignes, 5 Ko.*
 
 ## js/gestesNuage.js
 
-Les gestes de la synchronisation. *2 fonctions, 99 lignes, 3.7 Ko.*
+Les gestes de la synchronisation. *2 fonctions, 97 lignes, 3.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5581,7 +5772,7 @@ Deux navigateurs reliés sans serveur. *7 fonctions, 114 lignes, 5 Ko.*
 
 ## js/tableHote.js
 
-La partie que ce navigateur héberge. *20 fonctions, 264 lignes, 13 Ko.*
+La partie que ce navigateur héberge. *20 fonctions, 266 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5611,27 +5802,104 @@ La partie que ce navigateur héberge. *20 fonctions, 264 lignes, 13 Ko.*
 | `TABLE` | — |
 | `VITESSES` | Les vitesses de la table, réglées au menu (`S.table.vitesse`). |
 
-## js/tableImages.js
+## js/visuels.js
 
-Le visuel d'une carte, à la table. *4 fonctions, 84 lignes, 3.6 Ko.*
+Le visuel de chaque face, par son nom. *12 fonctions, 143 lignes, 7.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `imageConnue(nom)` | Le visuel que l'atelier ou l'archive connaît déjà, sans réseau. |
-| `imageCarte(nom, version = 'normal')` | L'adresse du visuel d'une carte : `normal` pour la carte entière, `art_crop` pour l'illustration seule. |
-| `demandeImage(nom)` | — |
-| `chercheImagesTable()` | Les noms en attente, par lots de soixante-quinze. |
+| `cleVisuel(nom)` | — |
+| `artDe(u)` | L'illustration seule, sur le même chemin du CDN de Scryfall. |
+| `noteVisuel(nom, u, fam)` | — |
+| `familleVisuel(nom, faces)` | Les clés d'une carte entière : son nom, et chacune de ses faces. |
+| `noteFaces(nom, recto, verso)` | Les faces d'un nom complet et leurs images : le recto prête la sienne au nom entier et aux faces qui n'en ont pas (cartes scindées, aventures). |
+| `facesLocales(nom)` | Ce que l'atelier ou l'archive sait d'un nom, sans réseau. |
+| `noteScryfall(sc)` | Une réponse de Scryfall, versée face par face. |
+| `resousVisuels(noms)` | Les noms dont on n'a encore aucun visuel : l'atelier et l'archive d'abord, Scryfall pour le reste. |
+| `requeteJeton(j)` | La requête d'un jeton : son nom exact, sa couleur, sa force et son endurance quand elles sont fixes. |
+| `resousJetons(jetons)` | Les jetons et les emblèmes, un par un : le plus récent qui répond à la requête, puis, à défaut, n'importe quel jeton de ce nom. |
+| `jetonsDeFiche(f)` | — |
+| `lisJetonsDeFiche(f)` | — |
 
 | Donnée | Rôle |
 |---|---|
-| `IMAGES_TABLE` | Nom normalisé → adresse du visuel « normal », ou '' quand personne ne le connaît. |
+| `VISUELS` | `index` : nom normalisé d'une face → {n: adresse « normal », fam: les clés de toutes les faces de sa carte, vu: date}. |
+| `JETONS_FICHES` | Les jetons et les emblèmes qu'une fiche peut faire naître : les scripts de jetons joints à son script Forge, et les emblèmes que celui-ci nomme (« Name$ Emblem - Karn, Living Legacy »). |
+
+## js/visuelsLocaux.js
+
+Les visuels gardés sur l'appareil, et chargés d'avance. *12 fonctions, 167 lignes, 7.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `chargeVisuels()` | Relire l'index, une seule fois : deux appels pressés attendent la même lecture. |
+| `sauveVisuels()` | — |
+| `visuelLocal(nom, v)` | L'image gardée d'une face, si elle est déjà relue : 'n' le grand format, 'a' l'illustration. |
+| `relisVisuels(cles)` | Relire les images gardées de ces faces, et en faire des adresses que la page peut montrer. |
+| `telechargeVisuels(cles)` | Télécharger ce qui manque, quatre à la fois : le CDN de Scryfall n'a pas la limite de son API. |
+| `clesDeNom(nom)` | Les faces qu'un nom recouvre, une fois l'index rempli : le deck dit « Delver of Secrets », la table montrera aussi « Insectile Aberration ». |
+| `prechargeVisuels(noms, jetons = [], partie = false)` | Résoudre, relire, télécharger : tout ce que ces noms et ces jetons montreront. |
+| `nomsDesDecks()` | Les noms de tous ses decks, les externes compris, commandants et réserves avec — le deck ouvert aussi, que l'atelier tient à part. |
+| `planifieVisuelsDecks(ms = 12000)` | — |
+| `oublieVisuels(gardes)` | Oublier les faces sorties de tous les decks et qu'aucune partie n'a montrées depuis un mois. |
+| `visuelsDePartie(sources)` | Ce qu'une partie montrera : les cartes et commandants de chaque siège, et les jetons et emblèmes qu'ils savent créer. |
+| `prechargeVisuelsTable(sources)` | Au début d'une partie, sans la retenir : ce qui est déjà gardé se relit tout de suite, le reste arrive pendant les premiers tours. |
+
+| Donnée | Rôle |
+|---|---|
+| `IDB_VISUELS` | — |
+| `VISUELS_OUBLI` | — |
+| `visuelsEcriture` | — |
+| `visuelsDecksMinuterie` | Les visuels de ses decks, au calme : quelques secondes après le démarrage ou après qu'un deck a changé, une seule tournée à la fois. |
+
+## js/cartesFr.js
+
+Les cartes en français : nom, type et texte imprimés. *15 fonctions, 193 lignes, 8.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `chargeTraductions()` | — |
+| `sauveTraductions()` | — |
+| `noteTraduction(sc, nom)` | Une impression française, versée face par face. |
+| `resousTraductions(noms)` | Les noms qu'on ne sait pas encore traduire, un par un. |
+| `traduitCartes(noms)` | La tournée : en français seulement, une à la fois, et l'écran repeint quand elle a appris quelque chose. |
+| `repeintTraductions()` | — |
+| `traductionFr(nom, face)` | La traduction d'une carte, ou d'une de ses faces (`face` : 0 ou 1). |
+| `nomAffiche(nom)` | Le nom à montrer : le français si on le connaît, l'anglais sinon. |
+| `titreNomAnglais(nom)` | L'infobulle d'un nom traduit : le nom anglais, qu'on cherche ailleurs. |
+| `typeAffiche(nom, type)` | — |
+| `texteAffiche(nom, texte, face)` | — |
+| `surcoucheActive(ctx)` | La surcouche est-elle posée ? À la table, le réglage de la partie prime (`S.table.surcouche`), tant qu'il n'a pas été fait elle suit celui de l'atelier. |
+| `basculeSurcouche(ctx, valeur)` | Poser ou retirer la surcouche, là où l'on se trouve : la partie en cours à la table, l'atelier ailleurs. |
+| `surcoucheFr(nom, face, ctx)` | La surcouche posée sur la zone de texte du visuel. |
+| `boutonSurcouche(nom, face, ctx)` | Le petit bouton à côté de la carte : traduite ou originale. |
+
+| Donnée | Rôle |
+|---|---|
+| `IDB_TRADUCTIONS` | — |
+| `TRADUCTIONS_FR` | — |
+| `traductionsEcriture` | Écrire au plus une fois toutes les deux secondes : une tournée en range des dizaines d'affilée. |
+| `NOMS_SPECIAUX` | Les noms que le moteur donne lui-même à ce qui n'est pas une carte. |
+
+## js/tableImages.js
+
+Le visuel d'une carte, à la table. *3 fonctions, 49 lignes, 2.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `imageCarte(nom, version = 'normal')` | L'adresse du visuel d'une carte : `normal` pour la carte entière, `art_crop` pour l'illustration seule. |
+| `demandeImage(nom)` | — |
+| `chercheImagesTable()` | Les noms en attente, d'un seul coup : l'index les range face par face, et ce qui est trouvé se télécharge pour la prochaine fois. |
+
+| Donnée | Rôle |
+|---|---|
 | `IMAGES_ATTENTE` | — |
 | `IMAGES_DEMANDEES` | — |
 | `imagesMinuterie` | — |
 
 ## js/tableCartes.js
 
-Une carte posée sur la table. *12 fonctions, 129 lignes, 7.2 Ko.*
+Une carte posée sur la table. *12 fonctions, 129 lignes, 7.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5654,7 +5922,7 @@ Une carte posée sur la table. *12 fonctions, 129 lignes, 7.2 Ko.*
 
 ## js/tableJoueurs.js
 
-Ce qu'on sait d'un joueur, d'un coup d'œil. *4 fonctions, 62 lignes, 4 Ko.*
+Ce qu'on sait d'un joueur, d'un coup d'œil. *4 fonctions, 62 lignes, 4.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5669,7 +5937,7 @@ Ce qu'on sait d'un joueur, d'un coup d'œil. *4 fonctions, 62 lignes, 4 Ko.*
 
 ## js/tableDispositions.js
 
-Trois façons de disposer la table. *14 fonctions, 145 lignes, 7.5 Ko.*
+Trois façons de disposer la table. *14 fonctions, 142 lignes, 7.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5694,7 +5962,7 @@ Trois façons de disposer la table. *14 fonctions, 145 lignes, 7.5 Ko.*
 
 ## js/tableLoupe.js
 
-Voir une carte en grand. *13 fonctions, 150 lignes, 7.1 Ko.*
+Voir une carte en grand. *13 fonctions, 150 lignes, 7.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5707,7 +5975,7 @@ Voir une carte en grand. *13 fonctions, 150 lignes, 7.1 Ko.*
 | `ouvreLoupe(id)` | — |
 | `objetVisible(id)` | Un objet visible, où qu'il soit : champ, main, pile, zones publiques, options de la question. |
 | `etatEnMots(o, v)` | Ce que la partie a fait à un permanent, en mots. |
-| `texteOracleHTML(t)` | Les symboles d'un texte d'oracle, en pastilles. |
+| `texteOracleHTML(txt)` | Les symboles d'un texte d'oracle, en pastilles. |
 | `actionsLoupe(id)` | Ce qu'on peut faire de la carte maintenant, en boutons. |
 | `blocagesLoupe(q, id)` | Une créature qui peut bloquer : un bouton par attaquant qu'elle peut bloquer, et de quoi défaire le blocage posé. |
 | `loupeHTML(v)` | — |
@@ -5720,7 +5988,7 @@ Voir une carte en grand. *13 fonctions, 150 lignes, 7.1 Ko.*
 
 ## js/tablePhases.js
 
-Où en est le tour, et qui a la main. *2 fonctions, 51 lignes, 3.4 Ko.*
+Où en est le tour, et qui a la main. *2 fonctions, 46 lignes, 3.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5734,7 +6002,7 @@ Où en est le tour, et qui a la main. *2 fonctions, 51 lignes, 3.4 Ko.*
 
 ## js/tableFleches.js
 
-Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 190 lignes, 9.5 Ko.*
+Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 199 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5747,7 +6015,7 @@ Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 190 lignes, 9.5 
 | `tourDe(E, rr, px, py)` | Le tour d'un rectangle arrondi, dans le sens des aiguilles, en partant du point de son bord où le lien arrive et en y revenant. |
 | `cheminLien(a, b, marge, rang, pilule)` | Un lien d'or : de l'objet de la pile `a` jusqu'au bord de `b`, élargi de `marge` — un deuxième lien vers la même carte l'entoure d'un peu plus loin —, puis le tour de `b`. |
 | `cleRefTrait(r)` | — |
-| `creeTrait(svg, genre)` | — |
+| `creeTrait(calques, genre)` | Un trait neuf, sur son calque. Les chemins lisses reçoivent le tracé ; les éclairs d'un lien d'or se tordent à part (js/tableEclairs.js). |
 | `traceFleches()` | — |
 | `planifieFleches()` | — |
 | `suisFleches(ms)` | — |
@@ -5759,9 +6027,27 @@ Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 190 lignes, 9.5 
 | `flechesPrevues` | Un défilement ou un changement de taille : un seul tracé par image. |
 | `flechesJusqua` | Pendant qu'une carte glisse — le tunnel qui change de cran, une carte qui voyage —, les liens la suivent image par image. |
 
+## js/tableEclairs.js
+
+Les liens d'or, en arcs électriques. *5 fonctions, 111 lignes, 5.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `eclairBase(t, d)` | Le trajet lisse relevé en points serrés, seulement s'il a changé : la lueur, qui ne porte pas de pathLength, se mesure en vraie longueur. |
+| `zebre(pts, amp, iTour)` | Un éclair le long des points : chaque coude s'écarte au hasard de la normale, d'autant moins qu'il est près du départ — l'arc jaillit de la carte de la pile, il ne la frôle pas — et… |
+| `ramifications(coudes, iTour)` | Deux ou trois ramifications : de courts zigzags qui partent d'un coude de l'éclair et meurent dans le vide, d'un côté ou de l'autre. |
+| `zebreLien(t)` | Retord un lien : ses deux éclairs, ses ramifications. |
+| `crepiteEclairs()` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `PAS_ECLAIR` | L'écart entre deux coudes de l'éclair, en pixels du trajet. |
+| `LUEURS_ECLAIR` | Les flous du calque d'or : le rayonnement de l'éclair, et le voile du trajet lisse — tous deux du même or que le halo des cartes. |
+| `crepitement` | Le crépitement : tant que la table est ouverte et qu'un lien d'or s'y voit, chaque éclair se retord, à un rythme un peu irrégulier pour ne pas battre comme une horloge. |
+
 ## js/tableRendu.js
 
-La table, peinte depuis une vue. *10 fonctions, 163 lignes, 8.4 Ko.*
+La table, peinte depuis une vue. *10 fonctions, 170 lignes, 9.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5770,7 +6056,7 @@ La table, peinte depuis une vue. *10 fonctions, 163 lignes, 8.4 Ko.*
 | `restaureDefile(el, m)` | — |
 | `peinsRegions(el, regions, charpente)` | Peindre les régions qui ont changé, et elles seules. |
 | `journalTableLignes()` | Les dernières lignes du journal, qui disent ce que les autres ont fait. |
-| `filHTML()` | — |
+| `filHTML()` | La dernière, lue au centre de la ligne de front (js/tableFront.js) : un toucher ouvre le journal entier. |
 | `menuHTML()` | Le menu de la table : la disposition, les arrêts, quitter. |
 | `finHTML(v)` | — |
 | `regionsPartie(v)` | — |
@@ -5782,7 +6068,7 @@ La table, peinte depuis une vue. *10 fonctions, 163 lignes, 8.4 Ko.*
 
 ## js/tableQuestions.js
 
-Répondre à une question du moteur, à la main. *14 fonctions, 179 lignes, 10 Ko.*
+Répondre à une question du moteur, à la main. *14 fonctions, 169 lignes, 9.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5797,14 +6083,13 @@ Répondre à une question du moteur, à la main. *14 fonctions, 179 lignes, 10 K
 | `bornes(q)` | — |
 | `chipsChoix(q, s, v)` | Les choix d'une question à cases : une carte se montre par son visuel, un joueur ou un mot par un bouton. |
 | `contexteQuestionHTML(q, v)` | À quoi se rapporte une question de choix : la carte, en image, et ce qu'elle fait. |
-| `titreOui(q)` | — |
+| `titreOui(q)` | Une question « oui / non » trop vague (« Le faire ? ») se précise par la carte dont il s'agit. |
 | `questionHTML(q, v)` | Le bandeau de la question. |
 | `questionCorpsHTML(q, v)` | L'attente, la résolution, la priorité et le combat n'ont plus de bandeau : le bouton de tour les porte. |
 
 | Donnée | Rôle |
 |---|---|
 | `TITRES_Q` | — |
-| `QUESTIONS_VAGUES` | Une question « oui / non » trop vague (« Le faire ? ») se précise par la carte dont il s'agit. |
 
 ## js/tableCombat.js
 
@@ -5840,7 +6125,7 @@ Bloquer en glissant une créature sur son attaquant. *9 fonctions, 129 lignes, 5
 
 ## js/tableFront.js
 
-La ligne de front et le bouton de tour. *8 fonctions, 134 lignes, 8.1 Ko.*
+La ligne de front et le bouton de tour. *8 fonctions, 135 lignes, 8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5879,6 +6164,23 @@ La pile en profondeur. *15 fonctions, 219 lignes, 10 Ko.*
 | `pileDebut(ev)` | — |
 | `pileBouge(ev)` | Le doigt descend : ce qui était derrière s'avance, d'un cran tous les quarante-six pixels, et la carte suit le doigt entre deux crans. |
 | `pileFin(ev)` | Le doigt se lève : la pile se cale sur le cran le plus proche, et le clic qui suit est avalé. |
+
+## js/tableDecale.js
+
+Descendre la ligne de front sur son propre champ. *6 fonctions, 75 lignes, 2.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `decaleMax(el)` | Le plus bas où la ligne peut descendre : la hauteur de son champ. |
+| `appliqueDecale(el)` | Le décalage posé sur la table, borné par la hauteur du champ d'à présent. |
+| `basculeDecale()` | Un toucher sur la poignée, sans glissé : tout en bas, ou tout en haut. |
+| `decaleDebut(ev)` | — |
+| `decaleBouge(ev)` | Le doigt descend : la ligne le suit, jusqu'au bas de son champ. |
+| `decaleFin(ev)` | Un glissé qui a servi avale le clic qui le termine. |
+
+| Donnée | Rôle |
+|---|---|
+| `DECALE` | — |
 
 ## js/tableEclats.js
 
@@ -6011,7 +6313,7 @@ Les cartes voyagent. *11 fonctions, 138 lignes, 6.8 Ko.*
 
 ## js/tableSalon.js
 
-Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 141 lignes, 7.8 Ko.*
+Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 138 lignes, 7.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6024,7 +6326,7 @@ Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 141 lignes, 
 | `siegeDistantHTML(e, i)` | Le siège d'un invité au salon : son QR tant qu'il n'a pas répondu, puis son nom et son deck. |
 | `alertesInvitesHTML()` | Pendant la partie, chez l'hôte : les invités qui ne répondent plus. |
 | `ouvreSalon()` | — |
-| `reglageSalon(t)` | — |
+| `reglageSalon(el)` | — |
 | `ajouteSiegeIA()` | — |
 | `retireSiege(i)` | — |
 | `commenceDepuisSalon()` | — |
@@ -6065,7 +6367,7 @@ Les invités de l'hôte. *23 fonctions, 188 lignes, 6.7 Ko.*
 
 ## js/tableInvite.js
 
-Rejoindre la table d'un autre. *14 fonctions, 135 lignes, 6.7 Ko.*
+Rejoindre la table d'un autre. *14 fonctions, 139 lignes, 6.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6086,7 +6388,7 @@ Rejoindre la table d'un autre. *14 fonctions, 135 lignes, 6.7 Ko.*
 
 ## js/tableReprise.js
 
-Reprendre une partie après un rechargement. *4 fonctions, 70 lignes, 3.2 Ko.*
+Reprendre une partie après un rechargement. *4 fonctions, 71 lignes, 3.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6113,7 +6415,7 @@ Revenir en arrière d'une réponse. *3 fonctions, 47 lignes, 2.6 Ko.*
 
 ## js/fenArrets.js
 
-Les arrêts de la table. *5 fonctions, 55 lignes, 2.7 Ko.*
+Les arrêts de la table. *5 fonctions, 55 lignes, 2.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6129,7 +6431,7 @@ Les arrêts de la table. *5 fonctions, 55 lignes, 2.7 Ko.*
 
 ## js/gestesTable.js
 
-Les gestes de la table interactive. *6 fonctions, 107 lignes, 5.5 Ko.*
+Les gestes de la table interactive. *6 fonctions, 109 lignes, 5.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6142,7 +6444,7 @@ Les gestes de la table interactive. *6 fonctions, 107 lignes, 5.5 Ko.*
 
 ## js/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 329 lignes, 14 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 347 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|

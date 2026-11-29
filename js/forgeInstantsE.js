@@ -45,11 +45,11 @@ forgeEffet('AddOrRemoveCounter', ['CounterNum', 'CounterType', 'AITgts'], functi
     const suspendue = o.zone === 'exil' && o.suspendu;
     const genres = suspendue ? ['temps'] : Object.keys(o.marq || {}).filter(g => o.marq[g] > 0 && g !== 'loyaute' || (g === 'loyaute' && o.marq[g] > 0));
     if (!genres.length) continue;
-    const g = genres[yield* choisitUn(P, env.ctrl, genres, `Quelle sorte de marqueur sur ${o.def.nom} ?`, 0, env.src && env.src.id)];
+    const g = genres[yield* choisitUn(P, env.ctrl, genres, msg('q.sorteMarqueurSur', {carte: o.def.nom}), 0, env.src && env.src.id)];
     const n = forgeNombre(P, t.CounterNum || 1, env);
     /* Son propre permanent, ou une carte suspendue qu'on joue : un de plus ; sinon, un de moins. */
     const ami = o.zone === 'exil' ? o.prop === env.ctrl : o.ctrl === env.ctrl;
-    const i = yield* choisitUn(P, env.ctrl, ['Retirer', 'Ajouter'], `${o.def.nom} : un marqueur de plus ou de moins ?`, ami && g !== '-1/-1' ? 1 : 0, env.src && env.src.id);
+    const i = yield* choisitUn(P, env.ctrl, [msg('qv.retirer'), msg('qv.ajouter')], msg('q.plusOuMoins', {carte: o.def.nom}), ami && g !== '-1/-1' ? 1 : 0, env.src && env.src.id);
     if (suspendue) o.temps = Math.max(0, (o.temps || 0) + (i ? n : -n));
     else if (i) poseMarqueurs(P, o, g, n, env.src);
     else { o.marq[g] = Math.max(0, o.marq[g] - n); emet(P, {t: 'marqueurRetire', id: o.id, genre: g, n}); }
@@ -62,11 +62,11 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
   if (!t.PutOnEachOther) return yield* g(P, t, env);
   const l = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices || 'Creature.YouCtrl+HasCounters', env.src, env.ctrl, env));
   if (!l.length) return;
-  const [id] = yield* choisitCartes(P, env.ctrl, l.map(o => o.id), 1, 'Choisir une créature', 'cartes', 1);
+  const [id] = yield* choisitCartes(P, env.ctrl, l.map(o => o.id), 1, msg('qv.choisirCreature'), 'cartes', 1);
   const choisie = obj(P, id != null ? id : l[0].id);
   const genres = Object.keys(choisie.marq || {}).filter(k => choisie.marq[k] > 0 && k !== 'loyaute');
   if (!genres.length) return;
-  const genre = genres[yield* choisitUn(P, env.ctrl, genres, 'Quelle sorte de marqueur ?', 0, env.src && env.src.id)];
+  const genre = genres[yield* choisitUn(P, env.ctrl, genres, msg('q.sorteMarqueur'), 0, env.src && env.src.id)];
   objetsZone(P, 'champ').filter(o => o.id !== choisie.id && forgeValideObjet(P, o, t.PutOnEachOther, env.src, env.ctrl, env)).forEach(o => poseMarqueurs(P, o, genre, 1, env.src));
 })(FORGE_API.PutCounter.gen);
 forgeSait('param', 'PutCounter.PutOnEachOther');
@@ -90,7 +90,7 @@ reductionParCibles = (g => function (P, j, o, effets) {
   for (const s of o.def.statiques || []) {
     const t = s.t;
     if (s.s !== 'forge' || !t || t.Mode !== 'ReduceCost' || t.Relative !== 'True' || t.ValidTarget || t.ValidCard !== 'Card.Self') continue;
-    const env = {face: s.face, ctx: {cibles: effets.length ? effets[0].cibles : [], memo: [], memoJ: []}, src: o, ctrl: j, op: {slot: 0}, base: true};
+    const env = {face: s.face, ctx: {cibles: effets.length ? effets[0].cibles : [], memo: [], memoJ: []}, src: o, ctrl: j, op: {slot: 0}, base: false};
     if (conditionForge(P, t, env)) n += forgeNombre(P, t.Amount || 1, env);
   }
   return n;
@@ -102,7 +102,7 @@ reductionPossible = (g => function (P, j, o) {
     const t = s.t;
     if (s.s !== 'forge' || !t || t.Mode !== 'ReduceCost' || t.Relative !== 'True' || t.ValidTarget || t.ValidCard !== 'Card.Self') continue;
     for (const it of P.pile.filter(x => x.sort)) {
-      const env = {face: s.face, ctx: {cibles: [[it.id]], memo: [], memoJ: []}, src: o, ctrl: j, op: {slot: 0}, base: true};
+      const env = {face: s.face, ctx: {cibles: [[it.id]], memo: [], memoJ: []}, src: o, ctrl: j, op: {slot: 0}, base: false};
       if (conditionForge(P, t, env)) n = Math.max(n, forgeNombre(P, t.Amount || 1, env));
     }
   }

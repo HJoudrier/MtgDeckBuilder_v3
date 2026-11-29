@@ -34,7 +34,7 @@ paradigmesDebutPrincipale = (g => function* (P) {
       if (k > 0) { J.vie -= k; emet(P, {t: 'perteVie', joueur: j, n: k}); }
       J.marqueurs.rad = Math.max(0, n - non);
     }
-    jn(P, `${J.nom} subit la radiation : ${non} carte(s) sans être un terrain`);
+    jn(P, 'jn.radiation', {jo: J.nom, n: non});
     P.ver++;
   }
   yield* g(P);

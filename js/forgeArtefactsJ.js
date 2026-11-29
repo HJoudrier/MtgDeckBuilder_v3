@@ -36,7 +36,7 @@ metEnJeu = (g => function* (P, id, ctrl, opts) {
   const o = obj(P, id);
   if (o && (o.zone === 'cimetiere' || o.zone === 'bibliotheque') && remplacementsEnJeu(P).some(({src, r}) => r.forme === 'preventEntree' &&
     String(r.t.Origin || '').split(',').some(z => ZONES_FORGE[z.trim()] === o.zone) && forgeValideObjet(P, o, r.t.ValidLKI || 'Card', src, src.ctrl, envRemplacement(src, r), true))) {
-    jn(P, `${o.def.nom} ne peut pas entrer sur le champ de bataille`);
+    jn(P, 'jn.nePeutEntrer', {carte: o.def.nom});
     return null;
   }
   return yield* g(P, id, ctrl, opts);
@@ -53,7 +53,7 @@ FORGE_API.Discard.gen = (g => function* (P, t, env) {
     for (const id of J.cimetiere.slice()) {
       const o = obj(P, id);
       if (!o || avant[J.i].has(id)) continue;
-      if ((yield question(P, J.i, 'oui', ['non', 'oui'], {texte: `${x.src.def.nom} : mettre ${o.def.nom} sur la bibliothèque plutôt qu'au cimetière ?`, source: x.src.id, defaut: 0})) === 1) deplace(P, id, 'dessus');
+      if ((yield question(P, J.i, 'oui', ['non', 'oui'], {texte: msg('q.bibPlutotCim', {src: x.src.def.nom, carte: o.def.nom}), source: x.src.id, defaut: 0})) === 1) deplace(P, id, 'dessus');
     }
   }
 })(FORGE_API.Discard.gen);
@@ -74,7 +74,7 @@ function lotDeCopies(f) {
       yield* f(P, ...r);
       if (P.lotCopies.n > 0 && j != null && aForme(P, 'copieSup', j)) {
         const it = P.pile.find(x => x.id === (ctx.source != null ? ctx.source : -1));
-        if (it && obj(P, it.id)) { P.lotCopies.n = 0; jn(P, `${P.joueurs[j].nom} : une copie de plus`); yield* copieSort(P, j, obj(P, it.id), it, true); }
+        if (it && obj(P, it.id)) { P.lotCopies.n = 0; jn(P, 'jn.copieDePlus', {jo: P.joueurs[j].nom}); yield* copieSort(P, j, obj(P, it.id), it, true); }
       }
     } finally { P.lotCopies = avant; }
   };
@@ -100,7 +100,7 @@ noteHistorique = (g => function (P, e) {
 creeJetonsForge = (g => function* (P, defs, n0, qui, engage, env, retenir) {
   const j = qui && qui.length === 1 ? qui[0] : null;
   const x = j != null && !(histoire(P).jetonsCrees || {})[j] && remplacementsEnJeu(P).find(({src, r}) => r.forme === 'copieJetons' && src.ctrl === j && src.att != null && obj(P, src.att) && obj(P, src.att).zone === 'champ');
-  if (x && (yield question(P, j, 'oui', ['non', 'oui'], {texte: `${x.src.def.nom} : créer plutôt des copies de ${obj(P, x.src.att).def.nom} ?`, source: x.src.id, defaut: 1})) === 1) {
+  if (x && (yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.copiesPlutot', {src: x.src.def.nom, carte: obj(P, x.src.att).def.nom}), source: x.src.id, defaut: 1})) === 1) {
     const hote = obj(P, x.src.att);
     defs = defs.map(() => defJetonCopie(hote.def, {}));
   }
@@ -148,7 +148,7 @@ noteHistorique = (g => function (P, e) {
   const i = P.retoursJeton.findIndex(x => x.jeton === e.ancien);
   if (i < 0) return;
   const r = P.retoursJeton.splice(i, 1)[0];
-  P.enAttente.push({src: e.ancien, lki: e.lki, ctrl: r.ctrl, cap: {genre: 'declenchee', ecoutes: [], texte: 'Retour des cartes exilées', effet: {ops: [{op: 'retourExiles', cartes: r.cartes, hostile: false}], cibles: [], modes: null}}, evt: e});
+  P.enAttente.push({src: e.ancien, lki: e.lki, ctrl: r.ctrl, cap: {genre: 'declenchee', ecoutes: [], texte: msg('cap.retourExilees'), effet: {ops: [{op: 'retourExiles', cartes: r.cartes, hostile: false}], cibles: [], modes: null}}, evt: e});
 })(noteHistorique);
 OPS.retourExiles = function* (P, op, ctx) {
   for (const id of op.cartes) { const o = obj(P, id); if (o && o.zone === 'exil') yield* deplaceForge(P, o, 'champ', {ctrl: ctx.ctrl, ctx}, {ctrl: o.prop, engage: true}); }

@@ -8,20 +8,20 @@
    ===================================================================== */
 
 function gestesVue(act, b) {
-  if (act === 'closeDialog' || b.classList.contains('dlg-close') || b.getAttribute('value') === 'cancel' || (b.closest('#dlg') && (b.getAttribute('value') === 'ok' || b.textContent.trim() === 'Fermer' || b.textContent.trim() === 'Annuler') && !act && !b.id)) {
+  if (act === 'closeDialog' || b.classList.contains('dlg-close') || b.getAttribute('value') === 'cancel' || (b.closest('#dlg') && (b.getAttribute('value') === 'ok' || b.textContent.trim() === t('commun.fermer') || b.textContent.trim() === t('commun.annuler')) && !act && !b.id)) {
     closeDialog();
     return true;
   }
   if (b.dataset.color || b.dataset.col) {
     const c = b.dataset.color || b.dataset.col;
     modifieBrouillon(() => { if (S.colors.has(c)) S.colors.delete(c); else S.colors.add(c); });
-    apresReglage(`Couleur ${c} ${S.colors.has(c) ? 'ajoutée aux' : 'retirée des'} filtres : la collection affichée et les suggestions sont recalculées.`);
+    apresReglage(t(S.colors.has(c) ? 'reglage.couleurAjoutee' : 'reglage.couleurRetiree', {c}));
     return true;
   }
 
   if (b.dataset.cmode) {
     modifieBrouillon(() => { S.colorMode = b.dataset.cmode; });
-    apresReglage('Mode de couleur changé : la collection affichée et les suggestions sont recalculées.');
+    apresReglage(t('reglage.modeCouleur'));
     return true;
   }
 
@@ -42,7 +42,7 @@ function gestesVue(act, b) {
     else S.focusNodes.add(id);
     invaliderCandidats();
     renderD();
-    recalculerAvecProgression(`Effet ${(typeof NODE !== 'undefined' && NODE[id] && NODE[id].label) || id} ${S.focusNodes.has(id) ? 'isolé' : 'relâché'} : les candidates sont rebâties et notées.`);
+    recalculerAvecProgression(t(S.focusNodes.has(id) ? 'reglage.effetIsole' : 'reglage.effetRelache', {nom: (typeof NODE !== 'undefined' && NODE[id] && NODE[id].label) || id}));
     return true;
   }
 
@@ -69,7 +69,7 @@ function gestesVue(act, b) {
     /* Les cartes du thème coché sont cherchées à la demande, sur ce qui est
        coché dans la fenêtre : sans cela le décompte annoncerait zéro. */
     avecBrouillon(() => archetypesAChargerEdhrec()).forEach(slug => chargerThemeEdhrec(slug));
-    apresReglage('Filtre par archétype modifié : les cartes retenues et les suggestions sont recalculées.');
+    apresReglage(t('reglage.archetype'));
     return true;
   }
 
@@ -83,13 +83,13 @@ function gestesVue(act, b) {
     modifieBrouillon(() => basculerSet(b.dataset.set));
     // les cartes du set coché sont cherchées à la demande, comme les thèmes
     avecBrouillon(() => setsACharger()).forEach(code => chargerSetScryfall(code));
-    apresReglage('Filtre par set modifié : les cartes retenues et les suggestions sont recalculées.');
+    apresReglage(t('reglage.set'));
     return true;
   }
 
   if (act === 'dropFiltre') {
     modifieBrouillon(() => effacerFiltre((b.dataset.cles || '').split(',').filter(Boolean)));
-    apresReglage('Filtre retiré : les cartes qu\'il écartait reviennent, et les suggestions sont recalculées.');
+    apresReglage(t('reglage.filtreRetire'));
     return true;
   }
 

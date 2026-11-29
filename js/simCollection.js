@@ -61,7 +61,7 @@ function trancheCouvertureCollection(cle, entrees, i, acc) {
   COUV_COLL.fait = i;
   if (i < entrees.length) { setTimeout(() => trancheCouvertureCollection(cle, entrees, i, acc), 0); }
   else {
-    const classe = (a, b) => a.nom.localeCompare(b.nom, 'fr');
+    const classe = (a, b) => a.nom.localeCompare(b.nom, localeAffichage());
     acc.listes.partielle.sort(classe); acc.listes.injouable.sort(classe);
     const n = acc.complete + acc.partielle + acc.injouable;
     acc.n = n; acc.taux = n ? acc.complete / n : 1;
@@ -88,10 +88,10 @@ function couvertureCollection() {
 
 function ligneCouvertureCollection(c) {
   return `<div class="sim-ligne">
-    <span class="sim-etat ${c.etat}">${c.etat}</span> ${esc(c.nom)}${c.n > 1 ? ` ×${c.n}` : ''}
-    <span class="small muted">${Math.round(c.taux * 100)} % compris</span>${c.manuel ? ' <span class="small muted">(décrite à la main)</span>' : ''}
-    ${c.source === 'forge' ? `<span class="small muted" title="${esc((c.manque || []).join(', '))}">Forge${c.manque && c.manque.length ? ' — manque ' + esc(c.manque.slice(0, 2).map(e => e.split(':')[1]).join(', ')) : ''}</span>` : ''}
-    <span class="sim-gestes"><button type="button" class="btn sm" data-act="simComportement" data-carte="${esc(c.nom)}">Décrire</button></span>
+    <span class="sim-etat ${c.etat}">${t('couv.' + c.etat)}</span> ${esc(c.nom)}${c.n > 1 ? ` ×${c.n}` : ''}
+    <span class="small muted">${t('simColl.compris', {pct: pctAna(c.taux)})}</span>${c.manuel ? ` <span class="small muted">${t('simSec.mainLibre')}</span>` : ''}
+    ${c.source === 'forge' ? `<span class="small muted" title="${esc((c.manque || []).join(', '))}">Forge${c.manque && c.manque.length ? ' — ' + esc(t('simSec.manque', {liste: c.manque.slice(0, 2).map(e => e.split(':')[1]).join(', ')})) : ''}</span>` : ''}
+    <span class="sim-gestes"><button type="button" class="btn sm" data-act="simComportement" data-carte="${esc(c.nom)}">${t('simSec.decrire')}</button></span>
   </div>`;
 }
 
@@ -100,30 +100,30 @@ function listeCouvertureCollection(v, etat, libelle) {
   if (!l.length) return '';
   const ouverte = COUV_COLL_OUVERTE[etat];
   return `<button type="button" class="pill" data-act="simCollListe" data-etat="${etat}" aria-pressed="${ouverte}"
-      title="${ouverte ? 'Replier' : 'Voir'} la liste des cartes ${libelle}">${l.length} ${libelle} ${ouverte ? '▴' : '▾'}</button>`;
+      title="${esc(t(ouverte ? 'simColl.replier' : 'simColl.voir', {quoi: libelle}))}">${l.length} ${libelle} ${ouverte ? '▴' : '▾'}</button>`;
 }
 
 function couvertureCollectionHTML() {
   if (!S.collection.size) return '';
   const v = couvertureCollection();
-  if (!v) return `<div class="sim-bloc"><h3>Ce que le moteur comprend de la collection</h3>
-    <div class="small muted">Lecture de la collection : <span id="simCollFait">${COUV_COLL.fait}</span> / ${COUV_COLL.total} cartes…</div></div>`;
+  if (!v) return `<div class="sim-bloc"><h3>${t('simColl.titre')}</h3>
+    <div class="small muted">${t('simColl.lecture', {fait: `<span id="simCollFait">${COUV_COLL.fait}</span>`, total: COUV_COLL.total})}</div></div>`;
   const ouvertes = ['partielle', 'injouable'].filter(e => COUV_COLL_OUVERTE[e] && v.listes[e].length);
   return `<div class="sim-bloc">
-    <h3>Ce que le moteur comprend de la collection</h3>
+    <h3>${t('simColl.titre')}</h3>
     <div class="row" style="margin-bottom:6px">
-      ${badgeCouverture(v.taux, 'Part des cartes de la collection que le moteur comprend entièrement')}
-      <span class="small">de ${v.n} carte(s) différente(s) sont <b>entièrement couvertes</b> · ${v.complete} complète(s)</span>
-      ${listeCouvertureCollection(v, 'partielle', 'partielle(s)')}
-      ${listeCouvertureCollection(v, 'injouable', 'injouable(s)')}
+      ${badgeCouverture(v.taux, t('simColl.badge'))}
+      <span class="small">${t('simColl.couvertes', {n: v.n, complete: v.complete})}</span>
+      ${listeCouvertureCollection(v, 'partielle', t('simColl.partielles'))}
+      ${listeCouvertureCollection(v, 'injouable', t('simColl.injouables'))}
     </div>
-    <div class="small muted">Cartes différentes, terrains écartés${v.terrains ? ` (${v.terrains})` : ''}${v.inconnue ? ` · ${v.inconnue} inconnue(s) du moteur, non comptées` : ''}.
-      Une carte partielle est jouée pour ce qui est compris ; une injouable n'est jamais lancée.</div>
+    <div class="small muted">${t('simColl.differentes')}${v.terrains ? ` (${v.terrains})` : ''}${v.inconnue ? ' · ' + t('simColl.inconnues', {n: v.inconnue}) : ''}.
+      ${t('simColl.note')}</div>
     ${ouvertes.map(e => {
       const l = v.listes[e];
-      return `<div class="sim-liste" style="margin-top:8px"><b class="small">${e === 'partielle' ? 'Partiellement couvertes' : 'Injouables'}</b>
+      return `<div class="sim-liste" style="margin-top:8px"><b class="small">${e === 'partielle' ? t('simColl.partiellement') : t('simColl.injouablesMaj')}</b>
         ${l.slice(0, COUV_COLL_MAX).map(ligneCouvertureCollection).join('')}
-        ${l.length > COUV_COLL_MAX ? `<div class="small muted">et ${l.length - COUV_COLL_MAX} autre(s).</div>` : ''}</div>`;
+        ${l.length > COUV_COLL_MAX ? `<div class="small muted">${t('simColl.etAutres', {n: l.length - COUV_COLL_MAX})}</div>` : ''}</div>`;
     }).join('')}
   </div>`;
 }

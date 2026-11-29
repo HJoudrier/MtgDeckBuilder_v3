@@ -27,7 +27,7 @@
 /* Un élément de la pile, qu'il soit un sort ou une capacité, retiré de la pile. */
 function contreElement(P, it, env, dest) {
   const o = obj(P, it.id);
-  if (it.capacite || !o) { retireDeLaPile(P, it.id); jn(P, 'Une capacité est contrecarrée'); return it.id; }
+  if (it.capacite || !o) { retireDeLaPile(P, it.id); jn(P, 'jn.uneCapaciteContrecarree'); return it.id; }
   if (incontrecarrable(P, o)) return null;
   P.lkis.set(o.id, {id: o.id, cid: o.cid, def: o.def, ctrl: o.ctrl, prop: o.prop, force: o.def.force, endurance: o.def.endurance, mots: o.def.mots,
     types: o.def.types, sousTypes: o.def.sousTypes, couleurs: o.def.couleurs, marq: {}, jeton: o.jeton, cmd: o.cmd, att: null, zone: 'pile', lki: true,
@@ -35,7 +35,7 @@ function contreElement(P, it, env, dest) {
   retireDeLaPile(P, o.id);
   deplace(P, o.id, dest);
   emet(P, {t: 'contre', joueur: o.ctrl, cause: env.ctrl, lki: P.lkis.get(o.id)});
-  jn(P, `${o.def.nom} est contrecarré`);
+  jn(P, 'jn.contrecarre', {carte: o.def.nom});
   return o.id;
 }
 
@@ -120,7 +120,7 @@ FORGE_API.Phases.gen = (g => function* (P, t, env) {
   if (t.AnyNumber !== 'True') return yield* g(P, t, env);
   const l = (t.Defined ? forgeDefinis(P, t.Defined, env) : objetsForge(P, t, env, 'Targeted')).filter(o => o && o.j == null && o.zone === 'champ' && !o.lki);
   if (!l.length) return;
-  const ids = yield* choisitCartes(P, env.ctrl, l.map(o => o.id), l.length, 'Mettre hors phase', 'cartes', 0);
+  const ids = yield* choisitCartes(P, env.ctrl, l.map(o => o.id), l.length, msg('qv.horsPhase'), 'cartes', 0);
   metsHorsPhase(P, ids.map(id => obj(P, id)).filter(Boolean));
 })(FORGE_API.Phases.gen);
 forgeSait('param', 'Phases.AnyNumber');
@@ -164,7 +164,7 @@ FORGE_API.Play.gen = (g => function* (P, t, env) {
       .filter(o => forgeValideObjet(P, o, t.Valid || 'Card', env.src, env.ctrl, env) && !estType(o, 'land') && mvDe(o) <= reste &&
         types.some(s => s === 'Spell' || forgeValideObjet(P, o, 'Card.' + s, env.src, env.ctrl, env)));
     if (!l.length) break;
-    const [id] = yield* choisitCartes(P, j, l.map(o => o.id), 1, 'Jouer', 'cartes', 0);
+    const [id] = yield* choisitCartes(P, j, l.map(o => o.id), 1, msg('qv.jouer'), 'cartes', 0);
     if (id == null) break;
     const mv = mvDe(obj(P, id));
     if (t.ReplaceGraveyard === 'Exile') obj(P, id)._exilApres = true;

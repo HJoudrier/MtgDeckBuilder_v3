@@ -92,25 +92,23 @@ function parseMtgoList(txt) {
 
 function openImport(cible) {
   const versDeck = cible === 'deck';
-  openDialog(versDeck ? 'Importer un deck (format MTGO)' : 'Importer une liste MTGO',
-    `<p class="small muted">Une carte par ligne, au format « 4 Sol Ring ». Le code d'édition entre parenthèses et le numéro de collection qui le suit sont relevés (« 1 Sol Ring (LTC) 344 », « 1 [ELD#331] Arcane Signet ») : la carte est alors demandée à Scryfall dans cette impression précise, avec son visuel, son illustrateur et son prix. Les autres commentaires sont ignorés. ${versDeck
-      ? 'Les en-têtes sont reconnus : « Sideboard » (et les lignes « SB: ») remplit la réserve, « Maybeboard » ou « Considering » les cartes à l\'étude, « Commander » désigne le commandant, les jetons sont écartés.'
-      : 'Les cartes absentes de la base sont créées puis complétées.'}</p>
+  openDialog(versDeck ? t('import.deck') : t('import.liste'),
+    `<p class="small muted">${t('import.aide')} ${versDeck ? t('import.aideDeck') : t('import.aideCollection')}</p>
      <div class="row" style="gap:8px;align-items:center">
-       <label class="btn" for="impFile" style="margin:0;cursor:pointer">Choisir un fichier…</label>
+       <label class="btn" for="impFile" style="margin:0;cursor:pointer">${t('import.fichier')}</label>
        <input id="impFile" type="file" accept=".txt,.dec,.dek,.mwDeck,.cod,text/plain" multiple class="fichier-cache">
-       <span class="small muted" id="impInfo">ou déposez-le sur la zone ci-dessous, ou collez la liste</span>
+       <span class="small muted" id="impInfo">${t('import.deposer')}</span>
      </div>
      <textarea id="imp" placeholder="1 Sol Ring (LTC) 344&#10;1 Rhystic Study&#10;4 Lightning Bolt (2X2) 117"></textarea>
-     ${versDeck ? `<label class="row small" style="gap:6px"><input type="checkbox" id="impReplace" checked> Vider le deck, la réserve et l'étude avant l'import</label>
-       <label class="row small" style="gap:6px"><input type="checkbox" id="impStock"> Considérer que vous possédez déjà tout (ajoute les manquants à la collection)</label>
-       <div class="small muted">Sinon, les cartes absentes de la collection entrent quand même dans le deck et sont comptées à l'achat.</div>` : ''}
-     <label class="row small" style="gap:6px"><input type="checkbox" id="impEnrich" checked> Compléter les cartes inconnues via Scryfall (nécessite une connexion)</label>`,
-    '<button class="btn" value="cancel">Annuler</button><button class="btn pri" id="okImp" value="ok">Importer</button>');
+     ${versDeck ? `<label class="row small" style="gap:6px"><input type="checkbox" id="impReplace" checked> ${t('import.vider')}</label>
+       <label class="row small" style="gap:6px"><input type="checkbox" id="impStock"> ${t('import.possede')}</label>
+       <div class="small muted">${t('import.sinon')}</div>` : ''}
+     <label class="row small" style="gap:6px"><input type="checkbox" id="impEnrich" checked> ${t('import.completer')}</label>`,
+    `<button class="btn" value="cancel">${t('commun.annuler')}</button><button class="btn pri" id="okImp" value="ok">${t('commun.importer')}</button>`);
 
   const ta = document.getElementById('imp'), info = document.getElementById('impInfo');
   async function lireFichiers(files) {
-    info.textContent = `Lecture de ${files.length} fichier(s)…`;
+    info.textContent = t('import.lecture', {n: files.length});
     const parts = [];
     for (const f of files) {
       let txt = '';
@@ -119,12 +117,12 @@ function openImport(cible) {
         if (txt.indexOf('\uFFFD') >= 0) {
           try { txt = new TextDecoder('windows-1252').decode(await f.arrayBuffer()); } catch(e){}
         }
-      } catch(e) { info.textContent = `Impossible de lire « ${f.name} ».`; return; }
+      } catch(e) { info.textContent = t('import.illisible', {nom: f.name}); return; }
       parts.push(txt);
     }
     const ajout = parts.join('\n');
     ta.value = ta.value.trim() ? ta.value.replace(/\s*$/, '\n') + ajout : ajout;
-    info.textContent = `${files.map(f => f.name).join(', ')} · ${parseMtgoList(ta.value).length} carte(s) détectée(s)`;
+    info.textContent = `${files.map(f => f.name).join(', ')} · ${t('import.detectees', {n: parseMtgoList(ta.value).length})}`;
   }
 
   const impFile = document.getElementById('impFile');
@@ -214,11 +212,14 @@ function openImport(cible) {
     setTimeout(() => {
       S.limitB = PAGE;
       recalculerAvecProgression(versDeck
-        ? 'Deck importé : les candidates sont rebâties et notées d\'après lui.'
-        : 'Collection importée : les cartes retenues et les suggestions sont recalculées.');
+        ? t('import.deckImporte')
+        : t('import.collectionImportee'));
       toast(versDeck
-        ? `${qty} carte(s) placées dans le deck${CLES_ANNEXES.filter(cle => annexes[cle]).map(cle => ` · ${annexes[cle]} en ${ANNEXES[cle].titre.toLowerCase()}`).join('')}${jetons ? ` · ${jetons} jeton(s) ignorés` : ''}${doublons ? ` · ${doublons} déjà dans la liste principale` : ''}${cmd ? ` · commandant : ${cmd}` : ''}${manquants ? ` · ${manquants} à acheter pour ${eur(spent())}` : ''}${created ? ` · ${created} carte(s) créées` : ''}${avecEdition ? ` · ${avecEdition} ligne(s) avec édition` : ''}.`
-        : `${entries.length} ligne(s) lues · ${qty} exemplaires · ${known} carte(s) déjà connues · ${created} créée(s)${avecEdition ? ` · ${avecEdition} ligne(s) avec édition` : ''}.`);
+        ? [t('import.placees', {n: qty}), ...CLES_ANNEXES.filter(cle => annexes[cle]).map(cle => t('import.enAnnexe', {n: annexes[cle], titre: ANNEXES[cle].titre.toLowerCase()})),
+            jetons ? t('import.jetons', {n: jetons}) : '', doublons ? t('import.doublons', {n: doublons}) : '', cmd ? t('import.cmd', {nom: cmd}) : '',
+            manquants ? t('import.manquants', {n: manquants, prix: eur(spent())}) : '', created ? t('import.creees', {n: created}) : '', avecEdition ? t('import.avecEdition', {n: avecEdition}) : ''].filter(Boolean).join(' · ') + '.'
+        : [t('import.lues', {n: entries.length}), t('import.exemplaires', {n: qty}), t('import.connues', {n: known}), t('import.creeesCourt', {n: created}),
+            avecEdition ? t('import.avecEdition', {n: avecEdition}) : ''].filter(Boolean).join(' · ') + '.');
       const restantes = fresh.filter(n => { const c = find(n); return c && c.unknown; });
       if (wantEnrich && restantes.length) completeUnknown(restantes);
     }, 10);

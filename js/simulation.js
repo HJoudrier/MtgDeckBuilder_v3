@@ -35,9 +35,9 @@ function configSimulation() {
 
 /* Ce qui empêche de lancer, en une phrase, ou rien. */
 function obstacleSimulation(cfg) {
-  if (!S.decks[cfg.deck] || !S.decks[cfg.deck].deck.size) return 'Le deck testé est vide.';
-  if (cfg.sieges.some(k => !k)) return 'Choisissez un deck pour chaque siège.';
-  if (cfg.sieges.some(sourceVide)) return 'Un siège est occupé par un deck vide.';
+  if (!S.decks[cfg.deck] || !S.decks[cfg.deck].deck.size) return t('simu.deckVide');
+  if (cfg.sieges.some(k => !k)) return t('simu.choisir');
+  if (cfg.sieges.some(sourceVide)) return t('simu.siegeVide');
   return '';
 }
 
@@ -50,11 +50,11 @@ function placesPartie(N, g) {
 function graineDePartie(graine, g) { return brasse(graine, g + 1); }
 
 function majProgressionSim() {
-  const b = document.getElementById('simBarre'), t = document.getElementById('simTexte');
-  const pct = SIM.total ? Math.round(SIM.fait / SIM.total * 100) : 0;
-  if (b) b.style.width = pct + '%';
-  if (t) t.textContent = SIM.etat === 'prepare' ? SIM.message
-    : `${SIM.fait} / ${SIM.total} parties (${pct} %) — ${Math.round((Date.now() - SIM.debut) / 1000)} s`;
+  const b = document.getElementById('simBarre'), el = document.getElementById('simTexte');
+  const part = SIM.total ? SIM.fait / SIM.total : 0;
+  if (b) b.style.width = Math.round(part * 100) + '%';
+  if (el) el.textContent = SIM.etat === 'prepare' ? t(SIM.message)
+    : t('simu.progres', {fait: SIM.fait, total: SIM.total, pct: pctAna(part), s: Math.round((Date.now() - SIM.debut) / 1000)});
 }
 
 /* Lancer un lot. Une erreur de préparation ne doit pas laisser la section
@@ -64,7 +64,7 @@ async function lanceSimulation() {
   try { await joueLot(); } catch (e) {
     SIM.etat = 'erreur';
     signalerTravail('secK', false);
-    toast('La simulation a échoué : ' + (e && e.message ? e.message : e));
+    toast(t('simu.echec', {erreur: e && e.message ? e.message : String(e)}));
     renderK();
   }
 }
@@ -73,12 +73,12 @@ async function joueLot() {
   const cfg = configSimulation();
   const obstacle = obstacleSimulation(cfg);
   if (obstacle) { toast(obstacle); return; }
-  Object.assign(SIM, {etat: 'prepare', fait: 0, total: 0, arret: false, debut: Date.now(), message: 'Préparation des decks…'});
+  Object.assign(SIM, {etat: 'prepare', fait: 0, total: 0, arret: false, debut: Date.now(), message: msg('simu.preparation')});
   renderK();
   await chargeSimCartes();
   const manquants = nomsManquants(cfg);
   if (manquants.length) {
-    SIM.message = `${manquants.length} carte(s) demandée(s) à Scryfall…`;
+    SIM.message = msg('simu.scryfall', {n: manquants.length});
     majProgressionSim();
     await chercheFichesScryfall(manquants);
   }
@@ -86,7 +86,7 @@ async function joueLot() {
   const N = sieges.length, total = Math.ceil(cfg.parties / N) * N;
   Object.assign(SIM, {etat: 'encours', total, debut: Date.now()});
   renderK();
-  signalerTravail('secK', true, 'Simulation en cours');
+  signalerTravail('secK', true, t('simu.enCours'));
   const recs = [], horloge = () => performance.now();
   let g = 0, h = null, agents = null, places = null;
   while (g < total && !SIM.arret) {
@@ -124,7 +124,7 @@ function terminerLot(cfg, sieges, recs) {
       resume: agrege(recs, sieges.length, terrains),
       parties: recs.map(r => [r.g, r.pos, r.res, r.gagnant, r.rondes])};
     ajouteLot(lot);
-    toast(`${recs.length} parties jouées : ${Math.round(lot.resume.taux * 100)} % de victoires.`);
+    toast(t('simu.fini', {n: recs.length, pct: pctAna(lot.resume.taux)}));
   }
   renderK();
 }

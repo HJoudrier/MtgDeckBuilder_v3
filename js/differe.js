@@ -43,7 +43,7 @@ function marqueOngletsPerimes(actif) {
     const pose = !!actif && S.onglet !== cle;
     b.classList.toggle('perime', pose);
     if (pose && !b.classList.contains('travaille'))
-      b.title = 'Le deck ou les filtres ont changé : les propositions de cette page seront reprises à son ouverture.';
+      b.title = t('differe.perime');
     else if (!pose && !b.classList.contains('travaille')) b.removeAttribute('title');
   });
 }
@@ -69,5 +69,5 @@ function rattraperSuggestions() {
     renderSuggestions();
     return;
   }
-  recalculerAvecProgression('Les propositions de cette page sont reprises : le deck ou les filtres ont changé depuis votre dernière visite.');
+  recalculerAvecProgression(t('differe.reprises'));
 }

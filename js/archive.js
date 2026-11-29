@@ -119,7 +119,7 @@ async function fluxTexte(source, nom, suivi) {
   }));
   if (gz) {
     if (typeof DecompressionStream === 'undefined')
-      throw new Error('ce navigateur ne sait pas décompresser le .gz ; fournissez le fichier décompressé');
+      throw new Error(t('arch.gz'));
     flux = flux.pipeThrough(new DecompressionStream('gzip'));
     if (suivi) flux = flux.pipeThrough(compteurOctets(n => { suivi.extrait = n; suivi.avance(); }));
   }
@@ -209,7 +209,7 @@ async function lireCatalogueFichier(source, nom, suivi) {
     const fin = reste.trim().replace(/[,\]]$/, '');
     if (fin.length > 2) { try { const c = compacte(JSON.parse(fin)); if (c) { cartes.push(c); impressions++; } } catch(e) {} }
   }
-  if (!par.size) throw new Error('aucune carte lisible dans ce fichier');
+  if (!par.size) throw new Error(t('arch.illisible'));
   CAT.cartes = [...par.values()];
   CAT.etat = 'ok';
   CAT.date = Date.now();
@@ -221,8 +221,7 @@ async function lireCatalogueFichier(source, nom, suivi) {
   invaliderCandidats();
   if (saveState !== 'desactive' && S.catalogueActif)
     idbEcrire('cartes', {v:4, cartes:CAT.cartes, maj:CAT.maj, date:CAT.date, octets:CAT.octets, impressions}).catch(() => {});
-  recalculerAvecProgression(`L'archive Scryfall vient d'être chargée (${CAT.cartes.length.toLocaleString('fr-FR')} cartes) : les candidates sont bâties, puis notées.`);
-  toast(`${CAT.cartes.length.toLocaleString('fr-FR')} cartes retenues${
-    impressions > CAT.cartes.length ? ` sur ${impressions.toLocaleString('fr-FR')} impressions lues` : ''}.`);
+  recalculerAvecProgression(t('arch.chargee', {n: CAT.cartes.length}));
+  toast(t(impressions > CAT.cartes.length ? 'arch.retenuesSur' : 'arch.retenues', {n: CAT.cartes.length, impressions}));
   return true;
 }

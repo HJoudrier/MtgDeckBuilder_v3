@@ -144,7 +144,7 @@ function wishlist() {
                  total:prix * manque, inconnu:!prix,
                  decks:e.decks.sort((a, b) => b.qty - a.qty)});
   });
-  lignes.sort((a, b) => b.total - a.total || a.card.name.localeCompare(b.card.name, 'fr'));
+  lignes.sort((a, b) => b.total - a.total || a.card.name.localeCompare(b.card.name, localeAffichage()));
   ACHATS = {sig, liste:lignes};
   return lignes;
 }
@@ -172,5 +172,5 @@ function acquisitionsEnCours() {
     const unit = prixAchat(c);
     lignes.push({card:c, nom, qty, unit, total:unit * qty, inconnu:!unit});
   });
-  return lignes.sort((a, b) => a.card.name.localeCompare(b.card.name, 'fr'));
+  return lignes.sort((a, b) => a.card.name.localeCompare(b.card.name, localeAffichage()));
 }

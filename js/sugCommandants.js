@@ -25,13 +25,13 @@ function lienDecksEdhrec(nom, actif) {
   const d = (e.data && e.data.commandant === nom) ? e.data
     : (e.secondaires || []).find(x => x.commandant === nom);
   const url = (d && d.url) || ('https://edhrec.com/commanders/' + edhrecSlug(nom));
-  const page = `ouvrir la page EDHREC de ${nom}`;
+  const page = t('cmdEdh.ouvrirPage', {nom});
   let txt, aide;
-  if (!actif)                                  { txt = 'écarté';      aide = `Ce commandant est écarté du croisement — ${page}`; }
-  else if (d && d.status !== 'error' && d.total) { txt = `${d.total.toLocaleString('fr-FR')} decks`; aide = `${d.total.toLocaleString('fr-FR')} decks recensés — ${page}`; }
-  else if (d && d.status === 'error')          { txt = 'absent';      aide = `${d.error || "absent d'EDHREC"} — ${page}`; }
-  else if (e.status === 'loading')             { txt = 'chargement…'; aide = `Statistiques en cours de chargement — ${page}`; }
-  else                                         { txt = '—';           aide = `Statistiques non chargées — ${page}`; }
+  if (!actif)                                  { txt = t('cmdEdh.ecarte');  aide = t('cmdEdh.ecarteInfo') + ' — ' + page; }
+  else if (d && d.status !== 'error' && d.total) { txt = t('cmdEdh.nDecks', {n: d.total}); aide = t('sug.decksRecenses', {n: d.total}) + ' — ' + page; }
+  else if (d && d.status === 'error')          { txt = t('cmdEdh.absent');  aide = (d.error || t('cmdEdh.absentEdhrec')) + ' — ' + page; }
+  else if (e.status === 'loading')             { txt = t('commun.chargement'); aide = t('cmdEdh.enCours') + ' — ' + page; }
+  else                                         { txt = '—';           aide = t('cmdEdh.nonChargees') + ' — ' + page; }
   return `<a class="cmd-d" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(aide)}">${esc(txt)} ↗</a>`;
 }
 
@@ -43,15 +43,14 @@ function ligneCommandant(carte, principal) {
   const nom = carte.name;
   const actif = principal || !S.secondairesOff.has(nom);
   const marque = principal
-    ? `<span class="cmd-b etoile" title="Commandant principal, désigné dans l'onglet Deck">★</span>`
+    ? `<span class="cmd-b etoile" title="${t('cmdEdh.principalInfo')}">★</span>`
     : `<input type="checkbox" class="coche" data-act="cmdSecondaire" data-name="${esc(nom)}" ${actif ? 'checked' : ''}
-        aria-label="Traiter ${esc(nom)} comme commandant secondaire"
-        title="${actif ? "Décocher : les statistiques EDHREC de cette carte quittent le croisement"
-                       : "Cocher : les statistiques EDHREC de cette carte entrent dans le croisement"}">`;
+        aria-label="${esc(t('cmdEdh.traiter', {nom}))}"
+        title="${actif ? t('cmdEdh.decocher') : t('cmdEdh.cocher')}">`;
   return `<li class="cmd-l ${actif ? 'on' : 'off'}">
     ${marque}
     <button type="button" class="cmd-n" data-act="fiche" data-name="${esc(nom)}"
-      title="Ouvrir la fiche de ${esc(nom)} — le visuel paraît au survol">${esc(nom)}</button>
+      title="${esc(t('cmdEdh.ouvrirFiche', {nom}))}">${esc(nom)}</button>
     ${lienDecksEdhrec(nom, actif)}
   </li>`;
 }
@@ -59,24 +58,24 @@ function ligneCommandant(carte, principal) {
 function blocCommandants(principaux, secPossibles) {
   const retenus = secPossibles.filter(c => !S.secondairesOff.has(c.name)).length;
   return `<div class="cmd-bloc">
-    <div class="cmd-titre small"><b>Commandant principal</b></div>
+    <div class="cmd-titre small"><b>${t('cmdEdh.principal')}</b></div>
     <ul class="cmd-rows">
       ${principaux.length
         ? principaux.map(c => ligneCommandant(c, true)).join('')
         : `<li class="cmd-l off">
             <span class="cmd-b etoile">★</span>
-            <span class="cmd-n muted">Aucun commandant désigné</span>
-            <button type="button" class="btn sm" data-onglet="deck">Le désigner dans l'onglet Deck</button>
+            <span class="cmd-n muted">${t('deck.aucunCmd')}</span>
+            <button type="button" class="btn sm" data-onglet="deck">${t('cmdEdh.designer')}</button>
           </li>`}
     </ul>
-    <div class="cmd-titre small" style="margin-top:8px"><b>Commandants secondaires</b>
+    <div class="cmd-titre small" style="margin-top:8px"><b>${t('cmdEdh.secondaires')}</b>
       <span class="muted">${secPossibles.length
-        ? `· ${retenus} retenu(s) sur ${secPossibles.length}`
-        : '· aucune autre carte du deck ne peut commander'}</span></div>
+        ? '· ' + t('cmdEdh.retenus', {n: retenus, total: secPossibles.length})
+        : '· ' + t('cmdEdh.aucunAutre')}</span></div>
     ${secPossibles.length ? `<ul class="cmd-rows">
       ${secPossibles.map(c => ligneCommandant(c, false)).join('')}
     </ul>
-    <div class="small muted" style="margin-top:4px">Décocher une carte retire ses statistiques du croisement — ses recommandations et ses étiquettes disparaissent, et les scores sont repris. Elle reste dans le deck.</div>` : ''}
+    <div class="small muted" style="margin-top:4px">${t('cmdEdh.decocherAide')}</div>` : ''}
   </div>`;
 }
 
@@ -94,21 +93,21 @@ function panneauEdhrec() {
      la faire disparaître au premier échec interdirait de rien y changer. */
   const corps = (() => {
     if (!cmd && !secPossibles.length)
-      return `<div class="small muted">Désignez un commandant depuis <button type="button" class="btn sm" data-onglet="deck">l'onglet Deck</button> ou ajoutez des créatures légendaires au deck pour croiser les suggestions avec les statistiques d'EDHREC.</div>`;
+      return `<div class="small muted">${t('cmdEdh.designezA')} <button type="button" class="btn sm" data-onglet="deck">${t('cmdEdh.ongletDeck')}</button> ${t('cmdEdh.designezB')}</div>`;
 
     if (e.status === 'loading')
-      return `<div class="small muted">Chargement des statistiques EDHREC${cmd ? ` pour ${esc(cmd.name)}` : ''}${secCmds.length ? ` et ${secCmds.length} commandant(s) secondaire(s)` : ''}…</div>`;
+      return `<div class="small muted">${t('cmdEdh.chargement')}${cmd ? ' ' + esc(t('cmdEdh.pour', {nom: cmd.name})) : ''}${secCmds.length ? ' ' + t('cmdEdh.etSec', {n: secCmds.length}) : ''}…</div>`;
 
     if (e.status === 'error' && sansDonnees)
-      return `<div class="small">Statistiques indisponibles (${esc(e.error||'')}). Le site n'autorise pas forcément la requête depuis un navigateur tiers, ou la page peut ne pas exister pour ce commandant.</div>
+      return `<div class="small">${esc(t('cmdEdh.indispo', {erreur: e.error||''}))}</div>
         <div class="row" style="gap:6px;margin-top:6px">
-          <button class="btn sm" data-act="edhrec" data-force="1">Réessayer</button>
-          ${cmd ? `<a class="btn sm" href="https://edhrec.com/commanders/${esc(e.slug||edhrecSlug(cmd.name))}" target="_blank" rel="noopener">Ouvrir la page EDHREC ↗</a>` : ''}
+          <button class="btn sm" data-act="edhrec" data-force="1">${t('commun.reessayer')}</button>
+          ${cmd ? `<a class="btn sm" href="https://edhrec.com/commanders/${esc(e.slug||edhrecSlug(cmd.name))}" target="_blank" rel="noopener">${t('cmdEdh.ouvrirPageBtn')} ↗</a>` : ''}
         </div>`;
 
     if (e.status !== 'ok' && sansDonnees)
-      return `<div class="small muted">Croiser les suggestions avec les decks recensés pour ${cmd ? esc(cmd.name) : 'vos commandants'}${secCmds.length ? ` et ${secCmds.length} commandant(s) secondaire(s)` : ''}.</div>
-        <div class="row" style="margin-top:6px"><button class="btn sm" data-act="edhrec">Charger les statistiques</button></div>`;
+      return `<div class="small muted">${esc(t('cmdEdh.croiser', {nom: cmd ? cmd.name : t('cmdEdh.vosCommandants')}))}${secCmds.length ? ' ' + t('cmdEdh.etSec', {n: secCmds.length}) : ''}.</div>
+        <div class="row" style="margin-top:6px"><button class="btn sm" data-act="edhrec">${t('cmdEdh.charger')}</button></div>`;
 
     const d = e.data;
     let absentes = [];
@@ -119,19 +118,19 @@ function panneauEdhrec() {
         .sort((a, b) => b.inclusion - a.inclusion).slice(0, 6);
     }
 
-    return `<div class="small muted">Les cartes recommandées par EDHREC (pour votre commandant principal ou vos commandants secondaires) sont réunies ci-dessous ; elles portent partout ailleurs l'étiquette <b>edhrec</b>, avec leur taux d'inclusion et leur synergie.</div>
-      ${absentes.length ? `<div class="small" style="margin-top:8px">Fréquentes chez ${esc(d.commandant)} mais absentes de votre collection :
-        ${absentes.map(r => `<span class="chip" title="synergie ${r.synergy>=0?'+':'−'}${Math.abs(Math.round(r.synergy*100))} %">${esc(r.name)} — ${Math.round(r.inclusion*100)} %</span>`).join(' ')}</div>` : ''}
+    return `<div class="small muted">${t('cmdEdh.aide')}</div>
+      ${absentes.length ? `<div class="small" style="margin-top:8px">${esc(t('cmdEdh.frequentes', {nom: d.commandant}))}
+        ${absentes.map(r => `<span class="chip" title="${t('cmdEdh.synergie', {n: (r.synergy>=0?'+':'−') + Math.abs(Math.round(r.synergy*100))})}">${esc(r.name)} — ${Math.round(r.inclusion*100)} %</span>`).join(' ')}</div>` : ''}
       <div class="row" style="gap:6px;margin-top:8px">
-        <button class="btn sm" data-act="edhrec" data-force="1">Rafraîchir</button>
-        ${d ? `<a class="btn sm" href="${esc(d.url)}" target="_blank" rel="noopener">Page EDHREC (${esc(d.commandant)}) ↗</a>` : ''}
+        <button class="btn sm" data-act="edhrec" data-force="1">${t('commun.rafraichir')}</button>
+        ${d ? `<a class="btn sm" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(t('cmdEdh.page', {nom: d.commandant}))} ↗</a>` : ''}
       </div>`;
   })();
 
   /* Le titre ne nomme plus le commandant : la liste, juste dessous, les nomme
      tous et dit ce que chacun pèse. */
   return `<div class="group" style="border-color:var(--edh-d)">
-    <h4>Commandants EDHREC</h4>
+    <h4>${t('cmdEdh.titre')}</h4>
     ${blocCommandants(principaux, secPossibles)}
     ${corps}
   </div>`;

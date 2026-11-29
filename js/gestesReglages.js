@@ -62,8 +62,8 @@ function gestesReglages(act, b) {
        c'est donc lui qui est vidé, et « Appliquer » décide. Hors d'elle — le
        geste reste ouvert à qui l'appelle —, l'état est vidé et s'applique. */
     modifieBrouillon(() => reinitFiltres());
-    apresReglage('Filtres réinitialisés : tout l\'atelier est repris sans eux.');
-    toast('Filtres réinitialisés.');
+    apresReglage(t('reglage.filtresReinit'));
+    toast(t('greg.filtresReinit'));
     return true;
   }
 
@@ -89,7 +89,7 @@ function gestesReglages(act, b) {
        « Appliquer » décide. */
     modifieBrouillon(() => reinitCibles());
     majFenetreCibles();
-    toast(`Objectifs rendus à ceux du format ${fmt().label}. « Appliquer » pour les poser.`);
+    toast(t('reglage.objectifsRendus', {format: fmt().label}));
     return true;
   }
 
@@ -97,7 +97,7 @@ function gestesReglages(act, b) {
     /* Les mêmes rôles se cochent depuis les jauges de la section Deck :
        hors de la fenêtre, `modifieFiltres` agit sur l'état lui-même. */
     modifieBrouillon(() => basculerRole(b.dataset.role || ''));
-    apresReglage('Filtre par rôle modifié : les cartes retenues et les suggestions sont recalculées.');
+    apresReglage(t('reglage.role'));
     return true;
   }
 
@@ -126,13 +126,13 @@ function gestesReglages(act, b) {
 
   if (act === 'allColors') {
     modifieBrouillon(() => { S.colors = new Set(['W','U','B','R','G','C']); });
-    apresReglage('Toutes les couleurs retenues : la collection affichée et les suggestions sont recalculées.');
+    apresReglage(t('reglage.toutesCouleurs'));
     return true;
   }
 
   if (act === 'clearColors') {
     modifieBrouillon(() => { S.colors = new Set(); });
-    apresReglage('Plus aucune couleur retenue : la collection affichée et les suggestions sont recalculées.');
+    apresReglage(t('reglage.aucuneCouleur'));
     return true;
   }
   return false;

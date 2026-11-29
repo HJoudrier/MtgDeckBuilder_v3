@@ -14,12 +14,14 @@
 function pctAna(x, decimales) {
   if (!Number.isFinite(x)) return '—';
   const v = x * 100;
-  return (decimales ? v.toFixed(decimales).replace('.', ',') : String(Math.round(v))) + ' %';
+  const n = decimales ? formatNombre(v, {minimumFractionDigits: decimales, maximumFractionDigits: decimales}) : String(Math.round(v));
+  return langue() === 'fr' ? n + ' %' : n + '%';
 }
 
 function nombreAna(x, decimales) {
   if (!Number.isFinite(x)) return '—';
-  return x.toFixed(decimales == null ? 2 : decimales).replace('.', ',');
+  const d = decimales == null ? 2 : decimales;
+  return formatNombre(x, {minimumFractionDigits: d, maximumFractionDigits: d});
 }
 
 /* Une tuile : la valeur en grand, sa clé dessous, et une ligne de contexte. */
@@ -71,9 +73,9 @@ function anaNom(card) {
 /* Une liste de noms, coupée à `max` avec le compte de ce qui reste. */
 function anaNoms(cartes, max) {
   max = max || 12;
-  if (!cartes.length) return '<span class="muted">aucune</span>';
+  if (!cartes.length) return `<span class="muted">${t('anaGraph.aucune')}</span>`;
   const vus = cartes.slice(0, max).map(anaNom).join(', ');
-  return cartes.length > max ? `${vus} <span class="muted">et ${cartes.length - max} autre(s)</span>` : vus;
+  return cartes.length > max ? `${vus} <span class="muted">${t('anaGraph.etAutres', {n: cartes.length - max})}</span>` : vus;
 }
 
 /* Un bloc de l'onglet : son ancre pour le sommaire, son titre, son aide. */

@@ -23,10 +23,9 @@ const REPEINT = {charpente: '', html: {}};
    changent jamais. */
 function charpentePartie() {
   return `<div class="tr-haut"><div class="tr" data-region="etape"></div>
-      <button type="button" class="tr-btn" data-act="tJournal">Journal</button>
-      <button type="button" class="tr-btn" data-act="tMenu" aria-label="Menu de la table">☰</button></div>
-    <div class="tr" data-region="fil"></div>
-    <div class="tr" data-region="annule"></div>
+      <div class="tr" data-region="annule"></div>
+      <button type="button" class="tr-btn" data-act="tJournal">${t('table.journalCourt')}</button>
+      <button type="button" class="tr-btn" data-act="tMenu" aria-label="${t('table.menu')}">☰</button></div>
     <div class="tr" data-region="alertes"></div>
     <div class="tr-plateau" data-defile="plateau"><div class="tr" data-region="adv"></div></div>
     <div class="tr" data-region="question"></div>
@@ -34,7 +33,8 @@ function charpentePartie() {
     <div class="tr" data-region="moi"></div>
     <div class="tr" data-region="main"></div>
     <div class="tr" data-region="fin"></div>
-    <svg class="tf" aria-hidden="true"></svg>
+    <svg class="tf tf-combat" aria-hidden="true"></svg>
+    <svg class="tf tf-or" aria-hidden="true"></svg>
     <div class="tmv" aria-hidden="true"></div>
     <div class="tr" data-region="couche"></div>`;
 }
@@ -77,9 +77,11 @@ function peinsRegions(el, regions, charpente) {
 /* Les dernières lignes du journal, qui disent ce que les autres ont fait. */
 function journalTableLignes() { return TABLE.role === 'hote' ? journalTable() : (TABLE.journal || []); }
 
+/* La dernière, lue au centre de la ligne de front (js/tableFront.js) : un
+   toucher ouvre le journal entier. */
 function filHTML() {
-  const l = journalTableLignes().filter(x => !/^— Tour/.test(x.txt)).slice(-1)[0];
-  return l ? `<button type="button" class="tr-fil" data-act="tJournal">${esc(l.txt)}</button>` : '';
+  const l = journalTableLignes().filter(x => !estLigneTour(x)).slice(-1)[0];
+  return l ? `<button type="button" class="tfr-fil" data-act="tJournal" title="${t('table.ouvrirJournal')}">${esc(t(l.txt))}</button>` : '';
 }
 
 /* Le menu de la table : la disposition, les arrêts, quitter. */
@@ -87,41 +89,45 @@ function menuHTML() {
   if (!TABLE.menu) return '';
   const d = dispositionTable();
   if (TABLE.menu === 'quitter') return `<div class="tl-voile" data-act="tFermeMenu"></div>
-    <div class="tm" role="dialog"><b>Quitter la partie ?</b>
-      <div class="small muted">${TABLE.role === 'hote' ? 'Elle ne pourra pas être reprise.' : 'L\'hôte pourra confier votre siège à l\'automate.'}</div>
-      <div class="row"><button type="button" class="btn" data-act="tFermeMenu">Continuer</button>
-        <button type="button" class="btn pri" data-act="tQuitter">Quitter</button></div></div>`;
+    <div class="tm" role="dialog"><b>${t('menu.quitterQ')}</b>
+      <div class="small muted">${TABLE.role === 'hote' ? t('menu.pasReprise') : t('menu.confie')}</div>
+      <div class="row"><button type="button" class="btn" data-act="tFermeMenu">${t('front.continuer')}</button>
+        <button type="button" class="btn pri" data-act="tQuitter">${t('menu.quitter')}</button></div></div>`;
   return `<div class="tl-voile" data-act="tFermeMenu"></div>
-    <div class="tm" role="dialog"><div class="row"><b>Disposition</b>
+    <div class="tm" role="dialog"><div class="row"><b>${t('menu.disposition')}</b>
       <button type="button" class="btn sm" data-act="tFermeMenu" style="margin-left:auto">✕</button></div>
       ${Object.entries(DISPOSITIONS).map(([k, x]) => `<button type="button" class="tm-disp" data-act="tDisposition" data-d="${k}" aria-pressed="${k === d}">
         <b>${esc(x.nom)}</b><span class="small muted">${esc(x.desc)}</span></button>`).join('')}
-      <div class="row"><b>Vitesse des adversaires</b></div>
+      <div class="row"><b>${t('menu.vitesse')}</b></div>
       <div class="row tm-vitesse">${Object.entries(VITESSES).map(([k, x]) => `<button type="button" class="btn sm" data-act="tVitesse" data-d="${k}"
         aria-pressed="${k === (VITESSES[S.table.vitesse] ? S.table.vitesse : 'normale')}">${esc(x.nom)}</button>`).join('')}</div>
-      <div class="row"><b>Paiement du mana</b></div>
-      <div class="row tm-vitesse">${[[false, 'Automatique'], [true, 'À la main']].map(([k, nom]) => `<button type="button" class="btn sm" data-act="tMana" data-d="${k ? 1 : 0}"
+      <div class="row"><b>${t('menu.paiement')}</b></div>
+      <div class="row tm-vitesse">${[[false, t('menu.automatique')], [true, t('menu.aLaMain')]].map(([k, nom]) => `<button type="button" class="btn sm" data-act="tMana" data-d="${k ? 1 : 0}"
         aria-pressed="${k === manuelMoi()}">${nom}</button>`).join('')}</div>
-      <div class="small muted">À la main : on engage ses terrains soi-même, puis on lance ; le solveur ne paie plus.</div>
-      <div class="row"><b>Effets</b></div>
+      <div class="small muted">${t('menu.aLaMainAide')}</div>
+      <div class="row"><b>${t('menu.effets')}</b></div>
       <div class="row tm-vitesse">${EFFETS_TABLE.map(([k, nom]) => `<button type="button" class="btn sm" data-act="tEffet" data-d="${k}"
         aria-pressed="${!!S.table[k]}">${nom}</button>`).join('')}</div>
-      <div class="row"><button type="button" class="btn" data-act="tArrets">Arrêts</button>
-        <button type="button" class="btn" data-act="tPasserTour">Passer jusqu'à mon tour</button>
-        <button type="button" class="btn" data-act="tQuitterDemande">Quitter la table</button></div></div>`;
+      ${langue() !== 'fr' ? '' : `<div class="row"><b>${t('menu.surcouche')}</b></div>
+      <div class="row tm-vitesse">${[[true, t('menu.surcoucheTraduites')], [false, t('menu.surcoucheOriginales')]].map(([k, nom]) => `<button type="button" class="btn sm" data-act="tSurcouche" data-d="${k ? 1 : 0}"
+        aria-pressed="${k === surcoucheActive('table')}">${nom}</button>`).join('')}</div>
+      <div class="small muted">${t('menu.surcoucheAide')}</div>`}
+      <div class="row"><button type="button" class="btn" data-act="tArrets">${t('menu.arrets')}</button>
+        <button type="button" class="btn" data-act="tPasserTour">${t('menu.passerTour')}</button>
+        <button type="button" class="btn" data-act="tQuitterDemande">${t('menu.quitterTable')}</button></div></div>`;
 }
 
 function finHTML(v) {
   if (!v || !v.fin) return '';
   const f = v.fin;
-  const txt = f.nulle ? `Partie nulle (${f.raison})` : f.gagnant === v.moi ? 'Vous avez gagné !' : `${v.joueurs[f.gagnant].nom} gagne.`;
-  return `<div class="tb-fin"><b>${esc(txt)}</b> <button type="button" class="btn sm" data-act="tJournal">Journal</button>
-    <button type="button" class="btn sm pri" data-act="tQuitter">Quitter la table</button></div>`;
+  const txt = f.nulle ? t('jn.nulle', {raison: msg('raison.' + f.raison)}) : f.gagnant === v.moi ? t('fin.gagne') : t('fin.gagneNom', {nom: v.joueurs[f.gagnant].nom});
+  return `<div class="tb-fin"><b>${esc(txt)}</b> <button type="button" class="btn sm" data-act="tJournal">${t('table.journalCourt')}</button>
+    <button type="button" class="btn sm pri" data-act="tQuitter">${t('menu.quitterTable')}</button></div>`;
 }
 
 function regionsPartie(v) {
   const question = questionHTML(TABLE.question, v);
-  return {etape: etapeHTML(v), fil: filHTML(), annule: annulerHTML(),
+  return {etape: etapeHTML(v), annule: annulerHTML(),
     alertes: (typeof alertesInvitesHTML === 'function' ? alertesInvitesHTML() : '') + (TABLE.liaisonPerdue ? perteHoteHTML() : ''),
     adv: adversairesTableHTML(v), front: frontHTML(v), moi: moiHTML(v), main: mainHTML(v),
     question: question ? `<div class="tq a-vous">${question}</div>` : '',
@@ -140,7 +146,7 @@ function renduTable() {
   if (TABLE.phase === 'salon') return pleine(salonHTML());
   if (TABLE.phase === 'rejoindre' && typeof rejoindreHTML === 'function') return pleine(rejoindreHTML());
   const v = TABLE.vue;
-  if (!v) return pleine('<div class="tb-attente">Préparation de la partie…</div>');
+  if (!v) return pleine(`<div class="tb-attente">${t('table.preparation')}</div>`);
   el.className = 'table en-partie disp-' + dispositionTable() + (v.joueurs.length > 2 ? ' multi' : '');
   suisActif(v);
   /* Les cartes sont mesurées avant le repeint, pour voyager après ; le
@@ -152,6 +158,7 @@ function renduTable() {
      neuve (js/tableCoups.js). */
   const coups = neuve ? null : planCoups(prec, v);
   appliquePage();
+  appliqueDecale(el);
   posePile(v);
   recacheCoups(el);
   traceFleches();

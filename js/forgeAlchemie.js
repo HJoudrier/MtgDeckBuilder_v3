@@ -52,10 +52,10 @@ function conjure(P, j, def) {
 
 forgeEffet('MakeCard', ['Name', 'Zone', 'Conjure', 'RememberMade'], function* (P, t, env) {
   const nom = t.Name === 'ChosenName' ? choixDe(P, env.src).nom : t.Name, def = nom ? defNommee(nom) : null;
-  if (!def) { jn(P, `${nom || t.Name} : aucun script, rien n'est conjuré`); return; }
+  if (!def) { jn(P, 'jn.sansScript', {carte: nom || t.Name}); return; }
   for (const j of joueursForge(P, t, env)) {
     const o = conjure(P, j, def);
-    jn(P, `${P.joueurs[j].nom} conjure ${def.nom}`);
+    jn(P, 'jn.conjure', {jo: P.joueurs[j].nom, carte: def.nom});
     if (t.Zone === 'Exile') { const n = deplace(P, o.id, 'exil'); if (n != null && t.RememberMade === 'True') retiensForge(env.ctx, n); }
     else if (t.Zone === 'Battlefield') { const n = yield* metEnJeu(P, o.id, j, {}); if (n != null && t.RememberMade === 'True') retiensForge(env.ctx, n); }
     else if (t.RememberMade === 'True') retiensForge(env.ctx, o.id);
@@ -81,7 +81,7 @@ forgeEffet('Empower', ['Type', 'Num'], function* (P, t, env) {
     emet(P, {t: 'entre', id: o.id, ctrl: j, jeton: true});
     noteEntree(P, null, 'champ', o);
   }
-  jn(P, `${P.joueurs[j].nom} renforce Jace de ${n}`);
+  jn(P, 'jn.renforceJace', {jo: P.joueurs[j].nom, n});
 }, (t, op) => { op.op = 'forge'; op.hostile = false; }, {prepare: t => t.Type === 'Jace'});
 
 /* —— Nommer une carte de la liste, en lancer une copie ————————————————————— */
@@ -93,9 +93,9 @@ FORGE_API.NameCard.gen = (g => function* (P, t, env) {
   const j = joueursForge(P, t, env)[0];
   if (j == null) return;
   const noms = t.ChooseFromList.split(',').map(x => x.trim().replace(/;/g, ',')).filter(Boolean);
-  const i = noms.length > 1 ? yield* choisitUn(P, j, noms, 'Nommer une carte', 0, env.ctx.source) : 0;
+  const i = noms.length > 1 ? yield* choisitUn(P, j, noms, msg('q.nommerCarte'), 0, env.ctx.source) : 0;
   choixDe(P, env.src).nom = noms[i];
-  jn(P, `${P.joueurs[j].nom} nomme ${noms[i]}`);
+  jn(P, 'jn.nomme', {jo: P.joueurs[j].nom, nom: noms[i]});
 })(FORGE_API.NameCard.gen);
 forgeSait('param', 'NameCard.ChooseFromList');
 
@@ -128,5 +128,5 @@ FORGE_API.NameCard.gen = (g => function* (P, t, env) {
   const l = nomsPlaneswalkers();
   if (!l.length) return;
   choixDe(P, env.src).nom = l[entierHasard(P.rng, l.length)];
-  jn(P, `${choixDe(P, env.src).nom} est nommé au hasard`);
+  jn(P, 'jn.nommeHasard', {nom: choixDe(P, env.src).nom});
 })(FORGE_API.NameCard.gen);

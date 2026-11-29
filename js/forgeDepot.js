@@ -65,7 +65,7 @@ function forgeIncomplet() {
 
 async function jsonGH(url) {
   const r = await fetch(url, {headers: {Accept: 'application/vnd.github+json'}});
-  if (!r.ok) throw new Error(r.status === 403 ? 'GitHub limite les requêtes : réessayez dans une heure' : 'GitHub répond ' + r.status);
+  if (!r.ok) throw new Error(r.status === 403 ? t('forge.limite') : t('forge.repond', {n: r.status}));
   return r.json();
 }
 
@@ -132,7 +132,7 @@ async function telechargeUn(ch, sha, chemin, essai = 0) {
   try {
     const r = await fetch(FORGE_GH.brut + FORGE.commit + '/' + chemin);
     if (r.status === 429 || r.status === 403) throw Object.assign(new Error('limite'), {limite: true});
-    if (!r.ok) throw new Error('GitHub répond ' + r.status);
+    if (!r.ok) throw new Error(t('forge.repond', {n: r.status}));
     indexeForge(ch, await r.text());
     FORGE.shas[ch] = sha;
     FORGE.sales.add(paquetForge(ch));

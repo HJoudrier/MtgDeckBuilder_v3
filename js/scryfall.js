@@ -91,7 +91,7 @@ async function runScryQueue() {
       chunk.forEach(c => c.imgEnCours = false);
       scryQueue.forEach(c => c.imgEnCours = false);
       if (typeof rafraichirFiche === 'function') rafraichirFiche();
-      toast("Visuels indisponibles (hors ligne ou accès bloqué). L'affichage reste en mode texte.");
+      toast(t('scry.visuelsIndispo'));
       renderB();
       return;
     }
@@ -108,10 +108,10 @@ async function runScryQueue() {
 
 async function completeUnknown(names) {
   const todo = [...new Set(names)].map(n => find(n)).filter(c => c && c.unknown);
-  if (!todo.length) { toast('Aucune carte à compléter.'); return; }
-  if (S.enriching) { toast('Complétion déjà en cours.'); return; }
+  if (!todo.length) { toast(t('scry.rienACompleter')); return; }
+  if (S.enriching) { toast(t('scry.dejaEnCours')); return; }
   S.enriching = true;
-  toast(`Complétion de ${todo.length} carte(s) via Scryfall, comptez environ ${Math.max(1, Math.ceil(todo.length/75*1.3))} s.`);
+  toast(t('scry.completion', {n: todo.length, s: Math.max(1, Math.ceil(todo.length/75*1.3))}));
 
   const map = new Map();
   todo.forEach(c => [norm(c.name), loose(c.name), norm(frontFace(c.name)), loose(frontFace(c.name))]
@@ -133,10 +133,10 @@ async function completeUnknown(names) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const j = await r.json();
         (j.data || []).forEach(sc => {
-          const t = cibleImpression(sc, parImpression) || scryTarget(sc, map);
-          if (t && reste.has(t) && applyScryfall(sc, t)) { ok++; reste.delete(t); }
+          const cible = cibleImpression(sc, parImpression) || scryTarget(sc, map);
+          if (cible && reste.has(cible) && applyScryfall(sc, cible)) { ok++; reste.delete(cible); }
         });
-      } catch(err) { failed = err.message || 'réseau indisponible'; return; }
+      } catch(err) { failed = err.message || t('scry.reseauIndispo'); return; }
       toast(`${libelle} : ${Math.min(i + 75, items.length)} / ${items.length}…`);
       await new Promise(res => setTimeout(res, 90));
     }
@@ -147,17 +147,17 @@ async function completeUnknown(names) {
   const parEdition = todo.filter(c => c.set && c.num);
   let ok0 = 0;
   if (parEdition.length) {
-    await passe(parEdition.map(c => ({ident:identScryfall(c), card:c})), 'Éditions');
+    await passe(parEdition.map(c => ({ident:identScryfall(c), card:c})), t('scry.passeEditions'));
     ok0 = ok;
     // une édition restée sans réponse est fautive, sauf si c'est le réseau
     // qui a manqué : la carte repassera alors par son nom
     if (!failed) parEdition.forEach(c => { if (reste.has(c)) c.impressionKO = true; });
   }
 
-  if (!failed) await passe([...reste].map(c => ({ident:{name:c.name}, card:c})), 'Complétion');
+  if (!failed) await passe([...reste].map(c => ({ident:{name:c.name}, card:c})), t('scry.passeCompletion'));
 
   const dfc = [...reste].filter(c => c.name.includes(' // '));
-  if (dfc.length && !failed) await passe(dfc.map(c => ({ident:{name:frontFace(c.name)}, card:c})), 'Faces avant');
+  if (dfc.length && !failed) await passe(dfc.map(c => ({ident:{name:frontFace(c.name)}, card:c})), t('scry.passeFaces'));
 
   const flous = [...reste].slice(0, 60);
   for (const c of flous) {
@@ -168,13 +168,14 @@ async function completeUnknown(names) {
         const sc = await r.json();
         if (sc && sc.name && applyScryfall(sc, c)) { ok++; reste.delete(c); }
       }
-    } catch(err) { failed = err.message || 'réseau indisponible'; break; }
+    } catch(err) { failed = err.message || t('scry.reseauIndispo'); break; }
     await new Promise(res => setTimeout(res, 90));
   }
 
   S.enriching = false;
   renderAll();
   const manquantes = [...reste].map(c => c.name);
-  if (failed) toast(`Complétion interrompue (${failed}). ${ok} carte(s) complétées, les autres restent importées avec des informations minimales.`);
-  else toast(`${ok} carte(s) complétées${ok0 ? ` · dont ${ok0} dans l'édition demandée` : ''}${manquantes.length ? ` · ${manquantes.length} introuvable(s) : ${manquantes.slice(0,3).join(', ')}${manquantes.length>3?'…':''}` : ''}.`);
+  if (failed) toast(t('scry.interrompue', {raison: failed, n: ok}));
+  else toast(t('scry.completees', {n: ok}) + (ok0 ? ' · ' + t('scry.dontEdition', {n: ok0}) : '')
+    + (manquantes.length ? ' · ' + t('scry.introuvables', {n: manquantes.length, liste: manquantes.slice(0,3).join(', ') + (manquantes.length>3?'…':'')}) : '') + '.');
 }

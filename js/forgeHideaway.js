@@ -14,7 +14,7 @@ forgeEffet('Hideaway', ['DigNum'], function* (P, t, env) {
   const j = env.ctrl, B = P.joueurs[j].bibliotheque, n = forgeNombre(P, t.DigNum || 4, env);
   const dessus = B.slice(-n).reverse();
   if (!dessus.length) return;
-  const [pris] = yield* choisitCartes(P, j, dessus, 1, 'Cacher', 'cartes', 1);
+  const [pris] = yield* choisitCartes(P, j, dessus, 1, msg('qv.cacher'), 'cartes', 1);
   const reste = dessus.filter(id => id !== pris);
   /* Le reste passe sous la bibliothèque, dans un ordre tiré. */
   melangeHasard(P.rng, reste);
@@ -23,7 +23,7 @@ forgeEffet('Hideaway', ['DigNum'], function* (P, t, env) {
   const nid = deplace(P, pris, 'exil');
   const k = env.src && P.cartes[env.src.cid];
   if (nid != null && k) (k.exilees = k.exilees || []).push(nid);
-  jn(P, `${P.joueurs[j].nom} cache une carte`);
+  jn(P, 'jn.cache', {jo: P.joueurs[j].nom});
 }, (t, op) => { op.op = 'cherche'; op.n = 1; op.hostile = false; op.desc = {types: []}; });
 
 motCleLancementB = (g => function (def, face, jetons, tete, reste) {

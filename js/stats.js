@@ -85,28 +85,28 @@ function renderC() {
   if (bodyEl) {
     bodyEl.innerHTML = `
       <div class="statgrid">
-        <div class="stat"><div class="v">${all.ex}</div><div class="k">Exemplaires (total)</div></div>
-        <div class="stat"><div class="v">${fl.ex}</div><div class="k">Exemplaires filtrés</div></div>
-        <div class="stat"><div class="v">${fl.diff}</div><div class="k">Cartes différentes</div></div>
-        <div class="stat"><div class="v">${usable}</div><div class="k">Jouables (max ${f.maxCopies>=99?'∞':f.maxCopies}/carte)</div></div>
-        <div class="stat"><div class="v">${eur(fl.value)}</div><div class="k">Valeur filtrée</div></div>
+        <div class="stat"><div class="v">${all.ex}</div><div class="k">${t('stats.exTotal')}</div></div>
+        <div class="stat"><div class="v">${fl.ex}</div><div class="k">${t('stats.exFiltres')}</div></div>
+        <div class="stat"><div class="v">${fl.diff}</div><div class="k">${t('stats.differentes')}</div></div>
+        <div class="stat"><div class="v">${usable}</div><div class="k">${t('stats.jouables', {max: f.maxCopies>=99?'∞':f.maxCopies})}</div></div>
+        <div class="stat"><div class="v">${eur(fl.value)}</div><div class="k">${t('stats.valeurFiltree')}</div></div>
       </div>
-      <h3 style="margin:14px 0 6px;font-size:15px">Répartition par couleur</h3>
+      <h3 style="margin:14px 0 6px;font-size:15px">${t('stats.parCouleur')}</h3>
       <div class="statgrid">
-        ${['W','U','B','R','G','C'].map(c => `<div class="stat"><div class="v" style="color:var(--${c}-txt)">${fl.byColor[c]}</div><div class="k">${symIcon(c,'sm')} ${all.byColor[c]} au total</div></div>`).join('')}
+        ${['W','U','B','R','G','C'].map(c => `<div class="stat"><div class="v" style="color:var(--${c}-txt)">${fl.byColor[c]}</div><div class="k">${symIcon(c,'sm')} ${t('stats.auTotal', {n: all.byColor[c]})}</div></div>`).join('')}
       </div>
-      <h3 style="margin:14px 0 6px;font-size:15px">Types × couleurs (collection filtrée)</h3>
+      <h3 style="margin:14px 0 6px;font-size:15px">${t('stats.typesCouleurs')}</h3>
       <div class="scroll"><table class="tbl">
-        <thead><tr><th>Type</th>${['W','U','B','R','G','C'].map(c => `<th>${symIcon(c,'sm')}</th>`).join('')}<th>Total</th><th>Collection</th></tr></thead>
-        <tbody>${TYPE_ORDER.filter(t => all.byType[t] > 0).map(t => `<tr><td>${t}</td>
-          ${['W','U','B','R','G','C'].map(c => `<td class="${fl.matrix[t][c]?'':'muted'}">${fl.matrix[t][c]||'·'}</td>`).join('')}
-          <td><b>${fl.byType[t]}</b></td><td class="muted">${all.byType[t]}</td></tr>`).join('')}</tbody>
+        <thead><tr><th>${t('stats.type')}</th>${['W','U','B','R','G','C'].map(c => `<th>${symIcon(c,'sm')}</th>`).join('')}<th>${t('stats.total')}</th><th>${t('stats.collection')}</th></tr></thead>
+        <tbody>${TYPE_ORDER.filter(ty => all.byType[ty] > 0).map(ty => `<tr><td>${nomType(ty)}</td>
+          ${['W','U','B','R','G','C'].map(c => `<td class="${fl.matrix[ty][c]?'':'muted'}">${fl.matrix[ty][c]||'·'}</td>`).join('')}
+          <td><b>${fl.byType[ty]}</b></td><td class="muted">${all.byType[ty]}</td></tr>`).join('')}</tbody>
       </table></div>
-      <h3 style="margin:14px 0 6px;font-size:15px">Courbe de mana de la collection filtrée</h3>
+      <h3 style="margin:14px 0 6px;font-size:15px">${t('stats.courbe')}</h3>
       ${histogram(cmcSplit, true)}
-      <div class="small muted" style="margin-top:6px">Terrains exclus. Les cartes multicolores sont réparties entre leurs couleurs.</div>`;
+      <div class="small muted" style="margin-top:6px">${t('stats.courbeAide')}</div>`;
   }
 
   const hintEl = document.getElementById('hintC');
-  if (hintEl) hintEl.textContent = `${fl.diff} cartes · ${eur(fl.value)}`;
+  if (hintEl) hintEl.textContent = `${t('commun.nCartes', {n: fl.diff})} · ${eur(fl.value)}`;
 }

@@ -15,18 +15,18 @@ function corpsArrets() {
     const ligne = e => `<tr><td>${esc(NOMS_ETAPES[e] || e)}</td>
       <td><input type="checkbox" data-arret="moi:${e}" ${A.moi[e] ? 'checked' : ''}></td>
       <td><input type="checkbox" data-arret="eux:${e}" ${A.eux[e] ? 'checked' : ''}></td></tr>`;
-    return `<table class="tbl"><thead><tr><th>Étape</th><th>Mon tour</th><th>Tour des autres</th></tr></thead>
+    return `<table class="tbl"><thead><tr><th>${t('arrets.etape')}</th><th>${t('arrets.monTour')}</th><th>${t('arrets.autres')}</th></tr></thead>
       <tbody>${ETAPES_ARRET.map(ligne).join('')}</tbody></table>
-      <label class="small"><input type="checkbox" data-arret="pileSoi" ${A.pileSoi ? 'checked' : ''}> M'arrêter aussi sur mes propres sorts</label><br>
-      <label class="small"><input type="checkbox" data-arret="controleTotal" ${A.controleTotal ? 'checked' : ''}> Contrôle total : m'arrêter à chaque priorité où je peux agir</label>
-      <div class="small muted">La table s'arrête toujours quand un adversaire pose un sort ou une capacité sur la pile, et ne s'arrête jamais quand vous n'avez rien à jouer.</div>`;
+      <label class="small"><input type="checkbox" data-arret="pileSoi" ${A.pileSoi ? 'checked' : ''}> ${t('arrets.pileSoi')}</label><br>
+      <label class="small"><input type="checkbox" data-arret="controleTotal" ${A.controleTotal ? 'checked' : ''}> ${t('arrets.total')}</label>
+      <div class="small muted">${t('arrets.aide')}</div>`;
   });
 }
 
 function ouvreArrets() {
-  openDialog('Arrêts', corpsArrets(), `<button type="button" class="btn" data-act="tArretsDefaut">Par défaut</button>
-    <button type="button" class="btn" data-act="closeDialog">Annuler</button>
-    <button type="button" class="btn pri" data-act="tAppliquerArrets">Appliquer</button>`);
+  openDialog(t('arrets.titre'), corpsArrets(), `<button type="button" class="btn" data-act="tArretsDefaut">${t('arrets.defaut')}</button>
+    <button type="button" class="btn" data-act="closeDialog">${t('commun.annuler')}</button>
+    <button type="button" class="btn pri" data-act="tAppliquerArrets">${t('commun.appliquer')}</button>`);
   ouvreBrouillon(['arrets'], () => { const b = document.getElementById('dlgBody'); if (b) b.innerHTML = corpsArrets(); });
 }
 

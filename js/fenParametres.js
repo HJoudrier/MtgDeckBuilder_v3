@@ -30,31 +30,44 @@ function sectionParametres(titre, chapeau, corps) {
 function corpsApparence() {
   return `<label class="choix">
       <input type="checkbox" data-act="modeSombre" ${S.sombre ? 'checked' : ''}>
-      Mode sombre
+      ${t('parametres.modeSombre')}
     </label>
-    <div class="small muted">L'atelier s'ouvre sur un papier clair. Cochée, il reprend ses teintes
-      sombres — le laiton sur fond d'encre. Le choix est conservé d'une séance à l'autre ; tant que
-      vous n'en faites aucun, l'atelier suit la préférence de votre système.</div>`;
+    <div class="small muted">${t('parametres.modeSombreAide')}</div>`;
+}
+
+/* La langue : deux boutons radio qui agissent au clic, comme le thème — une
+   langue se juge à l'œil (js/langue.js). */
+function corpsLangue() {
+  const l = langue();
+  return `<div class="row" role="radiogroup" aria-label="${esc(t('parametres.langue'))}">
+      ${Object.entries(LANGUES).map(([k, nom]) => `<label class="choix">
+        <input type="radio" name="langue" value="${k}" data-act="langue" ${k === l ? 'checked' : ''}> ${esc(nom)}
+      </label>`).join('')}
+    </div>
+    <div class="small muted">${t('parametres.langueAide')}</div>
+    <div class="field">
+      <label class="choix">
+        <input type="checkbox" data-act="surcouche" ${S.surcouche !== false ? 'checked' : ''}>
+        ${t('parametres.surcouche')}
+      </label>
+      <div class="small muted">${t('parametres.surcoucheAide')}</div>
+    </div>`;
 }
 
 function corpsCatalogue() {
   return avecBrouillon(() => `<div class="field">
-      <label class="lab" for="catMax">Cartes examinées au maximum</label>
+      <label class="lab" for="catMax">${t('parametres.catMax')}</label>
       <input id="catMax" type="number" min="100" step="1000" value="${S.candidatsMax}" data-cand style="width:120px">
-      <div class="small muted">Nombre de cartes du catalogue que les suggestions examinent au plus, une fois vos
-        filtres appliqués — les mieux classées par EDHREC passent en premier. Plus haut, la recherche est plus
-        large et le recalcul plus long.</div>
+      <div class="small muted">${t('parametres.catMaxAide')}</div>
     </div>
     <div class="field">
       <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--txt);cursor:pointer">
         <input type="checkbox" data-act="catNumeriques" ${S.catalogueNumeriques ? 'checked' : ''} style="width:auto;margin:0">
-        Autoriser les cartes numériques
+        ${t('parametres.numeriques')}
       </label>
-      <div class="small muted">Les cartes qui n'existent que sur Arena ou MTGO — Alchemy, rééquilibrages —
-        et qu'on ne peut pas posséder sur papier. Cochée, elles entrent dans les suggestions, les éditions
-        numériques apparaissent dans le filtre par set, et la fiche d'une carte en montre les visuels.</div>
+      <div class="small muted">${t('parametres.numeriquesAide')}</div>
     </div>
-    <div class="warnbox">Ces deux réglages attendent « Appliquer ». Tout le reste de cette fenêtre agit immédiatement.</div>
+    <div class="warnbox">${t('parametres.attendAppliquer')}</div>
     ${blocCatalogue()}`);
 }
 
@@ -69,21 +82,12 @@ function corpsCatalogue() {
    affiché derrière. */
 function corpsParametres() {
   return `<div class="params">
-    ${sectionParametres('Sauvegarde locale',
-      "Où vivent vos données, et comment les emporter d'un appareil à l'autre.",
-      corpsSauvegarde())}
-    ${sectionParametres('Synchronisation',
-      "Emporter collection et deck d'un appareil à l'autre, par votre Dropbox.",
-      corpsNuage())}
-    ${sectionParametres('Apparence',
-      "La teinte de l'atelier.",
-      corpsApparence())}
-    ${sectionParametres('Catalogue des cartes',
-      "L'archive de toutes les cartes existantes, et ce que les suggestions y puisent.",
-      corpsCatalogue())}
-    ${sectionParametres('Cartes Forge',
-      "Ce que chaque carte fait, écrit par le projet Forge : le moteur de jeu le lit pour jouer vos cartes, le graphe pour les relier.",
-      corpsForge())}
+    ${sectionParametres(t('parametres.secSauvegarde'), t('parametres.secSauvegardeAide'), corpsSauvegarde())}
+    ${sectionParametres(t('parametres.secSynchro'), t('parametres.secSynchroAide'), corpsNuage())}
+    ${sectionParametres(t('parametres.langue'), t('parametres.langueChapeau'), corpsLangue())}
+    ${sectionParametres(t('parametres.secApparence'), t('parametres.secApparenceAide'), corpsApparence())}
+    ${sectionParametres(t('parametres.secCatalogue'), t('parametres.secCatalogueAide'), corpsCatalogue())}
+    ${sectionParametres(t('parametres.secForge'), t('parametres.secForgeAide'), corpsForge())}
   </div>`;
 }
 
@@ -114,9 +118,9 @@ async function appliquerParametres() {
 }
 
 function openParametresModal() {
-  openDialog('Paramètres', corpsParametres(),
-    `<button type="button" class="btn" data-act="closeDialog">Fermer</button>
-     <button type="button" class="btn pri" data-act="appliquerParametres">Appliquer</button>
+  openDialog(t('parametres.titre'), corpsParametres(),
+    `<button type="button" class="btn" data-act="closeDialog">${t('commun.fermer')}</button>
+     <button type="button" class="btn pri" data-act="appliquerParametres">${t('commun.appliquer')}</button>
      ${zoneProgression()}`, true);
   ouvreBrouillon(['candidatsMax', 'catalogueNumeriques'], majFenetreParametres);
   brancherParametres();

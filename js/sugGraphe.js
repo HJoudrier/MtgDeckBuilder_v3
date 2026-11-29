@@ -12,14 +12,12 @@
 function blocGraphe(sel) {
   const actifs = noeudsActifs();
   if (!actifs.length)
-    return `<div class="empty">Aucun nœud isolé. Cliquez un nœud du graphe, ci-dessus : les cartes qui s'y branchent
-      seront proposées ici, à part du reste du classement.</div>`;
+    return `<div class="empty">${t('sgr.aucunNoeud')}</div>`;
 
   const noms = actifs.map(n => esc(NODE[n].label)).join(' + ');
   const picks = sel.graphPicks;
   if (!picks.length)
-    return `<div class="empty">Rien à proposer autour de ${noms} : élargissez les couleurs, le budget ou les filtres,
-      ou relâchez un nœud dans le graphe.</div>`;
+    return `<div class="empty">${t('sgr.rien', {noms})}</div>`;
 
   /* Comme au catalogue, le tri « score » ne retrie rien : la liste arrive dans
      l'ordre des scores, ou dans l'ordre gelé qu'un ajout a retenu. Tout autre
@@ -29,13 +27,13 @@ function blocGraphe(sel) {
   const groupes = groupeCartes(picks, mode, tri);
   const plat = GROUPES[mode].plat;
   visuelsGroupes('graphe', groupes, mode);
-  const titre = `Autour de ${noms}`;
+  const titre = t('sgr.autour', {noms});
 
   return `<div class="row" style="margin-bottom:10px">
-      <span class="small muted">${picks.length} piste(s) · ${actifs.length} nœud(s) isolé(s)${noteMultiple(mode)}</span>
+      <span class="small muted">${t('sug.nPistes', {n: picks.length})} · ${t('sug.nNoeuds', {n: actifs.length})}${noteMultiple(mode)}</span>
     </div>
     ${bandeauAttente()}
     ${plat ? '' : `<div class="small muted" style="margin-bottom:8px">${titre}</div>`}
     ${listesSug('graphe', groupes, mode, titre, 'var(--brass-d)')}
-    ${renvoiCatalogue('Ces pistes touchent tous les nœuds isolés ; le score, lui, est celui de la notation commune.')}`;
+    ${renvoiCatalogue(t('sgr.renvoi'))}`;
 }

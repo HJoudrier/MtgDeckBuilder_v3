@@ -19,10 +19,11 @@ const IDB_NUAGE_BASE = 'nuage-base';
 /* Ce que `idbVider()` épargne : la base de la synchronisation, les fiches
    des cartes adverses et les résultats des simulations
    (js/simCartes.js, js/simStockage.js), et les scripts de Forge — toutes
-   les clés en `forge-` (js/forgeDepot.js) : rien de cela n'est le
-   catalogue. */
-const IDB_GARDES = [IDB_NUAGE_BASE, 'sim-cartes', 'sim-resultats', 'table-partie'];
-function idbGardee(cle) { return IDB_GARDES.includes(cle) || String(cle).startsWith('forge-'); }
+   les clés en `forge-` (js/forgeDepot.js), et les visuels gardés des cartes
+   (js/visuelsLocaux.js), et les traductions françaises des cartes
+   (js/cartesFr.js) : rien de cela n'est le catalogue. */
+const IDB_GARDES = [IDB_NUAGE_BASE, 'sim-cartes', 'sim-resultats', 'table-partie', 'traductions-fr'];
+function idbGardee(cle) { return IDB_GARDES.includes(cle) || /^(forge-|visuel)/.test(String(cle)); }
 
 function idb() {
   return new Promise((ok, ko) => {

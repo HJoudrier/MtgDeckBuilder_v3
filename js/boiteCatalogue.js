@@ -22,23 +22,20 @@ function barreCatalogue(id, titre, fait, total) {
 
 function corpsBoiteCatalogue() {
   const s = CAT.suivi;
-  if (!s) return '<div class="small muted">Aucun chargement en cours.</div>';
-  const lecture = s.source === 'réseau' ? 'Téléchargement' : 'Lecture du fichier';
+  if (!s) return `<div class="small muted">${t('boite.aucun')}</div>`;
+  const lecture = s.source === 'réseau' ? t('boite.telechargement') : t('boite.lecture');
   return `<div id="boiteCatalogue">
     ${barreCatalogue('catRecu', lecture, s.recu, s.totalRecu)}
-    ${barreCatalogue('catExtrait', 'Extraction', s.extrait, s.totalExtrait)}
-    <div class="small muted" id="catCartes">${s.cartes
-      ? `${s.cartes.toLocaleString('fr-FR')} carte(s) retenues.`
-      : 'Lecture des cartes…'}</div>
-    <div class="small muted">L'archive est lue au fil de l'eau : elle n'est jamais gardée entière en mémoire.
-      « Masquer » referme cette fenêtre sans rien interrompre — les sections des propositions continuent d'en rendre compte.</div>
+    ${barreCatalogue('catExtrait', t('boite.extraction'), s.extrait, s.totalExtrait)}
+    <div class="small muted" id="catCartes">${s.cartes ? t('boite.retenues', {n: s.cartes}) : t('boite.lectureCartes')}</div>
+    <div class="small muted">${t('boite.aide')}</div>
   </div>`;
 }
 
 function ouvrirBoiteCatalogue() {
-  openDialog("Archive Scryfall", corpsBoiteCatalogue(),
-    `<button type="button" class="btn foot-g" data-act="interrompreCatalogue">Interrompre</button>
-     <button type="button" class="btn pri" data-act="closeDialog">Masquer</button>`);
+  openDialog(t('boite.titre'), corpsBoiteCatalogue(),
+    `<button type="button" class="btn foot-g" data-act="interrompreCatalogue">${t('boite.interrompre')}</button>
+     <button type="button" class="btn pri" data-act="closeDialog">${t('boite.masquer')}</button>`);
 }
 
 /* Rafraîchit les barres sans réécrire la fenêtre, pour ne pas la faire
@@ -47,18 +44,18 @@ function majBoiteCatalogue() {
   const zone = document.getElementById('boiteCatalogue');
   if (!zone || !CAT.suivi) return;
   const s = CAT.suivi;
-  const lecture = s.source === 'réseau' ? 'Téléchargement' : 'Lecture du fichier';
+  const lecture = s.source === 'réseau' ? t('boite.telechargement') : t('boite.lecture');
   const pose = (id, titre, fait, total) => {
     const pct = total > 0 ? Math.min(100, Math.round(fait / total * 100)) : 0;
-    const t = document.getElementById(id + 'Txt');
+    const txt = document.getElementById(id + 'Txt');
     const b = document.getElementById(id + 'Bar');
-    if (t) t.textContent = `${titre}${fait ? ` — ${octets(fait)}${total > 0 ? ` / ${octets(total)} (${pct} %)` : ''}` : '…'}`;
+    if (txt) txt.textContent = `${titre}${fait ? ` — ${octets(fait)}${total > 0 ? ` / ${octets(total)} (${pct} %)` : ''}` : '…'}`;
     if (b) b.style.width = pct + '%';
   };
   pose('catRecu', lecture, s.recu, s.totalRecu);
-  pose('catExtrait', 'Extraction', s.extrait, s.totalExtrait);
+  pose('catExtrait', t('boite.extraction'), s.extrait, s.totalExtrait);
   const c = document.getElementById('catCartes');
-  if (c) c.textContent = s.cartes ? `${s.cartes.toLocaleString('fr-FR')} carte(s) retenues.` : 'Lecture des cartes…';
+  if (c) c.textContent = s.cartes ? t('boite.retenues', {n: s.cartes}) : t('boite.lectureCartes');
 }
 
 /* Ne referme que si c'est bien cette boîte qui est ouverte : l'utilisateur a

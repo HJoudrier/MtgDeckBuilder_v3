@@ -48,7 +48,7 @@ FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
   if (!t.ChooseFromDefined) return yield* g(P, t, env);
   const ids = forgeDefinis(P, t.ChooseFromDefined, env).filter(x => x && x.j == null && dansOrigine(x, t.Origin)).map(x => x.id);
   const n = forgeNombre(P, t.ChangeNum || 1, env);
-  const pris = yield* choisitCartes(P, env.ctrl, ids, n, 'Choisir', 'cartes', t.Mandatory === 'True' ? Math.min(n, ids.length) : 0);
+  const pris = yield* choisitCartes(P, env.ctrl, ids, n, msg('qv.choisir'), 'cartes', t.Mandatory === 'True' ? Math.min(n, ids.length) : 0);
   if (!pris.length) return;
   const avant = env.ctx.choisisDesignes;
   env.ctx.choisisDesignes = pris.map(id => obj(P, id)).filter(Boolean);

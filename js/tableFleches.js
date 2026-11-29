@@ -2,13 +2,15 @@
    js/tableFleches.js — Ce qui vise quoi : des liens d'or, des flèches
 
    Un lien d'or part de chaque objet de la pile, rejoint ce qu'il vise et
-   s'enroule autour : le trait arrive, puis fait le tour de la carte ou du
-   cartouche, et une lueur y circule. Un autre relie la carte qui s'active
+   s'enroule autour : l'arc électrique arrive (js/tableEclairs.js), puis
+   fait le tour de la carte ou du cartouche, et des étincelles y courent. Un autre relie la carte qui s'active
    à la capacité qu'elle a mise sur la pile, et s'enroule autour de la
    carte. Seuls brillent les liens de l'objet qu'on regarde dans le tunnel
    (js/tablePile.js) : les autres pâlissent, et l'écran d'un téléphone ne
    devient pas un écheveau. Au combat restent des flèches : de l'attaquant
-   au joueur qu'il attaque, du bloqueur à l'attaquant.
+   au joueur qu'il attaque, du bloqueur à l'attaquant — fines, et sur un
+   calque à part, sous la ligne de front : quand la pile se remplit, son
+   texte passe devant elles, et ses liens d'or devant tout.
 
    Les traits se gardent d'un tracé à l'autre, rangés par ce qu'ils relient :
    le calque est retracé à chaque repeint, à chaque défilement et pendant
@@ -125,27 +127,32 @@ function cheminLien(a, b, marge, rang, pilule) {
 }
 
 const MARQUES_FLECHES = ['attaque', 'bloque'].map(g =>
-  `<marker id="tf-${g}" class="${g}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>`).join('');
+  `<marker id="tf-${g}" class="${g}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>`).join('');
 
 /* Les traits tracés, par ce qu'ils relient : ils survivent aux repeints. */
 const TRAITS = new Map();
 const cleRefTrait = r => r.j != null ? 'j' + r.j : String(r.id);
 
-function creeTrait(svg, genre) {
+/* Un trait neuf, sur son calque. Les chemins lisses reçoivent le tracé ;
+   les éclairs d'un lien d'or se tordent à part (js/tableEclairs.js). */
+function creeTrait(calques, genre) {
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   const dore = genre === 'cible' || genre === 'active';
   g.setAttribute('class', `${dore ? 'tf-lien' : 'fl'} ${genre}${mouvementsActifs() ? ' neuf' : ''}`);
-  g.innerHTML = dore ? '<path class="lien-fond" pathLength="1"/><path class="lien-trait" pathLength="1"/><path class="lien-flux"/>'
-    : `<path class="tf-fond"/><path class="${genre}" marker-end="url(#tf-${genre})"/><circle class="${genre}" r="3.5"/>`;
-  svg.appendChild(g);
-  return {g, dore, chemins: [...g.querySelectorAll('path')], pied: g.querySelector('circle')};
+  g.innerHTML = dore ? '<path class="lien-halo" filter="url(#tf-voile)"/><path class="lien-fond" pathLength="1"/><g class="lien-eclair" filter="url(#tf-lueur)">'
+      + '<path class="lien-arc" pathLength="1"/><path class="lien-arc2" pathLength="1"/><path class="lien-branches"/></g><path class="lien-flux"/>'
+    : `<path class="tf-fond"/><path class="${genre}" marker-end="url(#tf-${genre})"/><circle class="${genre}" r="2.4"/>`;
+  (dore ? calques.or : calques.combat).appendChild(g);
+  const chemins = [...g.querySelectorAll(dore ? '.lien-halo, .lien-fond, .lien-flux' : 'path')];
+  return {g, dore, chemins, pied: g.querySelector('circle')};
 }
 
 function traceFleches() {
-  const svg = document.querySelector('#table .tf');
+  const t0 = document.getElementById('table');
+  const calques = t0 && {or: t0.querySelector('.tf-or'), combat: t0.querySelector('.tf-combat')};
   const v = TABLE.vue;
-  if (!svg || !v) return;
-  if (!svg.querySelector('defs')) { svg.innerHTML = `<defs>${MARQUES_FLECHES}</defs>`; TRAITS.clear(); }
+  if (!calques || !calques.or || !calques.combat || !v) return;
+  if (!calques.combat.querySelector('defs')) { calques.combat.innerHTML = `<defs>${MARQUES_FLECHES}</defs>`; calques.or.innerHTML = `<defs>${LUEURS_ECLAIR}</defs>`; TRAITS.clear(); }
   const vus = new Set(), autour = new Map();
   liensTable(v).forEach(l => {
     const a = ancreDe(l.de, v), b = ancreDe(l.a, v);
@@ -157,12 +164,14 @@ function traceFleches() {
     const cle = `${l.genre}:${cleRefTrait(l.de)}>${cleB}`;
     vus.add(cle);
     let t = TRAITS.get(cle);
-    if (!t || !t.g.isConnected) { t = creeTrait(svg, l.genre); TRAITS.set(cle, t); }
+    if (!t || !t.g.isConnected) { t = creeTrait(calques, l.genre); TRAITS.set(cle, t); }
     t.chemins.forEach(p => p.setAttribute('d', d));
+    if (t.dore) eclairBase(t, d);
     if (t.pied) { t.pied.setAttribute('cx', f1((a.l + a.r) / 2)); t.pied.setAttribute('cy', f1((a.t + a.b) / 2)); }
     t.g.classList.toggle('faible', !!l.faible);
   });
   for (const [cle, t] of TRAITS) if (!vus.has(cle)) { t.g.remove(); TRAITS.delete(cle); }
+  crepiteEclairs();
 }
 
 /* Un défilement ou un changement de taille : un seul tracé par image. */

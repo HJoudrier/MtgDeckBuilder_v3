@@ -34,19 +34,14 @@ const NUAGE_VERS = {
 
 /* La permission qu'un jeton accordé avant qu'on la coche ne porte pas : on le
    dit en toutes lettres, avec le remède, plutôt qu'un « 401 » sans issue. */
-const NUAGE_VERS_PORTEE = "Dropbox n'a pas donné à cet appareil la permission de lister les versions "
-  + "(files.metadata.read). Dans la console de l'application, onglet « Permissions », cochez-la puis "
-  + "« Submit » ; déconnectez ensuite cet appareil et reconnectez-le — un jeton garde les permissions "
-  + "qu'il avait à sa création.";
-
 function nuageVersMsg(err) {
-  return err.portee ? NUAGE_VERS_PORTEE : (err.message || 'échec');
+  return err.portee ? t('vers.portee') : (err.message || t('vers.echec'));
 }
 
 /* La liste, du plus récent au plus ancien. */
 async function nuageVersionsCharge() {
   NUAGE_VERS.etat = 'marche';
-  NUAGE_VERS.msg = 'Lecture de l\'historique…';
+  NUAGE_VERS.msg = t('vers.lectureHisto');
   NUAGE_VERS.detail = '';
   majFenetreVersions();
   try {
@@ -73,7 +68,7 @@ function nuageResume(paquet) {
     cartes: col.length,
     exemplaires: col.reduce((t, e) => t + (Array.isArray(e) ? (e[1] || 0) : 0), 0),
     decks: decks.filter(d => d && typeof d === 'object').map(d => ({
-      nom: d.nom || 'Sans nom',
+      nom: d.nom || t('vers.sansNom'),
       cartes: (Array.isArray(d.deck) ? d.deck : []).reduce((t, e) => t + (Array.isArray(e) ? (e[1] || 0) : 0), 0)
     })),
     par: (paquet && paquet.par) || '',
@@ -89,14 +84,14 @@ async function nuageVersionVoir(rev) {
   if (!v || NUAGE.enCours) return;
   NUAGE_VERS.apercu = null;
   NUAGE_VERS.etat = 'marche';
-  NUAGE_VERS.msg = 'Lecture de cette version…';
+  NUAGE_VERS.msg = t('vers.lectureVersion');
   NUAGE_VERS.detail = '';
   NUAGE_VERS.note = '';
   NUAGE_VERS.alerte = '';
   majFenetreVersions();
   try {
     const d = await dbxLire('rev:' + rev);
-    if (!d) throw new Error("cette version n'existe plus chez Dropbox");
+    if (!d) throw new Error(t('vers.disparue'));
     NUAGE_VERS.apercu = {rev, date: v.date, paquet: d.paquet, octets: d.octets};
     NUAGE_VERS.etat = 'ok';
     NUAGE_VERS.msg = '';
@@ -126,9 +121,9 @@ async function nuageVersionRestaure(rev) {
   if (!ap || ap.rev !== rev || NUAGE.enCours || !nuageConnecte()) return;
   NUAGE.enCours = true;
   NUAGE.etat = 'marche';
-  NUAGE.msg = 'Restauration d\'une ancienne version…';
+  NUAGE.msg = t('vers.restauration');
   NUAGE_VERS.etat = 'marche';
-  NUAGE_VERS.msg = 'Mise à jour de cet appareil, puis restauration…';
+  NUAGE_VERS.msg = t('vers.majPuis');
   NUAGE_VERS.detail = '';
   NUAGE_VERS.alerte = '';
   majFenetreVersions();
@@ -157,18 +152,18 @@ async function nuageVersionRestaure(rev) {
 
     const quand = nuageVersionDate(ap.date);
     NUAGE.etat = 'ok';
-    NUAGE.msg = `Version du ${quand} restaurée.`;
+    NUAGE.msg = t('vers.restauree', {quand});
     NUAGE.detail = '';
-    NUAGE_VERS.note = `Version du ${quand} restaurée. L'autre appareil la recevra à sa prochaine synchronisation.`;
+    NUAGE_VERS.note = t('vers.restaureeNote', {quand});
     toast(NUAGE.msg);
   } catch(err) {
     NUAGE.etat = 'erreur';
     NUAGE.detail = err.detail || '';
     NUAGE.msg = verse
       ? (err.conflit
-        ? "Version restaurée ici, mais l'autre appareil a écrit entre-temps : « Synchroniser maintenant » fusionnera les deux."
-        : `Version restaurée ici, mais l'envoi a échoué (${nuageVersMsg(err)}) : « Synchroniser maintenant » le reprendra.`)
-      : `Restauration impossible, rien n'a changé : ${nuageVersMsg(err)}`;
+        ? t('vers.ecritEntreTemps')
+        : t('vers.envoiEchoue', {raison: nuageVersMsg(err)}))
+      : t('vers.impossible', {raison: nuageVersMsg(err)});
     NUAGE_VERS.note = '';
     NUAGE_VERS.alerte = NUAGE.msg;
     toast(NUAGE.msg);

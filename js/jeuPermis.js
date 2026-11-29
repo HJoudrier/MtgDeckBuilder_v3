@@ -91,4 +91,3 @@ function permisUtilise(P, j, o) {
   if (x && x.s.t.MayPlayLimit) P.unefois.add(clePermis(x));
 }
 
-const ZONES_DEPUIS = {exil: "l'exil", cimetiere: 'le cimetière', bibliotheque: 'la bibliothèque'};

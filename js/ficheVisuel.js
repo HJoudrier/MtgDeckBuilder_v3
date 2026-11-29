@@ -16,11 +16,11 @@ function ficheTexteHTML(card) {
   return `<div class="visuwrap">
       <div class="carte-texte">
         <div class="ct-h">
-          <span class="ct-nom">${esc(card.name)}</span>
+          <span class="ct-nom"${titreNomAnglais(card.name)}>${esc(nomAffiche(card.name))}</span>
           <span class="costs">${manaHTML(card, true)}</span>
         </div>
-        <div class="ct-type small">${esc(card.type)}${card.cmc ? ` · CMC ${card.cmc}` : ''}</div>
-        <div class="ct-texte">${esc((card.text || '(texte non disponible)').replace(/ \/\/ /g, '\n'))}</div>
+        <div class="ct-type small">${esc(typeAffiche(card.name, card.type))}${card.cmc ? ` · ${t('commun.cmc')} ${card.cmc}` : ''}</div>
+        <div class="ct-texte">${esc((texteAffiche(card.name, card.text) || t('visuel.texteIndispo')).replace(/ \/\/ /g, '\n'))}</div>
         ${pt ? `<div class="ct-pt mono">${pt}</div>` : ''}
       </div>
     </div>`;
@@ -38,7 +38,7 @@ function rafraichirFiche() {
 /* Carte vide et son icône de chargement, le temps que le visuel arrive. */
 function visuelAttenteHTML() {
   return `<div class="visuwrap">
-    <div class="visu-attente" role="status" aria-label="Visuel en cours de chargement">
+    <div class="visu-attente" role="status" aria-label="${t('visuel.chargement')}">
       <span class="spin" aria-hidden="true"></span>
     </div>
   </div>`;
@@ -62,18 +62,18 @@ function blocVersions(card) {
   const enCours = card.editionsEtat === 'chargement';
   const bascule = `<div class="vers-src">
     <button type="button" class="vers-s" data-act="versionsPossedees" data-name="${esc(card.name)}"
-      aria-pressed="${voulue !== 'toutes'}" ${possedees.length ? '' : 'disabled'}>Mes éditions${possedees.length ? ` (${possedees.length})` : ''}</button>
+      aria-pressed="${voulue !== 'toutes'}" ${possedees.length ? '' : 'disabled'}>${t('visuel.mesEditions')}${possedees.length ? ` (${possedees.length})` : ''}</button>
     <button type="button" class="vers-s" data-act="versionsToutes" data-name="${esc(card.name)}"
-      aria-pressed="${voulue === 'toutes'}">${enCours ? 'Toutes…' : `Toutes${card.editionsEtat === 'ok' ? ` (${(card.editions||[]).length})` : ''}`}</button>
+      aria-pressed="${voulue === 'toutes'}">${enCours ? t('visuel.toutes') + '…' : `${t('visuel.toutes')}${card.editionsEtat === 'ok' ? ` (${(card.editions||[]).length})` : ''}`}</button>
   </div>`;
 
   if (!vs.length) {
     return `<div class="vers">${bascule}
       <div class="small muted vers-det">${
-        enCours ? 'Recherche des éditions publiées…'
-        : card.editionsEtat === 'erreur' ? `Éditions indisponibles : ${esc(card.editionsErreur || 'échec')}.`
-        : toutes ? 'Scryfall ne publie aucune édition papier pour cette carte.'
-        : "Aucune édition relevée à l'import : passez par « Toutes » pour choisir une illustration."}</div>
+        enCours ? t('visuel.recherche')
+        : card.editionsEtat === 'erreur' ? esc(t('visuel.indispo', {raison: card.editionsErreur || t('vers.echec')}))
+        : toutes ? t('visuel.aucunePapier')
+        : t('visuel.aucuneImport')}</div>
     </div>`;
   }
 
@@ -86,30 +86,30 @@ function blocVersions(card) {
     u && u.setName ? esc(u.setName) : '',
     u && u.artist ? `ill. ${esc(u.artist)}` : '',
     v.sortie ? esc(String(v.sortie).slice(0, 4)) : '',
-    qte ? `${qte} exemplaire(s)` : (toutes ? 'non possédée' : '')
+    qte ? t('acq.nEx', {n: qte}) : (toutes ? t('visuel.nonPossedee') : '')
   ].filter(Boolean).join(' · ');
 
   return `<div class="vers">
     ${bascule}
     <div class="vers-nav">
       <button type="button" class="vers-b" data-act="versionPrec" data-name="${esc(card.name)}"
-        title="Édition précédente" ${vs.length < 2 ? 'disabled' : ''}>‹</button>
+        title="${t('visuel.precedente')}" ${vs.length < 2 ? 'disabled' : ''}>‹</button>
       <div class="vers-cap">
         <b>${esc(v.set)}${v.num ? ` n°${esc(v.num)}` : ''}</b>
         <span class="muted">${i + 1} / ${vs.length}</span>
       </div>
       <button type="button" class="vers-b" data-act="versionSuiv" data-name="${esc(card.name)}"
-        title="Édition suivante" ${vs.length < 2 ? 'disabled' : ''}>›</button>
+        title="${t('visuel.suivante')}" ${vs.length < 2 ? 'disabled' : ''}>›</button>
     </div>
     <div class="small muted vers-det">${
-      enCours ? 'Recherche des éditions publiées…'
-      : u && u.ko ? 'Scryfall ne connaît pas cette édition : son visuel reste indisponible.'
-      : attente ? 'Visuel en cours de recherche…'
+      enCours ? t('visuel.recherche')
+      : u && u.ko ? t('visuel.editionInconnue')
+      : attente ? t('visuel.enRecherche')
       : details}</div>
     ${retenue
-      ? '<div class="small vers-ok">Illustration affichée en priorité</div>'
+      ? `<div class="small vers-ok">${t('visuel.prioritaire')}</div>`
       : `<button type="button" class="btn sm vers-pick" data-act="choisirVersion"
            data-name="${esc(card.name)}" data-cle="${esc(cle)}" ${(!u || u.ko) ? 'disabled' : ''}>
-           Afficher cette illustration en priorité</button>`}
+           ${t('visuel.afficherPrioritaire')}</button>`}
   </div>`;
 }

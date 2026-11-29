@@ -24,7 +24,7 @@ async function fetchEdhrecCommander(cmdName, force) {
   }
   try {
     const r = await fetch('https://json.edhrec.com/pages/commanders/' + slug + '.json');
-    if (!r.ok) throw new Error(r.status === 404 ? 'absent d\'EDHREC' : 'HTTP ' + r.status);
+    if (!r.ok) throw new Error(r.status === 404 ? t('cmdEdh.absentEdhrec') : 'HTTP ' + r.status);
     const j = await r.json();
     const dict = ((j.container || {}).json_dict) || {};
     const map = new Map();
@@ -44,7 +44,7 @@ async function fetchEdhrecCommander(cmdName, force) {
       const f = '~' + loose(frontFace(cv.name));
       if (!map.has(f) || map.get(f).decks < nd) map.set(f, rec);
     }));
-    if (!map.size) throw new Error('aucune donnée exploitable');
+    if (!map.size) throw new Error(t('edh.aucuneDonnee'));
     const data = {
       slug,
       status: 'ok',
@@ -60,7 +60,7 @@ async function fetchEdhrecCommander(cmdName, force) {
     const errData = {
       slug,
       status: 'error',
-      error: err.message || 'requête refusée',
+      error: err.message || t('edh.refusee'),
       commandant: cmdName,
       total: 0,
       map: new Map(),
@@ -185,7 +185,7 @@ async function loadEdhrec(force) {
   const cmd = S.commander ? find(S.commander) : null;
   const secCmds = commandantsSecondaires();
   if (!cmd && !secCmds.length) {
-    toast("Désignez un commandant dans l'onglet Deck ou ajoutez des créatures légendaires au deck.");
+    toast(t('edh.designez'));
     return;
   }
   const cmdSig = signatureCommandants();
@@ -217,7 +217,7 @@ async function loadEdhrec(force) {
       if (pRes.status === 'fulfilled' && pRes.value && pRes.value.status === 'ok') {
         primaryData = pRes.value;
       } else {
-        primaryErr = (pRes.status === 'fulfilled' && pRes.value && pRes.value.error) || (pRes.reason && pRes.reason.message) || 'erreur de chargement';
+        primaryErr = (pRes.status === 'fulfilled' && pRes.value && pRes.value.error) || (pRes.reason && pRes.reason.message) || t('edh.erreurChargement');
       }
     }
 
@@ -235,7 +235,7 @@ async function loadEdhrec(force) {
     S.edhrec.secStatus = secDataList.length ? 'ok' : (secCmds.length ? 'error' : 'idle');
   } catch(err) {
     S.edhrec.status = 'error';
-    S.edhrec.error = err.message || 'requête refusée';
+    S.edhrec.error = err.message || t('edh.refusee');
   }
   renderSuggestions();
 }

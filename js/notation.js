@@ -125,14 +125,14 @@ function noteCarte(p, X) {
   const nbPrecis = tri.precis.length, nbLarges = tri.larges.length;
   if (nbPrecis) {
     const detail = tri.precis.slice(0, 3).map(x => {
-      const cs = [...new Set(x.precis.map(l => NODE[l.concept].label.toLowerCase()))].slice(0, 2).join(', ');
-      return `${x.p.name} (${cs})`;
-    }).join(', ');
+      const cs = [...new Set(x.precis.map(l => l.concept))].slice(0, 2);
+      return {nom: x.p.name, noeuds: cs};
+    });
     const liens = tri.precis.reduce((a, x) => a + x.precis.length, 0);
-    reasons.push(`se branche à ${nbPrecis} carte(s) du deck (${liens} lien(s)) : ${detail}`);
+    reasons.push(msg('note.branche', {n: nbPrecis, liens, detail: msg('note.detail', {liste: detail})}));
   }
   if (tri.familles.length) {
-    reasons.push(`déclencheur large : ${libelleFamillesLarges(tri.familles)} — ${tri.familles[0].n} carte(s) du deck l'alimentent, ce qui vaut une prime, non autant d'interactions`);
+    reasons.push(msg('note.large', {familles: libelleFamillesLarges(tri.familles), n: tri.familles[0].n}));
   }
 
   const graph = [];
@@ -141,7 +141,7 @@ function noteCarte(p, X) {
   if (loopEdge) {
     graph.push('boucle');
     score += 12;
-    reasons.unshift(`ferme une boucle avec le deck : ${NODE[loopEdge.from].label} → ${NODE[loopEdge.to].label} → … → ${NODE[loopEdge.from].label}`);
+    reasons.unshift(msg('note.boucle', {de: msg('noeuds.' + loopEdge.from), vers: msg('noeuds.' + loopEdge.to)}));
   }
 
   /* Un pont fait de deux liens de lancement n'en est pas un : seuls les liens
@@ -151,7 +151,7 @@ function noteCarte(p, X) {
   if (hasAb && hasBa) {
     graph.push('pont');
     score += 5;
-    reasons.unshift('relie deux effets déjà présents : elle reçoit un déclencheur du deck et en fournit un autre');
+    reasons.unshift(msg('note.pont'));
   }
 
   const erAll = edhrecAllFor(c);
@@ -172,7 +172,7 @@ function noteCarte(p, X) {
       const cmdTag = isPrim ? `EDHREC (★ ${S.commander || erItem.commandant})` : `EDHREC (${erItem.commandant})`;
       const synSign = erItem.synergy >= 0 ? '+' : '−';
       const synVal = Math.abs(Math.round(erItem.synergy * 100));
-      reasons.push(`${cmdTag} : ${Math.round(erItem.inclusion*100)} % apparition / ${synSign}${synVal} % synergie`);
+      reasons.push(msg('note.edhrec', {tag: cmdTag, incl: Math.round(erItem.inclusion*100), syn: synSign + synVal}));
     });
   }
 
@@ -180,7 +180,7 @@ function noteCarte(p, X) {
   if (actifs.length && carteTouche(c, actifs)) {
     graph.push('noeud');
     score += 4 * actifs.length;
-    reasons.unshift(`touche ${actifs.length>1?'tous les nœuds sélectionnés':'le nœud sélectionné'} : ${actifs.map(n=>NODE[n].label).join(', ')}`);
+    reasons.unshift(msg(actifs.length > 1 ? 'note.toucheTous' : 'note.toucheUn', {noeuds: msg('note.noeuds', {ids: actifs})}));
   }
 
   let needBonus = 0;
@@ -189,7 +189,7 @@ function noteCarte(p, X) {
       const miss = X.tgt[cat] - (X.cnt[cat] || 0);
       if (miss > 0) {
         needBonus += Math.min(6, miss * 1.1);
-        reasons.push(`comble un manque : ${CATLABEL[cat]} (${X.cnt[cat]||0}/${X.tgt[cat]})`);
+        reasons.push(msg('note.manque', {role: msg('roles.' + cat), n: `${X.cnt[cat]||0}/${X.tgt[cat]}`}));
       }
     }
   });
@@ -200,14 +200,14 @@ function noteCarte(p, X) {
     const have = (X.cmcCount[k] || 0) / X.nonlandTotal, want = X.ideal[k];
     const gap = want - have;
     score += gap * 14;
-    if (gap > 0.05) reasons.push(`renforce la courbe à ${c.cmc} mana`);
-    if (gap < -0.06) reasons.push(`attention : la courbe est déjà chargée à ${c.cmc}`);
+    if (gap > 0.05) reasons.push(msg('note.courbePlus', {n: c.cmc}));
+    if (gap < -0.06) reasons.push(msg('note.courbeChargee', {n: c.cmc}));
   }
 
   score += Math.min(3, c.an.edges.length * 0.35);
   if (p.source === 'achat') {
     score -= 2.5;
-    reasons.push(`hors collection — ${eur(p.offer.price)} (${p.offer.condition || p.offer.quality || ''}, ${p.offer.lang || ''}, ${p.offer.seller || ''})`);
+    reasons.push(msg('note.horsCollection', {prix: eur(p.offer.price), detail: `${p.offer.condition || p.offer.quality || ''}, ${p.offer.lang || ''}, ${p.offer.seller || ''}`}));
   }
   if (deckSize() === 0) score += (c.cats.has('ramp') || c.cats.has('pioche')) ? 4 : 0;
   return {card:c, score, reasons, partners, nbPrecis, nbLarges, larges:tri.familles,

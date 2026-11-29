@@ -38,7 +38,7 @@ FORGE_API.ChooseType.gen = (g => function* (P, t, env) {
   const n = {};
   P.cartes.forEach(k => { if (k.prop === j) [...(k.def.sousTypes || []), ...(k.def.types || [])].forEach(x => { n[x] = (n[x] || 0) + 1; }); });
   const meilleur = options.map((x, i) => i).sort((a, b) => (n[options[b]] || 0) - (n[options[a]] || 0))[0];
-  const i = yield* choisitUn(P, j, options.map(majuscule), 'Choisir un type', meilleur, env.ctx.source);
+  const i = yield* choisitUn(P, j, options.map(majuscule), msg('q.choisirType'), meilleur, env.ctx.source);
   choixDe(P, env.src).type = options[i];
 })(FORGE_API.ChooseType.gen);
 FORGE_API.ChooseType.prepare = (p => function (t, op) { return t.ValidTypes ? /^(Creature|Card)$/.test(t.Type) : (!p || p.call(this, t, op)); })(FORGE_API.ChooseType.prepare);
@@ -52,17 +52,17 @@ FORGE_API.Discard.gen = (g => function* (P, t, env) {
   if (!defausseSpecifique(t)) return yield* g(P, t, env);
   const n = forgeNombre(P, t.NumCards || 1, env);
   for (const j of joueursForge(P, t, env)) {
-    if (t.Optional === 'True' && (yield question(P, j, 'oui', ['non', 'oui'], {texte: 'Défausser ?', source: env.ctx.source})) !== 1) continue;
+    if (t.Optional === 'True' && (yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.defausser'), source: env.ctx.source})) !== 1) continue;
     const main = P.joueurs[j].main.slice();
     let ids = null;
     /* « Unless you discard an artifact card » : une carte du type remplace les autres. */
     if (t.UnlessType && t.Mode !== 'Hand') {
       const types = main.filter(id => forgeValideObjet(P, obj(P, id), t.UnlessType, env.src, j, env));
-      if (types.length && (yield question(P, j, 'oui', ['non', 'oui'], {texte: 'Défausser une carte (' + t.UnlessType + ') à la place ?', source: env.ctx.source, defaut: 1})) === 1) {
-        ids = yield* choisitCartes(P, j, types, 1, 'Défausser', 'defausse');
+      if (types.length && (yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.defausserPlutot', {type: t.UnlessType}), source: env.ctx.source, defaut: 1})) === 1) {
+        ids = yield* choisitCartes(P, j, types, 1, msg('qv.defausser'), 'defausse');
       }
     }
-    if (!ids) ids = t.Mode === 'Hand' ? main : t.Mode === 'Random' ? melangeHasard(P.rng, main.slice()).slice(0, n) : yield* choisitCartes(P, j, main, n, 'Défausser', 'defausse');
+    if (!ids) ids = t.Mode === 'Hand' ? main : t.Mode === 'Random' ? melangeHasard(P.rng, main.slice()).slice(0, n) : yield* choisitCartes(P, j, main, n, msg('qv.defausser'), 'defausse');
     ids.forEach(id => { const nid = defausseCarte(P, id, j); if (t.RememberDiscarded === 'True') retiensForge(env.ctx, nid); });
     if (t.RememberDiscardingPlayers === 'True' && ids.length) retiensForge(env.ctx, {j});
   }
@@ -93,7 +93,7 @@ FORGE_API.RepeatEach.gen = (g => function* (P, t, env) {
     let reste = items.map(x => x.id);
     const rangees = [];
     while (reste.length > 1) {
-      const [pris] = yield* choisitCartes(P, qui, reste, 1, 'Choisir la suivante', 'cartes', 1);
+      const [pris] = yield* choisitCartes(P, qui, reste, 1, msg('qv.suivante'), 'cartes', 1);
       rangees.push(pris != null ? pris : reste[0]);
       reste = reste.filter(id => id !== rangees[rangees.length - 1]);
     }
@@ -132,14 +132,14 @@ FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
       const force = id => car(P, obj(P, id)).force, tri = ids.slice().sort((a, b) => force(b) - force(a));
       let somme = 0; const gloutons = [];
       tri.forEach(id => { if (somme + force(id) <= limite) { somme += force(id); gloutons.push(id); } });
-      const r = ids.length ? yield question(P, j, 'cartes', ids, {min: 0, max: ids.length, multi: true, texte: `Choisir des créatures, de force totale ${limite} au plus`,
+      const r = ids.length ? yield question(P, j, 'cartes', ids, {min: 0, max: ids.length, multi: true, texte: msg('q.forceTotale', {n: limite}),
         defaut: gloutons.map(id => ids.indexOf(id)), source: env.ctx.source}) : [];
       pris = (Array.isArray(r) ? r : [r]).map(i => ids[i]).filter(x => x != null);
       let total = 0;
       pris = pris.filter(id => (total += force(id)) <= limite);
     } else {
       const n = forgeNombre(P, t.Amount || 1, env), libre = t.Optional === 'True' || t.Mandatory !== 'True' && /Optional/.test(t.Optional || '');
-      pris = yield* choisitCartes(P, j, ids, n, t.ChoiceTitle || 'Choisir', 'cartes', libre ? 0 : n);
+      pris = yield* choisitCartes(P, j, ids, n, t.ChoiceTitle || msg('qv.choisir'), 'cartes', libre ? 0 : n);
     }
     tous.push(...pris);
   }

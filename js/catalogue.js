@@ -71,11 +71,11 @@ async function majPrix(force) {
   }
   S.prixMaj = Date.now();
   renderAll();
-  if (maj) toast(`${maj} prix mis à jour depuis Cardmarket.`);
+  if (maj) toast(t('cat.prixMaj', {n: maj}));
 }
 
 async function telechargerCatalogue() {
-  if (typeof fetch !== 'function') { toast('Téléchargement impossible dans ce contexte.'); return false; }
+  if (typeof fetch !== 'function') { toast(t('cat.impossible')); return false; }
   /* Un chargement est déjà en cours : on montre sa boîte plutôt que d'en
      lancer un second, qui se disputerait `CAT.cartes` avec le premier. */
   if (CAT.suivi) {
@@ -86,7 +86,7 @@ async function telechargerCatalogue() {
   try {
     const info = await verifierMajCatalogue();
     const adresse = (info && (info.jsonl_download_uri || info.download_uri)) || CAT.uri;
-    if (!adresse) throw new Error("adresse de téléchargement inconnue");
+    if (!adresse) throw new Error(t('cat.adresseInconnue'));
     CAT.ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
     const suivi = nouveauSuivi('réseau', CAT.taille, CAT.tailleBrute);
     CAT.suivi = suivi;
@@ -112,19 +112,18 @@ async function telechargerCatalogue() {
       if (typeof fermerBoiteCatalogue === 'function') fermerBoiteCatalogue();
       renderSuggestions();
       rafraichirFenetreSauvegarde();
-      toast('Chargement de l\'archive interrompu.');
+      toast(t('cat.interrompu'));
       return false;
     }
     if (typeof fermerBoiteCatalogue === 'function') fermerBoiteCatalogue();
     const bloque = (err instanceof TypeError) || /Failed to fetch|NetworkError|Load failed/i.test(err.message || '');
     CAT.etat = bloque ? 'hors-ligne' : 'erreur';
     CAT.detail = bloque
-      ? `le serveur de fichiers de Scryfall (data.scryfall.io) refuse la requête depuis une page tierce. Utilisez le bouton de téléchargement, puis chargez l'archive obtenue — sans la décompresser.`
-      : `échec du téléchargement : ${err.message||'erreur inconnue'}`;
+      ? t('cat.bloque')
+      : t('cat.echecTelechargement', {erreur: err.message||t('cat.erreurInconnue')});
     renderSuggestions();
     rafraichirFenetreSauvegarde();
-    toast(bloque ? "Téléchargement direct refusé par Scryfall : passez par le lien puis le chargement de fichier."
-                 : `Échec : ${err.message||'erreur inconnue'}.`);
+    toast(bloque ? t('cat.directRefuse') : t('cat.echec', {erreur: err.message||t('cat.erreurInconnue')}));
     return false;
   } finally {
     CAT.ctrl = null;
@@ -154,11 +153,11 @@ async function chargerCatalogueComplet(force) {
         CAT.partiel = !!memo.partiel;
         CAT.impressions = memo.impressions || 0;
         appliqueCatalogueAuxCartes();
-        if (memo.v < 2) CAT.detail = 'archive d\'une version antérieure : rechargez le fichier Scryfall pour obtenir les visuels des cartes.';
-        else if (memo.v < 3) CAT.detail = 'archive d\'une version antérieure : rechargez le fichier Scryfall pour filtrer par set sans réseau.';
-        else if (memo.v < 4) CAT.detail = 'archive d\'une version antérieure : rechargez le fichier Scryfall pour distinguer les cartes numériques.';
+        if (memo.v < 2) CAT.detail = t('cat.ancienneVisuels');
+        else if (memo.v < 3) CAT.detail = t('cat.ancienneSets');
+        else if (memo.v < 4) CAT.detail = t('cat.ancienneNumeriques');
         invaliderCandidats();
-        recalculerAvecProgression(`L'archive Scryfall a été relue depuis ce navigateur (${CAT.cartes.length.toLocaleString('fr-FR')} cartes) : les candidates sont bâties, puis notées.`);
+        recalculerAvecProgression(t('cat.relue', {n: CAT.cartes.length}));
         return;
       }
     }
@@ -193,29 +192,27 @@ async function demarrerCatalogue() {
 
 /* Fenêtre signalant que les données des cartes ont pu changer. */
 function proposerMajCatalogue() {
-  const publiee = CAT.majDispo ? new Date(CAT.majDispo).toLocaleDateString('fr-FR') : '';
-  const locale = CAT.maj ? new Date(CAT.maj).toLocaleDateString('fr-FR') : '';
-  const poids = CAT.taille ? ` (${(CAT.taille/1048576).toFixed(0)} Mo)` : '';
-  openDialog('Cartes existantes : une version plus récente',
-    `<p class="small">${locale
-        ? `Les données de cartes archivées sur cet appareil datent du ${esc(locale)}, et Scryfall en publie du ${esc(publiee)}.`
-        : `Scryfall publie des données de cartes du ${esc(publiee)} ; celles de cet appareil ne portent pas de date.`}
-       Des cartes ont pu paraître, changer de texte ou de prix depuis.</p>
-     <p class="small muted">La mise à jour retélécharge l'archive${poids} et n'en garde que les données utiles, sans fichier intermédiaire. Votre collection, votre deck et vos réglages ne sont pas touchés.</p>`,
-    `<button type="button" class="btn" data-act="majPlusTard">Plus tard</button>
-     <button type="button" class="btn pri" data-act="majMaintenant">Mettre à jour</button>`);
+  const publiee = CAT.majDispo ? new Date(CAT.majDispo).toLocaleDateString(localeAffichage()) : '';
+  const locale = CAT.maj ? new Date(CAT.maj).toLocaleDateString(localeAffichage()) : '';
+  const poids = CAT.taille ? ` (${t('commun.mo', {n: Math.round(CAT.taille/1048576)})})` : '';
+  openDialog(t('cat.majTitre'),
+    `<p class="small">${esc(locale ? t('cat.majDates', {locale, publiee}) : t('cat.majSansDate', {publiee}))}
+       ${t('cat.majChange')}</p>
+     <p class="small muted">${t('cat.majAide', {poids})}</p>`,
+    `<button type="button" class="btn" data-act="majPlusTard">${t('cat.plusTard')}</button>
+     <button type="button" class="btn pri" data-act="majMaintenant">${t('cat.mettreAJour')}</button>`);
 }
 
 /* Bouton « Mettre à jour » de la fenêtre de sauvegarde, et de la fenêtre
    ci-dessus : on teste la version publiée, et l'archive n'est retéléchargée
    que si elle manque ou si elle a vieilli. Les prix suivent dans la foulée. */
 async function majCatalogue() {
-  if (typeof fetch !== 'function') { toast('Mise à jour impossible dans ce contexte.'); return; }
-  if (CAT.etat === 'chargement') { toast('Un chargement du catalogue est déjà en cours.'); return; }
-  toast('Vérification des données publiées par Scryfall…');
+  if (typeof fetch !== 'function') { toast(t('cat.majImpossible')); return; }
+  if (CAT.etat === 'chargement') { toast(t('cat.dejaEnCours')); return; }
+  toast(t('cat.verification'));
   const info = await verifierMajCatalogue();
   if (!info && catalogueAbsent()) {
-    toast("Scryfall n'a pas répondu : mise à jour impossible pour l'instant.");
+    toast(t('cat.pasRepondu'));
     rafraichirFenetreSauvegarde();
     return;
   }
@@ -224,7 +221,7 @@ async function majCatalogue() {
     return;
   }
   S.majIgnoree = null;
-  toast('Données de cartes déjà à jour ; rafraîchissement des prix…');
+  toast(t('cat.dejaAJour'));
   await majPrix(true);
   renderAll();
   rafraichirFenetreSauvegarde();

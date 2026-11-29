@@ -1131,6 +1131,99 @@ sequenceDiagram
     LECT->>UI: MAJ_CARTES++, invaliderCandidats(), recalculerAvecProgression(…, {fond})
 ```
 
+### 3.29 Les visuels gardés sur l'appareil
+
+Quelques secondes après le démarrage, et après chaque sauvegarde, une tournée range chaque face des
+decks — les siens et les externes — dans IndexedDB. Une partie fait la même chose pour tous ses
+sièges dès son début, et l'hôte en passe la liste à ses invités.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant APP as app.js / stockage.js
+    participant TH as tableHote.js
+    participant VL as visuelsLocaux.js
+    participant VI as visuels.js
+    participant SF as Scryfall
+    participant IDB as IndexedDB
+    participant INV as tableInvite.js
+
+    alt la tournée des decks
+        APP->>VL: planifieVisuelsDecks() — démarrage, ou scheduleSave()
+        VL->>VL: nomsDesDecks(), jetonsDeFiche() de chaque fiche
+    else le début d'une partie
+        TH->>VL: prechargeVisuelsTable(sièges) — TABLE.visuels
+        TH-->>INV: message debut, avec TABLE.visuels
+        INV->>VL: prechargeVisuels(noms, jetons, partie)
+    end
+    VL->>IDB: chargeVisuels() — visuels-index, une seule fois
+    VL->>VI: resousVisuels(noms) — facesLocales(), puis /cards/collection par 75
+    VI->>VI: noteScryfall() — chaque face sous son nom, avec ses sœurs (fam)
+    VL->>VI: resousJetons(jetons) — /cards/search, un par un
+    VL->>IDB: relisVisuels() — les images déjà gardées, en adresses blob:
+    VL->>SF: telechargeVisuels() — cards.scryfall.io, quatre à la fois, grand et illustration
+    VL->>IDB: visuel:<face>:n|a, puis sauveVisuels()
+    VL->>VL: renduTable() — la table se repeint avec les images
+    opt la tournée des decks
+        VL->>IDB: oublieVisuels() — hors des decks et pas vu depuis trente jours
+    end
+```
+
+### 3.30 Changer de langue
+
+Le choix est un réglage qui agit au clic, comme le mode sombre : une langue se juge à l'œil.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant APP as app.js
+    participant LG as langue.js
+    participant UI as rendu.js
+    participant TB as tableRendu.js
+    participant FR as cartesFr.js
+
+    U->>APP: change — data-act="langue"
+    APP->>LG: changeLangue(l)
+    LG->>LG: S.langue = l, scheduleSave()
+    LG->>LG: appliqueLangueStatique() — data-t, <html lang>, titre
+    LG->>UI: renderAll()
+    LG->>LG: la fenêtre des Paramètres, si elle est ouverte, se rouvre
+    LG->>TB: REPEINT.charpente = '', renduTable() — table ouverte
+    Note over TB: la vue et la question portent des messages codés,<br/>lus par lisMessages() dans la nouvelle langue
+    opt passage au français
+        LG->>FR: traduitCartes(nomsDesDecks())
+    end
+```
+
+### 3.31 Traduire une carte
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant VL as visuelsLocaux.js
+    participant FR as cartesFr.js
+    participant IDB as IndexedDB
+    participant SF as Scryfall
+    participant UI as atelier / table
+
+    VL->>FR: prechargeVisuels(noms) — tournée des decks, ou début de partie
+    FR->>FR: traduitCartes(noms) — en français seulement, une tournée à la fois
+    FR->>IDB: chargeTraductions() — traductions-fr, une seule fois
+    loop chaque nom ni traduit ni noté absent
+        FR->>SF: /cards/search?q=!"nom" lang:fr
+        alt une impression française
+            SF-->>FR: printed_name, printed_type_line, printed_text, face par face
+            FR->>FR: noteTraduction()
+        else 404
+            FR->>FR: noté absent, jamais redemandé
+        end
+    end
+    FR->>IDB: sauveTraductions() — au plus toutes les deux secondes
+    FR->>UI: renderAll(), renduTable(), rafraichirFiche()
+    Note over UI: nomAffiche(), typeAffiche(), texteAffiche(),<br/>surcoucheFr() sur la loupe, la fiche et l'aperçu
+```
+
 ## 4. Ce qui périme quoi
 
 Un même clic coûte parfois rien, parfois la notation de vingt mille cartes. Trois mémos l'expliquent,

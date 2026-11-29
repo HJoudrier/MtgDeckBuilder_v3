@@ -24,7 +24,7 @@ function* prepareDeclencheur(P, t) {
   const src = obj(P, t.src) || t.lki || null;
   const effets = yield* prepareEffets(P, t.ctrl, src, t.cap.effet, src ? src.def.couleurs : [], {declencheur: true, evt: t.evt});
   /* Sans cible légale, la capacité est retirée de la pile : on le dit, sinon on croit qu'elle ne s'est pas déclenchée. */
-  if (!effets) { jn(P, `${src ? src.def.nom : 'Une capacité'} : aucune cible légale, la capacité déclenchée est retirée`); return null; }
+  if (!effets) { jn(P, 'jn.sansCibleLegale', {carte: src ? src.def.nom : msg('jn.uneCapacite')}); return null; }
   return {id: P.prochainId++, capacite: true, source: t.src, lki: t.lki, ctrl: t.ctrl, effets, x: 0, evt: t.evt,
     nom: src ? src.def.nom : '?', memo: t.memo, memoJ: t.memoJ, nombre: t.nombre, spawner: t.spawner || null, declencheur: t.cap};
 }
@@ -72,13 +72,13 @@ function* resoudre(P, item) {
     });
   }
   if (avait && !reste) {
-    jn(P, `${item.sort ? item.def.nom : item.nom} n'a plus de cible`);
+    jn(P, 'jn.plusDeCible', {carte: item.sort ? item.def.nom : item.nom});
     if (item.sort && obj(P, item.id)) deplace(P, item.id, 'cimetiere');
     return;
   }
   if (item.sort && item.def.types.some(t => TYPES_PERMANENTS.includes(t))) {
     const aura = item.effets[0] && item.effets[0].aura ? item.effets[0].cibles[0][0] : null;
-    jn(P, `${item.def.nom} arrive`);
+    jn(P, 'jn.arrive', {carte: item.def.nom});
     const k = obj(P, item.id) && P.cartes[obj(P, item.id).cid], lance = obj(P, item.id) && obj(P, item.id).lance, motsPortes = obj(P, item.id) && obj(P, item.id).motsPortes, marqPortes = obj(P, item.id) && obj(P, item.id).marqPortes, motsPerm = obj(P, item.id) && obj(P, item.id).motsPermanents, motsPar = obj(P, item.id) && obj(P, item.id).motsJusquauProchain;
     const n = yield* metEnJeu(P, item.id, item.ctrl, {attache: aura, kicked: item.kicked, evoque: item.evoque, suspendu: item.suspendu, escaped: item.variante === 'escape', variante: item.variante,
       face: k && item.def !== k.def ? item.def : null, faceCachee: item.variante === 'morph'});

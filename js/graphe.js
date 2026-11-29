@@ -34,7 +34,7 @@ function svgGraph(g) {
 
   let arcs = '';
   const groupsSeen = {};
-  NODES.forEach((n, i) => { (groupsSeen[n[2]] = groupsSeen[n[2]] || []).push(i); });
+  NODES.forEach((n, i) => { (groupsSeen[n[1]] = groupsSeen[n[1]] || []).push(i); });
   Object.entries(groupsSeen).forEach(([gname, idxs]) => {
     const a0 = -Math.PI/2 + (idxs[0] - 0.42)/N * 2 * Math.PI;
     const a1 = -Math.PI/2 + (idxs[idxs.length-1] + 0.42)/N * 2 * Math.PI;
@@ -60,7 +60,7 @@ function svgGraph(g) {
     const names = [...e.cards.keys()];
     paths += `<path d="M${p.x.toFixed(1)},${p.y.toFixed(1)} Q${cxp.toFixed(1)},${cyp.toFixed(1)} ${q.x.toFixed(1)},${q.y.toFixed(1)}"
       fill="none" stroke="${col}" stroke-width="${w.toFixed(2)}" opacity="${S.focusNodes.size ? 0.7 : 0.42}" marker-end="url(#ah)">
-      <title>${esc(NODE[e.from].label)} → ${esc(NODE[e.to].label)} — ${e.cards.size} carte(s) : ${esc(names.slice(0,6).join(', '))}</title></path>`;
+      <title>${esc(NODE[e.from].label)} → ${esc(NODE[e.to].label)} — ${esc(t('graphe.arcTitre', {n: e.cards.size, liste: names.slice(0,6).join(', ')}))}</title></path>`;
   });
 
   if (S.showImplicit) {
@@ -69,7 +69,7 @@ function svgGraph(g) {
       if (!p || !q) return;
       const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
       paths += `<path d="M${p.x.toFixed(1)},${p.y.toFixed(1)} Q${(cx+(mx-cx)*0.28).toFixed(1)},${(cy+(my-cy)*0.28).toFixed(1)} ${q.x.toFixed(1)},${q.y.toFixed(1)}"
-        fill="none" stroke-width="1" stroke-dasharray="4 6" opacity=".5" style="stroke:var(--line2)"><title>Règle du jeu : ${esc(NODE[a].label)} permet ${esc(NODE[b].label)}</title></path>`;
+        fill="none" stroke-width="1" stroke-dasharray="4 6" opacity=".5" style="stroke:var(--line2)"><title>${esc(t('graphe.regle', {a: NODE[a].label, b: NODE[b].label}))}</title></path>`;
     });
   }
 
@@ -77,20 +77,20 @@ function svgGraph(g) {
     const id = n[0], p = pos[id], d = g.deg[id] || 0;
     const on = S.focusNodes.has(id);
     const r = 6 + Math.min(16, Math.sqrt(d) * 2.6);
-    const col = GROUPS[n[2]].color;
+    const col = GROUPS[n[1]].color;
     dots += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="${d?0.9:0.25}"
       stroke-width="${on ? 3 : 1.5}" data-node="${id}" style="cursor:pointer;stroke:${on ? 'var(--txt-vif)' : 'var(--graph2)'}">
-      <title>${esc(n[1])} — ${d} connexion(s)</title></circle>`;
+      <title>${esc(NODE[id].label)} — ${esc(t('graphe.connexions', {n: d}))}</title></circle>`;
     if (!d && !on) return;
     const deg2 = p.a * 180 / Math.PI, flip = Math.cos(p.a) < 0;
     const lx = cx + (R + 22) * Math.cos(p.a), ly = cy + (R + 22) * Math.sin(p.a);
     labels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="14" font-family="ui-sans-serif,system-ui"
       text-anchor="${flip ? 'end' : 'start'}" dominant-baseline="middle"
       transform="rotate(${flip ? deg2+180 : deg2},${lx.toFixed(1)},${ly.toFixed(1)})" data-node="${id}"
-      style="cursor:pointer;fill:${d ? 'var(--txt)' : 'var(--dim2)'}">${esc(n[1])}</text>`;
+      style="cursor:pointer;fill:${d ? 'var(--txt)' : 'var(--dim2)'}">${esc(NODE[id].label)}</text>`;
   });
 
-  return `<svg viewBox="0 0 1000 1000" role="img" aria-label="Graphe circulaire des capacités">
+  return `<svg viewBox="0 0 1000 1000" role="img" aria-label="${t('graphe.aria')}">
     <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
       <path d="M0,1 L9,5 L0,9 z" opacity=".85" style="fill:var(--dim)"/></marker></defs>
     ${arcs}${paths}${dots}${labels}</svg>`;
@@ -111,14 +111,14 @@ function renderD() {
         ? arr.map(e => `<div class="arc"><b>${esc(NODE[dir==='in'?e.from:e.to].label)}</b> — ${
             [...e.cards.entries()].slice(0, 8).map(([nom, d]) => refCarte(nom) + (d ? ` <span class="muted">(${esc(d)})</span>` : '')).join(', ')
           }</div>`).join('')
-        : '<div class="arc muted">aucun</div>';
+        : `<div class="arc muted">${t('graphe.aucun')}</div>`;
 
       return `<div class="bloc" style="margin-bottom:8px">
         <h3 style="font-size:15px">${esc(NODE[n].label)}
-          <button class="btn sm" data-act="unfocusNode" data-node2="${n}" style="margin-left:6px">retirer</button></h3>
+          <button class="btn sm" data-act="unfocusNode" data-node2="${n}" style="margin-left:6px">${t('graphe.retirer')}</button></h3>
         <div class="row" style="align-items:flex-start;gap:16px">
-          <div style="flex:1;min-width:220px"><div class="lab" style="margin-bottom:4px">Ce qui déclenche cet effet</div>${fmtList(inb, 'in')}</div>
-          <div style="flex:1;min-width:220px"><div class="lab" style="margin-bottom:4px">Ce que cet effet déclenche</div>${fmtList(outb, 'out')}</div>
+          <div style="flex:1;min-width:220px"><div class="lab" style="margin-bottom:4px">${t('graphe.declenche')}</div>${fmtList(inb, 'in')}</div>
+          <div style="flex:1;min-width:220px"><div class="lab" style="margin-bottom:4px">${t('graphe.declencheePar')}</div>${fmtList(outb, 'out')}</div>
         </div>
       </div>`;
     };
@@ -126,30 +126,30 @@ function renderD() {
     return `<div class="detail">
       <div class="small muted" style="margin-bottom:8px">${
         actifs.length === 1
-          ? 'Un nœud sélectionné : cliquez-en un autre pour restreindre davantage, ou celui-ci pour le retirer.'
-          : `${actifs.length} nœuds sélectionnés : seules les ${cards.length} carte(s) qui les touchent tous sont retenues.`
+          ? t('graphe.unNoeud')
+          : t('graphe.noeuds', {n: actifs.length, cartes: cards.length})
       }</div>
       ${actifs.map(bloc).join('')}</div>`;
   })();
 
   const emptyMsg = {
-    collection: 'Aucune carte ne passe les filtres en cours.',
-    all: 'Votre collection est vide : ajoutez ou importez des cartes depuis <button type="button" class="btn sm" data-onglet="collection">l\'onglet Collection</button>.',
-    deck: 'Le deck est vide.',
-    suggestions: 'Aucune suggestion pour le moment.'
-  }[S.graphSource] || 'Aucune carte.';
+    collection: t('graphe.vide.collection'),
+    all: t('graphe.vide.all', {bouton: `<button type="button" class="btn sm" data-onglet="collection">${t('graphe.ongletCollection')}</button>`}),
+    deck: t('graphe.vide.deck'),
+    suggestions: t('graphe.vide.suggestions')
+  }[S.graphSource] || t('graphe.vide.aucune');
 
   const bodyEl = document.getElementById('bodyD');
   if (bodyEl) {
     bodyEl.innerHTML = `
       <div class="row" style="margin-bottom:10px">
         <div class="seg">
-          ${[['collection','Collection filtrée'],['deck','Deck'],['suggestions','Suggestions'],['all','Collection entière']].map(([k,l]) =>
+          ${pairesTraduites(['collection', 'deck', 'suggestions', 'all'], 'graphe.source.').map(([k,l]) =>
             `<button data-gsrc="${k}" aria-pressed="${S.graphSource===k}">${l}</button>`).join('')}
         </div>
-        <button class="btn" data-act="toggleImplicit" aria-pressed="${S.showImplicit}">Arcs de règles</button>
-        ${actifs.length ? `<button class="btn" data-act="clearFocus">Tout afficher (${actifs.length} nœud${actifs.length>1?'s':''} actif${actifs.length>1?'s':''})</button>` : ''}
-        <span class="small muted">${cards.length}${actifs.length ? ` / ${toutes.length}` : ''} cartes · ${g.edges.size} arcs</span>
+        <button class="btn" data-act="toggleImplicit" aria-pressed="${S.showImplicit}">${t('graphe.arcsRegles')}</button>
+        ${actifs.length ? `<button class="btn" data-act="clearFocus">${t('graphe.toutAfficher', {n: actifs.length})}</button>` : ''}
+        <span class="small muted">${t('graphe.compte', {cartes: cards.length + (actifs.length ? ` / ${formatNombre(toutes.length)}` : ''), arcs: g.edges.size})}</span>
       </div>
       ${cards.length ? '' : `<div class="empty" style="margin-bottom:10px">${emptyMsg}</div>`}
       <div class="graphbox">${svgGraph(g)}</div>
@@ -158,11 +158,10 @@ function renderD() {
       <!-- Les pistes branchées sur les nœuds isolés sont juste dessous, dans
            la même page (secG) ; sans nœud isolé, il n'y a rien à y distinguer
            et le bouton mène au classement complet, dans l'onglet Catalogue. -->
-      <div style="margin-top:8px"><button class="btn" data-act="allerSection" data-sec="${actifs.length ? 'secG' : 'secF'}">${actifs.length ? 'Voir les pistes branchées sur ces nœuds' : 'Voir les suggestions du catalogue'}</button></div>
-      <div class="small muted" style="margin-top:8px">${NODES.length} évènements possibles ; seuls ceux que vos cartes touchent sont nommés. Cliquez un nœud pour le détail.
-        Chaque arc va d'un déclencheur vers un effet produit. Une carte peut poser plusieurs arcs. Les arcs pointillés sont les enchaînements permis par les règles (un jeton qui arrive déclenche les effets d'arrivée en jeu, un trésor sacrifié produit du mana…).</div>`;
+      <div style="margin-top:8px"><button class="btn" data-act="allerSection" data-sec="${actifs.length ? 'secG' : 'secF'}">${actifs.length ? t('graphe.voirPistes') : t('graphe.voirCatalogue')}</button></div>
+      <div class="small muted" style="margin-top:8px">${t('graphe.note', {n: NODES.length})}</div>`;
   }
 
   const hintEl = document.getElementById('hintD');
-  if (hintEl) hintEl.textContent = `${cards.length} cartes · ${g.edges.size} arcs${actifs.length ? ` · ${actifs.length} nœud(s)` : ''}`;
+  if (hintEl) hintEl.textContent = t('graphe.compte', {cartes: cards.length, arcs: g.edges.size}) + (actifs.length ? ' · ' + t('graphe.nNoeuds', {n: actifs.length}) : '');
 }

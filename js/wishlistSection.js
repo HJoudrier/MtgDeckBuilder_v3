@@ -18,21 +18,21 @@
 function decksDemandeurs(l) {
   return l.decks.map(x => `<button type="button" class="pill${x.cle === S.deckActif ? ' actif' : ''}"
     data-act="activerDeck" data-deck="${esc(x.cle)}"
-    title="Travailler sur « ${esc(x.nom)} », qui en demande ${x.qty}">${esc(x.nom)} ×${x.qty}</button>`).join('');
+    title="${esc(t('wl.travaillerSur', {nom: x.nom, n: x.qty}))}">${esc(x.nom)} ×${x.qty}</button>`).join('');
 }
 
 function ligneWishlist(l) {
   return `<div class="lrow">
     <span class="dot" style="background:${stripeColor(l.card)}"></span>
     <button type="button" class="cname cref" data-act="fiche" data-name="${esc(l.card.name)}">${esc(l.card.name)}</button>
-    <span class="mono small" title="${l.besoin} demandé(s), ${l.possede} possédé(s)">×${l.manque}</span>
-    <span class="mono small buy">${l.inconnu ? 'prix inconnu' : `≈ ${eur(l.total)}`}</span>
+    <span class="mono small" title="${esc(t('wl.demandes', {n: l.besoin, possedes: l.possede}))}">×${l.manque}</span>
+    <span class="mono small buy">${l.inconnu ? t('commun.prixInconnu') : `≈ ${eur(l.total)}`}</span>
     <span class="wl-decks">${decksDemandeurs(l)}</span>
     <a class="btn sm" href="${esc(cmLink(l.card))}" target="_blank" rel="noopener">Cardmarket ↗</a>
     <button type="button" class="btn sm" data-act="commander" data-name="${esc(l.card.name)}"
-      title="Je l'ai commandée, sans l'avoir reçue : elle passe en acquisition en cours">Commandée</button>
+      title="${t('wl.commandeeInfo')}">${t('wl.commandee')}</button>
     <button type="button" class="btn sm" data-act="ownIt" data-name="${esc(l.card.name)}"
-      title="Je l'ai achetée : l'ajouter à la collection, ce qui la retire d'ici">Acquise ✓</button>
+      title="${t('wl.acquiseInfo')}">${t('wl.acquise')} ✓</button>
   </div>`;
 }
 
@@ -53,14 +53,14 @@ function tuileWishlist(e) {
     </div>` : `<div class="cname">${esc(c.name)}</div>`}
     <div class="tags wl-decks">${decksDemandeurs(l)}</div>
     <div class="foot bot">
-      <span title="${l.besoin} demandé(s), ${l.possede} possédé(s)">×${l.manque}</span>
-      <span class="mono">${l.inconnu ? 'prix ?' : `≈ ${eur(l.total)}`}</span>
+      <span title="${esc(t('wl.demandes', {n: l.besoin, possedes: l.possede}))}">×${l.manque}</span>
+      <span class="mono">${l.inconnu ? t('wl.prixQ') : `≈ ${eur(l.total)}`}</span>
       <div class="qty acts" style="margin-left:auto">
-        <a class="btn sm" data-act="lienExterne" href="${esc(cmLink(c))}" target="_blank" rel="noopener" title="Voir sur Cardmarket">↗</a>
+        <a class="btn sm" data-act="lienExterne" href="${esc(cmLink(c))}" target="_blank" rel="noopener" title="${t('wl.voirCardmarket')}">↗</a>
         <button type="button" class="btn sm" data-act="commander" data-name="${esc(c.name)}"
-          title="Je l'ai commandée, sans l'avoir reçue : elle passe en acquisition en cours">📦</button>
+          title="${t('wl.commandeeInfo')}">📦</button>
         <button type="button" class="btn sm" data-act="ownIt" data-name="${esc(c.name)}"
-          title="Je l'ai achetée : l'ajouter à la collection, ce qui la retire d'ici">✓</button>
+          title="${t('wl.acquiseInfo')}">✓</button>
       </div>
     </div>
   </div>`;
@@ -88,32 +88,29 @@ function renderJ() {
   const lignes = wishlist();
   const b = bilanWishlist();
   if (indice) indice.textContent = lignes.length
-    ? `${b.exemplaires} exemplaire(s) · ${eur(b.total)}`
-    : 'rien à acheter';
+    ? `${t('acq.nEx', {n: b.exemplaires})} · ${eur(b.total)}`
+    : t('wl.rien');
 
   if (!lignes.length) {
-    corps.innerHTML = `<div class="small muted">Aucune carte à acheter : tout ce que vos decks demandent, vous le possédez déjà.</div>`;
+    corps.innerHTML = `<div class="small muted">${t('wl.vide')}</div>`;
     return;
   }
 
   const partages = clesDecks().filter(c => !S.decks[c].externe && S.decks[c].exemplairesPropres === false);
   corps.innerHTML = `
     <div class="row" style="margin-bottom:8px">
-      <span class="pill">${b.lignes} carte(s) différente(s)</span>
-      <span class="pill">${b.exemplaires} exemplaire(s)</span>
-      <span class="pill">${eur(b.total)} estimés</span>
-      ${b.inconnus ? `<span class="pill" title="Scryfall ne publie pas de prix pour ces cartes.">${b.inconnus} sans prix</span>` : ''}
-      ${b.plafonds ? `<span class="pill" title="La somme des budgets que vos decks se sont fixés. Rien ne la contraint : c'est un repère.">plafonds cumulés ${eur(b.plafonds)}</span>` : ''}
+      <span class="pill">${t('wl.differentes', {n: b.lignes})}</span>
+      <span class="pill">${t('acq.nEx', {n: b.exemplaires})}</span>
+      <span class="pill">${t('wl.estimes', {total: eur(b.total)})}</span>
+      ${b.inconnus ? `<span class="pill" title="${t('wl.sansPrixInfo')}">${t('decks.sansPrix', {n: b.inconnus})}</span>` : ''}
+      ${b.plafonds ? `<span class="pill" title="${t('wl.plafondsInfo')}">${t('wl.plafonds', {total: eur(b.plafonds)})}</span>` : ''}
       <button type="button" class="btn sm" data-act="toutCommander" style="margin-left:auto"
-        title="Tout ce qui figure dans la liste passe en acquisition en cours">Tout est commandé</button>
-      <button type="button" class="btn sm" data-act="wantsTout">Exporter la liste de wants Cardmarket</button>
+        title="${t('wl.toutInfo')}">${t('wl.tout')}</button>
+      <button type="button" class="btn sm" data-act="wantsTout">${t('deck.exporterWants')}</button>
     </div>
     <div class="small muted" style="margin-bottom:8px">
-      Un deck qui veut ses propres exemplaires ajoute sa demande ; ceux qui se partagent la collection
-      ${partages.length
-        ? `— ${partages.map(c => esc(S.decks[c].nom)).join(', ')} — se contentent du plus gourmand d'entre eux.`
-        : '— aucun pour l\'instant — se contenteraient du plus gourmand d\'entre eux.'}
-      Ce que vous possédez se retranche du total. Le réglage est dans la configuration de chaque deck.
+      ${partages.length ? t('wl.partages', {liste: partages.map(c => esc(S.decks[c].nom)).join(', ')}) : t('wl.aucunPartage')}
+      ${t('wl.partagesFin')}
     </div>
     ${listeWishlist(lignes)}`;
   /* Les vignettes n'ont leur visuel qu'une fois Scryfall interrogé. */

@@ -61,16 +61,18 @@ function iaCibles(P, q) {
 
 /* Choisir parmi des cartes ou des permanents selon ce qu'on en fait. */
 function iaCartes(P, q) {
-  const j = q.joueur, t = q.texte;
+  /* Le texte de la question est un message codé : sa clé dit ce qu'on fait des
+     cartes, quelle que soit la langue de l'écran. */
+  const j = q.joueur, quoi = cleDe(q.texte);
   /* Dévorer (js/forgeMotsClesD.js) : les jetons et ce qui vaut moins qu'un
      marqueur ou deux. */
   /* Dégager : autant qu'on peut, les siens d'abord (js/forgeDegagements.js les range ainsi). */
-  if (t === 'Dégager') return q.options.slice(0, q.max).map((_, i) => i);
+  if (quoi === 'qv.degager') return q.options.slice(0, q.max).map((_, i) => i);
   /* Deux piles : la meilleure carte seule d'un côté. */
-  if (t === 'Séparer en deux piles') return q.options.length ? [q.options.map((id, i) => [i, obj(P, id) ? valeurDef(obj(P, id).def) : 0]).sort((a, b) => b[1] - a[1])[0][0]] : [];
-  if (t === 'Dévorer') return q.options.map((id, i) => [i, obj(P, id)]).filter(([, o]) => o && (o.jeton || valeurObjet(P, o) < 2)).map(x => x[0]);
-  const pire = t === 'Défausser' || t === 'Sacrifier' || t === 'Engager' || t === 'Mettre dessous' || t === 'Convoquer' ||
-    t === 'Explorer' || t === 'Exiler du cimetière' || t === 'Renvoyer en main';
+  if (quoi === 'qv.separer') return q.options.length ? [q.options.map((id, i) => [i, obj(P, id) ? valeurDef(obj(P, id).def) : 0]).sort((a, b) => b[1] - a[1])[0][0]] : [];
+  if (quoi === 'qv.devorer') return q.options.map((id, i) => [i, obj(P, id)]).filter(([, o]) => o && (o.jeton || valeurObjet(P, o) < 2)).map(x => x[0]);
+  const pire = ['qv.defausser', 'qv.sacrifier', 'qv.engager', 'qv.mettreDessous', 'qv.convoquer',
+    'qv.explorer', 'qv.exilerCimetiere', 'qv.renvoyerMain'].includes(quoi);
   const note = id => {
     const o = obj(P, id);
     if (!o) return 0;
@@ -108,7 +110,8 @@ function iaOui(P, q) {
     const dispo = manaDispo(P, q.joueur);
     return op.sauf.cout.total * 3 <= dispo ? 1 : 0;
   }
-  if (/PV/.test(q.texte)) return P.joueurs[q.joueur].vie > 8 ? 1 : 0;
+  /* Payer des points de vie : toutes ces questions ont leur clé sous « q.pv. ». */
+  if (/^q\.pv\./.test(cleDe(q.texte) || '') || /PV/.test(typeof q.texte === 'string' ? q.texte : '')) return P.joueurs[q.joueur].vie > 8 ? 1 : 0;
   return 1;
 }
 

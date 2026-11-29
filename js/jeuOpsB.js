@@ -27,7 +27,7 @@ OPS.jetons = function* (P, op, ctx) {
       noteEntree(P, null, 'champ', o);
     }
   }
-  jn(P, `${n} jeton(s) ${op._def.nom}`);
+  jn(P, 'jn.jetons', {n, nom: op._def.nom});
 };
 OPS.marqueurs = function* (P, op, ctx) {
   const n = valeur(P, op.n, ctx);
@@ -57,7 +57,7 @@ OPS.cherche = function* (P, op, ctx) {
   if (j == null) return;
   const src = sourceCtx(P, ctx);
   const ids = P.joueurs[j].bibliotheque.filter(id => correspond(P, obj(P, id), op.desc, src, j));
-  ctx.trouves = yield* choisitCartes(P, j, ids, op.n, 'Chercher', 'cartes', 0);
+  ctx.trouves = yield* choisitCartes(P, j, ids, op.n, msg('qv.chercher'), 'cartes', 0);
   melangeHasard(P.rng, P.joueurs[j].bibliotheque);
 };
 OPS.engage = function* (P, op, ctx) {
@@ -67,7 +67,7 @@ OPS.degage = function* (P, op, ctx) {
   let cibles;
   if (op.a.choix) {
     const ids = champDe(P, ctx.ctrl).filter(o => o.engage && correspond(P, o, op.a.choix, sourceCtx(P, ctx), ctx.ctrl)).map(o => o.id);
-    cibles = (yield* choisitCartes(P, ctx.ctrl, ids, op.a.n, 'Dégager', 'cartes', 0)).map(id => obj(P, id));
+    cibles = (yield* choisitCartes(P, ctx.ctrl, ids, op.a.n, msg('qv.degager'), 'cartes', 0)).map(id => obj(P, id));
   } else cibles = resous(P, op.a, ctx);
   cibles.filter(o => o && o.j == null && o.zone === 'champ').forEach(o => degageObjet(P, o));
 };
@@ -76,7 +76,7 @@ OPS.place = function* (P, op, ctx) {
   if (op.a.choix) {
     const d = op.a.choix, src = sourceCtx(P, ctx);
     const ids = P.joueurs[ctx.ctrl][d.zone || 'main'].filter(id => correspond(P, obj(P, id), d, src, ctx.ctrl));
-    cibles = (yield* choisitCartes(P, ctx.ctrl, ids, op.a.n, 'Mettre en jeu', 'cartes', 0)).map(id => obj(P, id));
+    cibles = (yield* choisitCartes(P, ctx.ctrl, ids, op.a.n, msg('qv.mettreEnJeu'), 'cartes', 0)).map(id => obj(P, id));
   } else cibles = resous(P, op.a, ctx);
   for (const o of cibles) {
     if (!o || o.j != null || o.lki) continue;
@@ -100,6 +100,21 @@ OPS.scrute = function* (P, op, ctx) {
 
 const TYPES_PERMANENTS = ['creature', 'artifact', 'enchantment', 'land', 'planeswalker', 'battle'];
 
+/* Ce que les conditions d'une entrée engagée disent, sur le champ d'à
+   présent : vrai pour engagé, faux pour dégagé, `null` sans condition. Le
+   permanent n'est pas encore sur le champ : « two or more other lands »
+   compte les autres. L'IA s'en sert pour juger le terrain à poser. */
+function entreeConditionnee(P, ctrl, o, ent) {
+  if (!ent || !ent.engagee) return null;
+  if (ent.sauf && ent.sauf.some(d => champDe(P, ctrl).some(x => correspondBase(P, x, d, null, ctrl)))) return false;
+  if (ent.saufCompte) {
+    const {d, min = 0, max = Infinity} = ent.saufCompte, n = champDe(P, ctrl).filter(x => x.id !== o.id && correspondBase(P, x, d, null, ctrl)).length;
+    return !(n >= min && n <= max);
+  }
+  if (ent.condForge) return conditionForge(P, ent.condForge.t, {face: ent.condForge.face, ctx: {cibles: [], memo: [], memoJ: []}, src: o, ctrl, op: {}});
+  return ent.sauf ? true : null;
+}
+
 /* Un permanent arrive sur le champ, avec sa façon d'entrer : engagé,
    engagé sauf si, en payant de la vie, avec des marqueurs, et la loyauté
    d'un planeswalker. Rend l'identifiant du nouvel objet. */
@@ -112,11 +127,8 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
   let engage = !!opts.engage || !!ent.engagee || (!!ent.siJouee && !!opts.terrainJoue);
   /* « Instead sacrifice each other permanent named… » (Sheltered Valley). */
   if (ent.sacMemeNom) champDe(P, ctrl).filter(x => x.id !== id && x.def.nom === d0.nom).forEach(x => sacrifie(P, x.id));
-  if (ent.engagee && ent.sauf && ent.sauf.some(d => champDe(P, ctrl).some(x => correspondBase(P, x, d, null, ctrl)))) engage = false;
-  if (ent.engagee && ent.condForge && !opts.engage) {
-    const env = {face: ent.condForge.face, ctx: {cibles: [], memo: [], memoJ: []}, src: o, ctrl, op: {}};
-    engage = conditionForge(P, ent.condForge.t, env);
-  }
+  const cond = opts.engage ? null : entreeConditionnee(P, ctrl, o, ent);
+  if (cond != null) engage = cond;
   /* « Creatures your opponents control enter tapped » (js/forgeRemplacements.js). */
   if (!engage && entreeEngageeParAutre(P, d0, ctrl, o)) engage = true;
   /* « Lands you control enter untapped » (js/forgeDegagements.js). */
@@ -124,7 +136,7 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
   /* « Unless you reveal a Giant card from your hand ». */
   if (ent.engagee && ent.saufRevele && !opts.engage && P.joueurs[ctrl].main.some(x => x !== id && correspond(P, obj(P, x), ent.saufRevele, o, ctrl))) engage = false;
   if (ent.engagee && ent.payeVie && !opts.engage) {
-    const r = yield question(P, ctrl, 'oui', ['non', 'oui'], {texte: `Payer ${ent.payeVie} PV pour qu'il entre dégagé ?`, source: id});
+    const r = yield question(P, ctrl, 'oui', ['non', 'oui'], {texte: msg('q.pv.entreeDegagee', {n: ent.payeVie}), source: id});
     if (r === 1) { payeVie(P, ctrl, ent.payeVie, false); engage = false; }
   }
   const x = o.x || 0;
@@ -170,7 +182,7 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
 function* proposePaiement(P, op, ctx) {
   const j = joueursDe(P, op.sauf.qui, ctx)[0];
   if (j == null || !planPaiement(P, j, op.sauf.cout, 0)) return false;
-  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `Payer ${op.sauf.cout.sym.join('')} ?`, source: ctx.source, extra: {sauf: op}});
+  const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.payer', {cout: op.sauf.cout.sym.join('')}), source: ctx.source, extra: {sauf: op}});
   return r === 1 && paieMana(P, j, op.sauf.cout, 0);
 }
 

@@ -21,7 +21,7 @@ function peutAnnulerTable() {
 }
 
 function annulerHTML() {
-  return peutAnnulerTable() ? `<button type="button" class="btn sm tr-annule" data-act="tAnnuler" title="Revenir à avant votre dernière réponse">↶ Annuler</button>` : '';
+  return peutAnnulerTable() ? `<button type="button" class="tr-btn tr-annule" data-act="tAnnuler" title="${t('annule.aide')}">↶ ${t('commun.annuler')}</button>` : '';
 }
 
 function annuleTable() {
@@ -40,7 +40,7 @@ function annuleTable() {
   }
   Object.assign(TABLE, {question: null, erreur: '', sel: null, loupe: null, zone: null, menu: null, leve: null, pause: null, suite: null, vuePeinte: null});
   TABLE.journalVu = journalTable().length;
-  toast('Dernière réponse annulée.');
+  toast(t('annule.fait'));
   diffuseVues(true);
   boucleTable();
 }

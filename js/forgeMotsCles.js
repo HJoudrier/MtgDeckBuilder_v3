@@ -130,7 +130,7 @@ function motCleForge(def, k, face, jetons) {
     case 'Unearth': {
       const c = reste.length === 1 ? coutForge(reste[0]) : null;
       if (!c || c.cout.engage || c.cout.sacSoi) return false;
-      def.capacites.push({genre: 'activee', zone: 'cimetiere', vitesse: 'rituel', cout: c.cout, texte: 'Unearth — ' + reste[0],
+      def.capacites.push({genre: 'activee', zone: 'cimetiere', vitesse: 'rituel', cout: c.cout, texte: msg('cap.exhumation', {cout: reste[0]}),
         effet: {ops: [{op: 'exhume', hostile: false}], cibles: [], modes: null}});
       return true;
     }
@@ -175,7 +175,7 @@ function motCleForge(def, k, face, jetons) {
     }
     case 'Crew': {
       if (!/^\d+$/.test(reste[0] || '')) return false;
-      def.capacites.push({genre: 'activee', cout: {mana: coutManaVide(), equipage: +reste[0]}, texte: 'Crew ' + reste[0],
+      def.capacites.push({genre: 'activee', cout: {mana: coutManaVide(), equipage: +reste[0]}, texte: msg('cap.equipage', {n: reste[0]}),
         effet: {ops: [{op: 'equipage', hostile: false}], cibles: [], modes: null}});
       return true;
     }

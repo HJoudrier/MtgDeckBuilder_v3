@@ -18,7 +18,7 @@ forgeEffet('ControlPlayer', [], function* (P, t, env) {
   for (const j of joueursForge(P, t, env)) {
     if (j === env.ctrl) continue;
     (P.controles = P.controles || []).push({cible: j, par: env.ctrl, depuis: P.tour, vu: false});
-    jn(P, `${P.joueurs[env.ctrl].nom} dirigera le prochain tour de ${P.joueurs[j].nom}`);
+    jn(P, 'jn.dirigera', {jo: P.joueurs[env.ctrl].nom, autre: P.joueurs[j].nom});
   }
 }, (t, op) => { op.op = 'forge'; op.hostile = true; }, {prepare: t => !t.Controller && !t.Combat && !t.Condition});
 

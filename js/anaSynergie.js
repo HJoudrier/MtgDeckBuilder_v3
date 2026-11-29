@@ -80,10 +80,10 @@ function analyseSynergie() {
 }
 
 function verdictSynergie(score) {
-  if (score >= 75) return {mot:'très soudé', col:'var(--ok)'};
-  if (score >= 55) return {mot:'cohérent', col:'var(--ok)'};
-  if (score >= 35) return {mot:'épars', col:'var(--warn)'};
-  return {mot:'peu lié', col:'var(--bad)'};
+  if (score >= 75) return {mot: t('anaSyn.verdict.soude'), col:'var(--ok)'};
+  if (score >= 55) return {mot: t('anaSyn.verdict.coherent'), col:'var(--ok)'};
+  if (score >= 35) return {mot: t('anaSyn.verdict.epars'), col:'var(--warn)'};
+  return {mot: t('anaSyn.verdict.peuLie'), col:'var(--bad)'};
 }
 
 /* Ce qu'EDHREC dit des cartes du deck, pour le commandant chargé : l'inclusion

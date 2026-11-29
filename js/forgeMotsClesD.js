@@ -96,7 +96,7 @@ OPS.annihile = function* (P, op, ctx) {
   const j = joueurAttaque(P, ctx.evt);
   if (j == null || P.joueurs[j].elimine) return;
   const ids = champDe(P, j).map(o => o.id);
-  for (const id of yield* choisitCartes(P, j, ids, op.n, 'Sacrifier', 'cartes', op.n)) sacrifie(P, id);
+  for (const id of yield* choisitCartes(P, j, ids, op.n, msg('qv.sacrifier'), 'cartes', op.n)) sacrifie(P, id);
 };
 
 OPS.renomme = function* (P, op, ctx) {
@@ -147,7 +147,7 @@ OPS.mentor = function* (P, op, ctx) {
 OPS.greffe = function* (P, op, ctx) {
   const s = sourceCtx(P, ctx), c = ctx.evt && obj(P, ctx.evt.id);
   if (!s || s.lki || !c || c.zone !== 'champ' || !(s.marq['+1/+1'] > 0)) return;
-  if ((yield* choisitUn(P, ctx.ctrl, ['Déplacer un marqueur', 'Non'], 'Graft', c.ctrl === ctx.ctrl ? 0 : 1, ctx.source)) !== 0) return;
+  if ((yield* choisitUn(P, ctx.ctrl, [msg('qv.deplacerMarqueur'), msg('qv.non')], msg('q.greffe'), c.ctrl === ctx.ctrl ? 0 : 1, ctx.source)) !== 0) return;
   s.marq['+1/+1']--; P.ver++;
   poseMarqueurs(P, c, '+1/+1', 1, s);
 };
@@ -195,7 +195,7 @@ OPS.devore = function* (P, op, ctx) {
   const s = sourceCtx(P, ctx);
   if (!s || s.lki) return;
   const ids = champDe(P, ctx.ctrl).filter(o => o.id !== s.id && (op.type ? estType(o, op.type) || o.def.sousTypes.includes(op.type) : estCreature(o))).map(o => o.id);
-  const pris = yield* choisitCartes(P, ctx.ctrl, ids, ids.length, 'Dévorer', 'cartes', 0);
+  const pris = yield* choisitCartes(P, ctx.ctrl, ids, ids.length, msg('qv.devorer'), 'cartes', 0);
   pris.forEach(id => sacrifie(P, id));
   if (pris.length) poseMarqueurs(P, s, '+1/+1', op.n * pris.length, s);
 };
@@ -239,7 +239,7 @@ function* effetsOuverture(P) {
     for (const id of P.joueurs[j].main.slice()) {
       const o = obj(P, id), ov = o && o.zone === 'main' && o.def.ouverture;
       if (!ov || (ov.pasPremier && j === P.actif)) continue;
-      const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: `${o.def.nom} : depuis la main de départ ?`, source: id});
+      const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.mainDepart', {carte: o.def.nom}), source: id});
       if (r === 1) yield* executeOps(P, ov.effet.ops, {source: id, ctrl: j, cibles: [], trouves: [], x: 0, memo: [], memoJ: []});
     }
   }

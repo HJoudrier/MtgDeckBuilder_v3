@@ -40,7 +40,7 @@ function enveloppeGroupe(section, modeId, g, titre, badge, corps) {
     <button type="button" class="partie-tete" data-act="plierGroupe"
         data-section="${section}" data-cle="${esc(cle)}"
         aria-expanded="${ouverte}" aria-controls="${idDom}"
-        title="${ouverte ? 'Replier cette catégorie' : 'Déplier cette catégorie'}">
+        title="${ouverte ? t('groupes.replier') : t('groupes.deplier')}">
       <span class="chev-partie" aria-hidden="true">›</span>
       <h4>${esc(titre)}</h4>
       <span class="small muted">${badge}</span>
@@ -64,7 +64,7 @@ function rendGroupes(section, groupes, modeId, rendEntrees, compte) {
        lui donne aucune place dans sa page — annonce son total entier plutôt
        qu'un « 0 sur 59 » qui la dirait vide. */
     const badge = compte ? compte(g)
-      : (!n && g.total ? `${g.total}` : n < g.total ? `${n} sur ${g.total}` : `${n}`);
+      : (!n && g.total ? `${g.total}` : n < g.total ? t('groupes.surTotal', {n, total: g.total}) : `${n}`);
     return enveloppeGroupe(section, modeId, g, g.libelle, badge, rendEntrees(g.entrees, g));
   }).join('');
 }
@@ -75,8 +75,8 @@ function noteMultiple(modeId) {
   const mode = GROUPES[modeId];
   if (!mode || !mode.multiple) return '';
   return modeId === 'sousType'
-    ? ' · une carte figure dans chacun de ses sous-types, la somme des groupes dépasse donc le total'
-    : ' · une carte figure dans chacun de ses rôles, la somme des groupes dépasse donc le total';
+    ? ' · ' + t('groupes.multipleSousTypes')
+    : ' · ' + t('groupes.multipleRoles');
 }
 
 /* ---------------------------------------------------------------------

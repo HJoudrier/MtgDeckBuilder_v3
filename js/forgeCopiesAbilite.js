@@ -32,5 +32,5 @@ FORGE_API.CopySpellAbility.gen = (g => function* (P, t, env) {
     }
   }
   P.pile.push({...it, id: P.prochainId++, copie: true, ctrl: j, effets, nom: it.nom + ' (copie)', manaDeSources: null});
-  jn(P, `${P.joueurs[j].nom} copie la capacité de ${it.nom}`);
+  jn(P, 'jn.copieCapacite', {jo: P.joueurs[j].nom, carte: it.nom});
 })(FORGE_API.CopySpellAbility.gen);

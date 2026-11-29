@@ -22,12 +22,14 @@ function gestesTable(act, b) {
     case 'tPasserTour': passeTour(); return true;
     case 'tGrise': return true;
     case 'tAnnuler': annuleTable(); return true;
+    case 'tDecale': basculeDecale(); return true;
     case 'tSuite': if (TABLE.suite) TABLE.suite(); return true;
     case 'tTour': faitTour(); return true;
     case 'tPileCarte': touchePile(i, +b.dataset.id); return true;
     case 'tPileCran': regardePile(i); return true;
     case 'tPileSommet': regardePile(0); return true;
     case 'tReposer': reposeCarte(); return true;
+    case 'tSurcouche': basculeSurcouche('table', b.dataset.d === '1'); return true;
     case 'tEffet': basculeEffet(b.dataset.d); return true;
     case 'tDef': if (TABLE.question) { selDe(TABLE.question).def = i; renduTable(); } return true;
     case 'tAttTous': attaqueTous(); return true;
@@ -98,9 +100,9 @@ function passeTour() {
 /* Le journal de la partie en cours, en grand. */
 function ouvreJournalTable() {
   const lignes = journalTableLignes();
-  openDialog('Journal de la partie', `<div class="sim-journal">${lignes.map(l => /^— Tour/.test(l.txt)
-    ? `<div class="sim-journal-titre">${esc(l.txt)}</div>`
-    : `<div class="small"><span class="muted mono">${esc(NOMS_ETAPES[l.e] || l.e || '')}</span> ${esc(l.txt)}</div>`).join('')}</div>`, null, true);
+  openDialog(t('table.journal'), `<div class="sim-journal">${lignes.map(l => estLigneTour(l)
+    ? `<div class="sim-journal-titre">${esc(t(l.txt))}</div>`
+    : `<div class="small"><span class="muted mono">${esc(NOMS_ETAPES[l.e] || l.e || '')}</span> ${esc(t(l.txt))}</div>`).join('')}</div>`, null, true);
   const j = document.querySelector('#dlgBody .sim-journal');
   if (j) j.scrollTop = j.scrollHeight;
 }

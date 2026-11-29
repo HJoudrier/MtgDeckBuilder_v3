@@ -25,7 +25,7 @@ function* chapitreInitial(P, o) {
   const n = o.def.chapitres.length;
   if (!(o.def.params && o.def.params.lectureAvance) || n < 2) return ajouteLore(P, o, 1);
   const opts = Array.from({length: n}, (_, i) => 'Chapitre ' + (i + 1));
-  const i = yield* choisitUn(P, o.ctrl, opts, `${o.def.nom} : par quel chapitre commencer ?`, 0, o.id);
+  const i = yield* choisitUn(P, o.ctrl, opts, msg('q.chapitre', {carte: o.def.nom}), 0, o.id);
   o.marq.lore = i;
   ajouteLore(P, o, 1);
 }
@@ -54,11 +54,11 @@ forgeEffet('Recruit', [], function* (P, t, env) {
     yield* pioche(P, j, 1);
     const main = P.joueurs[j].main.slice();
     if (!main.length) continue;
-    const [id] = yield* choisitCartes(P, j, main, 1, 'Défausser', 'defausse', 1);
+    const [id] = yield* choisitCartes(P, j, main, 1, msg('qv.defausser'), 'defausse', 1);
     if (id == null) continue;
     const nonTerrain = !estType(obj(P, id), 'land'), defCachee = defFaceCachee(obj(P, id).def);
     defausseCarte(P, id, j);
     if (nonTerrain) yield* creeJetonsForge(P, [{...defCachee, nom: 'Human Soldier', cout: coutManaVide(), mv: 0, types: ['creature'], sousTypes: ['human', 'soldier'], couleurs: ['W'], force: 1, endurance: 1,
-      faceCachee: false, typeLigne: 'Créature — Humain Soldat', coutTexte: ''}], 1, [j], false, env, false);
+      faceCachee: false, typeLigne: 'Creature — Human Soldier', coutTexte: ''}], 1, [j], false, env, false);
   }
 }, (t, op) => { op.op = 'pioche'; op.n = 1; op.qui = {vous: 1}; op.hostile = false; });

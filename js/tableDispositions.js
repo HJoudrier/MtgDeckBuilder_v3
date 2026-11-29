@@ -15,11 +15,8 @@
    Sur un grand écran, les adversaires de l'Arène se tiennent côte à côte.
    ===================================================================== */
 
-const DISPOSITIONS = {
-  arene: {nom: 'Arène', desc: 'Un adversaire à la fois, en grand, cartes entières. Glissez, ou touchez un onglet, pour passer à un autre.'},
-  couloirs: {nom: 'Couloirs', desc: 'Tous les joueurs à la fois, un couloir chacun, illustrations et noms. Chaque couloir défile seul.'},
-  tour: {nom: 'Tour de table', desc: 'Les adversaires en cartouches : vie, main, menaces. Touchez-en un pour déplier son champ.'}
-};
+const DISPOSITIONS = Object.fromEntries(['arene', 'couloirs', 'tour'].map(k => [k, {
+  get nom() { return t('disp.nom.' + k); }, get desc() { return t('disp.desc.' + k); }}]));
 
 function dispositionTable() { return DISPOSITIONS[S.table.disposition] ? S.table.disposition : 'arene'; }
 
@@ -65,14 +62,14 @@ function areneAdversaires(v) {
 function cartoucheTour(J, v) {
   const c = rangsDe(J, v);
   if (TABLE.deplie === J.i) return `<section class="tt-joueur ouvert">${cartouche(J, v)}
-    <button type="button" class="btn sm tt-plier" data-act="tDeplie" data-j="${J.i}">Replier ▴</button>${champDeuxRangs(J, v, 'tt' + J.i)}</section>`;
+    <button type="button" class="btn sm tt-plier" data-act="tDeplie" data-j="${J.i}">${t('disp.replier')} ▴</button>${champDeuxRangs(J, v, 'tt' + J.i)}</section>`;
   const designes = [...c.autres, ...c.terrains].filter(o => etatChoix(o.id));
   const menaces = suiteTuiles([...c.front, ...designes], v, {mode: 'vignette', classe: 'mini'});
   const eng = c.terrains.filter(o => o.engage).length;
   return `<section class="tt-joueur${v.actif === J.i ? ' actif' : ''}">${cartouche(J, v)}
-    <div class="tt-menaces">${c.cmd.map(x => tuile(x, v, {mode: 'vignette', classe: 'mini'})).join('')}${menaces || '<span class="small muted">aucune créature</span>'}</div>
-    <button type="button" class="tt-resume" data-act="tDeplie" data-j="${J.i}">${c.terrains.length} terrain${c.terrains.length > 1 ? 's' : ''}${
-      eng ? ` dont ${eng} engagé${eng > 1 ? 's' : ''}` : ''}${c.autres.length ? ` · ${c.autres.length} autre${c.autres.length > 1 ? 's' : ''}` : ''} <b>▾</b></button></section>`;
+    <div class="tt-menaces">${c.cmd.map(x => tuile(x, v, {mode: 'vignette', classe: 'mini'})).join('')}${menaces || `<span class="small muted">${t('disp.aucuneCreature')}</span>`}</div>
+    <button type="button" class="tt-resume" data-act="tDeplie" data-j="${J.i}">${t('disp.terrains', {n: c.terrains.length})}${
+      eng ? ' ' + t('disp.dontEngages', {n: eng}) : ''}${c.autres.length ? ' · ' + t('disp.autres', {n: c.autres.length}) : ''} <b>▾</b></button></section>`;
 }
 
 /* La région des adversaires, selon la disposition. */

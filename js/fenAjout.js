@@ -13,12 +13,12 @@ function ajouterCarte(c, q, cible, completer) {
   }
   if (cible === 'deck') {
     const n = deckAdd(c, q, {completer});
-    recalculerAvecProgression(`${c.name} ajoutée au deck : les suggestions sont renotées d'après le deck qui vient de changer.`);
-    toast(n ? `${c.name} ×${n} ajoutée(s) au deck.` : `${c.name} : limite de ${fmt().maxCopies} copie(s) atteinte.`);
+    recalculerAvecProgression(t('deck.ajoutee', {nom: c.name}));
+    toast(n ? t('ajout.auDeck', {nom: c.name, n}) : t('deck.limite', {nom: c.name, n: fmt().maxCopies}));
   } else {
     ajouteACollection(c.name, q);
-    recalculerAvecProgression(`${c.name} ajoutée à la collection : les suggestions en tiennent compte.`);
-    toast(`${c.name} ×${q} ajoutée(s) à la collection.`);
+    recalculerAvecProgression(t('collection.ajoutee', {nom: c.name}));
+    toast(t('ajout.aLaCollection', {nom: c.name, n: q}));
   }
 }
 
@@ -60,35 +60,35 @@ function chercheCartes(q) {
 
 function resultatsAjoutHTML(q, cible) {
   const res = chercheCartes(q);
-  const cols = [...S.colors].join('') || 'aucune';
+  const cols = [...S.colors].join('') || t('rech.aucuneCouleur');
   const noeuds = noeudsActifs();
-  const effTxt = noeuds.length ? ` et effets (${noeuds.map(n => (typeof NODE !== 'undefined' && NODE[n] && NODE[n].label) || n).join(', ')})` : '';
+  const effTxt = noeuds.length ? ' ' + t('ajout.etEffets', {liste: noeuds.map(n => (typeof NODE !== 'undefined' && NODE[n] && NODE[n].label) || n).join(', ')}) : '';
   if (norm(q).length < 2)
-    return `<div class="small muted">Tapez au moins deux lettres du nom. Seules les cartes compatibles avec les couleurs choisies dans la fenêtre des filtres (${esc(cols)})${effTxt} sont proposées.</div>`;
+    return `<div class="small muted">${esc(t('ajout.tapez', {cols, effets: effTxt}))}</div>`;
   const enLigne = [...scryRes.values()].filter(sc => { const c = find(sc.name); return !c || c.unknown; });
   const blocLigne = (() => {
-    if (scryEtat === 'chargement') return `<div class="small muted" style="margin-top:8px">Recherche sur Scryfall…</div>`;
-    if (scryEtat === 'hors-ligne') return `<div class="small muted" style="margin-top:8px">Recherche en ligne indisponible : seules les cartes déjà connues de l'atelier sont proposées.</div>`;
+    if (scryEtat === 'chargement') return `<div class="small muted" style="margin-top:8px">${t('ajout.rechScry')}</div>`;
+    if (scryEtat === 'hors-ligne') return `<div class="small muted" style="margin-top:8px">${t('ajout.horsLigne')}</div>`;
     if (!enLigne.length) return '';
-    return `<div class="small muted" style="margin:10px 0 4px">Trouvées sur Scryfall, absentes de votre catalogue :</div>
+    return `<div class="small muted" style="margin:10px 0 4px">${t('ajout.trouvees')}</div>
       <div class="list">${enLigne.map(sc => `
         <button type="button" class="lrow" style="text-align:left" data-act="addScry" data-name="${esc(sc.name)}" data-cible="${cible}">
           <span class="cname">${esc(sc.name)}</span>
-          <span class="mono small muted" style="margin-left:auto">0 en collection</span>
+          <span class="mono small muted" style="margin-left:auto">${t('rech.nEnCollection', {n: 0})}</span>
         </button>`).join('')}</div>`;
   })();
 
   if (!res.length)
     return `<div class="small muted">${enLigne.length || scryEtat === 'chargement'
-      ? `Aucune carte de votre catalogue ne correspond dans les couleurs ${esc(cols)}${effTxt}.`
-      : `Aucune carte ne correspond dans les couleurs ${esc(cols)}${effTxt}. Élargissez les filtres.`}</div>${blocLigne}`;
+      ? esc(t('ajout.aucuneCatalogue', {cols, effets: effTxt}))
+      : esc(t('ajout.aucune', {cols, effets: effTxt}))}</div>${blocLigne}`;
 
-  return `<div class="small muted" style="margin-bottom:4px">${res.length} résultat(s) · couleurs ${esc(cols)}${effTxt}</div>
+  return `<div class="small muted" style="margin-bottom:4px">${esc(t('ajout.resultats', {n: res.length, cols, effets: effTxt}))}</div>
     <div class="list">${res.map(c => {
       const poss = S.collection.get(c.name) || 0;
       return `<button type="button" class="lrow" style="text-align:left" data-act="addPick" data-name="${esc(c.name)}" data-cible="${cible}">
         <span class="cname" data-card-name="${esc(c.name)}">${esc(c.name)}</span>
-        <span class="mono small ${poss?'':'muted'}" style="margin-left:auto">${poss} en collection</span>
+        <span class="mono small ${poss?'':'muted'}" style="margin-left:auto">${t('rech.nEnCollection', {n: poss})}</span>
       </button>`;
     }).join('')}</div>${blocLigne}`;
 }
@@ -110,16 +110,16 @@ function openAdd(cible) {
   scryRes = new Map();
   scryEtat = '';
   clearTimeout(scryTimer);
-  openDialog(annexe ? `Ajouter une carte à ${annexe.article}`
-    : versDeck ? 'Ajouter une carte au deck' : 'Ajouter une carte à la collection',
+  openDialog(annexe ? t('ajout.titreAnnexe', {lieu: annexe.article})
+    : versDeck ? t('ajout.titreDeck') : t('ajout.titreCollection'),
     `<div class="row" style="align-items:flex-end">
-       <div class="field" style="flex:1;min-width:180px"><label class="lab" for="addN">Rechercher</label>
-         <input id="addN" type="text" data-recherche="${cible}" placeholder="nom de la carte…" autocomplete="off"></div>
-       <div class="field"><label class="lab" for="addQ">Exemplaires</label>
+       <div class="field" style="flex:1;min-width:180px"><label class="lab" for="addN">${t('ajout.rechercher')}</label>
+         <input id="addN" type="text" data-recherche="${cible}" placeholder="${t('ajout.nomCarte')}" autocomplete="off"></div>
+       <div class="field"><label class="lab" for="addQ">${t('ajout.exemplaires')}</label>
          <input id="addQ" type="number" min="1" value="1" style="width:90px"></div>
      </div>
-     ${versDeck ? `<label class="row small" style="gap:6px"><input type="checkbox" id="addStock"> Ajouter aussi à la collection (sinon la carte est comptée à l'achat)</label>` : ''}
-     ${annexe ? `<div class="small muted">${esc(annexe.aide)} Une carte posée ici quitte le deck s'il la portait : les trois listes s'excluent.</div>` : ''}
+     ${versDeck ? `<label class="row small" style="gap:6px"><input type="checkbox" id="addStock"> ${t('ajout.aussiCollection')}</label>` : ''}
+     ${annexe ? `<div class="small muted">${esc(annexe.aide)} ${t('ajout.annexeAide')}</div>` : ''}
      <div id="addRes">${resultatsAjoutHTML('', cible)}</div>`,
-    '<button class="btn" value="cancel">Fermer</button>', true);
+    `<button class="btn" value="cancel">${t('commun.fermer')}</button>`, true);
 }

@@ -39,6 +39,11 @@ document.addEventListener('pointerdown', pileDebut);
 document.addEventListener('pointermove', pileBouge, {passive: true});
 document.addEventListener('pointerup', pileFin);
 document.addEventListener('pointercancel', pileFin);
+/* Et la ligne de front qu'on descend sur son champ (js/tableDecale.js). */
+document.addEventListener('pointerdown', decaleDebut);
+document.addEventListener('pointermove', decaleBouge, {passive: true});
+document.addEventListener('pointerup', decaleFin);
+document.addEventListener('pointercancel', decaleFin);
 document.addEventListener('contextmenu', ev => { if (loupeContextuelle(ev)) ev.preventDefault(); });
 document.addEventListener('scroll', defileTable, {capture: true, passive: true});
 
@@ -60,52 +65,52 @@ document.addEventListener('mouseout', ev => {
 
 /* Saisie dans les champs de recherche et de filtres. */
 document.addEventListener('input', ev => {
-  const t = ev.target;
-  if (t.dataset.archq !== undefined) {
-    archRecherche = t.value;
+  const el = ev.target;
+  if (el.dataset.archq !== undefined) {
+    archRecherche = el.value;
     majListeArchetypes();
     return;
   }
-  if (t.dataset.setq !== undefined) {
-    setRecherche = t.value;
+  if (el.dataset.setq !== undefined) {
+    setRecherche = el.value;
     majListeSets();
     return;
   }
-  if (t.dataset.filtre) {
+  if (el.dataset.filtre) {
     /* La frappe va au brouillon : rien n'est appliqué avant « Appliquer ».
        Seul le décompte de la fenêtre suit, il ne coûte que la collection. */
-    modifieBrouillon(() => majFiltre(t.dataset.filtre, t.value));
+    modifieBrouillon(() => majFiltre(el.dataset.filtre, el.value));
     majResumeFiltres();
     return;
   }
-  if (t.dataset.affglisse !== undefined) {
-    glisseColonnes(t);
+  if (el.dataset.affglisse !== undefined) {
+    glisseColonnes(el);
     return;
   }
   /* Les fenêtres du mode de jeu lisent la frappe sans rien ranger avant le bouton. */
-  if (t.dataset.comportement !== undefined) return majApercuComportement();
+  if (el.dataset.comportement !== undefined) return majApercuComportement();
   /* Un objectif de rôle, dans sa fenêtre : la frappe va au brouillon, et rien
      n'est appliqué avant le bouton. La fenêtre n'est pas réécrite — elle
      emporterait le champ qu'on est en train de remplir. */
-  if (t.dataset.roleCible) {
-    modifieBrouillon(() => reglerCible(t.dataset.roleCible, t.value));
+  if (el.dataset.roleCible) {
+    modifieBrouillon(() => reglerCible(el.dataset.roleCible, el.value));
     return;
   }
   /* Le champ de recherche d'une section : seules ses propositions sont
      réécrites, la section entière volerait le curseur qu'on est en train de
      remplir. */
-  if (t.dataset.rech) {
-    saisieRecherche(t.dataset.rech, t.value);
+  if (el.dataset.rech) {
+    saisieRecherche(el.dataset.rech, el.value);
     return;
   }
-  if (t.dataset.recherche) {
-    majResultats(t.dataset.recherche);
+  if (el.dataset.recherche) {
+    majResultats(el.dataset.recherche);
     return;
   }
-  if (t.dataset.cst || t.dataset.cust) {
-    const k = t.dataset.cst || t.dataset.cust;
+  if (el.dataset.cst || el.dataset.cust) {
+    const k = el.dataset.cst || el.dataset.cust;
     modifieBrouillon(() => {
-      S.custom[k] = t.type === 'checkbox' ? t.checked : (t.type === 'number' ? (parseInt(t.value, 10) || 0) : t.value);
+      S.custom[k] = el.type === 'checkbox' ? el.checked : (el.type === 'number' ? (parseInt(el.value, 10) || 0) : el.value);
     });
     /* Seul le résumé bouge : réécrire la fenêtre volerait le curseur du
        champ qu'on est en train de régler. */
@@ -114,18 +119,18 @@ document.addEventListener('input', ev => {
     majResumeFormat();
     return;
   }
-  if (t.dataset.clim || t.dataset.lim) {
-    const c = t.dataset.clim || t.dataset.lim;
-    const s = t.dataset.k || t.dataset.side;
-    modifieBrouillon(() => { S.custom.colorLimits[c][s] = parseInt(t.value, 10) || 0; });
+  if (el.dataset.clim || el.dataset.lim) {
+    const c = el.dataset.clim || el.dataset.lim;
+    const s = el.dataset.k || el.dataset.side;
+    modifieBrouillon(() => { S.custom.colorLimits[c][s] = parseInt(el.value, 10) || 0; });
     if (brouillon) return;
     renderE();
     return;
   }
-  if (t.dataset.cand !== undefined) {
+  if (el.dataset.cand !== undefined) {
     /* Le plafond des candidats : il ne borne que le catalogue local, jamais
        le chargement paginé par l'API (`S.exploreMax`). */
-    modifieBrouillon(() => { S.candidatsMax = Math.max(100, parseInt(t.value, 10) || 0); });
+    modifieBrouillon(() => { S.candidatsMax = Math.max(100, parseInt(el.value, 10) || 0); });
     /* Réécrire la fenêtre volerait le curseur du champ qu'on règle. */
     if (brouillon) return;
     invaliderCandidats();
@@ -134,39 +139,49 @@ document.addEventListener('input', ev => {
   }
   /* Les deux fenêtres d'achat : celle du budget, celle d'un deck. Leur saisie
      vit avec elles, comme celle de la synchronisation. */
-  if (saisieBudget(t)) return;
-  if (saisieDeck(t)) return;
-  if (t.dataset.sim) return reglageSimulation(t);
-  if (t.dataset.tsalon) return reglageSalon(t);
-  if (t.dataset.arret) return caseArret(t);
+  if (saisieBudget(el)) return;
+  if (saisieDeck(el)) return;
+  if (el.dataset.sim) return reglageSimulation(el);
+  if (el.dataset.tsalon) return reglageSalon(el);
+  if (el.dataset.arret) return caseArret(el);
 });
 
 document.addEventListener('change', ev => {
-  const t = ev.target;
+  const el = ev.target;
   /* La section « Synchronisation » : ses champs agissent sur place. */
-  if (gestesNuageChange(t)) return;
+  if (gestesNuageChange(el)) return;
   /* Les sélecteurs et les cases de la fenêtre d'un deck : ils ne lèvent pas
      d'évènement `input` sur tous les navigateurs. */
-  if (saisieDeck(t)) return;
-  if (t.dataset.act === 'catNumeriques') {
-    modifieBrouillon(() => { S.catalogueNumeriques = !!t.checked; });
-    apresReglage('Réglage des cartes numériques modifié : les candidates sont rebâties.');
+  if (saisieDeck(el)) return;
+  if (el.dataset.act === 'catNumeriques') {
+    modifieBrouillon(() => { S.catalogueNumeriques = !!el.checked; });
+    apresReglage(t('reglage.numeriques'));
     return;
   }
   /* Le thème : il agit au clic, et rien n'est à repeindre — les deux palettes
      vivent dans la feuille de style, le navigateur recalcule les couleurs. */
-  if (t.dataset.act === 'modeSombre') {
-    basculeTheme(t.checked);
+  if (el.dataset.act === 'modeSombre') {
+    basculeTheme(el.checked);
     return;
   }
-  if (t.dataset.act === 'toggleRarete') {
-    modifieBrouillon(() => basculerRarete(t.dataset.rarete || ''));
-    apresReglage('Filtre par rareté modifié : les cartes retenues et les suggestions sont recalculées.');
+  /* La langue agit au clic, comme le thème : tout se repeint dans l'autre (js/langue.js). */
+  if (el.dataset.act === 'langue') {
+    changeLangue(el.value);
     return;
   }
-  if (t.dataset.act === 'filtreLegal') {
-    modifieBrouillon(() => { S.filtreLegal = !!t.checked; });
-    apresReglage('Filtre de légalité modifié : les cartes retenues et les suggestions sont recalculées.');
+  /* La surcouche traduite des cartes : même chose, au clic (js/cartesFr.js). */
+  if (el.dataset.act === 'surcouche') {
+    basculeSurcouche('atelier', !!el.checked);
+    return;
+  }
+  if (el.dataset.act === 'toggleRarete') {
+    modifieBrouillon(() => basculerRarete(el.dataset.rarete || ''));
+    apresReglage(t('reglage.rarete'));
+    return;
+  }
+  if (el.dataset.act === 'filtreLegal') {
+    modifieBrouillon(() => { S.filtreLegal = !!el.checked; });
+    apresReglage(t('reglage.legalite'));
     return;
   }
   /* La fenêtre « Affichage » d'une liste : ses réglages vont au brouillon, et
@@ -174,23 +189,23 @@ document.addEventListener('change', ev => {
      seul chemin par lequel une vue, un nombre de colonnes, un groupement ou un
      tri se règle : les menus posés dans les barres agissaient au premier geste
      et repeignaient des centaines de vignettes à chaque essai. */
-  if (t.dataset.aff) {
-    reglageAffichage(t.dataset.aff, t);
+  if (el.dataset.aff) {
+    reglageAffichage(el.dataset.aff, el);
     return;
   }
-  if (t.dataset.act === 'format') {
+  if (el.dataset.act === 'format') {
     modifieBrouillon(() => {
-      S.format = t.value;
+      S.format = el.value;
       if (S.format === 'perso') S.custom.commander = fmt().commander;
     });
-    apresReglage('Format changé : légalité, taille et suggestions sont repris.');
+    apresReglage(t('reglage.format'));
     return;
   }
-  if (t.dataset.act === 'chooseCmd') {
-    if (t.value) {
-      S.commander = t.value;
+  if (el.dataset.act === 'chooseCmd') {
+    if (el.value) {
+      S.commander = el.value;
       renderAll();
-      toast(`Commandant désigné : ${t.value}.`);
+      toast(t('reglage.cmdDesigne', {nom: el.value}));
     }
     return;
   }
@@ -299,6 +314,7 @@ function demarrer() {
   /* Le thème d'abord : le petit script de `index.html` a déjà peint la page du
      bon côté, mais la sauvegarde peut porter un autre choix que sa clé. */
   reprendTheme();
+  appliqueLangueStatique();
   renderAll();
   loadSymbology();
   reprendreArchetypesEdhrec().then(trouve => {
@@ -318,6 +334,8 @@ function demarrer() {
   /* Le retour de connexion que l'adresse peut porter, puis un tirage de fond. */
   nuageDemarrer();
   demarreForge();
+  /* Les visuels de ses decks, gardés sur l'appareil, une fois l'atelier au calme (js/visuelsLocaux.js). */
+  planifieVisuelsDecks(8000);
   if (!rejoindreDepuisAdresse()) chercheTableSauvee();
 }
 

@@ -21,7 +21,7 @@ FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   if (t.SubsForEach !== 'True') return yield* g(P, t, env);
   const faces = forgeNombre(P, t.Sides || 6, env), n = forgeNombre(P, t.Amount || 1, env), r = [];
   for (let k = 0; k < n; k++) r.push(1 + entierHasard(P.rng, faces));
-  jn(P, `${P.joueurs[env.ctrl].nom} lance ${n} dés : ${r.join(', ')}`);
+  jn(P, 'jn.lanceDes', {jo: P.joueurs[env.ctrl].nom, n, jets: r.join(', ')});
   varsDe(env.ctx).Doubles = n > 1 && r.every(x => x === r[0]) ? 1 : 0;
   for (const v of r) {
     emet(P, {t: 'de', joueur: env.ctrl, n: v});
@@ -55,13 +55,13 @@ FORGE_API.Clone.gen = (g => function* (P, t, env) {
   if (!t.CloneTarget) return yield* g(P, t, env);
   const cands = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices || 'Card', env.src, env.ctrl, env)).map(o => o.id);
   if (!cands.length) return;
-  const [id] = yield* choisitCartes(P, env.ctrl, cands, 1, t.ChoiceTitle || 'Choisir', 'cartes', t.ChoiceOptional === 'True' ? 0 : 1);
+  const [id] = yield* choisitCartes(P, env.ctrl, cands, 1, t.ChoiceTitle || msg('qv.choisir'), 'cartes', t.ChoiceOptional === 'True' ? 0 : 1);
   const m = id != null ? obj(P, id) : null;
   if (!m) return;
   const cibles = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, String(t.CloneTarget).replace(/^Valid /, ''), env.src, env.ctrl, env) && (t.ExcludeChosen !== 'True' || o.id !== m.id));
   for (const o of cibles) { o.def = defCopie(m.def, t, null); o.copie = true; }
   P.ver++;
-  jn(P, `${cibles.length} jeton(s) deviennent des copies de ${m.def.nom}`);
+  jn(P, 'jn.jetonsCopies', {n: cibles.length, carte: m.def.nom});
 })(FORGE_API.Clone.gen);
 
 /* —— Cosima ———————————————————————————————————————————————— */

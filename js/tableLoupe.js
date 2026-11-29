@@ -85,19 +85,19 @@ function objetVisible(id) {
 /* Ce que la partie a fait à un permanent, en mots. */
 function etatEnMots(o, v) {
   const m = [];
-  if (o.ctrl != null && v.joueurs[o.ctrl]) m.push('à ' + v.joueurs[o.ctrl].nom);
-  if (o.bless) m.push(`${o.bless} blessure${o.bless > 1 ? 's' : ''}`);
+  if (o.ctrl != null && v.joueurs[o.ctrl]) m.push(t('loupe.a', {nom: v.joueurs[o.ctrl].nom}));
+  if (o.bless) m.push(t('loupe.blessures', {n: o.bless}));
   Object.keys(o.marq || {}).forEach(k => { if (o.marq[k]) m.push(`${NOMS_MARQUEURS[k] || k} ×${o.marq[k]}`); });
-  if (o.engage) m.push('engagée');
-  if (o.malade) m.push("mal d'invocation");
-  if (o.attaque) m.push('attaque ' + (o.attaque.j != null && v.joueurs[o.attaque.j] ? v.joueurs[o.attaque.j].nom : 'un planeswalker'));
-  if (o.bloque != null) m.push('bloque');
-  if (o.jeton) m.push('jeton');
+  if (o.engage) m.push(t('loupe.engagee'));
+  if (o.malade) m.push(t('loupe.mal'));
+  if (o.attaque) m.push(t('loupe.attaque', {nom: o.attaque.j != null && v.joueurs[o.attaque.j] ? v.joueurs[o.attaque.j].nom : t('loupe.unPlaneswalker')}));
+  if (o.bloque != null) m.push(t('loupe.bloque'));
+  if (o.jeton) m.push(t('loupe.jeton'));
   return m.join(' · ');
 }
 
 /* Les symboles d'un texte d'oracle, en pastilles. */
-const texteOracleHTML = t => esc(t).replace(/ \/\/ /g, '<br>').replace(/\{([^}]+)\}/g, (_, s) => symIcon(s, 'sm'));
+const texteOracleHTML = txt => esc(txt).replace(/ \/\/ /g, '<br>').replace(/\{([^}]+)\}/g, (_, s) => symIcon(s, 'sm'));
 
 /* Ce qu'on peut faire de la carte maintenant, en boutons. */
 function actionsLoupe(id) {
@@ -107,8 +107,8 @@ function actionsLoupe(id) {
     .map(([a, i]) => `<button type="button" class="btn pri" data-act="tAction" data-i="${i}">${esc(a.label)}</button>`).join('');
   if (q.q === 'bloqueurs') return blocagesLoupe(q, id);
   const e = etatChoix(id);
-  if (e === 'choix') return `<button type="button" class="btn pri" data-act="tCarte" data-id="${id}">Choisir</button>`;
-  if (e === 'choisi') return `<button type="button" class="btn" data-act="tCarte" data-id="${id}">Retirer du choix</button>`;
+  if (e === 'choix') return `<button type="button" class="btn pri" data-act="tCarte" data-id="${id}">${t('loupe.choisir')}</button>`;
+  if (e === 'choisi') return `<button type="button" class="btn" data-act="tCarte" data-id="${id}">${t('loupe.retirerChoix')}</button>`;
   return '';
 }
 
@@ -118,8 +118,8 @@ function blocagesLoupe(q, id) {
   const bi = q.options.findIndex(o => o.id === id);
   if (bi < 0) return '';
   const ai = selDe(q).paires.get(bi);
-  return q.options[bi].legaux.filter(a => a !== ai).map(a => `<button type="button" class="btn pri" data-act="tBloque" data-i="${bi}" data-a="${a}">Bloquer ${esc(q.attaquants[a].label)}</button>`).join('')
-    + (ai != null ? `<button type="button" class="btn" data-act="tRetirePaire" data-i="${bi}">Annuler ce blocage</button>` : '');
+  return q.options[bi].legaux.filter(a => a !== ai).map(a => `<button type="button" class="btn pri" data-act="tBloque" data-i="${bi}" data-a="${a}">${esc(t('loupe.bloquer', {nom: q.attaquants[a].label}))}</button>`).join('')
+    + (ai != null ? `<button type="button" class="btn" data-act="tRetirePaire" data-i="${bi}">${t('front.annulerBlocage')}</button>` : '');
 }
 
 function loupeHTML(v) {
@@ -132,18 +132,18 @@ function loupeHTML(v) {
   const img = imageCarte(o.nom, 'normal');
   const etat = etatEnMots(o, v), actions = actionsLoupe(o.id);
   return `<div class="tl-voile" data-act="tFermeLoupe"></div>
-    <div class="tl" role="dialog" aria-label="${esc(o.nom)}">
-      <div class="tl-carte tc" data-teinte="${teinteCarte(f)}"><span class="tc-corps">
-        <span class="tc-cadre"><span class="tc-nom">${esc(o.nom)}</span><span class="tc-type">${esc(f.type || '')}</span></span>
-        ${img ? `<span class="tc-img" style="background-image:url('${esc(img)}')"></span>` : ''}</span></div>
+    <div class="tl" role="dialog" aria-label="${esc(nomAffiche(o.nom))}">
+      <div class="tl-colcarte"><div class="tl-carte tc" data-teinte="${teinteCarte(f)}"><span class="tc-corps">
+        <span class="tc-cadre"><span class="tc-nom">${esc(nomAffiche(o.nom))}</span><span class="tc-type">${esc(typeAffiche(o.nom, f.type || ''))}</span></span>
+        ${img ? `<span class="tc-img" style="background-image:url('${esc(img)}')"></span>${surcoucheFr(o.nom, null, 'table')}` : ''}</span></div>${img ? boutonSurcouche(o.nom, null, 'table') : ''}</div>
       <div class="tl-info">
-        <div class="tl-titre"><b>${esc(o.nom)}</b> ${String(f.cout || '').replace(/\{([^}]+)\}/g, (_, s) => symIcon(s, 'sm'))}</div>
-        <div class="small muted">${esc(f.type || '')}${pt ? ' · <b class="tl-pt">' + pt + '</b>' : ''}${o.marq && o.marq.loyaute != null ? ' · loyauté ' + o.marq.loyaute : ''}</div>
+        <div class="tl-titre"><b${titreNomAnglais(o.nom)}>${esc(nomAffiche(o.nom))}</b> ${String(f.cout || '').replace(/\{([^}]+)\}/g, (_, s) => symIcon(s, 'sm'))}</div>
+        <div class="small muted">${esc(typeAffiche(o.nom, f.type || ''))}${pt ? ' · <b class="tl-pt">' + pt + '</b>' : ''}${o.marq && o.marq.loyaute != null ? ' · ' + NOMS_MARQUEURS.loyaute + ' ' + o.marq.loyaute : ''}</div>
         ${etat ? `<div class="small tl-etat">${esc(etat)}</div>` : ''}
-        <div class="small tl-oracle">${texteOracleHTML(f.texte || '')}</div>
-        ${f.couv && f.couv !== 'complete' ? `<div class="small muted">Le moteur la joue en partie : ${esc(f.couv)}</div>` : ''}
+        <div class="small tl-oracle">${texteOracleHTML(texteAffiche(o.nom, f.texte || ''))}</div>
+        ${f.couv && f.couv !== 'complete' ? `<div class="small muted">${esc(t('loupe.couv', {etat: t('couv.' + f.couv)}))}</div>` : ''}
         ${actions ? `<div class="tl-actions">${actions}</div>` : ''}
       </div>
-      <button type="button" class="btn sm tl-ferme" data-act="tFermeLoupe" aria-label="Fermer">✕</button>
+      <button type="button" class="btn sm tl-ferme" data-act="tFermeLoupe" aria-label="${t('commun.fermer')}">✕</button>
     </div>`;
 }

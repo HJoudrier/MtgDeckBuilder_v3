@@ -33,7 +33,7 @@ FORGE_API.FlipCoin.gen = (g => function* (P, t, env) {
     varsDe(env.ctx).X = 1;
     yield* joueSous(P, env, nom);
   }
-  jn(P, `${n} pièces : ${faces} pile`);
+  jn(P, 'jn.pieces', {n, faces});
 })(FORGE_API.FlipCoin.gen);
 FORGE_API.FlipCoin.prepare = (p => (t, op) => /^\d+$/.test(t.Amount || '') && t.NoCall === 'True' ? sousEffets(op, [t.WinSubAbility, t.LoseSubAbility, t.HeadsSubAbility, t.TailsSubAbility]) : p(t, op))(FORGE_API.FlipCoin.prepare);
 forgeSait('param', 'FlipCoin.Amount');
@@ -71,7 +71,7 @@ FORGE_API.Effect.gen = (g => function* (P, t, env) {
     couverture: {etat: 'complete', manque: []}, coutTexte: '', typeLigne: 'Emblem', texteOracle: '', source: 'forge'};
   const j = env.ctrl, o = creeObjet(P, nouvelleCarte(P, def, j, false, true), j, 'commandement');
   P.joueurs[j].commandement.push(o.id); P.ver++;
-  jn(P, `${P.joueurs[j].nom} reçoit un emblème : ${def.nom}`);
+  jn(P, 'jn.embleme', {jo: P.joueurs[j].nom, carte: def.nom});
 })(FORGE_API.Effect.gen);
 forgeSait('param', 'Effect.Abilities');
 
@@ -81,6 +81,6 @@ FORGE_API.ChooseNumber.gen = (g => function* (P, t, env) {
   const j = joueursForge(P, t, env)[0];
   if (j == null) return;
   const max = Math.min(12, manaDispo(P, j)), options = Array.from({length: max + 1}, (_, k) => String(k));
-  choixDe(P, env.src).nombre = yield* choisitUn(P, j, options, 'Combien de mana payer ?', Math.min(3, max), env.ctx.source);
+  choixDe(P, env.src).nombre = yield* choisitUn(P, j, options, msg('q.combienMana'), Math.min(3, max), env.ctx.source);
 })(FORGE_API.ChooseNumber.gen);
 forgeSait('param', 'ChooseNumber.ChooseAnyNumber');

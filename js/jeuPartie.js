@@ -29,7 +29,7 @@ function* mulligans(P) {
     J.mulligans = n;
     const dessous = n - (P.nb >= 3 && n > 0 ? 1 : 0);
     if (dessous > 0) {
-      const choix = yield* choisitCartes(P, j, J.main.slice(), dessous, 'Mettre dessous', 'dessous');
+      const choix = yield* choisitCartes(P, j, J.main.slice(), dessous, msg('qv.mettreDessous'), 'dessous');
       choix.forEach(id => {
         retireDe(J.main, id);
         obj(P, id).zone = 'bibliotheque';
@@ -37,7 +37,7 @@ function* mulligans(P) {
         J.bibliotheque.unshift(id);
       });
     }
-    jn(P, `${J.nom} garde ${J.main.length} cartes`);
+    jn(P, 'jn.garde', {jo: J.nom, n: J.main.length});
   }
 }
 
@@ -73,5 +73,6 @@ function cloturePartie(P) {
   if (!P.fin) return;
   P.fin.tour = P.tour;
   P.fin.tours = P.joueurs.map(J => J.tours);
-  jn(P, P.fin.nulle ? `Partie nulle (${P.fin.raison})` : `${P.joueurs[P.fin.gagnant].nom} gagne`);
+  if (P.fin.nulle) jn(P, 'jn.nulle', {raison: msg('raison.' + P.fin.raison)});
+  else jn(P, 'jn.gagne', {jo: P.joueurs[P.fin.gagnant].nom});
 }

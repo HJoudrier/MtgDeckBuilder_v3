@@ -21,12 +21,13 @@ const FILTRES_VIDE = {
   cmcMin:'', cmcMax:'', prixMin:'', prixMax:''
 };
 
-/* Bornes numériques : [clé min, clé max, champ de la carte, libellé]. */
+/* Bornes numériques : [clé min, clé max, champ de la carte]. Le libellé se
+   lit sous « filtre.borne. » suivi du champ (js/filtres.js). */
 const FILTRES_BORNES = [
-  ['forceMin', 'forceMax', 'force', 'Force'],
-  ['enduranceMin', 'enduranceMax', 'endurance', 'Endurance'],
-  ['cmcMin', 'cmcMax', 'cmc', 'Coût de mana'],
-  ['prixMin', 'prixMax', 'price', 'Prix']
+  ['forceMin', 'forceMax', 'force'],
+  ['enduranceMin', 'enduranceMax', 'endurance'],
+  ['cmcMin', 'cmcMax', 'cmc'],
+  ['prixMin', 'prixMax', 'price']
 ];
 
 /* ---------------------------------------------------------------------
@@ -72,18 +73,18 @@ function libelleArchetype(slug) {
    sans exception : le nôtre pour les thèmes courants, sinon celui
    qu'EDHREC publie, sinon une phrase formée sur son nom. */
 function resumeArchetype(slug) {
-  // le nôtre d'abord : il est en français, comme le reste de la liste
+  // le nôtre d'abord : il est dans la langue de l'affichage, comme le reste de la liste
   if (ARCH_RESUMES[slug]) return ARCH_RESUMES[slug];
   const charge = ARCH_BASE.themes[slug];
   if (charge && charge.desc) return charge.desc;
-  const t = (ARCH_BASE.liste || []).find(x => x.slug === slug);
-  if (t && t.desc) return t.desc;
+  const th = (ARCH_BASE.liste || []).find(x => x.slug === slug);
+  if (th && th.desc) return th.desc;
 
   const nom = libelleArchetype(slug);
   const famille = nom.replace(/\s*(tribal|typal|deck[s]?)\s*/ig, '').trim();
   if (/tribal|typal/i.test(nom) || /-(tribal|typal)$/i.test(slug))
-    return `Decks bâtis autour des créatures ${famille} et de ce qui les renforce.`;
-  return `Les cartes les plus jouées dans les decks ${famille || nom}.`;
+    return t('arch.tribal', {famille});
+  return t('arch.plusJouees', {nom: famille || nom});
 }
 
 /* Les archétypes proposés : ceux qu'EDHREC publie. */
