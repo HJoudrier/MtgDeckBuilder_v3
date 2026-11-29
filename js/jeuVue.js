@@ -101,6 +101,8 @@ function suffixeLancer(P, o, a) {
     : v === 'omen' || v === 'dos' || v === 'aventure' ? dos
     : v === 'prepare' ? (dos ? dos + ', préparé' : 'préparé')
     : /^(replicate|squad|multikicker)$/.test(base) && n ? `${base} ×${n[0]}`
+    /* Un coût alternatif de la carte elle-même (`alt<i>`, l'indice de sa statique) : à zéro, il se dit. */
+    : base === 'alt' && n && d && d.statiques && d.statiques[+n[0]] && d.statiques[+n[0]].t && d.statiques[+n[0]].t.Cost === '0' ? 'sans payer son coût'
     : base === 'alt' || base === 'altX' ? 'coût alternatif'
     : base === 'exile' && n ? `en exilant ${n[0]} carte${n[0] > 1 ? 's' : ''} bleue${n[0] > 1 ? 's' : ''}`
     : base === 'emerge' && n && obj(P, +n[0]) ? `emerge, en sacrifiant ${obj(P, +n[0]).def.nom}`
@@ -138,7 +140,9 @@ function questionPourUI(P, q) {
     sourceNom: q.source && obj(P, q.source) ? obj(P, q.source).def.nom : '',
     /* La carte et la capacité qui posent la question, même si elle a déjà quitté le champ. */
     contexte: contexteQuestion(P, q)};
-  const ref = c => (c && typeof c === 'object') ? {j: c.j, label: libelleRef(P, c)} : {id: c, label: libelleRef(P, c)};
+  /* Une capacité sur la pile se nomme par sa source ; `capacite` le dit à la table (js/forgeCiblesPile.js). */
+  const ref = c => (c && typeof c === 'object') ? {j: c.j, label: libelleRef(P, c)}
+    : {id: c, label: libelleRef(P, c), ...(typeof capacitePile === 'function' && capacitePile(P, c) ? {capacite: true} : {})};
   switch (q.q) {
     case 'priorite': return {...base, options: q.options.map(a => ({k: a.k, id: a.id, i: a.i, depuis: a.depuis, label: libelleAction(P, a),
       ...(a.k === 'mana' ? {option: a.option} : a.k === 'reglage' ? {manuel: a.manuel} : {})}))};

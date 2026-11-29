@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2223 fonctions**, 382 modules, 2687 Ko de JavaScript.
+**2228 fonctions**, 383 modules, 2692 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -83,7 +83,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuPartie.js`](#jsjeupartiejs) | Une partie, du mélange à la fin | 4 | 78 |
 | [`jeuPilote.js`](#jsjeupilotejs) | Dérouler une partie, question après question | 6 | 99 |
 | [`jeuCopie.js`](#jsjeucopiejs) | Copier une partie, et la reprendre | 7 | 118 |
-| [`jeuVue.js`](#jsjeuvuejs) | Ce qu'un joueur voit de la partie | 9 | 166 |
+| [`jeuVue.js`](#jsjeuvuejs) | Ce qu'un joueur voit de la partie | 9 | 170 |
 | [`jeuPileExplique.js`](#jsjeupileexpliquejs) | Dire ce qui est sur la pile, et ce qui se résout | 7 | 96 |
 | [`jeuArrets.js`](#jsjeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
 | [`forgeValide.js`](#jsforgevalidejs) | Le langage de filtres de Forge | 13 | 309 |
@@ -109,7 +109,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeCopiesC.js`](#jsforgecopiescjs) | Des copies de plus, III (lot F89) | 0 | 66 |
 | [`forgeEffetsG.js`](#jsforgeeffetsgjs) | Les mécaniques de partie de Forge | 10 | 284 |
 | [`forgeDephasage.js`](#jsforgedephasagejs) | Le phasing : hors du champ sans le quitter | 1 | 30 |
-| [`forgeEffetsH.js`](#jsforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 283 |
+| [`forgeEffetsH.js`](#jsforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 260 |
 | [`forgeEntrees.js`](#jsforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 9 | 159 |
 | [`forgeDurees.js`](#jsforgedureesjs) | Ce qui dure sur un objet, et les attributs | 7 | 146 |
 | [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 206 |
@@ -228,6 +228,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEnchantementsG.js`](#jsforgeenchantementsgjs) | Les enchantements d'EDHREC : le déphasage | 1 | 83 |
 | [`forgeEnchantementsH.js`](#jsforgeenchantementshjs) | Les enchantements d'EDHREC : les types notés | 2 | 73 |
 | [`forgeBlocMultiple.js`](#jsforgeblocmultiplejs) | Un bloqueur qui arrête plusieurs attaquants | 4 | 47 |
+| [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 5 | 117 |
 | [`iaValeur.js`](#jsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 124 |
 | [`iaPriorite.js`](#jsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -1734,7 +1735,7 @@ Copier une partie, et la reprendre. *7 fonctions, 118 lignes, 5.2 Ko.*
 
 ## js/jeuVue.js
 
-Ce qu'un joueur voit de la partie. *9 fonctions, 166 lignes, 11 Ko.*
+Ce qu'un joueur voit de la partie. *9 fonctions, 170 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2123,7 +2124,7 @@ Le phasing : hors du champ sans le quitter. *1 fonctions, 30 lignes, 1.6 Ko.*
 
 ## js/forgeEffetsH.js
 
-Les marqueurs qu'on double ou déplace, le nom. *8 fonctions, 283 lignes, 18 Ko.*
+Les marqueurs qu'on double ou déplace, le nom. *8 fonctions, 260 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3430,6 +3431,18 @@ Un bloqueur qui arrête plusieurs attaquants. *4 fonctions, 47 lignes, 2.2 Ko.*
 | `blocSupplementaire(P, cb, b, a)` | Un deuxième blocage de `b`, contre un attaquant qu'il n'arrête pas déjà. |
 | `retireBloc(cb, b, a)` | Un bloqueur ne bloque plus cet attaquant ; il garde les autres. |
 | `repartitionBloqueur(P, b, a, force)` | Les coups d'un bloqueur : un seul attaquant, ou sa force répartie. |
+
+## js/forgeCiblesPile.js
+
+Viser une capacité sur la pile. *5 fonctions, 117 lignes, 6.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `capacitePile(P, id)` | L'élément de pile d'une capacité, par son identifiant. |
+| `ciblesDeCapacite(it)` | — |
+| `capaciteVisable(P, it, d, src, ctrl)` | Cette capacité répond-elle à l'emplacement ? Son genre, son contrôleur, et, si le filtre en dit plus que « Card », sa source. |
+| `elementsVises(P, t, env)` | Les éléments de pile visés par l'effet : sorts et capacités. |
+| `changeCibles(P, t, env)` | « Change the target of target spell or ability » : chaque emplacement à une cible en reçoit une autre, légale pour celui qui contrôle l'élément. |
 
 ## js/iaValeur.js
 
@@ -5855,7 +5868,7 @@ La table, peinte depuis une vue. *10 fonctions, 166 lignes, 8.6 Ko.*
 
 ## js/tableQuestions.js
 
-Répondre à une question du moteur, à la main. *14 fonctions, 169 lignes, 9.2 Ko.*
+Répondre à une question du moteur, à la main. *14 fonctions, 169 lignes, 9.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|

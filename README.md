@@ -207,6 +207,7 @@ js/                 modules, chargés dans cet ordre :
   forgeEnchantementsG.js  le déphasage lié à un hôte : Out of Time, The Phasing of Zhalfir
   forgeEnchantementsH.js  types notés (Long List of the Ents), Triple Triad, RememberedPlayer
   forgeBlocMultiple.js  un bloqueur qui arrête plusieurs attaquants (CanBlockAmount)
+  forgeCiblesPile.js  viser une capacité sur la pile : détourner (Deflecting Swat), contrecarrer (Stifle)
   forgeDephasage.js  le phasing : hors du champ sans le quitter, de retour au dégagement
   forgeFouilles.js  fouiller sa bibliothèque : SearchedLibrary, cartes révélées
   forgeCapacitesAccordees.js  GainsAbilitiesOf : avoir les capacités activées des autres

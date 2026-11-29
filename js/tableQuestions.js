@@ -101,7 +101,7 @@ function chipsChoix(q, s, v) {
   }
   return rangee('choix', q.options.map((o, i) => {
     const etat = s.choix.has(i) ? 'choisi' : 'choix';
-    if (o && o.id != null) return tuile({id: o.id, nom: o.label}, v, {act: 'tChoix', i, etat, fiches: q.cartes});
+    if (o && o.id != null) return tuile({id: o.id, nom: o.label}, v, {act: 'tChoix', i, etat, fiches: q.cartes, legende: o.capacite ? 'sa capacité' : ''});
     return `<button type="button" class="tq-mot ${etat}" data-act="tChoix" data-i="${i}">${esc(o && o.label != null ? o.label : String(o))}</button>`;
   }).join(''), 'tq-choix');
 }

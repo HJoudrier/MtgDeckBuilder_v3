@@ -219,33 +219,10 @@ forgeEffet('Learn', [], function* (P, t, env) {
 
 const memeCible = (a, b) => (a && typeof a === 'object' ? 'j' + a.j : a) === (b && typeof b === 'object' ? 'j' + b.j : b);
 
-/* « Change the target of target spell with a single target » : chaque
-   emplacement à une cible en reçoit une autre, légale pour le lanceur du
-   sort. `DefinedMagnet$` impose la nouvelle (Spellskite) ; sinon qui
-   résout choisit — l'IA, comme si elle lançait le sort. */
+/* « Change the target of target spell or ability » : l'effet vit dans
+   js/forgeCiblesPile.js, qui sait aussi viser une capacité sur la pile. */
 forgeEffet('ChangeTargets', ['Optional', 'DefinedMagnet', 'ChangeSingleTarget'], function* (P, t, env) {
-  const sorts = (env.op.slot != null ? ciblesForge(P, env, false) : forgeDefinis(P, t.Defined || 'Targeted', env)).filter(o => o && o.j == null && o.zone === 'pile');
-  const aimant = t.DefinedMagnet ? forgeDefinis(P, t.DefinedMagnet, env)[0] : null;
-  for (const s of sorts) {
-    const item = P.pile.find(it => it.sort && it.id === s.id), so = item && obj(P, item.id);
-    if (!item || !so) continue;
-    for (const ef of item.effets) for (let si = 0; si < (ef.slots || []).length; si++) {
-      const avant = ef.cibles[si] || [];
-      if (avant.length !== 1) continue;
-      const cands = ciblesLegales(P, ef.slots[si], so, item.ctrl, so.def.couleurs).filter(c => !memeCible(c, avant[0]));
-      if (!cands.length) continue;
-      let k = -1;
-      if (aimant) k = cands.findIndex(c => memeCible(c, aimant.j != null ? {j: aimant.j} : aimant.id));
-      else {
-        const r = yield question(P, env.ctrl, 'cibles', cands, {min: t.Optional === 'True' ? 0 : 1, max: 1, multi: true,
-          source: env.src && env.src.id, extra: {slot: ef.slots[si], indice: si, ops: ef.ops}});
-        k = Array.isArray(r) ? (r.length ? r[0] : -1) : r;
-      }
-      if (k == null || k < 0 || cands[k] == null) continue;
-      ef.cibles[si] = [cands[k]];
-      jn(P, `${so.def.nom} change de cible`);
-    }
-  }
+  yield* changeCibles(P, t, env);
 }, (t, op) => { op.op = 'forge'; op.hostile = true; });
 
 /* —— Une phase de plus ——————————————————————————————————————————— */
