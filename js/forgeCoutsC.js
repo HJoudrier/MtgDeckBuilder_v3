@@ -58,7 +58,7 @@ variantesEtendues = (g => function (P, j, o, depuis, essaie) {
     if (src.id === o.id || src.ctrl !== j || t.ValidSA === 'Spell.Self') continue;
     const type = (/^Spell\.(\w+)$/.exec(t.ValidSA) || [])[1], filtre = t.ValidCard || (type ? 'Card.' + type : null);
     if (filtre && !forgeValideDef(o.def, filtre, src.ctrl, j, o.id, P)) continue;
-    const env = envStatique(src, s), c = coutForge(t.Cost);
+    const env = envCout(src, s), c = coutForge(t.Cost);
     if (c && conditionForge(P, t, env)) essaie('alt' + k++, coutSort(P, j, o, depuis, c.cout.mana), autresCout(c.cout));
   }
 })(variantesEtendues);
@@ -102,7 +102,7 @@ capaciteReduite = (g => function (P, j, o, k) {
   for (const mode of ['ReduceCost', 'RaiseCost']) for (const {src, s} of statiquesMode(P, mode)) {
     const t = s.t;
     if (t.Cost || t.ValidTarget || !(t.Type === 'Ability' || /Activated|Ability/.test(t.ValidSpell || '')) || !viseCapacite(P, t, src, j, o, k)) continue;
-    const env = envStatique(src, s);
+    const env = envCout(src, s);
     if (!conditionForge(P, t, env)) continue;
     const n = forgeNombre(P, t.Amount || 1, env);
     if (mode === 'ReduceCost') { moins += n; if (t.MinMana) min = Math.max(min, +t.MinMana); } else plus += n;
