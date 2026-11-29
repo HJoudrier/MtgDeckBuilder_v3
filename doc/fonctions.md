@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2200 fonctions**, 380 modules, 2673 Ko de JavaScript.
+**2223 fonctions**, 382 modules, 2687 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -360,8 +360,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`liaisonCode.js`](#jsliaisoncodejs) | Ce que les deux QR codes transportent, au plus court | 10 | 127 |
 | [`liaisonSdp.js`](#jsliaisonsdpjs) | Lire une description WebRTC, en rebâtir une | 5 | 75 |
 | [`liaison.js`](#jsliaisonjs) | Deux navigateurs reliés sans serveur | 7 | 114 |
-| [`tableHote.js`](#jstablehotejs) | La partie que ce navigateur héberge | 20 | 264 |
-| [`tableImages.js`](#jstableimagesjs) | Le visuel d'une carte, à la table | 4 | 84 |
+| [`tableHote.js`](#jstablehotejs) | La partie que ce navigateur héberge | 20 | 266 |
+| [`visuels.js`](#jsvisuelsjs) | Le visuel de chaque face, par son nom | 12 | 143 |
+| [`visuelsLocaux.js`](#jsvisuelslocauxjs) | Les visuels gardés sur l'appareil, et chargés d'avance | 12 | 167 |
+| [`tableImages.js`](#jstableimagesjs) | Le visuel d'une carte, à la table | 3 | 49 |
 | [`tableCartes.js`](#jstablecartesjs) | Une carte posée sur la table | 12 | 129 |
 | [`tableJoueurs.js`](#jstablejoueursjs) | Ce qu'on sait d'un joueur, d'un coup d'œil | 4 | 62 |
 | [`tableDispositions.js`](#jstabledispositionsjs) | Trois façons de disposer la table | 14 | 145 |
@@ -384,12 +386,12 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableMouvements.js`](#jstablemouvementsjs) | Les cartes voyagent | 11 | 138 |
 | [`tableSalon.js`](#jstablesalonjs) | Le salon : qui s'assoit à la table, avec quel deck | 13 | 141 |
 | [`tableLiaison.js`](#jstableliaisonjs) | Les invités de l'hôte | 23 | 188 |
-| [`tableInvite.js`](#jstableinvitejs) | Rejoindre la table d'un autre | 14 | 135 |
-| [`tableReprise.js`](#jstablereprisejs) | Reprendre une partie après un rechargement | 4 | 70 |
+| [`tableInvite.js`](#jstableinvitejs) | Rejoindre la table d'un autre | 14 | 139 |
+| [`tableReprise.js`](#jstablereprisejs) | Reprendre une partie après un rechargement | 4 | 71 |
 | [`tableAnnuler.js`](#jstableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenArrets.js`](#jsfenarretsjs) | Les arrêts de la table | 5 | 55 |
 | [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 108 |
-| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 334 |
+| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 336 |
 | [`icones.js`](#jsiconesjs) |  | 0 | 21 |
 
 ## js/reglesEffets.js
@@ -5586,7 +5588,7 @@ Deux navigateurs reliés sans serveur. *7 fonctions, 114 lignes, 5 Ko.*
 
 ## js/tableHote.js
 
-La partie que ce navigateur héberge. *20 fonctions, 264 lignes, 13 Ko.*
+La partie que ce navigateur héberge. *20 fonctions, 266 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5616,20 +5618,68 @@ La partie que ce navigateur héberge. *20 fonctions, 264 lignes, 13 Ko.*
 | `TABLE` | — |
 | `VITESSES` | Les vitesses de la table, réglées au menu (`S.table.vitesse`). |
 
-## js/tableImages.js
+## js/visuels.js
 
-Le visuel d'une carte, à la table. *4 fonctions, 84 lignes, 3.6 Ko.*
+Le visuel de chaque face, par son nom. *12 fonctions, 143 lignes, 7.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `imageConnue(nom)` | Le visuel que l'atelier ou l'archive connaît déjà, sans réseau. |
-| `imageCarte(nom, version = 'normal')` | L'adresse du visuel d'une carte : `normal` pour la carte entière, `art_crop` pour l'illustration seule. |
-| `demandeImage(nom)` | — |
-| `chercheImagesTable()` | Les noms en attente, par lots de soixante-quinze. |
+| `cleVisuel(nom)` | — |
+| `artDe(u)` | L'illustration seule, sur le même chemin du CDN de Scryfall. |
+| `noteVisuel(nom, u, fam)` | — |
+| `familleVisuel(nom, faces)` | Les clés d'une carte entière : son nom, et chacune de ses faces. |
+| `noteFaces(nom, recto, verso)` | Les faces d'un nom complet et leurs images : le recto prête la sienne au nom entier et aux faces qui n'en ont pas (cartes scindées, aventures). |
+| `facesLocales(nom)` | Ce que l'atelier ou l'archive sait d'un nom, sans réseau. |
+| `noteScryfall(sc)` | Une réponse de Scryfall, versée face par face. |
+| `resousVisuels(noms)` | Les noms dont on n'a encore aucun visuel : l'atelier et l'archive d'abord, Scryfall pour le reste. |
+| `requeteJeton(j)` | La requête d'un jeton : son nom exact, sa couleur, sa force et son endurance quand elles sont fixes. |
+| `resousJetons(jetons)` | Les jetons et les emblèmes, un par un : le plus récent qui répond à la requête, puis, à défaut, n'importe quel jeton de ce nom. |
+| `jetonsDeFiche(f)` | — |
+| `lisJetonsDeFiche(f)` | — |
 
 | Donnée | Rôle |
 |---|---|
-| `IMAGES_TABLE` | Nom normalisé → adresse du visuel « normal », ou '' quand personne ne le connaît. |
+| `VISUELS` | `index` : nom normalisé d'une face → {n: adresse « normal », fam: les clés de toutes les faces de sa carte, vu: date}. |
+| `JETONS_FICHES` | Les jetons et les emblèmes qu'une fiche peut faire naître : les scripts de jetons joints à son script Forge, et les emblèmes que celui-ci nomme (« Name$ Emblem - Karn, Living Legacy »). |
+
+## js/visuelsLocaux.js
+
+Les visuels gardés sur l'appareil, et chargés d'avance. *12 fonctions, 167 lignes, 7.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `chargeVisuels()` | Relire l'index, une seule fois : deux appels pressés attendent la même lecture. |
+| `sauveVisuels()` | — |
+| `visuelLocal(nom, v)` | L'image gardée d'une face, si elle est déjà relue : 'n' le grand format, 'a' l'illustration. |
+| `relisVisuels(cles)` | Relire les images gardées de ces faces, et en faire des adresses que la page peut montrer. |
+| `telechargeVisuels(cles)` | Télécharger ce qui manque, quatre à la fois : le CDN de Scryfall n'a pas la limite de son API. |
+| `clesDeNom(nom)` | Les faces qu'un nom recouvre, une fois l'index rempli : le deck dit « Delver of Secrets », la table montrera aussi « Insectile Aberration ». |
+| `prechargeVisuels(noms, jetons = [], partie = false)` | Résoudre, relire, télécharger : tout ce que ces noms et ces jetons montreront. |
+| `nomsDesDecks()` | Les noms de tous ses decks, les externes compris, commandants et réserves avec — le deck ouvert aussi, que l'atelier tient à part. |
+| `planifieVisuelsDecks(ms = 12000)` | — |
+| `oublieVisuels(gardes)` | Oublier les faces sorties de tous les decks et qu'aucune partie n'a montrées depuis un mois. |
+| `visuelsDePartie(sources)` | Ce qu'une partie montrera : les cartes et commandants de chaque siège, et les jetons et emblèmes qu'ils savent créer. |
+| `prechargeVisuelsTable(sources)` | Au début d'une partie, sans la retenir : ce qui est déjà gardé se relit tout de suite, le reste arrive pendant les premiers tours. |
+
+| Donnée | Rôle |
+|---|---|
+| `IDB_VISUELS` | — |
+| `VISUELS_OUBLI` | — |
+| `visuelsEcriture` | — |
+| `visuelsDecksMinuterie` | Les visuels de ses decks, au calme : quelques secondes après le démarrage ou après qu'un deck a changé, une seule tournée à la fois. |
+
+## js/tableImages.js
+
+Le visuel d'une carte, à la table. *3 fonctions, 49 lignes, 2.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `imageCarte(nom, version = 'normal')` | L'adresse du visuel d'une carte : `normal` pour la carte entière, `art_crop` pour l'illustration seule. |
+| `demandeImage(nom)` | — |
+| `chercheImagesTable()` | Les noms en attente, d'un seul coup : l'index les range face par face, et ce qui est trouvé se télécharge pour la prochaine fois. |
+
+| Donnée | Rôle |
+|---|---|
 | `IMAGES_ATTENTE` | — |
 | `IMAGES_DEMANDEES` | — |
 | `imagesMinuterie` | — |
@@ -6075,7 +6125,7 @@ Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 141 lignes, 
 
 ## js/tableLiaison.js
 
-Les invités de l'hôte. *23 fonctions, 188 lignes, 6.7 Ko.*
+Les invités de l'hôte. *23 fonctions, 188 lignes, 6.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6105,7 +6155,7 @@ Les invités de l'hôte. *23 fonctions, 188 lignes, 6.7 Ko.*
 
 ## js/tableInvite.js
 
-Rejoindre la table d'un autre. *14 fonctions, 135 lignes, 6.7 Ko.*
+Rejoindre la table d'un autre. *14 fonctions, 139 lignes, 6.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6126,7 +6176,7 @@ Rejoindre la table d'un autre. *14 fonctions, 135 lignes, 6.7 Ko.*
 
 ## js/tableReprise.js
 
-Reprendre une partie après un rechargement. *4 fonctions, 70 lignes, 3.2 Ko.*
+Reprendre une partie après un rechargement. *4 fonctions, 71 lignes, 3.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6182,7 +6232,7 @@ Les gestes de la table interactive. *6 fonctions, 108 lignes, 5.5 Ko.*
 
 ## js/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 334 lignes, 14 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 336 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|

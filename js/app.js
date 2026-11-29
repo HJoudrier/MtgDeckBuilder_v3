@@ -323,6 +323,8 @@ function demarrer() {
   /* Le retour de connexion que l'adresse peut porter, puis un tirage de fond. */
   nuageDemarrer();
   demarreForge();
+  /* Les visuels de ses decks, gardés sur l'appareil, une fois l'atelier au calme (js/visuelsLocaux.js). */
+  planifieVisuelsDecks(8000);
   if (!rejoindreDepuisAdresse()) chercheTableSauvee();
 }
 

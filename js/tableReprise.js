@@ -49,6 +49,7 @@ function reprendTable() {
     if (s.mode === 'distant') { x.etat = 'perdu'; TABLE.distants[s.cle] = x; }
     return x;
   });
+  prechargeVisuelsTable(TABLE.sieges);
   const sieges = TABLE.sieges.map(s => ({...siegeDepuisFiches(s.nom, s.fiches.format, s.fiches.cartes, s.fiches.commandants, s.fiches.comportements), nom: s.nom}));
   /* Une partie rangée avant les questions « voir » — celles de la pile, puis celles du combat — se rejoue sans elles. */
   /* Une partie rangée avant le paiement manuel n'en connaît aucun. */

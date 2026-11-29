@@ -118,7 +118,7 @@ function recoitDistant(s, m) {
 
 /* Ce que l'hôte envoie à un invité pendant la partie. */
 function envoieDebut() {
-  TABLE.sieges.forEach((s, i) => { if (s.mode === 'distant' && s.k) { s.journalVu = 0; s.k.envoie({t: 'debut', siege: i}); envoieVue(s, i); } });
+  TABLE.sieges.forEach((s, i) => { if (s.mode === 'distant' && s.k) { s.journalVu = 0; s.k.envoie({t: 'debut', siege: i, visuels: TABLE.visuels}); envoieVue(s, i); } });
   gardeEveil();
 }
 
@@ -143,7 +143,7 @@ function renvoieTout(s) {
   const i = TABLE.sieges.indexOf(s);
   if (i < 0 || !s.k) return;
   s.journalVu = 0;
-  s.k.envoie({t: 'debut', siege: i});
+  s.k.envoie({t: 'debut', siege: i, visuels: TABLE.visuels});
   const q = TABLE.h.attente;
   if (q && q.joueur === i) envoieQuestion(s, q); else envoieVue(s, i);
 }

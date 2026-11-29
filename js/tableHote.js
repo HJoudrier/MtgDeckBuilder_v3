@@ -119,6 +119,8 @@ async function commenceTable() {
   const manquent = sources.filter(s => !s.fiches).map(siegeDeSource).filter(Boolean).flatMap(x => x.manquantes);
   if (manquent.length) { toast(`${manquent.length} carte(s) demandée(s) à Scryfall…`); await chercheFichesScryfall([...new Set(manquent)]); }
   sources.forEach(s => { s.fiches = fichesDeSource(s); });
+  /* Les visuels de toute la table, jetons et emblèmes compris, dès le début (js/visuelsLocaux.js). */
+  prechargeVisuelsTable(sources);
   const sieges = sources.map(siegeDeSource);
   if (sieges.some(x => !x || !x.cartes.length)) { toast('Un siège n\'a pas de deck jouable.'); return; }
   const graine = (Date.now() ^ (Math.random() * 4294967296)) >>> 0;

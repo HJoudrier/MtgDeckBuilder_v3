@@ -1131,6 +1131,44 @@ sequenceDiagram
     LECT->>UI: MAJ_CARTES++, invaliderCandidats(), recalculerAvecProgression(…, {fond})
 ```
 
+### 3.29 Les visuels gardés sur l'appareil
+
+Quelques secondes après le démarrage, et après chaque sauvegarde, une tournée range chaque face des
+decks — les siens et les externes — dans IndexedDB. Une partie fait la même chose pour tous ses
+sièges dès son début, et l'hôte en passe la liste à ses invités.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant APP as app.js / stockage.js
+    participant TH as tableHote.js
+    participant VL as visuelsLocaux.js
+    participant VI as visuels.js
+    participant SF as Scryfall
+    participant IDB as IndexedDB
+    participant INV as tableInvite.js
+
+    alt la tournée des decks
+        APP->>VL: planifieVisuelsDecks() — démarrage, ou scheduleSave()
+        VL->>VL: nomsDesDecks(), jetonsDeFiche() de chaque fiche
+    else le début d'une partie
+        TH->>VL: prechargeVisuelsTable(sièges) — TABLE.visuels
+        TH-->>INV: message debut, avec TABLE.visuels
+        INV->>VL: prechargeVisuels(noms, jetons, partie)
+    end
+    VL->>IDB: chargeVisuels() — visuels-index, une seule fois
+    VL->>VI: resousVisuels(noms) — facesLocales(), puis /cards/collection par 75
+    VI->>VI: noteScryfall() — chaque face sous son nom, avec ses sœurs (fam)
+    VL->>VI: resousJetons(jetons) — /cards/search, un par un
+    VL->>IDB: relisVisuels() — les images déjà gardées, en adresses blob:
+    VL->>SF: telechargeVisuels() — cards.scryfall.io, quatre à la fois, grand et illustration
+    VL->>IDB: visuel:<face>:n|a, puis sauveVisuels()
+    VL->>VL: renduTable() — la table se repeint avec les images
+    opt la tournée des decks
+        VL->>IDB: oublieVisuels() — hors des decks et pas vu depuis trente jours
+    end
+```
+
 ## 4. Ce qui périme quoi
 
 Un même clic coûte parfois rien, parfois la notation de vingt mille cartes. Trois mémos l'expliquent,

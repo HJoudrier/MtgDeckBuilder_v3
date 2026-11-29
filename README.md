@@ -379,7 +379,9 @@ js/                 modules, chargés dans cet ordre :
   liaisonSdp.js     lire une description WebRTC, en rebâtir une
   liaison.js        deux navigateurs reliés sans serveur
   tableHote.js      la partie que ce navigateur héberge
-  tableImages.js    le visuel d'une carte à la table, cherché par lots
+  visuels.js        le visuel de chaque face par son nom : versos, jetons, emblèmes
+  visuelsLocaux.js  les visuels gardés dans IndexedDB, chargés d'avance (decks, partie)
+  tableImages.js    le visuel d'une carte à la table : gardé, connu, ou demandé par lots
   tableCartes.js    une carte posée sur la table : visuel, force, marqueurs, engagement
   tableJoueurs.js   le cartouche d'un joueur : vie, main, bibliothèque, cimetière
   tableDispositions.js  Arène, Couloirs, Tour de table : trois façons de disposer la table
@@ -676,9 +678,19 @@ exception assumée à « `renderAll()` unique porte », puisqu'elle se repeint �
 partie. Elle ne réécrit donc que les **régions** qui ont changé (`peinsRegions()`) : une charpente
 fixe porte les boutons qui ne changent jamais, et une région repeinte garde la position de ses
 rangées qui défilent — un toucher pendant qu'un automate joue n'est plus perdu, la rangée qu'on
-parcourait n'est plus renvoyée au début. Les cartes s'y montrent par leur **visuel**, cherché à
-l'atelier, à l'archive, puis chez Scryfall par lots de soixante-quinze noms (`js/tableImages.js`) ;
-sous lui, un cadre de texte aux couleurs du coût reste lisible sans réseau. Par-dessus, la force du
+parcourait n'est plus renvoyée au début. Les cartes s'y montrent par leur **visuel**
+(`js/tableImages.js`). La table nomme une carte par la face qu'elle montre — « Insectile
+Aberration » pour un Delver retourné, « Soldier » pour un jeton — : un **index par face**
+(`js/visuels.js`) range chaque face sous son nom, avec les clés de ses sœurs (`fam`), rempli par
+l'atelier, l'archive, puis Scryfall par lots de soixante-quinze noms ; les jetons et les emblèmes,
+que la collection de Scryfall ne trouve pas par leur nom, se cherchent un par un d'après leur
+couleur et leur force. Les images elles-mêmes sont **gardées sur l'appareil** (`js/visuelsLocaux.js`) :
+chaque face des decks — les siens comme les externes —, en grand et en illustration, dort dans
+IndexedDB (`visuel:<face>:n|a`, et l'index sous `visuels-index`), téléchargée au calme après le
+démarrage ou une sauvegarde. Une partie charge dès son début les visuels de tous les sièges,
+jetons et emblèmes compris ; l'hôte en envoie la liste à ses invités avec le message `debut`.
+Une face sortie de tous les decks et qu'aucune partie n'a montrée depuis trente jours est oubliée ;
+`idbVider()` épargne les visuels. Sous le visuel, un cadre de texte aux couleurs du coût reste lisible sans réseau. Par-dessus, la force du
 moment, les blessures, les marqueurs, l'engagement (la carte se couche) et le combat. Un **appui
 long** ouvre la carte en grand, avec ce qu'on peut en faire (`js/tableLoupe.js`) ; le clic qui le
 termine est avalé. Trois **dispositions** se choisissent au menu de la table, retenues dans

@@ -89,7 +89,11 @@ function etatHote(e) {
 }
 
 function recoitHote(m) {
-  if (m.t === 'debut') { TABLE.phase = 'partie'; TABLE.moi = m.siege; TABLE.journal = []; }
+  if (m.t === 'debut') {
+    TABLE.phase = 'partie'; TABLE.moi = m.siege; TABLE.journal = [];
+    /* Les visuels de toute la table, que l'hôte a listés : les decks des autres ne sont pas chez soi. */
+    if (m.visuels) prechargeVisuels(m.visuels.noms || [], m.visuels.jetons || [], true).catch(() => {});
+  }
   else if (m.t === 'vue' || m.t === 'question') {
     TABLE.vue = m.v;
     if (m.journal) TABLE.journal = (TABLE.journal || []).concat(m.journal).slice(-400);
