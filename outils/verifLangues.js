@@ -32,7 +32,10 @@ const FR = ctx.VERSION_FR, EN = ctx.VERSION_EN;
 /* Ce que le code demande. */
 const fichiers = fs.readdirSync(path.join(RACINE, 'js')).filter(f => f.endsWith('.js') && f !== 'langue.js').map(f => 'js/' + f);
 const demandees = new Map(), prefixes = new Set();
-const note = (cle, ou) => { if (!demandees.has(cle)) demandees.set(cle, ou); };
+/* Des chaînes en forme de clé qui n'en sont pas : des chemins de champs
+   (`champDeck('budget.total', t(…))`) posés sur une ligne qui traduit. */
+const PAS_DES_CLES = new Set(['budget.total', 'budget.perCard']);
+const note = (cle, ou) => { if (!PAS_DES_CLES.has(cle) && !demandees.has(cle)) demandees.set(cle, ou); };
 for (const f of [...fichiers, 'index.html']) {
   const s = lis(f);
   for (const m of s.matchAll(/data-t(?:-title|-aria|-placeholder)?="([^"$]+)"/g)) note(m[1], f);
@@ -41,7 +44,7 @@ for (const f of [...fichiers, 'index.html']) {
      une clé demandée — `t(n > 1 ? 'a.plusieurs' : 'a.un')` ; une chaîne qui
      finit par un point est un préfixe — `t('roles.' + k)`. */
   for (const ligne of s.split('\n')) {
-    if (!/\b(?:t|msg)\(/.test(ligne)) continue;
+    if (!/\b(?:t|msg|tableTraduite|pairesTraduites)\(/.test(ligne)) continue;
     for (const m of ligne.matchAll(/'([a-z][a-zA-Z0-9]*(?:\.[a-zA-Z0-9]+)*\.?)'/g)) {
       const k = m[1];
       if (!k.includes('.')) continue;

@@ -13,14 +13,14 @@ function ligneLecture(card) {
   const an = card.an || {};
   if (an.source !== 'forge') {
     return typeof lectureForgeActive === 'function' && lectureForgeActive()
-      ? '<div class="small muted" style="margin-top:6px">Lu dans le texte : Forge ne connaît pas cette carte.</div>' : '';
+      ? `<div class="small muted" style="margin-top:6px">${t('fiche.luTexte')}</div>` : '';
   }
   const e = ecartLectures(card);
   const noms = l => l.map(n => esc(NODE[n] ? NODE[n].label : n)).join(', ');
-  const plus = e.forgeSeul.length ? ` Le texte n'y voyait pas : ${noms(e.forgeSeul)}.` : '';
-  const moins = e.texteSeul.length ? ` Le texte y voyait en plus : ${noms(e.texteSeul)}.` : '';
-  const repli = e.replis ? ` ${e.replis} morceau(x) du script relu(s) dans le texte.` : '';
-  return `<div class="small muted" style="margin-top:6px">Lu dans le script de Forge.${plus}${moins}${repli}</div>`;
+  const plus = e.forgeSeul.length ? ' ' + t('fiche.texteNeVoyait', {liste: noms(e.forgeSeul)}) : '';
+  const moins = e.texteSeul.length ? ' ' + t('fiche.texteVoyait', {liste: noms(e.texteSeul)}) : '';
+  const repli = e.replis ? ' ' + t('fiche.replis', {n: e.replis}) : '';
+  return `<div class="small muted" style="margin-top:6px">${t('fiche.luForge')}${plus}${moins}${repli}</div>`;
 }
 
 function ficheHTML(card) {
@@ -44,12 +44,12 @@ function ficheHTML(card) {
     if (c in tgt) {
       const manque = tgt[c] - (cnt[c] || 0);
       return `<div class="role-l"><span class="chip on">${esc(l)}</span>
-        <span class="small muted">${cnt[c]||0} / ${tgt[c]} dans le deck — ${manque > 0
-          ? `il en manque ${manque}` : 'objectif atteint'}</span></div>`;
+        <span class="small muted">${t('fiche.dansDeck', {n: cnt[c]||0, tgt: tgt[c]})} — ${manque > 0
+          ? t('fiche.manque', {n: manque}) : t('fiche.atteint')}</span></div>`;
     }
     const n = deckEntries().reduce((a, e) => a + (e.card.cats.has(c) ? e.qty : 0), 0);
     return `<div class="role-l"><span class="chip">${esc(l)}</span>
-      <span class="small muted">${n} carte(s) du deck tiennent ce rôle — le format n'en fixe pas d'objectif</span></div>`;
+      <span class="small muted">${t('fiche.tiennent', {n})}</span></div>`;
   });
 
   const erAll = edhrecAllFor(card);
@@ -66,24 +66,24 @@ function ficheHTML(card) {
     const pct = Math.round(erItem.inclusion * 100);
     const synVal = Math.abs(Math.round(erItem.synergy * 100));
     const synSign = erItem.synergy >= 0 ? '+' : '−';
-    const tagContent = `${pct} % apparition / ${synSign}${synVal} % synergie`;
+    const tagContent = t('fiche.tagEdhrec', {pct, syn: synSign + synVal});
 
     if (isSelected) {
-      return `<span class="tag edhrec-tag selected" style="border-color:var(--edh);color:var(--edh);background:var(--edh-bg);font-weight:600;padding:3px 8px;font-size:11px;display:inline-flex;align-items:center;gap:4px" title="Commandant sélectionné : ${esc(erItem.commandant)} — ${pct} % apparition, ${synSign}${synVal} % synergie">★ ${esc(erItem.commandant)} ${tagContent}</span>`;
+      return `<span class="tag edhrec-tag selected" style="border-color:var(--edh);color:var(--edh);background:var(--edh-bg);font-weight:600;padding:3px 8px;font-size:11px;display:inline-flex;align-items:center;gap:4px" title="${esc(t('fiche.cmdSelectionne', {nom: erItem.commandant, pct, syn: synSign + synVal}))}">★ ${esc(erItem.commandant)} ${tagContent}</span>`;
     } else {
-      return `<span class="tag edhrec-tag" style="border-color:var(--edh-d);color:var(--edh-txt);background:var(--edh-bg);padding:3px 8px;font-size:11px;display:inline-flex;align-items:center;gap:4px" title="Commandant secondaire : ${esc(erItem.commandant)} — ${pct} % apparition, ${synSign}${synVal} % synergie">${esc(erItem.commandant)} ${tagContent}</span>`;
+      return `<span class="tag edhrec-tag" style="border-color:var(--edh-d);color:var(--edh-txt);background:var(--edh-bg);padding:3px 8px;font-size:11px;display:inline-flex;align-items:center;gap:4px" title="${esc(t('fiche.cmdSecondaire', {nom: erItem.commandant, pct, syn: synSign + synVal}))}">${esc(erItem.commandant)} ${tagContent}</span>`;
     }
   });
 
   const nomLien = l => NODE[l.concept].label.toLowerCase() + (l.detail ? ` (${l.detail})` : '')
-    + (l.k <= 0.4 ? ' — non vérifiable, force ou coût inconnus' : (l.k < 1 ? ' — sous réserve' : ''));
+    + (l.k <= 0.4 ? ' — ' + t('fiche.nonVerifiable') : (l.k < 1 ? ' — ' + t('fiche.sousReserve') : ''));
   const lien = (p, links) => {
     const l0 = links || p.links;
     const donne = [...new Set(l0.filter(l => l.dir === 'ab').map(nomLien))];
     const recoit = [...new Set(l0.filter(l => l.dir === 'ba').map(nomLien))];
     const bouts = [];
-    if (donne.length) bouts.push(`elle lui fournit ${donne.join(', ')}`);
-    if (recoit.length) bouts.push(`elle en reçoit ${recoit.join(', ')}`);
+    if (donne.length) bouts.push(t('fiche.fournit', {liste: donne.join(', ')}));
+    if (recoit.length) bouts.push(t('fiche.recoit', {liste: recoit.join(', ')}));
     return `<div class="arc">${refCarte(p.card.name)} — ${bouts.join(' · ')}</div>`;
   };
 
@@ -92,11 +92,9 @@ function ficheHTML(card) {
   const blocLiens = (tri, max, vide) => {
     const lignes = tri.precis.slice(0, max).map(x => lien(x.p, x.precis));
     if (tri.precis.length > max)
-      lignes.push(`<div class="arc muted">les ${max} mieux branchées sur ${tri.precis.length}</div>`);
+      lignes.push(`<div class="arc muted">${t('fiche.mieuxBranchees', {n: max, total: tri.precis.length})}</div>`);
     if (tri.larges.length)
-      lignes.push(`<div class="arc muted">et ${tri.larges.length} carte(s) que seul un déclencheur large
-        relie — ${libelleFamillesLarges(tri.familles)} : le deck entier l'alimente, ce n'est pas une
-        interaction carte à carte</div>`);
+      lignes.push(`<div class="arc muted">${t('fiche.larges', {n: tri.larges.length, familles: libelleFamillesLarges(tri.familles)})}</div>`);
     return lignes.length ? lignes.join('') : `<div class="arc muted">${vide}</div>`;
   };
   const noeuds = [...new Set(card.an.edges.flatMap(e => [e.from, e.to]))];
@@ -113,9 +111,9 @@ function ficheHTML(card) {
   const blocVisuel = vSrc ? `<div class="visuwrap">
         <img class="visu" src="${esc(vSrc)}" alt="${esc(card.name)}" data-name="${esc(card.name)}" onerror="ficheImageKO(this)">
         ${vAffichee && aDeuxFaces(card) && autreFace(card) ? `<button type="button" class="miniface" data-act="flip" data-name="${esc(card.name)}"
-            title="Afficher ${RETOURNEES.has(card.name)?'le recto':'le verso'}">
+            title="${RETOURNEES.has(card.name) ? t('fiche.afficherRecto') : t('fiche.afficherVerso')}">
             <img src="${esc(autreFace(card))}" alt="">
-            <span>${RETOURNEES.has(card.name)?'recto':'verso'}</span>
+            <span>${RETOURNEES.has(card.name) ? t('fiche.recto') : t('fiche.verso')}</span>
           </button>` : ''}
       </div>`
     : visuelEnRecherche(card, vCour) ? visuelAttenteHTML()
@@ -127,18 +125,16 @@ function ficheHTML(card) {
       ${blocVersions(card)}
       </div>
       <div class="meta">
-        <div class="small muted">${eur(card.price)}${card.price?' (tendance Cardmarket)':''}${card.artist?` · ill. ${esc(card.artist)}`:''}</div>
+        <div class="small muted">${eur(card.price)}${card.price ? ' ' + t('fiche.tendance') : ''}${card.artist ? ' · ' + esc(t('fiche.ill', {nom: card.artist})) : ''}</div>
         ${(() => {
           const ed = libelleImpression(card);
           if (!ed) return '';
           const autres = (card.impressions || []).filter(i => i.set !== card.set || i.num !== card.num);
           const suivie = card.imgImpression === cleImpression(card.set, card.num);
-          return `<div class="small muted" title="${esc(suivie
-            ? "Édition relevée à l'import : le visuel, l'illustrateur et le prix affichés sont ceux de cette impression."
-            : "Édition relevée à l'import. Scryfall ne l'a pas reconnue : le visuel et le prix affichés sont ceux d'une autre impression.")}">Édition ${esc(ed)}${
+          return `<div class="small muted" title="${esc(suivie ? t('fiche.editionSuivie') : t('fiche.editionKO'))}">${esc(t('fiche.edition', {ed}))}${
             card.setName ? ` — ${esc(card.setName)}` : ''}${
-            card.impressionKO ? ' — inconnue de Scryfall' : ''}${
-            autres.length ? ` · aussi ${autres.map(i => esc(i.set + (i.num ? ' n°' + i.num : ''))).join(', ')}` : ''}</div>`;
+            card.impressionKO ? ' — ' + t('fiche.inconnueScryfall') : ''}${
+            autres.length ? ' · ' + t('fiche.aussi', {liste: autres.map(i => esc(i.set + (i.num ? ' ' + t('fiche.numero', {n: i.num}) : ''))).join(', ')}) : ''}</div>`;
         })()}
         ${edhrecTags.length ? `<div class="tags edhrec-tags-modal" style="margin:8px 0 4px;gap:5px;flex-wrap:wrap">${edhrecTags.join('')}</div>` : ''}
         ${(() => {
@@ -148,13 +144,13 @@ function ficheHTML(card) {
             `<span class="chip arch base" title="${esc(resumeArchetype(slug))}">${esc(libelleArchetype(slug))}</span>`).join(' ')}</div>`;
         })()}
         <div class="small ${dispo>0?'muted':'buy'}">${dispo>0
-          ? `${dispo} exemplaire(s) disponibles dans la collection${dansDeck?` · ${dansDeck} déjà dans le deck`:''}`
-          : (offre ? `hors collection — ≈ ${eur(offre.price)} sur Cardmarket (${offre.condition} ou mieux)` : 'hors collection et hors budget')}</div>
+          ? t('fiche.dispo', {n: dispo}) + (dansDeck ? ' · ' + t('fiche.dejaDeck', {n: dansDeck}) : '')
+          : (offre ? t('fiche.horsCollectionOffre', {prix: eur(offre.price), etat: offre.condition}) : t('fiche.horsBudget'))}</div>
         ${(() => {
           const l = (S.collection.get(card.name) || 0) > 0 ? detailDates(card.name) : [];
-          return l.length ? `<div class="small muted" title="Les exemplaires retirés ôtent d'abord les plus récents.">Ajoutée à la collection : ${l.map(esc).join(' · ')}</div>` : '';
+          return l.length ? `<div class="small muted" title="${t('fiche.datesInfo')}">${t('fiche.ajoutee')} ${l.map(esc).join(' · ')}</div>` : '';
         })()}
-        ${estGameChanger(card) === true ? `<div class="small" style="color:var(--gc-txt)">Classée <b>Game Changer</b> par Wizards : au Commander, sa présence hausse le palier du deck — aucune aux paliers 1 et 2, jusqu'à trois au palier 3.</div>` : ''}
+        ${estGameChanger(card) === true ? `<div class="small" style="color:var(--gc-txt)">${t('fiche.gc')}</div>` : ''}
         ${(() => {
           /* Où cette carte se trouve, si ce n'est pas dans la liste
              principale : sans cela, la fiche laisserait croire qu'elle
@@ -162,25 +158,25 @@ function ficheHTML(card) {
           const cle = annexeDe(card.name);
           if (!cle) return '';
           const q = annexeListe(cle).get(card.name) || 0;
-          return `<div class="small" style="color:var(--annexe-txt)">Hors de la liste principale : ${esc(ANNEXES[cle].titre.toLowerCase())}${q > 1 ? ` ×${q}` : ''}.</div>`;
+          return `<div class="small" style="color:var(--annexe-txt)">${t('fiche.horsListe')} ${esc(ANNEXES[cle].titre.toLowerCase())}${q > 1 ? ` ×${q}` : ''}.</div>`;
         })()}
       </div>
     </div>
-    <div class="bloc"><h4>Ce qu'elle apporte au deck</h4>
-      <div class="small muted" style="margin-bottom:5px">Rôles dans le deck</div>
-      ${roles.join('') || '<div class="role-l"><span class="chip">Rôle non identifié</span></div>'}
-      <div class="small muted" style="margin:10px 0 5px">Cartes du deck avec lesquelles elle se branche</div>
-      ${blocLiens(triD, 8, 'aucune pour le moment')}</div>
-    <div class="bloc"><h4>Capacités extraites</h4>
+    <div class="bloc"><h4>${t('fiche.apporte')}</h4>
+      <div class="small muted" style="margin-bottom:5px">${t('fiche.roles')}</div>
+      ${roles.join('') || `<div class="role-l"><span class="chip">${t('fiche.roleInconnu')}</span></div>`}
+      <div class="small muted" style="margin:10px 0 5px">${t('fiche.branche')}</div>
+      ${blocLiens(triD, 8, t('fiche.aucunePourLeMoment'))}</div>
+    <div class="bloc"><h4>${t('fiche.capacites')}</h4>
       ${card.an.abilities.length ? card.an.abilities.map(a => {
           const ql = libelleQual(a.q);
-          return `<div class="arc">${a.from.map(f=>esc(NODE[f].label)).join(' + ')}${ql?` <span class="muted">[${esc(ql)}]</span>`:''} → <b>${a.to.map(t=>esc(NODE[t].label)).join(', ')}</b> <span class="muted">(${a.kind}${a.scopeTrig==='adv'?', côté adverse':''})</span></div>`;
+          return `<div class="arc">${a.from.map(f=>esc(NODE[f].label)).join(' + ')}${ql?` <span class="muted">[${esc(ql)}]</span>`:''} → <b>${a.to.map(nd=>esc(NODE[nd].label)).join(', ')}</b> <span class="muted">(${t('fiche.kind.' + a.kind)}${a.scopeTrig==='adv' ? ', ' + t('fiche.coteAdverse') : ''})</span></div>`;
         }).join('')
-        : `<div class="arc muted">aucune capacité reconnue${card.an.source === 'forge' ? ' dans le script' : ' dans le texte'}</div>`}
+        : `<div class="arc muted">${t(card.an.source === 'forge' ? 'fiche.aucuneScript' : 'fiche.aucuneTexte')}</div>`}
       ${ligneLecture(card)}
       ${noeuds.length ? `<div class="chips" style="margin-top:7px">${noeuds.map(n=>`<button type="button" class="chip" data-act="focusNodeFrom" data-node2="${n}">${esc(NODE[n].label)}</button>`).join('')}</div>
-        <div class="small muted">Touchez un nœud pour l'isoler dans le graphe.</div>` : ''}</div>
-    <div class="bloc"><h4>Branchements possibles avec la collection</h4>
-      <div class="small muted" style="margin-bottom:5px">Cartes de la collection filtrée qui ne sont pas dans le deck</div>
-      ${blocLiens(triC, 6, 'aucune')}</div>`;
+        <div class="small muted">${t('fiche.toucherNoeud')}</div>` : ''}</div>
+    <div class="bloc"><h4>${t('fiche.branchementsCollection')}</h4>
+      <div class="small muted" style="margin-bottom:5px">${t('fiche.collectionHorsDeck')}</div>
+      ${blocLiens(triC, 6, t('fiche.aucune'))}</div>`;
 }

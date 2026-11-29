@@ -108,7 +108,7 @@ function relisGraphe() {
 
 /* La ligne de la section « Cartes Forge » qui dit ce que lit le graphe. */
 function etatLectureGraphe() {
-  if (!lectureForgeVoulue()) return 'Le graphe lit le texte des cartes.';
-  if (lectureForgeActive()) return 'Le graphe et les rôles lisent les scripts ; une carte que Forge ne connaît pas est lue dans son texte.';
-  return 'Le graphe lira les scripts quand ils seront presque tous sur l\'appareil ; d\'ici là, il lit le texte des cartes.';
+  if (!lectureForgeVoulue()) return t('lecture.texte');
+  if (lectureForgeActive()) return t('lecture.scripts');
+  return t('lecture.bientot');
 }

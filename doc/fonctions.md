@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2245 fonctions**, 398 modules, 2857 Ko de JavaScript.
+**2245 fonctions**, 400 modules, 2872 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -19,6 +19,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 56 |
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
+| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 145 |
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 117 |
 | [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/en/atelier2.js`](#jsversions/en/atelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
@@ -26,6 +27,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 56 |
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
+| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 145 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 275 |
 | [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 258 |
 | [`synergies.js`](#jssynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
@@ -315,7 +317,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`anaSection.js`](#jsanasectionjs) | L'onglet Analyse | 6 | 105 |
 | [`deckInconnues.js`](#jsdeckinconnuesjs) | Les cartes du deck que l'atelier ne connaît que de nom | 5 | 88 |
 | [`ficheVisuel.js`](#jsfichevisueljs) | Le visuel de la fiche, et ses éditions | 5 | 116 |
-| [`fiche.js`](#jsfichejs) | La fiche détaillée d'une carte | 2 | 187 |
+| [`fiche.js`](#jsfichejs) | La fiche détaillée d'une carte | 2 | 183 |
 | [`ficheParcours.js`](#jsficheparcoursjs) | Ouvrir une fiche, et feuilleter la liste d'où elle vient | 4 | 110 |
 | [`simCartes.js`](#jssimcartesjs) | D'un nom de carte à sa fiche de jeu | 10 | 132 |
 | [`simSources.js`](#jssimsourcesjs) | Ce qui peut s'asseoir à un siège de la simulation | 9 | 48 |
@@ -326,7 +328,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`simSection.js`](#jssimsectionjs) | La section « Simulation » | 6 | 110 |
 | [`simCollection.js`](#jssimcollectionjs) | Ce que le moteur comprend de la collection | 8 | 130 |
 | [`forgeDepot.js`](#jsforgedepotjs) | Les scripts de cartes de Forge, téléchargés et gardés | 15 | 215 |
-| [`forgeVue.js`](#jsforgevuejs) | Les cartes Forge sous les yeux | 11 | 177 |
+| [`forgeVue.js`](#jsforgevuejs) | Les cartes Forge sous les yeux | 11 | 171 |
 | [`lectureGraphe.js`](#jslecturegraphejs) | Quelle lecture pour le graphe : le script ou le texte | 8 | 115 |
 | [`simResultats.js`](#jssimresultatsjs) | Les résultats d'un lot, l'historique, le classement | 8 | 111 |
 | [`outils.js`](#jsoutilsjs) | Menue monnaie de l'atelier | 5 | 53 |
@@ -351,7 +353,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenFiltres.js`](#jsfenfiltresjs) | Fenêtre « Filtres » | 10 | 215 |
 | [`fenAffichage.js`](#jsfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 186 |
 | [`fenCibles.js`](#jsfenciblesjs) | Fenêtre « Objectifs par rôle » | 5 | 78 |
-| [`fenListes.js`](#jsfenlistesjs) | Les deux listes déroulantes des filtres | 6 | 125 |
+| [`fenListes.js`](#jsfenlistesjs) | Les deux listes déroulantes des filtres | 6 | 121 |
 | [`boiteCatalogue.js`](#jsboitecataloguejs) | Boîte de chargement de l'archive Scryfall | 6 | 72 |
 | [`fenExport.js`](#jsfenexportjs) | Fenêtres d'export et d'effacement | 3 | 174 |
 | [`fenComportement.js`](#jsfencomportementjs) | Décrire à la main ce que fait une carte | 6 | 84 |
@@ -464,6 +466,10 @@ Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, e
 
 Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 268 lignes, 19 Ko.*
 
+## js/versions/fr/fenetres3.js
+
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 145 lignes, 9.5 Ko.*
+
 ## js/versions/en/analyses.js
 
 Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 117 lignes, 4.4 Ko.*
@@ -491,6 +497,10 @@ Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, exp
 ## js/versions/en/fenetres2.js
 
 Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 268 lignes, 18 Ko.*
+
+## js/versions/en/fenetres3.js
+
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 145 lignes, 8.7 Ko.*
 
 ## js/reglesEffets.js
 
@@ -803,7 +813,7 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 ## js/collectionDates.js
 
-Les dates d'ajout des cartes de la collection. *15 fonctions, 153 lignes, 6 Ko.*
+Les dates d'ajout des cartes de la collection. *15 fonctions, 153 lignes, 6.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4724,7 +4734,7 @@ Les cartes du deck que l'atelier ne connaît que de nom. *5 fonctions, 88 lignes
 
 ## js/ficheVisuel.js
 
-Le visuel de la fiche, et ses éditions. *5 fonctions, 116 lignes, 5.6 Ko.*
+Le visuel de la fiche, et ses éditions. *5 fonctions, 116 lignes, 5.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4736,7 +4746,7 @@ Le visuel de la fiche, et ses éditions. *5 fonctions, 116 lignes, 5.6 Ko.*
 
 ## js/fiche.js
 
-La fiche détaillée d'une carte. *2 fonctions, 187 lignes, 12 Ko.*
+La fiche détaillée d'une carte. *2 fonctions, 183 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4745,7 +4755,7 @@ La fiche détaillée d'une carte. *2 fonctions, 187 lignes, 12 Ko.*
 
 ## js/ficheParcours.js
 
-Ouvrir une fiche, et feuilleter la liste d'où elle vient. *4 fonctions, 110 lignes, 6.1 Ko.*
+Ouvrir une fiche, et feuilleter la liste d'où elle vient. *4 fonctions, 110 lignes, 6.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4944,7 +4954,7 @@ Les scripts de cartes de Forge, téléchargés et gardés. *15 fonctions, 215 li
 
 ## js/forgeVue.js
 
-Les cartes Forge sous les yeux. *11 fonctions, 177 lignes, 9.2 Ko.*
+Les cartes Forge sous les yeux. *11 fonctions, 171 lignes, 8.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4967,7 +4977,7 @@ Les cartes Forge sous les yeux. *11 fonctions, 177 lignes, 9.2 Ko.*
 
 ## js/lectureGraphe.js
 
-Quelle lecture pour le graphe : le script ou le texte. *8 fonctions, 115 lignes, 5.4 Ko.*
+Quelle lecture pour le graphe : le script ou le texte. *8 fonctions, 115 lignes, 5.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5371,7 +5381,7 @@ Fenêtre « Objectifs par rôle ». *5 fonctions, 78 lignes, 3.7 Ko.*
 
 ## js/fenListes.js
 
-Les deux listes déroulantes des filtres. *6 fonctions, 125 lignes, 6.8 Ko.*
+Les deux listes déroulantes des filtres. *6 fonctions, 121 lignes, 6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
