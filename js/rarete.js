@@ -9,7 +9,7 @@
    ===================================================================== */
 
 /* Les quatre cases de la fenêtre « Filtres », dans l'ordre des raretés. */
-const RARETES = [['c', 'Commune'], ['u', 'Unco'], ['r', 'Rare'], ['m', 'Mythique']];
+const RARETES = pairesTraduites(['c', 'u', 'r', 'm'], 'rarete.');
 
 /* L'initiale d'une rareté de Scryfall, ou rien. */
 function codeRarete(brut) {

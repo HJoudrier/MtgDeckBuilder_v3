@@ -106,4 +106,11 @@ Object.assign(VERSION_FR, {
   'noeuds.DE': "Dé ou pile ou face",
   'noeuds.STATIQUE': "Effet continu",
   'graphe.connexions': {un: "{n} connexion", plusieurs: "{n} connexions"},
+  'causes.vie': "points de vie",
+  'causes.poison': "poison",
+  'causes.commandant': "dégâts de commandant",
+  'causes.bibliotheque': "bibliothèque vide",
+  'fiabilite.bonne': "fiabilité bonne",
+  'fiabilite.moyenne': "fiabilité moyenne",
+  'fiabilite.faible': "fiabilité faible",
 });

@@ -9,8 +9,8 @@
 
 const pct = x => x == null ? '—' : Math.round(x * 100) + ' %';
 const un = x => x == null ? '—' : x.toFixed(1).replace('.', ',');
-const CAUSES = {vie: 'points de vie', poison: 'poison', commandant: 'dégâts de commandant', bibliotheque: 'bibliothèque vide'};
-const FIABILITE = {bonne: 'fiabilité bonne', moyenne: 'fiabilité moyenne', faible: 'fiabilité faible'};
+const CAUSES = tableTraduite(['vie', 'poison', 'commandant', 'bibliotheque'], 'causes.');
+const FIABILITE = tableTraduite(['bonne', 'moyenne', 'faible'], 'fiabilite.');
 
 /* Des barres horizontales, une par ligne. */
 function barresHTML(lignes) {

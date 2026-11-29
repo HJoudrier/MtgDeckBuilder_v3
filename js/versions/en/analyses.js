@@ -106,4 +106,11 @@ Object.assign(VERSION_EN, {
   'noeuds.DE': "Die roll or coin flip",
   'noeuds.STATIQUE': "Continuous effect",
   'graphe.connexions': {un: "{n} connection", plusieurs: "{n} connections"},
+  'causes.vie': "life total",
+  'causes.poison': "poison",
+  'causes.commandant': "commander damage",
+  'causes.bibliotheque': "empty library",
+  'fiabilite.bonne': "good reliability",
+  'fiabilite.moyenne': "medium reliability",
+  'fiabilite.faible': "low reliability",
 });

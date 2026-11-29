@@ -7,23 +7,25 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2243 fonctions**, 396 modules, 2802 Ko de JavaScript.
+**2245 fonctions**, 398 modules, 2857 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
-| [`langue.js`](#jslanguejs) | L'atelier en français ou en anglais | 11 | 108 |
-| [`versions/fr/analyses.js`](#jsversions/fr/analysesjs) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 110 |
+| [`langue.js`](#jslanguejs) | L'atelier en français ou en anglais | 13 | 123 |
+| [`versions/fr/analyses.js`](#jsversions/fr/analysesjs) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 117 |
 | [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/fr/atelier2.js`](#jsversions/fr/atelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 122 |
 | [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 56 |
-| [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 46 |
-| [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 110 |
+| [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
+| [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
+| [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 117 |
 | [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/en/atelier2.js`](#jsversions/en/atelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 122 |
 | [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 56 |
-| [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 46 |
+| [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
+| [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 275 |
 | [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 258 |
 | [`synergies.js`](#jssynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
@@ -44,13 +46,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`decks.js`](#jsdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 200 |
 | [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 173 |
 | [`rarete.js`](#jsraretejs) | La rareté d'une carte, et son filtre | 5 | 46 |
-| [`filtres.js`](#jsfiltresjs) | Les critères de la fenêtre « Filtres » | 14 | 162 |
+| [`filtres.js`](#jsfiltresjs) | Les critères de la fenêtre « Filtres » | 14 | 163 |
 | [`restrictions.js`](#jsrestrictionsjs) | La restriction d'un deck | 12 | 128 |
 | [`retenue.js`](#jsretenuejs) | Ce qui reste après les filtres | 11 | 137 |
 | [`catalogueEtat.js`](#jscatalogueetatjs) | L'archive en mémoire, et les nœuds qu'elle touche | 5 | 72 |
 | [`groupes.js`](#jsgroupesjs) | Grouper et trier les listes de cartes | 7 | 242 |
 | [`barreGroupes.js`](#jsbarregroupesjs) | L'enveloppe d'un groupe, et la mise en page d'une liste | 8 | 118 |
-| [`marche.js`](#jsmarchejs) | Marché Cardmarket, estimations & panier d'achat | 5 | 69 |
+| [`marche.js`](#jsmarchejs) | Marché Cardmarket, estimations & panier d'achat | 5 | 61 |
 | [`achats.js`](#jsachatsjs) | Ce qu'il reste à acheter | 12 | 177 |
 | [`oracleTexte.js`](#jsoracletextejs) | Préparer le texte oracle pour le compilateur | 7 | 123 |
 | [`oracleMotsCles.js`](#jsoraclemotsclesjs) | Les mots-clés que le moteur sait jouer | 3 | 75 |
@@ -262,10 +264,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`idb.js`](#jsidbjs) | Le magasin IndexedDB | 6 | 75 |
 | [`nuagePaquet.js`](#jsnuagepaquetjs) | Ce qui voyage d'un appareil à l'autre | 7 | 126 |
 | [`nuageFusion.js`](#jsnuagefusionjs) | Fusionner deux appareils sans rien perdre | 11 | 238 |
-| [`nuageDropbox.js`](#jsnuagedropboxjs) | L'adaptateur Dropbox | 18 | 265 |
+| [`nuageDropbox.js`](#jsnuagedropboxjs) | L'adaptateur Dropbox | 18 | 262 |
 | [`nuage.js`](#jsnuagejs) | La synchronisation : sa configuration, et son calendrier | 11 | 245 |
-| [`nuageDiagnostic.js`](#jsnuagediagnosticjs) | Éprouver la connexion, étape par étape | 3 | 94 |
-| [`nuageVersions.js`](#jsnuageversionsjs) | Revenir à une version d'hier | 6 | 186 |
+| [`nuageDiagnostic.js`](#jsnuagediagnosticjs) | Éprouver la connexion, étape par étape | 3 | 93 |
+| [`nuageVersions.js`](#jsnuageversionsjs) | Revenir à une version d'hier | 6 | 181 |
 | [`edhrec.js`](#jsedhrecjs) | Les statistiques d'EDHREC pour un commandant | 6 | 242 |
 | [`edhrecForme.js`](#jsedhrecformejs) | Deviner la forme des pages de thèmes d'EDHREC | 7 | 142 |
 | [`edhrecThemes.js`](#jsedhrecthemesjs) | L'index des thèmes EDHREC | 10 | 179 |
@@ -291,7 +293,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`wishlistSection.js`](#jswishlistsectionjs) | La section « Liste d'achats » | 5 | 119 |
 | [`acquisitionSection.js`](#jsacquisitionsectionjs) | La section « Acquisition en cours » | 2 | 48 |
 | [`collection.js`](#jscollectionjs) | La section Collection | 12 | 193 |
-| [`fenImport.js`](#jsfenimportjs) | Importer une liste de cartes | 4 | 227 |
+| [`fenImport.js`](#jsfenimportjs) | Importer une liste de cartes | 4 | 228 |
 | [`fenAjout.js`](#jsfenajoutjs) | Ajouter une carte à la main | 5 | 126 |
 | [`rechercheSection.js`](#jsrecherchesectionjs) | Le champ de recherche d'une section | 11 | 176 |
 | [`annexes.js`](#jsannexesjs) | La réserve et l'étude | 9 | 115 |
@@ -331,7 +333,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`theme.js`](#jsthemejs) | Le thème clair et le thème sombre | 4 | 59 |
 | [`dialogue.js`](#jsdialoguejs) | La fenêtre modale, une à la fois | 2 | 42 |
 | [`brouillon.js`](#jsbrouillonjs) | Le brouillon des fenêtres à « Appliquer » | 13 | 153 |
-| [`couleurs.js`](#jscouleursjs) | Le vocabulaire des couleurs | 2 | 72 |
+| [`couleurs.js`](#jscouleursjs) | Le vocabulaire des couleurs | 1 | 65 |
 | [`apercu.js`](#jsapercujs) | L'aperçu volant sous le curseur | 7 | 101 |
 | [`versions.js`](#jsversionsjs) | Les éditions d'une même carte | 14 | 173 |
 | [`tuiles.js`](#jstuilesjs) | Les rendus d'une carte dans une liste | 13 | 259 |
@@ -341,19 +343,19 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`entete.js`](#jsentetejs) | L'en-tête et la barre des onglets | 8 | 259 |
 | [`rendu.js`](#jsrendujs) | Le rendu d'ensemble | 2 | 39 |
 | [`fenFormat.js`](#jsfenformatjs) | Fenêtre « Format » | 5 | 63 |
-| [`fenNuage.js`](#jsfennuagejs) | La section « Synchronisation » de la fenêtre des paramètres | 9 | 164 |
-| [`fenVersions.js`](#jsfenversionsjs) | La fenêtre des versions synchronisées | 10 | 129 |
+| [`fenNuage.js`](#jsfennuagejs) | La section « Synchronisation » de la fenêtre des paramètres | 9 | 143 |
+| [`fenVersions.js`](#jsfenversionsjs) | La fenêtre des versions synchronisées | 10 | 122 |
 | [`fenParametres.js`](#jsfenparametresjs) | Fenêtre « Paramètres » | 10 | 130 |
-| [`fenBudget.js`](#jsfenbudgetjs) | Fenêtre « Budget » | 6 | 107 |
+| [`fenBudget.js`](#jsfenbudgetjs) | Fenêtre « Budget » | 6 | 105 |
 | [`fenDeck.js`](#jsfendeckjs) | Fenêtre « Configuration du deck » | 9 | 215 |
 | [`fenFiltres.js`](#jsfenfiltresjs) | Fenêtre « Filtres » | 10 | 215 |
 | [`fenAffichage.js`](#jsfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 186 |
-| [`fenCibles.js`](#jsfenciblesjs) | Fenêtre « Objectifs par rôle » | 5 | 82 |
+| [`fenCibles.js`](#jsfenciblesjs) | Fenêtre « Objectifs par rôle » | 5 | 78 |
 | [`fenListes.js`](#jsfenlistesjs) | Les deux listes déroulantes des filtres | 6 | 125 |
 | [`boiteCatalogue.js`](#jsboitecataloguejs) | Boîte de chargement de l'archive Scryfall | 6 | 72 |
-| [`fenExport.js`](#jsfenexportjs) | Fenêtres d'export et d'effacement | 3 | 179 |
+| [`fenExport.js`](#jsfenexportjs) | Fenêtres d'export et d'effacement | 3 | 174 |
 | [`fenComportement.js`](#jsfencomportementjs) | Décrire à la main ce que fait une carte | 6 | 84 |
-| [`fenJournal.js`](#jsfenjournaljs) | Revoir une partie d'un lot | 1 | 38 |
+| [`fenJournal.js`](#jsfenjournaljs) | Revoir une partie d'un lot | 2 | 41 |
 | [`gestesDecks.js`](#jsgestesdecksjs) | Les gestes des decks | 3 | 159 |
 | [`gestesAcquisition.js`](#jsgestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
 | [`gestesVue.js`](#jsgestesvuejs) | Les gestes qui règlent la vue | 1 | 112 |
@@ -410,7 +412,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 
 ## js/langue.js
 
-L'atelier en français ou en anglais. *11 fonctions, 108 lignes, 5 Ko.*
+L'atelier en français ou en anglais. *13 fonctions, 123 lignes, 5.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -418,6 +420,8 @@ L'atelier en français ou en anglais. *11 fonctions, 108 lignes, 5 Ko.*
 | `pluriel(l, n)` | Le pluriel d'une langue : en français, zéro et un sont au singulier. |
 | `t(cle, p)` | Le texte d'une clé, ou d'un message codé `{cle, p}`. |
 | `remplit(s, p)` | Les paramètres d'une phrase : un message codé s'y traduit à son tour. |
+| `pairesTraduites(cles, prefixe)` | Des paires [clé, libellé] — les listes des sélecteurs — dont le libellé se lit dans la langue de l'affichage à chaque lecture. |
+| `tableTraduite(cles, prefixe)` | Une table dont chaque clé se lit dans la langue de l'affichage. |
 | `msg(cle, p)` | Un message codé, pour le moteur : traduit plus tard, chez chacun. |
 | `localeAffichage()` | Les nombres, les dates et l'ordre alphabétique suivent la langue. |
 | `formatNombre(n, o)` | — |
@@ -434,7 +438,7 @@ L'atelier en français ou en anglais. *11 fonctions, 108 lignes, 5 Ko.*
 
 ## js/versions/fr/analyses.js
 
-Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 110 lignes, 4.3 Ko.*
+Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 117 lignes, 4.6 Ko.*
 
 ## js/versions/fr/atelier.js
 
@@ -454,11 +458,15 @@ Le dictionnaire français : la page fixe, les onglets, les Paramètres. *0 fonct
 
 ## js/versions/fr/fenetres.js
 
-Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 46 lignes, 2.8 Ko.*
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 268 lignes, 18 Ko.*
+
+## js/versions/fr/fenetres2.js
+
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 268 lignes, 19 Ko.*
 
 ## js/versions/en/analyses.js
 
-Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 110 lignes, 4.1 Ko.*
+Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 117 lignes, 4.4 Ko.*
 
 ## js/versions/en/atelier.js
 
@@ -478,7 +486,11 @@ Le dictionnaire anglais : la page fixe, les onglets, les Paramètres. *0 fonctio
 
 ## js/versions/en/fenetres.js
 
-Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 46 lignes, 2.6 Ko.*
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 268 lignes, 17 Ko.*
+
+## js/versions/en/fenetres2.js
+
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 268 lignes, 18 Ko.*
 
 ## js/reglesEffets.js
 
@@ -883,7 +895,7 @@ La rareté d'une carte, et son filtre. *5 fonctions, 46 lignes, 1.9 Ko.*
 
 ## js/filtres.js
 
-Les critères de la fenêtre « Filtres ». *14 fonctions, 162 lignes, 6.9 Ko.*
+Les critères de la fenêtre « Filtres ». *14 fonctions, 163 lignes, 7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1010,7 +1022,7 @@ L'enveloppe d'un groupe, et la mise en page d'une liste. *8 fonctions, 118 ligne
 
 ## js/marche.js
 
-Marché Cardmarket, estimations & panier d'achat. *5 fonctions, 69 lignes, 2.8 Ko.*
+Marché Cardmarket, estimations & panier d'achat. *5 fonctions, 61 lignes, 2.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3803,7 +3815,7 @@ La sauvegarde locale. *9 fonctions, 304 lignes, 13 Ko.*
 
 ## js/fenSauvegarde.js
 
-Les sections « Sauvegarde » et « Catalogue » des paramètres. *6 fonctions, 200 lignes, 12 Ko.*
+Les sections « Sauvegarde » et « Catalogue » des paramètres. *6 fonctions, 200 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3879,7 +3891,7 @@ Fusionner deux appareils sans rien perdre. *11 fonctions, 238 lignes, 11 Ko.*
 
 ## js/nuageDropbox.js
 
-L'adaptateur Dropbox. *18 fonctions, 265 lignes, 12 Ko.*
+L'adaptateur Dropbox. *18 fonctions, 262 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3912,7 +3924,7 @@ L'adaptateur Dropbox. *18 fonctions, 265 lignes, 12 Ko.*
 
 ## js/nuage.js
 
-La synchronisation : sa configuration, et son calendrier. *11 fonctions, 245 lignes, 9 Ko.*
+La synchronisation : sa configuration, et son calendrier. *11 fonctions, 245 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3936,7 +3948,7 @@ La synchronisation : sa configuration, et son calendrier. *11 fonctions, 245 lig
 
 ## js/nuageDiagnostic.js
 
-Éprouver la connexion, étape par étape. *3 fonctions, 94 lignes, 4.3 Ko.*
+Éprouver la connexion, étape par étape. *3 fonctions, 93 lignes, 4.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3950,11 +3962,11 @@ La synchronisation : sa configuration, et son calendrier. *11 fonctions, 245 lig
 
 ## js/nuageVersions.js
 
-Revenir à une version d'hier. *6 fonctions, 186 lignes, 7.1 Ko.*
+Revenir à une version d'hier. *6 fonctions, 181 lignes, 6.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `nuageVersMsg(err)` | — |
+| `nuageVersMsg(err)` | La permission qu'un jeton accordé avant qu'on la coche ne porte pas : on le dit en toutes lettres, avec le remède, plutôt qu'un « 401 » sans issue. |
 | `nuageVersionsCharge()` | La liste, du plus récent au plus ancien. |
 | `nuageResume(paquet)` | Ce qu'un paquet contient, en quelques nombres qu'on puisse comparer à l'état d'ici : sans eux, « restaurer » demande de choisir sur une date seule. |
 | `nuageVersionVoir(rev)` | Lire une version pour la montrer. Elle est gardée en mémoire : c'est exactement ce qui sera restauré si l'on confirme, et non une seconde lecture qu'une écriture venue entre-temps aurait… |
@@ -3964,7 +3976,6 @@ Revenir à une version d'hier. *6 fonctions, 186 lignes, 7.1 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `NUAGE_VERS` | — |
-| `NUAGE_VERS_PORTEE` | La permission qu'un jeton accordé avant qu'on la coche ne porte pas : on le dit en toutes lettres, avec le remède, plutôt qu'un « 401 » sans issue. |
 
 ## js/edhrec.js
 
@@ -4369,7 +4380,7 @@ La section Collection. *12 fonctions, 193 lignes, 9.5 Ko.*
 
 ## js/fenImport.js
 
-Importer une liste de cartes. *4 fonctions, 227 lignes, 12 Ko.*
+Importer une liste de cartes. *4 fonctions, 228 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4386,7 +4397,7 @@ Importer une liste de cartes. *4 fonctions, 227 lignes, 12 Ko.*
 
 ## js/fenAjout.js
 
-Ajouter une carte à la main. *5 fonctions, 126 lignes, 6.3 Ko.*
+Ajouter une carte à la main. *5 fonctions, 126 lignes, 5.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5056,17 +5067,16 @@ Le brouillon des fenêtres à « Appliquer ». *13 fonctions, 153 lignes, 6.9 Ko
 
 ## js/couleurs.js
 
-Le vocabulaire des couleurs. *2 fonctions, 72 lignes, 2.4 Ko.*
+Le vocabulaire des couleurs. *1 fonctions, 65 lignes, 2.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `nomCombinaisonCouleurs(sel)` | — |
-| `pairesTraduites(cles, prefixe)` | Des paires [clé, libellé] dont le libellé se lit dans la langue de l'affichage (js/langue.js) à chaque lecture. |
 
 | Donnée | Rôle |
 |---|---|
 | `MTG_COMBINAISONS` | — |
-| `COLS` | — |
+| `COLS` | Couleurs proposées par l'en-tête et par la fenêtre des filtres. |
 | `MODES_COULEUR` | — |
 
 ## js/apercu.js
@@ -5210,7 +5220,7 @@ Le rendu d'ensemble. *2 fonctions, 39 lignes, 1.2 Ko.*
 
 ## js/fenFormat.js
 
-Fenêtre « Format ». *5 fonctions, 63 lignes, 3.2 Ko.*
+Fenêtre « Format ». *5 fonctions, 63 lignes, 2.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5222,11 +5232,11 @@ Fenêtre « Format ». *5 fonctions, 63 lignes, 3.2 Ko.*
 
 ## js/fenNuage.js
 
-La section « Synchronisation » de la fenêtre des paramètres. *9 fonctions, 164 lignes, 9.3 Ko.*
+La section « Synchronisation » de la fenêtre des paramètres. *9 fonctions, 143 lignes, 7.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `nuageQuand(t)` | « il y a trois minutes » se lit mieux qu'un horodatage quand on vient de cliquer, et une date quand cela remonte à hier. |
+| `nuageQuand(quand)` | « il y a trois minutes » se lit mieux qu'un horodatage quand on vient de cliquer, et une date quand cela remonte à hier. |
 | `nuageOu(c)` | Un désaccord porte le deck où il a eu lieu : « Sol Ring » ne dit rien si l'on en joue dans trois decks. |
 | `nuageConflits()` | Les désaccords que la fusion n'a pas pu trancher seule. |
 | `nuageEtatLigne()` | L'état en une ligne, avec sa pastille. |
@@ -5243,11 +5253,11 @@ La section « Synchronisation » de la fenêtre des paramètres. *9 fonctions, 1
 
 ## js/fenVersions.js
 
-La fenêtre des versions synchronisées. *10 fonctions, 129 lignes, 6.8 Ko.*
+La fenêtre des versions synchronisées. *10 fonctions, 122 lignes, 6.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `nuageVersionDate(t)` | Une date qu'on lit d'un coup d'œil : « samedi 28 novembre 2026 à 14:03 ». |
+| `nuageVersionDate(quand)` | Une date qu'on lit d'un coup d'œil : « samedi 28 novembre 2026 à 14:03 ». |
 | `nuageVersionsEtat()` | — |
 | `nuageVersionLigne(v, i)` | Une ligne : la date, le poids, et ce qui la distingue — la plus récente est celle que l'autre appareil lira, celle de notre dernier accord est celle qu'on a soi-même vue passer. |
 | `nuageVersionsListe()` | — |
@@ -5277,7 +5287,7 @@ Fenêtre « Paramètres ». *10 fonctions, 130 lignes, 5.8 Ko.*
 
 ## js/fenBudget.js
 
-Fenêtre « Budget ». *6 fonctions, 107 lignes, 6.1 Ko.*
+Fenêtre « Budget ». *6 fonctions, 105 lignes, 5.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5290,7 +5300,7 @@ Fenêtre « Budget ». *6 fonctions, 107 lignes, 6.1 Ko.*
 
 ## js/fenDeck.js
 
-Fenêtre « Configuration du deck ». *9 fonctions, 215 lignes, 12 Ko.*
+Fenêtre « Configuration du deck ». *9 fonctions, 215 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5310,7 +5320,7 @@ Fenêtre « Configuration du deck ». *9 fonctions, 215 lignes, 12 Ko.*
 
 ## js/fenFiltres.js
 
-Fenêtre « Filtres ». *10 fonctions, 215 lignes, 13 Ko.*
+Fenêtre « Filtres ». *10 fonctions, 215 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5349,7 +5359,7 @@ Fenêtre « Affichage » d'une liste de cartes. *9 fonctions, 186 lignes, 9.1 Ko
 
 ## js/fenCibles.js
 
-Fenêtre « Objectifs par rôle ». *5 fonctions, 82 lignes, 4 Ko.*
+Fenêtre « Objectifs par rôle ». *5 fonctions, 78 lignes, 3.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5394,7 +5404,7 @@ Boîte de chargement de l'archive Scryfall. *6 fonctions, 72 lignes, 3.4 Ko.*
 
 ## js/fenExport.js
 
-Fenêtres d'export et d'effacement. *3 fonctions, 179 lignes, 9.8 Ko.*
+Fenêtres d'export et d'effacement. *3 fonctions, 174 lignes, 9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5404,7 +5414,7 @@ Fenêtres d'export et d'effacement. *3 fonctions, 179 lignes, 9.8 Ko.*
 
 ## js/fenComportement.js
 
-Décrire à la main ce que fait une carte. *6 fonctions, 84 lignes, 4.4 Ko.*
+Décrire à la main ce que fait une carte. *6 fonctions, 84 lignes, 4.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5422,11 +5432,12 @@ Décrire à la main ce que fait une carte. *6 fonctions, 84 lignes, 4.4 Ko.*
 
 ## js/fenJournal.js
 
-Revoir une partie d'un lot. *1 fonctions, 38 lignes, 2.2 Ko.*
+Revoir une partie d'un lot. *2 fonctions, 41 lignes, 2.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `ouvreJournal(idLot, k)` | — |
+| `estLigneTour(l)` | Une ligne du journal qui ouvre un tour : un message codé `journal.tour`, ou, dans une partie d'avant les langues, un texte « — Tour n : … — ». |
 
 | Donnée | Rôle |
 |---|---|
@@ -6305,7 +6316,7 @@ Revenir en arrière d'une réponse. *3 fonctions, 47 lignes, 2.6 Ko.*
 
 ## js/fenArrets.js
 
-Les arrêts de la table. *5 fonctions, 55 lignes, 2.7 Ko.*
+Les arrêts de la table. *5 fonctions, 55 lignes, 2.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|

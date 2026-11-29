@@ -53,21 +53,22 @@ function filtresActifs(crit) {
   const f = crit || S.filtres || FILTRES_VIDE;
   const actifs = [];
   const nom = String(f.nom || '').trim();
-  if (nom) actifs.push({cles:['nom'], texte:`Nom « ${nom} »`});
+  if (nom) actifs.push({cles:['nom'], texte: t('filtre.puceNom', {v: nom})});
   const type = String(f.type || '').trim();
-  if (type) actifs.push({cles:['type'], texte:`Type « ${type} »`});
+  if (type) actifs.push({cles:['type'], texte: t('filtre.puceType', {v: type})});
   const sets = setsFiltre(f);
   if (sets.length) actifs.push({cles:['sets'],
-    texte:`Set${sets.length > 1 ? 's' : ''} : ${sets.map(libelleSet).join(', ')}`});
+    texte: t('filtre.puceSets', {n: sets.length, liste: sets.map(libelleSet).join(', ')})});
   const texte = String(f.texte || '').trim();
-  if (texte) actifs.push({cles:['texte'], texte:`Texte « ${texte} »`});
+  if (texte) actifs.push({cles:['texte'], texte: t('filtre.puceTexte', {v: texte})});
   const arch = archetypesFiltre(f);
   if (arch.length) actifs.push({cles:['archetypes'],
-    texte:`Archétype${arch.length > 1 ? 's' : ''} : ${arch.map(libelleArchetype).join(', ')}`});
+    texte: t('filtre.puceArch', {n: arch.length, liste: arch.map(libelleArchetype).join(', ')})});
   const roles = rolesFiltre(f);
   if (roles.length) actifs.push({cles:['roles'],
-    texte:`Rôle${roles.length > 1 ? 's' : ''} : ${roles.map(r => CATLABEL[r] || r).join(', ')}`});
-  FILTRES_BORNES.forEach(([kMin, kMax, champ, label]) => {
+    texte: t('filtre.puceRoles', {n: roles.length, liste: roles.map(r => CATLABEL[r] || r).join(', ')})});
+  FILTRES_BORNES.forEach(([kMin, kMax, champ]) => {
+    const label = t('filtre.borne.' + champ);
     const min = nombreFiltre(f[kMin]), max = nombreFiltre(f[kMax]);
     if (min === null && max === null) return;
     const unite = champ === 'price' ? ' €' : '';
@@ -77,9 +78,9 @@ function filtresActifs(crit) {
   });
   const raretes = raretesFiltre(f);
   if (raretes.length) actifs.push({cles:['raretes'],
-    texte:`Rareté : ${raretes.map(libelleRarete).join(', ')}`});
+    texte: t('filtre.puceRarete', {liste: raretes.map(libelleRarete).join(', ')})});
   const artiste = String(f.artiste || '').trim();
-  if (artiste) actifs.push({cles:['artiste'], texte:`Illustrateur « ${artiste} »`});
+  if (artiste) actifs.push({cles:['artiste'], texte: t('filtre.puceArtiste', {v: artiste})});
   return actifs;
 }
 

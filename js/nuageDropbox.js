@@ -59,10 +59,7 @@ async function dbxDefi() {
    l'absence de réseau, jamais un refus de Dropbox : le dire ainsi épargne une
    heure de recherche du côté du jeton. */
 function dbxErreurReseau(err) {
-  const e = new Error("aucune réponse de Dropbox — réseau coupé, ou l'atelier est "
-    + (location.protocol === 'file:'
-      ? "ouvert en fichier local (file://) : la connexion demande une adresse http"
-      : "servi depuis une origine que Dropbox refuse"));
+  const e = new Error(t(location.protocol === 'file:' ? 'dbx.sansReponseFichier' : 'dbx.sansReponseOrigine'));
   e.reseau = true;
   e.cause = err;
   return e;
@@ -84,13 +81,13 @@ function dbxErreur(reponse, corps, ou) {
   const resume = (corps && (corps.error_summary || corps.error_description)) || '';
   const brut = (corps && corps.brut ? String(corps.brut) : '').trim();
   const dit = resume || brut.slice(0, 400);
-  const e = new Error(`Dropbox a refusé ${ou ? `(${ou}) ` : ''}— ${reponse.status}${dit ? ' : ' + dit : ''}`);
+  const e = new Error(t('dbx.refuse', {ou: ou ? `(${ou}) ` : '', statut: reponse.status, dit: dit ? ' : ' + dit : ''}));
   e.statut = reponse.status;
   e.resume = resume;
   e.brut = brut;
   e.ou = ou || '';
-  e.detail = [`appel : ${ou || '?'}`, `statut : ${reponse.status}`,
-    resume ? `résumé : ${resume}` : '', brut ? `réponse : ${brut.slice(0, 800)}` : '']
+  e.detail = [t('dbx.appel', {v: ou || '?'}), t('dbx.statut', {v: reponse.status}),
+    resume ? t('dbx.resume', {v: resume}) : '', brut ? t('dbx.reponse', {v: brut.slice(0, 800)}) : '']
     .filter(Boolean).join('\n');
   e.conflit = /conflict/.test(resume);
   e.absent = /not_found/.test(resume);
@@ -133,9 +130,9 @@ async function dbxRetourConnexion() {
   const code = q.get('code'), etat = q.get('state'), refus = q.get('error');
   if (!code && !refus) return null;
   history.replaceState(null, '', dbxRetour());
-  if (refus) throw new Error(`connexion refusée (${refus})`);
+  if (refus) throw new Error(t('dbx.connexionRefusee', {v: refus}));
   if (!NUAGE.etatOauth || etat !== NUAGE.etatOauth)
-    throw new Error("retour de connexion inattendu : l'état ne correspond pas");
+    throw new Error(t('dbx.retourInattendu'));
   const verifieur = NUAGE.verifieur;
   NUAGE.verifieur = ''; NUAGE.etatOauth = '';
   return dbxEchange(code, verifieur);
@@ -175,9 +172,9 @@ function dbxNoteJeton(j) {
    pas. On renouvelle une minute avant l'échéance plutôt qu'après l'échec :
    une poussée qui se casse à mi-chemin coûte un aller-retour de plus. */
 async function dbxJetonValide() {
-  if (!NUAGE.rafraichir && !NUAGE.jeton) throw new Error('non connecté à Dropbox');
+  if (!NUAGE.rafraichir && !NUAGE.jeton) throw new Error(t('dbx.nonConnecte'));
   if (NUAGE.jeton && Date.now() < NUAGE.expire - 60000) return NUAGE.jeton;
-  if (!NUAGE.rafraichir) throw new Error('jeton expiré et aucun rafraîchissement disponible');
+  if (!NUAGE.rafraichir) throw new Error(t('dbx.expire'));
   dbxNoteJeton(await dbxPoste(DBX_JETON, {
     grant_type: 'refresh_token', refresh_token: NUAGE.rafraichir, client_id: NUAGE.appKey
   }));
@@ -228,7 +225,7 @@ async function dbxEcrire(chemin, octets, rev) {
     {'Dropbox-API-Arg': dbxArg({path: chemin, mode, autorename: false, mute: true}),
      'Content-Type': 'application/octet-stream'}, octets);
   const j = await dbxJson(r);
-  if (!r.ok) throw dbxErreur(r, j, rev ? 'écriture (mise à jour)' : 'écriture (création)');
+  if (!r.ok) throw dbxErreur(r, j, rev ? t('dbx.ecritureMaj') : t('dbx.ecritureCreation'));
   return {rev: j.rev || '', octets: octets.length};
 }
 

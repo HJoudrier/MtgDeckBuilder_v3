@@ -64,6 +64,21 @@ function remplit(s, p) {
   });
 }
 
+/* Des paires [clé, libellé] — les listes des sélecteurs — dont le libellé
+   se lit dans la langue de l'affichage à chaque lecture. */
+const pairesTraduites = (cles, prefixe) => cles.map(k => {
+  const p = [k];
+  Object.defineProperty(p, 1, {get: () => t(prefixe + k), enumerable: true});
+  return p;
+});
+
+/* Une table dont chaque clé se lit dans la langue de l'affichage. */
+const tableTraduite = (cles, prefixe) => {
+  const o = {};
+  cles.forEach(k => Object.defineProperty(o, k, {get: () => t(prefixe + k), enumerable: true}));
+  return o;
+};
+
 /* Un message codé, pour le moteur : traduit plus tard, chez chacun. */
 const msg = (cle, p) => p ? {cle, p} : {cle};
 

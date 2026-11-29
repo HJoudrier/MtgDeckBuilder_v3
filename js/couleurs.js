@@ -59,13 +59,6 @@ function nomCombinaisonCouleurs(sel) {
 }
 
 /* Couleurs proposées par l'en-tête et par la fenêtre des filtres. */
-/* Des paires [clé, libellé] dont le libellé se lit dans la langue de
-   l'affichage (js/langue.js) à chaque lecture. */
-const pairesTraduites = (cles, prefixe) => cles.map(k => {
-  const p = [k];
-  Object.defineProperty(p, 1, {get: () => t(prefixe + k), enumerable: true});
-  return p;
-});
 const COLS = pairesTraduites(['W', 'U', 'B', 'R', 'G', 'C'], 'couleurs.bouton.');
 const MODES_COULEUR = pairesTraduites(['identity', 'atleast', 'exact'], 'couleurs.mode.');
 
