@@ -44,7 +44,14 @@ function corpsLangue() {
         <input type="radio" name="langue" value="${k}" data-act="langue" ${k === l ? 'checked' : ''}> ${esc(nom)}
       </label>`).join('')}
     </div>
-    <div class="small muted">${t('parametres.langueAide')}</div>`;
+    <div class="small muted">${t('parametres.langueAide')}</div>
+    <div class="field">
+      <label class="choix">
+        <input type="checkbox" data-act="surcouche" ${S.surcouche !== false ? 'checked' : ''}>
+        ${t('parametres.surcouche')}
+      </label>
+      <div class="small muted">${t('parametres.surcoucheAide')}</div>
+    </div>`;
 }
 
 function corpsCatalogue() {

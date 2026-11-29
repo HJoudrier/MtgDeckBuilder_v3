@@ -35,6 +35,8 @@ Object.assign(VERSION_FR, {
   'parametres.langue': "Langue",
   'parametres.langueChapeau': "La langue de toute l'interface, du journal de partie et des textes de cartes.",
   'parametres.langueAide': "Le changement est immédiat et conservé d'une séance à l'autre. À une table, chaque joueur lit sa propre langue. En français, le texte traduit d'une carte se pose sur son image anglaise.",
+  'parametres.surcouche': "Poser le texte traduit sur les cartes",
+  'parametres.surcoucheAide': "En français, le texte imprimé de la carte se pose sur son image anglaise. Décochée, les cartes s'affichent telles que Scryfall les publie ; un petit bouton à côté de la carte permet de basculer au cas par cas, et la table a son propre réglage dans son menu.",
   'parametres.catMax': "Cartes examinées au maximum",
   'parametres.catMaxAide': "Nombre de cartes du catalogue que les suggestions examinent au plus, une fois vos filtres appliqués — les mieux classées par EDHREC passent en premier. Plus haut, la recherche est plus large et le recalcul plus long.",
   'parametres.numeriques': "Autoriser les cartes numériques",

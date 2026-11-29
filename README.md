@@ -605,6 +605,14 @@ listes et la fiche montrent le nom français (`nomAffiche()`), l'anglais en info
 les recherches et les clés de l'atelier gardent le nom anglais. Une carte sans impression française
 reste en anglais, sans surcouche.
 
+La surcouche se désactive à trois endroits, qui répondent à la même question — `surcoucheActive(ctx)` :
+la case des Paramètres (`S.surcouche`, section Langue), le menu ☰ de la table (`S.table.surcouche`,
+propre à la partie, `null` tant qu'on n'y a pas touché : elle suit alors l'atelier), et le petit
+bouton FR/EN posé à côté de la carte dans la fiche et la loupe de la table (`boutonSurcouche()`,
+`data-act="surcoucheBascule"`), qui bascule le réglage du lieu où l'on est. L'aperçu au survol n'a pas
+de bouton — il ne reçoit pas le clic — et suit l'atelier. Sans traduction connue, ou hors du français,
+le bouton n'existe pas : il n'y a rien à basculer.
+
 ## Plusieurs decks, un seul atelier
 
 Un deck est un **dossier** : son nom, son avancement, ses trois listes, son commandant, son format,

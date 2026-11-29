@@ -130,13 +130,50 @@ function texteAffiche(nom, texte, face) {
   return tr && tr.tx ? tr.tx.replace(/\n/g, ' // ') : texte;
 }
 
+/* La surcouche est-elle posée ? À la table, le réglage de la partie prime
+   (`S.table.surcouche`), tant qu'il n'a pas été fait elle suit celui de
+   l'atelier. Partout ailleurs, c'est le réglage de l'atelier. */
+function surcoucheActive(ctx) {
+  if (ctx === 'table' && typeof S.table.surcouche === 'boolean') return S.table.surcouche;
+  return S.surcouche !== false;
+}
+
+/* Poser ou retirer la surcouche, là où l'on se trouve : la partie en cours
+   à la table, l'atelier ailleurs. Le geste vient d'un bouton à côté de la
+   carte, de la fenêtre des paramètres ou du menu de la table. */
+function basculeSurcouche(ctx, valeur) {
+  const v = typeof valeur === 'boolean' ? valeur : !surcoucheActive(ctx);
+  if (ctx === 'table') S.table.surcouche = v; else S.surcouche = v;
+  scheduleSave();
+  if (ctx === 'table') {
+    if (typeof renduTable === 'function' && TABLE.ouverte) { REPEINT.charpente = ''; renduTable(); }
+  } else {
+    if (typeof renderAll === 'function') renderAll();
+    if (typeof rafraichirFiche === 'function') rafraichirFiche();
+    if (typeof majApercu === 'function') majApercu();
+    if (typeof majFenetreParametres === 'function') majFenetreParametres();
+  }
+}
+
 /* La surcouche posée sur la zone de texte du visuel. Elle ne se montre
-   que si la carte est assez grande pour qu'on la lise (css/table.css, par
-   la largeur de son conteneur) : rien sur les vignettes. */
-function surcoucheFr(nom, face) {
-  const tr = traductionFr(nom, face);
+   que si le réglage la veut, et si la carte est assez grande pour qu'on la
+   lise (css/table.css, par la largeur de son conteneur) : rien sur les
+   vignettes. */
+function surcoucheFr(nom, face, ctx) {
+  const tr = surcoucheActive(ctx) ? traductionFr(nom, face) : null;
   if (!tr || !tr.tx) return '';
   return `<span class="tc-oracle-fr" lang="fr">${texteOracleHTML(tr.tx.replace(/\n/g, ' // '))}</span>`;
+}
+
+/* Le petit bouton à côté de la carte : traduite ou originale. Il n'existe
+   que pour une carte qui a une traduction — sans elle, il n'y a rien à
+   basculer. `aria-pressed` dit si la surcouche est posée. */
+function boutonSurcouche(nom, face, ctx) {
+  const tr = traductionFr(nom, face);
+  if (!tr || !tr.tx) return '';
+  const on = surcoucheActive(ctx);
+  return `<button type="button" class="btn sm bascule-surcouche" data-act="surcoucheBascule" data-ctx="${ctx || 'atelier'}"
+    aria-pressed="${on}" title="${esc(t(on ? 'surcouche.montrerOriginale' : 'surcouche.montrerTraduite'))}">${t(on ? 'surcouche.etiqTraduite' : 'surcouche.etiqOriginale')}</button>`;
 }
 
 /* Les visuels qu'on va chercher, on les traduit aussi : la tournée des

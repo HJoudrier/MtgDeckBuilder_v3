@@ -35,6 +35,8 @@ Object.assign(VERSION_EN, {
   'parametres.langue': "Language",
   'parametres.langueChapeau': "The language of the whole interface, the game log and the card texts.",
   'parametres.langueAide': "The change is immediate and kept from one session to the next. At a table, each player reads their own language. In French, the translated text of a card is laid over its English image.",
+  'parametres.surcouche': "Lay the translated text over cards",
+  'parametres.surcoucheAide': "In French, the printed text of the card is laid over its English image. Unticked, cards show as Scryfall publishes them; a small button next to the card switches case by case, and the table has its own setting in its menu.",
   'parametres.catMax': "Maximum cards examined",
   'parametres.catMaxAide': "The largest number of catalogue cards the suggestions examine once your filters are applied — the best ranked by EDHREC come first. Higher, the search is wider and recalculation slower.",
   'parametres.numeriques': "Allow digital cards",

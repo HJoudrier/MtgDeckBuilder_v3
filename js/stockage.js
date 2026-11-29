@@ -106,6 +106,7 @@ function snapshot() {
     vues: {...S.vues},
     sombre: S.sombre,
     langue: S.langue || langue(),
+    surcouche: S.surcouche,
     onglet: S.onglet,
     graphSource: S.graphSource,
     showImplicit: S.showImplicit,
@@ -260,6 +261,8 @@ function restore(d) {
   /* La langue. Une sauvegarde d'avant ce réglage a été faite en français :
      elle le reste, au lieu de suivre un navigateur réglé autrement. */
   if (VERSIONS[d.langue]) S.langue = d.langue; else if (!S.langue) S.langue = 'fr';
+  /* La surcouche : une sauvegarde d'hier ne la porte pas, elle reste posée. */
+  if (typeof d.surcouche === 'boolean') S.surcouche = d.surcouche;
   if (typeof d.showImplicit === 'boolean') S.showImplicit = d.showImplicit;
   if (d.custom) S.custom = {...S.custom, ...d.custom, colorLimits:{...S.custom.colorLimits, ...(d.custom.colorLimits||{})}};
   if (d.filtres) S.filtres = {...FILTRES_VIDE, ...d.filtres};

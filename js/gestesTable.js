@@ -29,6 +29,7 @@ function gestesTable(act, b) {
     case 'tPileCran': regardePile(i); return true;
     case 'tPileSommet': regardePile(0); return true;
     case 'tReposer': reposeCarte(); return true;
+    case 'tSurcouche': basculeSurcouche('table', b.dataset.d === '1'); return true;
     case 'tEffet': basculeEffet(b.dataset.d); return true;
     case 'tDef': if (TABLE.question) { selDe(TABLE.question).def = i; renduTable(); } return true;
     case 'tAttTous': attaqueTous(); return true;

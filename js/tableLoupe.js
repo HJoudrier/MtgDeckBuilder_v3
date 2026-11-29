@@ -133,9 +133,9 @@ function loupeHTML(v) {
   const etat = etatEnMots(o, v), actions = actionsLoupe(o.id);
   return `<div class="tl-voile" data-act="tFermeLoupe"></div>
     <div class="tl" role="dialog" aria-label="${esc(nomAffiche(o.nom))}">
-      <div class="tl-carte tc" data-teinte="${teinteCarte(f)}"><span class="tc-corps">
+      <div class="tl-colcarte"><div class="tl-carte tc" data-teinte="${teinteCarte(f)}"><span class="tc-corps">
         <span class="tc-cadre"><span class="tc-nom">${esc(nomAffiche(o.nom))}</span><span class="tc-type">${esc(typeAffiche(o.nom, f.type || ''))}</span></span>
-        ${img ? `<span class="tc-img" style="background-image:url('${esc(img)}')"></span>${surcoucheFr(o.nom)}` : ''}</span></div>
+        ${img ? `<span class="tc-img" style="background-image:url('${esc(img)}')"></span>${surcoucheFr(o.nom, null, 'table')}` : ''}</span></div>${img ? boutonSurcouche(o.nom, null, 'table') : ''}</div>
       <div class="tl-info">
         <div class="tl-titre"><b${titreNomAnglais(o.nom)}>${esc(nomAffiche(o.nom))}</b> ${String(f.cout || '').replace(/\{([^}]+)\}/g, (_, s) => symIcon(s, 'sm'))}</div>
         <div class="small muted">${esc(typeAffiche(o.nom, f.type || ''))}${pt ? ' · <b class="tl-pt">' + pt + '</b>' : ''}${o.marq && o.marq.loyaute != null ? ' · ' + NOMS_MARQUEURS.loyaute + ' ' + o.marq.loyaute : ''}</div>

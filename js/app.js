@@ -169,6 +169,11 @@ document.addEventListener('change', ev => {
     changeLangue(el.value);
     return;
   }
+  /* La surcouche traduite des cartes : même chose, au clic (js/cartesFr.js). */
+  if (el.dataset.act === 'surcouche') {
+    basculeSurcouche('atelier', !!el.checked);
+    return;
+  }
   if (el.dataset.act === 'toggleRarete') {
     modifieBrouillon(() => basculerRarete(el.dataset.rarete || ''));
     apresReglage(t('reglage.rarete'));

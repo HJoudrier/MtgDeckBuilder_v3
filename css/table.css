@@ -302,3 +302,8 @@ button.tj-zone{border:1px solid var(--line);border-radius:6px;background:var(--p
   font:4.3cqw/1.22 Georgia,"Times New Roman",serif;box-shadow:inset 0 0 0 .35cqw rgba(60,45,20,.35)}
 .tc-oracle-fr .mana,.tc-oracle-fr img{height:1em;width:auto;vertical-align:-.12em}
 @container (max-width: 150px){.tc-oracle-fr{display:none}}
+/* Le bouton traduite / originale, à côté de la carte : sous la carte de la
+   loupe, dans la colonne de la fiche. */
+.bascule-surcouche{min-width:40px;font-family:var(--mono);letter-spacing:.04em}
+.bascule-surcouche[aria-pressed="true"]{border-color:var(--brass);color:var(--brass)}
+.tl-colcarte{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}

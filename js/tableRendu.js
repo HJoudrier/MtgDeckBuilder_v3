@@ -108,6 +108,10 @@ function menuHTML() {
       <div class="row"><b>${t('menu.effets')}</b></div>
       <div class="row tm-vitesse">${EFFETS_TABLE.map(([k, nom]) => `<button type="button" class="btn sm" data-act="tEffet" data-d="${k}"
         aria-pressed="${!!S.table[k]}">${nom}</button>`).join('')}</div>
+      ${langue() !== 'fr' ? '' : `<div class="row"><b>${t('menu.surcouche')}</b></div>
+      <div class="row tm-vitesse">${[[true, t('menu.surcoucheTraduites')], [false, t('menu.surcoucheOriginales')]].map(([k, nom]) => `<button type="button" class="btn sm" data-act="tSurcouche" data-d="${k ? 1 : 0}"
+        aria-pressed="${k === surcoucheActive('table')}">${nom}</button>`).join('')}</div>
+      <div class="small muted">${t('menu.surcoucheAide')}</div>`}
       <div class="row"><button type="button" class="btn" data-act="tArrets">${t('menu.arrets')}</button>
         <button type="button" class="btn" data-act="tPasserTour">${t('menu.passerTour')}</button>
         <button type="button" class="btn" data-act="tQuitterDemande">${t('menu.quitterTable')}</button></div></div>`;

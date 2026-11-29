@@ -194,6 +194,13 @@ function gestesDeck(act, b) {
     return true;
   }
 
+  /* Le bouton à côté de la carte : la traduction ou l'image originale seule,
+     pour la partie en cours à la table, pour l'atelier ailleurs. */
+  if (act === 'surcoucheBascule') {
+    basculeSurcouche(b.dataset.ctx === 'table' ? 'table' : 'atelier');
+    return true;
+  }
+
   if (act === 'flip') {
     const n = b.dataset.name;
     if (RETOURNEES.has(n)) RETOURNEES.delete(n); else RETOURNEES.add(n);

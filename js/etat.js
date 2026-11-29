@@ -167,6 +167,10 @@ const S = {
   /* La langue de l'affichage, 'fr' ou 'en' (js/langue.js). `null` tant que
      rien n'est choisi : l'atelier suit alors le navigateur. */
   langue: null,
+  /* La surcouche traduite des cartes (js/cartesFr.js) : posée sur leur image
+     originale, ou non. Le réglage de l'atelier ; une partie peut avoir le
+     sien (`S.table.surcouche`). */
+  surcouche: true,
   onglet: 'collection',      // l'onglet ouvert : une préférence d'affichage, conservée
   graphSource: 'collection',
   showImplicit: true,
@@ -204,7 +208,9 @@ const S = {
      Les effets (son, vibrations, mouvements) aussi : un téléphone vibre, un
      ordinateur non. Le son est coupé au départ. */
   table: {nom: '', deck: '', sieges: [], adresse: '', disposition: 'arene', vitesse: 'normale', paiementManuel: false,
-    son: false, vibre: true, mouvements: true},
+    son: false, vibre: true, mouvements: true,
+    /* `null` : la partie suit le réglage de l'atelier (`S.surcouche`). */
+    surcouche: null},
   arrets: {}
 };
 
