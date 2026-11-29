@@ -22,21 +22,30 @@ function rendMain() {
   return new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = () => ok(); c.port2.postMessage(0); });
 }
 
-/* La configuration du lot, bornée et complétée. */
+/* Les bornes des réglages d'un lot. Un lot de cent mille parties se joue
+   par tranches comme les autres et s'arrête d'un bouton ; les tours, eux,
+   ne sont qu'un plafond — une partie s'arrête d'elle-même bien avant. */
+const SIM_PARTIES_MAX = 99999;
+const SIM_TOURS_MAX = 999;
+const SIM_ADVERSAIRES_MAX = 5;
+
+/* La configuration du lot, bornée et complétée. Le deck testé est le deck
+   en cours : la simulation vit sous « Construire », à côté de l'analyse, et
+   juge le deck qu'on y bâtit. Les adversaires s'ajoutent un à un ; un
+   adversaire dont le deck a disparu est simplement oublié. */
 function configSimulation() {
   const c = S.simulation;
-  const deck = S.decks[c.deck] ? c.deck : S.deckActif;
-  const nb = Math.max(2, Math.min(6, +c.nbJoueurs || 2));
-  const sieges = Array.from({length: nb - 1}, (_, i) => sourceExiste(c.sieges[i]) ? c.sieges[i] : '');
-  return {deck, nbJoueurs: nb, sieges, parties: Math.max(1, Math.min(2000, +c.parties || 100)),
-    graine: (+c.graine || 1) >>> 0, plafond: Math.max(5, Math.min(60, +c.plafond || 25)),
+  const deck = S.deckActif;
+  const sieges = (c.sieges || []).filter(sourceExiste).slice(0, SIM_ADVERSAIRES_MAX);
+  return {deck, nbJoueurs: sieges.length + 1, sieges, parties: Math.max(1, Math.min(SIM_PARTIES_MAX, +c.parties || 100)),
+    graine: (+c.graine || 1) >>> 0, plafond: Math.max(5, Math.min(SIM_TOURS_MAX, +c.plafond || 25)),
     niveau: NIVEAUX_IA.includes(c.niveauIA) ? c.niveauIA : NIVEAUX_IA[0]};
 }
 
 /* Ce qui empêche de lancer, en une phrase, ou rien. */
 function obstacleSimulation(cfg) {
   if (!S.decks[cfg.deck] || !S.decks[cfg.deck].deck.size) return t('simu.deckVide');
-  if (cfg.sieges.some(k => !k)) return t('simu.choisir');
+  if (!cfg.sieges.length) return t('simu.aucunAdversaire');
   if (cfg.sieges.some(sourceVide)) return t('simu.siegeVide');
   return '';
 }

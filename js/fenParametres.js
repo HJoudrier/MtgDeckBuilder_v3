@@ -87,7 +87,7 @@ function corpsParametres() {
     ${sectionParametres(t('parametres.langue'), t('parametres.langueChapeau'), corpsLangue())}
     ${sectionParametres(t('parametres.secApparence'), t('parametres.secApparenceAide'), corpsApparence())}
     ${sectionParametres(t('parametres.secCatalogue'), t('parametres.secCatalogueAide'), corpsCatalogue())}
-    ${sectionParametres(t('parametres.secForge'), t('parametres.secForgeAide'), corpsForge())}
+    ${sectionParametres(t('parametres.secForge'), t('parametres.secForgeAide'), corpsForge() + couvertureCollectionHTML())}
   </div>`;
 }
 
@@ -124,6 +124,8 @@ function openParametresModal() {
      ${zoneProgression()}`, true);
   ouvreBrouillon(['candidatsMax', 'catalogueNumeriques'], majFenetreParametres);
   brancherParametres();
+  /* La couverture de la collection a pu attendre les cartes du mode de jeu. */
+  if (typeof majCouvertureCollection === 'function') majCouvertureCollection();
 }
 
 /* « Appliquer » verse le brouillon puis recalcule, comme pour les filtres :

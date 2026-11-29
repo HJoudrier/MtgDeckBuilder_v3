@@ -135,7 +135,8 @@ async function commenceTable() {
     if (s.mode === 'moi') { s.arrets = {...arretsParDefaut(), ...S.arrets}; TABLE.moi = i; }
     else if (!s.arrets) s.arrets = arretsParDefaut();
   });
-  Object.assign(TABLE, {phase: 'partie', role: 'hote', question: null, erreur: '', sel: null, journalVu: 0, points: []});
+  /* La partie s'ouvre en plein écran ; le salon, lui, était dans la page « Jouer ». */
+  Object.assign(TABLE, {ouverte: true, phase: 'partie', role: 'hote', question: null, erreur: '', sel: null, journalVu: 0, points: []});
   if (typeof envoieDebut === 'function') envoieDebut();
   boucleTable();
 }

@@ -290,7 +290,7 @@ js/                 modules, chargés dans cet ordre :
   — les sections —
   decksSection.js   la section « Mes decks »
   wishlistSection.js la section « Liste d'achats »
-  simCollection.js  la couverture de la collection : part entièrement comprise, listes des partielles et injouables
+  simCollection.js  la couverture de la collection, dans les paramètres (« Cartes Forge ») : part comprise, partielles, injouables
   acquisitionSection.js la section « Acquisition en cours » : commandé, pas encore reçu
   graphe.js         graphe des capacités
   stats.js          statistiques
@@ -322,7 +322,7 @@ js/                 modules, chargés dans cet ordre :
   simStats.js       ce qu'on retient d'une partie, et d'un lot
   simStockage.js    les résultats des lots, gardés et comparés
   simulation.js     un lot de parties, par tranches
-  simSection.js     la section « Simulation »
+  simSection.js     la section « Simulation », sous « Construire » : le deck en cours contre ses adversaires
   simResultats.js   les résultats d'un lot, l'historique, le classement
   anaTirages.js     ce que le hasard réserve au deck : loi hypergéométrique, parties d'essai à graine
   anaCombos.js      les combos infinis à deux cartes les plus connus
@@ -423,6 +423,7 @@ js/                 modules, chargés dans cet ordre :
   tableRessenti.js  sons, vibrations et points de vie, lus d'une vue à la suivante
   tableMouvements.js  les cartes qui voyagent d'une zone à l'autre
   tableSalon.js     le salon : qui s'assoit, avec quel deck
+  jouerSection.js   la page « Jouer » : la nouvelle partie, le salon et la couverture du deck
   tableLiaison.js   les invités de l'hôte
   tableInvite.js    rejoindre la table d'un autre
   tableReprise.js   reprendre une partie après un rechargement
@@ -724,9 +725,14 @@ l'intention. Le score de synergie reprend les liens que la notation tire déjà 
 seul tenant. La page ne se calcule que sous les yeux : hors de vue `renderN()` pose `ANA_PERIME`,
 et `activerOnglet()` la repeint avant de la découvrir.
 
-L'onglet **Simulation** fait jouer le deck ouvert — ou n'importe lequel de « Mes decks » — par un
-joueur automatique, contre un à cinq decks menés par des joueurs automatiques, des centaines de fois, et en tire de
-quoi classer sa force. Chaque siège garde le format de son deck : un deck Commander joue à 40 points
+L'onglet **Simulation**, sous « Construire » à côté de l'analyse, fait jouer le **deck en cours** par un
+joueur automatique contre un à cinq adversaires, qu'on lui ajoute un à un et qui sont menés par des joueurs
+automatiques, jusqu'à 99 999 parties de 999 tours au plus, et en tire de quoi classer sa force. Le deck testé
+n'est plus choisi dans la section : c'est celui qu'on bâtit, et la simulation est un outil pour le juger. Le
+nombre de joueurs ne se règle plus d'abord — il se déduit des adversaires —, et une sauvegarde d'hier, qui
+portait ce nombre et un sélecteur par siège, garde les sièges qu'il retenait, sans les vides. Les champs
+numériques ne repeignent rien pendant la frappe : la section réécrite recréait le champ à chaque chiffre, et
+l'on ne pouvait en taper qu'un ; la valeur bornée reparaît quand on quitte le champ. Chaque siège garde le format de son deck : un deck Commander joue à 40 points
 de vie avec sa zone de commandement, sa taxe et ses dégâts de commandant, un deck de soixante à 20.
 Chaque siège est un **deck de l'atelier** — le sien comme un deck externe, sans distinction
 (`js/simSources.js`) : il n'y a plus de bibliothèque d'adversaires à part, un deck qu'on veut affronter
@@ -745,9 +751,13 @@ quotidienne, adaptateurs de sites, relais Cloudflare) : un deck externe s'import
 tous les autres, et ne se relit pas seul. Les lots joués contre un ancien adversaire sont donnés pour
 périmés — la signature d'un deck n'est pas celle d'une liste d'adversaire —, leurs chiffres restent lisibles.
 
-**La table interactive.** « Jouer une partie » ouvre un salon en plein écran : son deck, puis
-des sièges automatiques ou des **invités**, qui jouent chacun sur leur appareil — téléphone ou
-ordinateur — avec un deck de **leur** atelier. Le navigateur de l'hôte fait tourner le moteur ;
+**La table interactive.** L'espace « Jouer » est la nouvelle partie (`js/jouerSection.js`) : son nom, son
+deck et ce que le moteur en comprend, puis des sièges automatiques ou des **invités**, qui jouent chacun sur leur appareil — téléphone ou
+ordinateur — avec un deck de **leur** atelier. Le salon d'hier était une fenêtre plein écran qui cachait
+l'atelier, et l'on y choisissait son deck sans savoir ce que le moteur en jouerait ; la table ne passe
+désormais en plein écran qu'une fois la partie commencée, sur son écran de préparation, et revient à la page
+si un siège n'a pas de deck jouable. Hors partie, `renduTable()` repeint la page : un invité qui répond s'y
+voit aussitôt. Le navigateur de l'hôte fait tourner le moteur ;
 pour le pilote, tous les sièges sont humains, et `boucleTable()` (`js/tableHote.js`) aiguille
 chaque question : l'automate répond, une priorité qu'aucun arrêt n'appelle est passée
 (`doitDemander()`, `js/jeuArrets.js`, à la façon d'Arena), le reste va à l'interface du siège, ici
@@ -981,11 +991,12 @@ silencieuse. Une seule grammaire désigne les objets (`lisDescripteur()`), un se
 **injouable** : quand une part ignorée ressemble à une contrepartie (« you lose », « sacrifice »,
 « unless », « can't »…), l'IA ne la lance jamais. Ne pas comprendre une carte ne doit **jamais**
 rendre un deck plus fort qu'il n'est. La section affiche le taux de chaque deck de la table, et
-chaque résultat porte un badge de fiabilité. Un bloc distinct (`js/simCollection.js`) donne la part
+chaque résultat porte un badge de fiabilité. La page « Jouer » donne celui du deck qu'on y choisit. La fenêtre
+des paramètres, section « Cartes Forge », donne (`js/simCollection.js`) la part
 de la **collection** entièrement couverte — en cartes différentes, terrains écartés comme pour un deck — et déplie
 les listes des partielles et des injouables. Compiler tout une collection prend de l'ordre de la seconde :
-le calcul se fait par tranches de 15 ms sous une signature, et n'avance que sous les yeux ; le texte
-d'attente se met à jour en place, car repeindre la section à chaque tranche emporterait la saisie en cours. Une carte se décrit à la main dans la fenêtre des
+le calcul se fait par tranches de 15 ms sous une signature, et ne démarre qu'à l'ouverture de la fenêtre ; le
+texte d'attente se met à jour en place, et le bilan fini remplace son seul bloc, sans réécrire la fenêtre. Une carte se décrit à la main dans la fenêtre des
 comportements (`S.comportements`), **avec le même compilateur** : on la réécrit en formules qu'il
 comprend, il dit ligne par ligne ce qu'il en lit, et deux directives s'y ajoutent — `#vanille`,
 `#injouable`. Aucune syntaxe à apprendre, aucun second interprète à tenir.

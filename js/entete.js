@@ -242,6 +242,9 @@ function activerOnglet(cle, opts) {
   /* La page des simulations ne calcule sa couverture que sous les yeux : on
      la peint en y arrivant. */
   if (cle === 'simulation' && typeof renderK === 'function') renderK();
+  /* La nouvelle partie dit ce que le moteur comprend du deck choisi : elle se
+     peint, elle aussi, en y arrivant. */
+  if (cle === 'jouer' && typeof renderP === 'function') renderP();
 }
 
 /* Aller à une section, d'où qu'on parte : l'onglet qui la porte s'ouvre, et

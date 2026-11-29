@@ -67,16 +67,28 @@ function trancheCouvertureCollection(cle, entrees, i, acc) {
     acc.n = n; acc.taux = n ? acc.complete / n : 1;
     COUV_COLL.val = acc;
   }
-  /* Le texte d'attente se met à jour en place : repeindre la section à chaque
-     tranche emporterait la saisie en cours dans les champs de la table. */
-  if (S.onglet !== 'simulation') return;
-  if (COUV_COLL.val) renderK();
+  /* Le texte d'attente se met à jour en place ; le bilan, une fois fini,
+     remplace son bloc dans la fenêtre des paramètres si elle est ouverte. */
+  if (COUV_COLL.val) majCouvertureCollection();
   else { const el = document.getElementById('simCollFait'); if (el) el.textContent = i; }
 }
 
+/* Repeindre le bloc sur place, dans la fenêtre des paramètres : la réécrire
+   entière emporterait le défilement et ce qu'on y règle. Les cartes que
+   seules les sources du mode de jeu connaissent sont chargées d'abord. */
+function majCouvertureCollection() {
+  const bloc = document.getElementById('blocCouvColl');
+  if (!bloc) return;
+  if (typeof simCartesChargees !== 'undefined' && !simCartesChargees) {
+    chargeSimCartes().then(() => { COUV_COLL.cle = null; majCouvertureCollection(); });
+    return;
+  }
+  bloc.outerHTML = couvertureCollectionHTML();
+}
+
 /* Le bilan, ou `null` tant que le calcul court (`COUV_COLL.fait` dit où il en
-   est). Il ne démarre que sous les yeux : `renderK()` ne l'appelle pas
-   sur une page cachée. */
+   est). Il ne démarre que sous les yeux : à l'ouverture de la fenêtre des
+   paramètres, section « Cartes Forge ». */
 function couvertureCollection() {
   const cle = cleCouvertureCollection();
   if (COUV_COLL.cle === cle) return COUV_COLL.val;
@@ -103,14 +115,18 @@ function listeCouvertureCollection(v, etat, libelle) {
       title="${esc(t(ouverte ? 'simColl.replier' : 'simColl.voir', {quoi: libelle}))}">${l.length} ${libelle} ${ouverte ? '▴' : '▾'}</button>`;
 }
 
+/* Le bloc de la section « Cartes Forge » des paramètres : la part de la
+   collection que le moteur comprend, et les listes de ce qu'il ne comprend
+   qu'à moitié ou refuse de lancer. */
 function couvertureCollectionHTML() {
-  if (!S.collection.size) return '';
+  if (!S.collection.size) return `<div class="bloc" id="blocCouvColl"><h4>${t('simColl.titre')}</h4>
+    <div class="small muted">${t('simColl.vide')}</div></div>`;
   const v = couvertureCollection();
-  if (!v) return `<div class="sim-bloc"><h3>${t('simColl.titre')}</h3>
+  if (!v) return `<div class="bloc" id="blocCouvColl"><h4>${t('simColl.titre')}</h4>
     <div class="small muted">${t('simColl.lecture', {fait: `<span id="simCollFait">${COUV_COLL.fait}</span>`, total: COUV_COLL.total})}</div></div>`;
   const ouvertes = ['partielle', 'injouable'].filter(e => COUV_COLL_OUVERTE[e] && v.listes[e].length);
-  return `<div class="sim-bloc">
-    <h3>${t('simColl.titre')}</h3>
+  return `<div class="bloc" id="blocCouvColl">
+    <h4>${t('simColl.titre')}</h4>
     <div class="row mb-2">
       ${badgeCouverture(v.taux, t('simColl.badge'))}
       <span class="small">${t('simColl.couvertes', {n: v.n, complete: v.complete})}</span>

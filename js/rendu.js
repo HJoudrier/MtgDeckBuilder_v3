@@ -34,6 +34,7 @@ function renderAll() {
   renderN();
   renderSuggestions();
   renderK();
+  renderP();
   renduTable();
   scheduleSave();
 }

@@ -148,6 +148,9 @@ document.addEventListener('input', ev => {
 
 document.addEventListener('change', ev => {
   const el = ev.target;
+  /* Un champ numérique de la simulation, quitté : la valeur bornée reparaît —
+     on ne repeint pas pendant la frappe, qui perdrait le curseur. */
+  if (el.dataset.sim && el.type === 'number') { renderK(); return; }
   /* La section « Synchronisation » : ses champs agissent sur place. */
   if (gestesNuageChange(el)) return;
   /* Les sélecteurs et les cases de la fenêtre d'un deck : ils ne lèvent pas

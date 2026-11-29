@@ -28,6 +28,7 @@ Object.assign(VERSION_EN, {
   'ongletsNom.edhrec': "EDHREC",
   'ongletsNom.catalogue': "Catalogue",
   'ongletsNom.simulation': "Simulation",
+  'ongletsNom.jouer': "Play",
   'affichage.collection.titre': "Collection display",
   'affichage.collection.libelle': "the collection",
   'affichage.deck.titre': "Deck display",

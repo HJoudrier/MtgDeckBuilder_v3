@@ -53,8 +53,10 @@ const CLES_ANNEXES = Object.keys(ANNEXES);
    Il vient en tête parce qu'il répond à la première des questions : sur quel
    deck travaille-t-on. La liste d'achats, une liste de cartes comme les autres,
    a sa propre page « Wishlist » : c'est elle que règle le bouton « Affichage »
-   — la liste ou la grille, les colonnes, le groupement, le tri. L'onglet
-   « Simulation » n'en montre aucune : `liste` y est nul aussi. */
+   — la liste ou la grille, les colonnes, le groupement, le tri. Les onglets
+   « Simulation » — le deck en cours joué contre des adversaires, des centaines
+   de fois — et « Jouer » — la page d'une nouvelle partie, le salon de la
+   table — n'en montrent aucune : `liste` y est nul aussi. */
 const ONGLETS = {
   decks: {get label() { return t('ongletsNom.decks'); }, sections:['secI', 'secM'], liste:null},
   wishlist: {get label() { return t('ongletsNom.wishlist'); }, sections:['secL','secJ'], liste:'achats'},
@@ -64,7 +66,8 @@ const ONGLETS = {
   graphe: {get label() { return t('ongletsNom.graphe'); }, sections:['secD','secG'], liste:'graphe'},
   edhrec: {get label() { return t('ongletsNom.edhrec'); }, sections:['secH'],        liste:'edhrec'},
   catalogue: {get label() { return t('ongletsNom.catalogue'); }, sections:['secF'],        liste:'suggestions'},
-  simulation: {get label() { return t('ongletsNom.simulation'); }, sections:['secK'],        liste:null}
+  simulation: {get label() { return t('ongletsNom.simulation'); }, sections:['secK'],        liste:null},
+  jouer: {get label() { return t('ongletsNom.jouer'); }, sections:['secP'],        liste:null}
 };
 const CLES_ONGLETS = Object.keys(ONGLETS);
 
@@ -201,7 +204,7 @@ const S = {
      La configuration d'un lot — quel deck, contre qui, combien de parties —
      est de la vue : elle se sauvegarde, mais reste sur l'appareil. */
   comportements: {},
-  simulation: {deck: '', nbJoueurs: 2, sieges: [], parties: 100, graine: 1, plafond: 25, forgeAuto: true, niveauIA: 'rapide', grapheForge: true},
+  simulation: {sieges: [], parties: 100, graine: 1, plafond: 25, forgeAuto: true, niveauIA: 'rapide', grapheForge: true},
   /* La table interactive : la dernière table dressée (nom, deck, sièges,
      adresse publique de l'atelier) et les arrêts du joueur de cet appareil.
      De la vue, propre à l'appareil : ni l'une ni les autres ne voyagent.

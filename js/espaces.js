@@ -13,6 +13,11 @@
    rien de neuf ne se sauvegarde, et une sauvegarde d'hier s'ouvre telle
    quelle.
 
+   La simulation — le deck en cours contre des adversaires, des centaines de
+   fois — se range sous « Construire », à côté de l'analyse : c'est un outil
+   pour juger le deck qu'on bâtit. « Jouer » ne porte plus que la nouvelle
+   partie, où l'on s'assoit soi-même à la table.
+
    Les pages « Decks » et « Jouer » n'ont qu'une vue chacune. Les decks
    externes restent sous les siens, sur la même page : les séparer ferait
    disparaître de l'écran le deck qu'on vient de marquer externe.
@@ -21,9 +26,9 @@
 const ESPACES = {
   collection:  {icone:'library',   vues:['collection', 'wishlist']},
   decks:       {icone:'layers',    vues:['decks']},
-  construire:  {icone:'hammer',    vues:['deck', 'analyse']},
+  construire:  {icone:'hammer',    vues:['deck', 'analyse', 'simulation']},
   suggestions: {icone:'lightbulb', vues:['graphe', 'edhrec', 'catalogue']},
-  jouer:       {icone:'swords',    vues:['simulation']}
+  jouer:       {icone:'swords',    vues:['jouer']}
 };
 const CLES_ESPACES = Object.keys(ESPACES);
 

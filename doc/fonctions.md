@@ -7,39 +7,39 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2271 fonctions**, 414 modules, 3016 Ko de JavaScript.
+**2283 fonctions**, 415 modules, 3028 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
 | [`langue.js`](#jslanguejs) | L'atelier en français ou en anglais | 16 | 146 |
 | [`versions/fr/analyses.js`](#jsversions/fr/analysesjs) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/fr/analyses2.js`](#jsversions/fr/analyses2js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
-| [`versions/fr/analyses3.js`](#jsversions/fr/analyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 112 |
-| [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 269 |
+| [`versions/fr/analyses3.js`](#jsversions/fr/analyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 120 |
+| [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 270 |
 | [`versions/fr/atelier2.js`](#jsversions/fr/atelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
-| [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 64 |
+| [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 66 |
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 166 |
 | [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 138 |
 | [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 105 |
-| [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 241 |
+| [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 240 |
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversions/en/analyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
-| [`versions/en/analyses3.js`](#jsversions/en/analyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 112 |
-| [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 269 |
+| [`versions/en/analyses3.js`](#jsversions/en/analyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 120 |
+| [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 270 |
 | [`versions/en/atelier2.js`](#jsversions/en/atelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
-| [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 64 |
+| [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 66 |
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 166 |
 | [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 138 |
 | [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 105 |
-| [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 241 |
+| [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 240 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
 | [`synergies.js`](#jssynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
@@ -55,7 +55,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`impressions.js`](#jsimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 7 | 74 |
 | [`cartes.js`](#jscartesjs) | La base de cartes et ses index | 20 | 231 |
 | [`liens.js`](#jsliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
-| [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 218 |
+| [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 221 |
 | [`collectionDates.js`](#jscollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 153 |
 | [`decks.js`](#jsdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 200 |
 | [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 174 |
@@ -273,7 +273,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`scryfall.js`](#jsscryfalljs) | La file d'attente vers Scryfall | 7 | 182 |
 | [`recherches.js`](#jsrecherchesjs) | Les recherches nommées chez Scryfall | 10 | 210 |
 | [`decksStockage.js`](#jsdecksstockagejs) | Les dossiers de deck, rangés et relus | 4 | 125 |
-| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 307 |
+| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 315 |
 | [`fenSauvegarde.js`](#jsfensauvegardejs) | Les sections « Sauvegarde » et « Catalogue » des paramètres | 6 | 200 |
 | [`idb.js`](#jsidbjs) | Le magasin IndexedDB | 6 | 76 |
 | [`nuagePaquet.js`](#jsnuagepaquetjs) | Ce qui voyage d'un appareil à l'autre | 7 | 126 |
@@ -336,9 +336,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`simPreparation.js`](#jssimpreparationjs) | D'un deck à un siège de table | 12 | 129 |
 | [`simStats.js`](#jssimstatsjs) | Ce qu'on retient d'une partie, et d'un lot | 5 | 98 |
 | [`simStockage.js`](#jssimstockagejs) | Les résultats des lots, gardés et comparés | 9 | 67 |
-| [`simulation.js`](#jssimulationjs) | Un lot de parties, par tranches | 11 | 145 |
-| [`simSection.js`](#jssimsectionjs) | La section « Simulation » | 6 | 108 |
-| [`simCollection.js`](#jssimcollectionjs) | Ce que le moteur comprend de la collection | 8 | 130 |
+| [`simulation.js`](#jssimulationjs) | Un lot de parties, par tranches | 11 | 154 |
+| [`simSection.js`](#jssimsectionjs) | La section « Simulation », sous « Construire » | 9 | 146 |
+| [`simCollection.js`](#jssimcollectionjs) | Ce que le moteur comprend de la collection | 9 | 146 |
 | [`forgeDepot.js`](#jsforgedepotjs) | Les scripts de cartes de Forge, téléchargés et gardés | 15 | 215 |
 | [`forgeVue.js`](#jsforgevuejs) | Les cartes Forge sous les yeux | 11 | 171 |
 | [`lectureGraphe.js`](#jslecturegraphejs) | Quelle lecture pour le graphe : le script ou le texte | 8 | 115 |
@@ -355,13 +355,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`differe.js`](#jsdifferejs) | Les propositions ne se notent que sous les yeux | 4 | 76 |
 | [`recalcul.js`](#jsrecalculjs) | Les recalculs annoncés | 8 | 200 |
 | [`icones.js`](#jsiconesjs) | Les icônes de l'atelier, dessinées sur place | 2 | 89 |
-| [`entete.js`](#jsentetejs) | L'en-tête et les onglets | 7 | 259 |
-| [`espaces.js`](#jsespacesjs) | Les cinq espaces de l'atelier | 5 | 102 |
-| [`rendu.js`](#jsrendujs) | Le rendu d'ensemble | 2 | 41 |
+| [`entete.js`](#jsentetejs) | L'en-tête et les onglets | 7 | 262 |
+| [`espaces.js`](#jsespacesjs) | Les cinq espaces de l'atelier | 5 | 107 |
+| [`rendu.js`](#jsrendujs) | Le rendu d'ensemble | 2 | 42 |
 | [`fenFormat.js`](#jsfenformatjs) | Fenêtre « Format » | 5 | 63 |
 | [`fenNuage.js`](#jsfennuagejs) | La section « Synchronisation » de la fenêtre des paramètres | 9 | 143 |
 | [`fenVersions.js`](#jsfenversionsjs) | La fenêtre des versions synchronisées | 10 | 122 |
-| [`fenParametres.js`](#jsfenparametresjs) | Fenêtre « Paramètres » | 10 | 137 |
+| [`fenParametres.js`](#jsfenparametresjs) | Fenêtre « Paramètres » | 10 | 139 |
 | [`fenBudget.js`](#jsfenbudgetjs) | Fenêtre « Budget » | 6 | 105 |
 | [`fenDeck.js`](#jsfendeckjs) | Fenêtre « Configuration du deck » | 9 | 215 |
 | [`fenFiltres.js`](#jsfenfiltresjs) | Fenêtre « Filtres » | 10 | 215 |
@@ -380,7 +380,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`gestesDonnees.js`](#jsgestesdonneesjs) | Les gestes qui touchent aux données | 1 | 149 |
 | [`gestesNuage.js`](#jsgestesnuagejs) | Les gestes de la synchronisation | 2 | 97 |
 | [`gestesGraphe.js`](#jsgestesgraphejs) | Les gestes du graphe et des listes | 1 | 108 |
-| [`gestesSimulation.js`](#jsgestessimulationjs) | Les gestes de la section « Simulation » | 2 | 40 |
+| [`gestesSimulation.js`](#jsgestessimulationjs) | Les gestes de la section « Simulation » | 3 | 60 |
 | [`gestesAnalyse.js`](#jsgestesanalysejs) | Les gestes de l'onglet Analyse | 1 | 26 |
 | [`qrCorps.js`](#jsqrcorpsjs) | Le corps fini du QR code, et Reed–Solomon | 8 | 118 |
 | [`qrMatrice.js`](#jsqrmatricejs) | La grille d'un QR code | 8 | 111 |
@@ -392,7 +392,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`liaisonCode.js`](#jsliaisoncodejs) | Ce que les deux QR codes transportent, au plus court | 10 | 127 |
 | [`liaisonSdp.js`](#jsliaisonsdpjs) | Lire une description WebRTC, en rebâtir une | 5 | 75 |
 | [`liaison.js`](#jsliaisonjs) | Deux navigateurs reliés sans serveur | 7 | 114 |
-| [`tableHote.js`](#jstablehotejs) | La partie que ce navigateur héberge | 20 | 266 |
+| [`tableHote.js`](#jstablehotejs) | La partie que ce navigateur héberge | 20 | 267 |
 | [`visuels.js`](#jsvisuelsjs) | Le visuel de chaque face, par son nom | 12 | 143 |
 | [`visuelsLocaux.js`](#jsvisuelslocauxjs) | Les visuels gardés sur l'appareil, et chargés d'avance | 12 | 167 |
 | [`cartesFr.js`](#jscartesfrjs) | Les cartes en français : nom, type et texte imprimés | 15 | 193 |
@@ -404,7 +404,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tablePhases.js`](#jstablephasesjs) | Où en est le tour, et qui a la main | 2 | 46 |
 | [`tableFleches.js`](#jstableflechesjs) | Ce qui vise quoi : des liens d'or, des flèches | 13 | 199 |
 | [`tableEclairs.js`](#jstableeclairsjs) | Les liens d'or, en arcs électriques | 5 | 111 |
-| [`tableRendu.js`](#jstablerendujs) | La table, peinte depuis une vue | 10 | 170 |
+| [`tableRendu.js`](#jstablerendujs) | La table, peinte depuis une vue | 10 | 171 |
 | [`tableQuestions.js`](#jstablequestionsjs) | Répondre à une question du moteur, à la main | 14 | 169 |
 | [`tableCombat.js`](#jstablecombatjs) | Attaquer et bloquer, au doigt | 4 | 49 |
 | [`tableBloque.js`](#jstablebloquejs) | Bloquer en glissant une créature sur son attaquant | 9 | 129 |
@@ -417,14 +417,15 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableSons.js`](#jstablesonsjs) | Les sons et les vibrations de la table | 7 | 128 |
 | [`tableRessenti.js`](#jstableressentijs) | Ce qu'on entend et ce qu'on sent, d'une vue à la | 3 | 66 |
 | [`tableMouvements.js`](#jstablemouvementsjs) | Les cartes voyagent | 11 | 138 |
-| [`tableSalon.js`](#jstablesalonjs) | Le salon : qui s'assoit à la table, avec quel deck | 13 | 138 |
+| [`tableSalon.js`](#jstablesalonjs) | Le salon : qui s'assoit à la table, avec quel deck | 16 | 164 |
+| [`jouerSection.js`](#jsjouersectionjs) | La page « Jouer » : une nouvelle partie | 4 | 82 |
 | [`tableLiaison.js`](#jstableliaisonjs) | Les invités de l'hôte | 23 | 188 |
 | [`tableInvite.js`](#jstableinvitejs) | Rejoindre la table d'un autre | 14 | 139 |
 | [`tableReprise.js`](#jstablereprisejs) | Reprendre une partie après un rechargement | 4 | 71 |
 | [`tableAnnuler.js`](#jstableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenArrets.js`](#jsfenarretsjs) | Les arrêts de la table | 5 | 55 |
 | [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 109 |
-| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 347 |
+| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 350 |
 
 ## js/langue.js
 
@@ -465,11 +466,11 @@ Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fo
 
 ## js/versions/fr/analyses3.js
 
-Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 112 lignes, 6.2 Ko.*
+Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 120 lignes, 6.7 Ko.*
 
 ## js/versions/fr/atelier.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 269 lignes, 19 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 270 lignes, 19 Ko.*
 
 ## js/versions/fr/atelier2.js
 
@@ -481,7 +482,7 @@ Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collec
 
 ## js/versions/fr/commun.js
 
-Le dictionnaire français : la page fixe, les onglets, les Paramètres. *0 fonctions, 64 lignes, 4.1 Ko.*
+Le dictionnaire français : la page fixe, les onglets, les Paramètres. *0 fonctions, 66 lignes, 4.2 Ko.*
 
 ## js/versions/fr/fenetres.js
 
@@ -509,7 +510,7 @@ Le dictionnaire français : les messages du moteur : journal, libellés, questio
 
 ## js/versions/fr/table.js
 
-Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 241 lignes, 11 Ko.*
+Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 240 lignes, 11 Ko.*
 
 ## js/versions/en/analyses.js
 
@@ -521,11 +522,11 @@ Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonc
 
 ## js/versions/en/analyses3.js
 
-Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 112 lignes, 5.8 Ko.*
+Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 120 lignes, 6.2 Ko.*
 
 ## js/versions/en/atelier.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 269 lignes, 17 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 270 lignes, 17 Ko.*
 
 ## js/versions/en/atelier2.js
 
@@ -537,7 +538,7 @@ Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collecti
 
 ## js/versions/en/commun.js
 
-Le dictionnaire anglais : la page fixe, les onglets, les Paramètres. *0 fonctions, 64 lignes, 3.9 Ko.*
+Le dictionnaire anglais : la page fixe, les onglets, les Paramètres. *0 fonctions, 66 lignes, 3.9 Ko.*
 
 ## js/versions/en/fenetres.js
 
@@ -565,7 +566,7 @@ Le dictionnaire anglais : les messages du moteur : journal, libellés, questions
 
 ## js/versions/en/table.js
 
-Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 241 lignes, 10 Ko.*
+Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 240 lignes, 10 Ko.*
 
 ## js/reglesEffets.js
 
@@ -853,7 +854,7 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 ## js/etat.js
 
-État global de l'application & utilitaires. *1 fonctions, 218 lignes, 13 Ko.*
+État global de l'application & utilitaires. *1 fonctions, 221 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3861,7 +3862,7 @@ Les dossiers de deck, rangés et relus. *4 fonctions, 125 lignes, 6.3 Ko.*
 
 ## js/stockage.js
 
-La sauvegarde locale. *9 fonctions, 307 lignes, 13 Ko.*
+La sauvegarde locale. *9 fonctions, 315 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4925,7 +4926,7 @@ Les résultats des lots, gardés et comparés. *9 fonctions, 67 lignes, 2.8 Ko.*
 
 ## js/simulation.js
 
-Un lot de parties, par tranches. *11 fonctions, 145 lignes, 6.5 Ko.*
+Un lot de parties, par tranches. *11 fonctions, 154 lignes, 7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4945,16 +4946,22 @@ Un lot de parties, par tranches. *11 fonctions, 145 lignes, 6.5 Ko.*
 |---|---|
 | `MOTEUR_V` | — |
 | `SIM` | — |
+| `SIM_PARTIES_MAX` | Les bornes des réglages d'un lot. Un lot de cent mille parties se joue par tranches comme les autres et s'arrête d'un bouton ; les tours, eux, ne sont qu'un plafond — une partie s'arrête… |
+| `SIM_TOURS_MAX` | — |
+| `SIM_ADVERSAIRES_MAX` | — |
 
 ## js/simSection.js
 
-La section « Simulation ». *6 fonctions, 108 lignes, 7.1 Ko.*
+La section « Simulation », sous « Construire ». *9 fonctions, 146 lignes, 8.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `couvertureTable(cfg)` | La couverture des decks de la table, recalculée seulement quand un deck, un autre deck de la table, un comportement ou les sources de cartes ont changé. |
 | `optionsHTML(paires, choisi)` | — |
-| `tableHTML(cfg)` | La table : les réglages d'un lot. |
+| `adversaireHTML(k, i, advs)` | Une ligne d'adversaire : son deck, qu'on change sur place, et de quoi le retirer. |
+| `tableHTML(cfg)` | La table : le deck en cours, les adversaires qu'on lui ajoute un à un, et les réglages d'un lot. |
+| `ajouteAdversaire()` | Ajouter un adversaire : le premier deck de l'atelier qui n'est ni le deck en cours ni déjà assis, sinon le premier venu. |
+| `retireAdversaire(i)` | — |
 | `badgeCouverture(taux, titre)` | Le badge d'un taux de couverture. |
 | `couvertureHTML(cfg)` | Ce que le moteur comprend des decks de la table. |
 | `renderK()` | — |
@@ -4966,7 +4973,7 @@ La section « Simulation ». *6 fonctions, 108 lignes, 7.1 Ko.*
 
 ## js/simCollection.js
 
-Ce que le moteur comprend de la collection. *8 fonctions, 130 lignes, 6.8 Ko.*
+Ce que le moteur comprend de la collection. *9 fonctions, 146 lignes, 7.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4974,10 +4981,11 @@ Ce que le moteur comprend de la collection. *8 fonctions, 130 lignes, 6.8 Ko.*
 | `classeCarteCollection(nom, n)` | Le classement d'une carte de la collection : son état, ou `null` pour ce qui ne compte pas (terrain, jeton). |
 | `bilanVierge()` | — |
 | `trancheCouvertureCollection(cle, entrees, i, acc)` | Une tranche, d'une quinzaine de millisecondes. |
+| `majCouvertureCollection()` | Repeindre le bloc sur place, dans la fenêtre des paramètres : la réécrire entière emporterait le défilement et ce qu'on y règle. |
 | `couvertureCollection()` | Le bilan, ou `null` tant que le calcul court (`COUV_COLL.fait` dit où il en est). |
 | `ligneCouvertureCollection(c)` | — |
 | `listeCouvertureCollection(v, etat, libelle)` | — |
-| `couvertureCollectionHTML()` | — |
+| `couvertureCollectionHTML()` | Le bloc de la section « Cartes Forge » des paramètres : la part de la collection que le moteur comprend, et les listes de ce qu'il ne comprend qu'à moitié ou refuse de lancer. |
 
 | Donnée | Rôle |
 |---|---|
@@ -5274,7 +5282,7 @@ Les icônes de l'atelier, dessinées sur place. *2 fonctions, 89 lignes, 6 Ko.*
 
 ## js/entete.js
 
-L'en-tête et les onglets. *7 fonctions, 259 lignes, 14 Ko.*
+L'en-tête et les onglets. *7 fonctions, 262 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5295,7 +5303,7 @@ L'en-tête et les onglets. *7 fonctions, 259 lignes, 14 Ko.*
 
 ## js/espaces.js
 
-Les cinq espaces de l'atelier. *5 fonctions, 102 lignes, 4.8 Ko.*
+Les cinq espaces de l'atelier. *5 fonctions, 107 lignes, 5.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5313,7 +5321,7 @@ Les cinq espaces de l'atelier. *5 fonctions, 102 lignes, 4.8 Ko.*
 
 ## js/rendu.js
 
-Le rendu d'ensemble. *2 fonctions, 41 lignes, 1.4 Ko.*
+Le rendu d'ensemble. *2 fonctions, 42 lignes, 1.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5372,7 +5380,7 @@ La fenêtre des versions synchronisées. *10 fonctions, 122 lignes, 6.1 Ko.*
 
 ## js/fenParametres.js
 
-Fenêtre « Paramètres ». *10 fonctions, 137 lignes, 6 Ko.*
+Fenêtre « Paramètres ». *10 fonctions, 139 lignes, 6.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5615,12 +5623,13 @@ Les gestes du graphe et des listes. *1 fonctions, 108 lignes, 3.4 Ko.*
 
 ## js/gestesSimulation.js
 
-Les gestes de la section « Simulation ». *2 fonctions, 40 lignes, 1.8 Ko.*
+Les gestes de la section « Simulation ». *3 fonctions, 60 lignes, 2.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `gestesSimulation(act, b)` | — |
 | `reglageSimulation(t)` | Un réglage de la table : il agit sur-le-champ — rien n'est calculé avant « Lancer », il n'y a donc rien à différer. |
+| `majBoutonLancer()` | Le libellé du bouton « Lancer », réécrit sur place. |
 
 ## js/gestesAnalyse.js
 
@@ -5803,7 +5812,7 @@ Deux navigateurs reliés sans serveur. *7 fonctions, 114 lignes, 5 Ko.*
 
 ## js/tableHote.js
 
-La partie que ce navigateur héberge. *20 fonctions, 266 lignes, 13 Ko.*
+La partie que ce navigateur héberge. *20 fonctions, 267 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6078,7 +6087,7 @@ Les liens d'or, en arcs électriques. *5 fonctions, 111 lignes, 5.2 Ko.*
 
 ## js/tableRendu.js
 
-La table, peinte depuis une vue. *10 fonctions, 170 lignes, 9.1 Ko.*
+La table, peinte depuis une vue. *10 fonctions, 171 lignes, 9.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6344,7 +6353,7 @@ Les cartes voyagent. *11 fonctions, 138 lignes, 6.8 Ko.*
 
 ## js/tableSalon.js
 
-Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 138 lignes, 7.4 Ko.*
+Le salon : qui s'assoit à la table, avec quel deck. *16 fonctions, 164 lignes, 8.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6353,18 +6362,36 @@ Le salon : qui s'assoit à la table, avec quel deck. *13 fonctions, 138 lignes, 
 | `sourceDeMoi()` | Le deck de l'hôte, en source (`d:clé`) : n'importe quel deck de l'atelier, le sien ou un externe. |
 | `cleDeckDeMoi()` | La clé de deck que l'invité envoie : toujours un deck de l'atelier. |
 | `siegesDuSalon()` | Les sièges du salon, tels que `commenceTable()` les attend. |
-| `salonHTML()` | — |
+| `salonPret()` | Le salon est prêt quand chaque autre siège a son deck : un automate toujours, un invité une fois qu'il a envoyé le sien. |
+| `salonMoiHTML(sources)` | Soi-même : son nom et son deck. |
+| `salonSiegesHTML(sources)` | Les autres sièges : des automates avec un deck de l'atelier, ou des invités qui rejoignent par QR code. |
 | `siegeDistantHTML(e, i)` | Le siège d'un invité au salon : son QR tant qu'il n'a pas répondu, puis son nom et son deck. |
 | `alertesInvitesHTML()` | Pendant la partie, chez l'hôte : les invités qui ne répondent plus. |
+| `preparerSalon()` | Le salon n'est plus une fenêtre plein écran : c'est la page « Jouer » (js/jouerSection.js). |
 | `ouvreSalon()` | — |
-| `reglageSalon(el)` | — |
+| `reglageSalon(el)` | Un champ de texte du salon ne repeint rien pendant qu'on tape : la page réécrite recréait le champ, et le curseur partait à chaque lettre. |
 | `ajouteSiegeIA()` | — |
 | `retireSiege(i)` | — |
-| `commenceDepuisSalon()` | — |
+| `commenceDepuisSalon()` | La table passe en plein écran dès le bouton, sur son écran de préparation : les cartes à chercher chez Scryfall peuvent prendre un moment. |
 
 | Donnée | Rôle |
 |---|---|
 | `ETATS_INVITE` | — |
+
+## js/jouerSection.js
+
+La page « Jouer » : une nouvelle partie. *4 fonctions, 82 lignes, 4.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `couvertureDeMoi()` | Ce que le moteur comprend du deck choisi, gardé sous la signature du deck, des comportements écrits à la main et des sources de cartes. |
+| `couvertureJouerHTML()` | Le bloc de couverture : le taux, le bilan, et les cartes que le moteur ne joue qu'en partie ou pas du tout — chacune se décrit à la main. |
+| `actionsJouerHTML()` | Les trois issues de la page : commencer, rejoindre, reprendre. |
+| `renderP()` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `COUV_JOUER` | — |
 
 ## js/tableLiaison.js
 
@@ -6475,7 +6502,7 @@ Les gestes de la table interactive. *6 fonctions, 109 lignes, 5.6 Ko.*
 
 ## js/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 347 lignes, 14 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 350 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
