@@ -45,4 +45,6 @@ async function chercheImagesTable() {
   try { await prechargeVisuels(noms, [], true); } catch (e) { /* hors ligne : les cadres de texte restent */ }
   imagesMinuterie = IMAGES_ATTENTE.length ? setTimeout(chercheImagesTable, 150) : null;
   if (typeof renduTable === 'function') renduTable();
+  /* Les illustrations des decks attendent la même image : elles se posent là où elles sont. */
+  if (typeof majIllustrations === 'function') majIllustrations();
 }

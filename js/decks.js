@@ -60,6 +60,8 @@ function deckNeuf(nom, modele) {
     sideboard:   new Map(m.sideboard || []),
     considering: new Map(m.considering || []),
     commander:   m.commander || null,
+    /* La carte dont l'illustration représente le deck ; `null` : le défaut (js/decksIllustration.js). */
+    illustration: typeof m.illustration === 'string' && m.illustration ? m.illustration : null,
     secondairesOff: new Set(m.secondairesOff || []),
     budget: {total:0, perCard:5, ...(m.budget || {})},
     /* Par défaut, un deck veut ses propres exemplaires : c'est la lecture

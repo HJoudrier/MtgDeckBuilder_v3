@@ -15,7 +15,7 @@ function deckSnap(cle) {
   return {
     cle, nom:d.nom, format:d.format, statut:d.statut, externe:d.externe === true,
     deck:[...d.deck], sideboard:[...d.sideboard], considering:[...d.considering],
-    commander:d.commander, secondairesOff:[...d.secondairesOff],
+    commander:d.commander, illustration:d.illustration || null, secondairesOff:[...d.secondairesOff],
     budget:{...d.budget}, exemplairesPropres:d.exemplairesPropres,
     restrictions:{...d.restrictions}, ciblesRoles:d.ciblesRoles,
     cree:d.cree, maj:d.maj
@@ -86,6 +86,8 @@ function restaureDecks(d) {
       deck[cle] = new Map([...deck[cle]].filter(([n]) => find(n) && !deck.deck.has(n)));
     });
     if (!deck.commander || !find(deck.commander)) deck.commander = null;
+    /* Un choix d'illustration dont la carte n'est plus connue ne revient pas ; celui d'une carte retirée du deck se tait seul. */
+    if (deck.illustration && !find(deck.illustration)) deck.illustration = null;
   });
 }
 

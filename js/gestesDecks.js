@@ -9,7 +9,10 @@
    ===================================================================== */
 
 function gestesDecks(act, b) {
-  if (act === 'ongletDecks') { activerOnglet('decks'); return true; }
+  /* Les flèches du carrousel d'illustrations (js/decksCarrousel.js). */
+  if (act === 'carrouselDecks') { defileCarrousel(b.dataset.piste, +b.dataset.sens || 1); return true; }
+  /* La pastille de l'en-tête mène au sous-onglet où se range le deck ouvert. */
+  if (act === 'ongletDecks') { activerOnglet(S.decks[S.deckActif] && S.decks[S.deckActif].externe ? 'externes' : 'decks'); return true; }
 
   if (act === 'nouveauDeck') {
     /* Un deck neuf hérite du format de celui qu'on quitte : on en monte
@@ -113,10 +116,15 @@ function saisieDeck(t) {
       const v = t.type === 'checkbox' ? t.checked
               : (t.type === 'number' ? (parseFloat(t.value) || 0) : t.value);
       if (cle.startsWith('budget.')) d.budget[cle.slice(7)] = v;
-      else d[cle] = v;
+      else d[cle] = cle === 'illustration' ? (v || null) : v;
     });
     if (t.dataset.deckchamp === 'format' || t.type === 'checkbox') majFenetreDeck();
-    else majResumeDeck();
+    else if (cle === 'illustration') {
+      /* L'aperçu suit le choix sur place : réécrire la fenêtre emporterait le focus de la liste. */
+      const apercu = document.getElementById('dk_apercu');
+      if (apercu) { apercu.dataset.illu = t.value || illustrationParDefaut(dossierEnConfig()) || ''; majIllustrations(apercu.parentNode); }
+      majResumeDeck();
+    } else majResumeDeck();
     return true;
   }
   if (t.dataset.restr) {

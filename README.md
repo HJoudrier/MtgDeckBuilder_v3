@@ -290,7 +290,9 @@ js/                 modules, chargés dans cet ordre :
   inconnues.js      les cartes importées sans fiche, complétées par l'archive
 
   — les sections —
-  decksSection.js   la section « Mes decks »
+  decksSection.js   les sections « Mes decks » et « Decks externes » : les vignettes
+  decksIllustration.js  la carte qui illustre un deck (choix, commandant, carte phare) et la pose de son image
+  decksCarrousel.js  le carrousel des illustrations et le bandeau des vignettes
   wishlistSection.js la section « Liste d'achats »
   simCollection.js  la couverture de la collection, dans les paramètres (« Cartes Forge ») : part comprise, partielles, injouables
   acquisitionSection.js la section « Acquisition en cours » : commandé, pas encore reçu
@@ -436,8 +438,8 @@ js/                 modules, chargés dans cet ordre :
   app.js            l'aiguillage et le démarrage
 ```
 
-Les onze sections de la page se répartissent en neuf onglets, et les neuf onglets en cinq **espaces**
-(`ESPACES`, `js/espaces.js`) : **Collection** (Cartes, Achats), **Decks**, **Construire** (Liste,
+Les douze sections de la page se répartissent en onze onglets, et les onze onglets en cinq **espaces**
+(`ESPACES`, `js/espaces.js`) : **Collection** (Cartes, Achats), **Decks** (Mes decks, Externes), **Construire** (Liste,
 Analyse), **Suggestions** (Graphe, EDHREC, Catalogue) et **Jouer**. Neuf onglets à plat ne tenaient
 pas dans une barre : sur un téléphone, quatre restaient cachés derrière un défilement que rien ne
 signalait. La barre des espaces est fixe en bas jusqu'à 640 px, devient un rail à gauche au-delà, et
@@ -448,8 +450,8 @@ d'hier, ceux des autres espaces masqués —, et la rangée disparaît pour un e
 Les onglets restent la seule vérité : `S.onglet` en nomme un, l'espace s'en déduit (`espaceDe()`),
 rien de neuf ne se sauvegarde, et une sauvegarde d'hier s'ouvre telle quelle. Ouvrir un espace
 rouvre la dernière vue qu'on y regardait (`DERNIERE_VUE`, gardée le temps de la séance comme le
-défilement de chaque page). Les decks externes restent sous les siens, sur la même page : les séparer
-ferait disparaître de l'écran le deck qu'on vient de marquer externe. Le point d'un travail de fond
+défilement de chaque page). Les decks externes ont leur sous-onglet (`externes`, section `secM`, page `pageExternes`) : un deck qu'on bascule de l'un à l'autre
+quitte l'écran, et le message qui suit le geste dit dans quel onglet il est allé ; la pastille du deck ouvert, dans l'en-tête, mène à celui où il est rangé. Le point d'un travail de fond
 ou d'une page vieillie, posé sur un onglet, est repris par son espace (`majPointsEspaces()`) : il
 reste visible quand l'onglet est caché dans un autre espace. Il est dessiné par le bouton lui-même
 (`::after`) et non par un élément enfant, que la réécriture du libellé emportait. **Decks** porte la liste des decks, **Wishlist** l'acquisition en cours puis la liste d'achats commune,
@@ -680,6 +682,16 @@ d'achats.** Un deck externe ne demande rien (`demandesTousDecks()`, `js/achats.j
 compte pas l'acheter —, son budget n'entre pas dans les plafonds, et sa vignette dit combien de ses cartes sont
 hors de la collection, non combien il y a à acheter. Le basculer d'un côté à l'autre rend ou retire sa demande à
 la liste, sans autre geste.
+
+**L'illustration d'un deck** (`js/decksIllustration.js`, `js/decksCarrousel.js`). Chaque deck a une image : le cadrage `art_crop` d'une de ses cartes.
+`d.illustration` (le nom d'une carte, rangé, synchronisé — `DECK_CHAMPS_SIMPLES` — et réglé dans la fenêtre de configuration) l'emporte ; sans choix, c'est
+le **commandant**, et à défaut la **carte phare** — la plus chère des cartes qui ne sont pas des terrains, à égalité la première par ordre alphabétique,
+pour qu'un deck de soixante cartes garde la même image d'un rendu à l'autre. Un choix qui n'est plus dans le deck se tait sans s'effacer : le défaut reprend,
+et la carte revenue retrouve son rôle. L'image se demande à l'index des visuels de la table (`imageCarte()`), qui la connaît d'avance ou va la chercher : la
+page s'écrit donc sans image, avec un fond neutre de la bonne taille, et `majIllustrations()` pose l'image sur chaque `[data-illu]` quand elle arrive — la
+page n'est pas réécrite pour autant. En tête de chaque sous-onglet, un **carrousel** : une rangée à défilement (`scroll-snap`, doigt ou molette), deux flèches
+qui avancent d'un écran — cachées au tactile —, et sur chaque diapositive le nom, le format, les cartes et le geste qui mène au deck. La rangée n'est pas
+renvoyée au début quand la page se repeint (`ecritDecks()`) : on lit son défilement avant d'écrire, on le rend après. Chaque vignette porte la même image en bandeau.
 
 **N'importe quel deck à n'importe quel siège** (`js/simSources.js`). Les sièges de la simulation se remplissent
 d'un deck de l'atelier, le sien comme un externe, par une source `d:<clé>`. Le deck testé reste un deck, du tout

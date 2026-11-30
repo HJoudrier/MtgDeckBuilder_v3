@@ -56,6 +56,7 @@ function vignetteDeck(cle) {
       })();
 
   return `<div class="deck-carte${actif ? ' actif' : ''}">
+    ${bandeauDeck(cle)}
     <div class="deck-tete">
       <h4>${esc(d.nom)}${actif ? ` <span class="small muted">— ${t('decks.ouvert')}</span>` : ''}</h4>
       ${puceStatut(d)}
@@ -102,13 +103,14 @@ function renderI() {
     indice.textContent = t('decks.nDecks', {n: miens.length})
       + (montes < miens.length ? ' · ' + t('decks.encoreVides', {n: miens.length - montes}) : '');
   }
-  corps.innerHTML = `
+  ecritDecks(corps, `
     <div class="row mb-3">
       <button type="button" class="btn pri" data-act="nouveauDeck">${t('decks.nouveau')}</button>
       <span class="small muted">${t('decks.aide')}</span>
     </div>
+    ${carrouselHTML(miens, 'carI')}
     ${miens.length ? `<div class="decks-grille">${miens.map(vignetteDeck).join('')}</div>`
-      : `<div class="empty">${t('decks.aucunMien')}</div>`}`;
+      : `<div class="empty">${t('decks.aucunMien')}</div>`}`);
   renderM(externes);
 }
 
@@ -119,11 +121,12 @@ function renderM(externes) {
   if (!corps) return;
   externes = externes || clesDecks().filter(c => S.decks[c].externe);
   if (indice) indice.textContent = t('decks.nDecks', {n: externes.length});
-  corps.innerHTML = `
+  ecritDecks(corps, `
     <div class="row mb-3">
       <button type="button" class="btn" data-act="nouveauDeckExterne">${t('decks.nouveauExterne')}</button>
       <span class="small muted">${t('decks.externesAide')}</span>
     </div>
+    ${carrouselHTML(externes, 'carM')}
     ${externes.length ? `<div class="decks-grille">${externes.map(vignetteDeck).join('')}</div>`
-      : `<div class="small muted">${t('decks.aucunExterne')}</div>`}`;
+      : `<div class="small muted">${t('decks.aucunExterne')}</div>`}`);
 }

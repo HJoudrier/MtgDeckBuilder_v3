@@ -29,6 +29,33 @@
 .wl-decks .pill{cursor:pointer;white-space:normal;max-width:100%;text-align:left}
 .pill.actif{border-color:var(--brass);color:var(--brass)}
 
+/* Les illustrations des decks : un carrousel en tête de chaque onglet, un bandeau sur chaque vignette, un aperçu dans la
+   fenêtre de configuration. Une image se pose d'après coup (`data-illu`, js/decksIllustration.js) : en attendant, le fond neutre
+   tient la place, et l'élément ne change pas de taille quand elle arrive. */
+.car{position:relative;margin:0 0 var(--sp-4)}
+.car-piste{display:flex;gap:var(--sp-3);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  padding:2px 2px var(--sp-2);scrollbar-width:thin}
+.car-slide{position:relative;flex:0 0 min(340px,84%);aspect-ratio:16/9;scroll-snap-align:start;overflow:hidden;
+  border:1px solid var(--line2);border-radius:var(--r-md);background:var(--vide-img)}
+.car-slide.actif{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass-a2) inset}
+.car-illu,.deck-bandeau,.deck-apercu{background-color:var(--vide-img);background-size:cover;background-position:center 22%;background-repeat:no-repeat}
+.car-illu{position:absolute;inset:0}
+.car-legende{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:var(--sp-5) var(--sp-3) var(--sp-3);color:var(--illu-txt);
+  background:linear-gradient(to bottom,transparent,var(--illu-voile-1) 38%,var(--illu-voile-2))}
+.car-nom{font-family:var(--display);font-size:var(--fs-4);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.car-legende .small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.car-legende .btn{margin-top:var(--sp-1)}
+.car-fleche{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:34px;height:34px;padding:0;border-radius:50%;
+  font-size:var(--fs-5);line-height:1;box-shadow:var(--elev-2)}
+.car-fleche.gauche{left:-8px}
+.car-fleche.droite{right:-8px}
+@media (hover:none) and (pointer:coarse){.car-fleche{display:none}}
+.deck-bandeau{height:84px;border-radius:var(--r-sm);border:1px solid var(--line)}
+.deck-choix-illu{display:flex;align-items:center;gap:var(--sp-3)}
+.deck-apercu{flex:0 0 96px;height:68px;border-radius:var(--r-sm);border:1px solid var(--line2)}
+.deck-choix-illu select{flex:1 1 auto;min-width:0}
+
 @media (max-width:640px){
   .decks-grille{grid-template-columns:1fr}
   .deck-carte{padding:var(--sp-3)}
