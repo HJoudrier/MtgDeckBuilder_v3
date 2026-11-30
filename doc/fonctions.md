@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2294 fonctions**, 420 modules, 3049 Ko de JavaScript.
+**2295 fonctions**, 420 modules, 3051 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -26,7 +26,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 139 |
 | [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 106 |
-| [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 240 |
+| [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 241 |
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversions/en/analyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses3.js`](#jsversions/en/analyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 120 |
@@ -41,7 +41,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 139 |
 | [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 106 |
-| [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 240 |
+| [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 241 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
 | [`synergies.js`](#jssynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
@@ -115,7 +115,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuPartie.js`](#jsjeupartiejs) | Une partie, du mélange à la fin | 4 | 79 |
 | [`jeuPilote.js`](#jsjeupilotejs) | Dérouler une partie, question après question | 6 | 99 |
 | [`jeuCopie.js`](#jsjeucopiejs) | Copier une partie, et la reprendre | 7 | 118 |
-| [`jeuVue.js`](#jsjeuvuejs) | Ce qu'un joueur voit de la partie | 9 | 163 |
+| [`jeuVue.js`](#jsjeuvuejs) | Ce qu'un joueur voit de la partie | 10 | 174 |
 | [`jeuPileExplique.js`](#jsjeupileexpliquejs) | Dire ce qui est sur la pile, et ce qui se résout | 7 | 99 |
 | [`jeuArrets.js`](#jsjeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
 | [`forgeValide.js`](#jsforgevalidejs) | Le langage de filtres de Forge | 13 | 309 |
@@ -405,7 +405,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableCartes.js`](#jstablecartesjs) | Une carte posée sur la table | 12 | 129 |
 | [`tableJoueurs.js`](#jstablejoueursjs) | Ce qu'on sait d'un joueur, d'un coup d'œil | 4 | 62 |
 | [`tableDispositions.js`](#jstabledispositionsjs) | Trois façons de disposer la table | 14 | 142 |
-| [`tableLoupe.js`](#jstableloupejs) | Voir une carte en grand | 13 | 150 |
+| [`tableLoupe.js`](#jstableloupejs) | Voir une carte en grand | 13 | 155 |
 | [`tablePhases.js`](#jstablephasesjs) | Où en est le tour, et qui a la main | 2 | 46 |
 | [`tableFleches.js`](#jstableflechesjs) | Ce qui vise quoi : des liens d'or, des flèches | 13 | 199 |
 | [`tableEclairs.js`](#jstableeclairsjs) | Les liens d'or, en arcs électriques | 5 | 111 |
@@ -429,7 +429,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableReprise.js`](#jstablereprisejs) | Reprendre une partie après un rechargement | 4 | 71 |
 | [`tableAnnuler.js`](#jstableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenArrets.js`](#jsfenarretsjs) | Les arrêts de la table | 5 | 55 |
-| [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 109 |
+| [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 110 |
 | [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 350 |
 
 ## js/langue.js
@@ -519,7 +519,7 @@ Le dictionnaire français : les messages du moteur : journal, libellés, questio
 
 ## js/versions/fr/table.js
 
-Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 240 lignes, 11 Ko.*
+Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 241 lignes, 11 Ko.*
 
 ## js/versions/en/analyses.js
 
@@ -579,7 +579,7 @@ Le dictionnaire anglais : les messages du moteur : journal, libellés, questions
 
 ## js/versions/en/table.js
 
-Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 240 lignes, 10 Ko.*
+Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 241 lignes, 10 Ko.*
 
 ## js/reglesEffets.js
 
@@ -1933,11 +1933,12 @@ Copier une partie, et la reprendre. *7 fonctions, 118 lignes, 5.2 Ko.*
 
 ## js/jeuVue.js
 
-Ce qu'un joueur voit de la partie. *9 fonctions, 163 lignes, 11 Ko.*
+Ce qu'un joueur voit de la partie. *10 fonctions, 174 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `ficheVue(def)` | La fiche d'affichage d'une carte : ce qu'un humain lit sur elle. |
+| `autreFaceDeJeu(P, o, cartes)` | L'autre face d'une carte à deux faces — verso d'une carte transformable ou modale, aventure, ou recto quand c'est le verso qui est montré —, nommée, et sa fiche jointe à la vue : la… |
 | `objetVue(P, o, cartes)` | Un permanent tel qu'on le voit : ses caractéristiques du moment, son état, sa place dans le combat. |
 | `carteVue(P, id, cartes)` | Une carte d'une zone publique, ou de sa propre main. |
 | `libelleRef(P, c)` | Le libellé d'une cible ou d'un joueur. |
@@ -6062,7 +6063,7 @@ Trois façons de disposer la table. *14 fonctions, 142 lignes, 7.2 Ko.*
 
 ## js/tableLoupe.js
 
-Voir une carte en grand. *13 fonctions, 150 lignes, 7.4 Ko.*
+Voir une carte en grand. *13 fonctions, 155 lignes, 8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6549,7 +6550,7 @@ Les arrêts de la table. *5 fonctions, 55 lignes, 2.6 Ko.*
 
 ## js/gestesTable.js
 
-Les gestes de la table interactive. *6 fonctions, 109 lignes, 5.6 Ko.*
+Les gestes de la table interactive. *6 fonctions, 110 lignes, 5.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|

@@ -224,6 +224,7 @@ Object.assign(VERSION_FR, {
   'loupe.unPlaneswalker': "un planeswalker",
   'loupe.bloque': "bloque",
   'loupe.jeton': "jeton",
+  'loupe.autreFace': "Voir l'autre face : {nom}",
   'loupe.choisir': "Choisir",
   'loupe.retirerChoix': "Retirer du choix",
   'loupe.bloquer': "Bloquer {nom}",

@@ -2801,6 +2801,12 @@ jamais plus forte.
 - **Davros, Dalek Creator** : `Defined$ Opponent.LostLifeThisTurn GE3` désigne les adversaires qui ont perdu au moins trois points de vie
   ce tour (l'historique du tour, `quantiteJoueur()`) ; chacun fait le choix cruel, les autres ne sont pas interrogés.
 
+**Correctif : l'autre face à la loupe** (`js/jeuVue.js`, `js/tableLoupe.js`, `js/gestesTable.js`). La table nomme une carte par la face qu'elle montre, et la vue
+n'exposait jamais l'autre : la loupe d'une carte recto-verso (transformable, modale, aventure) n'avait que son image et son texte. `autreFaceDeJeu()`
+joint à chaque carte vue (`dos`) le nom de son autre face, et sa fiche à `cartes` ; un bouton de la loupe (`tFaceLoupe`, `TABLE.loupeDos`) l'affiche,
+image comprise, en ne lisant que ce qui est imprimé. Une carte face cachée n'expose rien : sa vraie face est un secret. Le nom `autreFace()` est déjà
+celui de l'atelier (`js/versions.js`) : deux fonctions globales de même nom s'écrasent sans un mot, le moteur emploie donc le suffixe `DeJeu`.
+
 **Correctif : le libellé du mana restreint** (`js/forgeManaRestreintB.js`). Les boutons de couleur de Herd Heirloom (et de toute source de mana
 restreint payée à la main) affichaient « [object Object] ([object Object]) » : le libellé est un message codé (`msg()`), et l'on y accolait
 la restriction avec `+`. Un message codé ne se concatène jamais à du texte — on l'emboîte dans les paramètres d'un autre message

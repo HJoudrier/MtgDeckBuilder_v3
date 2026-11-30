@@ -64,6 +64,7 @@ function loupeContextuelle(ev) {
 function ouvreLoupe(id) {
   if (!objetVisible(id)) return;
   TABLE.loupe = id;
+  TABLE.loupeDos = null;
   renduTable();
 }
 
@@ -127,20 +128,24 @@ function loupeHTML(v) {
   const o = objetVisible(TABLE.loupe);
   if (!o) return '';
   const q = TABLE.question;
-  const f = v.cartes[o.nom] || (q && q.cartes && q.cartes[o.nom]) || (q && q.contexte && q.contexte.nom === o.nom && q.contexte.fiche) || {};
-  const pt = o.f != null && o.types && o.types.includes('creature') ? `${o.f}/${o.e - (o.bless || 0)}` : estNombre(f.f) ? `${f.f}/${f.e}` : '';
-  const img = imageCarte(o.nom, 'normal');
+  /* Une carte à deux faces : la loupe montre celle qu'on choisit, l'autre se découvre d'un bouton. De l'autre face, on ne lit que
+     ce qui est imprimé : la partie n'a rien fait à celle qu'on ne voit pas. */
+  const retournee = !!o.dos && TABLE.loupeDos === o.id, nomVu = retournee ? o.dos : o.nom;
+  const f = v.cartes[nomVu] || (q && q.cartes && q.cartes[nomVu]) || (q && q.contexte && q.contexte.nom === nomVu && q.contexte.fiche) || {};
+  const pt = !retournee && o.f != null && o.types && o.types.includes('creature') ? `${o.f}/${o.e - (o.bless || 0)}` : estNombre(f.f) ? `${f.f}/${f.e}` : '';
+  const img = imageCarte(nomVu, 'normal');
+  const boutonFace = o.dos ? `<button type="button" class="btn sm" data-act="tFaceLoupe">${esc(t('loupe.autreFace', {nom: nomAffiche(retournee ? o.nom : o.dos)}))}</button>` : '';
   const etat = etatEnMots(o, v), actions = actionsLoupe(o.id);
   return `<div class="tl-voile" data-act="tFermeLoupe"></div>
-    <div class="tl" role="dialog" aria-label="${esc(nomAffiche(o.nom))}">
+    <div class="tl" role="dialog" aria-label="${esc(nomAffiche(nomVu))}">
       <div class="tl-colcarte"><div class="tl-carte tc" data-teinte="${teinteCarte(f)}"><span class="tc-corps">
-        <span class="tc-cadre"><span class="tc-nom">${esc(nomAffiche(o.nom))}</span><span class="tc-type">${esc(typeAffiche(o.nom, f.type || ''))}</span></span>
-        ${img ? `<span class="tc-img" style="background-image:url('${esc(img)}')"></span>${surcoucheFr(o.nom, null, 'table')}` : ''}</span></div>${img ? boutonSurcouche(o.nom, null, 'table') : ''}</div>
+        <span class="tc-cadre"><span class="tc-nom">${esc(nomAffiche(nomVu))}</span><span class="tc-type">${esc(typeAffiche(nomVu, f.type || ''))}</span></span>
+        ${img ? `<span class="tc-img" style="background-image:url('${esc(img)}')"></span>${surcoucheFr(nomVu, null, 'table')}` : ''}</span></div>${img ? boutonSurcouche(nomVu, null, 'table') : ''}${boutonFace}</div>
       <div class="tl-info">
-        <div class="tl-titre"><b${titreNomAnglais(o.nom)}>${esc(nomAffiche(o.nom))}</b> ${String(f.cout || '').replace(/\{([^}]+)\}/g, (_, s) => symIcon(s, 'sm'))}</div>
-        <div class="small muted">${esc(typeAffiche(o.nom, f.type || ''))}${pt ? ' · <b class="tl-pt">' + pt + '</b>' : ''}${o.marq && o.marq.loyaute != null ? ' · ' + NOMS_MARQUEURS.loyaute + ' ' + o.marq.loyaute : ''}</div>
-        ${etat ? `<div class="small tl-etat">${esc(etat)}</div>` : ''}
-        <div class="small tl-oracle">${texteOracleHTML(texteAffiche(o.nom, f.texte || ''))}</div>
+        <div class="tl-titre"><b${titreNomAnglais(nomVu)}>${esc(nomAffiche(nomVu))}</b> ${String(f.cout || '').replace(/\{([^}]+)\}/g, (_, s) => symIcon(s, 'sm'))}</div>
+        <div class="small muted">${esc(typeAffiche(nomVu, f.type || ''))}${pt ? ' · <b class="tl-pt">' + pt + '</b>' : ''}${!retournee && o.marq && o.marq.loyaute != null ? ' · ' + NOMS_MARQUEURS.loyaute + ' ' + o.marq.loyaute : ''}</div>
+        ${etat && !retournee ? `<div class="small tl-etat">${esc(etat)}</div>` : ''}
+        <div class="small tl-oracle">${texteOracleHTML(texteAffiche(nomVu, f.texte || ''))}</div>
         ${f.couv && f.couv !== 'complete' ? `<div class="small muted">${esc(t('loupe.couv', {etat: t('couv.' + f.couv)}))}</div>` : ''}
         ${actions ? `<div class="tl-actions">${actions}</div>` : ''}
       </div>
