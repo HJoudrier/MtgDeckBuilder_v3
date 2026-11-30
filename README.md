@@ -104,6 +104,7 @@ js/                 modules, chargés dans cet ordre :
   jeuCouches.js     ce qu'une statique fait devenir un permanent : contrôleur, types, capacités
   jeuPile.js        la priorité, la pile, la résolution
   jeuCombat.js      attaquants, bloqueurs, dégâts de combat
+  jeuRepartition.js répartir des blessures entre plusieurs cibles : celui qui les inflige décide
   jeuTour.js        les étapes d'un tour
   jeuPartie.js      mélange, mulligans, la partie entière
   jeuPilote.js      dérouler une partie, question après question
@@ -1008,7 +1009,7 @@ laissera la question en attente, et rien dans le moteur ne changera. Le pilote r
 quand son budget de temps est épuisé : un lot se découpe au milieu d'une partie sans rien
 sérialiser. Les règles suivies sont les actuelles : priorité APNAP, pile LIFO, cibles revérifiées à
 la résolution, déclencheurs posés en APNAP, actions d'état en boucle, dégâts de combat sans ordre
-d'assignation (Foundations), mulligan de Londres gratuit le premier à trois joueurs et plus. La
+d'assignation (Foundations) — l'attaquant répartit ses blessures entre ses bloqueurs comme il l'entend, de même qu'un bloqueur entre ses attaquants et qu'un sort divisé entre ses cibles : une question `repartit` par cible sauf la dernière (`js/jeuRepartition.js`), dont un joueur automatique prend la réponse par défaut, la plus utile —, mulligan de Londres gratuit le premier à trois joueurs et plus. La
 **carte** (`cid`, stable, pour les statistiques) se distingue de l'**objet** (`id`, neuf à chaque
 changement de zone) : une aura tombe, un sort perd sa cible, sans code à part ; « when ~ dies » et
 « equal to its power » lisent l'instantané pris au départ.

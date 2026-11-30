@@ -33,14 +33,19 @@ function retireBloc(cb, b, a) {
   else cb.blocsSup.set(b, sup.filter(x => x !== a));
 }
 
-/* Les coups d'un bloqueur : un seul attaquant, ou sa force répartie. */
-function repartitionBloqueur(P, b, a, force) {
+/* Les coups d'un bloqueur : un seul attaquant, ou sa force répartie comme
+   son contrôleur le décide ; faute de choix, de quoi tuer chaque attaquant
+   dans l'ordre, le reste au dernier. */
+function* repartitionBloqueur(P, b, a, force) {
   const cibles = [a, ...((P.combat.blocsSup.get(b.id)) || []).map(id => obj(P, id))].filter(x => x && x.zone === 'champ');
   if (cibles.length < 2) return cibles.length ? [[b, cibles[0], force]] : [];
   let reste = force;
-  return cibles.map((x, i) => {
+  const auto = cibles.map((x, i) => {
     const n = i === cibles.length - 1 ? reste : Math.min(reste, Math.max(1, car(P, x).endurance - x.bless));
     reste -= n;
-    return [b, x, n];
-  }).filter(c => c[2] > 0);
+    return n;
+  });
+  const parts = cibles.map((x, i) => ({nom: x.def.nom, defaut: auto[i]}));
+  const vals = yield* repartitDegats(P, b.ctrl, b.def.nom, force, parts);
+  return cibles.map((x, i) => [b, x, vals[i]]).filter(c => c[2] > 0);
 }

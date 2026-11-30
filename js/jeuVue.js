@@ -149,6 +149,8 @@ function questionPourUI(P, q) {
     }
     case 'mulligan': return {...base, options: q.options, mulligans: q.extra ? q.extra.n : 0};
     case 'modes': case 'x': return {...base, options: q.options.map(o => estMessage(o) ? o : String(o))};
+    /* La part qu'on propose d'abord : celle que le moteur jugerait la plus utile. */
+    case 'repartit': return {...base, options: q.options.map(String), defaut: q.defaut};
     case 'oui': {
       const cartes = {}, revelees = q.extra && q.extra.revelees ? q.extra.revelees.map(id => { const o = obj(P, id); if (o && !cartes[o.def.nom]) cartes[o.def.nom] = ficheVue(o.def); return ref(id); }) : null;
       return {...base, options: q.options.map(o => estMessage(o) ? o : String(o)), ...(revelees ? {revelees, cartes} : {})};

@@ -5,9 +5,9 @@
    adversaire ou quel planeswalker il attaque ; chaque défenseur bloque à son
    tour, dans l'ordre APNAP. Les dégâts suivent les règles d'après
    Foundations (2024) : plus d'ordre d'assignation, l'attaquant répartit
-   librement — ici, au plus utile : des blessures mortelles à chaque
-   bloqueur, du plus fragile au plus solide, le reste au défenseur s'il
-   piétine.
+   librement (js/jeuRepartition.js) ; un joueur automatique s'en tient au
+   plus utile : des blessures mortelles à chaque bloqueur, du plus fragile
+   au plus solide, le reste au défenseur s'il piétine.
    ===================================================================== */
 
 function peutAttaquer(P, o) {
@@ -170,10 +170,12 @@ function frappe(P, o, passe, avecInitiative) {
   return (m & MOT.DOUBLE) !== 0 || !P.combat.frappe.has(o.id);
 }
 
-/* Répartir les dégâts d'un attaquant bloqué. */
-function repartition(P, a, bs, force) {
+/* La répartition la plus utile : des blessures mortelles à chaque bloqueur,
+   du plus fragile au plus solide, le reste au défenseur s'il piétine. Un
+   joueur automatique s'en tient là ; un humain la voit proposée par défaut. */
+function repartitionAuto(P, a, bs, force) {
   const r = [];
-  const mortel = (b) => aMot(P, a, MOT.CONTACT) ? 1 : Math.max(0, car(P, b).endurance - b.bless);
+  const mortel = (b) => mortelPour(P, a, b);
   const tries = bs.slice().sort((x, y) => mortel(x) - mortel(y));
   let reste = force;
   for (const b of tries) {
@@ -185,6 +187,24 @@ function repartition(P, a, bs, force) {
     else if (tries.length) { const p = r.find(x => x[0] === tries[0]); if (p) p[1] += reste; else r.push([tries[0], reste]); }
   }
   return r;
+}
+
+/* Ce qu'il faut de blessures pour tuer ce bloqueur : une seule au contact. */
+function mortelPour(P, a, b) { return aMot(P, a, MOT.CONTACT) ? 1 : Math.max(0, car(P, b).endurance - b.bless); }
+
+/* Répartir les dégâts d'un attaquant bloqué : c'est son contrôleur qui
+   choisit, bloqueur par bloqueur, sans ordre d'assignation. Il n'y a rien à
+   choisir devant un seul bloqueur, sauf pour un piétineur, qui peut garder
+   des blessures pour le défenseur dès que chaque bloqueur a son compte. */
+function* repartition(P, a, bs, force, cible) {
+  const auto = repartitionAuto(P, a, bs, force);
+  const piet = aMot(P, a, MOT.PIETINEMENT) && !!cible;
+  if (bs.length < 2 && !(piet && bs.length)) return auto;
+  const prevu = o => (auto.find(x => x[0] === o) || [0, 0])[1];
+  const parts = bs.map(b => ({nom: b.def.nom, defaut: prevu(b), mortel: mortelPour(P, a, b)}));
+  if (piet) parts.push({nom: nomCibleDegats(P, cible), defaut: prevu(null), mortel: 0});
+  const vals = yield* repartitDegats(P, a.ctrl, a.def.nom, force, parts, {piet});
+  return parts.map((p, i) => [i < bs.length ? bs[i] : null, vals[i]]).filter(x => x[1] > 0);
 }
 
 /* Doran : une créature peut infliger ses dégâts de combat selon son
@@ -212,14 +232,14 @@ function* degatsCombat(P, passe) {
     if (!cb.bloque.has(aid) || commeNonBloque(P, a)) { if (cible) coups.push([a, cible, force]); continue; }
     const bs = (cb.bloquesPar.get(aid) || []).map(id => obj(P, id)).filter(Boolean);
     if (!bs.length) { if (aMot(P, a, MOT.PIETINEMENT) && cible) coups.push([a, cible, force]); continue; }
-    repartition(P, a, bs, force).forEach(([b, n]) => { const c = b || cible; if (c) coups.push([a, c, n]); });
+    for (const [b, n] of yield* repartition(P, a, bs, force, cible)) { const c = b || cible; if (c) coups.push([a, c, n]); }
   }
   for (const [bid, aid] of cb.bloqueurs) {
     const b = obj(P, bid), a = obj(P, aid);
     if (!b || !a || !frappe(P, b, passe, avecInit)) continue;
     cb.frappe.add(bid);
     const f = forceDeCombat(P, b);
-    if (f > 0) repartitionBloqueur(P, b, a, f).forEach(c => coups.push(c));
+    if (f > 0) for (const c of yield* repartitionBloqueur(P, b, a, f)) coups.push(c);
   }
   coups.forEach(([src, cible, n]) => infligeDegats(P, src, cible, n, true));
   yield* priorite(P);

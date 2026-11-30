@@ -92,6 +92,7 @@ Object.assign(VERSION_FR, {
   'qv.copier': "Copier",
   'qv.renforcer': "Renforcer",
   'qv.marqueurs': "Marqueurs",
+  'qv.repartitDegats': "{carte} inflige {reste} blessure(s) : combien à {cible} ? Le reste ira à {dernier}.",
   'qv.manifester': "Manifester",
   'q.quelMarqueur': "Quel marqueur ?",
   'q.voter': "Voter",

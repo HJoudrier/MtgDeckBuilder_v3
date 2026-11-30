@@ -159,6 +159,8 @@ function questionCorpsHTML(q, v) {
         <button type="button" class="btn pri" data-act="tUn" data-i="1">${t('tq.oui')}</button></div>`;
     case 'x': return `${err}<div class="tq-titre"><b>${t('tq.valeurX')}</b></div><div class="tq-actions">${q.options.slice(0, 31).map((x, i) =>
       `<button type="button" class="btn sm" data-act="tUn" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
+    case 'repartit': return `${err}<div class="tq-titre"><b>${esc(q.texte)}</b></div><div class="tq-actions">${q.options.slice(0, 99).map((x, i) =>
+      `<button type="button" class="btn sm${i === q.defaut ? ' pri' : ''}" data-act="tUn" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
   }
   /* Un choix unique parmi des mots (quel mana ajouter ?) se titre de sa question. */
   const parTexte = q.q === 'modes' && q.max === 1 && !!q.texte;

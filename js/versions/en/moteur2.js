@@ -92,6 +92,7 @@ Object.assign(VERSION_EN, {
   'qv.copier': "Copy",
   'qv.renforcer': "Bolster",
   'qv.marqueurs': "Counters",
+  'qv.repartitDegats': "{carte} deals {reste} damage: how much to {cible}? The rest goes to {dernier}.",
   'qv.manifester': "Manifest",
   'q.quelMarqueur': "Which counter?",
   'q.voter': "Vote",
