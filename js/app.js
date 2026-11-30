@@ -268,6 +268,12 @@ document.addEventListener('keydown', ev => {
     ev.preventDefault();
     appliquerFiltres();
   }
+  /* Le nom de la copie d'un deck : Entrée vaut « Dupliquer ». */
+  if (ev.key === 'Enter' && ev.target && ev.target.dataset && ev.target.dataset.dupnom) {
+    ev.preventDefault();
+    const oui = document.getElementById('dupOui');
+    if (oui) oui.click();
+  }
   /* Et de même dans la fenêtre « Budget », dont les deux champs chiffrés
      attendent aussi « Appliquer ». */
   if (ev.key === 'Enter' && ev.target && ev.target.dataset && ev.target.dataset.bud) {

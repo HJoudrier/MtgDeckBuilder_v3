@@ -58,7 +58,8 @@ const CLES_ANNEXES = Object.keys(ANNEXES);
    de fois — et « Jouer » — la page d'une nouvelle partie, le salon de la
    table — n'en montrent aucune : `liste` y est nul aussi. */
 const ONGLETS = {
-  decks: {get label() { return t('ongletsNom.decks'); }, sections:['secI', 'secM'], liste:null},
+  decks: {get label() { return t('ongletsNom.decks'); }, sections:['secI'], liste:null},
+  externes: {get label() { return t('ongletsNom.externes'); }, sections:['secM'], liste:null},
   wishlist: {get label() { return t('ongletsNom.wishlist'); }, sections:['secL','secJ'], liste:'achats'},
   collection: {get label() { return t('ongletsNom.collection'); }, sections:['secC','secB'], liste:'collection'},
   deck: {get label() { return t('ongletsNom.deck'); }, sections:['secE'],        liste:'deck'},

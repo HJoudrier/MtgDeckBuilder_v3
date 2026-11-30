@@ -27,7 +27,9 @@ function nouvellePartie(cfg) {
        attaquants et leurs bloqueurs avant que les blessures tombent
        (js/jeuCombat.js) — une option à part, qu'une partie rangée avant
        elle n'a pas. */
-    montre: !!cfg.montre, montreCombat: !!cfg.montreCombat
+    montre: !!cfg.montre, montreCombat: !!cfg.montreCombat,
+    /* Une partie de simulation relève chaque joueur à la fin de son tour (js/jeuSeries.js). */
+    serie: cfg.series ? {pts: cfg.sieges.map(() => []), base: cfg.sieges.map(() => ({}))} : null
   };
   cfg.sieges.forEach((s, i) => {
     const J = {i, nom: s.nom || ('Joueur ' + (i + 1)), format: s.format || 'perso', vie: s.vie || 20, vieDepart: s.vie || 20, poison: 0, energie: 0,
@@ -36,7 +38,7 @@ function nouvellePartie(cfg) {
          seulement (js/jeuManaManuel.js). */
       manuel: !!s.manuel, reglable: !!s.reglable,
       sortsTour: [], elimine: false, raison: null, piocheVide: false, mulligans: 0, tours: 0,
-      stats: {terrainsT4: null, cmdTour: null, manaDepense: 0, manaDispo: 0, sorts: 0, degats: 0}};
+      stats: {terrainsT4: null, cmdTour: null, manaDepense: 0, manaDispo: 0, sorts: 0, degats: 0, degatsCreat: 0, recus: 0}};
     ZONES_JOUEUR.forEach(z => { J[z] = []; });
     P.joueurs.push(J);
     s.cartes.forEach(({def, n}) => {

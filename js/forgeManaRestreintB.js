@@ -51,9 +51,11 @@ function libelleRestriction(valid) {
   return types.length ? msg('manaR.pour', {types: types.join(',')}) : msg('manaR.certains');
 }
 
+/* Un message codé ne se concatène pas à du texte : le libellé de base et ce que le mana paie sont des messages, joints dans un troisième. */
 libelleAction = (g => function (P, a) {
   const l = g(P, a);
   if (a.k !== 'mana' || a.restreint == null) return l;
   const o = obj(P, a.id), k = o && capacitesDe(P, o)[a.restreint];
-  return l + (k ? ' (' + libelleRestriction(k.restreint) + ')' : '');
+  if (!k) return l;
+  return msg('act.engagerManaRestreint', {nom: o.def.nom, mana: msg('jn.mana', {o: a.option}), pour: libelleRestriction(k.restreint)});
 })(libelleAction);

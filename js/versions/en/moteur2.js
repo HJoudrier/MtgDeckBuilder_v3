@@ -88,6 +88,7 @@ Object.assign(VERSION_EN, {
   'qv.choisir': "Choose",
   'qv.attacher': "Attach",
   'qv.chercher': "Search",
+  'qv.choisirPourAdversaire': "Choose the opponent's cards",
   'qv.prendre': "Take",
   'qv.copier': "Copy",
   'qv.renforcer': "Bolster",

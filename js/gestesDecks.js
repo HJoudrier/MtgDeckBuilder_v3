@@ -1,7 +1,7 @@
 /* =====================================================================
    js/gestesDecks.js — Les gestes des decks
 
-   Créer, ouvrir, configurer, dupliquer, supprimer ; et, dans la liste
+   Créer, ouvrir, configurer, dupliquer, supprimer — les deux derniers après une fenêtre qui demande confirmation ; et, dans la liste
    d'achats, exporter les wants de tous les decks à la fois.
 
    Un maillon de la cascade de `js/app.js`, comme les autres : il rend `true`
@@ -9,7 +9,8 @@
    ===================================================================== */
 
 function gestesDecks(act, b) {
-  if (act === 'ongletDecks') { activerOnglet('decks'); return true; }
+  /* La pastille de l'en-tête mène au sous-onglet où se range le deck ouvert. */
+  if (act === 'ongletDecks') { activerOnglet(S.decks[S.deckActif] && S.decks[S.deckActif].externe ? 'externes' : 'decks'); return true; }
 
   if (act === 'nouveauDeck') {
     /* Un deck neuf hérite du format de celui qu'on quitte : on en monte
@@ -59,11 +60,34 @@ function gestesDecks(act, b) {
     return true;
   }
 
+  /* Dupliquer demande d'abord le nom de la copie : on repart d'un deck pour
+     le faire diverger, et deux decks du même nom se confondraient partout. */
   if (act === 'dupliquerDeck') {
-    const cle = dupliquerDeck(b.dataset.deck);
-    if (!cle) return true;
-    renderI();
-    toast(t('gdecks.duplique', {nom: S.decks[cle].nom, source: S.decks[b.dataset.deck].nom}));
+    const cle = b.dataset.deck;
+    const d = S.decks[cle];
+    if (!d) return true;
+    const defaut = nomDeckLibre(t('gdecks.copieDe', {nom: d.nom}));
+    openDialog(t('gdecks.dupliquerTitre', {nom: d.nom}),
+      `<p>${t('gdecks.dupliquerAide', {n: bilanDeck(cle).cartes})}</p>
+       <div class="field"><label class="lab" for="dupNom">${t('gdecks.nomCopie')}</label>
+         <input id="dupNom" type="text" value="${esc(defaut)}" maxlength="80" autocomplete="off" data-dupnom="${esc(cle)}" style="width:100%"></div>`,
+      `<button type="button" class="btn" data-act="closeDialog">${t('commun.annuler')}</button>
+       <button type="button" class="btn pri" id="dupOui" data-act="dupliquerDeckOui" data-deck="${esc(cle)}">${t('decks.dupliquer')}</button>`);
+    const champ = document.getElementById('dupNom');
+    if (champ) { champ.focus(); champ.select(); }
+    return true;
+  }
+
+  if (act === 'dupliquerDeckOui') {
+    const cle = b.dataset.deck;
+    const champ = document.getElementById('dupNom');
+    const source = S.decks[cle];
+    if (!source) { closeDialog(); return true; }
+    const copie = dupliquerDeck(cle, champ ? champ.value : '');
+    closeDialog();
+    if (!copie) return true;
+    renderAll();
+    toast(t('gdecks.duplique', {nom: S.decks[copie].nom, source: source.nom}));
     scheduleSave();
     return true;
   }
@@ -113,10 +137,15 @@ function saisieDeck(t) {
       const v = t.type === 'checkbox' ? t.checked
               : (t.type === 'number' ? (parseFloat(t.value) || 0) : t.value);
       if (cle.startsWith('budget.')) d.budget[cle.slice(7)] = v;
-      else d[cle] = v;
+      else d[cle] = cle === 'illustration' ? (v || null) : v;
     });
     if (t.dataset.deckchamp === 'format' || t.type === 'checkbox') majFenetreDeck();
-    else majResumeDeck();
+    else if (cle === 'illustration') {
+      /* L'aperçu suit le choix sur place : réécrire la fenêtre emporterait le focus de la liste. */
+      const apercu = document.getElementById('dk_apercu');
+      if (apercu) { apercu.dataset.illu = t.value || illustrationParDefaut(dossierEnConfig()) || ''; majIllustrations(apercu.parentNode); }
+      majResumeDeck();
+    } else majResumeDeck();
     return true;
   }
   if (t.dataset.restr) {

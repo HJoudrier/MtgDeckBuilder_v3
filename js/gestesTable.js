@@ -37,6 +37,7 @@ function gestesTable(act, b) {
     case 'tRetirePaire': if (TABLE.question) { selDe(TABLE.question).paires.delete(i); TABLE.loupe = null; renduTable(); } return true;
     case 'tBloque': if (TABLE.question && TABLE.question.q === 'bloqueurs') posePaire(TABLE.question, i, +b.dataset.a); return true;
     case 'tFermeLoupe': TABLE.loupe = null; renduTable(); return true;
+    case 'tFaceLoupe': TABLE.loupeDos = TABLE.loupeDos === TABLE.loupe ? null : TABLE.loupe; renduTable(); return true;
     case 'tZone': TABLE.zone = {j: +b.dataset.j, z: b.dataset.z}; renduTable(); return true;
     case 'tFermeZone': TABLE.zone = null; renduTable(); return true;
     case 'tMenu': TABLE.menu = true; renduTable(); return true;

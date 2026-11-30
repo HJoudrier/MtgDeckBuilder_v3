@@ -105,6 +105,7 @@ js/                 modules, chargés dans cet ordre :
   jeuPile.js        la priorité, la pile, la résolution
   jeuCombat.js      attaquants, bloqueurs, dégâts de combat
   jeuRepartition.js répartir des blessures entre plusieurs cibles : celui qui les inflige décide
+  jeuSeries.js      relever chaque joueur à la fin de son tour, pour les courbes d'une simulation
   jeuTour.js        les étapes d'un tour
   jeuPartie.js      mélange, mulligans, la partie entière
   jeuPilote.js      dérouler une partie, question après question
@@ -199,6 +200,7 @@ js/                 modules, chargés dans cet ordre :
   jeuRevelations.js       montrer toutes les cartes révélées, les non choisissables grisées
   tableAnnuler.js         « Annuler » : rejouer la partie sans la dernière réponse
   forgeFiltresE.js        filtres et désignations qui n'étaient lus de personne : extrêmes, ce tour, lot d'un déclencheur, ce que le coût a payé, protection au choix
+  forgeVieDuTour.js       les joueurs que la vie perdue ce tour désigne (`Opponent.LostLifeThisTurn GE3`, Davros, Dalek Creator)
   forgeRituels.js         les rituels d'EDHREC : cibles qui dépendent de X, éclair payant, terrains gelés, joueurs désignés, votes, boucles
   forgeRituelsB.js        les saisons (modes à pattes), animation des cartes revenues, ce qui a quitté le champ, éclair qui borne X, quantités sur les joueurs
   forgeArtefacts.js       les artefacts d'EDHREC : exil de retour, lot d'un déclencheur, initiative, marqueurs interdits, défenseurs
@@ -289,7 +291,9 @@ js/                 modules, chargés dans cet ordre :
   inconnues.js      les cartes importées sans fiche, complétées par l'archive
 
   — les sections —
-  decksSection.js   la section « Mes decks »
+  decksSection.js   les sections « Mes decks » et « Decks externes » : les vignettes
+  decksIllustration.js  la carte qui illustre un deck (choix, commandant, carte phare) et la pose de son image
+  decksResume.js    ce que porte une vignette de deck : couleurs, valeur, dernière synergie et dernier palier
   wishlistSection.js la section « Liste d'achats »
   simCollection.js  la couverture de la collection, dans les paramètres (« Cartes Forge ») : part comprise, partielles, injouables
   acquisitionSection.js la section « Acquisition en cours » : commandé, pas encore reçu
@@ -325,6 +329,7 @@ js/                 modules, chargés dans cet ordre :
   simulation.js     un lot de parties, par tranches
   simSection.js     la section « Simulation », sous « Construire » : le deck en cours contre ses adversaires
   simResultats.js   les résultats d'un lot, l'historique, le classement
+  simSeries.js      les courbes d'un lot, tour après tour : moyenne et écart-type de chaque mesure, par deck
   anaTirages.js     ce que le hasard réserve au deck : loi hypergéométrique, parties d'essai à graine
   anaCombos.js      les combos infinis à deux cartes les plus connus
   anaPalier.js      le palier du Commander qu'un deck peut revendiquer
@@ -434,8 +439,8 @@ js/                 modules, chargés dans cet ordre :
   app.js            l'aiguillage et le démarrage
 ```
 
-Les onze sections de la page se répartissent en neuf onglets, et les neuf onglets en cinq **espaces**
-(`ESPACES`, `js/espaces.js`) : **Collection** (Cartes, Achats), **Decks**, **Construire** (Liste,
+Les douze sections de la page se répartissent en onze onglets, et les onze onglets en cinq **espaces**
+(`ESPACES`, `js/espaces.js`) : **Collection** (Cartes, Achats), **Decks** (Mes decks, Externes), **Construire** (Liste,
 Analyse), **Suggestions** (Graphe, EDHREC, Catalogue) et **Jouer**. Neuf onglets à plat ne tenaient
 pas dans une barre : sur un téléphone, quatre restaient cachés derrière un défilement que rien ne
 signalait. La barre des espaces est fixe en bas jusqu'à 640 px, devient un rail à gauche au-delà, et
@@ -446,8 +451,8 @@ d'hier, ceux des autres espaces masqués —, et la rangée disparaît pour un e
 Les onglets restent la seule vérité : `S.onglet` en nomme un, l'espace s'en déduit (`espaceDe()`),
 rien de neuf ne se sauvegarde, et une sauvegarde d'hier s'ouvre telle quelle. Ouvrir un espace
 rouvre la dernière vue qu'on y regardait (`DERNIERE_VUE`, gardée le temps de la séance comme le
-défilement de chaque page). Les decks externes restent sous les siens, sur la même page : les séparer
-ferait disparaître de l'écran le deck qu'on vient de marquer externe. Le point d'un travail de fond
+défilement de chaque page). Les decks externes ont leur sous-onglet (`externes`, section `secM`, page `pageExternes`) : un deck qu'on bascule de l'un à l'autre
+quitte l'écran, et le message qui suit le geste dit dans quel onglet il est allé ; la pastille du deck ouvert, dans l'en-tête, mène à celui où il est rangé. Le point d'un travail de fond
 ou d'une page vieillie, posé sur un onglet, est repris par son espace (`majPointsEspaces()`) : il
 reste visible quand l'onglet est caché dans un autre espace. Il est dessiné par le bouton lui-même
 (`::after`) et non par un élément enfant, que la réécriture du libellé emportait. **Decks** porte la liste des decks, **Wishlist** l'acquisition en cours puis la liste d'achats commune,
@@ -679,6 +684,20 @@ compte pas l'acheter —, son budget n'entre pas dans les plafonds, et sa vignet
 hors de la collection, non combien il y a à acheter. Le basculer d'un côté à l'autre rend ou retire sa demande à
 la liste, sans autre geste.
 
+**L'illustration d'un deck** (`js/decksIllustration.js`). Chaque deck a une image : le cadrage `art_crop` d'une de ses cartes.
+`d.illustration` (le nom d'une carte, rangé, synchronisé — `DECK_CHAMPS_SIMPLES` — et réglé dans la fenêtre de configuration) l'emporte ; sans choix, c'est
+le **commandant**, et à défaut la **carte phare** — la plus chère des cartes qui ne sont pas des terrains, à égalité la première par ordre alphabétique,
+pour qu'un deck de soixante cartes garde la même image d'un rendu à l'autre. Un choix qui n'est plus dans le deck se tait sans s'effacer : le défaut reprend,
+et la carte revenue retrouve son rôle. L'image se demande à l'index des visuels de la table (`imageCarte()`), qui la connaît d'avance ou va la chercher : la
+page s'écrit donc sans image, avec un fond neutre de la bonne taille, et `majIllustrations()` pose l'image sur chaque `[data-illu]` quand elle arrive — la
+page n'est pas réécrite pour autant. Chaque vignette de la liste en fait son **visuel**, plus grand que haut, avec par-dessus
+son statut et son format, sa synergie, son palier et sa valeur, et son nom en blanc sur un bandeau noir translucide — le texte ne repose jamais sur l'image nue ;
+dessous, les couleurs du deck (l'incolore seulement s'il est seul). Il n'y a **pas de carrousel** : il redoublait la liste, qui est une colonne sur téléphone et
+une grille sur grand écran. Les sections « Mes decks » et « Externes » sont **à plat** (`.sec-plate`, `css/decks.css`) : le titre est celui du sous-onglet, les vignettes
+posent sur le fond de la page, sans cadre autour d'elles. La synergie et le palier ne se calculent que pour le deck ouvert (l'analyse lit `S`) : la vignette montre
+le dernier **résumé** rangé dans le dossier (`d.resume`, `js/decksResume.js`), pris à la dernière ouverture — un chiffre un peu ancien plutôt qu'un blanc.
+**Dupliquer** et **Supprimer** passent chacun par une fenêtre de confirmation ; la première demande le nom de la copie.
+
 **N'importe quel deck à n'importe quel siège** (`js/simSources.js`). Les sièges de la simulation se remplissent
 d'un deck de l'atelier, le sien comme un externe, par une source `d:<clé>`. Le deck testé reste un deck, du tout
 premier au dernier. Au salon de jeu, l'hôte s'assoit lui aussi avec n'importe quel deck (`sourceDeMoi()`,
@@ -735,6 +754,19 @@ portait ce nombre et un sélecteur par siège, garde les sièges qu'il retenait,
 numériques ne repeignent rien pendant la frappe : la section réécrite recréait le champ à chaque chiffre, et
 l'on ne pouvait en taper qu'un ; la valeur bornée reparaît quand on quitte le champ. Chaque siège garde le format de son deck : un deck Commander joue à 40 points
 de vie avec sa zone de commandement, sa taxe et ses dégâts de commandant, un deck de soixante à 20.
+**Les courbes, tour après tour** (`js/jeuSeries.js`, `js/simStats.js`, `js/simSeries.js`). À la fin du tour de chaque joueur
+(`suiteDuTour()`), une partie de simulation (`cfg.series`, que les parties de la table n'activent pas) relève une ligne de onze mesures
+dans `P.serie` : des **états** (créatures, puissance, terrains, mana disponible, cartes en main, points de vie) et des **flux** (dégâts
+infligés aux joueurs, aux permanents, dégâts reçus, mana dépensé, sorts lancés — ce qui s'est passé depuis la fin de son tour précédent,
+donc aussi pendant les tours des adversaires). Le dernier tour, que la fin de partie interrompt, est relevé tel quel : sans lui la
+dernière attaque ne serait comptée nulle part. Le lot ne garde pas une ligne par partie : `cumuleSerie()` verse chaque partie dans un
+cumul par deck, mesure et tour (parties, somme, somme des carrés), que `resumeSerie()` réduit en `[parties, moyenne, écart-type]`
+dans `lot.resume.series` — quelques kilo-octets, quel que soit le nombre de parties. Trois pièges : le **mana « produit »** du moteur
+ne l'est qu'au moment de payer (il égale toujours le dépensé), d'où la **capacité** mesurée à la place — les sources toutes dégagées,
+rendues telles quelles ; l'abscisse est le **tour du joueur**, pas celui de la table ; et une courbe **s'arrête** quand moins de cinq
+parties (ou un dixième de celles qui ont commencé) atteignent le tour, parce que les parties qui durent sont les lentes et que leur
+moyenne n'est plus celle du lot. Un lot joué avant ces courbes n'en a pas, et le dit.
+
 Chaque siège est un **deck de l'atelier** — le sien comme un deck externe, sans distinction
 (`js/simSources.js`) : il n'y a plus de bibliothèque d'adversaires à part, un deck qu'on veut affronter
 se range dans « Decks externes ». Les cartes de ces decks n'ont pas à être possédées : `ficheParNom()`
@@ -2119,7 +2151,8 @@ déjà ou note désormais :
   N'ghathrod), jugés sur `P.entresTour` ; **`milledThisTurn`** (The Master, Transcendent) : `deplace()` marque la carte
   meulée (`o.meuleTour`) ;
 - **comment un sort a été lancé** : `wasCastFromTheirHand` (Ghostly Pilferer, Drannith Magistrate : le sort venait de la
-  main de qui le lance), `CastSa Spell.MayPlaySource`, `Spell.ManaFromTreasure`, `Spell.ManaSpent EQ0` ;
+  main de qui le lance). Un sort qu'on juge sur sa définition (`forgeValideDef()`) n'a pas encore d'objet ni de `lance` : l'appelant
+  passe l'origine (`depuis`, celle de l'évènement `lance` ou de `sortInterdit()`), sans quoi `Card.!wasCastFromTheirHand` laisse tout passer, `CastSa Spell.MayPlaySource`, `Spell.ManaFromTreasure`, `Spell.ManaSpent EQ0` ;
 - **le combat** : `attackingYou` (le défenseur est vous, ou un planeswalker qui vous appartient), `attackedThisCombat`,
   `dealtCombatDamageThisTurn You` (l'historique du tour garde qui a blessé quel joueur au combat) ;
 - **le déclencheur** : `TriggeredAttacker`, `TriggeredNewCard`, et la tête de joueur `OppNonTriggeredTarget` (Parapet
@@ -2576,7 +2609,8 @@ types avec eux (aucune n'a reculé). Chaque terrain avait sa propre mécanique :
 - **Sunken Palace** : `SpellAbilityCast` écoute le sort lancé et la capacité activée ; `activeCapacite()` retient les sources de mana de la capacité (`manaDeSources`) comme `lanceSort()` le fait du sort ;
   `CopySpellAbility` copie l'élément de pile d'une capacité, avec de nouvelles cibles. Exiler sept cartes du cimetière se paie sans choix, les premières.
 - **Arena** : l'emplacement de cible porte `choisisseur` — l'adversaire répond à la question, parmi ses propres créatures. **Stardew Valley** : le joueur choisi décide de prendre le contrôle,
-  et lui seul (`Chooser$ ChosenPlayer`). **Sorrow's Path** : deux bloqueurs échangent leurs attaquants (`SwitchBlock`), si l'un et l'autre le peuvent.
+  et lui seul (`Chooser$ ChosenPlayer`). **Elemental Teachings** : `Chooser$ Opponent` sur un `ChangeZone` fait désigner les cartes par un adversaire — le lanceur nomme lequel
+  s'ils sont plusieurs (`adversaireChoisisseur()`), et la question lui est posée à lui, pas au lanceur. `DifferentNames$ True` sur la recherche : une carte à la fois, parmi celles dont le nom n'est pas déjà pris. **Sorrow's Path** : deux bloqueurs échangent leurs attaquants (`SwitchBlock`), si l'un et l'autre le peuvent.
 - **Crucible of the Spirit Dragon, Throne of Makindi** : du mana restreint payé en marqueurs. Le solveur reçoit une option par quantité possible (jusqu'à cinq mana, chaque combinaison de
   couleurs), retire les marqueurs en payant, et ne les offre qu'aux sorts et capacités que `RestrictValid$` permet — y compris « kicked » (`kickePaiement`).
 - **Meld** (Hanweir Battlements, Gisela et Bruna, Urza, Mishra…) : la face fusionnée est la face arrière de la carte primaire ; le permanent est la primaire, entrée avec cette face, et la seconde
@@ -2773,6 +2807,27 @@ Les écarts : **`SetName`** (Witness Protection, Honest Work) ne change que le n
 **Une propriété de filtre inconnue ne laisse rien passer**, une condition inconnue est fausse, un
 morceau de coût inconnu fait écarter la capacité : un script mal compris rend la carte plus faible,
 jamais plus forte.
+
+**Correctif : trois cartes qui ne jouaient pas** (`js/forgeExpr.js`, `js/forgeCiblesPile.js`, `js/forgeVieDuTour.js`).
+- **Champions from Beyond** : le X payé reste sur le permanent (`o.x`, posé par `metEnJeu()`), mais `Count$xPaid` ne le lisait que dans
+  le contexte d'un sort ou d'une capacité activée — la capacité déclenchée d'entrée créait zéro jeton. Elle le relit désormais sur sa source,
+  si elle est sur le champ et qu'un évènement l'a déclenchée.
+- **Spider-Sense** : `TargetType$ Instant,Sorcery,Triggered` ne dit jamais « Spell » ; les types nomment des sorts. Le moteur n'y voyait que les
+  capacités déclenchées, et la carte ne se proposait contre aucun sort. `emplacementForge()` lit maintenant ces types comme des sorts visables,
+  restreints à ces types (`pile.typesSort`, jugés au choix des cibles comme à la résolution).
+- **Davros, Dalek Creator** : `Defined$ Opponent.LostLifeThisTurn GE3` désigne les adversaires qui ont perdu au moins trois points de vie
+  ce tour (l'historique du tour, `quantiteJoueur()`) ; chacun fait le choix cruel, les autres ne sont pas interrogés.
+
+**Correctif : l'autre face à la loupe** (`js/jeuVue.js`, `js/tableLoupe.js`, `js/gestesTable.js`). La table nomme une carte par la face qu'elle montre, et la vue
+n'exposait jamais l'autre : la loupe d'une carte recto-verso (transformable, modale, aventure) n'avait que son image et son texte. `autreFaceDeJeu()`
+joint à chaque carte vue (`dos`) le nom de son autre face, et sa fiche à `cartes` ; un bouton de la loupe (`tFaceLoupe`, `TABLE.loupeDos`) l'affiche,
+image comprise, en ne lisant que ce qui est imprimé. Une carte face cachée n'expose rien : sa vraie face est un secret. Le nom `autreFace()` est déjà
+celui de l'atelier (`js/versions.js`) : deux fonctions globales de même nom s'écrasent sans un mot, le moteur emploie donc le suffixe `DeJeu`.
+
+**Correctif : le libellé du mana restreint** (`js/forgeManaRestreintB.js`). Les boutons de couleur de Herd Heirloom (et de toute source de mana
+restreint payée à la main) affichaient « [object Object] ([object Object]) » : le libellé est un message codé (`msg()`), et l'on y accolait
+la restriction avec `+`. Un message codé ne se concatène jamais à du texte — on l'emboîte dans les paramètres d'un autre message
+(`act.engagerManaRestreint`). Au passage, les types de la restriction portent leur préposition (« sorts d'instant ou de rituel seulement »).
 
 ## La synchronisation entre appareils
 
