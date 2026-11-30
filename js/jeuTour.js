@@ -129,4 +129,5 @@ function* suiteDuTour(P) {
     yield* etape(P, e);
     videReserves(P);
   }
+  noteSerie(P);
 }

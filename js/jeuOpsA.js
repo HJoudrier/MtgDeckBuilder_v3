@@ -108,6 +108,7 @@ function infligeUnePart(P, src, cible, n, combat) {
     if (mots & MOT.INFECTION) J.poison += n; else J.vie -= vieReduite(P, cible.j, n, true);
     if (combat && src.cmd) J.degatsCmd[src.cid] = (J.degatsCmd[src.cid] || 0) + n;
     if (P.joueurs[ctrl]) P.joueurs[ctrl].stats.degats += n;
+    J.stats.recus += n;
     emet(P, {t: 'degatsJoueur', source: src.id, joueur: cible.j, n, combat, ctrl});
     /* Le toxique imprimé, et celui qu'une altération du tour accorde (Skrelv, js/forgeArtefactsG.js). */
     const tox = ((src.def && src.def.params && src.def.params.toxique) || 0) + (src.mods || []).reduce((t, m) => t + (m.toxique || 0), 0);
@@ -121,6 +122,7 @@ function infligeUnePart(P, src, cible, n, combat) {
     else if (estType(o, 'battle') && !estCreature(o)) { o.marq.defense = Math.max(0, (o.marq.defense || 0) - n); P.ver++; }
     else if ((mots & MOT.INFECTION) || (src.def && src.def.params && src.def.params.fletri)) poseMarqueurs(P, o, '-1/-1', n, src);
     else { o.bless += n; if (mots & MOT.CONTACT) o.toucheMortel = true; }
+    if (P.joueurs[ctrl]) P.joueurs[ctrl].stats.degatsCreat += n;
     emet(P, {t: 'degatsObjet', source: src.id, id: o.id, n, combat, ctrl});
   }
   if (P.cartes[src.cid]) P.cartes[src.cid].st.degats += n;

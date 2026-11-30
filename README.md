@@ -104,6 +104,7 @@ js/                 modules, chargés dans cet ordre :
   jeuCouches.js     ce qu'une statique fait devenir un permanent : contrôleur, types, capacités
   jeuPile.js        la priorité, la pile, la résolution
   jeuCombat.js      attaquants, bloqueurs, dégâts de combat
+  jeuSeries.js      relever chaque joueur à la fin de son tour, pour les courbes d'une simulation
   jeuTour.js        les étapes d'un tour
   jeuPartie.js      mélange, mulligans, la partie entière
   jeuPilote.js      dérouler une partie, question après question
@@ -325,6 +326,7 @@ js/                 modules, chargés dans cet ordre :
   simulation.js     un lot de parties, par tranches
   simSection.js     la section « Simulation », sous « Construire » : le deck en cours contre ses adversaires
   simResultats.js   les résultats d'un lot, l'historique, le classement
+  simSeries.js      les courbes d'un lot, tour après tour : moyenne et écart-type de chaque mesure, par deck
   anaTirages.js     ce que le hasard réserve au deck : loi hypergéométrique, parties d'essai à graine
   anaCombos.js      les combos infinis à deux cartes les plus connus
   anaPalier.js      le palier du Commander qu'un deck peut revendiquer
@@ -735,6 +737,19 @@ portait ce nombre et un sélecteur par siège, garde les sièges qu'il retenait,
 numériques ne repeignent rien pendant la frappe : la section réécrite recréait le champ à chaque chiffre, et
 l'on ne pouvait en taper qu'un ; la valeur bornée reparaît quand on quitte le champ. Chaque siège garde le format de son deck : un deck Commander joue à 40 points
 de vie avec sa zone de commandement, sa taxe et ses dégâts de commandant, un deck de soixante à 20.
+**Les courbes, tour après tour** (`js/jeuSeries.js`, `js/simStats.js`, `js/simSeries.js`). À la fin du tour de chaque joueur
+(`suiteDuTour()`), une partie de simulation (`cfg.series`, que les parties de la table n'activent pas) relève une ligne de onze mesures
+dans `P.serie` : des **états** (créatures, puissance, terrains, mana disponible, cartes en main, points de vie) et des **flux** (dégâts
+infligés aux joueurs, aux permanents, dégâts reçus, mana dépensé, sorts lancés — ce qui s'est passé depuis la fin de son tour précédent,
+donc aussi pendant les tours des adversaires). Le dernier tour, que la fin de partie interrompt, est relevé tel quel : sans lui la
+dernière attaque ne serait comptée nulle part. Le lot ne garde pas une ligne par partie : `cumuleSerie()` verse chaque partie dans un
+cumul par deck, mesure et tour (parties, somme, somme des carrés), que `resumeSerie()` réduit en `[parties, moyenne, écart-type]`
+dans `lot.resume.series` — quelques kilo-octets, quel que soit le nombre de parties. Trois pièges : le **mana « produit »** du moteur
+ne l'est qu'au moment de payer (il égale toujours le dépensé), d'où la **capacité** mesurée à la place — les sources toutes dégagées,
+rendues telles quelles ; l'abscisse est le **tour du joueur**, pas celui de la table ; et une courbe **s'arrête** quand moins de cinq
+parties (ou un dixième de celles qui ont commencé) atteignent le tour, parce que les parties qui durent sont les lentes et que leur
+moyenne n'est plus celle du lot. Un lot joué avant ces courbes n'en a pas, et le dit.
+
 Chaque siège est un **deck de l'atelier** — le sien comme un deck externe, sans distinction
 (`js/simSources.js`) : il n'y a plus de bibliothèque d'adversaires à part, un deck qu'on veut affronter
 se range dans « Decks externes ». Les cartes de ces decks n'ont pas à être possédées : `ficheParNom()`

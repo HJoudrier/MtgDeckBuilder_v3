@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2284 fonctions**, 416 modules, 3032 Ko de JavaScript.
+**2294 fonctions**, 420 modules, 3049 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -15,6 +15,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/analyses.js`](#jsversions/fr/analysesjs) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/fr/analyses2.js`](#jsversions/fr/analyses2js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/fr/analyses3.js`](#jsversions/fr/analyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 120 |
+| [`versions/fr/simSeries.js`](#jsversions/fr/simseriesjs) | Le dictionnaire français : les courbes d'un lot, tour après tour | 0 | 42 |
 | [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 270 |
 | [`versions/fr/atelier2.js`](#jsversions/fr/atelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
@@ -29,6 +30,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversions/en/analyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses3.js`](#jsversions/en/analyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 120 |
+| [`versions/en/simSeries.js`](#jsversions/en/simseriesjs) | Le dictionnaire anglais : les courbes d'un lot, tour après tour | 0 | 42 |
 | [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 270 |
 | [`versions/en/atelier2.js`](#jsversions/en/atelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 268 |
 | [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
@@ -81,14 +83,14 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 8 | 126 |
 | [`forgeCouverture.js`](#jsforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 198 |
 | [`jeuHasard.js`](#jsjeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
-| [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 243 |
+| [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 245 |
 | [`jeuGestes.js`](#jsjeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeuHistorique.js`](#jsjeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 79 |
 | [`jeuCaracteristiques.js`](#jsjeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 9 | 173 |
 | [`jeuCibles.js`](#jsjeuciblesjs) | Juger un objet contre un descripteur | 12 | 164 |
 | [`jeuMana.js`](#jsjeumanajs) | La réserve de mana, et le paiement automatique | 13 | 285 |
 | [`jeuManaChoix.js`](#jsjeumanachoixjs) | Choisir quel mana de la réserve paie le générique | 2 | 48 |
-| [`jeuOpsA.js`](#jsjeuopsajs) | Exécuter les opérations : références, dégâts, vie, | 10 | 228 |
+| [`jeuOpsA.js`](#jsjeuopsajs) | Exécuter les opérations : références, dégâts, vie, | 10 | 230 |
 | [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 201 |
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 2 | 99 |
@@ -108,7 +110,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuPrepare.js`](#jsjeupreparejs) | Lancer le sort d'une créature préparée | 2 | 37 |
 | [`jeuPile.js`](#jsjeupilejs) | La priorité, la pile, la résolution | 5 | 153 |
 | [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 13 | 234 |
-| [`jeuTour.js`](#jsjeutourjs) | Les étapes d'un tour | 6 | 133 |
+| [`jeuSeries.js`](#jsjeuseriesjs) | Chaque joueur, à la fin de son tour | 2 | 42 |
+| [`jeuTour.js`](#jsjeutourjs) | Les étapes d'un tour | 6 | 134 |
 | [`jeuPartie.js`](#jsjeupartiejs) | Une partie, du mélange à la fin | 4 | 79 |
 | [`jeuPilote.js`](#jsjeupilotejs) | Dérouler une partie, question après question | 6 | 99 |
 | [`jeuCopie.js`](#jsjeucopiejs) | Copier une partie, et la reprendre | 7 | 118 |
@@ -335,15 +338,16 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`simCartes.js`](#jssimcartesjs) | D'un nom de carte à sa fiche de jeu | 10 | 132 |
 | [`simSources.js`](#jssimsourcesjs) | Ce qui peut s'asseoir à un siège de la simulation | 9 | 48 |
 | [`simPreparation.js`](#jssimpreparationjs) | D'un deck à un siège de table | 12 | 129 |
-| [`simStats.js`](#jssimstatsjs) | Ce qu'on retient d'une partie, et d'un lot | 5 | 98 |
+| [`simStats.js`](#jssimstatsjs) | Ce qu'on retient d'une partie, et d'un lot | 8 | 128 |
 | [`simStockage.js`](#jssimstockagejs) | Les résultats des lots, gardés et comparés | 9 | 67 |
-| [`simulation.js`](#jssimulationjs) | Un lot de parties, par tranches | 11 | 154 |
+| [`simulation.js`](#jssimulationjs) | Un lot de parties, par tranches | 11 | 155 |
 | [`simSection.js`](#jssimsectionjs) | La section « Simulation », sous « Construire » | 9 | 146 |
 | [`simCollection.js`](#jssimcollectionjs) | Ce que le moteur comprend de la collection | 9 | 146 |
 | [`forgeDepot.js`](#jsforgedepotjs) | Les scripts de cartes de Forge, téléchargés et gardés | 15 | 215 |
 | [`forgeVue.js`](#jsforgevuejs) | Les cartes Forge sous les yeux | 11 | 171 |
 | [`lectureGraphe.js`](#jslecturegraphejs) | Quelle lecture pour le graphe : le script ou le texte | 8 | 115 |
-| [`simResultats.js`](#jssimresultatsjs) | Les résultats d'un lot, l'historique, le classement | 8 | 111 |
+| [`simResultats.js`](#jssimresultatsjs) | Les résultats d'un lot, l'historique, le classement | 8 | 112 |
+| [`simSeries.js`](#jssimseriesjs) | Les courbes d'un lot : chaque mesure, tour après tour | 5 | 112 |
 | [`outils.js`](#jsoutilsjs) | Menue monnaie de l'atelier | 5 | 53 |
 | [`theme.js`](#jsthemejs) | Le thème clair et le thème sombre | 4 | 59 |
 | [`dialogue.js`](#jsdialoguejs) | La fenêtre modale, une à la fois | 2 | 42 |
@@ -469,6 +473,10 @@ Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fo
 
 Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fonctions, 120 lignes, 6.7 Ko.*
 
+## js/versions/fr/simSeries.js
+
+Le dictionnaire français : les courbes d'un lot, tour après tour. *0 fonctions, 42 lignes, 2.6 Ko.*
+
 ## js/versions/fr/atelier.js
 
 Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 270 lignes, 19 Ko.*
@@ -524,6 +532,10 @@ Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonc
 ## js/versions/en/analyses3.js
 
 Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 120 lignes, 6.2 Ko.*
+
+## js/versions/en/simSeries.js
+
+Le dictionnaire anglais : les courbes d'un lot, tour après tour. *0 fonctions, 42 lignes, 2.4 Ko.*
 
 ## js/versions/en/atelier.js
 
@@ -1370,7 +1382,7 @@ Le hasard semé du moteur. *5 fonctions, 52 lignes, 1.8 Ko.*
 
 ## js/jeuEtat.js
 
-Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 243 lignes, 12 Ko.*
+Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 245 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1497,7 +1509,7 @@ Choisir quel mana de la réserve paie le générique. *2 fonctions, 48 lignes, 2
 
 ## js/jeuOpsA.js
 
-Exécuter les opérations : références, dégâts, vie,. *10 fonctions, 228 lignes, 11 Ko.*
+Exécuter les opérations : références, dégâts, vie,. *10 fonctions, 230 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1845,9 +1857,24 @@ Attaquants, bloqueurs, dégâts de combat. *13 fonctions, 234 lignes, 13 Ko.*
 | `degatsCombat(P, passe)` | Les dégâts de combat d'une passe (règle 510) : tout est assigné, puis infligé d'un coup. |
 | `finCombat(P)` | La fin du combat ; les copies de myriad partent en exil. |
 
+## js/jeuSeries.js
+
+Chaque joueur, à la fin de son tour. *2 fonctions, 42 lignes, 2.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `capaciteDeMana(P, j)` | Ce que les sources d'un joueur donneraient, toutes dégagées : en fin de tour la plupart sont engagées, et ne diraient rien. |
+| `noteSerie(P)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `ETATS_SERIE` | Les états lus sur le champ, puis les flux lus dans `J.stats`. |
+| `FLUX_SERIE` | — |
+| `MESURES_SERIE` | — |
+
 ## js/jeuTour.js
 
-Les étapes d'un tour. *6 fonctions, 133 lignes, 5.7 Ko.*
+Les étapes d'un tour. *6 fonctions, 134 lignes, 5.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4902,7 +4929,7 @@ D'un deck à un siège de table. *12 fonctions, 129 lignes, 6.3 Ko.*
 
 ## js/simStats.js
 
-Ce qu'on retient d'une partie, et d'un lot. *5 fonctions, 98 lignes, 5 Ko.*
+Ce qu'on retient d'une partie, et d'un lot. *8 fonctions, 128 lignes, 6.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4911,6 +4938,9 @@ Ce qu'on retient d'une partie, et d'un lot. *5 fonctions, 98 lignes, 5 Ko.*
 | `moyenne(t)` | — |
 | `agrege(recs, N, terrains)` | Les agrégats d'un lot. `terrains` : les noms des terrains du deck testé, qu'une carte « morte en main » ne doit pas compter. |
 | `statsCartes(jouees, terrains)` | Les mesures de chaque carte du deck testé. |
+| `nouvelleSerie(N)` | Ce que chaque deck de la table a relevé, tour après tour (js/jeuSeries.js) : pour chaque mesure et chaque tour de ce joueur, le nombre de parties qui l'ont atteint, la somme et la somme… |
+| `cumuleSerie(acc, P, places)` | Verser une partie dans le cumul. `places[k]` : le deck assis au siège k. Une partie en erreur ne dit rien de fiable. |
+| `resumeSerie(acc)` | Le cumul rendu en [parties, moyenne, écart-type] : l'écart-type de l'échantillon (n − 1), nul quand une seule partie a atteint ce tour. |
 
 ## js/simStockage.js
 
@@ -4936,7 +4966,7 @@ Les résultats des lots, gardés et comparés. *9 fonctions, 67 lignes, 2.8 Ko.*
 
 ## js/simulation.js
 
-Un lot de parties, par tranches. *11 fonctions, 154 lignes, 7 Ko.*
+Un lot de parties, par tranches. *11 fonctions, 155 lignes, 7.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4948,7 +4978,7 @@ Un lot de parties, par tranches. *11 fonctions, 154 lignes, 7 Ko.*
 | `majProgressionSim()` | — |
 | `lanceSimulation()` | Lancer un lot. Une erreur de préparation ne doit pas laisser la section figée sur « préparation » : elle est dite, et la table rendue. |
 | `joueLot()` | — |
-| `terminerLot(cfg, sieges, recs)` | Ranger le lot qui vient de finir, ou d'être arrêté. |
+| `terminerLot(cfg, sieges, recs, serie)` | Ranger le lot qui vient de finir, ou d'être arrêté. |
 | `arreteSimulation()` | — |
 | `rejouePartie(lot, k)` | Rejouer une partie d'un lot, journal ouvert. |
 
@@ -5076,7 +5106,7 @@ Quelle lecture pour le graphe : le script ou le texte. *8 fonctions, 115 lignes,
 
 ## js/simResultats.js
 
-Les résultats d'un lot, l'historique, le classement. *8 fonctions, 111 lignes, 7.7 Ko.*
+Les résultats d'un lot, l'historique, le classement. *8 fonctions, 112 lignes, 7.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5093,6 +5123,26 @@ Les résultats d'un lot, l'historique, le classement. *8 fonctions, 111 lignes, 
 |---|---|
 | `CAUSES` | — |
 | `FIABILITE` | — |
+
+## js/simSeries.js
+
+Les courbes d'un lot : chaque mesure, tour après tour. *5 fonctions, 112 lignes, 7.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `pointsSerie(tours)` | Les points d'une courbe : du premier tour jusqu'à celui où l'échantillon devient trop mince. |
+| `echelleSerie(min, max)` | Une échelle aux graduations rondes, qui contient [min, max]. |
+| `graphiqueSerie(mesure, courbes, noms)` | Le graphique d'une mesure. `courbes[i]` : les points du deck i. |
+| `legendeSerie(noms)` | La légende commune : un tracé et un nom par deck. |
+| `seriesHTML(lot)` | Le bloc des courbes d'un lot. Un lot joué avant que le moteur ne relève les tours n'en a pas. |
+
+| Donnée | Rôle |
+|---|---|
+| `SERIE_MIN_PARTIES` | — |
+| `SERIE_MIN_PART` | — |
+| `SERIE_GROUPES` | Les mesures, rangées en groupes qui se lisent ensemble. |
+| `SERIE_TRACES` | Un deck se reconnaît à sa couleur ET à son tracé : le deck testé est plein et épais, les autres pointillés. |
+| `SERIE_L` | — |
 
 ## js/outils.js
 

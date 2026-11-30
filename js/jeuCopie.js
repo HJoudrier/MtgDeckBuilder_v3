@@ -47,7 +47,7 @@ function copiePartie(P) {
   P.objets.forEach(o => { marqueDefinition(o.def); marqueDefinition(o.vraieDef); });
   (P.effets || []).forEach(e => marqueDefinition(e.def));
   P.pile.forEach(it => marqueDefinition(it.def));
-  const vus = new Map([[P.journal, null], [P.reponses, null]]);
+  const vus = new Map([[P.journal, null], [P.reponses, null], [P.serie, null]]);
   const copie = x => {
     if (x === null || typeof x !== 'object') return x;
     if (vus.has(x)) return vus.get(x);

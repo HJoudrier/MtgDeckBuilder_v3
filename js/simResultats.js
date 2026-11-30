@@ -78,6 +78,7 @@ function lotHTML(lot) {
         ${t('simRes.tempoDegats', {n: un(r.degats)})}</div></div>
     </div>
   </div>
+  ${seriesHTML(lot)}
   ${cartesHTML(r)}
   ${partiesHTML(lot)}`;
 }
