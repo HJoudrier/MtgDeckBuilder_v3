@@ -292,7 +292,7 @@ js/                 modules, chargés dans cet ordre :
   — les sections —
   decksSection.js   les sections « Mes decks » et « Decks externes » : les vignettes
   decksIllustration.js  la carte qui illustre un deck (choix, commandant, carte phare) et la pose de son image
-  decksCarrousel.js  le carrousel des illustrations et le bandeau des vignettes
+  decksResume.js    ce que porte une vignette de deck : couleurs, valeur, dernière synergie et dernier palier
   wishlistSection.js la section « Liste d'achats »
   simCollection.js  la couverture de la collection, dans les paramètres (« Cartes Forge ») : part comprise, partielles, injouables
   acquisitionSection.js la section « Acquisition en cours » : commandé, pas encore reçu
@@ -683,15 +683,19 @@ compte pas l'acheter —, son budget n'entre pas dans les plafonds, et sa vignet
 hors de la collection, non combien il y a à acheter. Le basculer d'un côté à l'autre rend ou retire sa demande à
 la liste, sans autre geste.
 
-**L'illustration d'un deck** (`js/decksIllustration.js`, `js/decksCarrousel.js`). Chaque deck a une image : le cadrage `art_crop` d'une de ses cartes.
+**L'illustration d'un deck** (`js/decksIllustration.js`). Chaque deck a une image : le cadrage `art_crop` d'une de ses cartes.
 `d.illustration` (le nom d'une carte, rangé, synchronisé — `DECK_CHAMPS_SIMPLES` — et réglé dans la fenêtre de configuration) l'emporte ; sans choix, c'est
 le **commandant**, et à défaut la **carte phare** — la plus chère des cartes qui ne sont pas des terrains, à égalité la première par ordre alphabétique,
 pour qu'un deck de soixante cartes garde la même image d'un rendu à l'autre. Un choix qui n'est plus dans le deck se tait sans s'effacer : le défaut reprend,
 et la carte revenue retrouve son rôle. L'image se demande à l'index des visuels de la table (`imageCarte()`), qui la connaît d'avance ou va la chercher : la
 page s'écrit donc sans image, avec un fond neutre de la bonne taille, et `majIllustrations()` pose l'image sur chaque `[data-illu]` quand elle arrive — la
-page n'est pas réécrite pour autant. En tête de chaque sous-onglet, un **carrousel** : une rangée à défilement (`scroll-snap`, doigt ou molette), deux flèches
-qui avancent d'un écran — cachées au tactile —, et sur chaque diapositive le nom, le format, les cartes et le geste qui mène au deck. La rangée n'est pas
-renvoyée au début quand la page se repeint (`ecritDecks()`) : on lit son défilement avant d'écrire, on le rend après. Chaque vignette porte la même image en bandeau.
+page n'est pas réécrite pour autant. Chaque vignette de la liste en fait son **visuel**, plus grand que haut, avec par-dessus
+son statut et son format, sa synergie, son palier et sa valeur, et son nom en blanc sur un bandeau noir translucide — le texte ne repose jamais sur l'image nue ;
+dessous, les couleurs du deck (l'incolore seulement s'il est seul). Il n'y a **pas de carrousel** : il redoublait la liste, qui est une colonne sur téléphone et
+une grille sur grand écran. Les sections « Mes decks » et « Externes » sont **à plat** (`.sec-plate`, `css/decks.css`) : le titre est celui du sous-onglet, les vignettes
+posent sur le fond de la page, sans cadre autour d'elles. La synergie et le palier ne se calculent que pour le deck ouvert (l'analyse lit `S`) : la vignette montre
+le dernier **résumé** rangé dans le dossier (`d.resume`, `js/decksResume.js`), pris à la dernière ouverture — un chiffre un peu ancien plutôt qu'un blanc.
+**Dupliquer** et **Supprimer** passent chacun par une fenêtre de confirmation ; la première demande le nom de la copie.
 
 **N'importe quel deck à n'importe quel siège** (`js/simSources.js`). Les sièges de la simulation se remplissent
 d'un deck de l'atelier, le sien comme un externe, par une source `d:<clé>`. Le deck testé reste un deck, du tout

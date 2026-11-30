@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2307 fonctions**, 422 modules, 3062 Ko de JavaScript.
+**2306 fonctions**, 422 modules, 3065 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -17,8 +17,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/analyses3.js`](#jsversions/fr/analyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 120 |
 | [`versions/fr/simSeries.js`](#jsversions/fr/simseriesjs) | Le dictionnaire français : les courbes d'un lot, tour après tour | 0 | 42 |
 | [`versions/fr/atelier.js`](#jsversions/fr/atelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 271 |
-| [`versions/fr/atelier2.js`](#jsversions/fr/atelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 274 |
-| [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
+| [`versions/fr/atelier2.js`](#jsversions/fr/atelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 275 |
+| [`versions/fr/atelier3.js`](#jsversions/fr/atelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 172 |
 | [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 67 |
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
@@ -32,8 +32,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/analyses3.js`](#jsversions/en/analyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 120 |
 | [`versions/en/simSeries.js`](#jsversions/en/simseriesjs) | Le dictionnaire anglais : les courbes d'un lot, tour après tour | 0 | 42 |
 | [`versions/en/atelier.js`](#jsversions/en/atelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 271 |
-| [`versions/en/atelier2.js`](#jsversions/en/atelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 274 |
-| [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 168 |
+| [`versions/en/atelier2.js`](#jsversions/en/atelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 275 |
+| [`versions/en/atelier3.js`](#jsversions/en/atelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 172 |
 | [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 67 |
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
@@ -59,7 +59,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`liens.js`](#jsliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
 | [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 222 |
 | [`collectionDates.js`](#jscollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 153 |
-| [`decks.js`](#jsdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 202 |
+| [`decks.js`](#jsdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 204 |
 | [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 174 |
 | [`rarete.js`](#jsraretejs) | La rareté d'une carte, et son filtre | 5 | 46 |
 | [`filtres.js`](#jsfiltresjs) | Les critères de la fenêtre « Filtres » | 14 | 163 |
@@ -308,8 +308,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`sugCatalogue.js`](#jssugcataloguejs) | La section du catalogue : tout le classement | 1 | 33 |
 | [`suggestions.js`](#jssuggestionsjs) | Les trois sections des propositions | 13 | 245 |
 | [`decksIllustration.js`](#jsdecksillustrationjs) | L'illustration d'un deck | 6 | 72 |
-| [`decksCarrousel.js`](#jsdeckscarrouseljs) | Les illustrations des decks, en carrousel | 5 | 64 |
-| [`decksSection.js`](#jsdeckssectionjs) | Les sections « Mes decks » et « Decks externes » | 5 | 133 |
+| [`decksResume.js`](#jsdecksresumejs) | Ce qu'une vignette de deck montre par-dessus son image | 4 | 65 |
+| [`decksSection.js`](#jsdeckssectionjs) | Les sections « Mes decks » et « Decks externes » | 5 | 156 |
 | [`wishlistSection.js`](#jswishlistsectionjs) | La section « Liste d'achats » | 5 | 119 |
 | [`acquisitionSection.js`](#jsacquisitionsectionjs) | La section « Acquisition en cours » | 2 | 48 |
 | [`collection.js`](#jscollectionjs) | La section Collection | 12 | 193 |
@@ -379,7 +379,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenExport.js`](#jsfenexportjs) | Fenêtres d'export et d'effacement | 3 | 174 |
 | [`fenComportement.js`](#jsfencomportementjs) | Décrire à la main ce que fait une carte | 6 | 84 |
 | [`fenJournal.js`](#jsfenjournaljs) | Revoir une partie d'un lot | 2 | 41 |
-| [`gestesDecks.js`](#jsgestesdecksjs) | Les gestes des decks | 3 | 167 |
+| [`gestesDecks.js`](#jsgestesdecksjs) | Les gestes des decks | 3 | 188 |
 | [`gestesAcquisition.js`](#jsgestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
 | [`gestesVue.js`](#jsgestesvuejs) | Les gestes qui règlent la vue | 1 | 123 |
 | [`gestesReglages.js`](#jsgestesreglagesjs) | Les fenêtres de réglage et leurs boutons | 1 | 140 |
@@ -432,7 +432,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableAnnuler.js`](#jstableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenArrets.js`](#jsfenarretsjs) | Les arrêts de la table | 5 | 55 |
 | [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 110 |
-| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 350 |
+| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 356 |
 
 ## js/langue.js
 
@@ -485,11 +485,11 @@ Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collec
 
 ## js/versions/fr/atelier2.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 274 lignes, 19 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 275 lignes, 19 Ko.*
 
 ## js/versions/fr/atelier3.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 168 lignes, 14 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 172 lignes, 15 Ko.*
 
 ## js/versions/fr/commun.js
 
@@ -545,11 +545,11 @@ Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collecti
 
 ## js/versions/en/atelier2.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 274 lignes, 18 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 275 lignes, 18 Ko.*
 
 ## js/versions/en/atelier3.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 168 lignes, 13 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 172 lignes, 13 Ko.*
 
 ## js/versions/en/commun.js
 
@@ -920,7 +920,7 @@ Les dates d'ajout des cartes de la collection. *15 fonctions, 153 lignes, 6.1 Ko
 
 ## js/decks.js
 
-Les decks, et celui sur lequel on travaille. *12 fonctions, 202 lignes, 8.7 Ko.*
+Les decks, et celui sur lequel on travaille. *12 fonctions, 204 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -932,7 +932,7 @@ Les decks, et celui sur lequel on travaille. *12 fonctions, 202 lignes, 8.7 Ko.*
 | `creerDeck(nom, modele)` | — |
 | `activerDeck(cle)` | Changer de deck, c'est changer tout ce que l'atelier propose : les candidates du catalogue, la notation, les listes. |
 | `renommerDeck(cle, nom)` | — |
-| `dupliquerDeck(cle)` | — |
+| `dupliquerDeck(cle, nom)` | — |
 | `supprimerDeck(cle)` | Le dernier deck ne se supprime pas : l'atelier n'a pas d'état sans deck ouvert, et « supprimer » vaudrait « vider », qui a son propre bouton. |
 | `carteDansUnDeck(nom)` | Une carte tenue par l'un quelconque des decks — liste, réserve ou étude. |
 | `bilanDeck(cle)` | Ce qu'un deck pèse, pour les vignettes de la page « Decks » et la pastille de l'en-tête. |
@@ -4447,21 +4447,20 @@ L'illustration d'un deck. *6 fonctions, 72 lignes, 3.2 Ko.*
 | `cartesIllustrables(d)` | Les cartes qu'on peut choisir : le commandant d'abord, puis la liste, puis les annexes, chacune une fois. |
 | `majIllustrations(racine)` | Poser sur chaque élément qui attend une illustration (`data-illu`, le nom de la carte) l'image que l'on connaît. |
 
-## js/decksCarrousel.js
+## js/decksResume.js
 
-Les illustrations des decks, en carrousel. *5 fonctions, 64 lignes, 3.8 Ko.*
+Ce qu'une vignette de deck montre par-dessus son image. *4 fonctions, 65 lignes, 2.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `bandeauDeck(cle)` | Le bandeau d'une vignette : l'image du deck, ou un fond neutre tant qu'il n'y en a pas. |
-| `diapositiveDeck(cle)` | — |
-| `carrouselHTML(cles, id)` | Le carrousel de l'onglet : `id` nomme sa piste, que les flèches font défiler. |
-| `ecritDecks(corps, html)` | Écrire une page de decks sans renvoyer la rangée au début. |
-| `defileCarrousel(id, sens)` | Les flèches : un écran de diapositives à la fois, sans animation pour qui l'a coupée. |
+| `couleursDeck(d)` | Les couleurs du deck, dans l'ordre WUBRG : celles de l'identité du commandant, sinon celles de toutes ses cartes. |
+| `valeurDeck(d)` | Ce que le deck vaut au prix de la collection, cartes à compléter ou non. |
+| `empreinteResume(d)` | Une empreinte du contenu du deck : le résumé rangé ne se recalcule que si elle a changé. |
+| `resumeDeck(cle)` | Le résumé d'un deck. Pour le deck ouvert, on le recalcule quand l'analyse est prête (`NOTES_DECK` rempli) et que le contenu a bougé ; sinon on rend celui du dossier. `null` : le deck n'a… |
 
 ## js/decksSection.js
 
-Les sections « Mes decks » et « Decks externes ». *5 fonctions, 133 lignes, 7.3 Ko.*
+Les sections « Mes decks » et « Decks externes ». *5 fonctions, 156 lignes, 8.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5644,7 +5643,7 @@ Revoir une partie d'un lot. *2 fonctions, 41 lignes, 2.4 Ko.*
 
 ## js/gestesDecks.js
 
-Les gestes des decks. *3 fonctions, 167 lignes, 6.3 Ko.*
+Les gestes des decks. *3 fonctions, 188 lignes, 7.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6591,7 +6590,7 @@ Les gestes de la table interactive. *6 fonctions, 110 lignes, 5.7 Ko.*
 
 ## js/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 350 lignes, 15 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 356 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|

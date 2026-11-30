@@ -53,6 +53,7 @@
   --graph1:#fbf9f4; --graph2:#ebe5d7;
   /* Le texte posé sur une illustration de deck : un voile sombre sous un texte blanc, dans les deux thèmes (js/decksCarrousel.js). */
   --illu-txt:#ffffff; --illu-voile-1:rgba(14,10,22,.62); --illu-voile-2:rgba(14,10,22,.9);
+  --bandeau:rgba(0,0,0,.62);
   /* Les courbes d'un lot : une teinte par deck de la table (js/simSeries.js), mesurées contre le fond des panneaux. */
   --serie-1:#1d6fb8; --serie-2:#c2410c; --serie-3:#2f855a; --serie-4:#7e3fb2; --serie-5:#a16207; --serie-6:#0e7490;
   --piste:#e4ddcc; --toast-bg:#ffffff;

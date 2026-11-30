@@ -18,7 +18,7 @@ function deckSnap(cle) {
     commander:d.commander, illustration:d.illustration || null, secondairesOff:[...d.secondairesOff],
     budget:{...d.budget}, exemplairesPropres:d.exemplairesPropres,
     restrictions:{...d.restrictions}, ciblesRoles:d.ciblesRoles,
-    cree:d.cree, maj:d.maj
+    resume:d.resume, cree:d.cree, maj:d.maj
   };
 }
 

@@ -4,18 +4,56 @@
    Aucune couleur en dur — les variables disent le rôle, et les deux thèmes
    les définissent chacun de son côté.
    ===================================================================== */
-.decks-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--sp-3)}
+/* La page porte ses decks à même le fond : une section encadrée autour de
+   cartes elles-mêmes encadrées, autour de pastilles encadrées, faisait trois
+   boîtes l'une dans l'autre. Le titre « Mes decks » est celui de l'onglet ;
+   « Decks externes » reste, en simple intertitre. */
+section.sec-plate{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;margin:var(--sp-4) 0}
+.sec-plate .sec-head{padding:0 0 var(--sp-3);border:0;background:transparent}
+.sec-plate .sec-body{padding:0}
+.sr-seul{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Une colonne sur téléphone, une grille de grandes vignettes dès que la page
+   le permet. */
+.decks-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--sp-4)}
 .deck-carte{
-  border:1px solid var(--line2);border-radius:var(--r-md);background:var(--bg2);
-  padding:var(--sp-3) var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)
+  border:1px solid var(--line2);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--elev-1);
+  overflow:hidden;display:flex;flex-direction:column
 }
 /* Le deck ouvert se reconnaît au premier regard : c'est celui que tout le
    reste de l'atelier montre. */
-.deck-carte.actif{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass-a2) inset}
-.deck-tete{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
-.deck-tete h4{margin:0;font-family:var(--display);font-size:var(--fs-4);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.deck-carte.actif{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset,var(--elev-1)}
+
+/* Le visuel : ce qui est écrit dessus l'est en blanc sur du noir, jamais sur
+   l'image nue — le contraste ne dépend pas de la carte choisie. L'espace est
+   réservé par le rapport, l'image, posée d'après coup en fond (`data-illu`, js/decksIllustration.js),
+   ne décale rien en arrivant. */
+.deck-visuel{position:relative;aspect-ratio:4/3;overflow:hidden}
+.deck-sur{position:absolute;left:0;right:0;display:flex;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);align-items:flex-start;justify-content:space-between;z-index:1}
+.deck-sur-haut{top:0;background:linear-gradient(to bottom,var(--bandeau),transparent);padding-bottom:var(--sp-5)}
+.deck-puces{display:flex;flex-wrap:wrap;gap:var(--sp-1);min-width:0;align-items:center}
+.deck-puces-fin{justify-content:flex-end}
+.deck-sur .pill,.deck-puce{
+  background:var(--bandeau);color:var(--illu-txt);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--r-pill);padding:2px 9px;font-size:var(--fs-1);line-height:1.5;white-space:nowrap
+}
+.deck-puce b{font-variant-numeric:tabular-nums}
+.deck-titre{
+  position:absolute;left:0;right:0;bottom:0;z-index:1;
+  display:flex;align-items:center;gap:var(--sp-2);
+  background:var(--bandeau);color:var(--illu-txt);padding:var(--sp-3) var(--sp-4)
+}
+.deck-titre h4{margin:0;font-family:var(--display);font-size:var(--fs-5);line-height:1.25;color:var(--illu-txt);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deck-ouvert{flex:0 0 auto;font-size:var(--fs-1);text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--illu-txt);border-radius:var(--r-pill);padding:0 8px}
+
+/* Les couleurs du deck, juste sous l'image. */
+.deck-mana{display:flex;gap:6px;align-items:center;padding:var(--sp-3) var(--sp-4) 0;min-height:36px}
+.deck-corps{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4) 0;flex:1 1 auto}
 .deck-chiffres{line-height:1.5}
-.deck-gestes{flex-wrap:wrap;gap:var(--sp-2);margin-top:2px}
+.deck-gestes{flex-wrap:wrap;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4) var(--sp-4)}
+/* Au doigt, une cible se vise à 44 px : cinq boutons qui s'enroulent valent
+   mieux que cinq boutons qu'on rate. */
+@media (pointer:coarse){.deck-gestes .btn{min-height:44px;padding:6px 14px}}
 /* Un deck rangé ou seulement pensé se dit d'une teinte plus sourde : c'est un
    état, non une alerte. */
 .pill.statut-abouti{border-color:var(--ok-d);color:var(--ok-txt)}
@@ -29,36 +67,15 @@
 .wl-decks .pill{cursor:pointer;white-space:normal;max-width:100%;text-align:left}
 .pill.actif{border-color:var(--brass);color:var(--brass)}
 
-/* Les illustrations des decks : un carrousel en tête de chaque onglet, un bandeau sur chaque vignette, un aperçu dans la
-   fenêtre de configuration. Une image se pose d'après coup (`data-illu`, js/decksIllustration.js) : en attendant, le fond neutre
-   tient la place, et l'élément ne change pas de taille quand elle arrive. */
-.car{position:relative;margin:0 0 var(--sp-4)}
-.car-piste{display:flex;gap:var(--sp-3);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
-  padding:2px 2px var(--sp-2);scrollbar-width:thin}
-.car-slide{position:relative;flex:0 0 min(340px,84%);aspect-ratio:16/9;scroll-snap-align:start;overflow:hidden;
-  border:1px solid var(--line2);border-radius:var(--r-md);background:var(--vide-img)}
-.car-slide.actif{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass-a2) inset}
-.car-illu,.deck-bandeau,.deck-apercu{background-color:var(--vide-img);background-size:cover;background-position:center 22%;background-repeat:no-repeat}
-.car-illu{position:absolute;inset:0}
-.car-legende{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;
-  padding:var(--sp-5) var(--sp-3) var(--sp-3);color:var(--illu-txt);
-  background:linear-gradient(to bottom,transparent,var(--illu-voile-1) 38%,var(--illu-voile-2))}
-.car-nom{font-family:var(--display);font-size:var(--fs-4);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.car-legende .small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.car-legende .btn{margin-top:var(--sp-1)}
-.car-fleche{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:34px;height:34px;padding:0;border-radius:50%;
-  font-size:var(--fs-5);line-height:1;box-shadow:var(--elev-2)}
-.car-fleche.gauche{left:-8px}
-.car-fleche.droite{right:-8px}
-@media (hover:none) and (pointer:coarse){.car-fleche{display:none}}
-.deck-bandeau{height:84px;border-radius:var(--r-sm);border:1px solid var(--line)}
+/* Les illustrations : un fond posé d'après coup (`data-illu`), pour l'aperçu de la fenêtre de configuration
+   comme pour le visuel d'une vignette. En attendant l'image, le fond neutre tient la place. */
+.deck-visuel,.deck-apercu{background-color:var(--vide-img);background-size:cover;background-position:center 22%;background-repeat:no-repeat}
 .deck-choix-illu{display:flex;align-items:center;gap:var(--sp-3)}
 .deck-apercu{flex:0 0 96px;height:68px;border-radius:var(--r-sm);border:1px solid var(--line2)}
 .deck-choix-illu select{flex:1 1 auto;min-width:0}
 
 @media (max-width:640px){
-  .decks-grille{grid-template-columns:1fr}
-  .deck-carte{padding:var(--sp-3)}
+  .deck-visuel{aspect-ratio:16/10}
 }
 
 /* Le bloc « Mana coloré » de la section Deck : une ligne par couleur, deux
