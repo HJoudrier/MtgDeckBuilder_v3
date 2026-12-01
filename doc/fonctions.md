@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2315 fonctions**, 424 modules, 3074 Ko de JavaScript.
+**2318 fonctions**, 424 modules, 3076 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -22,7 +22,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 67 |
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
-| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 172 |
+| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 139 |
 | [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 107 |
@@ -37,7 +37,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 67 |
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
-| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 172 |
+| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 139 |
 | [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 107 |
@@ -68,7 +68,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`catalogueEtat.js`](#jscatalogueetatjs) | L'archive en mémoire, et les nœuds qu'elle touche | 5 | 72 |
 | [`groupes.js`](#jsgroupesjs) | Grouper et trier les listes de cartes | 7 | 242 |
 | [`barreGroupes.js`](#jsbarregroupesjs) | L'enveloppe d'un groupe, et la mise en page d'une liste | 8 | 118 |
-| [`marche.js`](#jsmarchejs) | Marché Cardmarket, estimations & panier d'achat | 5 | 61 |
+| [`marche.js`](#jsmarchejs) | Marché Cardmarket, estimations & panier d'achat | 7 | 76 |
 | [`achats.js`](#jsachatsjs) | Ce qu'il reste à acheter | 12 | 177 |
 | [`oracleTexte.js`](#jsoracletextejs) | Préparer le texte oracle pour le compilateur | 7 | 123 |
 | [`oracleMotsCles.js`](#jsoraclemotsclesjs) | Les mots-clés que le moteur sait jouer | 3 | 75 |
@@ -336,7 +336,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`anaSection.js`](#jsanasectionjs) | L'onglet Analyse | 6 | 101 |
 | [`deckInconnues.js`](#jsdeckinconnuesjs) | Les cartes du deck que l'atelier ne connaît que de nom | 5 | 87 |
 | [`ficheVisuel.js`](#jsfichevisueljs) | Le visuel de la fiche, et la porte de ses éditions | 7 | 83 |
-| [`fenEditions.js`](#jsfeneditionsjs) | La fenêtre des éditions d'une carte | 10 | 143 |
+| [`fenEditions.js`](#jsfeneditionsjs) | La fenêtre des éditions d'une carte | 11 | 159 |
 | [`fiche.js`](#jsfichejs) | La fiche détaillée d'une carte | 2 | 181 |
 | [`ficheParcours.js`](#jsficheparcoursjs) | Ouvrir une fiche, et feuilleter la liste d'où elle vient | 4 | 115 |
 | [`simCartes.js`](#jssimcartesjs) | D'un nom de carte à sa fiche de jeu | 10 | 132 |
@@ -507,7 +507,7 @@ Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, e
 
 ## js/versions/fr/fenetres3.js
 
-Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 172 lignes, 11 Ko.*
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 176 lignes, 11 Ko.*
 
 ## js/versions/fr/magic.js
 
@@ -567,7 +567,7 @@ Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, exp
 
 ## js/versions/en/fenetres3.js
 
-Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 172 lignes, 10 Ko.*
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 176 lignes, 10 Ko.*
 
 ## js/versions/en/magic.js
 
@@ -1117,14 +1117,16 @@ L'enveloppe d'un groupe, et la mise en page d'une liste. *8 fonctions, 118 ligne
 
 ## js/marche.js
 
-Marché Cardmarket, estimations & panier d'achat. *5 fonctions, 61 lignes, 2.6 Ko.*
+Marché Cardmarket, estimations & panier d'achat. *7 fonctions, 76 lignes, 3.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `cmLink(card)` | — |
 | `multiplicateurAchat()` | Ce que les préférences d'achat font au prix de tendance. |
 | `prixBrutMax()` | Le prix de tendance au-delà duquel l'estimation dépasserait le plafond par carte du deck ouvert. |
+| `estimeAchat(base)` | Un prix de tendance, ajusté aux préférences d'achat. |
 | `cmEstimate(card)` | — |
+| `resumeCriteresAchat()` | Les préférences d'achat en clair, pour dire sur quoi repose une estimation. |
 | `bestOffer(card)` | — |
 
 | Donnée | Rôle |
@@ -4894,7 +4896,7 @@ Le visuel de la fiche, et la porte de ses éditions. *7 fonctions, 83 lignes, 4.
 
 ## js/fenEditions.js
 
-La fenêtre des éditions d'une carte. *10 fonctions, 143 lignes, 7.2 Ko.*
+La fenêtre des éditions d'une carte. *11 fonctions, 159 lignes, 8.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4902,6 +4904,7 @@ La fenêtre des éditions d'une carte. *10 fonctions, 143 lignes, 7.2 Ko.*
 | `editionsDeCarte(card)` | Les éditions à montrer : toutes celles que Scryfall publie, puis celles de la collection qu'il n'a pas rapportées — une impression importée peut manquer à sa liste, et la masquer ferait… |
 | `possedeVersion(card, cle)` | Exemplaires possédés d'une édition. |
 | `visuelEdition(card, v)` | Le visuel d'une édition : porté par elle, ou rapporté pour une impression possédée. |
+| `prixEdition(card, v)` | Le prix de tendance d'une édition, ajusté aux préférences d'achat de la fenêtre Budget — état, langue, type et pays du vendeur. |
 | `tuileEdition(card, v, retenue, grand)` | Sous la carte, ce qu'on en possède : « 2x ECL n°241 ». |
 | `corpsEditions(card)` | — |
 | `ecritEditions(card)` | Écrire la fenêtre, ou la réécrire sur place : le défilement est repris, la grille ne revient pas au début quand une réponse arrive. |

@@ -3217,7 +3217,10 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
   qu'on possède et se complète sur place (défilement conservé) ; une réponse tardive ne repeint que la fenêtre qui
   l'attend, jamais une autre. Les cartes y ont la **taille exacte** de celles de la grille (la fenêtre s'élargit pour en
   tenir plusieurs de front) ; sous chacune, « 2x ECL n°241 » dit combien on en possède — pas de pastille, elle cachait un
-  coin de la carte —, un halo doré marque l'édition retenue, et
+  coin de la carte — puis son **prix d'achat estimé** : le prix de tendance de l'édition, passé par
+  `multiplicateurAchat()` (état, langue, type et pays du vendeur de la fenêtre Budget), comme toute estimation de
+  l'atelier (`estimeAchat()`, `js/marche.js`). Il passe en rouge au-dessus du plafond par carte, sauf pour une édition
+  qu'on possède ; une édition sans prix publié montre un tiret. Les critères retenus se lisent au-dessus de la grille, un halo doré marque l'édition retenue, et
   « Griser les versions hors collection » (`S.versionsGrisees`, rangé) efface les autres — sans effet pour une carte
   dont les exemplaires ont été importés sans édition : on ne saurait pas lesquelles griser.
 - Toucher une édition la **retient** (`choisirVersion()`, `js/versions.js`) : elle écrit `card.impressionChoisie` et

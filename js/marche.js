@@ -37,10 +37,25 @@ function prixBrutMax() {
   return (S.budget.perCard || 0) / (multiplicateurAchat() || 1);
 }
 
-function cmEstimate(card) {
-  const base = card.price || 0;
-  if (base <= 0) return null;
+/* Un prix de tendance, ajusté aux préférences d'achat. Sorti de `cmEstimate()` pour qu'une édition, qui a son
+   prix à elle, soit estimée comme une carte. */
+function estimeAchat(base) {
+  if (!(base > 0)) return null;
   return Math.max(0.02, Math.round(base * multiplicateurAchat() * 100) / 100);
+}
+
+function cmEstimate(card) {
+  return estimeAchat(card.price || 0);
+}
+
+/* Les préférences d'achat en clair, pour dire sur quoi repose une estimation. « Indifférent » ne se dit pas :
+   un critère qui ne filtre rien n'apprend rien. */
+function resumeCriteresAchat() {
+  const a = S.achats;
+  const lib = (liste, k) => k && k !== 'any' ? (liste.find(x => x[0] === k) || [])[1] : '';
+  const cond = CONDITIONS.find(c => c[0] === a.condition);
+  return [cond ? `${cond[0]} — ${cond[1]}` : '', lib(CM_LANGS, a.lang), lib(SELLER_TYPES, a.sellerType), lib(CM_COUNTRIES, a.country)]
+    .filter(Boolean).join(' · ');
 }
 
 function bestOffer(card) {
