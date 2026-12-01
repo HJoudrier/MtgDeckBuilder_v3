@@ -51,3 +51,23 @@ tr.sim-maigre td{color:var(--dim2)}
 }
 .sim-champ-large{display:flex;margin-right:0}
 .sim-champ-large input{width:100%;min-width:0;box-sizing:border-box}
+
+/* Les courbes d'un lot, tour après tour (js/simSeries.js). Six teintes qui se distinguent entre elles et du fond, dans chaque thème ;
+   le tracé (plein, pointillé…) les double, pour qu'un deck ne se reconnaisse jamais à la couleur seule. */
+.ss-grille-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--sp-3);margin-bottom:var(--sp-3)}
+.ss-fig{margin:0}
+.ss-fig figcaption{font-size:var(--fs-2);margin-bottom:2px}
+.ss{display:block;width:100%;height:auto}
+.ss-axe{font-size:12px;fill:var(--dim2);font-variant-numeric:tabular-nums}
+.ss-grille{stroke:var(--line);stroke-width:1}
+.ss-ligne{fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.ss-s0.ss-ligne{stroke-width:2.8}
+.ss-bande{stroke:none;opacity:.14}
+.ss-survol{fill:transparent}
+.ss-survol:hover{fill:var(--brass-a1)}
+.ss-vide{padding:var(--sp-3) 0}
+.ss-legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 10px;font-size:var(--fs-2)}
+.ss-leg{display:inline-flex;align-items:center;gap:6px}
+.ss-s0{--c:var(--serie-1)}.ss-s1{--c:var(--serie-2)}.ss-s2{--c:var(--serie-3)}.ss-s3{--c:var(--serie-4)}.ss-s4{--c:var(--serie-5)}.ss-s5{--c:var(--serie-6)}
+.ss-ligne{stroke:var(--c)}
+.ss-bande,.ss-point{fill:var(--c)}

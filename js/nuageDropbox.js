@@ -25,7 +25,7 @@
    elle paraît dans chaque adresse de redirection —, elle peut donc être
    inscrite ici une fois pour toutes : les deux appareils marchent alors sans
    rien saisir. Laissée vide, la fenêtre des paramètres la demande. */
-const NUAGE_DBX_CLE = '';
+const NUAGE_DBX_CLE = 'fez5lvglmcz0rfe';
 
 const DBX_AUTORISE = 'https://www.dropbox.com/oauth2/authorize';
 const DBX_JETON = 'https://api.dropboxapi.com/oauth2/token';

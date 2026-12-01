@@ -124,18 +124,32 @@ forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'S
     const ids = [].concat(...zones.map(z => z === 'champ' ? P.champ.filter(id => obj(P, id).ctrl === j) : P.joueurs[j][z].slice()))
       .filter(id => !t.ChangeType || chaqueFiltres(t.ChangeType) ? true : forgeValideObjet(P, obj(P, id), t.ChangeType, env.src, env.ctrl, env));
     const n = t.ChangeNum === 'All' ? ids.length : forgeNombre(P, t.ChangeNum || t.NumCards || 1, env);
-    const qui = t.Chooser ? env.ctrl : j;
+    /* `Chooser$ Opponent` (Elemental Teachings : « an opponent chooses two of those cards ») : c'est un adversaire qui désigne les cartes,
+       celui que le lanceur nomme s'ils sont plusieurs — js/forgeChoisisseur.js. */
+    const choisit = /^(Player\.)?Opponent$/.test(t.Chooser || '');
+    const qui = choisit ? yield* adversaireChoisisseur(P, env.ctrl, env.src) : t.Chooser ? env.ctrl : j;
+    const texte = choisit ? msg('qv.choisirPourAdversaire') : msg('qv.chercher');
     let pris;
     /* « Up to two basic land cards that share a land type » (Myriad Landscape) :
        la première se choisit librement, la seconde parmi celles de son type. */
     if (t.ShareLandType === 'True' && n > 1) {
-      pris = yield* choisitCartes(P, qui, ids, 1, msg('qv.chercher'), 'cartes', 0);
+      pris = yield* choisitCartes(P, qui, ids, 1, texte, 'cartes', 0);
       if (pris.length) {
         const type = id => (obj(P, id).def.sousTypes || []).find(x => TERRAINS_DE_BASE.includes(x));
-        pris = pris.concat(yield* choisitCartes(P, qui, ids.filter(id => id !== pris[0] && type(id) === type(pris[0])), n - 1, msg('qv.chercher'), 'cartes', 0));
+        pris = pris.concat(yield* choisitCartes(P, qui, ids.filter(id => id !== pris[0] && type(id) === type(pris[0])), n - 1, texte, 'cartes', 0));
+      }
+    } else if (t.DifferentNames === 'True' && n > 1) {
+      /* « Up to four land cards with different names » (Elemental Teachings) : une carte à la fois, parmi celles dont le nom n'est pas déjà pris. */
+      pris = [];
+      while (pris.length < n) {
+        const noms = pris.map(id => obj(P, id).def.nom);
+        const reste = ids.filter(id => !pris.includes(id) && !noms.includes(obj(P, id).def.nom));
+        const un = yield* choisitCartes(P, qui, reste, 1, texte, 'cartes', t.Mandatory === 'True' ? 1 : 0);
+        if (!un.length) break;
+        pris.push(un[0]);
       }
     } else if (chaqueFiltres(t.ChangeType)) pris = yield* choisitChacun(P, qui, ids, chaqueFiltres(t.ChangeType), env);
-    else pris = yield* choisitCartes(P, qui, ids, n, msg('qv.chercher'), 'cartes', t.Mandatory === 'True' ? n : 0);
+    else pris = yield* choisitCartes(P, qui, ids, n, texte, 'cartes', t.Mandatory === 'True' ? n : 0);
     objets = pris.map(id => obj(P, id));
     if (zones.includes('bibliotheque') && t.Shuffle !== 'False' && t.NoShuffle !== 'True') ctx._melange = j;
   } else objets = objetsForge(P, t, env).filter(o => dansOrigine(o, t.Origin));

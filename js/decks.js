@@ -60,6 +60,8 @@ function deckNeuf(nom, modele) {
     sideboard:   new Map(m.sideboard || []),
     considering: new Map(m.considering || []),
     commander:   m.commander || null,
+    /* La carte dont l'illustration représente le deck ; `null` : le défaut (js/decksIllustration.js). */
+    illustration: typeof m.illustration === 'string' && m.illustration ? m.illustration : null,
     secondairesOff: new Set(m.secondairesOff || []),
     budget: {total:0, perCard:5, ...(m.budget || {})},
     /* Par défaut, un deck veut ses propres exemplaires : c'est la lecture
@@ -69,6 +71,8 @@ function deckNeuf(nom, modele) {
     restrictions: {...FILTRES_VIDE, couleurs:'', modeCouleurs:'identity',
                    suitCommandant:false, ...(m.restrictions || {})},
     ciblesRoles: JSON.parse(JSON.stringify(m.ciblesRoles || {})),
+    /* Le dernier résumé de l'analyse (js/decksResume.js) : absent d'une sauvegarde d'hier. */
+    resume: m.resume && typeof m.resume === 'object' ? {...m.resume} : null,
     cree: m.cree || Date.now(),
     maj: Date.now()
   };
@@ -149,12 +153,12 @@ function renommerDeck(cle, nom) {
   return true;
 }
 
-function dupliquerDeck(cle) {
+function dupliquerDeck(cle, nom) {
   const d = S.decks[cle];
   if (!d) return null;
   /* `cree` n'est pas repris : la copie est neuve, et se range à la fin. */
   const {cree, ...reste} = d;
-  return creerDeck(`${d.nom} (copie)`, reste);
+  return creerDeck(String(nom || '').trim() || `${d.nom} (copie)`, reste);
 }
 
 /* Le dernier deck ne se supprime pas : l'atelier n'a pas d'état sans deck

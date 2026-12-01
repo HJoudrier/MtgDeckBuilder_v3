@@ -32,6 +32,25 @@ function champDeck(cle, label, aide, attrs) {
   </div>`;
 }
 
+/* L'illustration du deck : une carte à choisir parmi les siennes, ou le défaut — qui est dit, avec la carte qu'il désigne —,
+   et l'aperçu de ce que le choix donne. */
+function champIllustration(d) {
+  const choix = carteDuDeck(d, d.illustration) ? d.illustration : '';
+  const defaut = illustrationParDefaut(d);
+  const montre = choix || defaut;
+  return `<div class="field">
+    <label class="lab" for="dk_illustration">${t('fdeck.illustration')}</label>
+    <div class="deck-choix-illu">
+      <span class="deck-apercu" id="dk_apercu" data-illu="${esc(montre || '')}" role="img" aria-label="${esc(t('fdeck.illustrationApercu'))}"></span>
+      <select id="dk_illustration" data-deckchamp="illustration">
+        <option value="" ${choix ? '' : 'selected'}>${esc(defaut ? t('fdeck.illustrationDefaut', {nom: nomAffiche(defaut)}) : t('fdeck.illustrationAucune'))}</option>
+        ${cartesIllustrables(d).map(n => `<option value="${esc(n)}" ${n === choix ? 'selected' : ''}>${esc(nomAffiche(n))}</option>`).join('')}
+      </select>
+    </div>
+    <div class="small muted">${t('fdeck.illustrationAide')}</div>
+  </div>`;
+}
+
 function ligneRestriction(kMin, kMax, label, aide, pas) {
   const r = dossierEnConfig().restrictions;
   const champ = (cle, place) => `<input type="number" inputmode="decimal" step="${pas}" min="0"
@@ -64,6 +83,8 @@ function corpsDeck() {
       </select>
       <div class="small muted">${esc((DECK_STATUTS[d.statut] || DECK_STATUTS.construction).aide)} ${t('fdeck.statutAide')}</div>
     </div>
+
+    ${champIllustration(d)}
 
     <div class="field">
       <label class="choix">
@@ -186,6 +207,7 @@ function majFenetreDeck() {
   const y = corps.scrollTop;
   corps.innerHTML = corpsDeck();
   corps.scrollTop = y;
+  majIllustrations(corps);
 }
 
 async function appliquerDeck() {
@@ -211,4 +233,5 @@ function openDeckModal(cle) {
      `decks` entier : le dossier réglé en fait partie, et rien de ce qu'on
      touche ici n'agit avant le bouton. */
   ouvreBrouillon(['decks'], majFenetreDeck);
+  majIllustrations(document.getElementById('dlgBody'));
 }

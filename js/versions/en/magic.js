@@ -86,6 +86,7 @@ Object.assign(VERSION_EN, {
   'act.jouer': "Play {nom}{suffixe}",
   'act.sacrifierMana': "Sacrifice {nom}: {mana} mana",
   'act.engagerMana': "Tap {nom}: {mana} mana",
+  'act.engagerManaRestreint': "Tap {nom}: {mana} mana ({pour})",
   'act.engagerFiltre': "Tap {nom}: {cout} → mana",
   'act.manaAutre': "Mana: {nom} — {texte}",
   'act.capaciteMana': "mana ability",

@@ -63,7 +63,7 @@ forgeSait('param', 'CantAttack,CantBlock,CantBeActivated.ValidCard', 'CantBlock,
 function sortInterdit(P, j, o, depuis, d) {
   return !!statiqueQui(P, 'CantBeCast', (t, src, env) => {
     if (!joueurStatique(P, j, t.Caster, src, env) || !zoneOuRien(t.Origin, depuis)) return false;
-    if (t.ValidCard && !forgeValideDef(d, t.ValidCard, src.ctrl, j, o.id)) return false;
+    if (t.ValidCard && !forgeValideDef(d, t.ValidCard, src.ctrl, j, o.id, null, null, depuis)) return false;
     if (t.OnlySorcerySpeed === 'True' && enPhasePrincipale(P, j)) return false;
     if (t.NumLimitEachTurn) {
       const deja = P.joueurs[j].sortsTour.filter(x => !t.ValidCard || forgeValideDef(x, t.ValidCard, src.ctrl, j)).length;

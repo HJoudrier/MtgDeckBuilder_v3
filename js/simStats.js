@@ -95,3 +95,33 @@ function statsCartes(jouees, terrains) {
     partMorte: c.piochee ? c.morte / c.piochee : 0}))
     .sort((a, b) => (b.iwd == null ? -9 : b.iwd) - (a.iwd == null ? -9 : a.iwd));
 }
+
+/* —— Tour après tour ————————————————————————————————————————————————— */
+
+/* Ce que chaque deck de la table a relevé, tour après tour (js/jeuSeries.js) : pour chaque mesure et chaque tour de
+   ce joueur, le nombre de parties qui l'ont atteint, la somme et la somme des carrés — de quoi donner la moyenne et
+   l'écart-type sans garder une ligne par partie, qu'un lot de cent mille parties ne pourrait pas ranger. */
+function nouvelleSerie(N) { return Array.from({length: N}, () => MESURES_SERIE.map(() => [])); }
+
+/* Verser une partie dans le cumul. `places[k]` : le deck assis au siège k. Une partie en erreur ne dit rien de fiable. */
+function cumuleSerie(acc, P, places) {
+  if (!P.serie || (P.fin && P.fin.erreur)) return;
+  P.serie.pts.forEach((pts, k) => {
+    const deck = acc[places[k]];
+    pts.forEach((ligne, tour) => ligne.forEach((v, m) => {
+      const c = deck[m][tour] || (deck[m][tour] = [0, 0, 0]);
+      c[0]++; c[1] += v; c[2] += v * v;
+    }));
+  });
+}
+
+/* Le cumul rendu en [parties, moyenne, écart-type] : l'écart-type de l'échantillon (n − 1), nul quand une seule partie
+   a atteint ce tour. Arrondi au millième — c'est ce qu'on range dans la sauvegarde. */
+function resumeSerie(acc) {
+  const r3 = x => Math.round(x * 1000) / 1000;
+  return {mesures: MESURES_SERIE.slice(), decks: acc.map(deck => deck.map(tours => tours.map(c => {
+    const [n, s, q] = c || [0, 0, 0];
+    if (!n) return [0, 0, 0];
+    return [n, r3(s / n), n > 1 ? r3(Math.sqrt(Math.max(0, (q - s * s / n) / (n - 1)))) : 0];
+  })))};
+}

@@ -19,13 +19,24 @@ function ficheVue(def) {
     f: def.force, e: def.endurance, l: def.loyaute, couv: def.couverture ? def.couverture.etat : ''};
 }
 
+/* L'autre face d'une carte à deux faces — verso d'une carte transformable ou modale, aventure, ou recto quand c'est le verso qui est
+   montré —, nommée, et sa fiche jointe à la vue : la loupe de la table peut ainsi montrer les deux. Rien d'une carte face cachée, dont
+   la vraie face est un secret, ni d'une copie ou d'un jeton, dont la face n'est pas celle de la carte. */
+function autreFaceDeJeu(P, o, cartes) {
+  const k = o && !o.faceCachee && !o.jeton ? P.cartes[o.cid] : null, devant = k && k.def, derriere = devant && devant.dos;
+  const autre = !derriere ? null : o.def === devant ? derriere : o.def === derriere ? devant : null;
+  if (!autre || !autre.nom || autre.nom === o.def.nom) return null;
+  if (!cartes[autre.nom]) cartes[autre.nom] = ficheVue(autre);
+  return autre.nom;
+}
+
 /* Un permanent tel qu'on le voit : ses caractéristiques du moment, son
    état, sa place dans le combat. */
 function objetVue(P, o, cartes) {
   const c = car(P, o), cb = P.combat;
   if (!cartes[o.def.nom]) cartes[o.def.nom] = ficheVue(o.def);
   const att = cb && cb.attaquants.get(o.id);
-  return {id: o.id, nom: o.def.nom, ctrl: o.ctrl, prop: o.prop, engage: o.engage, types: o.def.types,
+  return {id: o.id, nom: o.def.nom, dos: autreFaceDeJeu(P, o, cartes), ctrl: o.ctrl, prop: o.prop, engage: o.engage, types: o.def.types,
     f: c.force, e: c.endurance, bless: o.bless, marq: {...o.marq}, att: o.att, jeton: o.jeton, cmd: o.cmd,
     mots: c.mots, malade: estCreature(o) && !o.pret && !(c.mots & MOT.CELERITE),
     attaque: att ? (att.j != null ? {j: att.j} : {pw: att.pw}) : null,
@@ -36,7 +47,7 @@ function objetVue(P, o, cartes) {
 function carteVue(P, id, cartes) {
   const o = obj(P, id);
   if (!cartes[o.def.nom]) cartes[o.def.nom] = ficheVue(o.def);
-  return {id, nom: o.def.nom};
+  return {id, nom: o.def.nom, dos: autreFaceDeJeu(P, o, cartes)};
 }
 
 /* Le libellé d'une cible ou d'un joueur. */
@@ -65,7 +76,7 @@ function vue(P, j) {
     elimine: J.elimine, raison: J.raison, pool: {...J.pool}, manuel: !!J.manuel,
     /* Le mana qui ne paie pas n'importe quoi, et ce qu'il paie (js/forgeManaRestreintB.js). */
     poolR: (J.poolR || []).map(e => ({l: e.l, pour: libelleRestriction(e.valid)}))}));
-  const pile = P.pile.map(it => descriptionPile(P, it));
+  const pile = P.pile.map(it => { const d = descriptionPile(P, it); if (it.sort) d.dos = autreFaceDeJeu(P, obj(P, it.id), cartes); return d; });
   /* L'élément qu'on est en train de résoudre : plus sur la pile, mais ce dont parlent les questions. */
   const resolvant = resolvantDe(P) ? descriptionPile(P, resolvantDe(P)) : null;
   P.pile.forEach(it => { if (it.sort && !cartes[it.def.nom]) cartes[it.def.nom] = ficheVue(it.def); });
@@ -149,6 +160,8 @@ function questionPourUI(P, q) {
     }
     case 'mulligan': return {...base, options: q.options, mulligans: q.extra ? q.extra.n : 0};
     case 'modes': case 'x': return {...base, options: q.options.map(o => estMessage(o) ? o : String(o))};
+    /* La part qu'on propose d'abord : celle que le moteur jugerait la plus utile. */
+    case 'repartit': return {...base, options: q.options.map(String), defaut: q.defaut};
     case 'oui': {
       const cartes = {}, revelees = q.extra && q.extra.revelees ? q.extra.revelees.map(id => { const o = obj(P, id); if (o && !cartes[o.def.nom]) cartes[o.def.nom] = ficheVue(o.def); return ref(id); }) : null;
       return {...base, options: q.options.map(o => estMessage(o) ? o : String(o)), ...(revelees ? {revelees, cartes} : {})};

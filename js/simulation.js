@@ -96,28 +96,29 @@ async function joueLot() {
   Object.assign(SIM, {etat: 'encours', total, debut: Date.now()});
   renderK();
   signalerTravail('secK', true, t('simu.enCours'));
-  const recs = [], horloge = () => performance.now();
+  const recs = [], serie = nouvelleSerie(N), horloge = () => performance.now();
   let g = 0, h = null, agents = null, places = null;
   while (g < total && !SIM.arret) {
     if (!h) {
       places = placesPartie(N, g);
       const graine = graineDePartie(cfg.graine, g);
-      h = creePartie({graine, premier: 0, plafondTours: cfg.plafond, sieges: places.map(t => sieges[t])});
+      h = creePartie({graine, premier: 0, plafondTours: cfg.plafond, series: true, sieges: places.map(t => sieges[t])});
       agents = places.map((_, k) => agentNiveau(cfg.niveau, graine, k));
     }
     const r = avance(h, agents, 25, horloge);
     if (r === 'finie' || r === 'erreur') {
       recs.push(mesuresPartie(h.P, places, g));
+      cumuleSerie(serie, h.P, places);
       h = null; g++; SIM.fait = g;
       majProgressionSim();
     }
     await rendMain();
   }
-  terminerLot(cfg, sieges, recs);
+  terminerLot(cfg, sieges, recs, serie);
 }
 
 /* Ranger le lot qui vient de finir, ou d'être arrêté. */
-function terminerLot(cfg, sieges, recs) {
+function terminerLot(cfg, sieges, recs, serie) {
   signalerTravail('secK', false);
   const arrete = SIM.arret;
   SIM.etat = arrete ? 'arrete' : 'fini';
@@ -130,7 +131,7 @@ function terminerLot(cfg, sieges, recs) {
       nbJoueurs: sieges.length, graine: cfg.graine, plafond: cfg.plafond, niveau: cfg.niveau, arrete,
       couvertures: sieges.map(s => ({taux: s.couverture.taux, injouable: s.couverture.injouable, manquantes: s.manquantes.length})),
       fiabilite: fiabilite(sieges.map(s => s.couverture)),
-      resume: agrege(recs, sieges.length, terrains),
+      resume: {...agrege(recs, sieges.length, terrains), series: resumeSerie(serie)},
       parties: recs.map(r => [r.g, r.pos, r.res, r.gagnant, r.rondes])};
     ajouteLot(lot);
     toast(t('simu.fini', {n: recs.length, pct: pctAna(lot.resume.taux)}));
