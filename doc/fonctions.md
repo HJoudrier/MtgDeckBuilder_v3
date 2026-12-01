@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2310 fonctions**, 423 modules, 3069 Ko de JavaScript.
+**2311 fonctions**, 424 modules, 3071 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -22,7 +22,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 67 |
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
-| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 166 |
+| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 171 |
 | [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 139 |
 | [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 107 |
@@ -37,7 +37,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 67 |
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
-| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 166 |
+| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 171 |
 | [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 139 |
 | [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 107 |
@@ -57,7 +57,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`impressions.js`](#jsimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 7 | 74 |
 | [`cartes.js`](#jscartesjs) | La base de cartes et ses index | 20 | 231 |
 | [`liens.js`](#jsliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
-| [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 222 |
+| [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 223 |
 | [`collectionDates.js`](#jscollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 153 |
 | [`decks.js`](#jsdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 204 |
 | [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 174 |
@@ -278,7 +278,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`scryfall.js`](#jsscryfalljs) | La file d'attente vers Scryfall | 7 | 182 |
 | [`recherches.js`](#jsrecherchesjs) | Les recherches nommées chez Scryfall | 10 | 210 |
 | [`decksStockage.js`](#jsdecksstockagejs) | Les dossiers de deck, rangés et relus | 4 | 127 |
-| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 315 |
+| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 317 |
 | [`fenSauvegarde.js`](#jsfensauvegardejs) | Les sections « Sauvegarde » et « Catalogue » des paramètres | 6 | 200 |
 | [`idb.js`](#jsidbjs) | Le magasin IndexedDB | 6 | 76 |
 | [`nuagePaquet.js`](#jsnuagepaquetjs) | Ce qui voyage d'un appareil à l'autre | 7 | 126 |
@@ -335,9 +335,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`anaMain.js`](#jsanamainjs) | La main d'essai | 5 | 59 |
 | [`anaSection.js`](#jsanasectionjs) | L'onglet Analyse | 6 | 101 |
 | [`deckInconnues.js`](#jsdeckinconnuesjs) | Les cartes du deck que l'atelier ne connaît que de nom | 5 | 87 |
-| [`ficheVisuel.js`](#jsfichevisueljs) | Le visuel de la fiche, et ses éditions | 5 | 116 |
-| [`fiche.js`](#jsfichejs) | La fiche détaillée d'une carte | 2 | 186 |
-| [`ficheParcours.js`](#jsficheparcoursjs) | Ouvrir une fiche, et feuilleter la liste d'où elle vient | 4 | 110 |
+| [`ficheVisuel.js`](#jsfichevisueljs) | Le visuel de la fiche, et la porte de ses éditions | 5 | 65 |
+| [`fenEditions.js`](#jsfeneditionsjs) | La fenêtre des éditions d'une carte | 10 | 140 |
+| [`fiche.js`](#jsfichejs) | La fiche détaillée d'une carte | 2 | 181 |
+| [`ficheParcours.js`](#jsficheparcoursjs) | Ouvrir une fiche, et feuilleter la liste d'où elle vient | 4 | 115 |
 | [`simCartes.js`](#jssimcartesjs) | D'un nom de carte à sa fiche de jeu | 10 | 132 |
 | [`simSources.js`](#jssimsourcesjs) | Ce qui peut s'asseoir à un siège de la simulation | 9 | 48 |
 | [`simPreparation.js`](#jssimpreparationjs) | D'un deck à un siège de table | 12 | 129 |
@@ -357,7 +358,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`brouillon.js`](#jsbrouillonjs) | Le brouillon des fenêtres à « Appliquer » | 13 | 153 |
 | [`couleurs.js`](#jscouleursjs) | Le vocabulaire des couleurs | 1 | 65 |
 | [`apercu.js`](#jsapercujs) | L'aperçu volant sous le curseur | 7 | 101 |
-| [`versions.js`](#jsversionsjs) | Les éditions d'une même carte | 14 | 173 |
+| [`versions.js`](#jsversionsjs) | Les éditions d'une même carte | 5 | 79 |
 | [`tuiles.js`](#jstuilesjs) | Les rendus d'une carte dans une liste | 13 | 259 |
 | [`ancre.js`](#jsancrejs) | L'ancre de défilement | 3 | 57 |
 | [`differe.js`](#jsdifferejs) | Les propositions ne se notent que sous les yeux | 4 | 76 |
@@ -382,7 +383,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenJournal.js`](#jsfenjournaljs) | Revoir une partie d'un lot | 2 | 41 |
 | [`gestesDecks.js`](#jsgestesdecksjs) | Les gestes des decks | 3 | 188 |
 | [`gestesAcquisition.js`](#jsgestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
-| [`gestesVue.js`](#jsgestesvuejs) | Les gestes qui règlent la vue | 1 | 123 |
+| [`gestesVue.js`](#jsgestesvuejs) | Les gestes qui règlent la vue | 1 | 118 |
 | [`gestesReglages.js`](#jsgestesreglagesjs) | Les fenêtres de réglage et leurs boutons | 1 | 140 |
 | [`gestesDeck.js`](#jsgestesdeckjs) | Les gestes du deck, de ses annexes et de la fiche | 1 | 213 |
 | [`gestesDonnees.js`](#jsgestesdonneesjs) | Les gestes qui touchent aux données | 1 | 149 |
@@ -506,7 +507,7 @@ Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, e
 
 ## js/versions/fr/fenetres3.js
 
-Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 166 lignes, 11 Ko.*
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 171 lignes, 11 Ko.*
 
 ## js/versions/fr/magic.js
 
@@ -566,7 +567,7 @@ Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, exp
 
 ## js/versions/en/fenetres3.js
 
-Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 166 lignes, 9.8 Ko.*
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 171 lignes, 10 Ko.*
 
 ## js/versions/en/magic.js
 
@@ -870,7 +871,7 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 ## js/etat.js
 
-État global de l'application & utilitaires. *1 fonctions, 222 lignes, 14 Ko.*
+État global de l'application & utilitaires. *1 fonctions, 223 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3914,7 +3915,7 @@ Les dossiers de deck, rangés et relus. *4 fonctions, 127 lignes, 6.5 Ko.*
 
 ## js/stockage.js
 
-La sauvegarde locale. *9 fonctions, 315 lignes, 14 Ko.*
+La sauvegarde locale. *9 fonctions, 317 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4873,7 +4874,7 @@ Les cartes du deck que l'atelier ne connaît que de nom. *5 fonctions, 87 lignes
 
 ## js/ficheVisuel.js
 
-Le visuel de la fiche, et ses éditions. *5 fonctions, 116 lignes, 5.5 Ko.*
+Le visuel de la fiche, et la porte de ses éditions. *5 fonctions, 65 lignes, 3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4881,11 +4882,32 @@ Le visuel de la fiche, et ses éditions. *5 fonctions, 116 lignes, 5.5 Ko.*
 | `rafraichirFiche()` | La fiche ouverte se reconstruit quand Scryfall a répondu — ou renoncé — sans quoi l'attente affichée resterait à tourner pour rien. |
 | `visuelAttenteHTML()` | Carte vide et son icône de chargement, le temps que le visuel arrive. |
 | `ficheImageKO(img)` | — |
-| `blocVersions(card)` | Défilement des éditions sous le visuel de la fiche. |
+| `blocVersions(card)` | Sous le visuel : combien d'exemplaires on possède, et la porte de la fenêtre des éditions (js/fenEditions.js). |
+
+## js/fenEditions.js
+
+La fenêtre des éditions d'une carte. *10 fonctions, 140 lignes, 6.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `editionsOuvertes(nom)` | — |
+| `editionsDeCarte(card)` | Les éditions à montrer : toutes celles que Scryfall publie, puis celles de la collection qu'il n'a pas rapportées — une impression importée peut manquer à sa liste, et la masquer ferait… |
+| `possedeVersion(card, cle)` | Exemplaires possédés d'une édition. |
+| `visuelEdition(card, v)` | Le visuel d'une édition : porté par elle, ou rapporté pour une impression possédée. |
+| `tuileEdition(card, v, retenue)` | — |
+| `corpsEditions(card)` | — |
+| `ecritEditions(card)` | Écrire la fenêtre, ou la réécrire sur place : le défilement est repris, la grille ne revient pas au début quand une réponse arrive. |
+| `ouvrirEditions(nom)` | — |
+| `majHaloEditions(card)` | Le halo suit le choix sans réécrire la grille. |
+| `basculeGriser()` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `EDITIONS_VUE` | L'éditions dont la fenêtre est ouverte : une réponse tardive de Scryfall ne doit repeindre que la fenêtre qui l'attend, jamais une autre. |
 
 ## js/fiche.js
 
-La fiche détaillée d'une carte. *2 fonctions, 186 lignes, 12 Ko.*
+La fiche détaillée d'une carte. *2 fonctions, 181 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4894,7 +4916,7 @@ La fiche détaillée d'une carte. *2 fonctions, 186 lignes, 12 Ko.*
 
 ## js/ficheParcours.js
 
-Ouvrir une fiche, et feuilleter la liste d'où elle vient. *4 fonctions, 110 lignes, 6.3 Ko.*
+Ouvrir une fiche, et feuilleter la liste d'où elle vient. *4 fonctions, 115 lignes, 6.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5274,28 +5296,15 @@ L'aperçu volant sous le curseur. *7 fonctions, 101 lignes, 3.4 Ko.*
 
 ## js/versions.js
 
-Les éditions d'une même carte. *14 fonctions, 173 lignes, 6.9 Ko.*
+Les éditions d'une même carte. *5 fonctions, 79 lignes, 3.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `aDeuxFaces(card)` | — |
 | `autreFace(card)` | — |
 | `faceVisible(card, grand)` | — |
-| `sourceVersions(card)` | Deux sources : les éditions possédées, relevées à l'import, et toutes celles que Scryfall publie — ces dernières n'étant cherchées que si on les demande, pour ne pas lancer une recherche… |
-| `sourceVoulue(card)` | La source demandée, qui n'est pas encore la source affichée tant que la recherche n'a pas abouti : c'est elle que la bascule doit montrer pressée. |
-| `listeVersions(card)` | — |
-| `possedeVersion(card, cle)` | Exemplaires possédés d'une édition, quelle que soit la source affichée. |
-| `versionRang(card)` | — |
-| `versionCourante(card)` | — |
-| `faireDefilerVersion(nom, pas)` | — |
-| `basculerSourceVersions(nom, src)` | Passe d'une source à l'autre ; la première bascule vers « toutes » déclenche la recherche. |
-| `visuelVersion(card, v, grand)` | Visuel d'une édition : porté par l'édition elle-même quand elle vient de Scryfall, sinon cherché parmi les visuels rapportés pour les impressions possédées, sinon celui de la carte s'il… |
 | `visuelEnRecherche(card, v)` | Le visuel se cherche encore : rien à montrer pour l'instant, mais un aller-retour est en vol. |
-| `choisirVersion(nom, cle)` | Retenir une édition : son illustration devient celle de la carte partout — vignettes de la collection, aperçu au survol, deck. |
-
-| Donnée | Rôle |
-|---|---|
-| `versionVue` | — |
+| `choisirVersion(nom, cle, depuisGrille)` | Retenir une édition : son illustration devient celle de la carte partout — vignettes de la collection, aperçu au survol, deck. |
 
 ## js/tuiles.js
 
@@ -5674,7 +5683,7 @@ Les gestes de l'acquisition en cours. *2 fonctions, 59 lignes, 2 Ko.*
 
 ## js/gestesVue.js
 
-Les gestes qui règlent la vue. *1 fonctions, 123 lignes, 4.2 Ko.*
+Les gestes qui règlent la vue. *1 fonctions, 118 lignes, 4.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|

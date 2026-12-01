@@ -112,6 +112,7 @@ function snapshot() {
     showImplicit: S.showImplicit,
     candidatsMax: S.candidatsMax,
     catalogueNumeriques: S.catalogueNumeriques,
+    versionsGrisees: S.versionsGrisees,
     filtreLegal: S.filtreLegal,
     catalogueActif: S.catalogueActif,
     prixMaj: S.prixMaj,
@@ -269,6 +270,7 @@ function restore(d) {
   if (typeof d.candidatsMax === 'number' && d.candidatsMax > 0) S.candidatsMax = d.candidatsMax;
   if (typeof d.filtreLegal === 'boolean') S.filtreLegal = d.filtreLegal;
   if (typeof d.catalogueNumeriques === 'boolean') S.catalogueNumeriques = d.catalogueNumeriques;
+  if (typeof d.versionsGrisees === 'boolean') S.versionsGrisees = d.versionsGrisees;
   if (typeof d.catalogueActif === 'boolean') S.catalogueActif = d.catalogueActif;
   if (typeof d.prixMaj === 'number') S.prixMaj = d.prixMaj;
   if (typeof d.majIgnoree === 'string') S.majIgnoree = d.majIgnoree;

@@ -53,28 +53,50 @@ dialog.wide{max-width:min(760px,96vw)}
    et du vide sous les boutons quand on la descendait. */
 .fichier-cache{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .fiche{display:flex;gap:14px;flex-wrap:wrap}
-.fiche .visucol{display:flex;flex-direction:column;gap:7px;width:min(300px,50%);flex:0 0 auto}
+/* Un visuel de 230 px : la carte se lit, et la fiche n'oblige pas à faire défiler pour voir ce qu'il y a dessous. */
+.fiche .visucol{display:flex;flex-direction:column;gap:var(--sp-2);width:min(230px,50%);flex:0 0 auto}
 .fiche .visucol .visuwrap{width:100%}
-.fiche .visuwrap{display:flex;gap:7px;align-items:flex-start;width:min(300px,50%);flex:0 0 auto}
-/* Défilement des éditions possédées, sous le visuel de la fiche. */
+.fiche .visuwrap{display:flex;gap:7px;align-items:flex-start;width:min(230px,50%);flex:0 0 auto}
 .vers{display:flex;flex-direction:column;gap:4px}
-.vers-src{display:flex;gap:0;border:1px solid var(--line2);border-radius:var(--r-md);overflow:hidden}
-.vers-s{flex:1;padding:4px 6px;font-size:var(--fs-1);border:0;background:var(--panel2);color:var(--dim);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vers-s+.vers-s{border-left:1px solid var(--line2)}
-.vers-s:hover:not(:disabled){color:var(--txt)}
-.vers-s[aria-pressed=true]{background:var(--brass);color:var(--sur-brass);font-weight:600}
-.vers-s:disabled{opacity:.45;cursor:default}
-.vers-nav{display:flex;align-items:center;gap:6px}
-.vers-b{flex:0 0 auto;width:28px;height:28px;line-height:1;padding:0;font-size:var(--fs-4);
-  border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--panel2);color:var(--txt)}
-.vers-b:hover{border-color:var(--brass);color:var(--txt-vif)}
-.vers-cap{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:6px;
-  font-size:var(--fs-2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.vers-det{min-height:15px}
-.vers-ok{color:var(--brass)}
-.vers-pick{align-self:flex-start}
-.fiche .visu{flex:1;min-width:0;border-radius:var(--r-md);background:var(--vide-img);display:block}
+/* Le bouton des éditions : vert si la carte est en collection, rouge sinon — et le texte le dit
+   aussi. 44 px de haut au moins, pour le doigt. */
+.vers-voir{width:100%;min-height:44px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line2);border-radius:var(--r-md);
+  background:var(--panel2);color:var(--txt);font-size:var(--fs-2);line-height:1.35;text-align:center;cursor:pointer}
+.vers-voir b{font-weight:700}
+.vers-voir.ok{border-color:var(--ok);color:var(--ok-txt);background:var(--ok-bg)}
+.vers-voir.ko{border-color:var(--bad-line);color:var(--bad-txt);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.vers-voir:hover{filter:brightness(1.1)}
+.vers-voir:focus-visible,.ver-tuile:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* La fenêtre des éditions : une grille de vignettes, un petit numéro pour les exemplaires possédés,
+   un halo doré sur l'édition retenue. */
+.eds{display:flex;flex-direction:column;gap:var(--sp-3)}
+.eds-barre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3)}
+.eds-ok{color:var(--ok-txt)}
+.eds-ko{color:var(--bad-txt)}
+.eds-griser{flex:0 0 auto;min-height:36px;padding:var(--sp-1) var(--sp-3);border:1px solid var(--line2);border-radius:var(--r-md);
+  background:var(--panel2);color:var(--dim);font-size:var(--fs-2);cursor:pointer}
+.eds-griser[aria-pressed=true]{background:var(--brass);color:var(--sur-brass);border-color:var(--brass);font-weight:600}
+.eds-griser:disabled{opacity:.45;cursor:default}
+.eds-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--sp-3)}
+.ver-tuile{position:relative;display:flex;flex-direction:column;gap:4px;padding:5px;border:0;border-radius:var(--r-md);
+  background:transparent;color:var(--txt);text-align:center;cursor:pointer}
+.ver-img{display:block;aspect-ratio:5/7;border-radius:var(--r-sm);overflow:hidden;background:var(--vide-img);border:1px solid var(--line2)}
+.ver-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ver-vide{display:flex;height:100%;align-items:center;justify-content:center;font-family:var(--mono);color:var(--dim)}
+.ver-leg{font-size:var(--fs-1);color:var(--dim);line-height:1.3}
+.ver-nb{position:absolute;top:0;right:0;min-width:22px;height:22px;padding:0 5px;border-radius:var(--r-pill);
+  background:var(--brass);color:var(--sur-brass);border:2px solid var(--panel);font-size:var(--fs-1);font-weight:700;line-height:18px;
+  text-align:center;font-variant-numeric:tabular-nums}
+.ver-tuile:hover:not(:disabled) .ver-img{border-color:var(--brass)}
+.ver-tuile.choisie .ver-img{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass),0 0 16px 4px color-mix(in srgb,var(--brass) 65%,transparent)}
+.ver-tuile.choisie .ver-leg{color:var(--brass);font-weight:700}
+.ver-tuile:disabled{cursor:default;opacity:.55}
+.eds-grille.grise .ver-tuile.hors .ver-img{filter:grayscale(1);opacity:.38}
+.eds-grille.grise .ver-tuile.hors .ver-leg{opacity:.6}
+@media (prefers-reduced-motion:no-preference){.ver-img{transition:box-shadow .18s ease,border-color .18s ease,opacity .18s ease,filter .18s ease}}
+/* L'image remplit sa colonne et ne la déborde pas : sans `width`, elle gardait sa taille naturelle, et la colonne de 230 px n'y changeait rien. */
+.fiche .visu{flex:1;min-width:0;width:100%;height:auto;border-radius:var(--r-md);background:var(--vide-img);display:block}
 /* Visuel en cours de recherche : une carte vide, à ses proportions, et son
    icône de chargement au centre. */
 .visu-attente{flex:1;min-width:0;aspect-ratio:5/7;border-radius:var(--r-md);background:var(--vide-img);
@@ -86,7 +108,7 @@ dialog.wide{max-width:min(760px,96vw)}
 .miniface:hover{border-color:var(--brass)}
 .miniface img{width:100%;border-radius:var(--r-xs);display:block;background:var(--vide-img)}
 .miniface span{font-size:var(--fs-1);color:var(--dim);display:block;margin-top:3px;letter-spacing:.04em}
-@media (max-width:640px){ .fiche .visucol,.fiche .visuwrap{width:100%;max-width:300px;margin:0 auto} }
+@media (max-width:640px){ .fiche .visucol,.fiche .visuwrap{width:100%;max-width:260px;margin:0 auto} }
 /* carte rendue en texte, quand le visuel manque */
 .carte-texte{
   flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;

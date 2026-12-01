@@ -190,6 +190,7 @@ const S = {
   exploreMax: 6000,        // plafond du chargement paginé par l'API Scryfall
   candidatsMax: 20000,     // plafond des candidats tirés du catalogue local
   catalogueNumeriques: false,  // cartes d'Alchemy, d'Arena, de MTGO : écartées par défaut
+  versionsGrisees: false,      // fenêtre des éditions : les versions hors collection s'effacent
   exploreTotal: 0,
   exploreCharge: 0,
   exploreReste: false,

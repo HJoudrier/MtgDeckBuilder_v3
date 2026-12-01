@@ -319,7 +319,8 @@ js/                 modules, chargés dans cet ordre :
   legalite.js       ce que le format exige, et l'équilibre des rôles
   deckSection.js    la section Deck
   deckInconnues.js  les cartes connues de nom seulement : complétées d'elles-mêmes (archive, fiches de simulation, puis Scryfall), annoncées sinon
-  ficheVisuel.js    le visuel de la fiche, et ses éditions
+  ficheVisuel.js    le visuel de la fiche, et le bouton qui ouvre ses éditions
+  fenEditions.js    la fenêtre des éditions d'une carte : la grille, le halo de l'édition retenue, « griser »
   fiche.js          la fiche détaillée d'une carte
   ficheParcours.js  ouvrir une fiche, et feuilleter la liste d'où elle vient
   simCartes.js      d'un nom de carte à sa fiche de jeu, cartes des decks externes comprises
@@ -3203,17 +3204,25 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
   et l'état ne garde que ce qui s'écarte : une valeur rendue à celle du format disparaît d'elle-même.
   Une jauge dont l'objectif a été réglé le dit d'un point, sans quoi rien ne la distinguerait d'une
   jauge qui suit le format.
-- La fiche d'une carte feuillette ses éditions, sous deux listes. « Mes éditions » vient de `card.impressions`,
-  relevées à l'import, dont `chercheImpressions()` rapporte les visuels en une requête à l'ouverture de la fiche.
-  « Toutes » vient de `chercheToutesEditions()`, une recherche Scryfall en « unique=prints » limitée au papier et
-  lancée seulement si on la demande — une carte peut compter des dizaines d'impressions, il n'y a pas lieu d'aller
-  les chercher à chaque fiche ouverte.
-- « Afficher cette illustration en priorité » écrit `card.impressionChoisie` et recopie visuel et illustrateur dans
-  la carte : tout ce qui lit `card.img*` suit sans rien changer — vignettes de la collection, aperçu au survol, deck.
-  L'édition de référence, le nom de set, le prix et le lien d'achat ne suivent que si l'édition est possédée : choisir
-  une illustration ne doit ni laisser croire qu'on possède l'impression, ni fausser le budget. Un choix explicite fait
-  ensuite autorité — `besoinScryfall()` cesse de vouloir corriger le visuel, et `applyScryfall()` ne le remplace que
-  sur réponse portant sur cette impression.
+- La fiche d'une carte ne montre qu'**un visuel**, celui que la carte porte (230 px sur grand écran). Dessous, un
+  bouton — vert « 3 dans la collection — voir toutes les versions », rouge « Hors collection — … » — ouvre la
+  **fenêtre des éditions** (`js/fenEditions.js`), une grille de toutes les éditions. Elle remplace le défilement
+  « Mes éditions / Toutes » : un défilement montrait une édition à la fois, la grille les montre toutes, et le
+  nombre d'exemplaires de chacune.
+- La grille réunit `chercheToutesEditions()` (Scryfall, « unique=prints », papier seulement, lancée à l'ouverture
+  de la fenêtre et non à celle de la fiche — une carte peut compter des dizaines d'impressions) et `card.impressions`,
+  relevées à l'import, dont `chercheImpressions()` rapporte les visuels en une requête. Elle s'écrit d'abord avec ce
+  qu'on possède et se complète sur place (défilement conservé) ; une réponse tardive ne repeint que la fenêtre qui
+  l'attend, jamais une autre. Un petit numéro compte les exemplaires, un halo doré marque l'édition retenue, et
+  « Griser les versions hors collection » (`S.versionsGrisees`, rangé) efface les autres — sans effet pour une carte
+  dont les exemplaires ont été importés sans édition : on ne saurait pas lesquelles griser.
+- Toucher une édition la **retient** (`choisirVersion()`, `js/versions.js`) : elle écrit `card.impressionChoisie` et
+  recopie visuel et illustrateur dans la carte : tout ce qui lit `card.img*` suit sans rien changer — vignettes de la
+  collection, aperçu au survol, deck. La fenêtre reste ouverte, seul le halo bouge. L'édition de référence, le nom de
+  set, le prix et le lien d'achat ne suivent que si l'édition est possédée : choisir une illustration ne doit ni laisser
+  croire qu'on possède l'impression, ni fausser le budget. Un choix explicite fait ensuite autorité —
+  `besoinScryfall()` cesse de vouloir corriger le visuel, et `applyScryfall()` ne le remplace que sur réponse portant
+  sur cette impression.
 - Le visuel d'une fiche a trois états : présent, en cours de recherche — une carte vide à ses proportions et son
   icône de chargement — ou introuvable, auquel cas le panneau de texte prend sa place. Le second s'appuie sur des
   drapeaux posés le temps de l'aller-retour (`imgEnCours`, `visuelsEnCours`, `editionsEtat`) : `imgTried`, posé dès la

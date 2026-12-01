@@ -1,11 +1,10 @@
 /* =====================================================================
-   js/ficheVisuel.js — Le visuel de la fiche, et ses éditions
+   js/ficheVisuel.js — Le visuel de la fiche, et la porte de ses éditions
 
    Trois états : le visuel est là, il se cherche encore — une carte vide à ses
    proportions et son icône de chargement —, ou il n'y en a pas, auquel cas le
-   panneau de texte prend sa place. Dessous, le défilement des éditions, à deux
-   sources : celles que la collection possède, et toutes celles que Scryfall
-   publie — ces dernières cherchées seulement si on les demande.
+   panneau de texte prend sa place. Dessous, un bouton qui dit combien on en
+   possède et ouvre la grille des éditions.
    ===================================================================== */
 
 /* Carte rendue en texte, à la place du visuel : coût, type, force et
@@ -50,66 +49,16 @@ function ficheImageKO(img) {
   if (wrap && c) wrap.outerHTML = ficheTexteHTML(c);
 }
 
-/* Défilement des éditions sous le visuel de la fiche. Deux sources : celles
-   que la collection possède, et toutes celles que Scryfall publie — ces
-   dernières cherchées seulement si on les demande. */
+/* Sous le visuel : combien d'exemplaires on possède, et la porte de la fenêtre
+   des éditions (js/fenEditions.js). Vert quand la carte est en collection,
+   rouge quand elle n'y est pas ; le texte le dit aussi, la couleur n'est pas
+   seule à porter le sens. */
 function blocVersions(card) {
   if (!card || card.unknown) return '';
-  const possedees = versionsCarte(card);
-  const toutes = sourceVersions(card) === 'toutes';
-  const voulue = sourceVoulue(card);
-  const vs = listeVersions(card);
-  const enCours = card.editionsEtat === 'chargement';
-  const bascule = `<div class="vers-src">
-    <button type="button" class="vers-s" data-act="versionsPossedees" data-name="${esc(card.name)}"
-      aria-pressed="${voulue !== 'toutes'}" ${possedees.length ? '' : 'disabled'}>${t('visuel.mesEditions')}${possedees.length ? ` (${possedees.length})` : ''}</button>
-    <button type="button" class="vers-s" data-act="versionsToutes" data-name="${esc(card.name)}"
-      aria-pressed="${voulue === 'toutes'}">${enCours ? t('visuel.toutes') + '…' : `${t('visuel.toutes')}${card.editionsEtat === 'ok' ? ` (${(card.editions||[]).length})` : ''}`}</button>
-  </div>`;
-
-  if (!vs.length) {
-    return `<div class="vers">${bascule}
-      <div class="small muted vers-det">${
-        enCours ? t('visuel.recherche')
-        : card.editionsEtat === 'erreur' ? esc(t('visuel.indispo', {raison: card.editionsErreur || t('vers.echec')}))
-        : toutes ? t('visuel.aucunePapier')
-        : t('visuel.aucuneImport')}</div>
-    </div>`;
-  }
-
-  const i = versionRang(card), v = vs[i], cle = cleVersion(v);
-  const u = (v.imgN || v.img) ? v : (card.visuels || {})[cle];
-  const retenue = versionRetenue(card) === cle;
-  const qte = possedeVersion(card, cle);
-  const attente = !u && !card.visuelsTried;
-  const details = [
-    u && u.setName ? esc(u.setName) : '',
-    u && u.artist ? `ill. ${esc(u.artist)}` : '',
-    v.sortie ? esc(String(v.sortie).slice(0, 4)) : '',
-    qte ? t('acq.nEx', {n: qte}) : (toutes ? t('visuel.nonPossedee') : '')
-  ].filter(Boolean).join(' · ');
-
+  const n = quantiteCollection(card.name);
   return `<div class="vers">
-    ${bascule}
-    <div class="vers-nav">
-      <button type="button" class="vers-b" data-act="versionPrec" data-name="${esc(card.name)}"
-        title="${t('visuel.precedente')}" ${vs.length < 2 ? 'disabled' : ''}>‹</button>
-      <div class="vers-cap">
-        <b>${esc(v.set)}${v.num ? ` n°${esc(v.num)}` : ''}</b>
-        <span class="muted">${i + 1} / ${vs.length}</span>
-      </div>
-      <button type="button" class="vers-b" data-act="versionSuiv" data-name="${esc(card.name)}"
-        title="${t('visuel.suivante')}" ${vs.length < 2 ? 'disabled' : ''}>›</button>
-    </div>
-    <div class="small muted vers-det">${
-      enCours ? t('visuel.recherche')
-      : u && u.ko ? t('visuel.editionInconnue')
-      : attente ? t('visuel.enRecherche')
-      : details}</div>
-    ${retenue
-      ? `<div class="small vers-ok">${t('visuel.prioritaire')}</div>`
-      : `<button type="button" class="btn sm vers-pick" data-act="choisirVersion"
-           data-name="${esc(card.name)}" data-cle="${esc(cle)}" ${(!u || u.ko) ? 'disabled' : ''}>
-           ${t('visuel.afficherPrioritaire')}</button>`}
+    <button type="button" class="vers-voir ${n ? 'ok' : 'ko'}" data-act="ouvrirEditions" data-name="${esc(card.name)}">
+      <b>${n ? t('edit.nCollection', {n}) : t('edit.horsCollection')}</b> — ${t('edit.voirToutes')}
+    </button>
   </div>`;
 }

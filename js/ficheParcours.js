@@ -74,7 +74,12 @@ function enteteFiche(nom) {
 
 function openCardModal(name) {
   const card = find(name); if (!card) return;
-  const rouvre = ok => { if (ok && document.getElementById('dlg') && document.getElementById('dlg').open) openCardModal(name); };
+  /* Une réponse tardive repeint la fiche qui l'attend, et seulement elle : la fenêtre des
+     éditions, ou une autre carte, ne doit pas être recouverte. */
+  const rouvre = ok => {
+    const f = document.querySelector('#dlgBody .fiche[data-fiche]');
+    if (ok && f && f.getAttribute('data-fiche') === card.name) openCardModal(name);
+  };
   chercheVerso(card).then(rouvre);
   chercheTexte(card).then(rouvre);
   chercheImpressions(card).then(rouvre);
