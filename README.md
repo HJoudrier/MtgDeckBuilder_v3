@@ -3204,7 +3204,9 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
   et l'état ne garde que ce qui s'écarte : une valeur rendue à celle du format disparaît d'elle-même.
   Une jauge dont l'objectif a été réglé le dit d'un point, sans quoi rien ne la distinguerait d'une
   jauge qui suit le format.
-- La fiche d'une carte ne montre qu'**un visuel**, celui que la carte porte (230 px sur grand écran). Dessous, un
+- La fiche d'une carte ne montre qu'**un visuel**, celui que la carte porte. Sa largeur suit celle des cartes de la grille
+  qu'on a sous les yeux (`largeurCarteGrille()`, mesurée, bornée à 320 px) : un cinquième au-dessus, entre 260 et 360 px, et
+  jamais moins que la grille — la carte domine sans écraser le texte. Dessous, un
   bouton — vert « 3 dans la collection — voir toutes les versions », rouge « Hors collection — … » — ouvre la
   **fenêtre des éditions** (`js/fenEditions.js`), une grille de toutes les éditions. Elle remplace le défilement
   « Mes éditions / Toutes » : un défilement montrait une édition à la fois, la grille les montre toutes, et le
@@ -3213,7 +3215,9 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
   de la fenêtre et non à celle de la fiche — une carte peut compter des dizaines d'impressions) et `card.impressions`,
   relevées à l'import, dont `chercheImpressions()` rapporte les visuels en une requête. Elle s'écrit d'abord avec ce
   qu'on possède et se complète sur place (défilement conservé) ; une réponse tardive ne repeint que la fenêtre qui
-  l'attend, jamais une autre. Un petit numéro compte les exemplaires, un halo doré marque l'édition retenue, et
+  l'attend, jamais une autre. Les cartes y ont la **taille exacte** de celles de la grille (la fenêtre s'élargit pour en
+  tenir plusieurs de front) ; sous chacune, « 2x ECL n°241 » dit combien on en possède — pas de pastille, elle cachait un
+  coin de la carte —, un halo doré marque l'édition retenue, et
   « Griser les versions hors collection » (`S.versionsGrisees`, rangé) efface les autres — sans effet pour une carte
   dont les exemplaires ont été importés sans édition : on ne saurait pas lesquelles griser.
 - Toucher une édition la **retient** (`choisirVersion()`, `js/versions.js`) : elle écrit `card.impressionChoisie` et
@@ -3223,6 +3227,11 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
   croire qu'on possède l'impression, ni fausser le budget. Un choix explicite fait ensuite autorité —
   `besoinScryfall()` cesse de vouloir corriger le visuel, et `applyScryfall()` ne le remplace que sur réponse portant
   sur cette impression.
+- **Les exemplaires d'une édition** (`card.impressions[].qty`) ne dépassent jamais ceux de la collection
+  (`accordeImpressions()`, `js/impressions.js`) : appelée par chaque retrait (`js/collectionDates.js`) et à la
+  restauration, qui répare une sauvegarde d'hier. Une liste de **deck** importée note l'édition à zéro exemplaire :
+  elle dit ce qu'on joue, non ce qu'on possède. Quand le total dépasse la collection, la plus fournie perd une unité à
+  la fois — on ne sait pas laquelle des éditions a été retirée.
 - Le visuel d'une fiche a trois états : présent, en cours de recherche — une carte vide à ses proportions et son
   icône de chargement — ou introuvable, auquel cas le panneau de texte prend sa place. Le second s'appuie sur des
   drapeaux posés le temps de l'aller-retour (`imgEnCours`, `visuelsEnCours`, `editionsEtat`) : `imgTried`, posé dès la

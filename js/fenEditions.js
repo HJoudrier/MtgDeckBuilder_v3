@@ -3,8 +3,9 @@
 
    La fiche ne montre qu'un visuel, celui que la carte porte. Sous lui, un
    bouton dit combien d'exemplaires on possède, et mène ici : une grille de
-   toutes les éditions que Scryfall publie, celles de la collection en tête
-   d'attention — un petit numéro y compte les exemplaires de chacune.
+   toutes les éditions que Scryfall publie ; sous chacune, « 2x ECL n°241 »
+   dit combien on en possède. Les cartes y ont la taille de celles de la grille
+   d'où l'on vient (`largeurCarteGrille()`, js/ficheVisuel.js).
    Toucher une édition la retient : son illustration devient celle de la carte
    (`choisirVersion()`, js/versions.js), et son halo doré passe de l'une à
    l'autre sans que la grille soit réécrite, pour que le lecteur ne perde pas
@@ -50,21 +51,23 @@ function visuelEdition(card, v) {
   return u && !u.ko && (u.img || u.imgN) ? u : null;
 }
 
-function tuileEdition(card, v, retenue) {
+/* Sous la carte, ce qu'on en possède : « 2x ECL n°241 ». Pas de pastille posée sur l'image : elle en cachait un coin. */
+function tuileEdition(card, v, retenue, grand) {
   const cle = cleVersion(v), qte = possedeVersion(card, cle), u = visuelEdition(card, v);
   const nom = `${v.set}${v.num ? ' n°' + v.num : ''}`;
   const aide = [nom, u && u.setName, qte ? t('acq.nEx', {n: qte}) : t('edit.nonPossedee')].filter(Boolean).join(' — ');
+  const src = u ? (grand ? (u.imgN || u.img) : (u.img || u.imgN)) : '';
   return `<button type="button" class="ver-tuile ${qte ? 'possedee' : 'hors'}${cle === retenue ? ' choisie' : ''}"
       data-act="choisirVersion" data-grille="1" data-name="${esc(card.name)}" data-cle="${esc(cle)}"
       aria-pressed="${cle === retenue}" title="${esc(aide)}" ${u ? '' : 'disabled'}>
-    <span class="ver-img">${u ? `<img src="${esc(u.img || u.imgN)}" alt="" loading="lazy" decoding="async">`
+    <span class="ver-img">${u ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`
                               : `<span class="ver-vide">${esc(v.set)}</span>`}</span>
-    ${qte ? `<span class="ver-nb" aria-label="${esc(t('acq.nEx', {n: qte}))}">${qte}</span>` : ''}
-    <span class="ver-leg">${esc(nom)}</span>
+    <span class="ver-leg">${qte ? `<b>${t('edit.nExemplaires', {n: qte})}</b> ` : ''}${esc(nom)}</span>
   </button>`;
 }
 
 function corpsEditions(card) {
+  const larg = largeurCarteGrille();
   const vs = editionsDeCarte(card);
   const retenue = versionRetenue(card);
   const total = quantiteCollection(card.name);
@@ -77,7 +80,7 @@ function corpsEditions(card) {
       ? `<div class="small eds-ko">${esc(t('visuel.indispo', {raison: card.editionsErreur || t('vers.echec')}))}
           <button type="button" class="btn sm" data-act="editionsRetente" data-name="${esc(card.name)}">${t('edit.reessayer')}</button></div>`
     : card.editionsEtat === 'ok' && !vs.length ? `<div class="small muted">${t('visuel.aucunePapier')}</div>` : '';
-  return `<div class="eds" data-eds="${esc(card.name)}">
+  return `<div class="eds" data-eds="${esc(card.name)}" style="--ver-w:${larg}px">
     <div class="eds-barre">
       <div class="small ${total ? 'eds-ok' : 'eds-ko'}"><b>${total ? t('edit.nCollection', {n: total}) : t('edit.horsCollection')}</b>
         · ${t('edit.nEditions', {n: vs.length})}${attribue ? ` · ${t('edit.nPossedees', {n: possedees})}` : ''}</div>
@@ -87,7 +90,7 @@ function corpsEditions(card) {
     ${total && !attribue ? `<div class="small muted">${t('edit.sansEdition')}</div>` : ''}
     ${etat}
     <div class="eds-grille${grise ? ' grise' : ''}" role="group" aria-label="${esc(t('edit.aria'))}">
-      ${vs.map(v => tuileEdition(card, v, retenue)).join('')}
+      ${vs.map(v => tuileEdition(card, v, retenue, larg > 150)).join('')}
     </div>
   </div>`;
 }

@@ -78,6 +78,7 @@ Object.assign(VERSION_EN, {
   'visuel.indispo': "Editions unavailable: {raison}.",
   'visuel.aucunePapier': "Scryfall publishes no paper edition for this card.",
   'edit.nCollection': "{n} in your collection",
+  'edit.nExemplaires': "{n}x",
   'edit.horsCollection': "Not in your collection",
   'edit.voirToutes': "see all versions",
   'edit.titre': "Versions of “{nom}”",

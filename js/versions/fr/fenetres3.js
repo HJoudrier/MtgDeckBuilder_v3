@@ -78,6 +78,7 @@ Object.assign(VERSION_FR, {
   'visuel.indispo': "Éditions indisponibles : {raison}.",
   'visuel.aucunePapier': "Scryfall ne publie aucune édition papier pour cette carte.",
   'edit.nCollection': "{n} dans la collection",
+  'edit.nExemplaires': "{n}x",
   'edit.horsCollection': "Hors collection",
   'edit.voirToutes': "voir toutes les versions",
   'edit.titre': "Versions de « {nom} »",

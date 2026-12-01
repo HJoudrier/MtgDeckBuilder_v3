@@ -101,7 +101,7 @@ function ficheHTML(card) {
 
   /* Le visuel est celui que la carte porte : l'édition retenue, qu'on choisit
      dans la fenêtre des éditions (js/fenEditions.js). */
-  const vSrc = faceVisible(card, false);
+  const vSrc = faceVisible(card, true);
   /* Trois états : le visuel est là, il se cherche encore, ou il n'y en a pas. */
   const faceSurcouche = aDeuxFaces(card) ? (RETOURNEES.has(card.name) ? 1 : 0) : null;
   const miniFace = aDeuxFaces(card) && autreFace(card) ? `<button type="button" class="miniface" data-act="flip" data-name="${esc(card.name)}"
@@ -117,7 +117,7 @@ function ficheHTML(card) {
     : visuelEnRecherche(card, null) ? visuelAttenteHTML()
     : ficheTexteHTML(card);
 
-  return `<div class="fiche" data-fiche="${esc(card.name)}">
+  return `<div class="fiche" data-fiche="${esc(card.name)}" style="--visu-w:${largeurFiche()}px">
       <div class="visucol">
       ${blocVisuel}
       ${blocVersions(card)}
@@ -127,7 +127,7 @@ function ficheHTML(card) {
         ${(() => {
           const ed = libelleImpression(card);
           if (!ed) return '';
-          const autres = (card.impressions || []).filter(i => i.set !== card.set || i.num !== card.num);
+          const autres = (card.impressions || []).filter(i => (i.qty || 0) > 0 && (i.set !== card.set || i.num !== card.num));
           const suivie = card.imgImpression === cleImpression(card.set, card.num);
           return `<div class="small muted" title="${esc(suivie ? t('fiche.editionSuivie') : t('fiche.editionKO'))}">${esc(t('fiche.edition', {ed}))}${
             card.setName ? ` — ${esc(card.setName)}` : ''}${

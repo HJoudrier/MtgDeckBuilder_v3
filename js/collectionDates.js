@@ -63,18 +63,21 @@ function retireDeCollection(nom, q = 1) {
   if (!n) return;
   if (n <= q) S.collection.delete(nom); else S.collection.set(nom, n - q);
   ajusteDates(nom);
+  accordeImpressions(find(nom));
 }
 
 /* Supprimer la carte de la collection, tous exemplaires et toutes dates. */
 function supprimeDeCollection(nom) {
   S.collection.delete(nom);
   S.collectionDates.delete(nom);
+  accordeImpressions(find(nom));
 }
 
 /* Vider la collection, ses dates avec. */
 function videCollection() {
   S.collection.clear();
   S.collectionDates.clear();
+  accordeToutesImpressions();
 }
 
 /* Une carte change de nom (fusion avec sa version canonique) : ses dates suivent. */

@@ -62,3 +62,21 @@ function blocVersions(card) {
     </button>
   </div>`;
 }
+
+/* La largeur d'une carte dans les grilles de l'atelier, mesurée sur celle qu'on a sous les yeux : la fiche et la
+   fenêtre des éditions s'y règlent, pour que la carte ne paraisse jamais plus petite dans la fenêtre que dans
+   la liste d'où l'on vient. Une page sans grille — la liste du deck — garde la dernière mesure, ou un défaut. */
+let LARGEUR_GRILLE = 0;
+function largeurCarteGrille() {
+  const el = [...document.querySelectorAll('.grid .cimg, .sugrid .cimg')].find(e => e.offsetWidth > 0);
+  /* Bornée : à une ou deux colonnes, la carte de la grille fait quatre cents pixels, et la fenêtre n'en a que faire. */
+  if (el) LARGEUR_GRILLE = Math.min(320, Math.round(el.getBoundingClientRect().width));
+  return LARGEUR_GRILLE || 180;
+}
+
+/* La carte de la fiche : un peu plus grande qu'une carte de la grille pour qu'elle domine, sans excès — jamais
+   moins de 260 px, jamais plus de 360, et jamais moins que la grille elle-même. */
+function largeurFiche() {
+  const g = largeurCarteGrille();
+  return Math.max(g, Math.min(360, Math.max(260, Math.round(g * 1.2))));
+}

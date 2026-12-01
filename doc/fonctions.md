@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2311 fonctions**, 424 modules, 3071 Ko de JavaScript.
+**2315 fonctions**, 424 modules, 3074 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -22,7 +22,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/commun.js`](#jsversions/fr/communjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 67 |
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
-| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 171 |
+| [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 172 |
 | [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 139 |
 | [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 107 |
@@ -37,7 +37,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/commun.js`](#jsversions/en/communjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 67 |
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
-| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 171 |
+| [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 172 |
 | [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 139 |
 | [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 107 |
@@ -54,11 +54,11 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`archetypesLibelles.js`](#jsarchetypeslibellesjs) | Le nom français des thèmes EDHREC | 0 | 18 |
 | [`categories.js`](#jscategoriesjs) | Les rôles d'une carte | 2 | 131 |
 | [`mana.js`](#jsmanajs) | Ce qu'une carte demande en mana, et ce qu'elle en produit | 11 | 209 |
-| [`impressions.js`](#jsimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 7 | 74 |
+| [`impressions.js`](#jsimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 9 | 96 |
 | [`cartes.js`](#jscartesjs) | La base de cartes et ses index | 20 | 231 |
 | [`liens.js`](#jsliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
 | [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 223 |
-| [`collectionDates.js`](#jscollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 153 |
+| [`collectionDates.js`](#jscollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 156 |
 | [`decks.js`](#jsdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 204 |
 | [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 174 |
 | [`rarete.js`](#jsraretejs) | La rareté d'une carte, et son filtre | 5 | 46 |
@@ -278,7 +278,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`scryfall.js`](#jsscryfalljs) | La file d'attente vers Scryfall | 7 | 182 |
 | [`recherches.js`](#jsrecherchesjs) | Les recherches nommées chez Scryfall | 10 | 210 |
 | [`decksStockage.js`](#jsdecksstockagejs) | Les dossiers de deck, rangés et relus | 4 | 127 |
-| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 317 |
+| [`stockage.js`](#jsstockagejs) | La sauvegarde locale | 9 | 319 |
 | [`fenSauvegarde.js`](#jsfensauvegardejs) | Les sections « Sauvegarde » et « Catalogue » des paramètres | 6 | 200 |
 | [`idb.js`](#jsidbjs) | Le magasin IndexedDB | 6 | 76 |
 | [`nuagePaquet.js`](#jsnuagepaquetjs) | Ce qui voyage d'un appareil à l'autre | 7 | 126 |
@@ -314,7 +314,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`wishlistSection.js`](#jswishlistsectionjs) | La section « Liste d'achats » | 5 | 119 |
 | [`acquisitionSection.js`](#jsacquisitionsectionjs) | La section « Acquisition en cours » | 2 | 48 |
 | [`collection.js`](#jscollectionjs) | La section Collection | 12 | 193 |
-| [`fenImport.js`](#jsfenimportjs) | Importer une liste de cartes | 4 | 228 |
+| [`fenImport.js`](#jsfenimportjs) | Importer une liste de cartes | 4 | 229 |
 | [`fenAjout.js`](#jsfenajoutjs) | Ajouter une carte à la main | 5 | 126 |
 | [`rechercheSection.js`](#jsrecherchesectionjs) | Le champ de recherche d'une section | 11 | 176 |
 | [`annexes.js`](#jsannexesjs) | La réserve et l'étude | 9 | 115 |
@@ -335,8 +335,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`anaMain.js`](#jsanamainjs) | La main d'essai | 5 | 59 |
 | [`anaSection.js`](#jsanasectionjs) | L'onglet Analyse | 6 | 101 |
 | [`deckInconnues.js`](#jsdeckinconnuesjs) | Les cartes du deck que l'atelier ne connaît que de nom | 5 | 87 |
-| [`ficheVisuel.js`](#jsfichevisueljs) | Le visuel de la fiche, et la porte de ses éditions | 5 | 65 |
-| [`fenEditions.js`](#jsfeneditionsjs) | La fenêtre des éditions d'une carte | 10 | 140 |
+| [`ficheVisuel.js`](#jsfichevisueljs) | Le visuel de la fiche, et la porte de ses éditions | 7 | 83 |
+| [`fenEditions.js`](#jsfeneditionsjs) | La fenêtre des éditions d'une carte | 10 | 143 |
 | [`fiche.js`](#jsfichejs) | La fiche détaillée d'une carte | 2 | 181 |
 | [`ficheParcours.js`](#jsficheparcoursjs) | Ouvrir une fiche, et feuilleter la liste d'où elle vient | 4 | 115 |
 | [`simCartes.js`](#jssimcartesjs) | D'un nom de carte à sa fiche de jeu | 10 | 132 |
@@ -507,7 +507,7 @@ Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, e
 
 ## js/versions/fr/fenetres3.js
 
-Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 171 lignes, 11 Ko.*
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 172 lignes, 11 Ko.*
 
 ## js/versions/fr/magic.js
 
@@ -567,7 +567,7 @@ Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, exp
 
 ## js/versions/en/fenetres3.js
 
-Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 171 lignes, 10 Ko.*
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 172 lignes, 10 Ko.*
 
 ## js/versions/en/magic.js
 
@@ -808,7 +808,7 @@ Ce qu'une carte demande en mana, et ce qu'elle en produit. *11 fonctions, 209 li
 
 ## js/impressions.js
 
-Les éditions d'une carte, et celle qu'on possède. *7 fonctions, 74 lignes, 2.9 Ko.*
+Les éditions d'une carte, et celle qu'on possède. *9 fonctions, 96 lignes, 4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -819,6 +819,8 @@ Les éditions d'une carte, et celle qu'on possède. *7 fonctions, 74 lignes, 2.9
 | `versionsCarte(card)` | Éditions de la carte présentes dans la collection : ce sont celles que la fiche fait défiler. |
 | `cleVersion(v)` | — |
 | `versionRetenue(card)` | L'édition retenue pour l'affichage : celle que l'utilisateur a choisie, sinon celle relevée à l'import. |
+| `accordeImpressions(card)` | Les exemplaires rattachés à une édition ne peuvent pas dépasser ceux qu'on possède : « 7 exemplaires de cette édition » pour une carte qu'on n'a qu'une fois est un compte qui a survécu à… |
+| `accordeToutesImpressions()` | — |
 
 ## js/cartes.js
 
@@ -896,7 +898,7 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 ## js/collectionDates.js
 
-Les dates d'ajout des cartes de la collection. *15 fonctions, 153 lignes, 6.1 Ko.*
+Les dates d'ajout des cartes de la collection. *15 fonctions, 156 lignes, 6.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3915,7 +3917,7 @@ Les dossiers de deck, rangés et relus. *4 fonctions, 127 lignes, 6.5 Ko.*
 
 ## js/stockage.js
 
-La sauvegarde locale. *9 fonctions, 317 lignes, 14 Ko.*
+La sauvegarde locale. *9 fonctions, 319 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4529,7 +4531,7 @@ La section Collection. *12 fonctions, 193 lignes, 9.5 Ko.*
 
 ## js/fenImport.js
 
-Importer une liste de cartes. *4 fonctions, 228 lignes, 11 Ko.*
+Importer une liste de cartes. *4 fonctions, 229 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4874,7 +4876,7 @@ Les cartes du deck que l'atelier ne connaît que de nom. *5 fonctions, 87 lignes
 
 ## js/ficheVisuel.js
 
-Le visuel de la fiche, et la porte de ses éditions. *5 fonctions, 65 lignes, 3 Ko.*
+Le visuel de la fiche, et la porte de ses éditions. *7 fonctions, 83 lignes, 4.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4883,10 +4885,16 @@ Le visuel de la fiche, et la porte de ses éditions. *5 fonctions, 65 lignes, 3 
 | `visuelAttenteHTML()` | Carte vide et son icône de chargement, le temps que le visuel arrive. |
 | `ficheImageKO(img)` | — |
 | `blocVersions(card)` | Sous le visuel : combien d'exemplaires on possède, et la porte de la fenêtre des éditions (js/fenEditions.js). |
+| `largeurCarteGrille()` | — |
+| `largeurFiche()` | La carte de la fiche : un peu plus grande qu'une carte de la grille pour qu'elle domine, sans excès — jamais moins de 260 px, jamais plus de 360, et jamais moins que la grille elle-même. |
+
+| Donnée | Rôle |
+|---|---|
+| `LARGEUR_GRILLE` | La largeur d'une carte dans les grilles de l'atelier, mesurée sur celle qu'on a sous les yeux : la fiche et la fenêtre des éditions s'y règlent, pour que la carte ne paraisse jamais plus… |
 
 ## js/fenEditions.js
 
-La fenêtre des éditions d'une carte. *10 fonctions, 140 lignes, 6.9 Ko.*
+La fenêtre des éditions d'une carte. *10 fonctions, 143 lignes, 7.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4894,7 +4902,7 @@ La fenêtre des éditions d'une carte. *10 fonctions, 140 lignes, 6.9 Ko.*
 | `editionsDeCarte(card)` | Les éditions à montrer : toutes celles que Scryfall publie, puis celles de la collection qu'il n'a pas rapportées — une impression importée peut manquer à sa liste, et la masquer ferait… |
 | `possedeVersion(card, cle)` | Exemplaires possédés d'une édition. |
 | `visuelEdition(card, v)` | Le visuel d'une édition : porté par elle, ou rapporté pour une impression possédée. |
-| `tuileEdition(card, v, retenue)` | — |
+| `tuileEdition(card, v, retenue, grand)` | Sous la carte, ce qu'on en possède : « 2x ECL n°241 ». |
 | `corpsEditions(card)` | — |
 | `ecritEditions(card)` | Écrire la fenêtre, ou la réécrire sur place : le défilement est repris, la grille ne revient pas au début quand une réponse arrive. |
 | `ouvrirEditions(nom)` | — |
@@ -4907,7 +4915,7 @@ La fenêtre des éditions d'une carte. *10 fonctions, 140 lignes, 6.9 Ko.*
 
 ## js/fiche.js
 
-La fiche détaillée d'une carte. *2 fonctions, 181 lignes, 11 Ko.*
+La fiche détaillée d'une carte. *2 fonctions, 181 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|

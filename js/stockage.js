@@ -216,6 +216,8 @@ function restore(d) {
   /* Une sauvegarde d'hier n'en porte pas : la collection garde ses exemplaires, sans date. */
   if (Array.isArray(d.collectionDates)) restaureDates(d.collectionDates);
   else restaureDates([...S.collectionDates]);
+  /* Une sauvegarde d'hier peut porter plus d'exemplaires par édition que la collection n'en compte. */
+  accordeToutesImpressions();
   /* Une sauvegarde d'hier n'en porte pas, et un paquet de synchronisation non
      plus : l'absence du champ laisse les commandes de cet appareil intactes. */
   if (Array.isArray(d.enCours)) S.enCours = new Map(d.enCours.filter(([n, q]) => find(n) && q > 0));

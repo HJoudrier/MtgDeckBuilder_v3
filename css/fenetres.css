@@ -53,10 +53,10 @@ dialog.wide{max-width:min(760px,96vw)}
    et du vide sous les boutons quand on la descendait. */
 .fichier-cache{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .fiche{display:flex;gap:14px;flex-wrap:wrap}
-/* Un visuel de 230 px : la carte se lit, et la fiche n'oblige pas à faire défiler pour voir ce qu'il y a dessous. */
-.fiche .visucol{display:flex;flex-direction:column;gap:var(--sp-2);width:min(230px,50%);flex:0 0 auto}
+/* La carte domine la fiche : sa largeur (`--visu-w`) suit celle des cartes de la grille, un peu au-dessus (`largeurFiche()`, js/ficheVisuel.js). */
+.fiche .visucol{display:flex;flex-direction:column;gap:var(--sp-2);width:min(var(--visu-w,260px),50%);flex:0 0 auto}
 .fiche .visucol .visuwrap{width:100%}
-.fiche .visuwrap{display:flex;gap:7px;align-items:flex-start;width:min(230px,50%);flex:0 0 auto}
+.fiche .visuwrap{display:flex;gap:7px;align-items:flex-start;width:min(var(--visu-w,260px),50%);flex:0 0 auto}
 .vers{display:flex;flex-direction:column;gap:4px}
 /* Le bouton des éditions : vert si la carte est en collection, rouge sinon — et le texte le dit
    aussi. 44 px de haut au moins, pour le doigt. */
@@ -78,19 +78,19 @@ dialog.wide{max-width:min(760px,96vw)}
   background:var(--panel2);color:var(--dim);font-size:var(--fs-2);cursor:pointer}
 .eds-griser[aria-pressed=true]{background:var(--brass);color:var(--sur-brass);border-color:var(--brass);font-weight:600}
 .eds-griser:disabled{opacity:.45;cursor:default}
-.eds-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--sp-3)}
-.ver-tuile{position:relative;display:flex;flex-direction:column;gap:4px;padding:5px;border:0;border-radius:var(--r-md);
+/* Colonnes de la largeur exacte d'une carte de la grille (`--ver-w`) : la fenêtre s'élargit pour en tenir plusieurs de front. */
+.eds-grille{display:grid;grid-template-columns:repeat(auto-fill,var(--ver-w,150px));justify-content:center;gap:var(--sp-5) var(--sp-4);padding:var(--sp-2) 0}
+.ver-tuile{display:flex;flex-direction:column;gap:6px;width:var(--ver-w,150px);padding:0;border:0;border-radius:var(--r-md);
   background:transparent;color:var(--txt);text-align:center;cursor:pointer}
-.ver-img{display:block;aspect-ratio:5/7;border-radius:var(--r-sm);overflow:hidden;background:var(--vide-img);border:1px solid var(--line2)}
+.ver-img{display:block;aspect-ratio:488/680;border-radius:var(--r-sm);overflow:hidden;background:var(--vide-img);border:1px solid var(--line2)}
 .ver-img img{width:100%;height:100%;object-fit:cover;display:block}
 .ver-vide{display:flex;height:100%;align-items:center;justify-content:center;font-family:var(--mono);color:var(--dim)}
-.ver-leg{font-size:var(--fs-1);color:var(--dim);line-height:1.3}
-.ver-nb{position:absolute;top:0;right:0;min-width:22px;height:22px;padding:0 5px;border-radius:var(--r-pill);
-  background:var(--brass);color:var(--sur-brass);border:2px solid var(--panel);font-size:var(--fs-1);font-weight:700;line-height:18px;
-  text-align:center;font-variant-numeric:tabular-nums}
+.ver-leg{font-size:var(--fs-2);color:var(--dim);line-height:1.3}
+.possedee .ver-leg{color:var(--txt)}
+.ver-leg b{color:var(--brass)}
 .ver-tuile:hover:not(:disabled) .ver-img{border-color:var(--brass)}
 .ver-tuile.choisie .ver-img{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass),0 0 16px 4px color-mix(in srgb,var(--brass) 65%,transparent)}
-.ver-tuile.choisie .ver-leg{color:var(--brass);font-weight:700}
+.ver-tuile.choisie .ver-leg{font-weight:600}
 .ver-tuile:disabled{cursor:default;opacity:.55}
 .eds-grille.grise .ver-tuile.hors .ver-img{filter:grayscale(1);opacity:.38}
 .eds-grille.grise .ver-tuile.hors .ver-leg{opacity:.6}
@@ -109,6 +109,9 @@ dialog.wide{max-width:min(760px,96vw)}
 .miniface img{width:100%;border-radius:var(--r-xs);display:block;background:var(--vide-img)}
 .miniface span{font-size:var(--fs-1);color:var(--dim);display:block;margin-top:3px;letter-spacing:.04em}
 @media (max-width:640px){ .fiche .visucol,.fiche .visuwrap{width:100%;max-width:260px;margin:0 auto} }
+/* Les fenêtres à grande carte : la fiche, plus large pour que sa colonne de texte ne soit pas écrasée, et les éditions. */
+dialog:has(.fiche){max-width:min(880px,96vw)}
+dialog:has(.eds){max-width:min(1080px,96vw);width:min(1080px,96vw)}
 /* carte rendue en texte, quand le visuel manque */
 .carte-texte{
   flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;
