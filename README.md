@@ -299,6 +299,12 @@ js/                 modules, chargés dans cet ordre :
   acquisitionSection.js la section « Acquisition en cours » : commandé, pas encore reçu
   graphe.js         graphe des capacités
   stats.js          statistiques
+  statsProfil.js    le profil de la collection : archétypes EDHREC, rôles, tribus, mots-clés (calcul pur)
+  statsThemes.js    charger un lot de thèmes EDHREC pour ce profil, avec compteur
+  statsSection.js   la page « Statistiques » : le profil mis en page, rattrapé à l'arrivée
+  genVivier.js      générateur de deck : les cartes jouables, le commandant et les couleurs possibles
+  genDeck.js        générateur de deck : les sorts, notés par lots avec `noteCarte()`
+  genTerrains.js    générateur de deck : terrains non basiques puis terrains de base
   notation.js       la note d'une carte candidate
   vivier.js         le vivier des candidates, et son empreinte
   sugOrdre.js       l'ordre gelé des propositions
@@ -372,6 +378,7 @@ js/                 modules, chargés dans cet ordre :
   fenVersions.js    la fenêtre des versions synchronisées : la liste, l'aperçu, la restauration
   fenBudget.js      budget du deck et préférences d'achat
   fenDeck.js        la configuration d'un deck : nom, règles, budget, restrictions
+  fenGenere.js      la fenêtre « Générer un deck » : format, archétype, commandant
   fenFiltres.js     filtres de la collection
   fenAffichage.js   vue, colonnes, groupement et tri d'une liste de cartes
   fenCibles.js      les objectifs par rôle du deck
@@ -383,6 +390,7 @@ js/                 modules, chargés dans cet ordre :
 
   — les gestes —
   gestesDecks.js    créer, ouvrir, configurer, dupliquer, supprimer un deck
+  gestesStats.js    charger les thèmes, déplier un bloc, ouvrir et lancer le générateur
   gestesAcquisition.js commander, recevoir, annuler une acquisition
   gestesVue.js      fermer, cocher une couleur, changer d'onglet
   gestesReglages.js « Appliquer » des fenêtres de réglage, jauges, pagination
@@ -440,8 +448,8 @@ js/                 modules, chargés dans cet ordre :
   app.js            l'aiguillage et le démarrage
 ```
 
-Les douze sections de la page se répartissent en onze onglets, et les onze onglets en cinq **espaces**
-(`ESPACES`, `js/espaces.js`) : **Collection** (Cartes, Achats), **Decks** (Mes decks, Externes), **Construire** (Liste,
+Les treize sections de la page se répartissent en douze onglets, et les douze onglets en cinq **espaces**
+(`ESPACES`, `js/espaces.js`) : **Collection** (Cartes, Statistiques, Achats), **Decks** (Mes decks, Externes), **Construire** (Liste,
 Analyse), **Suggestions** (Graphe, EDHREC, Catalogue) et **Jouer**. Neuf onglets à plat ne tenaient
 pas dans une barre : sur un téléphone, quatre restaient cachés derrière un défilement que rien ne
 signalait. La barre des espaces est fixe en bas jusqu'à 640 px, devient un rail à gauche au-delà, et
@@ -496,6 +504,30 @@ format ne porte plus que le format : la taille du deck et sa conformité sont da
 les détaille. Les identifiants internes des sections
 (`secB`…`secH`, `renderB`…`renderH`) ont gardé leur lettre d'origine, que les rendus connaissent ;
 plus aucune lettre n'est affichée, les onglets ayant pris ce rôle.
+
+**Statistiques de la collection et générateur de deck.** Le sous-onglet « Statistiques » (`statistiques`,
+sections `secA` puis `secC`, page `pageStatistiques`) montre ce que la collection contient : ses
+archétypes, ses rôles, ses tribus, ses mots-clés, puis les totaux et la courbe de l'ancienne section.
+Quatre décisions à ne pas défaire. **Un archétype, ici, est un thème EDHREC et rien d'autre** : aucun
+détecteur local ne le devine, et hors ligne le bloc dit ce qui manque et propose de charger les thèmes
+plutôt que d'inventer un classement. Le profil (`profilCollection()`, `js/statsProfil.js`) ne **sauvegarde
+rien** — il se recalcule depuis `S.collection`, gardé tant que ni la collection ni les thèmes chargés ne
+bougent —, donc aucun champ de `S`, aucune migration. La page ne se calcule que sous les yeux, comme
+l'analyse (`rattraperStats()`, appelé par `activerOnglet()`). Et EDHREC publie plusieurs centaines de
+thèmes : un lot (`chargerThemesStats()`) prend les soixante plus populaires, le bouton en offre la suite,
+et cinq échecs d'affilée l'interrompent ; pendant le lot, `ARCH_BASE.lot` coupe la sauvegarde
+IndexedDB et le repeint que `chargerThemeEdhrec()` ferait à chaque thème.
+
+Le **générateur** (`genererDeck()`, `js/genDeck.js`) n'a pas de moteur de notation à lui : le deck neuf
+devient le deck ouvert, et `noteCarte()` juge les cartes de la collection contre ce qu'il contient,
+par lots de huit — une carte posée change le prix des autres. L'archétype visé ne passe pas par
+`noteCarte()` : il pèse en bonus, dans le générateur. Le vivier est le sien (`genCartes()`), non celui des
+suggestions, qui mêle budget, achats et filtres d'en-tête ; la légalité se lit sur le format *voulu*.
+Le deck est installé sans `activerDeck()`, qui lancerait un recalcul complet sur un deck vide : le
+recalcul se fait une fois, à la fin, et un échec rend le deck d'avant. Jamais d'achat caché — une
+collection trop courte donne un deck incomplet, dit comme tel —, sauf les terrains de base, réputés
+possédés et ajoutés à la collection au besoin. La fenêtre (`js/fenGenere.js`) n'utilise pas le brouillon :
+ses choix vivent dans `GEN_CHOIX` et ne sont lus que par « Générer ».
 
 **Un déclencheur large compte pour un.** Toute carte non-terrain produit « lancement de sort » du
 seul fait d'être lançable, toute permanente produit « arrivée en jeu » du seul fait d'arriver
