@@ -39,7 +39,8 @@ function permisDeJouer(P, j, o) {
   }
   /* La carte qui se permet elle-même, depuis là où elle est. */
   for (const s of o.def.statiques) {
-    if (s.s !== 'forge' || s.t.MayPlay !== 'True' || !s.t.EffectZone || !dansZonesForge(o, s.t.AffectedZone)) continue;
+    /* `ValidSA` : une permission réservée à une façon de lancer (le warp, js/forgeWarp.js). */
+    if (s.s !== 'forge' || s.t.MayPlay !== 'True' || s.t.ValidSA === 'Spell.Warp' || !s.t.EffectZone || !dansZonesForge(o, s.t.AffectedZone)) continue;
     if (o.prop === j && libre({src: o, s}) && viseForge(P, o, s, o)) return {src: o, s};
   }
   return null;

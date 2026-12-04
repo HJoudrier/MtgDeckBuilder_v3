@@ -147,6 +147,8 @@ Object.assign(VERSION_FR, {
   'qv.exilerUnCimetiere': "Exiler d’un cimetière",
   'qv.exilVersCimetiere': "Du l’exil au cimetière",
   'qv.sousBibliotheque': "Sous la bibliothèque",
+  'qv.contempleExile': "Montrer la carte à exiler",
+  'qv.choisirCarte': "Choisir une carte",
   'qv.mettreDessus': "Mettre dessus",
   'q.entretienAdverse': "Payer l'entretien de {carte} ({k}) : un adversaire gagne {n} PV ?",
   'q.entretien': "Payer l'entretien de {carte} ({k}) ?",
