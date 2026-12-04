@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2320 fonctions**, 431 modules, 3093 Ko de JavaScript.
+**2363 fonctions**, 441 modules, 3133 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -27,6 +27,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 107 |
 | [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 241 |
+| [`versions/fr/statsProfil.js`](#jsversions/fr/statsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversions/en/analyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses3.js`](#jsversions/en/analyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 120 |
@@ -42,6 +43,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 268 |
 | [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 107 |
 | [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 241 |
+| [`versions/en/statsProfil.js`](#jsversions/en/statsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`effets.js`](#jseffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
 | [`synergies.js`](#jssynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
@@ -57,10 +59,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`impressions.js`](#jsimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 9 | 96 |
 | [`cartes.js`](#jscartesjs) | La base de cartes et ses index | 20 | 231 |
 | [`liens.js`](#jsliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
-| [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 223 |
+| [`etat.js`](#jsetatjs) | État global de l'application & utilitaires | 1 | 224 |
 | [`collectionDates.js`](#jscollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 156 |
 | [`decks.js`](#jsdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 204 |
-| [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 174 |
+| [`archetypesSets.js`](#jsarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 175 |
 | [`rarete.js`](#jsraretejs) | La rareté d'une carte, et son filtre | 5 | 46 |
 | [`filtres.js`](#jsfiltresjs) | Les critères de la fenêtre « Filtres » | 14 | 163 |
 | [`restrictions.js`](#jsrestrictionsjs) | La restriction d'un deck | 12 | 128 |
@@ -296,7 +298,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`nuageVersions.js`](#jsnuageversionsjs) | Revenir à une version d'hier | 6 | 181 |
 | [`edhrec.js`](#jsedhrecjs) | Les statistiques d'EDHREC pour un commandant | 6 | 242 |
 | [`edhrecForme.js`](#jsedhrecformejs) | Deviner la forme des pages de thèmes d'EDHREC | 7 | 142 |
-| [`edhrecThemes.js`](#jsedhrecthemesjs) | L'index des thèmes EDHREC | 10 | 179 |
+| [`edhrecThemes.js`](#jsedhrecthemesjs) | L'index des thèmes EDHREC | 10 | 181 |
 | [`sets.js`](#jssetsjs) | Les sets publiés par Scryfall | 8 | 156 |
 | [`gameChangers.js`](#jsgamechangersjs) | La liste des « Game Changers » | 4 | 77 |
 | [`archive.js`](#jsarchivejs) | Lire l'archive Scryfall | 11 | 228 |
@@ -341,6 +343,12 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`anaVueSynergie.js`](#jsanavuesynergiejs) | Le bloc de la synergie | 3 | 63 |
 | [`anaMain.js`](#jsanamainjs) | La main d'essai | 5 | 59 |
 | [`anaSection.js`](#jsanasectionjs) | L'onglet Analyse | 6 | 101 |
+| [`statsProfil.js`](#jsstatsprofiljs) | Le profil de la collection | 7 | 97 |
+| [`statsThemes.js`](#jsstatsthemesjs) | Charger un lot de thèmes EDHREC, pour les statistiques | 2 | 65 |
+| [`statsSection.js`](#jsstatssectionjs) | La page « Statistiques » de la collection | 9 | 126 |
+| [`genVivier.js`](#jsgenvivierjs) | Le vivier du générateur de deck | 8 | 98 |
+| [`genTerrains.js`](#jsgenterrainsjs) | Le générateur de deck : les terrains | 3 | 75 |
+| [`genDeck.js`](#jsgendeckjs) | Le générateur de deck : les cartes à jouer | 6 | 123 |
 | [`deckInconnues.js`](#jsdeckinconnuesjs) | Les cartes du deck que l'atelier ne connaît que de nom | 5 | 87 |
 | [`ficheVisuel.js`](#jsfichevisueljs) | Le visuel de la fiche, et la porte de ses éditions | 7 | 83 |
 | [`fenEditions.js`](#jsfeneditionsjs) | La fenêtre des éditions d'une carte | 11 | 159 |
@@ -371,15 +379,16 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`differe.js`](#jsdifferejs) | Les propositions ne se notent que sous les yeux | 4 | 76 |
 | [`recalcul.js`](#jsrecalculjs) | Les recalculs annoncés | 8 | 200 |
 | [`icones.js`](#jsiconesjs) | Les icônes de l'atelier, dessinées sur place | 2 | 89 |
-| [`entete.js`](#jsentetejs) | L'en-tête et les onglets | 7 | 262 |
+| [`entete.js`](#jsentetejs) | L'en-tête et les onglets | 7 | 263 |
 | [`espaces.js`](#jsespacesjs) | Les cinq espaces de l'atelier | 5 | 107 |
-| [`rendu.js`](#jsrendujs) | Le rendu d'ensemble | 2 | 42 |
+| [`rendu.js`](#jsrendujs) | Le rendu d'ensemble | 2 | 43 |
 | [`fenFormat.js`](#jsfenformatjs) | Fenêtre « Format » | 5 | 63 |
 | [`fenNuage.js`](#jsfennuagejs) | La section « Synchronisation » de la fenêtre des paramètres | 9 | 143 |
 | [`fenVersions.js`](#jsfenversionsjs) | La fenêtre des versions synchronisées | 10 | 122 |
 | [`fenParametres.js`](#jsfenparametresjs) | Fenêtre « Paramètres » | 10 | 139 |
 | [`fenBudget.js`](#jsfenbudgetjs) | Fenêtre « Budget » | 6 | 105 |
 | [`fenDeck.js`](#jsfendeckjs) | Fenêtre « Configuration du deck » | 10 | 238 |
+| [`fenGenere.js`](#jsfengenerejs) | Fenêtre « Générer un deck » | 6 | 109 |
 | [`fenFiltres.js`](#jsfenfiltresjs) | Fenêtre « Filtres » | 10 | 215 |
 | [`fenAffichage.js`](#jsfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 186 |
 | [`fenCibles.js`](#jsfenciblesjs) | Fenêtre « Objectifs par rôle » | 5 | 78 |
@@ -389,6 +398,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenComportement.js`](#jsfencomportementjs) | Décrire à la main ce que fait une carte | 6 | 84 |
 | [`fenJournal.js`](#jsfenjournaljs) | Revoir une partie d'un lot | 2 | 41 |
 | [`gestesDecks.js`](#jsgestesdecksjs) | Les gestes des decks | 3 | 188 |
+| [`gestesStats.js`](#jsgestesstatsjs) | Les gestes de la page Statistiques et du générateur | 2 | 29 |
 | [`gestesAcquisition.js`](#jsgestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
 | [`gestesVue.js`](#jsgestesvuejs) | Les gestes qui règlent la vue | 1 | 118 |
 | [`gestesReglages.js`](#jsgestesreglagesjs) | Les fenêtres de réglage et leurs boutons | 1 | 140 |
@@ -441,7 +451,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`tableAnnuler.js`](#jstableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenArrets.js`](#jsfenarretsjs) | Les arrêts de la table | 5 | 55 |
 | [`gestesTable.js`](#jsgestestablejs) | Les gestes de la table interactive | 6 | 110 |
-| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 356 |
+| [`app.js`](#jsappjs) | L'aiguillage et le démarrage | 1 | 358 |
 
 ## js/langue.js
 
@@ -532,6 +542,10 @@ Le dictionnaire français : les messages du moteur : journal, libellés, questio
 
 Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 241 lignes, 11 Ko.*
 
+## js/versions/fr/statsProfil.js
+
+Le dictionnaire français : le profil de la collection et le générateur de deck. *0 fonctions, 68 lignes, 4.1 Ko.*
+
 ## js/versions/en/analyses.js
 
 Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 14 Ko.*
@@ -591,6 +605,10 @@ Le dictionnaire anglais : les messages du moteur : journal, libellés, questions
 ## js/versions/en/table.js
 
 Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 241 lignes, 10 Ko.*
+
+## js/versions/en/statsProfil.js
+
+The English dictionary: the collection profile and the deck generator. *0 fonctions, 68 lignes, 3.7 Ko.*
 
 ## js/reglesEffets.js
 
@@ -880,7 +898,7 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 ## js/etat.js
 
-État global de l'application & utilitaires. *1 fonctions, 223 lignes, 14 Ko.*
+État global de l'application & utilitaires. *1 fonctions, 224 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -955,7 +973,7 @@ Les decks, et celui sur lequel on travaille. *12 fonctions, 204 lignes, 8.9 Ko.*
 
 ## js/archetypesSets.js
 
-Deux vocabulaires venus du dehors. *12 fonctions, 174 lignes, 7.7 Ko.*
+Deux vocabulaires venus du dehors. *12 fonctions, 175 lignes, 7.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4197,7 +4215,7 @@ Deviner la forme des pages de thèmes d'EDHREC. *7 fonctions, 142 lignes, 5.5 Ko
 
 ## js/edhrecThemes.js
 
-L'index des thèmes EDHREC. *10 fonctions, 179 lignes, 7 Ko.*
+L'index des thèmes EDHREC. *10 fonctions, 181 lignes, 7.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4908,6 +4926,115 @@ L'onglet Analyse. *6 fonctions, 101 lignes, 4.9 Ko.*
 | `ANA_PERIME` | — |
 | `ANA_BLOCS` | — |
 
+## js/statsProfil.js
+
+Le profil de la collection. *7 fonctions, 97 lignes, 4.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `estTerrainDeBase(card)` | Un terrain de base n'indique aucun archétype : il serait en tête de tous. |
+| `cleProfil()` | Ce qui rend le dernier profil caduc : la collection, les thèmes chargés et la date de leur dernière mise à jour. |
+| `compteur(map, cle, nom, qty)` | — |
+| `ordreProfil(map)` | Du plus représenté au moins représenté ; à égalité, l'ordre alphabétique rend le classement stable d'un calcul à l'autre. |
+| `profilCollection()` | — |
+| `etatThemesStats()` | L'état des thèmes EDHREC, tel que la page doit le dire : rien de chargé, un chargement en lot en cours, ou un profil exploitable. |
+| `archetypesViables(minCartes)` | Les archétypes qu'un générateur peut viser : ceux que la collection représente assez pour monter un deck, du mieux couvert au moins couvert. |
+
+| Donnée | Rôle |
+|---|---|
+| `PROFIL_MEMO` | — |
+
+## js/statsThemes.js
+
+Charger un lot de thèmes EDHREC, pour les statistiques. *2 fonctions, 65 lignes, 2.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `themesAChargerStats(max)` | Les thèmes à aller chercher : ceux qu'EDHREC publie et dont nous n'avons pas les cartes. |
+| `chargerThemesStats()` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `STATS_LOT` | — |
+| `STATS_LOT_TAILLE` | — |
+| `STATS_LOT_ECHECS` | — |
+
+## js/statsSection.js
+
+La page « Statistiques » de la collection. *9 fonctions, 126 lignes, 6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `renderA()` | — |
+| `rattraperStats()` | La page a vieilli pendant qu'on regardait ailleurs : on la repeint avant de la montrer, pour que le défilement retrouvé tombe sur la page finale. |
+| `libelleMotCle(k)` | — |
+| `statsTuiles(P)` | — |
+| `statsBlocArchetypes(P)` | Les trois états d'EDHREC : rien de chargé, un lot en cours, un profil lisible. |
+| `statsBarres(cle, liste, fmtLigne)` | Des barres à l'échelle de la plus longue, coupées à dix avec « voir tout ». |
+| `statsBlocRoles(P)` | — |
+| `statsBlocListe(cle, titre, aide, liste, nom)` | — |
+| `statsBlocGenerer(P)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `STATS_PERIME` | — |
+| `STATS_TOUT` | « Voir tout » d'un bloc : un fil de lecture, pas un réglage — rien n'en est conservé d'une séance à l'autre. |
+| `STATS_COURT` | — |
+
+## js/genVivier.js
+
+Le vivier du générateur de deck. *8 fonctions, 98 lignes, 4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `genLegale(card, f)` | — |
+| `genMasque(couleurs)` | Les couleurs d'une carte en masque de bits : « dans l'identité du deck » devient un test sur des entiers, sans reparcourir des tableaux de lettres. |
+| `genCartes(f, archetype)` | Les cartes jouables de la collection, avec ce qu'il faut pour les juger vite : exemplaires, masque d'identité, appartenance à l'archétype visé. |
+| `genDansIdentite(cartes, masque)` | Les cartes de `cartes` qui tiennent dans l'identité `masque`. |
+| `genScoreCommandant(cmd, cartes, archetype)` | Ce qu'un commandant ouvre : le nombre de cartes de la collection qu'il peut jouer, celles de l'archétype visé comptant triple, et un bonus s'il en est lui-même. |
+| `genCommandants(f, archetype, max)` | Les commandants que la collection offre, du plus prometteur au moins. |
+| `genCouleurs(cartes)` | Hors Commander, il n'y a pas de commandant pour dicter les couleurs : on prend la paire — ou la couleur seule — qui rend le plus de cartes jouables, celles de l'archétype visé comptant… |
+| `genLettres(masque)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `GEN_COULEURS` | — |
+| `GEN_FORMATS` | Les formats que le générateur sait monter : ceux dont la taille et les exemplaires sont fixés. |
+
+## js/genTerrains.js
+
+Le générateur de deck : les terrains. *3 fonctions, 75 lignes, 3.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `genPoidsCouleurs(lettres)` | La part de chaque couleur dans ce que le deck demande : les symboles de mana des sorts déjà posés. |
+| `genValeurTerrain(card, poids)` | Ce qu'un terrain non basique vaut ici : la part des couleurs voulues qu'il produit. |
+| `genTerrains(terrains, masque, f, cible)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `GEN_BASIQUES` | — |
+
+## js/genDeck.js
+
+Le générateur de deck : les cartes à jouer. *6 fonctions, 123 lignes, 5.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `genAttente()` | Laisser respirer l'écran : la notation d'une grande collection dure des secondes, et la barre de progression doit pouvoir se peindre. |
+| `genNote(en, X)` | — |
+| `genPremierTri(entrees, progres)` | La première notation, sur toute la collection jouable : seules les mieux classées sont gardées pour les lots suivants, ce qui borne le coût d'un deck sur une collection de plusieurs… |
+| `genSorts(entrees, visees, f, progres)` | Le deck, carte par carte. Rend le nombre d'exemplaires posés. |
+| `genBilan(cle, f)` | Ce que le générateur a fait, en chiffres : de quoi le dire dans un message. |
+| `genererDeck(choix, progres)` | `choix` : {format, archetype, commandant} — `archetype` et `commandant` vides disent « au mieux ». |
+
+| Donnée | Rôle |
+|---|---|
+| `GEN_LOT` | — |
+| `GEN_GARDE` | — |
+| `GEN_COPIES` | — |
+| `GEN_BONUS_ARCH` | — |
+
 ## js/deckInconnues.js
 
 Les cartes du deck que l'atelier ne connaît que de nom. *5 fonctions, 87 lignes, 4.1 Ko.*
@@ -5449,7 +5576,7 @@ Les icônes de l'atelier, dessinées sur place. *2 fonctions, 89 lignes, 6 Ko.*
 
 ## js/entete.js
 
-L'en-tête et les onglets. *7 fonctions, 262 lignes, 14 Ko.*
+L'en-tête et les onglets. *7 fonctions, 263 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5488,7 +5615,7 @@ Les cinq espaces de l'atelier. *5 fonctions, 107 lignes, 5.1 Ko.*
 
 ## js/rendu.js
 
-Le rendu d'ensemble. *2 fonctions, 42 lignes, 1.4 Ko.*
+Le rendu d'ensemble. *2 fonctions, 43 lignes, 1.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5595,6 +5722,25 @@ Fenêtre « Configuration du deck ». *10 fonctions, 238 lignes, 12 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `deckEnConfig` | Le deck que la fenêtre règle. Ouverte depuis une vignette, elle porte sa clé ; ouverte depuis une puce de restriction, c'est le deck ouvert. |
+
+## js/fenGenere.js
+
+Fenêtre « Générer un deck ». *6 fonctions, 109 lignes, 5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `genCommandantsPossibles()` | Les commandants que la collection offre, gardés tant que ni le format, ni l'archétype, ni la collection ne changent : les classer parcourt toute la collection pour chacun. |
+| `genOptions(valeur, options)` | — |
+| `corpsGenere()` | — |
+| `ouvrirGenere()` | — |
+| `reglerGenere(cle, valeur)` | Un choix change : la fenêtre se réécrit, car chacun change ce que les autres offrent — l'archétype classe les commandants, le format les retient ou non. |
+| `lancerGenere()` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `GEN_CHOIX` | — |
+| `GEN_EN_COURS` | — |
+| `GEN_CMD_MEMO` | — |
 
 ## js/fenFiltres.js
 
@@ -5730,6 +5876,15 @@ Les gestes des decks. *3 fonctions, 188 lignes, 7.4 Ko.*
 | `gestesDecks(act, b)` | — |
 | `saisieDeck(t)` | La frappe et les cases de la fenêtre de configuration. |
 | `gestesDeckConfig(act, b)` | Les deux bascules de la fenêtre : une couleur, un rôle. |
+
+## js/gestesStats.js
+
+Les gestes de la page Statistiques et du générateur. *2 fonctions, 29 lignes, 1.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `gestesStats(act, b)` | — |
+| `gestesStatsChange(el)` | Les sélecteurs de la fenêtre du générateur : ils lèvent `change`, et ne font que mémoriser le choix — rien n'agit avant le bouton. |
 
 ## js/gestesAcquisition.js
 
@@ -6670,7 +6825,7 @@ Les gestes de la table interactive. *6 fonctions, 110 lignes, 5.7 Ko.*
 
 ## js/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 356 lignes, 15 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 358 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|

@@ -106,13 +106,15 @@ async function chargerThemeEdhrec(slug) {
     });
     ARCH_BASE.themes[slug] = {n:noms.size, desc:descriptionPageEdhrec(j)};
     ARCH_BASE.maj = Date.now();
-    sauverArchetypesEdhrec();
+    if (!ARCH_BASE.lot) sauverArchetypesEdhrec();
   } catch(err) {
     ARCH_BASE.themes[slug] = {n:0, erreur:err.message || t('commun.echec')};
   } finally {
     ARCH_BASE.enCours.delete(slug);
-    if (typeof majFenetreFiltres === 'function') majFenetreFiltres();
-    if (typeof renderAllSiApplique === 'function') renderAllSiApplique();
+    if (!ARCH_BASE.lot) {
+      if (typeof majFenetreFiltres === 'function') majFenetreFiltres();
+      if (typeof renderAllSiApplique === 'function') renderAllSiApplique();
+    }
   }
 }
 

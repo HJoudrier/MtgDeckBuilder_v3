@@ -79,6 +79,7 @@
          changé : la sauvegarde et les rendus les connaissent. -->
     <div class="onglets" id="onglets" role="tablist" aria-label="Vues de l'espace" data-t-aria="onglets.vues">
       <button type="button" class="onglet" id="ongletCollection" role="tab" data-onglet="collection" data-espace="collection" aria-selected="true" aria-controls="pageCollection" tabindex="0" data-t="onglets.collection">Cartes</button>
+      <button type="button" class="onglet" id="ongletStatistiques" role="tab" data-onglet="statistiques" data-espace="collection" aria-selected="false" aria-controls="pageStatistiques" tabindex="-1" data-t="onglets.statistiques">Statistiques</button>
       <button type="button" class="onglet" id="ongletWishlist" role="tab" data-onglet="wishlist" data-espace="collection" aria-selected="false" aria-controls="pageWishlist" tabindex="-1" data-t="onglets.wishlist">Achats</button>
       <button type="button" class="onglet" id="ongletDecks" role="tab" data-onglet="decks" data-espace="decks" aria-selected="false" aria-controls="pageDecks" tabindex="-1" data-t="onglets.decks">Decks</button>
       <button type="button" class="onglet" id="ongletExternes" role="tab" data-onglet="externes" data-espace="decks" aria-selected="false" aria-controls="pageExternes" tabindex="-1" data-t="onglets.externes">Externes</button>
@@ -145,9 +146,17 @@
       </section>
     </div>
 
-    <!-- Onglet 2 — ce que la collection pèse, et la collection -->
-    <div class="page" id="pageCollection" data-page="collection"
-         role="tabpanel" aria-labelledby="ongletCollection" tabindex="0">
+    <!-- Ce que la collection contient : son profil (archétypes, rôles, tribus), puis ses totaux et sa courbe.
+         Sous-onglet de « Collection » ; le profil ne se calcule que sous les yeux (js/statsSection.js). -->
+    <div class="page" id="pageStatistiques" data-page="statistiques"
+         role="tabpanel" aria-labelledby="ongletStatistiques" tabindex="0" hidden>
+      <section class="sec" id="secA">
+        <div class="sec-head">
+          <h2 data-t="sec.profil">Profil de la collection</h2>
+          <span class="hint" id="hintA"></span>
+        </div>
+        <div class="sec-body" id="bodyA"></div>
+      </section>
       <section class="sec" id="secC">
         <div class="sec-head">
           <h2 data-t="sec.statistiques">Statistiques</h2>
@@ -155,6 +164,11 @@
         </div>
         <div class="sec-body" id="bodyC"></div>
       </section>
+    </div>
+
+    <!-- Onglet 2 — ce que la collection pèse, et la collection -->
+    <div class="page" id="pageCollection" data-page="collection"
+         role="tabpanel" aria-labelledby="ongletCollection" tabindex="0">
       <section class="sec" id="secB">
         <div class="sec-head">
           <h2 data-t="sec.collection">Collection</h2>
@@ -310,6 +324,7 @@
   <script src="js/versions/fr/moteur.js?v=20261204a"></script>
   <script src="js/versions/fr/moteur2.js?v=20261204a"></script>
   <script src="js/versions/fr/table.js?v=20261204a"></script>
+  <script src="js/versions/fr/statsProfil.js?v=20261204a"></script>
   <script src="js/versions/en/analyses.js?v=20261204a"></script>
   <script src="js/versions/en/analyses2.js?v=20261204a"></script>
   <script src="js/versions/en/analyses3.js?v=20261204a"></script>
@@ -325,6 +340,7 @@
   <script src="js/versions/en/moteur.js?v=20261204a"></script>
   <script src="js/versions/en/moteur2.js?v=20261204a"></script>
   <script src="js/versions/en/table.js?v=20261204a"></script>
+  <script src="js/versions/en/statsProfil.js?v=20261204a"></script>
   <script src="js/reglesEffets.js?v=20261204a"></script>
   <script src="js/effets.js?v=20261204a"></script>
   <script src="js/synergies.js?v=20261204a"></script>
@@ -628,6 +644,12 @@
   <script src="js/anaVueSynergie.js?v=20261204a"></script>
   <script src="js/anaMain.js?v=20261204a"></script>
   <script src="js/anaSection.js?v=20261204a"></script>
+  <script src="js/statsProfil.js?v=20261204a"></script>
+  <script src="js/statsThemes.js?v=20261204a"></script>
+  <script src="js/statsSection.js?v=20261204a"></script>
+  <script src="js/genVivier.js?v=20261204a"></script>
+  <script src="js/genTerrains.js?v=20261204a"></script>
+  <script src="js/genDeck.js?v=20261204a"></script>
   <script src="js/deckInconnues.js?v=20261204a"></script>
   <script src="js/ficheVisuel.js?v=20261204a"></script>
   <script src="js/fenEditions.js?v=20261204a"></script>
@@ -667,6 +689,7 @@
   <script src="js/fenParametres.js?v=20261204a"></script>
   <script src="js/fenBudget.js?v=20261204a"></script>
   <script src="js/fenDeck.js?v=20261204a"></script>
+  <script src="js/fenGenere.js?v=20261204a"></script>
   <script src="js/fenFiltres.js?v=20261204a"></script>
   <script src="js/fenAffichage.js?v=20261204a"></script>
   <script src="js/fenCibles.js?v=20261204a"></script>
@@ -676,6 +699,7 @@
   <script src="js/fenComportement.js?v=20261204a"></script>
   <script src="js/fenJournal.js?v=20261204a"></script>
   <script src="js/gestesDecks.js?v=20261204a"></script>
+  <script src="js/gestesStats.js?v=20261204a"></script>
   <script src="js/gestesAcquisition.js?v=20261204a"></script>
   <script src="js/gestesVue.js?v=20261204a"></script>
   <script src="js/gestesReglages.js?v=20261204a"></script>
