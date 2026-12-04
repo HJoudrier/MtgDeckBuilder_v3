@@ -226,6 +226,19 @@ js/                 modules, chargés dans cet ordre :
   forgeEnchantementsG.js  le déphasage lié à un hôte : Out of Time, The Phasing of Zhalfir
   forgeEnchantementsH.js  types notés (Long List of the Ents), Triple Triad, RememberedPlayer
   forgeBlocMultiple.js  un bloqueur qui arrête plusieurs attaquants (CanBlockAmount)
+  forgeIncrement.js     Increment : le mana dépensé contre la plus petite mesure de la créature
+  forgePompesB.js       les mots-clés qu'une pompe pose pour le tour : wither, prévention du combat, harmonize accordé
+  forgeFiltresF.js      dealtDamagetoAny, withWarp
+  forgeAttaches.js      « whenever it becomes attached » : l'évènement `attache`, `TriggeredTarget` comme hôte
+  forgeDeclencheursG.js fourrager (`Forage`), `CounterTypeAddedAll`, `Taps | NoResolvingCheck`
+  forgeInterditsB.js    CantTransform, CantCrew, la somme des modes d'une statique
+  forgeDestructions.js  « si elle devait être détruite, à la place… » (Crackling Emergence)
+  forgeCoutsD.js        les coûts qui retiennent une carte : BeholdExile, ChooseCard ; le filtre `warped`
+  forgeWarp.js          warp avec vie, warp depuis le cimetière ; `MayPlayPlayer` ; `ValidSA` d'une permission
+  forgeFinalite.js      entrer avec un marqueur parce qu'on a été lancé par permission ; marqueur de finalité
+  forgeDefausseDefinie.js  `Discard | Mode$ Defined` : défausser des cartes désignées
+  forgeExprE.js         `Count$ChosenSize`, `FatefulHour`, `LeastCardPower`, un « You may » de ChooseCard
+  forgeManaChaque.js    `Each$` du mana, et le solveur qui essaie chaque option d'une source à N mana d'une couleur
   forgeCiblesPile.js  viser une capacité sur la pile : détourner (Deflecting Swat), contrecarrer (Stifle)
   forgeDephasage.js  le phasing : hors du champ sans le quitter, de retour au dégagement
   forgeFouilles.js  fouiller sa bibliothèque : SearchedLibrary, cartes révélées
@@ -2861,6 +2874,17 @@ celui de l'atelier (`js/versions.js`) : deux fonctions globales de même nom s'�
 restreint payée à la main) affichaient « [object Object] ([object Object]) » : le libellé est un message codé (`msg()`), et l'on y accolait
 la restriction avec `+`. Un message codé ne se concatène jamais à du texte — on l'emboîte dans les paramètres d'un autre message
 (`act.engagerManaRestreint`). Au passage, les types de la restriction portent leur préposition (« sorts d'instant ou de rituel seulement »).
+
+**Lots F110 à F114 : les cartes qui butaient encore, par le plus petit mécanisme** (`js/forgeIncrement.js`, `js/forgePompesB.js`, `js/forgeFiltresF.js`, `js/forgeAttaches.js`, `js/forgeDeclencheursG.js`, `js/forgeInterditsB.js`, `js/forgeDestructions.js`, `js/forgeCoutsD.js`, `js/forgeWarp.js`, `js/forgeFinalite.js`, `js/forgeDefausseDefinie.js`, `js/forgeExprE.js`, `js/forgeManaChaque.js`, et des retouches de `js/forgeCouverture.js`, `js/forgeDefini.js`, `js/forgeExpr.js`, `js/forgeStatiques.js`, `js/forgeStatiquesB.js`, `js/forgeEffetsG.js`, `js/forgeDefinition.js`, `js/forgeCopies.js`, `js/jeuActions.js`, `js/jeuPermis.js`, `js/jeuEtat.js`, `js/jeuTour.js`). Une liste de cartes demandées a servi de fil ; chaque mécanisme a été pris pour toutes les cartes de Forge qui le demandent, non pour la seule carte de la liste. Sur les 34 075 scripts de Forge, 30 580 se lisaient entièrement avant ces lots, 30 700 après : 122 cartes montent d'un cran, aucune ne descend.
+
+- **Les quantités et les choix** (`forgeExprE.js`). `Count$ChosenSize` et `ChosenCard$Amount` comptent les cartes qu'on vient de choisir ; un `ChooseCard` dont le titre dit « You may » se décline (Nightsnare, Reckoner Shakedown). Une sous-capacité de `Branch` sans cible à elle lit celle de son parent (`joueSous()`, js/forgeEffetsG.js) — sans cela, « that player discards… » visait le lanceur.
+- **Défausser ce qu'on désigne** (`forgeDefausseDefinie.js`). `Discard | Mode$ Defined | DefinedCards$ …` : la carte choisie, les cartes retenues, celles d'une main qui répondent à un filtre. Dix-sept cartes de plus.
+- **Les coûts qui retiennent une carte** (`forgeCoutsD.js`). `BeholdExile` exile le Kithkin montré et le rattache à la source (`ExiledWith`) : à sa sortie du champ, la créature rend la carte (Champion of the Clachan). `ChooseCard` au coût choisit une créature ou une carte, et sa force se lit par `RevealedCards$CardPower` (Close Encounter).
+- **Warp** (`forgeWarp.js`). Le coût de warp porte aussi de la vie (Timeline Culler) ; une statique `MayPlay | ValidSA$ Spell.Warp` ouvre le cimetière à la seule variante warp, non au coût ordinaire — d'où sa mise à l'écart des permissions de jeu (`jeuPermis.js`). `MayPlayPlayer$ CardOwner` donne la permission au propriétaire de la carte (Suspend // Aggression).
+- **Entrer avec un marqueur parce qu'on a été lancé d'ailleurs** (`forgeFinalite.js`). Le déclencheur statique de Forge (`SpellCast | Static$ True` + effet de remplacement) se lit pour ce qu'il fait : `def.entreePermis`. Un marqueur de finalité envoie le permanent en exil au lieu du cimetière (`deplace()`). Hundred-Battle Veteran, Storied Veteran, Undead Sprinter.
+- **Le mana en plusieurs fois** (`forgeManaChaque.js`). `Each$` répète chaque mana du choix (Brigid, Open the Omenpaths). Le solveur de paiement (`planPaiement()`) ne lit qu'une part par source : une source qui verse « GG » ou « WW » est essayée option après option, figée sur chacune. Slobad, Iron Goblin : `Sacrificed$` lit aussi le sacrifice d'un coût sur la pile, et le mana restreint d'une capacité va à la réserve restreinte.
+- **Le reste**. `Increment` (le mana dépensé contre la plus petite mesure), wither et la prévention du combat accordés par pompe, `Attached`, `Forage`, `CantTransform`, `CantCrew`, les remplacements de destruction, `RaiseCost` sur soi, `GameActivationLimit`, et un flashback accordé depuis le cimetière même (Viral Spawning : `horsChampTenable()`).
+- **Ce qui reste** (de la liste demandée) : March of Reckless Joy (`Dig | Announce`, une annonce au lancement), Churning Reservoir (`CountersRemovedThisTurn` : le retrait de marqueurs passe par douze endroits, sans évènement commun).
 
 ## La synchronisation entre appareils
 

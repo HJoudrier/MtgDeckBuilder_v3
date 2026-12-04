@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2368 fonctions**, 443 modules, 3141 Ko de JavaScript.
+**2371 fonctions**, 447 modules, 3151 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -85,7 +85,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 8 | 126 |
 | [`forgeCouverture.js`](#jsforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 204 |
 | [`jeuHasard.js`](#jsjeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
-| [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 245 |
+| [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 247 |
 | [`jeuGestes.js`](#jsjeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeuHistorique.js`](#jsjeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 79 |
 | [`jeuCaracteristiques.js`](#jsjeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 9 | 173 |
@@ -108,7 +108,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuDurees.js`](#jsjeudureesjs) | Ce qui dure : effets, déclencheurs retardés, retours | 11 | 162 |
 | [`jeuFaces.js`](#jsjeufacesjs) | Les faces d'une carte, et les objets qui changent de | 13 | 144 |
 | [`jeuFacesB.js`](#jsjeufacesbjs) | Les faces, suite : jour et nuit, loups-garous, | 7 | 75 |
-| [`jeuPermis.js`](#jsjeupermisjs) | Jouer une carte depuis une autre zone | 8 | 95 |
+| [`jeuPermis.js`](#jsjeupermisjs) | Jouer une carte depuis une autre zone | 9 | 103 |
 | [`jeuPrepare.js`](#jsjeupreparejs) | Lancer le sort d'une créature préparée | 2 | 37 |
 | [`jeuPile.js`](#jsjeupilejs) | La priorité, la pile, la résolution | 5 | 153 |
 | [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 15 | 254 |
@@ -123,7 +123,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuArrets.js`](#jsjeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
 | [`forgeValide.js`](#jsforgevalidejs) | Le langage de filtres de Forge | 13 | 309 |
 | [`forgeDescripteurs.js`](#jsforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
-| [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 179 |
+| [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 180 |
 | [`forgeExprB.js`](#jsforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
 | [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 6 | 156 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
@@ -142,7 +142,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsF.js`](#jsforgeeffetsfjs) | Les paramètres de plus des effets courants | 4 | 219 |
 | [`forgeCopiesB.js`](#jsforgecopiesbjs) | Des copies de plus (lot F81) | 0 | 43 |
 | [`forgeCopiesC.js`](#jsforgecopiescjs) | Des copies de plus, III (lot F89) | 0 | 66 |
-| [`forgeEffetsG.js`](#jsforgeeffetsgjs) | Les mécaniques de partie de Forge | 10 | 284 |
+| [`forgeEffetsG.js`](#jsforgeeffetsgjs) | Les mécaniques de partie de Forge | 10 | 288 |
 | [`forgeDephasage.js`](#jsforgedephasagejs) | Le phasing : hors du champ sans le quitter | 1 | 30 |
 | [`forgeEffetsH.js`](#jsforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 260 |
 | [`forgeEntrees.js`](#jsforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 9 | 159 |
@@ -154,7 +154,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 11 | 240 |
 | [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 33 | 297 |
 | [`jeuCouches.js`](#jsjeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 116 |
-| [`forgeStatiquesB.js`](#jsforgestatiquesbjs) | Les statiques hors du champ | 18 | 203 |
+| [`forgeStatiquesB.js`](#jsforgestatiquesbjs) | Les statiques hors du champ | 18 | 205 |
 | [`forgeRemplacements.js`](#jsforgeremplacementsjs) | Les remplacements de Forge (`R:`) | 10 | 172 |
 | [`forgeEntreesB.js`](#jsforgeentreesbjs) | « Ce sort entre avec des marqueurs de plus » | 1 | 44 |
 | [`forgeEntreesC.js`](#jsforgeentreescjs) | Deux façons d'entrer que le moteur ne lisait pas | 0 | 45 |
@@ -219,7 +219,11 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgePompesB.js`](#jsforgepompesbjs) | Les mots-clés qu'une pompe pose pour le tour, II | 0 | 42 |
 | [`forgeDeclencheursG.js`](#jsforgedeclencheursgjs) | Les déclencheurs, VII | 0 | 30 |
 | [`forgeCoutsD.js`](#jsforgecoutsdjs) | Des coûts qui retiennent une carte | 3 | 69 |
-| [`forgeWarp.js`](#jsforgewarpjs) | Warp, depuis la main et depuis le cimetière | 2 | 50 |
+| [`forgeWarp.js`](#jsforgewarpjs) | Warp, depuis la main et depuis le cimetière | 2 | 57 |
+| [`forgeFinalite.js`](#jsforgefinalitejs) | Entrer avec un marqueur parce qu'on a été lancé d'ailleurs | 1 | 50 |
+| [`forgeDefausseDefinie.js`](#jsforgedefaussedefiniejs) | Défausser des cartes désignées | 0 | 22 |
+| [`forgeExprE.js`](#jsforgeexprejs) | Des quantités de choix et de seuils | 0 | 30 |
+| [`forgeManaChaque.js`](#jsforgemanachaquejs) | « X de l'une ou X de l'autre » | 1 | 66 |
 | [`forgeMarqueursC.js`](#jsforgemarqueurscjs) | Marqueurs et dés : des paramètres de plus | 0 | 56 |
 | [`forgeFouilles.js`](#jsforgefouillesjs) | Fouiller, chercher : ce que le moteur en dit | 0 | 46 |
 | [`jeuRevelations.js`](#jsjeurevelationsjs) | Montrer toutes les cartes révélées | 2 | 42 |
@@ -1417,7 +1421,7 @@ Le hasard semé du moteur. *5 fonctions, 52 lignes, 1.8 Ko.*
 
 ## js/jeuEtat.js
 
-Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 245 lignes, 12 Ko.*
+Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 247 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1834,13 +1838,14 @@ Les faces, suite : jour et nuit, loups-garous,. *7 fonctions, 75 lignes, 3.3 Ko.
 
 ## js/jeuPermis.js
 
-Jouer une carte depuis une autre zone. *8 fonctions, 95 lignes, 4.5 Ko.*
+Jouer une carte depuis une autre zone. *9 fonctions, 103 lignes, 4.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `statiquesPermis(P)` | Les statiques de permission en jeu, relevées une fois par version. |
 | `dansZonesForge(o, zones)` | — |
 | `clePermis(x)` | La clé de la limite d'une permission : celle de sa source — et, quand la source en porte plusieurs avec leur `MayPlayText$` (Muldrotha : un terrain, et un permanent de chaque type), la… |
+| `joueurDuPermis(P, x, o, j)` | Qui peut se servir d'une permission : son contrôleur, ou — `MayPlayPlayer$` — le propriétaire de la carte (Suspend // Aggression : « its owner may play it »), ou le joueur dont c'est le… |
 | `permisDeJouer(P, j, o)` | La permission qui laisse `j` jouer `o` depuis sa zone : `{src, s}`, ou `null`. |
 | `cartesPermises(P, j)` | Les cartes qu'un joueur peut jouer d'ailleurs que sa main : l'exil de tous (une carte adverse exilée par un de ses permanents), son cimetière, le dessus de sa bibliothèque. |
 | `coutPermis(P, j, o, depuis, x)` | Le coût d'un sort joué avec une permission. |
@@ -2077,7 +2082,7 @@ Ce que les filtres de Forge deviennent pour. *4 fonctions, 80 lignes, 5.8 Ko.*
 
 ## js/forgeExpr.js
 
-Les quantités de Forge. *8 fonctions, 179 lignes, 11 Ko.*
+Les quantités de Forge. *8 fonctions, 180 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2340,12 +2345,12 @@ Des copies de plus, III (lot F89). *0 fonctions, 66 lignes, 4 Ko.*
 
 ## js/forgeEffetsG.js
 
-Les mécaniques de partie de Forge. *10 fonctions, 284 lignes, 19 Ko.*
+Les mécaniques de partie de Forge. *10 fonctions, 288 lignes, 20 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `sousEffets(op, noms)` | Compiler les sous-capacités qu'une table nomme ; refuser s'il en est une qu'on ne sait pas jouer, ou qui cible. |
-| `joueSous(P, env, nom)` | — |
+| `joueSous(P, env, nom)` | Une sous-capacité qui n'a pas de cible à elle lit celle de son parent : « that player discards that card » (Nightsnare) vise le joueur que la capacité d'avant a visé. |
 | `varsDe(ctx)` | — |
 | `tranchesDe(v)` | `1-9:DBA,10-19:DBB,20:DBC` : la sous-capacité de la tranche tirée. |
 | `monarqueFin(P)` | Le monarque pioche à son étape de fin (js/jeuTour.js). |
@@ -2594,7 +2599,7 @@ Ce qu'une statique fait devenir un permanent : son. *5 fonctions, 116 lignes, 6.
 
 ## js/forgeStatiquesB.js
 
-Les statiques hors du champ. *18 fonctions, 203 lignes, 10 Ko.*
+Les statiques hors du champ. *18 fonctions, 205 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3338,12 +3343,41 @@ Des coûts qui retiennent une carte. *3 fonctions, 69 lignes, 3.5 Ko.*
 
 ## js/forgeWarp.js
 
-Warp, depuis la main et depuis le cimetière. *2 fonctions, 50 lignes, 3 Ko.*
+Warp, depuis la main et depuis le cimetière. *2 fonctions, 57 lignes, 3.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `estPermisWarp(t)` | La statique qui ouvre le cimetière à la variante warp. |
 | `warpDuCimetiere(d)` | — |
+
+## js/forgeFinalite.js
+
+Entrer avec un marqueur parce qu'on a été lancé d'ailleurs. *1 fonctions, 50 lignes, 2.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `marqueurDEntreeForge(face, t)` | Le marqueur que cet effet de remplacement ajoute à l'entrée, ou `null`. |
+
+## js/forgeDefausseDefinie.js
+
+Défausser des cartes désignées. *0 fonctions, 22 lignes, 1.1 Ko.*
+
+## js/forgeExprE.js
+
+Des quantités de choix et de seuils. *0 fonctions, 30 lignes, 1.6 Ko.*
+
+## js/forgeManaChaque.js
+
+« X de l'une ou X de l'autre ». *1 fonctions, 66 lignes, 3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `multiOptions(s)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `MANA_CHAQUE` | Le nombre de répétitions de l'effet de mana en cours : le temps de lire ses options. |
+| `SOURCES_FIGEES` | —— Le paiement : une source qui verse N mana d'une seule couleur, au choix —————————— Le solveur (js/jeuMana.js `planPaiement()`) ne lit qu'une part par source quand elle a plusieurs… |
 
 ## js/forgeMarqueursC.js
 

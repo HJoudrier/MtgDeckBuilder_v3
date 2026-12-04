@@ -34,7 +34,9 @@ const CLES_ACCORD = /^(Mode|Affected|AffectedZone|AffectedDefined|EffectZone|Add
 function horsChampTenable(t) {
   const zones = String(t.AffectedZone).split(',').map(z => z.trim());
   if (!t.AddKeyword || !zones.every(z => ZONES_ACCORD[z] || z === 'Library') || Object.keys(t).some(k => !CLES_ACCORD.test(k))) return false;
-  if (t.EffectZone && t.EffectZone !== 'Battlefield') return false;
+  /* Depuis le cimetière, la carte s'accorde à elle-même (Viral Spawning : un flashback tant que la corruption dure). */
+  const delaTombe = t.EffectZone === 'Graveyard' && t.AffectedZone === 'Graveyard' && t.Affected === 'Card.Self';
+  if (t.EffectZone && t.EffectZone !== 'Battlefield' && !delaTombe) return false;
   return String(t.AddKeyword).split('&').map(k => k.trim()).every(motAccordable);
 }
 

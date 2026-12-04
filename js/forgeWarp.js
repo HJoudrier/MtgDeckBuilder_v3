@@ -7,6 +7,10 @@
    card from your graveyard using its warp ability »). Cette permission ne
    rend pas la carte lançable à son coût ordinaire : elle ne sert que la
    variante, d'où sa mise à l'écart des permissions de jeu (js/jeuPermis.js).
+
+   `MayPlayPlayer$ CardOwner` (Suspend // Aggression : « its owner may play it »)
+   se lit aussi ici : le propriétaire de la carte, non le contrôleur de l'effet,
+   se sert de la permission (js/jeuPermis.js `joueurDuPermis()`).
    ===================================================================== */
 
 /* La statique qui ouvre le cimetière à la variante warp. */
@@ -43,7 +47,10 @@ statiquesPermis = (g => function (P) { return g(P).filter(x => !estPermisWarp(x.
 
 /* Seules les permissions de warp et de sneak se lisent avec `ValidSA` : toute autre reste inconnue de la statique. */
 statiqueTenable = (g => function (t) {
+  if (t.MayPlay && t.MayPlayPlayer && !/^(CardOwner|ActivePlayer|Player\.Active)$/.test(t.MayPlayPlayer)) return false;
   if (t.MayPlay && t.ValidSA) return estPermisWarp(t) ? t.EffectZone === 'Graveyard' : t.ValidSA === 'Spell.Sneak' && g(t);
   return g(t);
 })(statiqueTenable);
 forgeSait('param', 'Continuous.ValidSA');
+
+forgeSait('param', 'Continuous.MayPlayPlayer');

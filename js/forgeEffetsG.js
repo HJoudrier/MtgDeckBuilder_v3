@@ -30,7 +30,11 @@ function sousEffets(op, noms) {
   } finally { PROFONDEUR_SOUS--; }
 }
 
-function* joueSous(P, env, nom) { const ops = env.op.sous && env.op.sous[nom]; if (ops) yield* executeOps(P, ops, env.ctx); }
+/* Une sous-capacité qui n'a pas de cible à elle lit celle de son parent : « that player discards that card » (Nightsnare) vise le joueur que la capacité d'avant a visé. */
+function* joueSous(P, env, nom) {
+  const ops = env.op.sous && env.op.sous[nom], parent = env.op.slot != null ? env.op.slot : env.op.slotParent;
+  if (ops) yield* executeOps(P, parent == null ? ops : ops.map(o => o.slot == null && o.slotParent == null ? {...o, slotParent: parent} : o), env.ctx);
+}
 
 function varsDe(ctx) { return ctx.vars || (ctx.vars = {}); }
 
