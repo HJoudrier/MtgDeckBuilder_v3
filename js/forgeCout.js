@@ -35,7 +35,7 @@ function coutForge(txt) {
     if (m === 'Mandatory' || m === 'XMin1') continue;
     /* Fourrager : exiler trois cartes de son cimetière (ou sacrifier un
        Food — simplification : toujours le cimetière). */
-    if (m === 'Forage') { cout.exileCimetiere = {n: 3, desc: descForge('Card')}; continue; }
+    if (m === 'Forage') { cout.exileCimetiere = {n: 3, desc: descForge('Card'), forage: true}; continue; }
     const tout = /^(\w+)<([^>]*)>$/.exec(m), parts = tout ? tout[2].split('/') : [];
     /* Une quantité X (« remove X storage counters », « pay X life ») : X se
        choisit à l'activation, ou c'est celui du sort (js/jeuCoutsX.js). */

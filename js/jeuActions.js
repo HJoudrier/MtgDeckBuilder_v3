@@ -44,6 +44,8 @@ function* paieAutre(P, j, o, c) {
   if (c.exileCimetiere) {
     const ids = J.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.exileCimetiere.desc, o, j));
     (yield* choisitCartes(P, j, ids, c.exileCimetiere.n, msg('qv.exilerCimetiere'))).forEach(id => deplace(P, id, 'exil'));
+    /* Fourrager (js/forgeDeclencheursG.js) : le coût payé est un évènement, que « whenever you forage » écoute. */
+    if (c.exileCimetiere.forage) emet(P, {t: 'forage', joueur: j, source: o.id});
   }
   if (c.renvoie) {
     const ids = champDe(P, j).filter(x => correspond(P, x, c.renvoie.desc, o, j)).map(x => x.id);

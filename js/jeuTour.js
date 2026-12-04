@@ -126,6 +126,8 @@ function* suiteDuTour(P) {
     if (P.fin || P.finTour) break;
     const e = P.fileEtapes[P.iEtape];
     P.etape = e;
+    /* Une statique qui ne vaut que pendant certaines étapes (`Phases$`, js/forgeInterditsB.js) change avec elles : les listes gardées par version sont refaites. */
+    P.ver++;
     yield* etape(P, e);
     videReserves(P);
   }

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2318 fonctions**, 424 modules, 3076 Ko de JavaScript.
+**2320 fonctions**, 431 modules, 3093 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -81,7 +81,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`oracleLignes.js`](#jsoraclelignesjs) | Ranger chaque ligne d'une carte | 7 | 155 |
 | [`definitions.js`](#jsdefinitionsjs) | D'une carte à sa définition de jeu | 12 | 191 |
 | [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 8 | 126 |
-| [`forgeCouverture.js`](#jsforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 198 |
+| [`forgeCouverture.js`](#jsforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 204 |
 | [`jeuHasard.js`](#jsjeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
 | [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 245 |
 | [`jeuGestes.js`](#jsjeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
@@ -95,7 +95,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 2 | 99 |
 | [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 267 |
-| [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 290 |
+| [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 292 |
 | [`jeuVariantes.js`](#jsjeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 303 |
 | [`jeuVariantesB.js`](#jsjeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
 | [`jeuCoutsB.js`](#jsjeucoutsbjs) | Les morceaux de coût de plus | 4 | 78 |
@@ -112,7 +112,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 15 | 254 |
 | [`jeuRepartition.js`](#jsjeurepartitionjs) | Répartir des blessures : celui qui les inflige décide | 2 | 46 |
 | [`jeuSeries.js`](#jsjeuseriesjs) | Chaque joueur, à la fin de son tour | 2 | 42 |
-| [`jeuTour.js`](#jsjeutourjs) | Les étapes d'un tour | 6 | 134 |
+| [`jeuTour.js`](#jsjeutourjs) | Les étapes d'un tour | 6 | 136 |
 | [`jeuPartie.js`](#jsjeupartiejs) | Une partie, du mélange à la fin | 4 | 79 |
 | [`jeuPilote.js`](#jsjeupilotejs) | Dérouler une partie, question après question | 6 | 99 |
 | [`jeuCopie.js`](#jsjeucopiejs) | Copier une partie, et la reprendre | 7 | 118 |
@@ -123,7 +123,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDescripteurs.js`](#jsforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
 | [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 178 |
 | [`forgeExprB.js`](#jsforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
-| [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 6 | 154 |
+| [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 6 | 156 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
 | [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 151 |
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 237 |
@@ -135,7 +135,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsE.js`](#jsforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 149 |
 | [`forgeBatailles.js`](#jsforgebataillesjs) | Les batailles (Siege) : points de défense, | 4 | 63 |
 | [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 185 |
-| [`forgeCopies.js`](#jsforgecopiesjs) | Les copies de Forge : un jeton copie d'un | 4 | 134 |
+| [`forgeCopies.js`](#jsforgecopiesjs) | Les copies de Forge : un jeton copie d'un | 4 | 138 |
 | [`forgeTraine.js`](#jsforgetrainejs) | La traîne : des mots-clés et des effets moins | 2 | 105 |
 | [`forgeEffetsF.js`](#jsforgeeffetsfjs) | Les paramètres de plus des effets courants | 4 | 219 |
 | [`forgeCopiesB.js`](#jsforgecopiesbjs) | Des copies de plus (lot F81) | 0 | 43 |
@@ -203,6 +203,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDefiniC.js`](#jsforgedefinicjs) | Ce que `Defined$` désigne encore | 0 | 63 |
 | [`forgeStatiquesC.js`](#jsforgestatiquescjs) | Des statiques que la construction refusait | 1 | 55 |
 | [`forgeStatiquesD.js`](#jsforgestatiquesdjs) | Des statiques que le moteur ne connaissait pas | 10 | 164 |
+| [`forgeInterditsB.js`](#jsforgeinterditsbjs) | Ce qu'on ne peut pas faire, II | 0 | 51 |
+| [`forgeDestructions.js`](#jsforgedestructionsjs) | « Si elle devait être détruite, à la place… » | 2 | 62 |
 | [`forgeEffetsM.js`](#jsforgeeffetsmjs) | Des effets et des déclencheurs de plus | 0 | 57 |
 | [`forgeEffetsN.js`](#jsforgeeffetsnjs) | Des paramètres d'effets de plus | 0 | 43 |
 | [`forgeEffetsO.js`](#jsforgeeffetsojs) | Poser des marqueurs de plusieurs sortes, ou les répartir | 1 | 41 |
@@ -211,6 +213,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeManaD.js`](#jsforgemanadjs) | Dépenser du mana d'une autre couleur, et en compter la dépense | 2 | 73 |
 | [`forgeDeclencheursF.js`](#jsforgedeclencheursfjs) | Des déclencheurs de plus, III | 1 | 72 |
 | [`forgeMotsClesG.js`](#jsforgemotsclesgjs) | Les mots-clés, IV | 0 | 73 |
+| [`forgeIncrement.js`](#jsforgeincrementjs) | Increment : le mana dépensé contre la plus petite mesure | 0 | 30 |
+| [`forgePompesB.js`](#jsforgepompesbjs) | Les mots-clés qu'une pompe pose pour le tour, II | 0 | 42 |
+| [`forgeDeclencheursG.js`](#jsforgedeclencheursgjs) | Les déclencheurs, VII | 0 | 30 |
 | [`forgeMarqueursC.js`](#jsforgemarqueurscjs) | Marqueurs et dés : des paramètres de plus | 0 | 56 |
 | [`forgeFouilles.js`](#jsforgefouillesjs) | Fouiller, chercher : ce que le moteur en dit | 0 | 46 |
 | [`jeuRevelations.js`](#jsjeurevelationsjs) | Montrer toutes les cartes révélées | 2 | 42 |
@@ -236,6 +241,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeManaRestreintB.js`](#jsforgemanarestreintbjs) | Engager à la main une source de mana restreint | 2 | 62 |
 | [`forgeClones.js`](#jsforgeclonesjs) | Un clone qui garde les marqueurs de son modèle | 0 | 34 |
 | [`forgeFiltresE.js`](#jsforgefiltresejs) | Des filtres et des désignations qui n'étaient lus de personne | 6 | 241 |
+| [`forgeFiltresF.js`](#jsforgefiltresfjs) | Des propriétés de filtre, VI | 0 | 24 |
 | [`forgeVieDuTour.js`](#jsforgeviedutourjs) | Les joueurs que la vie perdue ce tour désigne | 0 | 19 |
 | [`forgeRituels.js`](#jsforgerituelsjs) | Les rituels d'EDHREC | 0 | 187 |
 | [`forgeRituelsB.js`](#jsforgerituelsbjs) | Les rituels d'EDHREC : boucles, votes, saisons | 2 | 190 |
@@ -251,6 +257,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeArtefactsF.js`](#jsforgeartefactsfjs) | Les artefacts d'EDHREC : des cartes qui changent de règle | 2 | 119 |
 | [`forgeArtefactsG.js`](#jsforgeartefactsgjs) | Les artefacts d'EDHREC : l'équipement | 0 | 82 |
 | [`forgeArtefactsH.js`](#jsforgeartefactshjs) | Les artefacts d'EDHREC : dés, jetons, début de tour | 0 | 97 |
+| [`forgeAttaches.js`](#jsforgeattachesjs) | Quand un attachement se pose | 0 | 66 |
 | [`forgeArtefactsI.js`](#jsforgeartefactsijs) | Les artefacts d'EDHREC : le combat | 0 | 96 |
 | [`forgeArtefactsJ.js`](#jsforgeartefactsjjs) | Les artefacts d'EDHREC : les remplacements | 3 | 175 |
 | [`forgeEnchantements.js`](#jsforgeenchantementsjs) | Les enchantements d'EDHREC : de petites pièces | 0 | 105 |
@@ -1352,7 +1359,7 @@ Lire un script de carte de Forge. *8 fonctions, 126 lignes, 6 Ko.*
 
 ## js/forgeCouverture.js
 
-Ce qu'une carte de Forge demande au moteur. *9 fonctions, 198 lignes, 12 Ko.*
+Ce qu'une carte de Forge demande au moteur. *9 fonctions, 204 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1605,7 +1612,7 @@ Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 267 lign
 
 ## js/jeuActions.js
 
-Exécuter une action choisie à la priorité. *7 fonctions, 290 lignes, 15 Ko.*
+Exécuter une action choisie à la priorité. *7 fonctions, 292 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1893,7 +1900,7 @@ Chaque joueur, à la fin de son tour. *2 fonctions, 42 lignes, 2.4 Ko.*
 
 ## js/jeuTour.js
 
-Les étapes d'un tour. *6 fonctions, 134 lignes, 5.7 Ko.*
+Les étapes d'un tour. *6 fonctions, 136 lignes, 5.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2087,7 +2094,7 @@ Les expressions de Forge, suite : la mémoire, les. *7 fonctions, 165 lignes, 11
 
 ## js/forgeDefini.js
 
-Ce que `Defined$` désigne. *6 fonctions, 154 lignes, 10 Ko.*
+Ce que `Defined$` désigne. *6 fonctions, 156 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2270,7 +2277,7 @@ Les choix de Forge : une couleur, un type, une. *7 fonctions, 185 lignes, 11 Ko.
 
 ## js/forgeCopies.js
 
-Les copies de Forge : un jeton copie d'un. *4 fonctions, 134 lignes, 8.5 Ko.*
+Les copies de Forge : un jeton copie d'un. *4 fonctions, 138 lignes, 8.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3205,6 +3212,27 @@ Des statiques que le moteur ne connaissait pas. *10 fonctions, 164 lignes, 8.8 K
 | `coutManaSup(P, o, c)` | Le coût d'une capacité de mana de cet objet, vie en plus s'il y a lieu (js/jeuMana.js `sourcesMana()`). |
 | `hexproofIgnore(P, o, ctrl)` | Qui cible (`ctrl`) peut-il ignorer la défense talismanique de cet objet ? Seuls les objets sont jugés : le linceul d'un joueur ne vient que d'effets d'un tour (js/forgeProtections.js),… |
 
+## js/forgeInterditsB.js
+
+Ce qu'on ne peut pas faire, II. *0 fonctions, 51 lignes, 2.8 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `NOM_COULEUR_FORGE` | —— Devenir de la couleur choisie —————————————————————————————————————— Foraging Wickermaw, Mondo Gecko, Blind Seer… : `Animate \| Colors$ ChosenColor`. |
+
+## js/forgeDestructions.js
+
+« Si elle devait être détruite, à la place… ». *2 fonctions, 62 lignes, 3.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `chaineDestruction(face, nom)` | La chaîne d'un remplacement de destruction, ou `null`. |
+| `remplacementDestruction(P, o)` | Le remplacement qui vaut pour cet objet, s'il y en a un. |
+
+| Donnée | Rôle |
+|---|---|
+| `CHAINES_DESTRUCTION` | — |
+
 ## js/forgeEffetsM.js
 
 Des effets et des déclencheurs de plus. *0 fonctions, 57 lignes, 3.1 Ko.*
@@ -3265,6 +3293,18 @@ Les mots-clés, IV. *0 fonctions, 73 lignes, 4.6 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `MOTS_SANS_EFFET_EN_JEU` | — |
+
+## js/forgeIncrement.js
+
+Increment : le mana dépensé contre la plus petite mesure. *0 fonctions, 30 lignes, 1.6 Ko.*
+
+## js/forgePompesB.js
+
+Les mots-clés qu'une pompe pose pour le tour, II. *0 fonctions, 42 lignes, 2.2 Ko.*
+
+## js/forgeDeclencheursG.js
+
+Les déclencheurs, VII. *0 fonctions, 30 lignes, 1.5 Ko.*
 
 ## js/forgeMarqueursC.js
 
@@ -3465,6 +3505,10 @@ Des filtres et des désignations qui n'étaient lus de personne. *6 fonctions, 2
 | `SOUSTYPES_TERRAIN_F` | Les sous-types de terrain (hors basiques) : Desert, Gate, Locus, Urza's… sans les confondre avec ceux d'une créature. |
 | `TYPES_AU_CHOIX` | Giver of Runes : « protection from colorless or from the color of your choice » ; Pippin : « from the card type of your choice ». |
 
+## js/forgeFiltresF.js
+
+Des propriétés de filtre, VI. *0 fonctions, 24 lignes, 1 Ko.*
+
 ## js/forgeVieDuTour.js
 
 Les joueurs que la vie perdue ce tour désigne. *0 fonctions, 19 lignes, 1.2 Ko.*
@@ -3570,11 +3614,15 @@ Les artefacts d'EDHREC : des cartes qui changent de règle. *2 fonctions, 119 li
 
 ## js/forgeArtefactsG.js
 
-Les artefacts d'EDHREC : l'équipement. *0 fonctions, 82 lignes, 5.1 Ko.*
+Les artefacts d'EDHREC : l'équipement. *0 fonctions, 82 lignes, 5.2 Ko.*
 
 ## js/forgeArtefactsH.js
 
 Les artefacts d'EDHREC : dés, jetons, début de tour. *0 fonctions, 97 lignes, 5.9 Ko.*
+
+## js/forgeAttaches.js
+
+Quand un attachement se pose. *0 fonctions, 66 lignes, 3.3 Ko.*
 
 ## js/forgeArtefactsI.js
 

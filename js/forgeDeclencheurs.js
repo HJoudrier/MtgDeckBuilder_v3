@@ -136,7 +136,7 @@ function forgeDeclenche(P, ec, e, s) {
   if (ec.viaMana && e.t === 'active' && !(([...P.pile].reverse().find(x => x.capacite && x.source === e.id) || {}).manaDeSources || []).includes(s.id)) return false;
   const cle = s.id + '|' + (ec.uid || t.Mode);
   if (MODES_PAR_LOT.has(t.Mode) && P._lot && P._lot.has(cle)) return false;
-  const limite = t.ActivationLimit ? +t.ActivationLimit : t.FirstTime === 'True' || t.Valiant === 'True' ? 1 : 0;
+  const limite = t.ActivationLimit ? +t.ActivationLimit : (t.FirstTime === 'True' && t.Mode !== 'CounterTypeAddedAll') || t.Valiant === 'True' ? 1 : 0;
   if (!P.declTour || P.declTour.tour !== P.tour) P.declTour = {tour: P.tour, m: new Map()};
   if (limite && (P.declTour.m.get(cle) || 0) >= limite) return false;
   const env = {face: ec.face, ctx: {evt: e, cibles: [], memo: [], memoJ: []}, src: s, ctrl: s.ctrl, op: {}};
