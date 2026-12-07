@@ -237,6 +237,14 @@ js/                 modules, chargés dans cet ordre :
   forgeCoutsE.js        la réduction de coût du plot (Static.Plotting) et du déverrouillage d'une Room (Static.Unlock)
   forgeEchanges.js      ExchangeControl : CantFizzle (la cible évanouie ne contrecarre pas), RememberExchanged
   forgeDessusBib.js     la condition TopCardOfLibraryIs d'une statique
+  forgeMarqueursD.js    MoveCounter vers une créature qu'on choisit (ValidDefined)
+  forgeDefiniD.js       DiscardedCards, ExiledCards, Exiled : ce que le coût a défaussé ou exilé
+  forgeMelange.js       ChangeZone désigné vers la bibliothèque : le Shuffle se joue
+  forgeDegatsTour.js    les dégâts de trop du tour (NumDamageThisTurn), les dégâts reçus par contrôleur
+  forgePhasesEnPlus.js  AddPhase avec son déclencheur retardé ; Count$CardNumAttacksThisTurn
+  forgeChoixPuissances.js ChooseCard WithDifferentPowers
+  forgeXMin.js          XMin : « X can't be 0 »
+  forgeEffetsQ.js       PumpAll SharedKeywords (Odric), Mana CombatMana (Roku)
   forgeAttaches.js      « whenever it becomes attached » : l'évènement `attache`, `TriggeredTarget` comme hôte
   forgeDeclencheursG.js fourrager (`Forage`), `CounterTypeAddedAll`, `Taps | NoResolvingCheck`
   forgeInterditsB.js    CantTransform, CantCrew, la somme des modes d'une statique

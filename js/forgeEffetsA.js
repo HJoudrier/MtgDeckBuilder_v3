@@ -105,7 +105,7 @@ function dansOrigine(o, origine) {
 
 forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'Shuffle', 'Tapped', 'LibraryPosition',
   'GainControl', 'RememberChanged', 'DefinedPlayer', 'Chooser', 'ShuffleNonMandatory', 'NoLooking', 'Reorder', 'Duration',
-  'WithCountersType', 'WithCountersAmount', 'OriginAlternative', 'FaceDown', 'ShareLandType', 'NumCards'], function* (P, t, env) {
+  'WithCountersType', 'WithCountersAmount', 'OriginAlternative', 'FaceDown', 'ShareLandType', 'NumCards', 'Exactly'], function* (P, t, env) {
   const dest = zoneForge(t.Destination), ctx = env.ctx;
   if (!dest) return;
   /* « Exile … until ~ leaves the battlefield » : si l'hôte est déjà parti,
@@ -144,12 +144,12 @@ forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'S
       while (pris.length < n) {
         const noms = pris.map(id => obj(P, id).def.nom);
         const reste = ids.filter(id => !pris.includes(id) && !noms.includes(obj(P, id).def.nom));
-        const un = yield* choisitCartes(P, qui, reste, 1, texte, 'cartes', t.Mandatory === 'True' ? 1 : 0);
+        const un = yield* choisitCartes(P, qui, reste, 1, texte, 'cartes', t.Mandatory === 'True' || t.Exactly === 'True' ? 1 : 0);
         if (!un.length) break;
         pris.push(un[0]);
       }
     } else if (chaqueFiltres(t.ChangeType)) pris = yield* choisitChacun(P, qui, ids, chaqueFiltres(t.ChangeType), env);
-    else pris = yield* choisitCartes(P, qui, ids, n, texte, 'cartes', t.Mandatory === 'True' ? n : 0);
+    else pris = yield* choisitCartes(P, qui, ids, n, texte, 'cartes', t.Mandatory === 'True' || t.Exactly === 'True' ? n : 0);
     objets = pris.map(id => obj(P, id));
     if (zones.includes('bibliotheque') && t.Shuffle !== 'False' && t.NoShuffle !== 'True') ctx._melange = j;
   } else objets = objetsForge(P, t, env).filter(o => dansOrigine(o, t.Origin));

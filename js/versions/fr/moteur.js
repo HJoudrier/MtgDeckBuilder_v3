@@ -225,6 +225,7 @@ Object.assign(VERSION_FR, {
   'q.recommencer': "Recommencer ?",
   'qv.porteurAnneau': "Porteur de l’Anneau",
   'qv.deplacerMarqueursDe': "Déplacer les marqueurs de…",
+  'qv.deplacerMarqueursVers': "Déplacer les marqueurs vers…",
   'qv.ajouter': "Ajouter",
   'qv.retirer': "Retirer",
   'q.marqueursSur': "Marqueurs {genre} sur {carte}",

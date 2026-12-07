@@ -232,9 +232,9 @@ forgeEffet('PutCounter', ['CounterType', 'CounterNum', 'ETB'], function* (P, t, 
   const l = env.op.slot != null ? ciblesForge(P, env, false) : forgeDefinis(P, t.Defined || 'Self', env);
   l.forEach(x => {
     if (x.j != null) {
-      const J = P.joueurs[x.j];
-      if (g === 'energy') J.energie = (J.energie || 0) + n; else if (g === 'poison') J.poison += n;
-      else (J.marqueurs = J.marqueurs || {})[g] = ((J.marqueurs || {})[g] || 0) + n;
+      const J = P.joueurs[x.j], m = quantiteRemplacee(P, 'AddCounter', n, {genre: g, o: null, j: x.j, src: env.src});
+      if (g === 'energy') J.energie = (J.energie || 0) + m; else if (g === 'poison') J.poison += m;
+      else (J.marqueurs = J.marqueurs || {})[g] = ((J.marqueurs || {})[g] || 0) + m;
       return;
     }
     if (x.zone === 'champ' && !x.lki) poseMarqueurs(P, x, g, n, env.src);

@@ -225,6 +225,7 @@ Object.assign(VERSION_EN, {
   'q.recommencer': "Repeat?",
   'qv.porteurAnneau': "Ring-bearer",
   'qv.deplacerMarqueursDe': "Move the counters from…",
+  'qv.deplacerMarqueursVers': "Move the counters onto…",
   'qv.ajouter': "Add",
   'qv.retirer': "Remove",
   'q.marqueursSur': "{genre} counters on {carte}",

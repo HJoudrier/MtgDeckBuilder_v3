@@ -37,13 +37,16 @@ function* paieAutre(P, j, o, c) {
     const ids = P.joueurs[j].main.filter(id => id !== o.id && (!c.defausse.desc || correspond(P, obj(P, id), c.defausse.desc, o, j)));
     const pris = yield* choisitCartes(P, j, ids, c.defausse.n, c.defausse.exil ? msg('qv.exilerMain') : msg('qv.defausser'), 'defausse');
     /* « If the discarded card was a creature card » : ce que le coût a défaussé se lit à la résolution (`Discarded`, js/forgeFiltresE.js). */
-    P.coutPaye = {...(P.coutPaye || {}), defausses: pris.map(id => { if (c.defausse.exil) return deplace(P, id, 'exil'); return defausseCarte(P, id, j); })};
+    const rendus = pris.map(id => { if (c.defausse.exil) return deplace(P, id, 'exil'); return defausseCarte(P, id, j); });
+    P.coutPaye = {...(P.coutPaye || {}), defausses: rendus, ...(c.defausse.exil ? {exiles: [...((P.coutPaye || {}).exiles || []), ...rendus]} : {})};
   }
   const J = P.joueurs[j];
   if (c.defausseTout) J.main.slice().forEach(id => defausseCarte(P, id, j));
   if (c.exileCimetiere) {
     const ids = J.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.exileCimetiere.desc, o, j));
-    (yield* choisitCartes(P, j, ids, c.exileCimetiere.n, msg('qv.exilerCimetiere'))).forEach(id => deplace(P, id, 'exil'));
+    const partis = (yield* choisitCartes(P, j, ids, c.exileCimetiere.n, msg('qv.exilerCimetiere'))).map(id => deplace(P, id, 'exil'));
+    /* Ce que le coût a exilé se lit à la résolution (`Exiled`, js/forgeDefiniD.js). */
+    P.coutPaye = {...(P.coutPaye || {}), exiles: [...((P.coutPaye || {}).exiles || []), ...partis]};
     /* Fourrager (js/forgeDeclencheursG.js) : le coût payé est un évènement, que « whenever you forage » écoute. */
     if (c.exileCimetiere.forage) emet(P, {t: 'forage', joueur: j, source: o.id});
   }
@@ -56,7 +59,7 @@ function* paieAutre(P, j, o, c) {
   if (c.pioche) yield* pioche(P, j, c.pioche);
   if (c.equipage) yield* paieEquipage(P, j, o, c.equipage);
   if (coutSpecial(c)) yield* paieAutreB(P, j, o, c);
-  if (c.defausseSoi && obj(P, o.id)) { lki = instantane(P, o); defausseCarte(P, o.id, j); }
+  if (c.defausseSoi && obj(P, o.id)) { lki = instantane(P, o); P.coutPaye = {...(P.coutPaye || {}), defausses: [...((P.coutPaye || {}).defausses || []), defausseCarte(P, o.id, j)]}; }
   if (c.sacSoi && obj(P, o.id)) { lki = instantane(P, o); sacrifie(P, o.id); }
   if (c.exileSoi && obj(P, o.id)) { lki = instantane(P, o); deplace(P, o.id, 'exil'); }
   /* Renvoyer la carte elle-même en main (« Return CARDNAME to its owner's hand »). */
