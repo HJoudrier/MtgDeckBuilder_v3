@@ -150,7 +150,7 @@ function motCleForge(def, k, face, jetons) {
       def.coutsAuChoix = cs.map((c, i) => ({cout: c.cout, texte: reste[i]})); return true;
     }
     /* Le partenaire ne joue qu'à la construction du deck. */
-    case 'Partner': return true;
+    case 'Partner': def.params.partenaireLibre = true; return true;
     case 'ETBReplacement': return entreeForgeMotCle(def, face, jetons, reste);
     case 'Changeling': def.params.changelin = true; return !reste.length;
     /* L'entretien cumulatif : du mana, ou des points de vie, un sacrifice

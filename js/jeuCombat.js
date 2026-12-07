@@ -27,7 +27,7 @@ function peutBloquer(P, b, a) {
   /* La traversée imprimée, celle qu'une pompe accorde (Fabled Path of Searo Point), celle qu'un effet ôte (Hammerheim). */
   const passe = a.mods.some(m => m.sansPassage) ? null : [...(a.def.params.passage || []), ...a.mods.flatMap(m => m.passage || [])];
   if (passe && champDe(P, b.ctrl).some(l => estType(l, 'land') && passe.some(f => forgeValideObjet(P, l, f, null, b.ctrl, null, true)))) return false;
-  if (ca.pasPar && ca.pasPar.some(x => forgeValideObjet(P, b, x.v, x.src, x.src.ctrl, null, true))) return false;
+  if (ca.pasPar && ca.pasPar.some(x => x.joueur ? forgeValideJoueur(P, b.ctrl, x.v, x.src.ctrl) : forgeValideObjet(P, b, x.v, x.src, x.src.ctrl, null, true))) return false;
   if ((ca.mots & MOT.VOL) && !(cb.mots & (MOT.VOL | MOT.PORTEE))) return false;
   /* Ombre, cavalerie, furtivité (js/forgeMotsClesB.js). */
   if (!!a.def.params.ombre !== !!b.def.params.ombre) return false;
@@ -44,7 +44,7 @@ function peutBloquer(P, b, a) {
 function* declareAttaquants(P) {
   const j = P.actif;
   const cands = champDe(P, j).filter(o => peutAttaquer(P, o)).map(o => o.id);
-  P.combat = {attaquants: new Map(), bloqueurs: new Map(), bloquesPar: new Map(), blocsSup: new Map(), frappe: new Set(), bloque: new Set()};
+  P.combat = {attaquants: new Map(), bloqueurs: new Map(), bloquesPar: new Map(), blocsSup: new Map(), frappe: new Set(), bloque: new Set(), forces: new Set()};
   if (!cands.length) return 0;
   const defenseurs = adversaires(P, j).map(i => ({j: i}));
   P.champ.forEach(id => { const o = obj(P, id); if (o.ctrl !== j && estType(o, 'planeswalker')) defenseurs.push({pw: id}); });
@@ -75,6 +75,7 @@ function* declareAttaquants(P) {
   for (const [id, def] of choisis) {
     const o = obj(P, id);
     P.combat.attaquants.set(id, def);
+    if (doitAttaquer(P, o)) P.combat.forces.add(id);
     P.attaquantsTour = (P.attaquantsTour || 0) + 1;
     if (!aMot(P, o, MOT.VIGILANCE)) engageObjet(P, o, false, true);
     /* Le rang de cette attaque pour ce permanent, ce tour (« attacks for the first time each turn »). */

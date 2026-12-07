@@ -42,7 +42,7 @@ function joueurStatique(P, j, v, src, env) { return !v || forgeValideJoueur(P, j
 function objetOuRien(P, o, v, src, env) { return !v || (!!o && forgeValideObjet(P, o, v, src, src.ctrl, env, true)); }
 function zoneOuRien(v, zone) { return !v || v.split(',').some(z => ZONES_FORGE[z.trim()] === zone); }
 
-[['MustAttack', ['ValidCreature']], ['MustBlock', ['ValidCreature']], ['CantBeCast', ['ValidCard', 'Caster', 'Origin', 'NumLimitEachTurn', 'OnlySorcerySpeed']],
+[['MustAttack', ['ValidCreature']], ['MustBlock', ['ValidCreature']], ['CantBeCast', ['ValidCard', 'Caster', 'Origin', 'NumLimitEachTurn', 'OnlySorcerySpeed', 'Phases', 'cmcGT']],
   ['CastWithFlash', ['ValidCard', 'ValidSA', 'Caster', 'AffectedZone']], ['CantBeActivated', ['ValidCard', 'ValidSA', 'Activator', 'AffectedZone']],
   ['CanAttackDefender', ['ValidCard']], ['MinMaxBlocker', ['ValidCard', 'Min', 'Max']], ['CombatDamageToughness', ['ValidCard']],
   ['CantGainLife', ['ValidPlayer']], ['CantPreventDamage', ['ValidSource', 'IsCombat']],
@@ -65,6 +65,9 @@ function sortInterdit(P, j, o, depuis, d) {
     if (!joueurStatique(P, j, t.Caster, src, env) || !zoneOuRien(t.Origin, depuis)) return false;
     if (t.ValidCard && !forgeValideDef(d, t.ValidCard, src.ctrl, j, o.id, null, null, depuis)) return false;
     if (t.OnlySorcerySpeed === 'True' && enPhasePrincipale(P, j)) return false;
+    /* Marisi : pas de sort pendant le combat. Lavinia : pas de sort plus cher que le nombre de terrains du lanceur. */
+    if (t.Phases && !dansPhases(P, t.Phases)) return false;
+    if (t.cmcGT && mvDe(o) <= (t.cmcGT === 'Land' ? champDe(P, j).filter(l => estType(l, 'land')).length : forgeNombre(P, t.cmcGT, env))) return false;
     if (t.NumLimitEachTurn) {
       const deja = P.joueurs[j].sortsTour.filter(x => !t.ValidCard || forgeValideDef(x, t.ValidCard, src.ctrl, j)).length;
       if (deja < forgeNombre(P, t.NumLimitEachTurn, env)) return false;

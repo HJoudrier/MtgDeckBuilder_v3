@@ -153,9 +153,11 @@ forgeStatique('CantBlock', ['ValidCard'], (P, src, s, o, r) => { if (viseForge(P
 /* « Can't attack or block », écrit en un seul mode. */
 forgeSait('stat', 'CantAttack,CantBlock');
 forgeSait('param', 'CantAttack,CantBlock.ValidCard');
-forgeStatique('CantBlockBy', ['ValidAttacker', 'ValidBlocker'], (P, src, s, o, r) => {
+forgeStatique('CantBlockBy', ['ValidAttacker', 'ValidBlocker', 'ValidDefender'], (P, src, s, o, r) => {
   if (!viseForge(P, src, s, o, 'ValidAttacker')) return;
-  if (!s.t.ValidBlocker) r.mots |= MOT.IMBLOCABLE;
+  /* Nightkin Ambusher : le défenseur est un joueur (« as long as defending player has a rad counter »). */
+  if (s.t.ValidDefender) (r.pasPar = r.pasPar || []).push({v: s.t.ValidDefender, src, joueur: true});
+  else if (!s.t.ValidBlocker) r.mots |= MOT.IMBLOCABLE;
   else (r.pasPar = r.pasPar || []).push({v: s.t.ValidBlocker, src});
 });
 forgeStatique('ReduceCost', ['ValidCard', 'Type', 'Activator', 'Amount', 'EffectZone'], () => {});
