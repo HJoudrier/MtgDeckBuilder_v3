@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2371 fonctions**, 452 modules, 3175 Ko de JavaScript.
+**2373 fonctions**, 455 modules, 3180 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -110,7 +110,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuFacesB.js`](#jsjeufacesbjs) | Les faces, suite : jour et nuit, loups-garous, | 7 | 75 |
 | [`jeuPermis.js`](#jsjeupermisjs) | Jouer une carte depuis une autre zone | 9 | 103 |
 | [`jeuPrepare.js`](#jsjeupreparejs) | Lancer le sort d'une créature préparée | 2 | 37 |
-| [`jeuPile.js`](#jsjeupilejs) | La priorité, la pile, la résolution | 5 | 153 |
+| [`jeuPile.js`](#jsjeupilejs) | La priorité, la pile, la résolution | 5 | 155 |
 | [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 15 | 255 |
 | [`jeuRepartition.js`](#jsjeurepartitionjs) | Répartir des blessures : celui qui les inflige décide | 2 | 46 |
 | [`jeuSeries.js`](#jsjeuseriesjs) | Chaque joueur, à la fin de son tour | 2 | 42 |
@@ -219,6 +219,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgePompesB.js`](#jsforgepompesbjs) | Les mots-clés qu'une pompe pose pour le tour, II | 0 | 42 |
 | [`forgeDeclencheursG.js`](#jsforgedeclencheursgjs) | Les déclencheurs, VII | 0 | 30 |
 | [`forgeCoutsD.js`](#jsforgecoutsdjs) | Des coûts qui retiennent une carte | 3 | 69 |
+| [`forgeCoutsE.js`](#jsforgecoutsejs) | Les coûts de plot et de déverrouillage qui baissent | 2 | 57 |
+| [`forgeEchanges.js`](#jsforgeechangesjs) | L'échange de contrôle, ses suites et sa cible évanouie | 0 | 22 |
+| [`forgeDessusBib.js`](#jsforgedessusbibjs) | La condition « la carte du dessus de sa bibliothèque » | 0 | 22 |
 | [`forgeWarp.js`](#jsforgewarpjs) | Warp, depuis la main et depuis le cimetière | 2 | 57 |
 | [`forgeFinalite.js`](#jsforgefinalitejs) | Entrer avec un marqueur parce qu'on a été lancé d'ailleurs | 1 | 50 |
 | [`forgeDefausseDefinie.js`](#jsforgedefaussedefiniejs) | Défausser des cartes désignées | 0 | 22 |
@@ -1868,7 +1871,7 @@ Lancer le sort d'une créature préparée. *2 fonctions, 37 lignes, 1.7 Ko.*
 
 ## js/jeuPile.js
 
-La priorité, la pile, la résolution. *5 fonctions, 153 lignes, 8.7 Ko.*
+La priorité, la pile, la résolution. *5 fonctions, 155 lignes, 9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3345,6 +3348,27 @@ Des coûts qui retiennent une carte. *3 fonctions, 69 lignes, 3.5 Ko.*
 | `cartesDeZoneCout(P, j, zone)` | Les cartes qu'une zone nommée par Forge offre à un choix. |
 | `partiesChoixCout(texte)` | « Creature.YouCtrl+inZoneBattlefield;Creature.YouOwn+inZoneExile+warped » : chaque partie dit sa zone et son filtre. |
 | `candidatsChoixCout(P, j, o, c)` | — |
+
+## js/forgeCoutsE.js
+
+Les coûts de plot et de déverrouillage qui baissent. *2 fonctions, 57 lignes, 2.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `reductionFamille(P, j, famille)` | Ce que les statiques de la famille retirent au générique d'un coût payé par le joueur j. |
+| `coutComplot(P, j, o)` | Le coût de plot d'une carte de la main, une fois les réductions retranchées : elles ne mordent que sur le générique. |
+
+| Donnée | Rôle |
+|---|---|
+| `FAMILLES_COUT` | La famille de coût que la statique vise, ou null si elle vise autre chose. |
+
+## js/forgeEchanges.js
+
+L'échange de contrôle, ses suites et sa cible évanouie. *0 fonctions, 22 lignes, 1.3 Ko.*
+
+## js/forgeDessusBib.js
+
+La condition « la carte du dessus de sa bibliothèque ». *0 fonctions, 22 lignes, 1.1 Ko.*
 
 ## js/forgeWarp.js
 

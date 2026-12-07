@@ -204,7 +204,7 @@ OPS.ninjutsu = function* (P, op, ctx) {
    d'un rituel ; elle se lancera gratuitement à partir du tour suivant. */
 function* complote(P, j, a) {
   const o = obj(P, a.id);
-  if (!o || o.zone !== 'main' || !o.def.complot || !paieMana(P, j, o.def.complot, 0)) return false;
+  if (!o || o.zone !== 'main' || !o.def.complot || !paieMana(P, j, coutComplot(P, j, o), 0)) return false;
   const n = deplace(P, a.id, 'exil');
   obj(P, n).complotTour = P.tour;
   jn(P, 'jn.complote', {jo: P.joueurs[j].nom, carte: o.def.nom});
@@ -214,5 +214,5 @@ function* complote(P, j, a) {
 /* Les actions de plot d'un joueur. */
 function actionsComplot(P, j, rituel) {
   if (!rituel) return [];
-  return P.joueurs[j].main.filter(id => obj(P, id).def.complot && planPaiement(P, j, obj(P, id).def.complot, 0)).map(id => ({k: 'comploter', id}));
+  return P.joueurs[j].main.filter(id => obj(P, id).def.complot && planPaiement(P, j, coutComplot(P, j, obj(P, id)), 0)).map(id => ({k: 'comploter', id}));
 }

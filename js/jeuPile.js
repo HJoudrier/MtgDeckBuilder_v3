@@ -71,7 +71,9 @@ function* resoudre(P, item) {
       return ok;
     });
   }
-  if (avait && !reste) {
+  /* « This ability still resolves if its target becomes illegal » (CantFizzle) : le reste de la chaîne se joue sans cible. */
+  const toujours = item.effets.some(ef => (ef.ops || []).some(op => op.t && op.t.CantFizzle === 'True'));
+  if (avait && !reste && !toujours) {
     jn(P, 'jn.plusDeCible', {carte: item.sort ? item.def.nom : item.nom});
     if (item.sort && obj(P, item.id)) deplace(P, item.id, 'cimetiere');
     return;
