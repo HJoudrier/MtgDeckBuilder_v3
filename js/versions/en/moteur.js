@@ -147,6 +147,7 @@ Object.assign(VERSION_EN, {
   'qv.exilerUnCimetiere': "Exile from a graveyard",
   'qv.exilVersCimetiere': "From exile to the graveyard",
   'qv.sousBibliotheque': "To the bottom of the library",
+  'qv.champion': "Choose the creature to exile (or it is sacrificed)",
   'qv.contempleExile': "Behold a card to exile",
   'qv.choisirCarte': "Choose a card",
   'qv.mettreDessus': "Put on top",

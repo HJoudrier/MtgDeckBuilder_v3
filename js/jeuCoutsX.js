@@ -91,8 +91,10 @@ function gardeAutre(P, j, effets) {
     const o = typeof c === 'number' ? obj(P, c) : null;
     const g = o && o.zone === 'champ' && o.ctrl !== j && (car(P, o).mots & MOT.GARDE) && o.def.params.gardeAutre;
     if (!g) return;
-    r = r ? {...r, vie: (r.vie || 0) + (g.vie || 0), ...(g.defausse ? {defausse: {n: ((r.defausse || {}).n || 0) + g.defausse.n}} : {}),
-      ...(g.sac ? {sac: g.sac} : {})} : {...g};
+    /* Raubahn : « Ward—Pay life equal to its power » — la vie se lit sur la créature gardée. */
+    const vie = g.vieForce ? car(P, o).force : g.vie || 0;
+    r = r ? {...r, vie: (r.vie || 0) + vie, ...(g.defausse ? {defausse: {n: ((r.defausse || {}).n || 0) + g.defausse.n}} : {}),
+      ...(g.sac ? {sac: g.sac} : {})} : {...g, ...(g.vieForce ? {vie} : {})};
   })));
   return r;
 }

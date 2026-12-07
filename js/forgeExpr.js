@@ -126,7 +126,8 @@ function forgeExpression(P, expr, env, prof) {
   if (tete === 'Targeted' || tete === 'ParentTargeted') return caracForge(P, cibleForge(P, env, tete === 'ParentTargeted'), q);
   if (tete === 'Remembered') return q === 'Amount' ? (ctx.memo || []).length : caracForge(P, passeOuPresent(P, (ctx.memo || [])[0]), q);
   /* Une capacité sur la pile n'a plus que `coutPaye` : le sacrifice du coût s'y lit (Slobad). */
-  if (tete === 'Sacrificed') return caracForge(P, (ctx.sacrifies || (ctx.coutPaye && ctx.coutPaye.sacrifies) || [])[0], q);
+  /* Sacrifier la carte elle-même (Transfigure) : rien dans la liste, la dernière image de la source en tient lieu. */
+  if (tete === 'Sacrificed') return caracForge(P, (ctx.sacrifies || (ctx.coutPaye && ctx.coutPaye.sacrifies) || [])[0] || ctx.lki || (env.src && env.src.lki ? env.src : null), q);
   if (tete === 'PlayerCountOpponents') return adversaires(P, ctrl).length;
   if (tete !== 'Count') return 0;
   let k;
