@@ -233,6 +233,7 @@ js/                 modules, chargés dans cet ordre :
   forgeExprF.js         TriggeredTarget$Valid, TriggeredPlayersTargets, attackedBySourceThisTurn, TriggeredActivator, « can only attack alone »
   forgeDeclencheursH.js GiveGift, Discover, AbilityResolves (dernier chapitre), TriggeredCardOpponent, étapes de fin de plus
   forgeMotsClesH.js     Offering, Transfigure, Reinforce:X, Mobilize:X, Champion, Ward—vie égale à la force, Myriad/Annihilator accordés
+  forgeEffetsP.js       Boast, HiddenKeywords d'animation, monarque du début de tour, CanEnchantSource, doesNotShareNameWith, sharesCardTypeWith ValidExile
   forgeAttaches.js      « whenever it becomes attached » : l'évènement `attache`, `TriggeredTarget` comme hôte
   forgeDeclencheursG.js fourrager (`Forage`), `CounterTypeAddedAll`, `Taps | NoResolvingCheck`
   forgeInterditsB.js    CantTransform, CantCrew, la somme des modes d'une statique

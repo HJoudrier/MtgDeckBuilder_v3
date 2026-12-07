@@ -43,7 +43,8 @@ forgeSait('trig', 'SacrificedOnce');
 forgeSait('param', 'SacrificedOnce.ValidCard', 'SacrificedOnce.ValidPlayer');
 
 /* `ResolvedLimit$` : js/forgeDeclencheursC.js le réécrit en limite d'activation. */
-forgeMode('LifeLostAll', ['ValidPlayer', 'ResolvedLimit'], (P, t, e, s, env) => FORGE_MODES.LifeLost(P, t, e, s, env) && unSeulParLot(P, s, t, 'LL'));
+forgeMode('LifeLostAll', ['ValidPlayer', 'ResolvedLimit', 'ValidAmountEach'], (P, t, e, s, env) => FORGE_MODES.LifeLost(P, t, e, s, env) &&
+  (!t.ValidAmountEach || seuilForge(P, e.n || 0, t.ValidAmountEach, env)) && unSeulParLot(P, s, t, 'LL'));
 
 const meulee = (P, t, e, s, env) => e.t === 'zone' && !!e.meule && e.vers === 'cimetiere' &&
   joueurOuRien(P, (obj(P, e.id) || e.lki || {}).prop, t.ValidPlayer, s, env) && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env);

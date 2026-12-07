@@ -53,7 +53,8 @@ forgeSait('param', 'Sacrificed.Origin', 'Sacrificed.Destination');
 
 /* —— Lot F90 : monarque, intrigue, contre, marqueurs retirés, vie payée ———————————— */
 
-forgeMode('BecomeMonarch', ['ValidPlayer'], (P, t, e, s, env) => e.t === 'monarque' && joueurOuRien(P, e.joueur, t.ValidPlayer, s, env));
+forgeMode('BecomeMonarch', ['ValidPlayer', 'BeginTurn'], (P, t, e, s, env) => e.t === 'monarque' && joueurOuRien(P, e.joueur, t.ValidPlayer, s, env) &&
+  (!t.BeginTurn || (!!P.monarqueDebut && P.monarqueDebut.tour === P.tour && joueurOuRien(P, P.monarqueDebut.j, t.BeginTurn, s, env))));
 forgeMode('Connives', ['ValidCard'], (P, t, e, s, env) => e.t === 'connive' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env));
 
 /* « Whenever a spell or ability you control counters a spell » : `ValidCause$ SpellAbility.YouCtrl`. */

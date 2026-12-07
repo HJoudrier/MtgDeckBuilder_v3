@@ -46,7 +46,7 @@ function motCleLancementB(def, face, jetons, tete, reste) {
     }
     case 'Firebending': {
       /* X : la force de la créature ou le nombre de créatures contrôlées ; les marqueurs d'expérience ne se comptent pas ici. */
-      const suite = reste.slice(1).join(':'), x = reste[0] !== 'X' ? null : /power/.test(suite) ? 'force' : /number of creatures you control/.test(suite) ? 'creatures' : null;
+      const suite = reste.slice(1).join(':'), x = reste[0] !== 'X' ? null : /power/.test(suite) ? 'force' : /number of creatures you control/.test(suite) ? 'creatures' : /experience counters/.test(suite) ? 'experience' : null;
       if (!x && (reste.length !== 1 || !/^\d+$/.test(reste[0]))) return false;
       def.capacites.push({genre: 'declenchee', ecoutes: [{evt: 'attaque', sujet: 'soi'}], texte: 'Firebending ' + reste[0],
         effet: {ops: [{op: 'feu', n: x ? 0 : +reste[0], ...(x ? {x} : {}), hostile: false}], cibles: [], modes: null}});
@@ -229,7 +229,7 @@ OPS.cadeau = function* (P, op, ctx) {
    `videReserves()`). */
 OPS.feu = function* (P, op, ctx) {
   const J = P.joueurs[ctx.ctrl], s = sourceCtx(P, ctx);
-  const n = op.x === 'force' ? (s && !s.lki ? Math.max(0, car(P, s).force) : 0) : op.x === 'creatures' ? champDe(P, ctx.ctrl).filter(estCreature).length : op.n;
+  const n = op.x === 'force' ? (s && !s.lki ? Math.max(0, car(P, s).force) : 0) : op.x === 'creatures' ? champDe(P, ctx.ctrl).filter(estCreature).length : op.x === 'experience' ? marqueursJoueur(J, 'experience') : op.n;
   J.pool.R += n; J.feu = (J.feu || 0) + n; P.ver++;
 };
 

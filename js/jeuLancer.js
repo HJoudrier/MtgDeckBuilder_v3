@@ -224,7 +224,8 @@ function* prepareEffets(P, j, src, effet, couleurs, extra) {
     const plancher = m.minForge ? Math.max(0, forgeNombre(P, m.minForge.v, envM(m.minForge))) : m.min;
     if (ok.length < plancher) return null;
     const plafond = m.maxForge ? Math.max(plancher, forgeNombre(P, m.maxForge.v, envM(m.maxForge))) : m.max;
-    const r = yield question(P, j, 'modes', ok.map(o => o.texte), {min: plancher, max: Math.min(plafond, ok.length), multi: true, source: src && src.id, extra: {options: ok}});
+    /* Summon: Magus Sisters : le mode se tire au hasard, personne ne le choisit. */
+    const r = m.hasard && ok.length ? [entierHasard(P.rng, ok.length)] : yield question(P, j, 'modes', ok.map(o => o.texte), {min: plancher, max: Math.min(plafond, ok.length), multi: true, source: src && src.id, extra: {options: ok}});
     options = (Array.isArray(r) ? r : [r]).map(i => ok[i]).filter(Boolean);
     if (m.restr && src && P.cartes[src.cid]) { const k2 = P.cartes[src.cid]; k2.modesPris = k2.modesPris || {}; options.forEach(o => { k2.modesPris[o.texte] = P.tour; }); }
   }

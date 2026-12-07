@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2371 fonctions**, 451 modules, 3171 Ko de JavaScript.
+**2371 fonctions**, 452 modules, 3175 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -96,7 +96,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 201 |
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 2 | 99 |
-| [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 267 |
+| [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 268 |
 | [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 292 |
 | [`jeuVariantes.js`](#jsjeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 303 |
 | [`jeuVariantesB.js`](#jsjeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
@@ -131,7 +131,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 237 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 5 | 127 |
-| [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 262 |
+| [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 263 |
 | [`forgeEffetsC.js`](#jsforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 215 |
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 210 |
 | [`forgeEffetsE.js`](#jsforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 149 |
@@ -188,7 +188,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeMotsClesF.js`](#jsforgemotsclesfjs) | Les mots-clés, III | 2 | 147 |
 | [`forgeParadigme.js`](#jsforgeparadigmejs) | Paradigm | 1 | 39 |
 | [`forgeDesignes.js`](#jsforgedesignesjs) | Désigner, filtrer, choisir parmi | 1 | 74 |
-| [`forgeDeclencheursD.js`](#jsforgedeclencheursdjs) | Des déclencheurs de plus | 2 | 95 |
+| [`forgeDeclencheursD.js`](#jsforgedeclencheursdjs) | Des déclencheurs de plus | 2 | 96 |
 | [`forgeDeclencheursE.js`](#jsforgedeclencheursejs) | Des paramètres de déclencheurs de plus | 3 | 96 |
 | [`forgeRadiation.js`](#jsforgeradiationjs) | Les marqueurs de radiation | 0 | 49 |
 | [`forgeAnneau.js`](#jsforgeanneaujs) | L'Anneau vous tente, aux quatre niveaux | 2 | 51 |
@@ -213,7 +213,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeActivationsB.js`](#jsforgeactivationsbjs) | Compter les activations du tour | 5 | 95 |
 | [`forgeCapacitesAccordees.js`](#jsforgecapacitesaccordeesjs) | Avoir les capacités des autres | 0 | 44 |
 | [`forgeManaD.js`](#jsforgemanadjs) | Dépenser du mana d'une autre couleur, et en compter la dépense | 2 | 73 |
-| [`forgeDeclencheursF.js`](#jsforgedeclencheursfjs) | Des déclencheurs de plus, III | 1 | 72 |
+| [`forgeDeclencheursF.js`](#jsforgedeclencheursfjs) | Des déclencheurs de plus, III | 1 | 73 |
 | [`forgeMotsClesG.js`](#jsforgemotsclesgjs) | Les mots-clés, IV | 0 | 73 |
 | [`forgeIncrement.js`](#jsforgeincrementjs) | Increment : le mana dépensé contre la plus petite mesure | 0 | 30 |
 | [`forgePompesB.js`](#jsforgepompesbjs) | Les mots-clés qu'une pompe pose pour le tour, II | 0 | 42 |
@@ -282,6 +282,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
 | [`forgeDeclencheursH.js`](#jsforgedeclencheurshjs) | Les déclencheurs, VIII | 0 | 72 |
 | [`forgeMotsClesH.js`](#jsforgemotscleshjs) | Des mots-clés de plus, pour EDHREC | 0 | 98 |
+| [`forgeEffetsP.js`](#jsforgeeffetspjs) | Des effets et des filtres de plus, pour EDHREC | 0 | 61 |
 | [`iaValeur.js`](#jsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 127 |
 | [`iaPriorite.js`](#jsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -1616,7 +1617,7 @@ Les actions d'état, et un joueur qui perd. *2 fonctions, 99 lignes, 4.5 Ko.*
 
 ## js/jeuLancer.js
 
-Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 267 lignes, 16 Ko.*
+Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 268 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2212,7 +2213,7 @@ La porte des effets de Forge : `executeForge()`. *5 fonctions, 127 lignes, 8 Ko.
 
 ## js/forgeEffetsB.js
 
-Les effets de Forge : regarder la bibliothèque,. *7 fonctions, 262 lignes, 17 Ko.*
+Les effets de Forge : regarder la bibliothèque,. *7 fonctions, 263 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2476,7 +2477,7 @@ La pioche remplacée, Dredge, Miracle. *7 fonctions, 126 lignes, 6.5 Ko.*
 
 ## js/forgeDeclencheurs.js
 
-Quand une capacité déclenchée de Forge se. *10 fonctions, 149 lignes, 9.5 Ko.*
+Quand une capacité déclenchée de Forge se. *10 fonctions, 149 lignes, 9.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3062,7 +3063,7 @@ Désigner, filtrer, choisir parmi. *1 fonctions, 74 lignes, 4.7 Ko.*
 
 ## js/forgeDeclencheursD.js
 
-Des déclencheurs de plus. *2 fonctions, 95 lignes, 5.2 Ko.*
+Des déclencheurs de plus. *2 fonctions, 96 lignes, 5.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3309,7 +3310,7 @@ Dépenser du mana d'une autre couleur, et en compter la dépense. *2 fonctions, 
 
 ## js/forgeDeclencheursF.js
 
-Des déclencheurs de plus, III. *1 fonctions, 72 lignes, 4.7 Ko.*
+Des déclencheurs de plus, III. *1 fonctions, 73 lignes, 4.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3811,6 +3812,10 @@ Les déclencheurs, VIII. *0 fonctions, 72 lignes, 4 Ko.*
 ## js/forgeMotsClesH.js
 
 Des mots-clés de plus, pour EDHREC. *0 fonctions, 98 lignes, 6 Ko.*
+
+## js/forgeEffetsP.js
+
+Des effets et des filtres de plus, pour EDHREC. *0 fonctions, 61 lignes, 3.6 Ko.*
 
 ## js/iaValeur.js
 

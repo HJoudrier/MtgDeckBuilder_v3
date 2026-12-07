@@ -37,7 +37,7 @@ forgeMode('Taps', ['ValidCard', 'Attacker'], (P, t, e, s, env) => e.t === 'engag
   (t.Attacker !== 'True' || e.attaque));
 forgeMode('TapsForMana', ['ValidCard', 'Activator'], (P, t, e, s, env) => e.t === 'engage' && e.mana &&
   valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) && joueurOuRien(P, e.ctrl, t.Activator, s, env));
-forgeMode('Untaps', ['ValidCard'], (P, t, e, s, env) => e.t === 'degage' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env));
+forgeMode('Untaps', ['ValidCard', 'Phase'], (P, t, e, s, env) => e.t === 'degage' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) && (!t.Phase || dansPhases(P, t.Phase)));
 
 forgeMode('ChangesZoneAll', ['ValidCards', 'Origin', 'Destination'], (P, t, e, s, env) =>
   FORGE_MODES.ChangesZone(P, {Origin: t.Origin, Destination: t.Destination, ValidCard: t.ValidCards}, e, s, env));

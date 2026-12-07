@@ -80,7 +80,7 @@ forgeMode('AttackerBlocked', ['ValidCard'], (P, t, e, s, env) => e.t === 'estBlo
   (!t.ValidBlocker || (!!P.combat && (P.combat.bloquesPar.get(e.id) || []).some(b => valideOuRien(P, obj(P, b), t.ValidBlocker, s, env)))));
 forgeMode('Phase', ['Phase', 'ValidPlayer'], (P, t, e, s, env) => e.t === 'etape' && phasesForge(t).includes(e.etape) &&
   joueurOuRien(P, e.actif, t.ValidPlayer, s, env));
-forgeMode('SpellCast', ['ValidCard', 'ValidActivatingPlayer', 'ActivatorThisTurnCast', 'TargetsValid'], (P, t, e, s, env) => e.t === 'lance' &&
+forgeMode('SpellCast', ['ValidCard', 'ValidActivatingPlayer', 'ActivatorThisTurnCast', 'TargetsValid', 'Phase'], (P, t, e, s, env) => e.t === 'lance' && (!t.Phase || dansPhases(P, t.Phase)) &&
   (t.OpponentTurn !== 'True' || P.actif !== s.ctrl) &&
   (!t.ValidCard || forgeValideDef(e.def, t.ValidCard, s.ctrl, e.joueur, e.id, P, s, e.depuis)) && joueurOuRien(P, e.joueur, t.ValidActivatingPlayer, s, env) &&
   (!t.ActivatorThisTurnCast || seuilForge(P, P.joueurs[e.joueur].sortsTour.length, t.ActivatorThisTurnCast, env)) &&

@@ -155,7 +155,7 @@ forgeEffet('DestroyAll', ['ValidCards', 'NoRegen'], function* (P, t, env) {
   detruitForge(P, objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.ValidCards || 'Permanent', env.src, env.ctrl, env)), t.NoRegen === 'True');
 }, (t, op) => { op.op = 'detruit'; op.a = {chaque: descForge(t.ValidCards || 'Permanent')}; op.hostile = false; });
 
-forgeEffet('Sacrifice', ['SacValid', 'Amount', 'RememberSacrificed'], function* (P, t, env) {
+forgeEffet('Sacrifice', ['SacValid', 'Amount', 'RememberSacrificed', 'Random'], function* (P, t, env) {
   const v = t.SacValid || 'Self';
   if (/^(Self|CARDNAME|Card\.Self)$/.test(v)) {
     const o = forgeDefinis(P, 'Self', env)[0];
@@ -165,7 +165,8 @@ forgeEffet('Sacrifice', ['SacValid', 'Amount', 'RememberSacrificed'], function* 
   const n = forgeNombre(P, t.Amount || 1, env);
   for (const j of joueursForge(P, t, env)) {
     const ids = champDe(P, j).filter(o => forgeValideObjet(P, o, v, env.src, env.ctrl, env)).map(o => o.id);
-    const choix = yield* choisitCartes(P, j, ids, n, msg('qv.sacrifier'), 'sacrifice');
+    /* Tyrant of Discord : « sacrifices a permanent at random » — le hasard, non le choix du joueur. */
+    const choix = t.Random === 'True' ? melangeHasard(P.rng, ids.slice()).slice(0, n) : yield* choisitCartes(P, j, ids, n, msg('qv.sacrifier'), 'sacrifice');
     choix.forEach(id => {
       const lki = instantane(P, obj(P, id));
       sacrifie(P, id);
