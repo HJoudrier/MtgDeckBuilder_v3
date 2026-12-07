@@ -18,7 +18,7 @@ FORGE_API.MoveCounter.gen = (g => function* (P, t, env) {
   const genre = genreMarqueur(t.CounterType), dispo = src.marq[genre] || 0;
   const cands = objetsZone(P, 'champ').filter(o => o.id !== src.id && forgeValideObjet(P, o, t.ValidDefined, env.src, env.ctrl, env)).map(o => o.id);
   if (!dispo || !cands.length) return;
-  const [id] = yield* choisitCartes(P, env.ctrl, cands, 1, msg('qv.deplacerMarqueursVers'), 'cartes');
+  const [id] = yield* choisitCartes(P, env.ctrl, cands, 1, msg('qv.deplacerMarqueursVers'));
   const d = id != null ? obj(P, id) : null;
   if (!d) return;
   const max = /^(All|Any)$/.test(t.CounterNum || '') ? dispo : Math.min(dispo, forgeNombre(P, t.CounterNum || 1, env));

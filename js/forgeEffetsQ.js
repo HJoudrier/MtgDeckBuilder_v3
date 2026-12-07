@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsQ.js — Deux paramètres d'effet de plus
+   js/forgeEffetsQ.js — Des paramètres d'effet de plus
 
    Lot F120.
    - **`PumpAll | SharedKeywordsZone$ Battlefield | SharedRestrictions$ …`**
@@ -8,7 +8,9 @@
      restriction désigne le porte déjà, dans la zone nommée ;
    - **`Mana | CombatMana$ True`** (Avatar Roku, Firebender) : le mana rouge
      produit ne se perd pas aux changements d'étape du combat — le même
-     compte que celui du Firebending (`J.feu`, js/jeuMana.js `videReserves()`).
+     compte que celui du Firebending (`J.feu`, js/jeuMana.js `videReserves()`) ;
+   - **`RollDice | ETB$ True`** (Neverwinter Hydra) : lancer des dés en entrant,
+     un effet d'entrée comme les autres (js/forgeEntrees.js).
    ===================================================================== */
 
 forgeSait('param', 'PumpAll.SharedKeywordsZone', 'PumpAll.SharedRestrictions', 'Mana.CombatMana');
@@ -31,3 +33,9 @@ FORGE_API.Mana.gen = (g => function* (P, t, env) {
   const J = P.joueurs[env.ctrl];
   J.feu = (J.feu || 0) + forgeNombre(P, t.Amount || 1, env);
 })(FORGE_API.Mana.gen);
+
+/* —— Lancer des dés en entrant ———————————————————————————————————————— */
+
+/* Neverwinter Hydra : « As it enters, roll X d6. It enters with that many +1/+1 counters » — un effet d'entrée de plus. */
+API_ENTREE.add('RollDice');
+forgeSait('param', 'RollDice.ETB');

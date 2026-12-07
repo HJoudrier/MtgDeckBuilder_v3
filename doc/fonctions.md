@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2374 fonctions**, 463 modules, 3195 Ko de JavaScript.
+**2379 fonctions**, 469 modules, 3204 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -229,8 +229,14 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgePhasesEnPlus.js`](#jsforgephasesenplusjs) | Une phase de plus, et ce qui s'y passe | 0 | 45 |
 | [`forgeChoixPuissances.js`](#jsforgechoixpuissancesjs) | Choisir des créatures de forces toutes différentes | 0 | 28 |
 | [`forgeXMin.js`](#jsforgexminjs) | « X can't be 0 » | 1 | 25 |
-| [`forgeEffetsQ.js`](#jsforgeeffetsqjs) | Deux paramètres d'effet de plus | 0 | 34 |
+| [`forgeEffetsQ.js`](#jsforgeeffetsqjs) | Des paramètres d'effet de plus | 0 | 42 |
+| [`forgeChoixJoueurs.js`](#jsforgechoixjoueursjs) | Se souvenir des joueurs qu'on a choisis | 0 | 24 |
+| [`forgeExprG.js`](#jsforgeexprgjs) | Des expressions de plus, pour les dernières cartes d'EDHREC | 0 | 18 |
+| [`forgeLoyauteTaxe.js`](#jsforgeloyautetaxejs) | Une capacité de loyauté qui coûte un marqueur de plus | 1 | 29 |
 | [`forgeWarp.js`](#jsforgewarpjs) | Warp, depuis la main et depuis le cimetière | 2 | 57 |
+| [`forgeCimetiereCouts.js`](#jsforgecimetierecoutsjs) | Se lancer depuis le cimetière, par un coût propre | 4 | 54 |
+| [`forgeCauseEntree.js`](#jsforgecauseentreejs) |  | 0 | 29 |
+| [`forgeCouleursTout.js`](#jsforgecouleurstoutjs) |  | 0 | 9 |
 | [`forgeFinalite.js`](#jsforgefinalitejs) | Entrer avec un marqueur parce qu'on a été lancé d'ailleurs | 1 | 50 |
 | [`forgeDefausseDefinie.js`](#jsforgedefaussedefiniejs) | Défausser des cartes désignées | 0 | 22 |
 | [`forgeExprE.js`](#jsforgeexprejs) | Des quantités de choix et de seuils | 0 | 30 |
@@ -3412,7 +3418,23 @@ Choisir des créatures de forces toutes différentes. *0 fonctions, 28 lignes, 1
 
 ## js/forgeEffetsQ.js
 
-Deux paramètres d'effet de plus. *0 fonctions, 34 lignes, 1.7 Ko.*
+Des paramètres d'effet de plus. *0 fonctions, 42 lignes, 2.2 Ko.*
+
+## js/forgeChoixJoueurs.js
+
+Se souvenir des joueurs qu'on a choisis. *0 fonctions, 24 lignes, 1.1 Ko.*
+
+## js/forgeExprG.js
+
+Des expressions de plus, pour les dernières cartes d'EDHREC. *0 fonctions, 18 lignes, 0.8 Ko.*
+
+## js/forgeLoyauteTaxe.js
+
+Une capacité de loyauté qui coûte un marqueur de plus. *1 fonctions, 29 lignes, 1.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `taxeLoyaute(t)` | — |
 
 ## js/forgeWarp.js
 
@@ -3422,6 +3444,21 @@ Warp, depuis la main et depuis le cimetière. *2 fonctions, 57 lignes, 3.4 Ko.*
 |---|---|
 | `estPermisWarp(t)` | La statique qui ouvre le cimetière à la variante warp. |
 | `warpDuCimetiere(d)` | — |
+
+## js/forgeCimetiereCouts.js
+
+Se lancer depuis le cimetière, par un coût propre. *4 fonctions, 54 lignes, 3.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `estPermisBlitz(t)` | — |
+| `blitzDuCimetiere(d)` | — |
+| `estAltCimetiere(t)` | — |
+| `altDuCimetiere(d)` | — |
+
+## js/forgeCauseEntree.js
+
+## js/forgeCouleursTout.js
 
 ## js/forgeFinalite.js
 

@@ -101,7 +101,7 @@ function tranchesDe(v) {
   return String(v || '').split(',').map(x => /^\s*(\d+)(?:-(\d+))?:(\w+)\s*$/.exec(x)).filter(Boolean).map(m => ({a: +m[1], b: +(m[2] || m[1]), nom: m[3]}));
 }
 forgeEffet('RollDice', ['Sides', 'Amount', 'Modifier', 'ResultSVar', 'ResultSubAbilities'], function* (P, t, env) {
-  const faces = forgeNombre(P, t.Sides || 20, env), n = forgeNombre(P, t.Amount || 1, env);
+  const faces = forgeNombre(P, t.Sides || 6, env), n = forgeNombre(P, t.Amount || 1, env);
   let total = forgeNombre(P, t.Modifier || 0, env);
   for (let k = 0; k < n; k++) total += 1 + entierHasard(P.rng, faces);
   if (n === 1) total = yield* modifieJet(P, env.ctrl, total, faces);

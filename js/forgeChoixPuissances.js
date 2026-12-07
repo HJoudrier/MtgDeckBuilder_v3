@@ -18,7 +18,7 @@ FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
     const ids = objetsZone(P, 'champ').filter(o => !choisis.includes(o.id) && !forces.has(car(P, o).force) &&
       forgeValideObjet(P, o, t.Choices || 'Card', env.src, env.ctrl, env)).map(o => o.id);
     if (!ids.length) break;
-    const [id] = yield* choisitCartes(P, j, ids, 1, msg('qv.choisir'), 'cartes', 0);
+    const [id] = yield* choisitCartes(P, j, ids, 1, msg('qv.choisir'), undefined, 0);
     if (id == null) break;
     choisis.push(id); forces.add(car(P, obj(P, id)).force);
   }

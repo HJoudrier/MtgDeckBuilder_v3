@@ -20,7 +20,7 @@ forgeSait('expr', 'SVar$EvenResults', 'SVar$OddResults');
 
 FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   if (!(t.IgnoreLower || t.UseHighestRoll || t.ChosenSVar || t.EvenOddResults || t.DifferentResults || t.MaxRollsResults)) return yield* g(P, t, env);
-  const faces = forgeNombre(P, t.Sides || 20, env), n = forgeNombre(P, t.Amount || 1, env);
+  const faces = forgeNombre(P, t.Sides || 6, env), n = forgeNombre(P, t.Amount || 1, env);
   const jets = Array.from({length: Math.max(0, n)}, () => 1 + entierHasard(P.rng, faces));
   const vars = varsDe(env.ctx);
   let gardes = jets.slice();

@@ -44,7 +44,7 @@ forgeSait('param', 'PutCounter.CounterNumPerDefined', 'PutCounter.UpTo');
 
 FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   if (t.EvenOddResults !== 'True') return yield* g(P, t, env);
-  const faces = forgeNombre(P, t.Sides || 20, env), n = forgeNombre(P, t.Amount || 1, env);
+  const faces = forgeNombre(P, t.Sides || 6, env), n = forgeNombre(P, t.Amount || 1, env);
   let pairs = 0, impairs = 0, total = forgeNombre(P, t.Modifier || 0, env);
   for (let k = 0; k < n; k++) { const r = 1 + entierHasard(P.rng, faces); total += r; if (r % 2) impairs++; else pairs++; }
   jn(P, 'jn.desPairs', {jo: P.joueurs[env.ctrl].nom, n, pairs, impairs});
