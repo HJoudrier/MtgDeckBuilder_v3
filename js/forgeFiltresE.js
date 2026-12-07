@@ -26,15 +26,16 @@
 
 /* Tous les évènements du lot qui répondent au déclencheur : ce que `TriggeredCards` désigne ensuite. */
 function noteLotDeclencheur(P, t, e, s, env, juge) {
-  const ids = [], sources = [];
+  const ids = [], sources = [], joueurs = [];
   for (const x of P._evtsLot || [e]) {
     let ok = false;
     try { ok = juge(P, t, x, s, {...env, ctx: {...env.ctx, evt: x}}); } catch (err) { ok = false; }
     if (!ok) continue;
     if (x.id != null) ids.push(x.id);
     if (x.source != null) sources.push(x.source);
+    if (x.t === 'degatsJoueur' && x.joueur != null && !joueurs.includes(x.joueur)) joueurs.push(x.joueur);
   }
-  (e.lotIds = e.lotIds || {})[s.id] = {ids, sources};
+  (e.lotIds = e.lotIds || {})[s.id] = {ids, sources, joueurs};
 }
 const lotDe = env => { const e = env.ctx && env.ctx.evt, s = env.src; return (e && e.lotIds && s && e.lotIds[s.id]) || null; };
 const objetsDeIds = (P, ids) => ids.map(id => passeOuPresent(P, id)).filter(o => o && o.j == null);

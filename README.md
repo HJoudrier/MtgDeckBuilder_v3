@@ -230,6 +230,8 @@ js/                 modules, chargés dans cet ordre :
   forgePompesB.js       les mots-clés qu'une pompe pose pour le tour : wither, prévention du combat, harmonize accordé
   forgeFiltresF.js      dealtDamagetoAny, withWarp
   forgeFiltresG.js      withDecayed/withProtection/withPartner, kicked 1/2, blockedBySourceLKI, hadToAttackThisCombat, leastPower…DefendingPlayer, TriggeredCard$AttachedTo
+  forgeExprF.js         TriggeredTarget$Valid, TriggeredPlayersTargets, attackedBySourceThisTurn, TriggeredActivator, « can only attack alone »
+  forgeDeclencheursH.js GiveGift, Discover, AbilityResolves (dernier chapitre), TriggeredCardOpponent, étapes de fin de plus
   forgeAttaches.js      « whenever it becomes attached » : l'évènement `attache`, `TriggeredTarget` comme hôte
   forgeDeclencheursG.js fourrager (`Forage`), `CounterTypeAddedAll`, `Taps | NoResolvingCheck`
   forgeInterditsB.js    CantTransform, CantCrew, la somme des modes d'une statique

@@ -154,7 +154,7 @@ function* declareBloqueurs(P) {
     emet(P, {t: 'estBloque', id: a, defenseur: P.combat.attaquants.get(a)});
     bs.forEach(b => { emet(P, {t: 'bloque', id: b}); emet(P, {t: 'bloquePar', id: a, bloqueur: b}); });
   }
-  for (const a of cb.attaquants.keys()) if (!cb.bloque.has(a)) emet(P, {t: 'nonBloque', id: a});
+  for (const a of cb.attaquants.keys()) if (!cb.bloque.has(a)) emet(P, {t: 'nonBloque', id: a, defenseur: cb.attaquants.get(a)});
 }
 
 /* Y a-t-il une étape de dégâts d'initiative ? */

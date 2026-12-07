@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2371 fonctions**, 448 modules, 3156 Ko de JavaScript.
+**2371 fonctions**, 450 modules, 3164 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -150,7 +150,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 206 |
 | [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 126 |
 | [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 10 | 149 |
-| [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 127 |
+| [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 129 |
 | [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 11 | 242 |
 | [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 33 | 300 |
 | [`jeuCouches.js`](#jsjeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 116 |
@@ -248,7 +248,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeInstantsG.js`](#jsforgeinstantsgjs) | Les instants : un nombre de cibles annoncé | 3 | 69 |
 | [`forgeManaRestreintB.js`](#jsforgemanarestreintbjs) | Engager à la main une source de mana restreint | 2 | 62 |
 | [`forgeClones.js`](#jsforgeclonesjs) | Un clone qui garde les marqueurs de son modèle | 0 | 34 |
-| [`forgeFiltresE.js`](#jsforgefiltresejs) | Des filtres et des désignations qui n'étaient lus de personne | 6 | 241 |
+| [`forgeFiltresE.js`](#jsforgefiltresejs) | Des filtres et des désignations qui n'étaient lus de personne | 6 | 242 |
 | [`forgeFiltresF.js`](#jsforgefiltresfjs) | Des propriétés de filtre, VI | 0 | 24 |
 | [`forgeVieDuTour.js`](#jsforgeviedutourjs) | Les joueurs que la vie perdue ce tour désigne | 0 | 19 |
 | [`forgeRituels.js`](#jsforgerituelsjs) | Les rituels d'EDHREC | 0 | 187 |
@@ -279,6 +279,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeBlocMultiple.js`](#jsforgeblocmultiplejs) | Un bloqueur qui arrête plusieurs attaquants | 4 | 52 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
+| [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
+| [`forgeDeclencheursH.js`](#jsforgedeclencheurshjs) | Les déclencheurs, VIII | 0 | 72 |
 | [`iaValeur.js`](#jsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 127 |
 | [`iaPriorite.js`](#jsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -2497,7 +2499,7 @@ Quand une capacité déclenchée de Forge se. *10 fonctions, 149 lignes, 9.5 Ko.
 
 ## js/forgeDeclencheursB.js
 
-Les déclencheurs de Forge, suite : engager,. *6 fonctions, 127 lignes, 8.1 Ko.*
+Les déclencheurs de Forge, suite : engager,. *6 fonctions, 129 lignes, 8.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3561,7 +3563,7 @@ Un clone qui garde les marqueurs de son modèle. *0 fonctions, 34 lignes, 1.9 Ko
 
 ## js/forgeFiltresE.js
 
-Des filtres et des désignations qui n'étaient lus de personne. *6 fonctions, 241 lignes, 18 Ko.*
+Des filtres et des désignations qui n'étaient lus de personne. *6 fonctions, 242 lignes, 18 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3796,6 +3798,14 @@ Viser une capacité sur la pile. *6 fonctions, 126 lignes, 7.1 Ko.*
 ## js/forgeFiltresG.js
 
 Des filtres de plus, pour EDHREC. *0 fonctions, 64 lignes, 3.5 Ko.*
+
+## js/forgeExprF.js
+
+Des expressions et des joueurs désignés, pour EDHREC. *0 fonctions, 74 lignes, 4.1 Ko.*
+
+## js/forgeDeclencheursH.js
+
+Les déclencheurs, VIII. *0 fonctions, 72 lignes, 4 Ko.*
 
 ## js/iaValeur.js
 

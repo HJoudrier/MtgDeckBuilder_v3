@@ -96,7 +96,9 @@ forgeMode('CounterAddedOnce', ['CounterType', 'ValidCard', 'ValidSource'], marqu
 
 forgeMode('AttackerBlockedByCreature', ['ValidCard', 'ValidBlocker'], (P, t, e, s, env) => e.t === 'bloquePar' &&
   valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) && valideOuRien(P, obj(P, e.bloqueur), t.ValidBlocker, s, env));
-forgeMode('AttackerUnblocked', ['ValidCard'], (P, t, e, s, env) => e.t === 'nonBloque' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env));
+/* Master of Cruelties : `ValidDefender$ Player`, le joueur que l'attaquant visait. */
+forgeMode('AttackerUnblocked', ['ValidCard', 'ValidDefender'], (P, t, e, s, env) => e.t === 'nonBloque' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) &&
+  (!t.ValidDefender || (!!e.defenseur && e.defenseur.j != null && forgeValideJoueur(P, e.defenseur.j, t.ValidDefender, s.ctrl, env))));
 forgeSait('param', 'AttackerBlocked.ValidBlocker');
 
 forgeMode('LandPlayed', ['ValidCard', 'Origin'], (P, t, e, s, env) => e.t === 'terrainJoue' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) &&
