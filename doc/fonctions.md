@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2388 fonctions**, 487 modules, 3250 Ko de JavaScript.
+**2389 fonctions**, 488 modules, 3252 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -93,7 +93,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuMana.js`](#jsjeumanajs) | La réserve de mana, et le paiement automatique | 13 | 285 |
 | [`jeuManaChoix.js`](#jsjeumanachoixjs) | Choisir quel mana de la réserve paie le générique | 2 | 48 |
 | [`jeuOpsA.js`](#jsjeuopsajs) | Exécuter les opérations : références, dégâts, vie, | 10 | 230 |
-| [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 203 |
+| [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 205 |
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 2 | 99 |
 | [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 268 |
@@ -312,6 +312,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsD.js`](#jsforgeparamsdjs) | Quelques paramètres de plus | 0 | 35 |
 | [`forgeParamsE.js`](#jsforgeparamsejs) | Retenir ce qu'un effet de masse a touché | 0 | 57 |
 | [`forgeParamsF.js`](#jsforgeparamsfjs) | Des paramètres d'effets de plus | 0 | 25 |
+| [`forgeMotsClesK.js`](#jsforgemotscleskjs) | Amplify, Ripple | 1 | 37 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1609,7 +1610,7 @@ Exécuter les opérations : références, dégâts, vie,. *10 fonctions, 230 lig
 
 ## js/jeuOpsB.js
 
-Exécuter les opérations : jetons, marqueurs, pompes,. *4 fonctions, 203 lignes, 11 Ko.*
+Exécuter les opérations : jetons, marqueurs, pompes,. *4 fonctions, 205 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4024,6 +4025,14 @@ Retenir ce qu'un effet de masse a touché. *0 fonctions, 57 lignes, 2.9 Ko.*
 ## js/forgeParamsF.js
 
 Des paramètres d'effets de plus. *0 fonctions, 25 lignes, 1.2 Ko.*
+
+## js/forgeMotsClesK.js
+
+Amplify, Ripple. *1 fonctions, 37 lignes, 1.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `amplifie(P, o)` | — |
 
 ## js/forgeCiblesPile.js
 
