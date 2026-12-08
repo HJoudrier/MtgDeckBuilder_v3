@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2379 fonctions**, 469 modules, 3204 Ko de JavaScript.
+**2381 fonctions**, 471 modules, 3211 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -237,6 +237,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeCimetiereCouts.js`](#jsforgecimetierecoutsjs) | Se lancer depuis le cimetière, par un coût propre | 4 | 54 |
 | [`forgeCauseEntree.js`](#jsforgecauseentreejs) |  | 0 | 29 |
 | [`forgeCouleursTout.js`](#jsforgecouleurstoutjs) |  | 0 | 9 |
+| [`forgeMotsAccordes.js`](#jsforgemotsaccordesjs) | Des évasions accordées pour le tour | 0 | 40 |
+| [`forgeConjure.js`](#jsforgeconjurejs) | Conjurer une carte qu'on désigne, ou une parmi plusieurs | 2 | 81 |
 | [`forgeFinalite.js`](#jsforgefinalitejs) | Entrer avec un marqueur parce qu'on a été lancé d'ailleurs | 1 | 50 |
 | [`forgeDefausseDefinie.js`](#jsforgedefaussedefiniejs) | Défausser des cartes désignées | 0 | 22 |
 | [`forgeExprE.js`](#jsforgeexprejs) | Des quantités de choix et de seuils | 0 | 30 |
@@ -3459,6 +3461,27 @@ Se lancer depuis le cimetière, par un coût propre. *4 fonctions, 54 lignes, 3.
 ## js/forgeCauseEntree.js
 
 ## js/forgeCouleursTout.js
+
+## js/forgeMotsAccordes.js
+
+Des évasions accordées pour le tour. *0 fonctions, 40 lignes, 2.5 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `TERRAINS_ACCORDES` | — |
+
+## js/forgeConjure.js
+
+Conjurer une carte qu'on désigne, ou une parmi plusieurs. *2 fonctions, 81 lignes, 4.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `listeNoms(txt)` | Les cartes de la liste, séparées par des virgules ; une virgule du nom s'écrit « ; ». |
+| `placeConjuree(P, j, o, t, env)` | Où va la carte conjurée : la main d'abord (`conjure()`), puis la zone dite. |
+
+| Donnée | Rôle |
+|---|---|
+| `DEFINIS_DE_CARTE` | — |
 
 ## js/forgeFinalite.js
 
