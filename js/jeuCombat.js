@@ -143,6 +143,8 @@ function* declareBloqueurs(P) {
     blqs.forEach(b => { if (!cb.bloqueurs.has(b)) pose(b, attaquantImpose(P, obj(P, b), atts)); });
     bloqueursImposes(P, atts, blqs, pose);
   }
+  /* « Can't block alone » (js/forgeSeuls.js) : le seul bloqueur du combat ne bloque pas. */
+  if (typeof retireBloqueursSeuls === 'function') retireBloqueursSeuls(P, cb);
   /* La menace, et « can't be blocked except by three or more » : un
      attaquant bloqué par trop peu de créatures ne l'est pas. */
   for (const [a, bs] of cb.bloquesPar) {

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2384 fonctions**, 478 modules, 3229 Ko de JavaScript.
+**2385 fonctions**, 479 modules, 3231 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -111,7 +111,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuPermis.js`](#jsjeupermisjs) | Jouer une carte depuis une autre zone | 9 | 103 |
 | [`jeuPrepare.js`](#jsjeupreparejs) | Lancer le sort d'une créature préparée | 2 | 37 |
 | [`jeuPile.js`](#jsjeupilejs) | La priorité, la pile, la résolution | 5 | 155 |
-| [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 15 | 255 |
+| [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 15 | 257 |
 | [`jeuRepartition.js`](#jsjeurepartitionjs) | Répartir des blessures : celui qui les inflige décide | 2 | 46 |
 | [`jeuSeries.js`](#jsjeuseriesjs) | Chaque joueur, à la fin de son tour | 2 | 42 |
 | [`jeuTour.js`](#jsjeutourjs) | Les étapes d'un tour | 6 | 136 |
@@ -260,6 +260,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDefausseReveleN.js`](#jsforgedefausserevelenjs) | Révéler N cartes, en faire défausser une | 0 | 22 |
 | [`forgeBloqueSur.js`](#jsforgebloquesurjs) | « Whenever ~ blocks a creature » | 0 | 16 |
 | [`forgeMotsClesJ.js`](#jsforgemotsclesjjs) | Ingest, Provoke, Enlist, Double team | 0 | 62 |
+| [`forgeSeuls.js`](#jsforgeseulsjs) | « Can't attack alone », « can't block alone » | 1 | 34 |
 | [`forgeMiracle.js`](#jsforgemiraclejs) | Miracle, tel que Forge l'écrit | 0 | 21 |
 | [`forgePlaneswalkersC.js`](#jsforgeplaneswalkerscjs) | Des planeswalkers, un à un (fin) | 0 | 87 |
 | [`forgeControle.js`](#jsforgecontrolejs) | Diriger le tour d'un autre joueur | 1 | 39 |
@@ -1910,7 +1911,7 @@ La priorité, la pile, la résolution. *5 fonctions, 155 lignes, 9 Ko.*
 
 ## js/jeuCombat.js
 
-Attaquants, bloqueurs, dégâts de combat. *15 fonctions, 255 lignes, 14 Ko.*
+Attaquants, bloqueurs, dégâts de combat. *15 fonctions, 257 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3638,6 +3639,14 @@ Ingest, Provoke, Enlist, Double team. *0 fonctions, 62 lignes, 3.5 Ko.*
 |---|---|
 | `DEGATS_AU_JOUEUR` | — |
 | `ATTAQUE_CARTE` | — |
+
+## js/forgeSeuls.js
+
+« Can't attack alone », « can't block alone ». *1 fonctions, 34 lignes, 1.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `retireBloqueursSeuls(P, cb)` | — |
 
 ## js/forgeMiracle.js
 
