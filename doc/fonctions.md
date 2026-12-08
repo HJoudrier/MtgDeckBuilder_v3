@@ -4032,7 +4032,7 @@ Amplify, Ripple. *1 fonctions, 37 lignes, 1.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `amplifie(P, o)` | — |
+| `amplifieEntree(P, o)` | — |
 
 ## js/forgeCiblesPile.js
 

@@ -170,7 +170,7 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
   /* Tribut (js/forgeTribut.js) : un adversaire peut doter la créature de marqueurs, avant qu'elle ne soit là pour les déclencheurs. */
   if (no.def.tribut && obj(P, n)) yield* tribut(P, no);
   /* Amplify (js/forgeMotsClesK.js) : des marqueurs pour chaque carte de la main qui partage un type de créature. */
-  if (no.def.amplify && obj(P, n)) amplifie(P, no);
+  if (no.def.amplify && obj(P, n)) amplifieEntree(P, no);
   if (ent.marqueursForge && obj(P, n)) {
     const m = ent.marqueursForge, env = {face: m.face, ctx: {x, kicked: !!opts.kicked, cibles: [], memo: [], memoJ: []}, src: no, ctrl, op: {}};
     const vise = (!m.cond || !m.cond.ValidCard || forgeValideObjet(P, no, m.cond.ValidCard, no, ctrl, env, true)) && conditionEntree(P, m.cond, no, ctrl);

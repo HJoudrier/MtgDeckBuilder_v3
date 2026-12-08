@@ -22,7 +22,7 @@ motCleForge = (g => function (def, k, face, jetons) {
   return g(def, k, face, jetons);
 })(motCleForge);
 
-function amplifie(P, o) {
+function amplifieEntree(P, o) {
   const types = o.def.sousTypes || [];
   const n = P.joueurs[o.ctrl].main.filter(id => id !== o.id && (obj(P, id).def.sousTypes || []).some(t => types.includes(t))).length;
   if (n > 0) poseMarqueurs(P, o, '+1/+1', n * o.def.amplify, o);
