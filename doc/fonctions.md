@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2388 fonctions**, 485 modules, 3246 Ko de JavaScript.
+**2388 fonctions**, 486 modules, 3249 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -310,6 +310,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEnchantementsH.js`](#jsforgeenchantementshjs) | Les enchantements d'EDHREC : les types notés | 2 | 73 |
 | [`forgeBlocMultiple.js`](#jsforgeblocmultiplejs) | Un bloqueur qui arrête plusieurs attaquants | 4 | 52 |
 | [`forgeParamsD.js`](#jsforgeparamsdjs) | Quelques paramètres de plus | 0 | 35 |
+| [`forgeParamsE.js`](#jsforgeparamsejs) | Retenir ce qu'un effet de masse a touché | 0 | 57 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4014,6 +4015,10 @@ Un bloqueur qui arrête plusieurs attaquants. *4 fonctions, 52 lignes, 2.6 Ko.*
 ## js/forgeParamsD.js
 
 Quelques paramètres de plus. *0 fonctions, 35 lignes, 1.7 Ko.*
+
+## js/forgeParamsE.js
+
+Retenir ce qu'un effet de masse a touché. *0 fonctions, 57 lignes, 2.9 Ko.*
 
 ## js/forgeCiblesPile.js
 
