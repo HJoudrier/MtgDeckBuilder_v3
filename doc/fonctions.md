@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2389 fonctions**, 489 modules, 3254 Ko de JavaScript.
+**2389 fonctions**, 490 modules, 3257 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -314,6 +314,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsF.js`](#jsforgeparamsfjs) | Des paramètres d'effets de plus | 0 | 25 |
 | [`forgeMotsClesK.js`](#jsforgemotscleskjs) | Amplify, Ripple | 1 | 37 |
 | [`forgeHante.js`](#jsforgehantejs) | Haunt | 0 | 42 |
+| [`forgeExprJ.js`](#jsforgeexprjjs) | Chroma, le dessus de la bibliothèque, les scrys, et | 0 | 66 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4038,6 +4039,14 @@ Amplify, Ripple. *1 fonctions, 37 lignes, 1.6 Ko.*
 ## js/forgeHante.js
 
 Haunt. *0 fonctions, 42 lignes, 2.3 Ko.*
+
+## js/forgeExprJ.js
+
+Chroma, le dessus de la bibliothèque, les scrys, et. *0 fonctions, 66 lignes, 3.3 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `LETTRE_COULEUR` | — |
 
 ## js/forgeCiblesPile.js
 
