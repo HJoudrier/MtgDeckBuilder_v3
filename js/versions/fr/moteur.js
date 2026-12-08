@@ -142,6 +142,7 @@ Object.assign(VERSION_FR, {
   'qv.renvoyerMain': "Renvoyer en main",
   'qv.engager': "Engager",
   'qv.sacrifier': "Sacrifier",
+  'qv.detruire': "Détruire",
   'cap.equiper': "Équiper : attache cet équipement à la créature visée.",
   'q.pv.taxeAttaque': "Payer {{n}} pour attaquer ?",
   'qv.exilerUnCimetiere': "Exiler d’un cimetière",
