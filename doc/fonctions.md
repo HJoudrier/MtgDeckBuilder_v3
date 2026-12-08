@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2388 fonctions**, 483 modules, 3241 Ko de JavaScript.
+**2388 fonctions**, 484 modules, 3244 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -265,6 +265,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEntretienCumulatif.js`](#jsforgeentretiencumulatifjs) | Cumulative upkeep : les coûts qui sont | 2 | 93 |
 | [`forgeRecuperation.js`](#jsforgerecuperationjs) | Recover | 0 | 22 |
 | [`forgeExprI.js`](#jsforgeexprijs) | Des expressions que le tour et le coût ont rempli | 0 | 41 |
+| [`forgeFiltresH.js`](#jsforgefiltreshjs) | Des propriétés de filtre de plus | 0 | 42 |
 | [`forgeMiracle.js`](#jsforgemiraclejs) | Miracle, tel que Forge l'écrit | 0 | 21 |
 | [`forgePlaneswalkersC.js`](#jsforgeplaneswalkerscjs) | Des planeswalkers, un à un (fin) | 0 | 87 |
 | [`forgeControle.js`](#jsforgecontrolejs) | Diriger le tour d'un autre joueur | 1 | 39 |
@@ -3680,6 +3681,10 @@ Recover. *0 fonctions, 22 lignes, 1.3 Ko.*
 ## js/forgeExprI.js
 
 Des expressions que le tour et le coût ont rempli. *0 fonctions, 41 lignes, 2.4 Ko.*
+
+## js/forgeFiltresH.js
+
+Des propriétés de filtre de plus. *0 fonctions, 42 lignes, 2.2 Ko.*
 
 ## js/forgeMiracle.js
 
