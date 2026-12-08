@@ -40,7 +40,7 @@ function* placeConjuree(P, j, o, t, env) {
 }
 
 FORGE_API.MakeCard.gen = (g => function* (P, t, env) {
-  const nouveau = t.DefinedName || t.Names || t.Spellbook || t.Choices || t.Amount;
+  const nouveau = t.DefinedName || t.Names || t.Spellbook || t.Choices || t.Amount || /^(Library|Graveyard)$/.test(t.Zone || '');
   if (!nouveau) return yield* g(P, t, env);
   const joueurs = t.Defined ? [...new Set(forgeDefinis(P, t.Defined, env).map(x => joueurDe(x)))].filter(j => j != null && P.joueurs[j]) : [env.ctrl];
   for (const j of joueurs) {
@@ -71,7 +71,7 @@ FORGE_API.MakeCard.gen = (g => function* (P, t, env) {
 
 FORGE_API.MakeCard.prepare = (p => (t, op) => {
   if (t.Booster || t.Filter || t.SpellbookAmount) return false;
-  if (!(t.DefinedName || t.Names || t.Spellbook || t.Choices || t.Amount)) return p ? p(t, op) : true;
+  if (!(t.DefinedName || t.Names || t.Spellbook || t.Choices || t.Amount || /^(Library|Graveyard)$/.test(t.Zone || ''))) return p ? p(t, op) : true;
   if (!/^(Hand|Battlefield|Exile|Library|Graveyard)$/.test(t.Zone || 'Hand')) return false;
   op.op = 'forge'; op.hostile = false;
   return true;

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2384 fonctions**, 472 modules, 3217 Ko de JavaScript.
+**2384 fonctions**, 476 modules, 3225 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -255,6 +255,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgePlaneswalkers.js`](#jsforgeplaneswalkersjs) | Des planeswalkers, un à un | 3 | 228 |
 | [`forgePlaneswalkersB.js`](#jsforgeplaneswalkersbjs) | Des planeswalkers, un à un (suite) | 0 | 279 |
 | [`forgePerpetuel.js`](#jsforgeperpetueljs) | « Perpetually » : ce que la carte garde | 3 | 102 |
+| [`forgeExprH.js`](#jsforgeexprhjs) | Des expressions de plus | 0 | 28 |
+| [`forgeChoixD.js`](#jsforgechoixdjs) | Choisir un type ou des couleurs, avec ses exclusions | 0 | 84 |
+| [`forgeDefausseReveleN.js`](#jsforgedefausserevelenjs) | Révéler N cartes, en faire défausser une | 0 | 22 |
+| [`forgeBloqueSur.js`](#jsforgebloquesurjs) | « Whenever ~ blocks a creature » | 0 | 16 |
 | [`forgePlaneswalkersC.js`](#jsforgeplaneswalkerscjs) | Des planeswalkers, un à un (fin) | 0 | 87 |
 | [`forgeControle.js`](#jsforgecontrolejs) | Diriger le tour d'un autre joueur | 1 | 39 |
 | [`forgeRedemarrage.js`](#jsforgeredemarragejs) | Recommencer la partie | 0 | 52 |
@@ -3473,7 +3477,7 @@ Des évasions accordées pour le tour. *0 fonctions, 40 lignes, 2.5 Ko.*
 
 ## js/forgeConjure.js
 
-Conjurer une carte qu'on désigne, ou une parmi plusieurs. *2 fonctions, 81 lignes, 4.5 Ko.*
+Conjurer une carte qu'on désigne, ou une parmi plusieurs. *2 fonctions, 81 lignes, 4.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3603,6 +3607,26 @@ Des planeswalkers, un à un (suite). *0 fonctions, 279 lignes, 18 Ko.*
 |---|---|
 | `ZONES_DE_LA_CARTE` | Les objets d'une liste de zones de Forge (`Hand,Graveyard`, `All`) qui répondent au filtre. |
 | `ACCORDS_EN_COURS` | Une capacité accordée qui s'accorde elle-même (Snarlfang Vermin : « it perpetually gains this ability ») se compilerait sans fin : la seconde lecture est refusée, la carte reste partielle. |
+
+## js/forgeExprH.js
+
+Des expressions de plus. *0 fonctions, 28 lignes, 1.4 Ko.*
+
+## js/forgeChoixD.js
+
+Choisir un type ou des couleurs, avec ses exclusions. *0 fonctions, 84 lignes, 4.5 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `TYPES_DE_CARTE_CHOISIS` | — |
+
+## js/forgeDefausseReveleN.js
+
+Révéler N cartes, en faire défausser une. *0 fonctions, 22 lignes, 1.4 Ko.*
+
+## js/forgeBloqueSur.js
+
+« Whenever ~ blocks a creature ». *0 fonctions, 16 lignes, 0.8 Ko.*
 
 ## js/forgePlaneswalkersC.js
 
