@@ -31,7 +31,7 @@ function* placeConjuree(P, j, o, t, env) {
     id = deplace(P, id, pos < 0 ? 'dessous' : 'dessus');
     const lib = P.joueurs[j].bibliotheque;
     if (id != null && pos > 0) { lib.pop(); lib.splice(Math.max(0, lib.length - pos), 0, id); P.ver++; }
-  } else if (zone === 'Battlefield') id = yield* metEnJeu(P, id, j, {});
+  } else if (zone === 'Battlefield') id = yield* metEnJeu(P, id, j, {engage: t.Tapped === 'True'});
   if (id != null) {
     if (t.RememberMade === 'True') retiensForge(env.ctx, id);
     if (t.ImprintMade === 'True') (choixDe(P, env.src).imprimees = choixDe(P, env.src).imprimees || []).push(id);
@@ -40,7 +40,7 @@ function* placeConjuree(P, j, o, t, env) {
 }
 
 FORGE_API.MakeCard.gen = (g => function* (P, t, env) {
-  const nouveau = t.DefinedName || t.Names || t.Spellbook || t.Choices || t.Amount || /^(Library|Graveyard)$/.test(t.Zone || '');
+  const nouveau = t.DefinedName || t.Names || t.Spellbook || t.Choices || t.Amount || t.Tapped === 'True' || /^(Library|Graveyard)$/.test(t.Zone || '');
   if (!nouveau) return yield* g(P, t, env);
   const joueurs = t.Defined ? [...new Set(forgeDefinis(P, t.Defined, env).map(x => joueurDe(x)))].filter(j => j != null && P.joueurs[j]) : [env.ctrl];
   for (const j of joueurs) {
@@ -76,5 +76,5 @@ FORGE_API.MakeCard.prepare = (p => (t, op) => {
   op.op = 'forge'; op.hostile = false;
   return true;
 })(FORGE_API.MakeCard.prepare);
-forgeSait('param', 'MakeCard.DefinedName', 'MakeCard.Names', 'MakeCard.Spellbook', 'MakeCard.Choices', 'MakeCard.AtRandom', 'MakeCard.Amount', 'MakeCard.LibraryPosition',
+forgeSait('param', 'MakeCard.DefinedName', 'MakeCard.Tapped', 'MakeCard.Names', 'MakeCard.Spellbook', 'MakeCard.Choices', 'MakeCard.AtRandom', 'MakeCard.Amount', 'MakeCard.LibraryPosition',
   'MakeCard.ImprintMade', 'MakeCard.Reveal');
