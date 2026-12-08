@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2381 fonctions**, 471 modules, 3211 Ko de JavaScript.
+**2384 fonctions**, 472 modules, 3217 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -254,6 +254,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeChoixMultiples.js`](#jsforgechoixmultiplesjs) | Choisir à plusieurs, en plusieurs fois | 1 | 150 |
 | [`forgePlaneswalkers.js`](#jsforgeplaneswalkersjs) | Des planeswalkers, un à un | 3 | 228 |
 | [`forgePlaneswalkersB.js`](#jsforgeplaneswalkersbjs) | Des planeswalkers, un à un (suite) | 0 | 279 |
+| [`forgePerpetuel.js`](#jsforgeperpetueljs) | « Perpetually » : ce que la carte garde | 3 | 102 |
 | [`forgePlaneswalkersC.js`](#jsforgeplaneswalkerscjs) | Des planeswalkers, un à un (fin) | 0 | 87 |
 | [`forgeControle.js`](#jsforgecontrolejs) | Diriger le tour d'un autre joueur | 1 | 39 |
 | [`forgeRedemarrage.js`](#jsforgeredemarragejs) | Recommencer la partie | 0 | 52 |
@@ -3587,6 +3588,21 @@ Des planeswalkers, un à un (suite). *0 fonctions, 279 lignes, 18 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `FACE_CACHEE_FORCEE` | « Put any number of cards from your hand onto the battlefield face down. |
+
+## js/forgePerpetuel.js
+
+« Perpetually » : ce que la carte garde. *3 fonctions, 102 lignes, 6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `perpetue(P, o, a)` | Donner à la carte de cet objet une animation sans fin, et à l'objet lui-même. |
+| `objetsDesZones(P, zones, filtre, env)` | — |
+| `motsLus(kw)` | Des mots-clés sans fin, sur les cartes qu'une pompe vise ou qu'un filtre retient ; les mots à valeur et les choix restent hors de portée. |
+
+| Donnée | Rôle |
+|---|---|
+| `ZONES_DE_LA_CARTE` | Les objets d'une liste de zones de Forge (`Hand,Graveyard`, `All`) qui répondent au filtre. |
+| `ACCORDS_EN_COURS` | Une capacité accordée qui s'accorde elle-même (Snarlfang Vermin : « it perpetually gains this ability ») se compilerait sans fin : la seconde lecture est refusée, la carte reste partielle. |
 
 ## js/forgePlaneswalkersC.js
 
