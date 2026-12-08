@@ -220,6 +220,7 @@ Object.assign(VERSION_EN, {
   'qv.enMain': "Into hand",
   'q.decouvrir': "Discover: {carte}",
   'q.motCle': "Choose a keyword",
+  'q.enroler': "Tap a creature to enlist (its power is added to the attacker)?",
   'qv.arreter': "Stop",
   'qv.recommencer': "Repeat",
   'q.recommencer': "Repeat?",

@@ -220,6 +220,7 @@ Object.assign(VERSION_FR, {
   'qv.enMain': "En main",
   'q.decouvrir': "Découvrir : {carte}",
   'q.motCle': "Choisir un mot-clé",
+  'q.enroler': "Engager une créature pour enrôler (sa force s'ajoute à l'attaquant) ?",
   'qv.arreter': "Arrêter",
   'qv.recommencer': "Recommencer",
   'q.recommencer': "Recommencer ?",
