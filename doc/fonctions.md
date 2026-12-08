@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2386 fonctions**, 480 modules, 3233 Ko de JavaScript.
+**2388 fonctions**, 481 modules, 3238 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -262,6 +262,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeMotsClesJ.js`](#jsforgemotsclesjjs) | Ingest, Provoke, Enlist, Double team | 0 | 62 |
 | [`forgeSeuls.js`](#jsforgeseulsjs) | « Can't attack alone », « can't block alone » | 1 | 34 |
 | [`forgeTribut.js`](#jsforgetributjs) | Tribute | 1 | 38 |
+| [`forgeEntretienCumulatif.js`](#jsforgeentretiencumulatifjs) | Cumulative upkeep : les coûts qui sont | 2 | 93 |
 | [`forgeMiracle.js`](#jsforgemiraclejs) | Miracle, tel que Forge l'écrit | 0 | 21 |
 | [`forgePlaneswalkersC.js`](#jsforgeplaneswalkerscjs) | Des planeswalkers, un à un (fin) | 0 | 87 |
 | [`forgeControle.js`](#jsforgecontrolejs) | Diriger le tour d'un autre joueur | 1 | 39 |
@@ -3656,6 +3657,19 @@ Tribute. *1 fonctions, 38 lignes, 1.7 Ko.*
 | Fonction | Rôle |
 |---|---|
 | `tribut(P, o)` | — |
+
+## js/forgeEntretienCumulatif.js
+
+Cumulative upkeep : les coûts qui sont. *2 fonctions, 93 lignes, 4.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `cumulMixte(P, ctx, s, m)` | — |
+| `cumulEffetJoue(P, ctx, s, e)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `COUTS_CUMUL_EFFET` | — |
 
 ## js/forgeMiracle.js
 
