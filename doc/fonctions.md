@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2388 fonctions**, 486 modules, 3249 Ko de JavaScript.
+**2388 fonctions**, 487 modules, 3250 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -151,7 +151,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 126 |
 | [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 10 | 149 |
 | [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 129 |
-| [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 11 | 242 |
+| [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 11 | 244 |
 | [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 33 | 300 |
 | [`jeuCouches.js`](#jsjeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 116 |
 | [`forgeStatiquesB.js`](#jsforgestatiquesbjs) | Les statiques hors du champ | 18 | 205 |
@@ -311,6 +311,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeBlocMultiple.js`](#jsforgeblocmultiplejs) | Un bloqueur qui arrête plusieurs attaquants | 4 | 52 |
 | [`forgeParamsD.js`](#jsforgeparamsdjs) | Quelques paramètres de plus | 0 | 35 |
 | [`forgeParamsE.js`](#jsforgeparamsejs) | Retenir ce qu'un effet de masse a touché | 0 | 57 |
+| [`forgeParamsF.js`](#jsforgeparamsfjs) | Des paramètres d'effets de plus | 0 | 25 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2552,7 +2553,7 @@ Les déclencheurs de Forge, suite : engager,. *6 fonctions, 129 lignes, 8.4 Ko.*
 
 ## js/forgeStatiques.js
 
-Les capacités statiques de Forge. *11 fonctions, 242 lignes, 15 Ko.*
+Les capacités statiques de Forge. *11 fonctions, 244 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4019,6 +4020,10 @@ Quelques paramètres de plus. *0 fonctions, 35 lignes, 1.7 Ko.*
 ## js/forgeParamsE.js
 
 Retenir ce qu'un effet de masse a touché. *0 fonctions, 57 lignes, 2.9 Ko.*
+
+## js/forgeParamsF.js
+
+Des paramètres d'effets de plus. *0 fonctions, 25 lignes, 1.2 Ko.*
 
 ## js/forgeCiblesPile.js
 

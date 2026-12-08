@@ -117,7 +117,7 @@ function viseForge(P, src, s, o, cle) {
   return conditionForge(P, s.t, env) ? env : null;
 }
 
-forgeSait('param', 'Continuous.EffectZone', 'Continuous.MayPlay', 'Continuous.AffectedZone', 'Continuous.MayPlayWithoutManaCost',
+forgeSait('param', 'Continuous.CantHaveKeyword', 'Continuous.EffectZone', 'Continuous.MayPlay', 'Continuous.AffectedZone', 'Continuous.MayPlayWithoutManaCost',
   'Continuous.MayPlayLimit', 'Continuous.MayLookAt');
 forgeStatique('Continuous', ['AddType', 'SetColor', 'AddColor', 'Affected', 'AffectedDefined', 'AddPower', 'AddToughness', 'AddKeyword', 'SetPower', 'SetToughness',
   'CharacteristicDefining'], (P, src, s, o, r) => {
@@ -134,6 +134,8 @@ forgeStatique('Continuous', ['AddType', 'SetColor', 'AddColor', 'Affected', 'Aff
   if (t.AddToughness) r.e += n(t.AddToughness);
   if (t.AddKeyword) r.mots |= motsForge(t.AddKeyword);
   if (t.RemoveKeyword) r.retire = (r.retire || 0) | motsForge(t.RemoveKeyword);
+  /* « Can't have or gain » : à tout prendre, ce que les autres statiques accordent s'ajoute avant le retrait. */
+  if (t.CantHaveKeyword) r.retire = (r.retire || 0) | motsForge(t.CantHaveKeyword);
   if (t.SetPower) r.setF = n(t.SetPower);
   if (t.SetToughness) r.setE = n(t.SetToughness);
   if (t.AddHiddenKeyword) t.AddHiddenKeyword.split('&').forEach(k => {
