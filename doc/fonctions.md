@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2388 fonctions**, 482 modules, 3239 Ko de JavaScript.
+**2388 fonctions**, 483 modules, 3241 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -264,6 +264,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeTribut.js`](#jsforgetributjs) | Tribute | 1 | 38 |
 | [`forgeEntretienCumulatif.js`](#jsforgeentretiencumulatifjs) | Cumulative upkeep : les coûts qui sont | 2 | 93 |
 | [`forgeRecuperation.js`](#jsforgerecuperationjs) | Recover | 0 | 22 |
+| [`forgeExprI.js`](#jsforgeexprijs) | Des expressions que le tour et le coût ont rempli | 0 | 41 |
 | [`forgeMiracle.js`](#jsforgemiraclejs) | Miracle, tel que Forge l'écrit | 0 | 21 |
 | [`forgePlaneswalkersC.js`](#jsforgeplaneswalkerscjs) | Des planeswalkers, un à un (fin) | 0 | 87 |
 | [`forgeControle.js`](#jsforgecontrolejs) | Diriger le tour d'un autre joueur | 1 | 39 |
@@ -3675,6 +3676,10 @@ Cumulative upkeep : les coûts qui sont. *2 fonctions, 93 lignes, 4.6 Ko.*
 ## js/forgeRecuperation.js
 
 Recover. *0 fonctions, 22 lignes, 1.3 Ko.*
+
+## js/forgeExprI.js
+
+Des expressions que le tour et le coût ont rempli. *0 fonctions, 41 lignes, 2.4 Ko.*
 
 ## js/forgeMiracle.js
 
