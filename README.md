@@ -263,6 +263,16 @@ js/                 modules, chargés dans cet ordre :
   forgeTribut.js        Tribute N : l'adversaire met les marqueurs, ou le déclencheur « tribute wasn't paid »
   forgeEntretienCumulatif.js entretien cumulatif payé en effet (piocher, défausser, exiler), mana et vie, déclencheur PayCumulativeUpkeep
   forgeRecuperation.js  Recover : retour en main si l'on paie, sinon exil
+  forgeExprI.js         Count$TotalDamageDoneByThisTurn, joueurs ayant attaqué, Discarded/Exiled du coût, Targeted$CardCounters.ALL/LOYALTY
+  forgeFiltresH.js      CrewedThisTurn, IsSuspected, dealtDamageToYouThisTurn, NoAbilities, withDisturb, lancée depuis le cimetière
+  forgeParamsD.js       Pump CanBlockAmount, ChangesZone ManaNotSpent, RaiseCost AffectedZone
+  forgeParamsE.js       TapAll RememberTapped, DamageAll RememberDamaged, ReplaceDyingDefined (DamageAll, Pump), dealtDamageThisTurn, Enchanted$CardPower
+  forgeParamsF.js       Seek ImprintFound, ManifestDread Amount, GenericChoice AtRandom
+  forgeMotsClesK.js     Amplify, Ripple sur le sort même
+  forgeHante.js         Haunt : exil sur une créature, effet rejoué à sa mort
+  forgeExprJ.js         Chroma, dessus de bibliothèque, Count$YouScryThisTurn, hasKeywordLandwalk, Metalcraft, ManaSpent
+  forgeParamsG.js       attackingAlone, blockingAlone, blockedThisCombat, DefendingPlayerCtrl, CanBlockAny, paramètres déjà jugés
+  forgeParamsH.js       Radiance (DealDamage, Pump), Sacrifice Destroy, Seek Types
   forgeCouleursTout.js  Colors$ All : devenir des cinq couleurs (Tam, Mindful First-Year)
   forgeAttaches.js      « whenever it becomes attached » : l'évènement `attache`, `TriggeredTarget` comme hôte
   forgeDeclencheursG.js fourrager (`Forage`), `CounterTypeAddedAll`, `Taps | NoResolvingCheck`
@@ -2954,6 +2964,11 @@ la restriction avec `+`. Un message codé ne se concatène jamais à du texte �
 - **Tribute** (F127). Le tribut se paie dans `metEnJeu()`, avant l'émission de l'entrée : l'adversaire met les marqueurs, ou il ne le fait pas. Le déclencheur « if tribute wasn't paid » est l'SVar `TrigNotTribute`, gardé par l'absence de marqueur +1/+1 sur la créature, ce qui est exact pour toutes les cartes à tribut.
 - **Entretien cumulatif, suite** (F128). Mana et vie ensemble, coût qui est un effet (piocher, défausser, exiler le dessus), et le déclencheur `PayCumulativeUpkeep` à `Paid$ True` ou `False`. L'évènement de l'entretien refusé part **avant** le sacrifice et se collecte aussitôt (`collecteDeclencheurs()`), faute de quoi la carte, déjà au cimetière, n'écoute plus ; l'état de l'entretien en cours est porté par la partie (`P.cumulEn`), pas par une substitution de fonction qui survivrait à une question restée sans réponse. **Limite** : `Count$TriggeredPayingMana` (Balduvian Fallen) n'est pas calculé, la carte se lit « complète » sans que son bonus soit juste.
 - **Recover** (F129). Un déclencheur de cimetière : retour en main si l'on paie, exil sinon. Seul le coût en mana est lu (Garza's Assassin, « pay half your life », reste partielle).
+- **Dix lots de plus, F130 à F139** (`forgeExprI.js`, `forgeFiltresH.js`, `forgeParamsD.js` à `forgeParamsH.js`, `forgeMotsClesK.js`, `forgeHante.js`, `forgeExprJ.js`, et de petites retouches de `forgeEffetsE.js`, `forgeConjure.js`, `forgeStatiques.js`, `jeuOpsB.js`). Sur les 34 075 scripts, 31 243 se lisent entièrement après le lot F129, 31 464 après le lot F139 ; aucune carte ne descend. Le fil est resté le même : le plus petit mécanisme qui libère le plus de cartes, mesuré script par script.
+  - **Expressions et filtres du tour** (F130, F131, F137, F138). Les dégâts d'une source, les joueurs qui ont attaqué, les scrys du tour (tenus dans l'historique du tour, `histoire(P)`, par une enveloppe de `noteHistorique()`) ; ce que le coût a défaussé ou exilé ; le chroma ; les filtres `CrewedThisTurn`, `NoAbilities`, `attackingAlone`, `blockingAlone`, `dealtDamageToYouThisTurn`… Chaque propriété de filtre passe par `proprieteDesignee()`, enveloppée tant de fois que le dernier fichier chargé la lit en premier.
+  - **Paramètres** (F132 à F134, F139). Un bloc de plus pour le tour (`blocsPlus` sur le bonus du tour, additionné par `blocsSupDe()`), `ManaNotSpent` / `ManaSpent` / `Metalcraft` comme conditions de déclencheur, la fouille qui ne déplace pas (`NoMoveRevealed`), la mémoire de ce qu'un effet de masse a engagé ou blessé, « exilé au lieu de mourir » étendu à `DamageAll` et `Pump`, Radiance, le choix au hasard.
+  - **Mots-clés** (F135, F136). Amplify (les marqueurs se posent dans `metEnJeu()`, comme le tribut ; toutes les cartes qui conviennent sont révélées, sans question), Ripple sur le sort lui-même, Haunt (la carte exilée porte l'identité de la créature hantée, et écoute depuis l'exil ; la carte morte étant un objet neuf, on la retrouve par sa carte, non par son ancien numéro).
+  - **Limites** : l'`ActivationFirstCombat` se lit comme l'étape (un combat de plus ne se distingue pas) ; « any player may activate » (`Activator$ Player`) reste hors du moteur, l'IA risquant d'activer les capacités de l'adversaire à son profit ; les jetons de Belfry Spirit et consorts dépendent des scripts de jetons de Forge, absents du banc hors ligne.
 - **Ce qu'on a laissé** et pourquoi : Banding (règle de dégâts à part, 20 cartes), StickerSheet, Visit et Contraptions (des sous-jeux entiers), Specialize, Amplify, Haunt, Epic, Ripple, Storied, Morph/Mutate (pas de permanent fusionné ni de face cachée jouable), `Pump.Activator` (n'importe quel joueur active), les capacités qu'une équipée reçoit sans qu'elles se compilent. Chacun est un chantier plus gros que le gain.
 
 ## La synchronisation entre appareils
