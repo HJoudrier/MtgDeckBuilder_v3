@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2389 fonctions**, 488 modules, 3252 Ko de JavaScript.
+**2389 fonctions**, 489 modules, 3254 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -313,6 +313,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsE.js`](#jsforgeparamsejs) | Retenir ce qu'un effet de masse a touché | 0 | 57 |
 | [`forgeParamsF.js`](#jsforgeparamsfjs) | Des paramètres d'effets de plus | 0 | 25 |
 | [`forgeMotsClesK.js`](#jsforgemotscleskjs) | Amplify, Ripple | 1 | 37 |
+| [`forgeHante.js`](#jsforgehantejs) | Haunt | 0 | 42 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4033,6 +4034,10 @@ Amplify, Ripple. *1 fonctions, 37 lignes, 1.6 Ko.*
 | Fonction | Rôle |
 |---|---|
 | `amplifieEntree(P, o)` | — |
+
+## js/forgeHante.js
+
+Haunt. *0 fonctions, 42 lignes, 2.3 Ko.*
 
 ## js/forgeCiblesPile.js
 
