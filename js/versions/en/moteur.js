@@ -221,6 +221,7 @@ Object.assign(VERSION_EN, {
   'q.decouvrir': "Discover: {carte}",
   'q.motCle': "Choose a keyword",
   'q.enroler': "Tap a creature to enlist (its power is added to the attacker)?",
+  'q.tribut': "Put {n} +1/+1 counter(s) on {carte} (tribute)?",
   'qv.arreter': "Stop",
   'qv.recommencer': "Repeat",
   'q.recommencer': "Repeat?",

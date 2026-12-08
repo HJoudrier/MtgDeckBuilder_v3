@@ -221,6 +221,7 @@ Object.assign(VERSION_FR, {
   'q.decouvrir': "Découvrir : {carte}",
   'q.motCle': "Choisir un mot-clé",
   'q.enroler': "Engager une créature pour enrôler (sa force s'ajoute à l'attaquant) ?",
+  'q.tribut': "Mettre {n} marqueur(s) +1/+1 sur {carte} (tribut) ?",
   'qv.arreter': "Arrêter",
   'qv.recommencer': "Recommencer",
   'q.recommencer': "Recommencer ?",
