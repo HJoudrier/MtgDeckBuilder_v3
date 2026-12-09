@@ -55,7 +55,7 @@ function* paieAutre(P, j, o, c) {
     const rendues = yield* choisitCartes(P, j, ids, c.renvoie.n, msg('qv.renvoyerMain'));
     P.coutPaye = {...(P.coutPaye || {}), renvoyes: rendues.map(id => deplace(P, id, 'main'))};
   }
-  if (c.energie) J.energie -= c.energie;
+  if (c.energie) { J.energie -= c.energie; noteEnergiePerdue(P, j, c.energie); }
   if (c.pioche) yield* pioche(P, j, c.pioche);
   if (c.equipage) yield* paieEquipage(P, j, o, c.equipage);
   if (coutSpecial(c)) yield* paieAutreB(P, j, o, c);
