@@ -35,7 +35,9 @@ function* paieAutre(P, j, o, c) {
   }
   if (c.defausse) {
     const ids = P.joueurs[j].main.filter(id => id !== o.id && (!c.defausse.desc || correspond(P, obj(P, id), c.defausse.desc, o, j)));
-    const pris = yield* choisitCartes(P, j, ids, c.defausse.n, c.defausse.exil ? msg('qv.exilerMain') : msg('qv.defausser'), 'defausse');
+    /* « Discard a card at random » : le hasard du jeu choisit, non le joueur (Barbarian Bully). */
+    const pris = c.defausse.aleatoire ? melangeHasard(P.rng, ids.slice()).slice(0, c.defausse.n)
+      : yield* choisitCartes(P, j, ids, c.defausse.n, c.defausse.exil ? msg('qv.exilerMain') : msg('qv.defausser'), 'defausse');
     /* « If the discarded card was a creature card » : ce que le coût a défaussé se lit à la résolution (`Discarded`, js/forgeFiltresE.js). */
     const rendus = pris.map(id => { if (c.defausse.exil) return deplace(P, id, 'exil'); return defausseCarte(P, id, j); });
     P.coutPaye = {...(P.coutPaye || {}), defausses: rendus, ...(c.defausse.exil ? {exiles: [...((P.coutPaye || {}).exiles || []), ...rendus]} : {})};

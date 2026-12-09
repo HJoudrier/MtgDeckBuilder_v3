@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2413 fonctions**, 533 modules, 3329 Ko de JavaScript.
+**2413 fonctions**, 536 modules, 3333 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -97,7 +97,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 2 | 99 |
 | [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 271 |
-| [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 295 |
+| [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 297 |
 | [`jeuVariantes.js`](#jsjeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 303 |
 | [`jeuVariantesB.js`](#jsjeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
 | [`jeuCoutsB.js`](#jsjeucoutsbjs) | Les morceaux de coût de plus | 4 | 78 |
@@ -353,10 +353,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeReflexeChaque.js`](#jsforgereflexechaquejs) | un déclencheur réflexe par objet retenu | 0 | 26 |
 | [`forgeGardeCouts.js`](#jsforgegardecoutsjs) | la garde qui se paie en autre chose que du mana | 0 | 24 |
 | [`forgeDevores.js`](#jsforgedevoresjs) | « for each creature it devoured » | 0 | 21 |
-| [`forgeFiltresTour.js`](#jsforgefiltrestourjs) | des filtres qui se lisent sur le tour ou la pile | 0 | 39 |
+| [`forgeFiltresTour.js`](#jsforgefiltrestourjs) | des filtres qui se lisent sur le tour ou la pile | 0 | 42 |
 | [`forgeTapeur.js`](#jsforgetapeurjs) | « whenever you tap an untapped creature an opponent controls » | 0 | 30 |
 | [`forgeCartesJeton.js`](#jsforgecartesjetonjs) | « create four Reassembling Skeleton token cards » | 0 | 34 |
 | [`forgeSoiCimetiere.js`](#jsforgesoicimetierejs) | « when ~ is put into your graveyard, exile it » | 0 | 21 |
+| [`forgeCamoufle.js`](#jsforgecamouflejs) | Cloak | 0 | 25 |
+| [`forgeParamsSimples.js`](#jsforgeparamssimplesjs) | des paramètres que le moteur lisait déjà | 0 | 16 |
+| [`forgeMainVide.js`](#jsforgemainvidejs) | Hellbent, hors des conditions de capacité | 0 | 18 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1722,7 +1725,7 @@ Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 271 lign
 
 ## js/jeuActions.js
 
-Exécuter une action choisie à la priorité. *7 fonctions, 295 lignes, 16 Ko.*
+Exécuter une action choisie à la priorité. *7 fonctions, 297 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4356,7 +4359,7 @@ la garde qui se paie en autre chose que du mana. *0 fonctions, 24 lignes, 1.3 Ko
 
 ## js/forgeFiltresTour.js
 
-des filtres qui se lisent sur le tour ou la pile. *0 fonctions, 39 lignes, 1.9 Ko.*
+des filtres qui se lisent sur le tour ou la pile. *0 fonctions, 42 lignes, 2.2 Ko.*
 
 ## js/forgeTapeur.js
 
@@ -4369,6 +4372,18 @@ des filtres qui se lisent sur le tour ou la pile. *0 fonctions, 39 lignes, 1.9 K
 ## js/forgeSoiCimetiere.js
 
 « when ~ is put into your graveyard, exile it ». *0 fonctions, 21 lignes, 1.3 Ko.*
+
+## js/forgeCamoufle.js
+
+Cloak. *0 fonctions, 25 lignes, 1.5 Ko.*
+
+## js/forgeParamsSimples.js
+
+des paramètres que le moteur lisait déjà. *0 fonctions, 16 lignes, 1 Ko.*
+
+## js/forgeMainVide.js
+
+Hellbent, hors des conditions de capacité. *0 fonctions, 18 lignes, 0.9 Ko.*
 
 ## js/forgeCiblesPile.js
 
