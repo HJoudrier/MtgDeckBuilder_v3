@@ -254,7 +254,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeChoixMultiples.js`](#jsforgechoixmultiplesjs) | Choisir à plusieurs, en plusieurs fois | 1 | 150 |
 | [`forgePlaneswalkers.js`](#jsforgeplaneswalkersjs) | Des planeswalkers, un à un | 3 | 228 |
 | [`forgePlaneswalkersB.js`](#jsforgeplaneswalkersbjs) | Des planeswalkers, un à un (suite) | 0 | 279 |
-| [`forgePerpetuel.js`](#jsforgeperpetueljs) | « Perpetually » : ce que la carte garde | 3 | 102 |
+| [`forgePerpetuel.js`](#jsforgeperpetueljs) | « Perpetually » : ce que la carte garde | 3 | 105 |
 | [`forgeExprH.js`](#jsforgeexprhjs) | Des expressions de plus | 0 | 28 |
 | [`forgeChoixD.js`](#jsforgechoixdjs) | Choisir un type ou des couleurs, avec ses exclusions | 0 | 84 |
 | [`forgeDefausseReveleN.js`](#jsforgedefausserevelenjs) | Révéler N cartes, en faire défausser une | 0 | 22 |
@@ -3615,7 +3615,7 @@ Des planeswalkers, un à un (suite). *0 fonctions, 279 lignes, 18 Ko.*
 
 ## js/forgePerpetuel.js
 
-« Perpetually » : ce que la carte garde. *3 fonctions, 102 lignes, 6 Ko.*
+« Perpetually » : ce que la carte garde. *3 fonctions, 105 lignes, 6.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3626,6 +3626,7 @@ Des planeswalkers, un à un (suite). *0 fonctions, 279 lignes, 18 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `ZONES_DE_LA_CARTE` | Les objets d'une liste de zones de Forge (`Hand,Graveyard`, `All`) qui répondent au filtre. |
+| `NOMBRE_PERP` | Un bonus qu'on sait calculer : un nombre, X ou Y (SVar), ou une expression de comptage. |
 | `ACCORDS_EN_COURS` | Une capacité accordée qui s'accorde elle-même (Snarlfang Vermin : « it perpetually gains this ability ») se compilerait sans fin : la seconde lecture est refusée, la carte reste partielle. |
 
 ## js/forgeExprH.js

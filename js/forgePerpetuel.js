@@ -58,6 +58,9 @@ FORGE_API.AnimateAll.gen = (g => function* (P, t, env) {
 })(FORGE_API.AnimateAll.gen);
 forgeSait('param', 'AnimateAll.Zone');
 
+/* Un bonus qu'on sait calculer : un nombre, X ou Y (SVar), ou une expression de comptage. */
+const NOMBRE_PERP = /^[+-]?(\d+|[XY]|Count\$[^|]+)$/;
+
 /* Des mots-clés sans fin, sur les cartes qu'une pompe vise ou qu'un filtre retient ; les mots à valeur et les choix restent hors de portée. */
 const motsLus = kw => String(kw || '').split('&').map(k => k.trim()).every(k => MOTS_ANGLAIS[k.toLowerCase()]);
 
@@ -76,7 +79,7 @@ FORGE_API.Pump.gen = (g => function* (P, t, env) {
   objetsForge(P, t, env, 'Targeted').filter(o => o && o.j == null && !o.lki && zones.includes(o.zone)).forEach(o => perpetue(P, o, {mots: motsForge(kw)}));
 })(FORGE_API.Pump.gen);
 FORGE_API.Pump.prepare = (p => (t, op) => t.Duration === 'Perpetual' && !t.SharedKeywordsZone && (!t.KW || motsLus(t.KW)) &&
-  (!t.KWChoice || t.KWChoice.split(',').every(x => MOTS_ANGLAIS[x.trim().toLowerCase()])) && /^[+-]?\d+$/.test(t.NumAtt || '0') && /^[+-]?\d+$/.test(t.NumDef || '0') ? true : p(t, op))(FORGE_API.Pump.prepare);
+  (!t.KWChoice || t.KWChoice.split(',').every(x => MOTS_ANGLAIS[x.trim().toLowerCase()])) && NOMBRE_PERP.test(t.NumAtt || '0') && NOMBRE_PERP.test(t.NumDef || '0') ? true : p(t, op))(FORGE_API.Pump.prepare);
 forgeSait('param', 'Pump.KWChoice');
 
 FORGE_API.PumpAll.gen = (g => function* (P, t, env) {
@@ -88,7 +91,7 @@ FORGE_API.PumpAll.gen = (g => function* (P, t, env) {
     if (mots) perpetue(P, o, {mots});
   });
 })(FORGE_API.PumpAll.gen);
-FORGE_API.PumpAll.prepare = (p => (t, op) => t.Duration === 'Perpetual' ? (!t.KW || (motsLus(t.KW) && !t.KWChoice)) && /^[+-]?\d+$/.test(t.NumAtt || '0') && /^[+-]?\d+$/.test(t.NumDef || '0') : (!p || p(t, op)))(FORGE_API.PumpAll.prepare);
+FORGE_API.PumpAll.prepare = (p => (t, op) => t.Duration === 'Perpetual' ? (!t.KW || (motsLus(t.KW) && !t.KWChoice)) && NOMBRE_PERP.test(t.NumAtt || '0') && NOMBRE_PERP.test(t.NumDef || '0') : (!p || p(t, op)))(FORGE_API.PumpAll.prepare);
 forgeSait('param', 'PumpAll.PumpZone');
 
 /* Une capacité accordée qui s'accorde elle-même (Snarlfang Vermin : « it perpetually gains this ability ») se compilerait sans fin : la seconde lecture est refusée, la carte reste partielle. */
