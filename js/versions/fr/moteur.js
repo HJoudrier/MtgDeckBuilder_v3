@@ -162,6 +162,7 @@ Object.assign(VERSION_FR, {
   'qv.mettreEnJeu': "Mettre en jeu",
   'q.pv.entreeDegagee': "Payer {n} PV pour qu'il entre dégagé ?",
   'q.payer': "Payer {cout} ?",
+  'q.payerSac': "Sacrifier {desc} ?",
   'qv.mettreDessous': "Mettre dessous",
   'q.placePioche': "{carte} : à la place de piocher ?",
   'qv.piocher': "Piocher",

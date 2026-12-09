@@ -7,6 +7,14 @@
    js/forgeEffetsA.js, qui porte le registre des effets et les zones.
    ===================================================================== */
 
+/* La question d'un coût qu'on offre de payer. Un coût qui n'est qu'un sacrifice se dit par ce qu'on
+   sacrifie (« Sacrifier une autre créature ? ») : le jeton brut `Sac<1/Creature.Other/…>` ne
+   disait rien au joueur, qui ne savait pas ce qu'on lui demandait avant d'avoir répondu. */
+function questionPayer(cout) {
+  const m = /^Sac<\d+\/[^\/>]+\/([^>\/]+)>$/.exec(String(cout).trim());
+  return m ? msg('q.payerSac', {desc: m[1]}) : msg('q.payer', {cout});
+}
+
 /* « Unless … pays » : rend vrai si le payeur a payé. Le mana, la vie, un
    sacrifice, une défausse se proposent ; s'engager ou se sacrifier soi-même,
    non. */
@@ -20,7 +28,7 @@ function* paieUnlessForge(P, t, env) {
     if (c.cout.vie && P.joueurs[j].vie <= c.cout.vie) continue;
     if (autre && !coutAutrePossible(P, j, porteur, autre)) continue;
     if (!planPaiement(P, j, c.cout.mana, 0)) continue;
-    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.payer', {cout: t.UnlessCost}), source: env.ctx.source,
+    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: questionPayer(t.UnlessCost), source: env.ctx.source,
       extra: {saufForge: {contre: t.UnlessSwitched !== 'True'}}});
     if (r === 1 && paieMana(P, j, c.cout.mana, 0)) { if (autre) yield* paieAutre(P, j, porteur, autre); return true; }
   }
@@ -62,7 +70,7 @@ function* executeForge(P, op, ctx) {
       (!c.cout.exileDeclencheur || (!!decl && decl.zone === 'cimetiere'));
     /* `Mandatory` : le coût se paie sans qu'on le demande, s'il le peut. */
     const r = !ok ? 0 : /\bMandatory\b/.test(op.coutInterne) ? 1
-      : yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.payer', {cout: op.coutInterne}), source: ctx.source, extra: {ops: [op]}});
+      : yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: questionPayer(op.coutInterne), source: ctx.source, extra: {ops: [op]}});
     if (r === 1 && payeX) {
       const max = maxX(P, ctx.ctrl, brut.cout.mana), opts = Array.from({length: max + 1}, (_, i) => i);
       ctx.x = opts[(yield question(P, ctx.ctrl, 'x', opts, {defaut: max, source: ctx.source}))] || 0;

@@ -162,6 +162,7 @@ Object.assign(VERSION_EN, {
   'qv.mettreEnJeu': "Put onto the battlefield",
   'q.pv.entreeDegagee': "Pay {n} life for it to enter untapped?",
   'q.payer': "Pay {cout}?",
+  'q.payerSac': "Sacrifice {desc}?",
   'qv.mettreDessous': "Put on the bottom",
   'q.placePioche': "{carte}: instead of drawing?",
   'qv.piocher': "Draw",

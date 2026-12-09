@@ -29,7 +29,7 @@ function defFaceCachee(d) {
 
 /* La définition qu'une variante de lancement joue. */
 function defVariante(o, variante) {
-  if (variante === 'dos' || variante === 'aventure') return o.def.dos;
+  if (variante === 'dos' || variante === 'aventure' || variante === 'omen') return o.def.dos;
   if (variante === 'morph') return defFaceCachee(o.def);
   if (variante === 'entwine') return defEnlacee(o.def);
   if (variante === 'prepare') return o.def.dos;
