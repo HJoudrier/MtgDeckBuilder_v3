@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2402 fonctions**, 502 modules, 3281 Ko de JavaScript.
+**2403 fonctions**, 505 modules, 3286 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -131,7 +131,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 237 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 5 | 127 |
-| [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 263 |
+| [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 264 |
 | [`forgeEffetsC.js`](#jsforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 215 |
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 210 |
 | [`forgeEffetsE.js`](#jsforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 152 |
@@ -326,6 +326,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeControleEngage.js`](#jsforgecontroleengagejs) | « …for as long as ~ remains tapped » | 2 | 33 |
 | [`forgeFinCombat.js`](#jsforgefincombatjs) | « Exile the token at end of combat » | 1 | 27 |
 | [`forgeActiveurs.js`](#jsforgeactiveursjs) | « Any player may activate this ability » | 1 | 43 |
+| [`forgeSansDegats.js`](#jsforgesansdegatsjs) | « Prevent all damage that would be dealt to ~ » | 0 | 31 |
+| [`forgeRetraits.js`](#jsforgeretraitsjs) | « …is no longer an Equipment / a creature » | 1 | 37 |
+| [`forgeMarqueursJoueur.js`](#jsforgemarqueursjoueurjs) | « Whenever you get one or more {E} » | 0 | 19 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2263,7 +2266,7 @@ La porte des effets de Forge : `executeForge()`. *5 fonctions, 127 lignes, 8 Ko.
 
 ## js/forgeEffetsB.js
 
-Les effets de Forge : regarder la bibliothèque,. *7 fonctions, 263 lignes, 17 Ko.*
+Les effets de Forge : regarder la bibliothèque,. *7 fonctions, 264 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4160,6 +4163,26 @@ Une carte de la main d'un joueur visé. *0 fonctions, 29 lignes, 1.9 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `ACTIVEURS_FORGE` | — |
+
+## js/forgeSansDegats.js
+
+« Prevent all damage that would be dealt to ~ ». *0 fonctions, 31 lignes, 1.7 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `TEXTE_SANS_DEGATS` | — |
+
+## js/forgeRetraits.js
+
+« …is no longer an Equipment / a creature ». *1 fonctions, 37 lignes, 1.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `retraitsTenables(t)` | — |
+
+## js/forgeMarqueursJoueur.js
+
+« Whenever you get one or more {E} ». *0 fonctions, 19 lignes, 1 Ko.*
 
 ## js/forgeCiblesPile.js
 

@@ -235,6 +235,7 @@ forgeEffet('PutCounter', ['CounterType', 'CounterNum', 'ETB'], function* (P, t, 
       const J = P.joueurs[x.j], m = quantiteRemplacee(P, 'AddCounter', n, {genre: g, o: null, j: x.j, src: env.src});
       if (g === 'energy') J.energie = (J.energie || 0) + m; else if (g === 'poison') J.poison += m;
       else (J.marqueurs = J.marqueurs || {})[g] = ((J.marqueurs || {})[g] || 0) + m;
+      if (m > 0) emet(P, {t: 'marqueurJoueur', joueur: x.j, genre: g, n: m, source: env.src ? env.src.id : null});
       return;
     }
     if (x.zone === 'champ' && !x.lki) poseMarqueurs(P, x, g, n, env.src);
