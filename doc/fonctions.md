@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2405 fonctions**, 511 modules, 3293 Ko de JavaScript.
+**2405 fonctions**, 512 modules, 3295 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -335,6 +335,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeSuspensionX.js`](#jsforgesuspensionxjs) | la suspension à X variable | 0 | 42 |
 | [`forgeLimiteActivations.js`](#jsforgelimiteactivationsjs) | « si cette capacité a été activée quatre fois ce tour » | 0 | 23 |
 | [`forgeMarqueursChaque.js`](#jsforgemarqueurschaquejs) | « for each kind of counter on target, give another counter of that kind » | 1 | 32 |
+| [`forgeCloneProchain.js`](#jsforgecloneprochainjs) | copier « jusqu'à votre prochain tour » | 0 | 28 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4229,6 +4230,10 @@ la suspension à X variable. *0 fonctions, 42 lignes, 1.9 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `ECRITURE_GENRE` | L'écriture de Forge pour un genre que le moteur nomme autrement. |
+
+## js/forgeCloneProchain.js
+
+copier « jusqu'à votre prochain tour ». *0 fonctions, 28 lignes, 1.5 Ko.*
 
 ## js/forgeCiblesPile.js
 

@@ -52,7 +52,7 @@ forgeMode('TurnBegin', ['ValidPlayer'], (P, t, e, s, env) => e.t === 'debutTour'
 
 forgeSait('param', 'Clone.ChoiceOptional', 'Clone.ExcludeChosen', 'Clone.CloneTarget', 'Clone.ChoiceTitle');
 FORGE_API.Clone.gen = (g => function* (P, t, env) {
-  if (!t.CloneTarget) return yield* g(P, t, env);
+  if (!t.CloneTarget || !/^Valid /.test(t.CloneTarget)) return yield* g(P, t, env);
   const cands = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices || 'Card', env.src, env.ctrl, env)).map(o => o.id);
   if (!cands.length) return;
   const [id] = yield* choisitCartes(P, env.ctrl, cands, 1, t.ChoiceTitle || msg('qv.choisir'), 'cartes', t.ChoiceOptional === 'True' ? 0 : 1);
