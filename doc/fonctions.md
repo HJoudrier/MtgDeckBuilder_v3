@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2408 fonctions**, 518 modules, 3304 Ko de JavaScript.
+**2410 fonctions**, 520 modules, 3309 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -342,6 +342,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeChampionListe.js`](#jsforgechampionlistejs) | « Champion a Goblin or Shaman » | 0 | 17 |
 | [`forgeReductionVariante.js`](#jsforgereductionvariantejs) | « costs {2} less to cast if it's bargained » | 2 | 59 |
 | [`forgeReduitTypes.js`](#jsforgereduittypesjs) | « the first instant or sorcery spell you cast each turn costs {3} less » | 0 | 26 |
+| [`forgeAttaqueVers.js`](#jsforgeattaqueversjs) | « target creature attacks target opponent this turn if able » | 2 | 40 |
+| [`forgeTravailEquipe.js`](#jsforgetravailequipejs) | Teamwork N | 0 | 43 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4282,6 +4284,19 @@ retourner en payant autre chose que du mana. *0 fonctions, 36 lignes, 1.6 Ko.*
 |---|---|
 | `TYPE_SORT` | — |
 | `SORTS_PAR_TYPES` | — |
+
+## js/forgeAttaqueVers.js
+
+« target creature attacks target opponent this turn if able ». *2 fonctions, 40 lignes, 2.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `estAttaqueVers(t, face)` | — |
+| `attaqueVersActive(P, o)` | — |
+
+## js/forgeTravailEquipe.js
+
+Teamwork N. *0 fonctions, 43 lignes, 2.1 Ko.*
 
 ## js/forgeCiblesPile.js
 
