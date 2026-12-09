@@ -144,7 +144,7 @@ forgeEffet('DelayedTrigger', ['Mode', 'Phase', 'ValidPlayer', 'Execute', 'ThisTu
    du tour, un artefact qui devient une créature pour toujours. */
 /* La fin d'une animation : jamais, au prochain tour de son auteur, avec son hôte, sinon au nettoyage. */
 function finAnimation(t) {
-  return {Permanent: 'jamais', UntilYourNextTurn: 'prochainTour', AsLongAsControl: 'hote', UntilHostLeavesPlay: 'hote'}[t.Duration] || 'tour';
+  return {Permanent: 'jamais', UntilYourNextTurn: 'prochainTour', AsLongAsControl: 'hote', UntilHostLeavesPlay: 'hote', AsLongAsInPlay: 'hote'}[t.Duration] || 'tour';
 }
 function animeForge(P, objets, t, env) {
   const ty = typesForge(t.Types);
@@ -178,7 +178,7 @@ function accordeAnimation(t, op) {
 
 /* Ce qu'une animation sait tenir : une durée connue, des couleurs nommées. */
 function animationTenable(t, op) {
-  if (t.Duration && !/^(Permanent|UntilYourNextTurn|AsLongAsControl|UntilHostLeavesPlay)$/.test(t.Duration)) return false;
+  if (t.Duration && !/^(Permanent|UntilYourNextTurn|AsLongAsControl|UntilHostLeavesPlay|AsLongAsInPlay)$/.test(t.Duration)) return false;
   if ((t.Abilities || t.Triggers || t.staticAbilities) && !(op && accordeAnimation(t, op))) return false;
   if (t.AtEOT && !/^(Sacrifice|Exile|Hand|YourExile)$/.test(t.AtEOT)) return false;
   if (t.Colors && !couleursMots(t.Colors).length) return false;

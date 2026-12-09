@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2394 fonctions**, 494 modules, 3268 Ko de JavaScript.
+**2395 fonctions**, 496 modules, 3272 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -319,6 +319,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsH.js`](#jsforgeparamshjs) | Radiance, « destroy instead of sacrifice », Seek à plusieurs types | 2 | 49 |
 | [`forgeVitesseMax.js`](#jsforgevitessemaxjs) | « Max speed — … » : ce que la vitesse maximale accorde | 2 | 62 |
 | [`forgeAttacheHote.js`](#jsforgeattachehotejs) | « Equipped creature has "{T}, Unattach ~: …" » | 1 | 35 |
+| [`forgeTaxeExil.js`](#jsforgetaxeexiljs) | « Its owner may play it. A spell cast this way costs {2} more. » | 1 | 36 |
+| [`forgeMainVisee.js`](#jsforgemainviseejs) | Une carte de la main d'un joueur visé | 0 | 29 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2464,7 +2466,7 @@ Ce qui se passe en entrant, et qui le décide. *9 fonctions, 159 lignes, 8.9 Ko.
 
 ## js/forgeDurees.js
 
-Ce qui dure sur un objet, et les attributs. *7 fonctions, 146 lignes, 8.2 Ko.*
+Ce qui dure sur un objet, et les attributs. *7 fonctions, 146 lignes, 8.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4081,6 +4083,26 @@ Radiance, « destroy instead of sacrifice », Seek à plusieurs types. *2 foncti
 | Fonction | Rôle |
 |---|---|
 | `hoteDuCout(P, o, c)` | L'Équipement attaché à cette créature qui lui accorde la capacité de ce coût. |
+
+## js/forgeTaxeExil.js
+
+« Its owner may play it. A spell cast this way costs {2} more. ». *1 fonctions, 36 lignes, 1.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `fondTaxePermission(f)` | Fond la hausse de coût dans la permission, face par face. |
+
+| Donnée | Rôle |
+|---|---|
+| `HAUSSE_PERMISSION` | — |
+
+## js/forgeMainVisee.js
+
+Une carte de la main d'un joueur visé. *0 fonctions, 29 lignes, 1.9 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `MAIN_VISEE` | — |
 
 ## js/forgeCiblesPile.js
 
