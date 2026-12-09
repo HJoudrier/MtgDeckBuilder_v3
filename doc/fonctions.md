@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2410 fonctions**, 520 modules, 3309 Ko de JavaScript.
+**2410 fonctions**, 521 modules, 3311 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -164,7 +164,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeMotsClesB.js`](#jsforgemotsclesbjs) | Les mots-clés des permanents, suite | 5 | 170 |
 | [`forgeMotsClesC.js`](#jsforgemotsclescjs) | Les mots-clés de lancement, suite | 14 | 219 |
 | [`forgeMotsClesD.js`](#jsforgemotsclesdjs) | Les mots-clés des permanents, troisième partie | 8 | 247 |
-| [`forgeMotsClesE.js`](#jsforgemotsclesejs) | Les mots-clés de lancement, II | 10 | 279 |
+| [`forgeMotsClesE.js`](#jsforgemotsclesejs) | Les mots-clés de lancement, II | 10 | 281 |
 | [`forgeEffetsI.js`](#jsforgeeffetsijs) | Les effets nouveaux, II | 4 | 287 |
 | [`forgeAuras.js`](#jsforgeaurasjs) | Les auras de joueur, Bestow, Reconfigure | 3 | 103 |
 | [`forgeDefinition.js`](#jsforgedefinitionjs) | D'un script de Forge à une définition de jeu | 13 | 330 |
@@ -344,6 +344,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeReduitTypes.js`](#jsforgereduittypesjs) | « the first instant or sorcery spell you cast each turn costs {3} less » | 0 | 26 |
 | [`forgeAttaqueVers.js`](#jsforgeattaqueversjs) | « target creature attacks target opponent this turn if able » | 2 | 40 |
 | [`forgeTravailEquipe.js`](#jsforgetravailequipejs) | Teamwork N | 0 | 43 |
+| [`forgeEpique.js`](#jsforgeepiquejs) | Epic | 0 | 46 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2835,7 +2836,7 @@ Les mots-clés des permanents, troisième partie. *8 fonctions, 247 lignes, 14 K
 
 ## js/forgeMotsClesE.js
 
-Les mots-clés de lancement, II. *10 fonctions, 279 lignes, 16 Ko.*
+Les mots-clés de lancement, II. *10 fonctions, 281 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4297,6 +4298,10 @@ retourner en payant autre chose que du mana. *0 fonctions, 36 lignes, 1.6 Ko.*
 ## js/forgeTravailEquipe.js
 
 Teamwork N. *0 fonctions, 43 lignes, 2.1 Ko.*
+
+## js/forgeEpique.js
+
+Epic. *0 fonctions, 46 lignes, 2.2 Ko.*
 
 ## js/forgeCiblesPile.js
 

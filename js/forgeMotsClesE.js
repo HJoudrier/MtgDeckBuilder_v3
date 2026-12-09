@@ -33,9 +33,10 @@ function motCleLancementB(def, face, jetons, tete, reste) {
     case 'Conspire': return !reste.length && !!def.sort && (def.conspire = true);
     case 'Cipher': return !reste.length && !!def.sort && (def.chiffre = true);
     case 'Splice': {
-      const c = reste.length === 2 ? manaSeul(reste[1]) : null;
-      if (!c || !def.sort) return false;
-      def.epissure = {sur: reste[0].split(',').map(x => x.trim().toLowerCase()), cout: coutComplet(c).mana};
+      /* Le coût peut n'être pas du mana (« Splice onto Arcane—Sacrifice two Mountains ») : sa part autre se paie à la greffe. */
+      const c = reste.length === 2 ? coutForge(reste[1]) : null, autre = c && autresCout(c.cout);
+      if (!c || !def.sort || c.cout.engage || c.cout.sacSoi || c.cout.exileSoi) return false;
+      def.epissure = {sur: reste[0].split(',').map(x => x.trim().toLowerCase()), cout: c.cout.mana, ...(autre ? {autre} : {})};
       return true;
     }
     case 'Gift': {
@@ -191,13 +192,14 @@ apresVariante = (g => function (P, o, v) {
 function* epissures(P, j, s, d, cout, effets) {
   const types = [...d.types, ...d.sousTypes];
   const ok = P.joueurs[j].main.map(id => obj(P, id)).filter(o => o && o.def.epissure && o.def.epissure.sur.some(t => types.includes(t)) &&
-    payableAvec(P, j, s, sommeMana(cout, o.def.epissure.cout), 0));
+    payableAvec(P, j, s, sommeMana(cout, o.def.epissure.cout), 0) && (!o.def.epissure.autre || coutAutrePossible(P, j, s, o.def.epissure.autre)));
   if (!ok.length) return cout;
   for (const id of yield* choisitCartes(P, j, ok.map(o => o.id), ok.length, msg('qv.greffer'), 'cartes', 0)) {
     const o = obj(P, id), c2 = sommeMana(cout, o.def.epissure.cout);
-    if (!payableAvec(P, j, s, c2, 0)) continue;
+    if (!payableAvec(P, j, s, c2, 0) || (o.def.epissure.autre && !coutAutrePossible(P, j, s, o.def.epissure.autre))) continue;
     const e = yield* prepareEffets(P, j, s, o.def.sort, d.couleurs);
     if (!e) continue;
+    if (o.def.epissure.autre) yield* paieAutre(P, j, s, o.def.epissure.autre);
     effets.push(...e); cout = c2;
     jn(P, 'jn.greffe', {jo: P.joueurs[j].nom, carte: o.def.nom, cible: d.nom});
   }
