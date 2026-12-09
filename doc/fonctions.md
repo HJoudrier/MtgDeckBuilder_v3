@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2395 fonctions**, 496 modules, 3272 Ko de JavaScript.
+**2398 fonctions**, 498 modules, 3274 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -321,6 +321,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeAttacheHote.js`](#jsforgeattachehotejs) | « Equipped creature has "{T}, Unattach ~: …" » | 1 | 35 |
 | [`forgeTaxeExil.js`](#jsforgetaxeexiljs) | « Its owner may play it. A spell cast this way costs {2} more. » | 1 | 36 |
 | [`forgeMainVisee.js`](#jsforgemainviseejs) | Une carte de la main d'un joueur visé | 0 | 29 |
+| [`forgeChoixE.js`](#jsforgechoixejs) | « Choose a card type » | 2 | 15 |
+| [`forgeHausseCouleur.js`](#jsforgehaussecouleurjs) | « Black spells you cast cost {B} more to cast » | 1 | 31 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4104,6 +4106,23 @@ Une carte de la main d'un joueur visé. *0 fonctions, 29 lignes, 1.9 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `MAIN_VISEE` | — |
+
+## js/forgeChoixE.js
+
+« Choose a card type ». *2 fonctions, 15 lignes, 0.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `choixTypeCarteLibre(t)` | — |
+| `avecTousLesTypes(t)` | — |
+
+## js/forgeHausseCouleur.js
+
+« Black spells you cast cost {B} more to cast ». *1 fonctions, 31 lignes, 1.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `hausseCouleur(t)` | Un coût de mana pur, qui frappe les sorts selon un filtre. |
 
 ## js/forgeCiblesPile.js
 
