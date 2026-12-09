@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2413 fonctions**, 529 modules, 3322 Ko de JavaScript.
+**2413 fonctions**, 533 modules, 3329 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -121,7 +121,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuVue.js`](#jsjeuvuejs) | Ce qu'un joueur voit de la partie | 10 | 176 |
 | [`jeuPileExplique.js`](#jsjeupileexpliquejs) | Dire ce qui est sur la pile, et ce qui se résout | 7 | 99 |
 | [`jeuArrets.js`](#jsjeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
-| [`forgeValide.js`](#jsforgevalidejs) | Le langage de filtres de Forge | 13 | 309 |
+| [`forgeValide.js`](#jsforgevalidejs) | Le langage de filtres de Forge | 13 | 310 |
 | [`forgeDescripteurs.js`](#jsforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
 | [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 181 |
 | [`forgeExprB.js`](#jsforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
@@ -353,6 +353,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeReflexeChaque.js`](#jsforgereflexechaquejs) | un déclencheur réflexe par objet retenu | 0 | 26 |
 | [`forgeGardeCouts.js`](#jsforgegardecoutsjs) | la garde qui se paie en autre chose que du mana | 0 | 24 |
 | [`forgeDevores.js`](#jsforgedevoresjs) | « for each creature it devoured » | 0 | 21 |
+| [`forgeFiltresTour.js`](#jsforgefiltrestourjs) | des filtres qui se lisent sur le tour ou la pile | 0 | 39 |
+| [`forgeTapeur.js`](#jsforgetapeurjs) | « whenever you tap an untapped creature an opponent controls » | 0 | 30 |
+| [`forgeCartesJeton.js`](#jsforgecartesjetonjs) | « create four Reassembling Skeleton token cards » | 0 | 34 |
+| [`forgeSoiCimetiere.js`](#jsforgesoicimetierejs) | « when ~ is put into your graveyard, exile it » | 0 | 21 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2117,7 +2121,7 @@ Quand demander à un joueur humain. *2 fonctions, 33 lignes, 1.6 Ko.*
 
 ## js/forgeValide.js
 
-Le langage de filtres de Forge. *13 fonctions, 309 lignes, 19 Ko.*
+Le langage de filtres de Forge. *13 fonctions, 310 lignes, 19 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4349,6 +4353,22 @@ la garde qui se paie en autre chose que du mana. *0 fonctions, 24 lignes, 1.3 Ko
 ## js/forgeDevores.js
 
 « for each creature it devoured ». *0 fonctions, 21 lignes, 1 Ko.*
+
+## js/forgeFiltresTour.js
+
+des filtres qui se lisent sur le tour ou la pile. *0 fonctions, 39 lignes, 1.9 Ko.*
+
+## js/forgeTapeur.js
+
+« whenever you tap an untapped creature an opponent controls ». *0 fonctions, 30 lignes, 1.5 Ko.*
+
+## js/forgeCartesJeton.js
+
+« create four Reassembling Skeleton token cards ». *0 fonctions, 34 lignes, 2 Ko.*
+
+## js/forgeSoiCimetiere.js
+
+« when ~ is put into your graveyard, exile it ». *0 fonctions, 21 lignes, 1.3 Ko.*
 
 ## js/forgeCiblesPile.js
 

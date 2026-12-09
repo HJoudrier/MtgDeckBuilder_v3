@@ -1,7 +1,7 @@
 /* =====================================================================
    js/forgeReflexeChaque.js — un déclencheur réflexe par objet retenu
 
-   Lot F175. `ImmediateTrigger | RememberObjects$ Remembered | RememberEach$ True`
+   Lot F174. `ImmediateTrigger | RememberObjects$ Remembered | RememberEach$ True`
    (Dain Iron Foot, Forum Filibuster, Ratonhnhaké:ton) : « create a token. When
    you do, attach it… » — le déclencheur réflexe porte le jeton comme mémoire, et
    `DelayTriggerRememberedLKI` le désigne à sa résolution. Sans `RememberEach`, un

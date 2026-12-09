@@ -148,7 +148,8 @@ function propObjet(P, o, c, p, src, ctrl, env) {
     case 'YouOwn': return o.prop === ctrl;
     case 'OppOwn': return o.prop !== ctrl;
     case 'Other': case 'StrictlyOther': return !src || o.id !== src.id;
-    case 'Self': case 'StrictlySelf': return !!src && (o.id === src.id || (P && suit(P, src.id) === o.id));
+    /* Une source partie (dernier état connu) reste la même carte : elle se reconnaît à son identifiant de carte, où qu'elle soit allée. */
+    case 'Self': case 'StrictlySelf': return !!src && (o.id === src.id || (P && suit(P, src.id) === o.id) || (!!src.lki && src.cid != null && o.cid === src.cid));
     case 'token': return !!o.jeton;
     case 'kicked': return !!o.kicked;
     case 'IsCommander': return !!o.cmd;

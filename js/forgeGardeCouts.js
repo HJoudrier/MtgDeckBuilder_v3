@@ -1,7 +1,7 @@
 /* =====================================================================
    js/forgeGardeCouts.js — la garde qui se paie en autre chose que du mana
 
-   Lot F176. `Ward:Blight<2>` (Auntie Ool), `Ward:CollectEvidence<4>` (Axebane
+   Lot F175. `Ward:Blight<2>` (Auntie Ool), `Ward:CollectEvidence<4>` (Axebane
    Ferox), `Ward:AddCounterYou<5/POISON>` (The Serpent Society) : comme pour
    « Ward—Pay 3 life », le moteur lit la garde au lancement d'un sort qui vise
    le permanent et en fait un coût de plus (js/jeuCoutsX.js `gardeAutre()`), payé
