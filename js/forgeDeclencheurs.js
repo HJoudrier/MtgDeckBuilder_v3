@@ -104,7 +104,7 @@ forgeMode('DamageDone', ['ValidSource', 'ValidTarget', 'CombatDamage'], (P, t, e
 FORGE_MODES.DamageDoneOnce = FORGE_MODES.DamageDone;
 forgeSait('trig', 'DamageDoneOnce');
 forgeSait('param', 'DamageDoneOnce.ValidSource', 'DamageDoneOnce.ValidTarget', 'DamageDoneOnce.CombatDamage');
-forgeMode('Drawn', ['ValidCard', 'Number'], (P, t, e, s) => e.t === 'pioche' && joueurDeCarte(e.joueur, t.ValidCard, s.ctrl) &&
+forgeMode('Drawn', ['ValidCard', 'Number', 'ForReveal'], (P, t, e, s) => e.t === 'pioche' && joueurDeCarte(e.joueur, t.ValidCard, s.ctrl) &&
   (!t.Number || (/^\d+$/.test(t.Number) && +t.Number === e.n)));
 forgeMode('Discarded', ['ValidCard'], (P, t, e, s) => e.t === 'defausse' && joueurDeCarte(e.joueur, t.ValidCard, s.ctrl));
 forgeMode('LifeGained', ['ValidPlayer'], (P, t, e, s, env) => e.t === 'vie' && joueurOuRien(P, e.joueur, t.ValidPlayer, s, env));

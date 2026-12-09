@@ -230,7 +230,7 @@ function piocheN(P, j, n) {
     /* Le rang de la carte dans l'étape en cours : « except the first one they draw in each of their draw steps ». */
     const pe = J.piocheEtape && J.piocheEtape.tour === P.tour && J.piocheEtape.etape === P.etape ? J.piocheEtape : (J.piocheEtape = {tour: P.tour, etape: P.etape, n: 0});
     pe.n++;
-    emet(P, {t: 'pioche', joueur: j, n: J.piochesTour, etape: P.etape, rangEtape: pe.n});
+    emet(P, {t: 'pioche', joueur: j, id, n: J.piochesTour, etape: P.etape, rangEtape: pe.n});
   }
 }
 
