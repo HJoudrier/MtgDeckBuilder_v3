@@ -8,7 +8,7 @@
    ===================================================================== */
 
 const choixTypeCarteLibre = t => t.Type === 'Card' && !t.ValidTypes && !t.InvalidTypes;
-const avecTousLesTypes = t => (choixTypeCarteLibre(t) ? {...t, InvalidTypes: 'aucun'} : t);
+const avecTousLesTypes = t => (choixTypeCarteLibre(t) ? {...t, InvalidTypes: 'none'} : t);
 
 FORGE_API.ChooseType.gen = (g => function* (P, t, env) { return yield* g(P, avecTousLesTypes(t), env); })(FORGE_API.ChooseType.gen);
 FORGE_API.ChooseType.prepare = (p => function (t, op) { return !p || p.call(this, avecTousLesTypes(t), op); })(FORGE_API.ChooseType.prepare);
