@@ -18,7 +18,7 @@ FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
     const ids = P.joueurs[c.j].main.filter(id => forgeValideObjet(P, obj(P, id), t.ChangeType, env.src, env.ctrl, env));
     /* `Chooser$ You` : le lanceur regarde la main et choisit ; sinon, c'est le joueur visé. */
     const qui = t.Chooser === 'You' ? env.ctrl : c.j;
-    const pris = yield* choisitCartes(P, qui, ids, forgeNombre(P, t.ChangeNum || 1, env), msg('qv.chercher'), 'cartes', 0);
+    const pris = yield* choisitCartes(P, qui, ids, forgeNombre(P, t.ChangeNum || 1, env), msg('qv.chercher'), undefined, 0);
     for (const id of pris) {
       const n = yield* deplaceForge(P, obj(P, id), dest, env, {engage: t.Tapped === 'True', ctrl: null, dessous: false, marqueurs: null, faceCachee: false});
       if (n != null && (t.RememberChanged === 'True' || t.RememberLKI === 'True')) retiensForge(ctx, n);
