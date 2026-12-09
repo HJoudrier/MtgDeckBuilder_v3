@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2393 fonctions**, 493 modules, 3266 Ko de JavaScript.
+**2394 fonctions**, 494 modules, 3268 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -318,6 +318,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsG.js`](#jsforgeparamsgjs) | Paramètres que le moteur jugeait déjà, filtres de combat | 0 | 37 |
 | [`forgeParamsH.js`](#jsforgeparamshjs) | Radiance, « destroy instead of sacrifice », Seek à plusieurs types | 2 | 49 |
 | [`forgeVitesseMax.js`](#jsforgevitessemaxjs) | « Max speed — … » : ce que la vitesse maximale accorde | 2 | 62 |
+| [`forgeAttacheHote.js`](#jsforgeattachehotejs) | « Equipped creature has "{T}, Unattach ~: …" » | 1 | 35 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4072,6 +4073,14 @@ Radiance, « destroy instead of sacrifice », Seek à plusieurs types. *2 foncti
 |---|---|
 | `nomAccordeVitesse(t, cle)` | Le nom unique d'un SVar accordé par la statique, ou null. |
 | `defaitVitesseMax(f)` | Défait les statiques « Max speed » d'une face, en place. |
+
+## js/forgeAttacheHote.js
+
+« Equipped creature has "{T}, Unattach ~: …" ». *1 fonctions, 35 lignes, 2.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `hoteDuCout(P, o, c)` | L'Équipement attaché à cette créature qui lui accorde la capacité de ce coût. |
 
 ## js/forgeCiblesPile.js
 
