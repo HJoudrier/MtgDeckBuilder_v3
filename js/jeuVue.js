@@ -16,7 +16,7 @@
 /* La fiche d'affichage d'une carte : ce qu'un humain lit sur elle. */
 function ficheVue(def) {
   return {cout: def.coutTexte || '', type: def.typeLigne || '', texte: def.texteOracle || '',
-    f: def.force, e: def.endurance, l: def.loyaute, couv: def.couverture ? def.couverture.etat : ''};
+    f: def.force, e: def.endurance, l: def.loyaute, couv: def.couverture ? def.couverture.etat : '', src: def.jeton ? '' : def.source || ''};
 }
 
 /* L'autre face d'une carte à deux faces — verso d'une carte transformable ou modale, aventure, ou recto quand c'est le verso qui est
