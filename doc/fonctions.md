@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2404 fonctions**, 508 modules, 3289 Ko de JavaScript.
+**2404 fonctions**, 509 modules, 3291 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -332,6 +332,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeMarqueursPlafond.js`](#jsforgemarqueursplafondjs) | « This ability can't cause the total number of counters to be greater than N » | 0 | 16 |
 | [`forgeHistoire.js`](#jsforgehistoirejs) | Storied et l'histoire durable | 1 | 30 |
 | [`forgeAnte.js`](#jsforgeantejs) | « Remove CARDNAME from your deck before playing if you're not playing for ante » | 0 | 13 |
+| [`forgeSuspensionX.js`](#jsforgesuspensionxjs) | la suspension à X variable | 0 | 42 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4206,6 +4207,10 @@ Storied et l'histoire durable. *1 fonctions, 30 lignes, 1.3 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `TEXTE_ANTE` | — |
+
+## js/forgeSuspensionX.js
+
+la suspension à X variable. *0 fonctions, 42 lignes, 1.9 Ko.*
 
 ## js/forgeCiblesPile.js
 
