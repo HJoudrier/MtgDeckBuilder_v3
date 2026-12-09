@@ -17,11 +17,13 @@
 
 const ACTIVEURS_FORGE = ['Player', 'Player.Opponent'];
 
-/* Un effet qui lisait déjà `Activator$` à sa manière (« Activate only if it's not your turn ») garde sa lecture. */
+/* Un effet qui lisait déjà `Activator$` à sa manière (« Activate only if it's not your turn ») garde sa lecture, à laquelle s'ajoutent
+   ces deux valeurs ; celui qui l'ignorait tout net la lit désormais. */
 for (const api of Object.keys(FORGE_API)) {
-  if (FORGE_SAIT.param.has(api + '.Activator')) continue;
-  forgeSait('param', api + '.Activator');
-  forgeValeurs(api + '.Activator', ACTIVEURS_FORGE);
+  const nom = api + '.Activator', avant = FORGE_VALEURS[nom];
+  if (FORGE_SAIT.param.has(nom) && !avant) continue;
+  forgeSait('param', nom);
+  forgeValeurs(nom, avant ? (v => ACTIVEURS_FORGE.includes(v) || (typeof avant === 'function' ? avant(v) : avant.includes(v))) : ACTIVEURS_FORGE);
 }
 
 capaciteForge = (g => function (def, face, t, jetons) {

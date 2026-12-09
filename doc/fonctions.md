@@ -325,7 +325,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeHausseCouleur.js`](#jsforgehaussecouleurjs) | « Black spells you cast cost {B} more to cast » | 1 | 31 |
 | [`forgeControleEngage.js`](#jsforgecontroleengagejs) | « …for as long as ~ remains tapped » | 2 | 33 |
 | [`forgeFinCombat.js`](#jsforgefincombatjs) | « Exile the token at end of combat » | 1 | 27 |
-| [`forgeActiveurs.js`](#jsforgeactiveursjs) | « Any player may activate this ability » | 1 | 41 |
+| [`forgeActiveurs.js`](#jsforgeactiveursjs) | « Any player may activate this ability » | 1 | 43 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4151,7 +4151,7 @@ Une carte de la main d'un joueur visé. *0 fonctions, 29 lignes, 1.9 Ko.*
 
 ## js/forgeActiveurs.js
 
-« Any player may activate this ability ». *1 fonctions, 41 lignes, 2.2 Ko.*
+« Any player may activate this ability ». *1 fonctions, 43 lignes, 2.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
