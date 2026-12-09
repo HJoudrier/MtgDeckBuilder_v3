@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2403 fonctions**, 505 modules, 3286 Ko de JavaScript.
+**2404 fonctions**, 508 modules, 3289 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -329,6 +329,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeSansDegats.js`](#jsforgesansdegatsjs) | « Prevent all damage that would be dealt to ~ » | 0 | 31 |
 | [`forgeRetraits.js`](#jsforgeretraitsjs) | « …is no longer an Equipment / a creature » | 1 | 37 |
 | [`forgeMarqueursJoueur.js`](#jsforgemarqueursjoueurjs) | « Whenever you get one or more {E} » | 0 | 19 |
+| [`forgeMarqueursPlafond.js`](#jsforgemarqueursplafondjs) | « This ability can't cause the total number of counters to be greater than N » | 0 | 16 |
+| [`forgeHistoire.js`](#jsforgehistoirejs) | Storied et l'histoire durable | 1 | 30 |
+| [`forgeAnte.js`](#jsforgeantejs) | « Remove CARDNAME from your deck before playing if you're not playing for ante » | 0 | 13 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4183,6 +4186,26 @@ Une carte de la main d'un joueur visé. *0 fonctions, 29 lignes, 1.9 Ko.*
 ## js/forgeMarqueursJoueur.js
 
 « Whenever you get one or more {E} ». *0 fonctions, 19 lignes, 1 Ko.*
+
+## js/forgeMarqueursPlafond.js
+
+« This ability can't cause the total number of counters to be greater than N ». *0 fonctions, 16 lignes, 0.9 Ko.*
+
+## js/forgeHistoire.js
+
+Storied et l'histoire durable. *1 fonctions, 30 lignes, 1.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `histoireDe(P, j)` | — |
+
+## js/forgeAnte.js
+
+« Remove CARDNAME from your deck before playing if you're not playing for ante ». *0 fonctions, 13 lignes, 0.7 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `TEXTE_ANTE` | — |
 
 ## js/forgeCiblesPile.js
 
