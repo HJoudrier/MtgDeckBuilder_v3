@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2413 fonctions**, 527 modules, 3320 Ko de JavaScript.
+**2413 fonctions**, 529 modules, 3322 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -351,6 +351,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeTransforme.js`](#jsforgetransformejs) |  | 0 | 15 |
 | [`forgeCompteRetraits.js`](#jsforgecompteretraitsjs) | « counters removed this turn » | 2 | 49 |
 | [`forgeReflexeChaque.js`](#jsforgereflexechaquejs) | un déclencheur réflexe par objet retenu | 0 | 26 |
+| [`forgeGardeCouts.js`](#jsforgegardecoutsjs) | la garde qui se paie en autre chose que du mana | 0 | 24 |
+| [`forgeDevores.js`](#jsforgedevoresjs) | « for each creature it devoured » | 0 | 21 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4339,6 +4341,14 @@ Epic. *0 fonctions, 46 lignes, 2.2 Ko.*
 ## js/forgeReflexeChaque.js
 
 un déclencheur réflexe par objet retenu. *0 fonctions, 26 lignes, 1.6 Ko.*
+
+## js/forgeGardeCouts.js
+
+la garde qui se paie en autre chose que du mana. *0 fonctions, 24 lignes, 1.3 Ko.*
+
+## js/forgeDevores.js
+
+« for each creature it devoured ». *0 fonctions, 21 lignes, 1 Ko.*
 
 ## js/forgeCiblesPile.js
 
