@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2401 fonctions**, 500 modules, 3278 Ko de JavaScript.
+**2402 fonctions**, 502 modules, 3281 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -96,7 +96,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 205 |
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 2 | 99 |
-| [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 268 |
+| [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 271 |
 | [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 295 |
 | [`jeuVariantes.js`](#jsjeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 303 |
 | [`jeuVariantesB.js`](#jsjeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
@@ -325,6 +325,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeHausseCouleur.js`](#jsforgehaussecouleurjs) | « Black spells you cast cost {B} more to cast » | 1 | 31 |
 | [`forgeControleEngage.js`](#jsforgecontroleengagejs) | « …for as long as ~ remains tapped » | 2 | 33 |
 | [`forgeFinCombat.js`](#jsforgefincombatjs) | « Exile the token at end of combat » | 1 | 27 |
+| [`forgeActiveurs.js`](#jsforgeactiveursjs) | « Any player may activate this ability » | 1 | 41 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -334,6 +335,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`iaValeur.js`](#jsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 127 |
 | [`iaPriorite.js`](#jsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
+| [`iaActiveurs.js`](#jsiaactiveursjs) | L'IA et les capacités que tout joueur peut activer | 0 | 12 |
 | [`iaCombat.js`](#jsiacombatjs) | Attaquer et bloquer, pour le joueur automatique | 6 | 95 |
 | [`iaEvaluation.js`](#jsiaevaluationjs) | Ce que vaut une position | 6 | 92 |
 | [`iaCombatCalcul.js`](#jsiacombatcalculjs) | Le combat calculé | 10 | 208 |
@@ -1665,7 +1667,7 @@ Les actions d'état, et un joueur qui perd. *2 fonctions, 99 lignes, 4.5 Ko.*
 
 ## js/jeuLancer.js
 
-Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 268 lignes, 17 Ko.*
+Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 271 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4147,6 +4149,18 @@ Une carte de la main d'un joueur visé. *0 fonctions, 29 lignes, 1.9 Ko.*
 |---|---|
 | `sansExileCombat(t)` | — |
 
+## js/forgeActiveurs.js
+
+« Any player may activate this ability ». *1 fonctions, 41 lignes, 2.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `activeParAutrui(k, j, o)` | Le joueur j peut-il activer cette capacité sur un permanent qu'il ne contrôle pas ? |
+
+| Donnée | Rôle |
+|---|---|
+| `ACTIVEURS_FORGE` | — |
+
 ## js/forgeCiblesPile.js
 
 Viser une capacité sur la pile. *6 fonctions, 126 lignes, 7.1 Ko.*
@@ -4236,6 +4250,10 @@ Ce que le joueur automatique fait de sa priorité. *12 fonctions, 229 lignes, 11
 | `regenUtile(P, j, o)` | Une régénération sert-elle maintenant : la créature est au combat, ou un sort adverse au sommet de la pile pourrait la détruire ? |
 | `scoreLancer(P, j, a)` | Ce que vaut une façon de lancer : le kicker seulement s'il change l'effet, le rachat parce qu'il rend la carte, l'évocation faute de mieux. |
 | `noteActivation(P, a, ag, i)` | Compter les activations d'une capacité dans le tour, pour qu'une capacité gratuite ne soit pas activée sans fin. |
+
+## js/iaActiveurs.js
+
+L'IA et les capacités que tout joueur peut activer. *0 fonctions, 12 lignes, 0.7 Ko.*
 
 ## js/iaCombat.js
 

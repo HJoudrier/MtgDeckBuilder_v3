@@ -142,8 +142,11 @@ function actionsLegales(P, j) {
   }));
   for (const id of P.champ) {
     const o = obj(P, id);
-    if (o.ctrl !== j) continue;
+    /* « Any player may activate » : la capacité d'un permanent qu'on ne contrôle pas (js/forgeActiveurs.js). */
+    const autrui = o.ctrl !== j;
+    if (autrui && !capacitesDe(P, o).some(k => activeParAutrui(k, j, o))) continue;
     capacitesDe(P, o).forEach((k, i) => {
+      if (autrui && !activeParAutrui(k, j, o)) return;
       if (k.zone || ((k.genre === 'activee' || k.genre === 'loyaute') && activationInterdite(P, j, o, k))) return;
       if (k.phases && !dansPhases(P, k.phases)) return;
       if (k.genre === 'activee') {
@@ -159,7 +162,7 @@ function actionsLegales(P, j) {
         r.push({k: 'activer', id, i});
       }
     });
-    if (o.def.equipe && (rituel || equipEclair(P, j, o)) && planPaiement(P, j, coutEquipement(P, j, o), 0, {capacite: o}) && (!o.def.equipeAutre || coutAutrePossible(P, j, o, o.def.equipeAutre)) &&
+    if (!autrui && o.def.equipe && (rituel || equipEclair(P, j, o)) && planPaiement(P, j, coutEquipement(P, j, o), 0, {capacite: o}) && (!o.def.equipeAutre || coutAutrePossible(P, j, o, o.def.equipeAutre)) &&
         champDe(P, j).some(c => estCreature(c) && c.id !== o.att)) r.push({k: 'equiper', id});
   }
   r.push(...actionsManuelles(P, j), ...actionsManaFiltre(P, j), ...actionsManaAutre(P, j), PASSE);
@@ -180,7 +183,7 @@ function actionsPossibles(P, j) {
     J.exil.some(id => { const o = obj(P, id); return ((o.presageTour != null && o.presageTour < P.tour) || o.aventure || exilLancable(P, o, false)) && estEphemere(o.def); }) ||
     cartesPermises(P, j).some(x => estEphemere(x.o.def)) || flashPossible(P, j) || actionsPrepare(P, j, false).length || sneakPossible(P, j) || J.main.some(id => obj(P, id).def.offrande) ||
     champDe(P, j).some(o => retournable(P, j, o)) ||
-    P.champ.some(id => { const o = obj(P, id); return o.ctrl === j && capacitesDe(P, o).some(k => k.genre === 'activee' && !k.zone && k.vitesse !== 'rituel'); });
+    P.champ.some(id => { const o = obj(P, id); return capacitesDe(P, o).some(k => k.genre === 'activee' && !k.zone && k.vitesse !== 'rituel' && (o.ctrl === j || activeParAutrui(k, j, o))); });
   return peut ? actionsLegales(P, j) : [PASSE];
 }
 

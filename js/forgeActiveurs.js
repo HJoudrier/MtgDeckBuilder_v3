@@ -1,0 +1,40 @@
+/* =====================================================================
+   js/forgeActiveurs.js — « Any player may activate this ability »
+
+   Lot F148. `Activator$ Player` (Aether Storm, Excavation, les Glittering,
+   Casey Jones…) : la capacité d'un permanent s'active par n'importe quel
+   joueur, `Activator$ Player.Opponent` (Oft-Nabbed Goat) par ses seuls
+   adversaires. Celui qui active en est le contrôleur sur la pile : le
+   moteur y met déjà `j`, non le contrôleur du permanent, si bien que
+   « you » désigne l'activateur et que le coût se paie de ses ressources.
+   - la capacité compilée porte `activateur`, que `actionsLegales()`
+     (js/jeuLancer.js) lit pour proposer l'action au joueur qui n'est pas
+     le contrôleur ;
+   - un coût qui engage ou dégage le permanent reste à son contrôleur :
+     la règle 602.2 ne laisse payer {T} qu'à qui le contrôle ;
+   - l'IA ne s'en sert jamais sur le permanent d'un autre (js/iaActiveurs.js).
+   ===================================================================== */
+
+const ACTIVEURS_FORGE = ['Player', 'Player.Opponent'];
+
+/* Un effet qui lisait déjà `Activator$` à sa manière (« Activate only if it's not your turn ») garde sa lecture. */
+for (const api of Object.keys(FORGE_API)) {
+  if (FORGE_SAIT.param.has(api + '.Activator')) continue;
+  forgeSait('param', api + '.Activator');
+  forgeValeurs(api + '.Activator', ACTIVEURS_FORGE);
+}
+
+capaciteForge = (g => function (def, face, t, jetons) {
+  const n = def.capacites.length, ok = g(def, face, t, jetons);
+  if (!ok || !t.Activator || !ACTIVEURS_FORGE.includes(t.Activator)) return ok;
+  const k = def.capacites[n];
+  /* Seule une capacité activée, sans {T} ni dégagement, se laisse activer par un autre. */
+  if (def.capacites.length === n + 1 && k.genre === 'activee' && k.cout && !k.cout.engage && !k.cout.degage) { k.activateur = t.Activator; return true; }
+  def.capacites.length = n;
+  return false;
+})(capaciteForge);
+
+/* Le joueur j peut-il activer cette capacité sur un permanent qu'il ne contrôle pas ? */
+function activeParAutrui(k, j, o) {
+  return !!k && !!k.activateur && o.ctrl !== j && (k.activateur === 'Player' || k.activateur === 'Player.Opponent');
+}
