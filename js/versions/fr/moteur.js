@@ -268,6 +268,7 @@ Object.assign(VERSION_FR, {
   'qv.devorer': "Dévorer",
   'q.mainDepart': "{carte} : depuis la main de départ ?",
   'q.cadeau': "Promettre le cadeau à",
+  'q.voyageTemps': "Voyage dans le temps : retirer un marqueur de temps de {carte} (sinon, en ajouter un) ?",
   'qv.encoder': "Encoder sur",
   'q.copieGratuite': "Lancer une copie de {carte} sans payer ?",
   'qv.gauche': "Gauche",

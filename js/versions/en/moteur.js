@@ -268,6 +268,7 @@ Object.assign(VERSION_EN, {
   'qv.devorer': "Devour",
   'q.mainDepart': "{carte}: from the opening hand?",
   'q.cadeau': "Promise the gift to",
+  'q.voyageTemps': "Time travel: remove a time counter from {carte} (otherwise add one)?",
   'qv.encoder': "Encode on",
   'q.copieGratuite': "Cast a copy of {carte} without paying?",
   'qv.gauche': "Left",
