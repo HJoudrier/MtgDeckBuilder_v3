@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2406 fonctions**, 516 modules, 3300 Ko de JavaScript.
+**2408 fonctions**, 518 modules, 3304 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -340,6 +340,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeSoifX.js`](#jsforgesoifxjs) | « Bloodthirst X » | 0 | 25 |
 | [`forgePietinePW.js`](#jsforgepietinepwjs) | « Trample over planeswalkers » | 1 | 24 |
 | [`forgeChampionListe.js`](#jsforgechampionlistejs) | « Champion a Goblin or Shaman » | 0 | 17 |
+| [`forgeReductionVariante.js`](#jsforgereductionvariantejs) | « costs {2} less to cast if it's bargained » | 2 | 59 |
+| [`forgeReduitTypes.js`](#jsforgereduittypesjs) | « the first instant or sorcery spell you cast each turn costs {3} less » | 0 | 26 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4258,6 +4260,28 @@ retourner en payant autre chose que du mana. *0 fonctions, 36 lignes, 1.6 Ko.*
 ## js/forgeChampionListe.js
 
 « Champion a Goblin or Shaman ». *0 fonctions, 17 lignes, 1 Ko.*
+
+## js/forgeReductionVariante.js
+
+« costs {2} less to cast if it's bargained ». *2 fonctions, 59 lignes, 3.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `reductionVariante(P, j, o, variante)` | Ce que la variante retire au coût générique, en additionnant les statiques en jeu et celles du sort lui-même. |
+| `essaieReduit(P, j, o, essaie)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `VARIANTES_REDUITES` | — |
+
+## js/forgeReduitTypes.js
+
+« the first instant or sorcery spell you cast each turn costs {3} less ». *0 fonctions, 26 lignes, 1.3 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `TYPE_SORT` | — |
+| `SORTS_PAR_TYPES` | — |
 
 ## js/forgeCiblesPile.js
 
