@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2410 fonctions**, 523 modules, 3314 Ko de JavaScript.
+**2411 fonctions**, 524 modules, 3315 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -347,6 +347,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEpique.js`](#jsforgeepiquejs) | Epic | 0 | 46 |
 | [`forgePermisFlash.js`](#jsforgepermisflashjs) | « you may cast them as though they had flash » | 0 | 18 |
 | [`forgeVoyageTemps.js`](#jsforgevoyagetempsjs) | « time travel » | 0 | 28 |
+| [`forgeTypeAuHasard.js`](#jsforgetypeauhasardjs) | « choose a random creature type from those in target opponent's deck » | 1 | 24 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4312,6 +4313,14 @@ Epic. *0 fonctions, 46 lignes, 2.2 Ko.*
 ## js/forgeVoyageTemps.js
 
 « time travel ». *0 fonctions, 28 lignes, 1.6 Ko.*
+
+## js/forgeTypeAuHasard.js
+
+« choose a random creature type from those in target opponent's deck ». *1 fonctions, 24 lignes, 1.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `typeDuDeck(t)` | — |
 
 ## js/forgeCiblesPile.js
 
