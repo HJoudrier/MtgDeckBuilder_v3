@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2405 fonctions**, 512 modules, 3295 Ko de JavaScript.
+**2406 fonctions**, 516 modules, 3300 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -336,6 +336,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeLimiteActivations.js`](#jsforgelimiteactivationsjs) | « si cette capacité a été activée quatre fois ce tour » | 0 | 23 |
 | [`forgeMarqueursChaque.js`](#jsforgemarqueurschaquejs) | « for each kind of counter on target, give another counter of that kind » | 1 | 32 |
 | [`forgeCloneProchain.js`](#jsforgecloneprochainjs) | copier « jusqu'à votre prochain tour » | 0 | 28 |
+| [`forgeMorphAutre.js`](#jsforgemorphautrejs) | retourner en payant autre chose que du mana | 0 | 36 |
+| [`forgeSoifX.js`](#jsforgesoifxjs) | « Bloodthirst X » | 0 | 25 |
+| [`forgePietinePW.js`](#jsforgepietinepwjs) | « Trample over planeswalkers » | 1 | 24 |
+| [`forgeChampionListe.js`](#jsforgechampionlistejs) | « Champion a Goblin or Shaman » | 0 | 17 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4234,6 +4238,26 @@ la suspension à X variable. *0 fonctions, 42 lignes, 1.9 Ko.*
 ## js/forgeCloneProchain.js
 
 copier « jusqu'à votre prochain tour ». *0 fonctions, 28 lignes, 1.5 Ko.*
+
+## js/forgeMorphAutre.js
+
+retourner en payant autre chose que du mana. *0 fonctions, 36 lignes, 1.6 Ko.*
+
+## js/forgeSoifX.js
+
+« Bloodthirst X ». *0 fonctions, 25 lignes, 1.2 Ko.*
+
+## js/forgePietinePW.js
+
+« Trample over planeswalkers ». *1 fonctions, 24 lignes, 1.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `coupsPietinePW(P, a, cible, n, reste)` | Les coups d'une part de dégâts : un seul, sauf piétineur sur planeswalker au-delà de sa loyauté. |
+
+## js/forgeChampionListe.js
+
+« Champion a Goblin or Shaman ». *0 fonctions, 17 lignes, 1 Ko.*
 
 ## js/forgeCiblesPile.js
 

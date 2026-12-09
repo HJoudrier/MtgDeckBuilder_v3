@@ -235,7 +235,7 @@ function* degatsCombat(P, passe) {
     if (!cb.bloque.has(aid) || commeNonBloque(P, a)) { if (cible) coups.push([a, cible, force]); continue; }
     const bs = (cb.bloquesPar.get(aid) || []).map(id => obj(P, id)).filter(Boolean);
     if (!bs.length) { if (aMot(P, a, MOT.PIETINEMENT) && cible) coups.push([a, cible, force]); continue; }
-    for (const [b, n] of yield* repartition(P, a, bs, force, cible)) { const c = b || cible; if (c) coups.push([a, c, n]); }
+    for (const [b, n] of yield* repartition(P, a, bs, force, cible)) { const c = b || cible; if (c) coups.push(...coupsPietinePW(P, a, c, n, !b)); }
   }
   for (const [bid, aid] of cb.bloqueurs) {
     const b = obj(P, bid), a = obj(P, aid);
