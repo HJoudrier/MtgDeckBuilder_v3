@@ -79,7 +79,7 @@ function coutForge(txt) {
       case 'Return':
         if (soi) { if (n !== 1) return null; cout.renvoieSoi = true; break; }
         if (typeof n !== 'number') return null; cout.renvoie = {n, desc: descForge(type || 'Permanent')}; break;
-      case 'Reveal': if (typeof n !== 'number') return null; if (!soi) cout.revele = {n, desc: descForge(type || 'Card')}; break;
+      case 'Reveal': if (typeof n !== 'number' && n !== 'X') return null; if (!soi) cout.revele = {n, desc: descForge(type || 'Card')}; break;
       case 'PayEnergy': if (!nx) return null; cout.energie = n; break;
       case 'Draw': if (!nx || (type && type !== 'You')) return null; cout.pioche = n; break;
       case 'SubCounter': case 'AddCounter': {

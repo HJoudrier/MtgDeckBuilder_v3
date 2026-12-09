@@ -16,7 +16,7 @@
 
 /* Les champs d'un coût qui peuvent valoir X : direct, ou `.n`. */
 const CHAMPS_X = [['vie'], ['energie'], ['pioche'], ['fletrit'], ['indices'], ['meule'], ['exileDessus'], ['retire', 'n'], ['sac', 'n'],
-  ['defausse', 'n'], ['exileCimetiere', 'n'], ['engageAutres', 'n'], ['retireAny', 'n'], ['exileTousCim', 'n'], ['renvoie', 'n']];
+  ['defausse', 'n'], ['exileCimetiere', 'n'], ['engageAutres', 'n'], ['retireAny', 'n'], ['exileTousCim', 'n'], ['renvoie', 'n'], ['revele', 'n']];
 
 const valeurX = (c, a, b) => (b ? c[a] && c[a][b] : c[a]);
 

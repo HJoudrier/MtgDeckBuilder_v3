@@ -2224,7 +2224,7 @@ Ce que Forge désigne encore : des joueurs. *5 fonctions, 117 lignes, 7.6 Ko.*
 
 ## js/forgeCout.js
 
-Lire un coût de Forge. *3 fonctions, 151 lignes, 8.6 Ko.*
+Lire un coût de Forge. *3 fonctions, 151 lignes, 8.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3900,7 +3900,7 @@ Les rituels d'EDHREC : votes, groupes, choix secrets. *0 fonctions, 179 lignes, 
 
 ## js/forgeRituelsE.js
 
-Les rituels d'EDHREC : les mots-clés qui changent le coût. *4 fonctions, 156 lignes, 8.9 Ko.*
+Les rituels d'EDHREC : les mots-clés qui changent le coût. *4 fonctions, 156 lignes, 9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
