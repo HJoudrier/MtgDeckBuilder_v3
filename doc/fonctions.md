@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2420 fonctions**, 545 modules, 3370 Ko de JavaScript.
+**2420 fonctions**, 546 modules, 3376 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -369,6 +369,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsM.js`](#jsforgeparamsmjs) | Lot F184 : la source retenue par ses jetons, la | 0 | 40 |
 | [`forgeParamsN.js`](#jsforgeparamsnjs) | Lot F185 : quelques désignations et quantités de plus | 0 | 29 |
 | [`forgeParamsO.js`](#jsforgeparamsojs) | Lot F186 : couleurs comptées, combat et marqueurs | 2 | 140 |
+| [`forgeParamsP.js`](#jsforgeparamspjs) | Lot F187 : auras, dessus et dessous, joueurs désignés | 0 | 97 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4457,6 +4458,10 @@ Lot F186 : couleurs comptées, combat et marqueurs. *2 fonctions, 140 lignes, 8.
 | Donnée | Rôle |
 |---|---|
 | `COMPARE_COULEURS` | — |
+
+## js/forgeParamsP.js
+
+Lot F187 : auras, dessus et dessous, joueurs désignés. *0 fonctions, 97 lignes, 5.3 Ko.*
 
 ## js/forgeCiblesPile.js
 

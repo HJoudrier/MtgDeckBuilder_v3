@@ -282,6 +282,7 @@ js/                 modules, chargés dans cet ordre :
   forgeParamsM.js       jetons qui retiennent leur source, prévention répartie, marqueurs de la carte retenue
   forgeParamsN.js       ImprintedLKI, TriggeredCardController$ValidGraveyard
   forgeParamsO.js       numColorsEQ2, greatestCMC_Creature, TriggerRemembered$CardCounters, protection accordée par statique
+  forgeParamsP.js       EnchantedBy, NonChosenPlayer, Dig FromBottom, Count$Emerged
   forgeCouleursTout.js  Colors$ All : devenir des cinq couleurs (Tam, Mindful First-Year)
   forgeAttaches.js      « whenever it becomes attached » : l'évènement `attache`, `TriggeredTarget` comme hôte
   forgeDeclencheursG.js fourrager (`Forage`), `CounterTypeAddedAll`, `Taps | NoResolvingCheck`
