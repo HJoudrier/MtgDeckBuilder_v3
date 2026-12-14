@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2415 fonctions**, 537 modules, 3339 Ko de JavaScript.
+**2417 fonctions**, 538 modules, 3344 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -361,6 +361,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsSimples.js`](#jsforgeparamssimplesjs) | des paramètres que le moteur lisait déjà | 0 | 16 |
 | [`forgeMainVide.js`](#jsforgemainvidejs) | Hellbent, hors des conditions de capacité | 0 | 18 |
 | [`forgeAvecMots.js`](#jsforgeavecmotsjs) | Les mots-clés imprimés comme filtre, et des | 1 | 73 |
+| [`forgeExprJoueurs.js`](#jsforgeexprjoueursjs) | Ce que les joueurs ont subi, et le mana payé | 2 | 84 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1953,7 +1954,7 @@ Lancer le sort d'une créature préparée. *2 fonctions, 37 lignes, 1.7 Ko.*
 
 ## js/jeuPile.js
 
-La priorité, la pile, la résolution. *5 fonctions, 155 lignes, 9 Ko.*
+La priorité, la pile, la résolution. *5 fonctions, 155 lignes, 9.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4398,6 +4399,15 @@ Les mots-clés imprimés comme filtre, et des. *1 fonctions, 73 lignes, 4.4 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `MOTS_FILTRE` | Le filtre et la tête de ligne `K:` qu'il cherche. |
+
+## js/forgeExprJoueurs.js
+
+Ce que les joueurs ont subi, et le mana payé. *2 fonctions, 84 lignes, 5.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `tresorsDe(P, sources)` | Combien des sources d'un paiement étaient des Trésors. |
+| `manaPaye(env)` | Le mana payé pour ce qui se résout : celui de la capacité, sinon celui du sort. |
 
 ## js/forgeCiblesPile.js
 
