@@ -195,7 +195,7 @@ function* choisitCibles(P, j, src, slots, couleurs, extra) {
     const sl = slots[si];
     /* Un contrôleur imposé par le déclencheur (js/forgeEntrees.js). */
     /* Les cibles qu'un adversaire choisit (« target creature of an opponent's choice they control », Arena) : js/forgeChoisisseur.js. */
-    const qui = sl.choisisseur ? yield* adversaireChoisisseur(P, j, src) : j;
+    const qui = sl.choisisseur ? yield* adversaireChoisisseur(P, j, src, sl, extra) : j;
     const cands = enTournante(P, sl, candidatsDuControleur(P, sl, ciblesLegales(P, sl, src, j, couleurs), src, j, extra, choix))
       .filter(c => !sl.choisisseur || !sl.controle || (typeof c === 'number' ? (obj(P, c) || {}).ctrl : c.j) === qui);
     if (cands.length < sl.min) return null;

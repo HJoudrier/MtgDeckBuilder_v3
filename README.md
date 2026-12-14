@@ -285,6 +285,7 @@ js/                 modules, chargés dans cet ordre :
   forgeParamsP.js       EnchantedBy, NonChosenPlayer, Dig FromBottom, Count$Emerged
   forgeParamsQ.js       jouer avec un autre coût : vie depuis la main, mana ou exil depuis le cimetière
   forgeParamsR.js       agrégats de lots (attaquants, exilées, convoquées), dégâts « cette partie », exilé par soi
+  forgeParamsS.js       la cible qu'un autre joueur choisit ; marqueurs d'un retour en masse ; flashback gratuit
   forgeCouleursTout.js  Colors$ All : devenir des cinq couleurs (Tam, Mindful First-Year)
   forgeAttaches.js      « whenever it becomes attached » : l'évènement `attache`, `TriggeredTarget` comme hôte
   forgeDeclencheursG.js fourrager (`Forage`), `CounterTypeAddedAll`, `Taps | NoResolvingCheck`

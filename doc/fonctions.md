@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2423 fonctions**, 548 modules, 3386 Ko de JavaScript.
+**2423 fonctions**, 549 modules, 3392 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -372,6 +372,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsP.js`](#jsforgeparamspjs) | Lot F187 : auras, dessus et dessous, joueurs désignés | 0 | 97 |
 | [`forgeParamsQ.js`](#jsforgeparamsqjs) | Lot F188 : jouer avec un autre coût que le sien | 1 | 41 |
 | [`forgeParamsR.js`](#jsforgeparamsrjs) | Lot F189 : des lots qui se mesurent, des dégâts | 2 | 139 |
+| [`forgeParamsS.js`](#jsforgeparamssjs) | Lot F190 : la cible qu'un autre joueur choisit | 0 | 91 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2168,7 +2169,7 @@ Le langage de filtres de Forge. *13 fonctions, 310 lignes, 19 Ko.*
 
 ## js/forgeDescripteurs.js
 
-Ce que les filtres de Forge deviennent pour. *4 fonctions, 80 lignes, 5.8 Ko.*
+Ce que les filtres de Forge deviennent pour. *4 fonctions, 80 lignes, 5.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4485,6 +4486,15 @@ Lot F189 : des lots qui se mesurent, des dégâts. *2 fonctions, 139 lignes, 7.9
 | Donnée | Rôle |
 |---|---|
 | `GROUPE` | — |
+
+## js/forgeParamsS.js
+
+Lot F190 : la cible qu'un autre joueur choisit. *0 fonctions, 91 lignes, 5.8 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `CHOISISSEURS_DESIGNES` | — |
+| `API_CHOISISSEUR` | — |
 
 ## js/forgeCiblesPile.js
 
