@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2420 fonctions**, 546 modules, 3376 Ko de JavaScript.
+**2421 fonctions**, 547 modules, 3378 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -98,7 +98,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 2 | 99 |
 | [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 272 |
 | [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 297 |
-| [`jeuVariantes.js`](#jsjeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 303 |
+| [`jeuVariantes.js`](#jsjeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 304 |
 | [`jeuVariantesB.js`](#jsjeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
 | [`jeuCoutsB.js`](#jsjeucoutsbjs) | Les morceaux de coût de plus | 4 | 78 |
 | [`jeuCoutsX.js`](#jsjeucoutsxjs) | Les coûts dont la quantité est X, et ceux qui | 11 | 140 |
@@ -370,6 +370,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsN.js`](#jsforgeparamsnjs) | Lot F185 : quelques désignations et quantités de plus | 0 | 29 |
 | [`forgeParamsO.js`](#jsforgeparamsojs) | Lot F186 : couleurs comptées, combat et marqueurs | 2 | 140 |
 | [`forgeParamsP.js`](#jsforgeparamspjs) | Lot F187 : auras, dessus et dessous, joueurs désignés | 0 | 97 |
+| [`forgeParamsQ.js`](#jsforgeparamsqjs) | Lot F188 : jouer avec un autre coût que le sien | 1 | 41 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1749,7 +1750,7 @@ Exécuter une action choisie à la priorité. *7 fonctions, 297 lignes, 16 Ko.*
 
 ## js/jeuVariantes.js
 
-Les autres façons de lancer et de payer. *18 fonctions, 303 lignes, 14 Ko.*
+Les autres façons de lancer et de payer. *18 fonctions, 304 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4462,6 +4463,14 @@ Lot F186 : couleurs comptées, combat et marqueurs. *2 fonctions, 140 lignes, 8.
 ## js/forgeParamsP.js
 
 Lot F187 : auras, dessus et dessous, joueurs désignés. *0 fonctions, 97 lignes, 5.3 Ko.*
+
+## js/forgeParamsQ.js
+
+Lot F188 : jouer avec un autre coût que le sien. *1 fonctions, 41 lignes, 2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `coutRemplacePermis(t)` | Le coût de remplacement, s'il en est un qu'on sait payer ; `null` pour « 0 » et la vie, que js/forgeCoutsC.js tient déjà. |
 
 ## js/forgeCiblesPile.js
 
