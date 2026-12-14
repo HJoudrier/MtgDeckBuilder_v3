@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2418 fonctions**, 541 modules, 3352 Ko de JavaScript.
+**2418 fonctions**, 542 modules, 3356 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -125,12 +125,12 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDescripteurs.js`](#jsforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
 | [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 181 |
 | [`forgeExprB.js`](#jsforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
-| [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 6 | 156 |
+| [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 6 | 157 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
 | [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 151 |
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 237 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
-| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 135 |
+| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 140 |
 | [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 264 |
 | [`forgeEffetsC.js`](#jsforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 215 |
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 210 |
@@ -365,6 +365,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsI.js`](#jsforgeparamsijs) | Des paramètres d'effet de plus, et le leurre choisi | 0 | 65 |
 | [`forgeParamsJ.js`](#jsforgeparamsjjs) | Lot F181 : supertypes retirés, attaque seule | 0 | 49 |
 | [`forgeParamsK.js`](#jsforgeparamskjs) | Lot F182 : la condition jugée sur la carte qui | 0 | 39 |
+| [`forgeParamsL.js`](#jsforgeparamsljs) | Lot F183 : propriétaires désignés, et l'attaque | 0 | 64 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2213,7 +2214,7 @@ Les expressions de Forge, suite : la mémoire, les. *7 fonctions, 165 lignes, 11
 
 ## js/forgeDefini.js
 
-Ce que `Defined$` désigne. *6 fonctions, 156 lignes, 10 Ko.*
+Ce que `Defined$` désigne. *6 fonctions, 157 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2286,7 +2287,7 @@ Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 237 lignes
 
 ## js/forgeExecute.js
 
-La porte des effets de Forge : `executeForge()`. *6 fonctions, 135 lignes, 8.5 Ko.*
+La porte des effets de Forge : `executeForge()`. *6 fonctions, 140 lignes, 8.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4428,6 +4429,10 @@ Lot F181 : supertypes retirés, attaque seule. *0 fonctions, 49 lignes, 2.5 Ko.*
 ## js/forgeParamsK.js
 
 Lot F182 : la condition jugée sur la carte qui. *0 fonctions, 39 lignes, 1.7 Ko.*
+
+## js/forgeParamsL.js
+
+Lot F183 : propriétaires désignés, et l'attaque. *0 fonctions, 64 lignes, 3.3 Ko.*
 
 ## js/forgeCiblesPile.js
 

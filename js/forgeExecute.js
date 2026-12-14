@@ -87,13 +87,18 @@ function* executeForge(P, op, ctx) {
   }
   /* Le joueur choisi décide lui-même, par sa propre question (js/forgeChoisisseur.js). */
   if ((t.Optional === 'True' || t.OptionalDecider) && !api.optionnel && t.Chooser !== 'ChosenPlayer') {
-    /* Celui qui décide est nommé, jamais déduit des cibles. */
-    const j = t.OptionalDecider ? forgeDefinis(P, t.OptionalDecider, env).map(x => joueurDe(x)).find(x => x != null) : ctx.ctrl;
-    if (j == null) return;
+    /* Celui qui décide est nommé, jamais déduit des cibles. `OptionalDecider$ True` :
+       chaque joueur que l'effet touche décide pour lui-même (« each player may draw a card »). */
+    const chacun = t.OptionalDecider === 'True';
+    const qui = chacun ? joueursForge(P, t, env) : [t.OptionalDecider ? forgeDefinis(P, t.OptionalDecider, env).map(x => joueurDe(x)).find(x => x != null) : ctx.ctrl];
     /* Ce qu'on a révélé juste avant (Etali : les cartes exilées) se montre avec la question (js/jeuRevelations.js). */
-    const rev = revelationPour(P, null);
-    const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: op.texte || msg('q.leFaire'), source: ctx.source, extra: {ops: [op], ...(rev ? {revelees: rev} : {})}});
-    if (r !== 1) return;
+    const rev = revelationPour(P, null), oui = [];
+    for (const j of qui.filter(x => x != null)) {
+      const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: op.texte || msg('q.leFaire'), source: ctx.source, extra: {ops: [op], ...(rev ? {revelees: rev} : {})}});
+      if (r === 1) oui.push(j);
+    }
+    if (!oui.length) return;
+    if (chacun) env.seuls = oui;
   }
   if (t.UnlessCost) {
     const paye = yield* paieUnlessForge(P, t, env);

@@ -136,7 +136,8 @@ function joueursForge(P, t, env, cle = 'Defined') {
   if (env.op && env.op.slot != null) l = ciblesForge(P, env, false);
   else if (t[cle]) l = forgeDefinis(P, t[cle], env);
   else return [env.ctrl];
-  return [...new Set(l.map(x => joueurDe(x)))].filter(j => j != null && P.joueurs[j] && !P.joueurs[j].elimine);
+  /* `env.seuls` : ceux qui ont accepté un effet facultatif (js/forgeExecute.js). */
+  return [...new Set(l.map(x => joueurDe(x)))].filter(j => j != null && P.joueurs[j] && !P.joueurs[j].elimine && (!env.seuls || env.seuls.includes(j)));
 }
 
 /* Les objets d'une capacité : ceux qu'elle cible, sinon ceux que

@@ -198,7 +198,7 @@ forgeEffet('Draw', ['NumCards', 'RememberDrawn'], function* (P, t, env) {
   for (const j of joueursForge(P, t, env)) {
     const avant = P.joueurs[j].main.slice();
     yield* pioche(P, j, n);
-    if (t.RememberDrawn === 'True') P.joueurs[j].main.filter(id => !avant.includes(id)).forEach(id => retiensForge(env.ctx, id));
+    if (t.RememberDrawn === 'True' || t.RememberDrawn === 'AllReplaced') P.joueurs[j].main.filter(id => !avant.includes(id)).forEach(id => retiensForge(env.ctx, id));
   }
 }, (t, op) => { op.op = 'pioche'; op.n = nombreIA(t.NumCards || 1); op.qui = quiIA(t, op); op.hostile = false; });
 
