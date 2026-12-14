@@ -24,7 +24,7 @@ variantesEtendues = (g => function (P, j, o, depuis, essaie) {
   if (n && depuis === 'main') essaie('teamwork', coutSort(P, j, o, depuis), fusionAutres(o.def.coutSup, {equipage: n}));
 })(variantesEtendues);
 
-proprieteDesignee = (g => function (P, o, p) { return p === 'Teamwork' ? o.varianteLance === 'teamwork' : g(P, o, p); })(proprieteDesignee);
+proprieteDesignee = (g => function (P, o, p, ...r) { return p === 'Teamwork' ? o.varianteLance === 'teamwork' : g(P, o, p, ...r); })(proprieteDesignee);
 
 /* « If this spell was cast using teamwork » : le sort n'est plus sur la pile quand il se résout, la variante lancée se lit sur lui. */
 conditionForge = (g => function (P, t, env) {

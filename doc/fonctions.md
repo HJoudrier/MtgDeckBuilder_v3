@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2418 fonctions**, 544 modules, 3360 Ko de JavaScript.
+**2418 fonctions**, 544 modules, 3362 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -130,13 +130,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 151 |
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 237 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
-| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 140 |
+| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 146 |
 | [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 266 |
 | [`forgeEffetsC.js`](#jsforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 215 |
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 210 |
 | [`forgeEffetsE.js`](#jsforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 152 |
 | [`forgeBatailles.js`](#jsforgebataillesjs) | Les batailles (Siege) : points de défense, | 4 | 63 |
-| [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 185 |
+| [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 193 |
 | [`forgeCopies.js`](#jsforgecopiesjs) | Les copies de Forge : un jeton copie d'un | 4 | 138 |
 | [`forgeTraine.js`](#jsforgetrainejs) | La traîne : des mots-clés et des effets moins | 2 | 105 |
 | [`forgeEffetsF.js`](#jsforgeeffetsfjs) | Les paramètres de plus des effets courants | 4 | 219 |
@@ -290,13 +290,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRituelsC.js`](#jsforgerituelscjs) | Les rituels d'EDHREC : les derniers, premier lot | 1 | 64 |
 | [`forgeRituelsD.js`](#jsforgerituelsdjs) | Les rituels d'EDHREC : votes, groupes, choix secrets | 0 | 179 |
 | [`forgeRituelsE.js`](#jsforgerituelsejs) | Les rituels d'EDHREC : les mots-clés qui changent le coût | 4 | 156 |
-| [`forgeRituelsF.js`](#jsforgerituelsfjs) | Les rituels d'EDHREC : les derniers choix | 2 | 161 |
+| [`forgeRituelsF.js`](#jsforgerituelsfjs) | Les rituels d'EDHREC : les derniers choix | 2 | 169 |
 | [`forgeArtefactsC.js`](#jsforgeartefactscjs) | Les artefacts d'EDHREC : de petites pièces | 0 | 102 |
 | [`forgeArtefactsD.js`](#jsforgeartefactsdjs) | Les artefacts d'EDHREC : l'équipage | 1 | 80 |
 | [`forgeArtefactsE.js`](#jsforgeartefactsejs) | Les artefacts d'EDHREC : le mana et les sorts lancés | 2 | 198 |
 | [`forgeArtefactsF.js`](#jsforgeartefactsfjs) | Les artefacts d'EDHREC : des cartes qui changent de règle | 2 | 119 |
 | [`forgeArtefactsG.js`](#jsforgeartefactsgjs) | Les artefacts d'EDHREC : l'équipement | 0 | 82 |
-| [`forgeArtefactsH.js`](#jsforgeartefactshjs) | Les artefacts d'EDHREC : dés, jetons, début de tour | 0 | 97 |
+| [`forgeArtefactsH.js`](#jsforgeartefactshjs) | Les artefacts d'EDHREC : dés, jetons, début de tour | 0 | 105 |
 | [`forgeAttaches.js`](#jsforgeattachesjs) | Quand un attachement se pose | 0 | 66 |
 | [`forgeArtefactsI.js`](#jsforgeartefactsijs) | Les artefacts d'EDHREC : le combat | 0 | 96 |
 | [`forgeArtefactsJ.js`](#jsforgeartefactsjjs) | Les artefacts d'EDHREC : les remplacements | 3 | 175 |
@@ -2289,7 +2289,7 @@ Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 237 lignes
 
 ## js/forgeExecute.js
 
-La porte des effets de Forge : `executeForge()`. *6 fonctions, 140 lignes, 8.8 Ko.*
+La porte des effets de Forge : `executeForge()`. *6 fonctions, 146 lignes, 9.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2382,7 +2382,7 @@ Les batailles (Siege) : points de défense,. *4 fonctions, 63 lignes, 2.7 Ko.*
 
 ## js/forgeChoix.js
 
-Les choix de Forge : une couleur, un type, une. *7 fonctions, 185 lignes, 11 Ko.*
+Les choix de Forge : une couleur, un type, une. *7 fonctions, 193 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3934,7 +3934,7 @@ Les rituels d'EDHREC : les mots-clés qui changent le coût. *4 fonctions, 156 l
 
 ## js/forgeRituelsF.js
 
-Les rituels d'EDHREC : les derniers choix. *2 fonctions, 161 lignes, 9.9 Ko.*
+Les rituels d'EDHREC : les derniers choix. *2 fonctions, 169 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3989,7 +3989,7 @@ Les artefacts d'EDHREC : l'équipement. *0 fonctions, 82 lignes, 5.2 Ko.*
 
 ## js/forgeArtefactsH.js
 
-Les artefacts d'EDHREC : dés, jetons, début de tour. *0 fonctions, 97 lignes, 5.9 Ko.*
+Les artefacts d'EDHREC : dés, jetons, début de tour. *0 fonctions, 105 lignes, 6.4 Ko.*
 
 ## js/forgeAttaches.js
 

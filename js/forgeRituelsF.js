@@ -114,19 +114,27 @@ conditionForge = (g => function (P, t, env) {
   }
   return g(P, t, env);
 })(conditionForge);
-/* Pour chaque chooser : un permanent de chaque sorte, parmi les siens (ou ceux du joueur de la boucle). */
+/* Pour chaque chooser : une carte de chaque sorte, parmi les siennes (ou celles du joueur de la boucle). Hors du champ de bataille
+   (`ChoiceZone$ Graveyard`, Revival Experiment ; `Hand`, Noxious Vapors), « les siennes » sont celles qu'il possède, et l'on cherche
+   dans cette zone-là : sans quoi le choix d'une carte du cimetière se faisait parmi les permanents. Les choix s'additionnent dans
+   `ChosenCard`, que lisent la défausse ou le sacrifice qui suivent (« discards all other », « sacrifices the rest »). */
 FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
   if (!t.ChooseEach) return yield* g(P, t, env);
+  const zone = ZONES_FORGE[t.ChoiceZone] || 'champ', cumul = [];
+  const min = t.MinAmount != null ? Math.min(1, forgeNombre(P, t.MinAmount, env)) : 1;
   for (const j of joueursForge(P, t, env)) {
     const pour = t.ControlledByPlayer === 'Remembered' ? env.ctx.memoJ.slice() : [j];
     for (const sorte of String(t.ChooseEach).split('&').map(s => s.trim()).filter(Boolean)) {
-      const ids = objetsZone(P, 'champ').filter(o => pour.includes(o.ctrl) && forgeValideObjet(P, o, t.Choices || 'Permanent', env.src, env.ctrl, env) &&
+      const ids = objetsZone(P, zone).filter(o => pour.includes(zone === 'champ' ? o.ctrl : o.prop) && !cumul.includes(o.id) &&
+        forgeValideObjet(P, o, t.Choices || (zone === 'champ' ? 'Permanent' : 'Card'), env.src, env.ctrl, env) &&
         forgeValideObjet(P, o, sorte, env.src, env.ctrl, env)).map(o => o.id);
       if (!ids.length) continue;
-      const pris = yield* choisitCartes(P, j, ids, 1, msg('qv.choisirSorte', {sorte}), 'cartes', 1);
+      const pris = yield* choisitCartes(P, j, ids, 1, msg('qv.choisirSorte', {sorte}), 'cartes', min);
+      cumul.push(...pris);
       if (t.RememberChosen === 'True') pris.forEach(id => retiensForge(env.ctx, id));
     }
   }
+  if (env.src) choixDe(P, env.src).cartes = cumul;
 })(FORGE_API.ChooseCard.gen);
 
 /* —— New Blood ———————————————————————————————————————————————————— */

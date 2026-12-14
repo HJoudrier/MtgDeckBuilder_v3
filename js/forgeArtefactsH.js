@@ -53,13 +53,21 @@ forgeMode('TurnBegin', ['ValidPlayer'], (P, t, e, s, env) => e.t === 'debutTour'
 forgeSait('param', 'Clone.ChoiceOptional', 'Clone.ExcludeChosen', 'Clone.CloneTarget', 'Clone.ChoiceTitle');
 FORGE_API.Clone.gen = (g => function* (P, t, env) {
   if (!t.CloneTarget || !/^Valid /.test(t.CloneTarget)) return yield* g(P, t, env);
-  const cands = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices || 'Card', env.src, env.ctrl, env)).map(o => o.id);
-  if (!cands.length) return;
-  const [id] = yield* choisitCartes(P, env.ctrl, cands, 1, t.ChoiceTitle || msg('qv.choisir'), 'cartes', t.ChoiceOptional === 'True' ? 0 : 1);
-  const m = id != null ? obj(P, id) : null;
+  /* Le modèle désigné (`Defined$ Targeted`, Naga Fleshcrafter) ne se choisit pas : le redemander l'offrait parmi tous les permanents. */
+  let m = t.Defined && !t.Choices ? forgeDefinis(P, t.Defined, env).find(x => x && x.j == null && x.def) : null;
+  if (!m) {
+    const cands = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices || 'Card', env.src, env.ctrl, env)).map(o => o.id);
+    if (!cands.length) return;
+    const [id] = yield* choisitCartes(P, env.ctrl, cands, 1, t.ChoiceTitle || msg('qv.choisir'), 'cartes', t.ChoiceOptional === 'True' ? 0 : 1);
+    m = id != null ? obj(P, id) : null;
+  }
   if (!m) return;
   const cibles = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, String(t.CloneTarget).replace(/^Valid /, ''), env.src, env.ctrl, env) && (t.ExcludeChosen !== 'True' || o.id !== m.id));
-  for (const o of cibles) { o.def = defCopie(m.def, t, null); o.copie = true; }
+  /* « Until end of turn » : chacune retrouve sa définition au nettoyage (js/forgeDurees.js). */
+  for (const o of cibles) {
+    if (t.Duration === 'UntilEndOfTurn' && !o.cloneTour) o.cloneTour = {def: o.def, copie: !!o.copie};
+    o.def = defCopie(m.def, t, null); o.copie = true;
+  }
   P.ver++;
   jn(P, 'jn.jetonsCopies', {n: cibles.length, carte: m.def.nom});
 })(FORGE_API.Clone.gen);

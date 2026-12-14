@@ -109,7 +109,12 @@ function* executeForge(P, op, ctx) {
   }
   /* Oublier avant de retenir : « forget all other remembered ». */
   /* Un effet de masse qui filtre sur la mémoire (`Card.IsRemembered`) l'oublie lui-même, une fois ses objets trouvés (js/forgeInstantsE.js). */
-  if ((t.ForgetOtherRemembered === 'True' || t.ForgetOtherTargets === 'True') && !(api.oubliApres && /IsRemembered/.test(t.ChangeType || ''))) { ctx.memo.length = 0; ctx.memoJ.length = 0; }
+  /* Un effet qui déplace la mémoire elle-même (`Defined$ Remembered`, Revival Experiment) la lit d'abord : vidée avant, il ne
+     trouverait plus rien. Il ne garde ensuite que ce qu'il a retenu en route (`RememberChanged`). */
+  const oublie = t.ForgetOtherRemembered === 'True' || t.ForgetOtherTargets === 'True';
+  const litMemoire = oublie && t.ForgetOtherRemembered === 'True' && /^Remembered/.test(t.Defined || '');
+  if (oublie && !litMemoire && !(api.oubliApres && /IsRemembered/.test(t.ChangeType || ''))) { ctx.memo.length = 0; ctx.memoJ.length = 0; }
+  const memo0 = litMemoire ? ctx.memo.slice() : null;
   if (t.RememberObjects) forgeDefinis(P, t.RememberObjects, env).forEach(x => retiensForge(ctx, x));
   if (t.RememberTargets) ciblesForge(P, env, false).forEach(x => retiensForge(ctx, x));
   /* « Remember the destroyed / the damaged / the countered » : ce qui a
@@ -117,6 +122,7 @@ function* executeForge(P, op, ctx) {
   const retenir = RETENIR_APRES.find(k => t[k] === 'True');
   const avant = retenir ? cibleOuDefinis(P, t, env) : null;
   yield* api.gen(P, t, env);
+  if (memo0) { const garde = ctx.memo.filter(id => !memo0.includes(id)); ctx.memo.length = 0; ctx.memo.push(...garde); ctx.memoJ.length = 0; }
   if (retenir) avant.filter(x => x.j != null || retenir === 'RememberDamaged' || retenir === 'RememberControlled' || !obj(P, x.id) || obj(P, x.id).zone !== x.zone)
     .forEach(x => retiensForge(ctx, x));
 }

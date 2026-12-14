@@ -71,9 +71,9 @@ FORGE_API.ChangeZone.ia = (g => function (t, op) {
 
 const MANA_DE = {Creature: 'creature', Artifact: 'artifact', Treasure: 'treasure'};
 saLisible = (g => function (v) { return /^Spell\.ManaFrom(Creature|Artifact|Treasure)(_\d+)?$/.test(v) || g(v); })(saLisible);
-saValide = (g => function (P, v, e, s) {
+saValide = (g => function (P, v, e, s, env) {
   const m = /^Spell\.ManaFrom(Creature|Artifact|Treasure)(?:_(\d+))?$/.exec(v || '');
-  if (!m) return g(P, v, e, s);
+  if (!m) return g(P, v, e, s, env);
   const o = obj(P, e.id);
   return !!o && ((o.manaDe || {})[MANA_DE[m[1]]] || 0) >= (m[2] ? +m[2] : 1);
 })(saValide);
