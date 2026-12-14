@@ -49,9 +49,11 @@ function effetForge(face, t0, jetons, racine) {
     const max = maxV ? (/xPaid/.test(maxV) || t0.MinCharmNum == null ? null : opts.length) : +(t0.CharmNum || 1);
     /* Un minimum qui se calcule aussi (« choose any number if kicked » : X vaut 0 ou 3). */
     const minV = t0.MinCharmNum != null && !/^\d+$/.test(t0.MinCharmNum) ? String(face.svars[t0.MinCharmNum] || t0.MinCharmNum) : null;
-    const min = t0.MinCharmNum != null ? (minV ? 0 : +t0.MinCharmNum) : max;
-    if (max == null || min == null) return null;
-    return {ops: [], cibles: [], modes: {min, max, options: opts, restr: t0.ChoiceRestriction || null, ...(t0.Random === 'True' ? {hasard: true} : {}), ...(maxV ? {maxForge: {v: maxV, face}} : {}), ...(minV ? {minForge: {v: minV, face}} : {})}};
+    /* « Choose one. If kicked, choose both » sans minimum écrit : autant que le plafond calculé (`exact`). */
+    const exact = !!maxV && t0.MinCharmNum == null && !/xPaid/.test(maxV);
+    const min = exact ? 1 : t0.MinCharmNum != null ? (minV ? 0 : +t0.MinCharmNum) : max;
+    if ((max == null && !exact) || min == null) return null;
+    return {ops: [], cibles: [], modes: {min, max: exact ? opts.length : max, options: opts, restr: t0.ChoiceRestriction || null, ...(exact ? {exact} : {}), ...(t0.Random === 'True' ? {hasard: true} : {}), ...(maxV ? {maxForge: {v: maxV, face}} : {}), ...(minV ? {minForge: {v: minV, face}} : {})}};
   }
   const ops = [], cibles = [], chaine = ++CHAINES_FORGE;
   let t = t0, parent = null, garde = 0;
