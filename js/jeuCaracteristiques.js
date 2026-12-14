@@ -110,8 +110,12 @@ function car(P, o) {
     if (d.params && d.params.dechaine && (o.marq['+1/+1'] || 0) > 0) nePeutBloquer = true;
     if (o.porteAnneau) supersAnneau = true;
   }
+  let supers = supersAnneau && !d.supers.includes('legendary') ? [...d.supers, 'legendary'] : d.supers;
+  /* « Isn't legendary », « no longer snow » : un supertype qu'une statique retire (Melting). */
+  const sansSupers = o.anime ? o.anime.flatMap(x => x.retireSuper || []) : [];
+  if (sansSupers.length) supers = supers.filter(x => !sansSupers.includes(x));
   o._c = {force, endurance, mots, types, sousTypes, couleurs, changelin: a.changelin,
-    supers: supersAnneau && !d.supers.includes('legendary') ? [...d.supers, 'legendary'] : d.supers, nePeutAttaquer, nePeutBloquer, pasPar, loyaute: o.marq.loyaute || 0};
+    supers, nePeutAttaquer, nePeutBloquer, pasPar, loyaute: o.marq.loyaute || 0};
   o._v = P.ver;
   return o._c;
 }

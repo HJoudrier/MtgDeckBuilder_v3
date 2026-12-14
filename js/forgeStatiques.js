@@ -25,6 +25,11 @@ function typesForge(txt) {
   return r;
 }
 
+/* `Legendary`, `Snow` → les supertypes du moteur, que `typesForge` prend pour des sous-types. */
+function supersForge(txt) {
+  return String(txt || '').split(/\s*[,&]\s*/).map(m => FORGE_SUPERS[m]).filter(Boolean);
+}
+
 /* `Red`, `Black & Green`, `Colorless` → des couleurs du moteur. */
 function couleursMots(txt) {
   return String(txt || '').split(/\s*[,&]\s*|\s+/).map(m => FORGE_COULEURS[m]).filter(Boolean);
@@ -59,10 +64,10 @@ function statiqueTenable(t) {
   if (t.Mode === 'ReduceCost' && reduitCapaciteTenable(t)) return true;
   if (t.ValidSpell && !(t.Mode === 'ReduceCost' && t.ValidSpell === 'Activated.Equip') && !capacitesLisibles(t)) return false;
   if (t.Mode === 'MustAttack' && t.MustAttack && !/^(Player\.Other|Player|Opponent|EffectSource)$/.test(t.MustAttack)) return false;
-  if (t.RemoveType && !typesForge(t.RemoveType).types.length) return false;
+  if (t.RemoveType && !typesForge(t.RemoveType).types.length && !supersForge(t.RemoveType).length) return false;
   if (t.AddType && /ChosenType/.test(t.AddType) && t.AddType !== 'ChosenType') return false;
   if (t.AddHiddenKeyword && !t.AddHiddenKeyword.split('&').every(k => CACHES_TENUS[k.trim()])) return false;
-  if (t.GainControl && t.GainControl !== 'You') return false;
+  if (t.GainControl && !/^(You|Player\.isMonarch)$/.test(t.GainControl)) return false;
   if (t.Target && /CantAttack/.test(t.Mode) && !t.Target.split(',').every(x => /^(You|Opponent|Player|Planeswalker\.YouCtrl|Player\.CardOwner|Player\.attackedBySourceThisTurn|Planeswalker\.ControlledBy Player\.CardOwner|[A-Z][a-z]+\.YouCtrl|Card\.Self\+AttachedTo Creature)$/.test(x.trim()))) return false;
   if (t.UnlessDefender && !DEFENSEUR_PROPRIETE.test(t.UnlessDefender)) return false;
   if (t.Mode === 'CantAttackUnless' && !/^(\d+|[A-Z]|PayLife<\d+>|WP)$/.test(t.Cost || '')) return false;
@@ -81,7 +86,7 @@ function statiqueTenable(t) {
 /* Les mots-clés cachés que le moteur tient : des interdictions. */
 const CACHES_TENUS = {"CARDNAME can't block.": {blocage: true}, "CARDNAME can't attack.": {attaque: true},
   "CARDNAME can't attack or block.": {attaque: true, blocage: true}, 'All creatures able to block CARDNAME do so.': {leurre: true},
-  'CARDNAME must be blocked if able.': {doitEtreBloque: true}};
+  'CARDNAME must be blocked if able.': {doitEtreBloque: true}, 'CARDNAME can only attack alone.': {seule: true}};
 
 function forgeStatique(mode, params, f) {
   FORGE_STATIQUES[mode] = f;
@@ -140,7 +145,7 @@ forgeStatique('Continuous', ['AddType', 'SetColor', 'AddColor', 'Affected', 'Aff
   if (t.SetToughness) r.setE = n(t.SetToughness);
   if (t.AddHiddenKeyword) t.AddHiddenKeyword.split('&').forEach(k => {
     const c = CACHES_TENUS[k.trim()] || {};
-    if (c.attaque) r.attaque = true; if (c.blocage) r.blocage = true; if (c.leurre) r.leurre = true; if (c.doitEtreBloque) r.doitEtreBloque = true;
+    if (c.attaque) r.attaque = true; if (c.blocage) r.blocage = true; if (c.leurre) r.leurre = true; if (c.doitEtreBloque) r.doitEtreBloque = true; if (c.seule) r.attaqueSeule = true;
   });
   if (t.AddType === 'ChosenType') { const k = choixDe(P, src).type; if (k) r.sousTypes.push(k); }
   else if (t.AddType) { const ty = typesForge(t.AddType); r.types.push(...ty.types); r.sousTypes.push(...ty.sousTypes); }

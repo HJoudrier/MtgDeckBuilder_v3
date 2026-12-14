@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2417 fonctions**, 539 modules, 3347 Ko de JavaScript.
+**2418 fonctions**, 540 modules, 3350 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -88,7 +88,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 247 |
 | [`jeuGestes.js`](#jsjeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeuHistorique.js`](#jsjeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 79 |
-| [`jeuCaracteristiques.js`](#jsjeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 9 | 173 |
+| [`jeuCaracteristiques.js`](#jsjeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 9 | 177 |
 | [`jeuCibles.js`](#jsjeuciblesjs) | Juger un objet contre un descripteur | 12 | 164 |
 | [`jeuMana.js`](#jsjeumanajs) | La réserve de mana, et le paiement automatique | 13 | 285 |
 | [`jeuManaChoix.js`](#jsjeumanachoixjs) | Choisir quel mana de la réserve paie le générique | 2 | 48 |
@@ -151,9 +151,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 126 |
 | [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 10 | 149 |
 | [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 129 |
-| [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 11 | 244 |
+| [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 12 | 249 |
 | [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 33 | 300 |
-| [`jeuCouches.js`](#jsjeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 116 |
+| [`jeuCouches.js`](#jsjeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 118 |
 | [`forgeStatiquesB.js`](#jsforgestatiquesbjs) | Les statiques hors du champ | 18 | 205 |
 | [`forgeRemplacements.js`](#jsforgeremplacementsjs) | Les remplacements de Forge (`R:`) | 10 | 174 |
 | [`forgeEntreesB.js`](#jsforgeentreesbjs) | « Ce sort entre avec des marqueurs de plus » | 1 | 44 |
@@ -363,6 +363,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeAvecMots.js`](#jsforgeavecmotsjs) | Les mots-clés imprimés comme filtre, et des | 1 | 73 |
 | [`forgeExprJoueurs.js`](#jsforgeexprjoueursjs) | Ce que les joueurs ont subi, et le mana payé | 2 | 84 |
 | [`forgeParamsI.js`](#jsforgeparamsijs) | Des paramètres d'effet de plus, et le leurre choisi | 0 | 65 |
+| [`forgeParamsJ.js`](#jsforgeparamsjjs) | Lot F181 : supertypes retirés, attaque seule | 0 | 49 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1567,7 +1568,7 @@ Ce qui s'est passé ce tour. *5 fonctions, 79 lignes, 4.5 Ko.*
 
 ## js/jeuCaracteristiques.js
 
-Ce qu'un permanent est en ce moment. *9 fonctions, 173 lignes, 9.4 Ko.*
+Ce qu'un permanent est en ce moment. *9 fonctions, 177 lignes, 9.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2606,11 +2607,12 @@ Les déclencheurs de Forge, suite : engager,. *6 fonctions, 129 lignes, 8.4 Ko.*
 
 ## js/forgeStatiques.js
 
-Les capacités statiques de Forge. *11 fonctions, 244 lignes, 15 Ko.*
+Les capacités statiques de Forge. *12 fonctions, 249 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `typesForge(txt)` | `Creature,Elemental` ou `Swamp & Forest` → types et sous-types du moteur. |
+| `supersForge(txt)` | `Legendary`, `Snow` → les supertypes du moteur, que `typesForge` prend pour des sous-types. |
 | `couleursMots(txt)` | `Red`, `Black & Green`, `Colorless` → des couleurs du moteur. |
 | `statiqueTenable(t)` | Les valeurs qu'on sait tenir dans une statique. |
 | `forgeStatique(mode, params, f)` | — |
@@ -2675,7 +2677,7 @@ Ce que les statiques de Forge interdisent,. *33 fonctions, 300 lignes, 17 Ko.*
 
 ## js/jeuCouches.js
 
-Ce qu'une statique fait devenir un permanent : son. *5 fonctions, 116 lignes, 6.5 Ko.*
+Ce qu'une statique fait devenir un permanent : son. *5 fonctions, 118 lignes, 6.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4413,6 +4415,14 @@ Ce que les joueurs ont subi, et le mana payé. *2 fonctions, 84 lignes, 5.1 Ko.*
 ## js/forgeParamsI.js
 
 Des paramètres d'effet de plus, et le leurre choisi. *0 fonctions, 65 lignes, 2.9 Ko.*
+
+## js/forgeParamsJ.js
+
+Lot F181 : supertypes retirés, attaque seule. *0 fonctions, 49 lignes, 2.5 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `COMPTE_COMME` | — |
 
 ## js/forgeCiblesPile.js
 

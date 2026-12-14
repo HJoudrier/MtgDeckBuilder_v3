@@ -65,7 +65,7 @@ motCleForge = (g => function (def, k, face, jetons) {
 })(motCleForge);
 limiteAttaquants = (g => function (P, choisis) {
   g(P, choisis);
-  if (choisis.size > 1) for (const id of [...choisis.keys()]) if (obj(P, id).def.params.attaqueSeule) choisis.delete(id);
+  if (choisis.size > 1) for (const id of [...choisis.keys()]) if (obj(P, id).def.params.attaqueSeule || statiquesForgeSur(P, obj(P, id)).attaqueSeule) choisis.delete(id);
 })(limiteAttaquants);
 forgeSait('kw', 'CARDNAME can only attack alone.');
 
