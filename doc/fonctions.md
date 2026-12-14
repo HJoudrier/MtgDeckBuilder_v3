@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2421 fonctions**, 547 modules, 3378 Ko de JavaScript.
+**2423 fonctions**, 548 modules, 3386 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -93,7 +93,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuMana.js`](#jsjeumanajs) | La réserve de mana, et le paiement automatique | 13 | 285 |
 | [`jeuManaChoix.js`](#jsjeumanachoixjs) | Choisir quel mana de la réserve paie le générique | 2 | 48 |
 | [`jeuOpsA.js`](#jsjeuopsajs) | Exécuter les opérations : références, dégâts, vie, | 10 | 230 |
-| [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 205 |
+| [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 207 |
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 2 | 99 |
 | [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 272 |
@@ -371,6 +371,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsO.js`](#jsforgeparamsojs) | Lot F186 : couleurs comptées, combat et marqueurs | 2 | 140 |
 | [`forgeParamsP.js`](#jsforgeparamspjs) | Lot F187 : auras, dessus et dessous, joueurs désignés | 0 | 97 |
 | [`forgeParamsQ.js`](#jsforgeparamsqjs) | Lot F188 : jouer avec un autre coût que le sien | 1 | 41 |
+| [`forgeParamsR.js`](#jsforgeparamsrjs) | Lot F189 : des lots qui se mesurent, des dégâts | 2 | 139 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1669,7 +1670,7 @@ Exécuter les opérations : références, dégâts, vie,. *10 fonctions, 230 lig
 
 ## js/jeuOpsB.js
 
-Exécuter les opérations : jetons, marqueurs, pompes,. *4 fonctions, 205 lignes, 11 Ko.*
+Exécuter les opérations : jetons, marqueurs, pompes,. *4 fonctions, 207 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4471,6 +4472,19 @@ Lot F188 : jouer avec un autre coût que le sien. *1 fonctions, 41 lignes, 2 Ko.
 | Fonction | Rôle |
 |---|---|
 | `coutRemplacePermis(t)` | Le coût de remplacement, s'il en est un qu'on sait payer ; `null` pour « 0 » et la vie, que js/forgeCoutsC.js tient déjà. |
+
+## js/forgeParamsR.js
+
+Lot F189 : des lots qui se mesurent, des dégâts. *2 fonctions, 139 lignes, 7.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `lotDeTete(P, tete, env)` | Les objets qu'une tête d'expression rassemble, ou rien si elle n'est pas de ce lot. |
+| `partagentUnType(P, l)` | « If all cards exiled with this Saga share a card type » : Forge compare ce nombre à celui des cartes exilées ; il vaut donc ce nombre quand un type de carte leur est commun à toutes, et… |
+
+| Donnée | Rôle |
+|---|---|
+| `GROUPE` | — |
 
 ## js/forgeCiblesPile.js
 

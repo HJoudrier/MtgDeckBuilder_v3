@@ -147,6 +147,8 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
   if (!no) return n;
   /* Un sort de permanent garde qui l'a lancé, d'où, avec quel mana. */
   if (o.lance) no.lance = o.lance;
+  /* Et quelles créatures l'ont convoqué (« for each creature that convoked it », Ancient Imperiosaur). */
+  if (o.convoquees) no.convoquees = o.convoquees;
   if (opts.face) no.def = opts.face;
   if (opts.faceCachee) { no.vraieDef = P.cartes[no.cid].def; no.faceCachee = true; no.def = defFaceCachee(no.vraieDef); }
   if (no.def.loyaute != null) no.marq.loyaute = no.def.loyaute;
