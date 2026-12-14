@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2414 fonctions**, 536 modules, 3334 Ko de JavaScript.
+**2415 fonctions**, 537 modules, 3339 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -360,6 +360,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeCamoufle.js`](#jsforgecamouflejs) | Cloak | 0 | 25 |
 | [`forgeParamsSimples.js`](#jsforgeparamssimplesjs) | des paramètres que le moteur lisait déjà | 0 | 16 |
 | [`forgeMainVide.js`](#jsforgemainvidejs) | Hellbent, hors des conditions de capacité | 0 | 18 |
+| [`forgeAvecMots.js`](#jsforgeavecmotsjs) | Les mots-clés imprimés comme filtre, et des | 1 | 73 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4385,6 +4386,18 @@ des paramètres que le moteur lisait déjà. *0 fonctions, 16 lignes, 1 Ko.*
 ## js/forgeMainVide.js
 
 Hellbent, hors des conditions de capacité. *0 fonctions, 18 lignes, 0.9 Ko.*
+
+## js/forgeAvecMots.js
+
+Les mots-clés imprimés comme filtre, et des. *1 fonctions, 73 lignes, 4.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `porteurDe(P, src)` | La créature à laquelle la source est attachée, si elle est au champ. |
+
+| Donnée | Rôle |
+|---|---|
+| `MOTS_FILTRE` | Le filtre et la tête de ligne `K:` qu'il cherche. |
 
 ## js/forgeCiblesPile.js
 
