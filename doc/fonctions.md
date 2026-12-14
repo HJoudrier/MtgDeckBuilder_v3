@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2418 fonctions**, 543 modules, 3358 Ko de JavaScript.
+**2418 fonctions**, 544 modules, 3360 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -367,6 +367,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsK.js`](#jsforgeparamskjs) | Lot F182 : la condition jugée sur la carte qui | 0 | 39 |
 | [`forgeParamsL.js`](#jsforgeparamsljs) | Lot F183 : propriétaires désignés, et l'attaque | 0 | 64 |
 | [`forgeParamsM.js`](#jsforgeparamsmjs) | Lot F184 : la source retenue par ses jetons, la | 0 | 40 |
+| [`forgeParamsN.js`](#jsforgeparamsnjs) | Lot F185 : quelques désignations et quantités de plus | 0 | 29 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4438,6 +4439,10 @@ Lot F183 : propriétaires désignés, et l'attaque. *0 fonctions, 64 lignes, 3.3
 ## js/forgeParamsM.js
 
 Lot F184 : la source retenue par ses jetons, la. *0 fonctions, 40 lignes, 2.3 Ko.*
+
+## js/forgeParamsN.js
+
+Lot F185 : quelques désignations et quantités de plus. *0 fonctions, 29 lignes, 1.3 Ko.*
 
 ## js/forgeCiblesPile.js
 
