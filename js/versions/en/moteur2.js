@@ -102,5 +102,8 @@ Object.assign(VERSION_EN, {
   'qv.engagerConspire': "Tap (conspire)",
   'qv.exiler': "Exile",
   'q.greffe': "Graft",
+  'qv.pair': "Even",
+  'qv.impair': "Odd",
+  'q.pairOuImpair': "Choose odd or even",
   'qv.apparier': "Pair",
 });
