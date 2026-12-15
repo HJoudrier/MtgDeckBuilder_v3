@@ -85,6 +85,8 @@ Object.assign(VERSION_EN, {
   'q.specialiser': "Specialize into which color?",
   'jn.draft': "{jo} drafts {carte} from the spellbook",
   'q.draft': "Which card do you draft from the spellbook?",
+  'jn.heist': "{jo} heists a copy of {carte} into exile",
+  'q.heist': "Which card do you heist?",
   'jn.vieContreEndurance': "{jo} exchanges their life total with {carte}'s toughness",
   'jn.faceCachee': "{carte} is turned face down",
   'jn.attractions': "{jo} has no attraction deck: nothing to open",

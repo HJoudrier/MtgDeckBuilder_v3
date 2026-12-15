@@ -85,6 +85,8 @@ Object.assign(VERSION_FR, {
   'q.specialiser': "Se spécialiser selon quelle couleur ?",
   'jn.draft': "{jo} prend {carte} dans le grimoire",
   'q.draft': "Quelle carte prendre dans le grimoire ?",
+  'jn.heist': "{jo} vole un double de {carte}, en exil",
+  'q.heist': "Quelle carte voler ?",
   'jn.vieContreEndurance': "{jo} échange sa vie avec l'endurance de {carte}",
   'jn.faceCachee': "{carte} est retourné face cachée",
   'jn.attractions': "{jo} n'a pas de pioche d'attractions : rien à ouvrir",
