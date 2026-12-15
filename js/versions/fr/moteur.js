@@ -73,6 +73,8 @@ Object.assign(VERSION_FR, {
   'jn.redemarre': "{jo} redémarre la partie",
   'jn.sauteTourEnPlus': "{jo} saute son tour en plus",
   'jn.echangentVie': "{a} et {b} échangent leur vie",
+  'jn.vieContreForce': "{jo} échange sa vie avec la force de {carte}",
+  'jn.vieContreEndurance': "{jo} échange sa vie avec l'endurance de {carte}",
   'jn.faceCachee': "{carte} est retourné face cachée",
   'jn.attractions': "{jo} n'a pas de pioche d'attractions : rien à ouvrir",
   'jn.planeswalk': "Pas de deck de plans : personne ne planeswalke",

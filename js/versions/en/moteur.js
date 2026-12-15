@@ -73,6 +73,8 @@ Object.assign(VERSION_EN, {
   'jn.redemarre': "{jo} restarts the game",
   'jn.sauteTourEnPlus': "{jo} skips their extra turn",
   'jn.echangentVie': "{a} and {b} exchange life totals",
+  'jn.vieContreForce': "{jo} exchanges their life total with {carte}'s power",
+  'jn.vieContreEndurance': "{jo} exchanges their life total with {carte}'s toughness",
   'jn.faceCachee': "{carte} is turned face down",
   'jn.attractions': "{jo} has no attraction deck: nothing to open",
   'jn.planeswalk': "No planar deck: nobody planeswalks",
