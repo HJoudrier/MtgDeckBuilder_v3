@@ -139,7 +139,9 @@ function forgeDeclenche(P, ec, e, s) {
   const limite = t.ActivationLimit ? +t.ActivationLimit : (t.FirstTime === 'True' && t.Mode !== 'CounterTypeAddedAll') || t.Valiant === 'True' ? 1 : 0;
   if (!P.declTour || P.declTour.tour !== P.tour) P.declTour = {tour: P.tour, m: new Map()};
   if (limite && (P.declTour.m.get(cle) || 0) >= limite) return false;
-  const env = {face: ec.face, ctx: {evt: e, cibles: [], memo: [], memoJ: []}, src: s, ctrl: s.ctrl, op: {}};
+  /* Un effet juge ses déclencheurs avec ce qu'il a retenu (« attacks during its controller's next combat », Trench Behemoth). */
+  const env = {face: ec.face, ctx: {evt: e, cibles: [], memo: s.zone === 'effet' ? (s.memo || []).slice() : [], memoJ: s.zone === 'effet' ? (s.memoJ || []).slice() : []},
+    src: s, ctrl: s.ctrl, op: {}};
   if (!juge(P, t, e, s, env) || !conditionForge(P, t, env)) return false;
   if (limite) P.declTour.m.set(cle, (P.declTour.m.get(cle) || 0) + 1);
   if (MODES_PAR_LOT.has(t.Mode)) noteLotDeclencheur(P, t, e, s, env, juge);

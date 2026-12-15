@@ -15,6 +15,10 @@
      Fog Patch) ; `Count$LastStateGraveyardWithFallback` (Aether Burst) ;
      « Cleric spells you cast cost {W}{B} less », qui ne réduit que le mana de
      couleur (`IgnoreGeneric$`, Edgewalker, Morophon).
+   - Lot F229 : un effet juge ses déclencheurs avec ce qu'il a retenu
+     (js/forgeDeclencheurs.js `forgeDeclenche()`) : le joueur qui contrôle la
+     créature retenue (`controlsCreature.IsRemembered_GE1`, Trench Behemoth)
+     se reconnaît au début de son combat.
    ===================================================================== */
 
 /* Une créature retenue, même si elle a changé d'identifiant depuis. */
@@ -102,3 +106,5 @@ coutSort = (g => function (P, j, o, depuis, imprime) {
   return c;
 })(coutSort);
 forgeSait('param', 'ReduceCost.IgnoreGeneric');
+
+forgeSait('filtre', 'controlsCreature.IsRemembered_GE1');
