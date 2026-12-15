@@ -204,6 +204,8 @@ function* choisitCibles(P, j, src, slots, couleurs, extra) {
     const max = Math.min(plafond, cands.length);
     /* « Exactly X targets » : X est annoncé avant les cibles (js/forgeInstantsG.js). */
     if (sl.minX && cands.length < plafond) return null;
+    /* « Chosen at random » : le hasard choisit, pas le joueur (js/forgeUniquesC.js). */
+    if (sl.auHasard) { choix.push(restreintCibles(P, sl, melangeHasard(P.rng, cands.slice()).slice(0, max))); continue; }
     const r = yield question(P, qui, 'cibles', cands, {min: sl.minX ? plafond : sl.min, max, multi: true, source: src && src.id, extra: {slot: sl, indice: si, ...extra}});
     const pris = restreintCibles(P, sl, (Array.isArray(r) ? r : [r]).map(i => cands[i]).filter(x => x != null));
     /* Un choix que la restriction a réduit sous le minimum n'est pas un choix. */
