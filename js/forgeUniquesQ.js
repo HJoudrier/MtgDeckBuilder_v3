@@ -18,6 +18,9 @@
 
    Lot F252 : Balance, la pièce lancée par un autre joueur, sacrifier un
    permanent de chaque sorte.
+
+   Lot F253 : les serments (le joueur de l'entretien comme référence), qui
+   attaque entraîne les autres (`AttackRequirement`).
    ===================================================================== */
 
 /* —— Cleave ———————————————————————————————————————————————————————— */
@@ -193,3 +196,55 @@ elementsTable = (g => function (face, t, genre, out, vus) {
   partsChacun(t).slice(1).forEach(v => famillesFiltre(v).forEach(e => out.add(e)));
   return g(face, {...t, SacValid: partsChacun(t)[0]}, genre, out, vus);
 })(elementsTable);
+
+/* —— Les serments ——————————————————————————————————————————————————————— */
+
+/* Les Oaths : « target player who controls more creatures than they do and
+   is their opponent » — le joueur de référence est celui dont c'est
+   l'entretien (`TriggeredPlayer`), non le contrôleur du serment. */
+const COMPARE_DECLENCHEUR = {
+  withMoreCreaturesThanTriggeredPlayer: (P, j, d) => champDe(P, j).filter(estCreature).length > champDe(P, d).filter(estCreature).length,
+  withMoreLandsThanTriggeredPlayer: (P, j, d) => champDe(P, j).filter(o => estType(o, 'land')).length > champDe(P, d).filter(o => estType(o, 'land')).length,
+  hasMoreLifeThanTriggeredPlayer: (P, j, d) => P.joueurs[j].vie > P.joueurs[d].vie,
+  hasMoreCardsInHandThanTriggeredPlayer: (P, j, d) => P.joueurs[j].main.length > P.joueurs[d].main.length,
+  hasFewerCreaturesInYardThanTriggeredPlayer: (P, j, d) => P.joueurs[j].cimetiere.filter(id => estCreature(obj(P, id))).length <
+    P.joueurs[d].cimetiere.filter(id => estCreature(obj(P, id))).length,
+  'OpponentOf TriggeredPlayer': (P, j, d) => j !== d
+};
+proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
+  const f = COMPARE_DECLENCHEUR[p];
+  if (!f) return g(P, j, p, ctrl, env);
+  /* Au choix des cibles, l'évènement n'est pas encore dans le contexte : il attend dans `P.evtCible` (js/forgeArtefactsD.js). */
+  const e = (env && env.ctx && env.ctx.evt) || P.evtCible || {};
+  const d = e.joueur != null ? e.joueur : e.t === 'etape' ? e.actif : null;
+  return d != null && f(P, j, d);
+})(proprieteJoueurEtendue);
+forgeSait('filtre', ...Object.keys(COMPARE_DECLENCHEUR));
+
+/* —— Qui attaque entraîne les autres ———————————————————————————————————————— */
+
+/* `AttackRequirement` (Viashino Bey, Ekundu Cyclops, War's Toll) : si une
+   créature qui répond à `ValidCard` attaque, celles qui répondent à
+   `ValidAttacker` attaquent aussi si elles le peuvent — le même défenseur
+   d'abord, un autre s'il leur est permis. Une recrue peut en entraîner
+   d'autres : on recommence jusqu'à ce que rien ne s'ajoute. */
+forgeStatique('AttackRequirement', ['ValidCard', 'ValidAttacker'], () => {});
+limiteAttaquants = (g => function (P, choisis) {
+  const j = P.actif;
+  for (let ajout = choisis.size > 0; ajout;) {
+    ajout = false;
+    for (const x of statiquesMode(P, 'AttackRequirement')) {
+      const env = envStatique(x.src, x.s), t = x.s.t;
+      if (!conditionForge(P, t, env)) continue;
+      const meneur = [...choisis.keys()].find(id => objetOuRien(P, obj(P, id), t.ValidCard, x.src, env));
+      if (meneur == null) continue;
+      const defs = [choisis.get(meneur), ...adversaires(P, j).map(i => ({j: i}))];
+      for (const o of champDe(P, j)) {
+        if (choisis.has(o.id) || !peutAttaquer(P, o) || !objetOuRien(P, o, t.ValidAttacker, x.src, env)) continue;
+        const d = defs.find(d => attaquePermise(P, o, d) && !taxeAttaque(P, o, d));
+        if (d) { choisis.set(o.id, d); ajout = true; }
+      }
+    }
+  }
+  return g(P, choisis);
+})(limiteAttaquants);

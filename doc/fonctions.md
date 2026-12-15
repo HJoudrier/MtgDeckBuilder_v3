@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2501 fonctions**, 589 modules, 3637 Ko de JavaScript.
+**2501 fonctions**, 589 modules, 3640 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -412,7 +412,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEntretiensEffets.js`](#jsforgeentretienseffetsjs) | L'écho et l'entretien cumulatif qui ne se paient pas en mana | 1 | 85 |
 | [`forgeUniquesO.js`](#jsforgeuniquesojs) | D'autres tournures rares, suite de js/forgeUniquesN.js | 8 | 211 |
 | [`forgeUniquesP.js`](#jsforgeuniquespjs) | D'autres tournures rares, suite de js/forgeUniquesO.js | 4 | 259 |
-| [`forgeUniquesQ.js`](#jsforgeuniquesqjs) | D'autres tournures rares, suite de js/forgeUniquesP.js | 2 | 196 |
+| [`forgeUniquesQ.js`](#jsforgeuniquesqjs) | D'autres tournures rares, suite de js/forgeUniquesP.js | 2 | 251 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4945,7 +4945,7 @@ D'autres tournures rares, suite de js/forgeUniquesO.js. *4 fonctions, 259 lignes
 
 ## js/forgeUniquesQ.js
 
-D'autres tournures rares, suite de js/forgeUniquesP.js. *2 fonctions, 196 lignes, 11 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesP.js. *2 fonctions, 251 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4959,6 +4959,7 @@ D'autres tournures rares, suite de js/forgeUniquesP.js. *2 fonctions, 196 lignes
 | `ENCORE_VALEUR` | `Encore:X:XAlternative$ Number$ConvertedManaCost` (Graywaters Fixer) : X est la valeur de mana de la carte qui le reçoit, du mana générique. |
 | `DEFENSEUR_CONTROLE_LISTE` | `UnlessDefender$ controlsEnchantment,Permanent.enchanted` (Godhunter Octopus) : la virgule sépare des filtres de carte, l'un ou l'autre suffit. |
 | `LANCEUR_PIECE` | `Flipper$ TriggeredActivator` (Planar Chaos) : c'est le lanceur du sort qui joue la pièce ; ce qu'elle déclenche (« whenever a player wins a coin flip ») lui revient. |
+| `COMPARE_DECLENCHEUR` | Les Oaths : « target player who controls more creatures than they do and is their opponent » — le joueur de référence est celui dont c'est l'entretien (`TriggeredPlayer`), non le… |
 
 ## js/forgeCiblesPile.js
 
