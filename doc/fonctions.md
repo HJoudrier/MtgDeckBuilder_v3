@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2479 fonctions**, 583 modules, 3568 Ko de JavaScript.
+**2482 fonctions**, 584 modules, 3571 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -407,6 +407,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeCopiesChaque.js`](#jsforgecopieschaquejs) | Lot F223 : « copy the spell for each other | 2 | 83 |
 | [`forgePaieFois.js`](#jsforgepaiefoisjs) | Lot F224 : « you may pay {1}{G} any number of | 1 | 50 |
 | [`forgeUniquesM.js`](#jsforgeuniquesmjs) | Lot F225 et suivants : des pièces isolées | 1 | 57 |
+| [`forgeSansMarqueurs.js`](#jsforgesansmarqueursjs) | Lot F227 : « players can't get counters », | 3 | 60 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4858,6 +4859,16 @@ Lot F225 et suivants : des pièces isolées. *1 fonctions, 57 lignes, 3 Ko.*
 | Fonction | Rôle |
 |---|---|
 | `estRetenue(P, env, id)` | Une créature retenue, même si elle a changé d'identifiant depuis. |
+
+## js/forgeSansMarqueurs.js
+
+Lot F227 : « players can't get counters »,. *3 fonctions, 60 lignes, 2.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `marqueurJoueurInterdit(P, j, genre)` | Une statique interdit-elle au joueur `j` les marqueurs de ce genre ? |
+| `gardeMarqueurJoueur(P, J, champ, genre)` | Un champ numérique du joueur qui refuse les hausses interdites. |
+| `mandataireMarqueurs(P, J, m)` | Les autres marqueurs du joueur (radiation, expérience…) : un mandataire. |
 
 ## js/forgeCiblesPile.js
 

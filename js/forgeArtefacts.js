@@ -73,6 +73,6 @@ forgeSait('expr', 'PlayerCountOpponents$HasPropertyDefending');
 /* Darksteel Angel : « creatures you control can't have -1/-1 counters put on them ». */
 forgeStatique('CantPutCounter', ['ValidCard', 'CounterType'], () => {});
 poseMarqueurs = (g => function (P, o, genre, n, src) {
-  if (o && n > 0 && statiqueQui(P, 'CantPutCounter', (t, s, env) => objetOuRien(P, o, t.ValidCard, s, env) && (!t.CounterType || genreMarqueur(t.CounterType) === genre))) return 0;
+  if (o && n > 0 && statiqueQui(P, 'CantPutCounter', (t, s, env) => !(t.ValidPlayer && !t.ValidCard) && objetOuRien(P, o, t.ValidCard, s, env) && (!t.CounterType || genreMarqueur(t.CounterType) === genre))) return 0;
   return g(P, o, genre, n, src);
 })(poseMarqueurs);
