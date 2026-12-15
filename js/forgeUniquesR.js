@@ -18,6 +18,8 @@
    qu'il était seul à bloquer (Imprison, Ydwen Efreet).
 
    Lot F258 : la boucle « pour chaque type de carte » (Atraxa, Grand Unifier).
+
+   Lot F259 : des cibles qui partagent un type de carte (Daring Thief).
    ===================================================================== */
 
 /* —— Les Defilers ——————————————————————————————————————————————————————— */
@@ -197,3 +199,28 @@ FORGE_API.RepeatEach.prepare = (p => function (t, op) {
   return t.RepeatTypesFrom ? TYPES_DE_BOUCLE.test(t.RepeatTypesFrom) && sousEffets(op, [t.RepeatSubAbility]) : p.call(this, t, op);
 })(FORGE_API.RepeatEach.prepare);
 forgeSait('param', 'RepeatEach.RepeatTypesFrom');
+
+/* —— Des cibles qui partagent un type de carte ————————————————————————————— */
+
+/* « Target permanent an opponent controls that shares a card type with it » :
+   l'emplacement retient la référence (`TargetsWithSharedCardType$ ParentTarget`
+   ou `TriggeredCard`), et ses candidats se filtrent comme ceux d'un contrôleur
+   désigné, au moment du choix, contre la cible d'avant ou la carte de l'évènement. */
+emplacementForge = (g => function (t, face) {
+  const r = g(t, face);
+  return t.TargetsWithSharedCardType ? {...r, typePartage: t.TargetsWithSharedCardType} : r;
+})(emplacementForge);
+
+const typesCarteDe = (P, o) => ((o.lki ? o : caracsJugees(P, o, false)).types || []);
+
+candidatsDuControleur = (g => function (P, sl, cands, src, j, extra, choix) {
+  const l = g(P, sl, cands, src, j, extra, choix);
+  if (!sl.typePartage) return l;
+  const refs = sl.typePartage === 'ParentTarget'
+    ? (choix[choix.length - 1] || []).filter(c => typeof c === 'number').map(id => obj(P, id))
+    : forgeDefinis(P, sl.typePartage, {ctx: {evt: (extra && extra.evt) || P.evtCible || {}, cibles: choix, memo: [], memoJ: []}, src, ctrl: j, op: {}});
+  const types = new Set(refs.filter(o => o && o.j == null).flatMap(o => typesCarteDe(P, o)));
+  return l.filter(c => typeof c === 'number' && typesCarteDe(P, obj(P, c)).some(k => types.has(k)));
+})(candidatsDuControleur);
+FORGE_COMMUNS.add('TargetsWithSharedCardType');
+forgeSait('param', 'TargetsWithSharedCardType');
