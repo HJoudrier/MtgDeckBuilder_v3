@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2486 fonctions**, 585 modules, 3592 Ko de JavaScript.
+**2487 fonctions**, 586 modules, 3597 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -409,6 +409,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesM.js`](#jsforgeuniquesmjs) | Lot F225 et suivants : des pièces isolées | 3 | 201 |
 | [`forgeSansMarqueurs.js`](#jsforgesansmarqueursjs) | Lot F227 : « players can't get counters », | 3 | 60 |
 | [`forgeUniquesN.js`](#jsforgeuniquesnjs) | Des tournures qui ne reviennent que sur deux ou trois cartes | 2 | 198 |
+| [`forgeEntretiensEffets.js`](#jsforgeentretienseffetsjs) | L'écho et l'entretien cumulatif qui ne se paient pas en mana | 1 | 85 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4885,6 +4886,18 @@ Des tournures qui ne reviennent que sur deux ou trois cartes. *2 fonctions, 198 
 | Donnée | Rôle |
 |---|---|
 | `QUESTION_TYPE_DE_BASE` | Les clés sont écrites en entier : le vérificateur des langues ne lit que des clés littérales. |
+
+## js/forgeEntretiensEffets.js
+
+L'écho et l'entretien cumulatif qui ne se paient pas en mana. *1 fonctions, 85 lignes, 4.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `cumulFaisable(P, s, genre, j)` | Combien de fois l'effet peut se faire : `Infinity` quand rien ne le borne. |
+
+| Donnée | Rôle |
+|---|---|
+| `CUMUL_EFFETS_B` | Chaque forme : l'effet d'un paiement, écrit en Forge, et ce qu'il faut sur la table pour en faire `k`. |
 
 ## js/forgeCiblesPile.js
 
