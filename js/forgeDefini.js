@@ -100,6 +100,8 @@ function forgeDefinis(P, val, env) {
     }
     case 'TriggeredCardOwner': { const o = objetEvt(P, ctx); return o ? [{j: o.prop}] : []; }
     case 'TriggeredTarget': case 'TriggeredTargetLKICopy': if (evt.t === 'cible' && evt.id != null) return [obj(P, evt.id)].filter(Boolean);
+      /* L'hôte auquel un attachement vient de se poser (js/forgeAttaches.js). */
+      if (evt.t === 'attache') { const h = passeOuPresent(P, evt.hote); return h ? [h] : []; }
       return evt.joueur != null ? [{j: evt.joueur}] : [];
     /* Le joueur d'une étape (« at the beginning of each player's upkeep ») est le joueur actif. */
     case 'TriggeredPlayer': case 'TriggeredActivator': return evt.joueur != null ? [{j: evt.joueur}] : evt.t === 'etape' && evt.actif != null ? [{j: evt.actif}] : [];
@@ -134,7 +136,8 @@ function joueursForge(P, t, env, cle = 'Defined') {
   if (env.op && env.op.slot != null) l = ciblesForge(P, env, false);
   else if (t[cle]) l = forgeDefinis(P, t[cle], env);
   else return [env.ctrl];
-  return [...new Set(l.map(x => joueurDe(x)))].filter(j => j != null && P.joueurs[j] && !P.joueurs[j].elimine);
+  /* `env.seuls` : ceux qui ont accepté un effet facultatif (js/forgeExecute.js). */
+  return [...new Set(l.map(x => joueurDe(x)))].filter(j => j != null && P.joueurs[j] && !P.joueurs[j].elimine && (!env.seuls || env.seuls.includes(j)));
 }
 
 /* Les objets d'une capacité : ceux qu'elle cible, sinon ceux que

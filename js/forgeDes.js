@@ -20,7 +20,7 @@ forgeSait('expr', 'SVar$EvenResults', 'SVar$OddResults');
 
 FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   if (!(t.IgnoreLower || t.UseHighestRoll || t.ChosenSVar || t.EvenOddResults || t.DifferentResults || t.MaxRollsResults)) return yield* g(P, t, env);
-  const faces = forgeNombre(P, t.Sides || 20, env), n = forgeNombre(P, t.Amount || 1, env);
+  const faces = forgeNombre(P, t.Sides || 6, env), n = forgeNombre(P, t.Amount || 1, env);
   const jets = Array.from({length: Math.max(0, n)}, () => 1 + entierHasard(P.rng, faces));
   const vars = varsDe(env.ctx);
   let gardes = jets.slice();
@@ -39,7 +39,7 @@ FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   if (jets.length === 1 && !t.ChosenSVar) total = yield* modifieJet(P, env.ctrl, total, faces);
   jn(P, 'jn.lanceDes', {jo: P.joueurs[env.ctrl].nom, n: jets.length, jets: jets.join(', ') + (gardes.length !== jets.length || t.ChosenSVar ? ' → ' + total : '')});
   if (t.ResultSVar) vars[t.ResultSVar] = total;
-  emet(P, {t: 'de', joueur: env.ctrl, n: total});
+  emet(P, {t: 'de', joueur: env.ctrl, n: total, faces, nb: jets.length});
   const tr = tranchesDe(t.ResultSubAbilities).find(x => total >= x.a && total <= x.b);
   if (tr) yield* joueSous(P, env, tr.nom);
 })(FORGE_API.RollDice.gen);

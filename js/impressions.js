@@ -71,3 +71,25 @@ function cleVersion(v) {
 function versionRetenue(card) {
   return (card && card.impressionChoisie) || cleImpression(card && card.set, card && card.num);
 }
+
+/* Les exemplaires rattachés à une édition ne peuvent pas dépasser ceux qu'on
+   possède : « 7 exemplaires de cette édition » pour une carte qu'on n'a qu'une
+   fois est un compte qui a survécu à un retrait, ou qui venait d'une liste de
+   deck. Quand le total des éditions dépasse la collection, on retranche une
+   unité à la plus fournie, jusqu'à l'accord ; l'édition elle-même reste
+   connue, à zéro. On ne sait pas laquelle des éditions a été retirée : c'est
+   un arbitrage, qui vaut mieux qu'un compte impossible. */
+function accordeImpressions(card) {
+  if (!card || !card.impressions || !card.impressions.length) return;
+  const total = quantiteCollection(card.name);
+  let somme = card.impressions.reduce((a, i) => a + (i.qty || 0), 0);
+  while (somme > total) {
+    const plus = card.impressions.reduce((m, i) => (i.qty || 0) > (m.qty || 0) ? i : m, card.impressions[0]);
+    if (!(plus.qty > 0)) break;
+    plus.qty--; somme--;
+  }
+}
+
+function accordeToutesImpressions() {
+  DB.forEach(c => { if (c.impressions && c.impressions.length) accordeImpressions(c); });
+}

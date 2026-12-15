@@ -1227,6 +1227,52 @@ sequenceDiagram
     Note over UI: nomAffiche(), typeAffiche(), texteAffiche(),<br/>surcoucheFr() sur la loupe, la fiche et l'aperçu
 ```
 
+### 3.32 Générer un deck depuis la collection
+
+Du sous-onglet « Statistiques » : un deck monté avec les seules cartes possédées. Rien n'agit avant le
+bouton « Générer » de la fenêtre ; les choix vivent dans `GEN_CHOIX`, non dans `S`.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant APP as app.js
+    participant GS as gestesStats.js
+    participant FG as fenGenere.js
+    participant GD as genDeck.js
+    participant GV as genVivier.js
+    participant NO as notation.js
+    participant GT as genTerrains.js
+    participant S as S (état)
+    participant UI as interface
+
+    U->>APP: clic « Générer un deck… »
+    APP->>GS: gestesStats('genOuvre')
+    GS->>FG: ouvrirGenere()
+    FG->>GV: genCommandants(format, archétype) — classés, sans rien écrire
+    U->>FG: choisit format, archétype, commandant (change)
+    FG->>FG: reglerGenere() : GEN_CHOIX, fenêtre réécrite
+    U->>APP: clic « Générer »
+    APP->>GS: gestesStats('genLance')
+    GS->>FG: lancerGenere()
+    FG->>GD: genererDeck(GEN_CHOIX, progres)
+    GD->>GV: genCartes(), genDansIdentite()
+    GD->>S: creerDeck(), S.deckActif = nouveau
+    Note over S: sans `activerDeck()` : pas de recalcul<br/>complet sur un deck vide
+    loop par lots de 8 cartes
+        GD->>NO: contexteEvaluation(), noteCarte() + bonus d'archétype
+        GD->>S: deckAdd(carte, n)
+        GD->>UI: progres(texte, fait, total)
+    end
+    GD->>GT: genTerrains() — non basiques, puis basiques
+    GD->>S: invaliderCandidats(), invaliderAchats()
+    FG->>UI: closeDialog(), recalculerAvecProgression()
+    FG->>UI: activerOnglet('deck'), toast(bilan)
+```
+
+Un échec rend le deck d'avant (`S.deckActif` repose, le dossier neuf est supprimé). Une collection trop
+courte donne un deck incomplet, annoncé tel quel dans le message ; rien n'est acheté.
+
 ## 4. Ce qui périme quoi
 
 Un même clic coûte parfois rien, parfois la notation de vingt mille cartes. Trois mémos l'expliquent,

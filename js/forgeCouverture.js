@@ -36,7 +36,13 @@ function forgeSait(genre, ...noms) { noms.forEach(n => FORGE_SAIT[genre].add(n))
 
 function forgeConnu(el) {
   const i = el.indexOf(':');
-  return FORGE_SAIT[el.slice(0, i)].has(el.slice(i + 1));
+  const genre = el.slice(0, i), nom = el.slice(i + 1);
+  if (FORGE_SAIT[genre].has(nom)) return true;
+  /* Un `Mode$ CantAttack,CantBlock,CantCrew` est la somme de ses modes : chacun doit être su, et un paramètre
+     est lu dès qu'un des modes le lit (`param:A,B.ValidCard`). */
+  if (genre === 'stat') return nom.includes(',') && nom.split(',').every(m => FORGE_SAIT.stat.has(m.trim()));
+  const m = genre === 'param' && /^([^.=]*,[^.=]*)\.(.+)$/.exec(nom);
+  return !!m && m[1].split(',').every(x => FORGE_SAIT.stat.has(x.trim())) && m[1].split(',').some(x => FORGE_SAIT.param.has(x.trim() + '.' + m[2]));
 }
 
 /* Les paramètres qui ne font que décrire — pour l'humain, pour l'IA de

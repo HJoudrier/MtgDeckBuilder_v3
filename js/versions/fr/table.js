@@ -229,6 +229,8 @@ Object.assign(VERSION_FR, {
   'loupe.retirerChoix': "Retirer du choix",
   'loupe.bloquer': "Bloquer {nom}",
   'loupe.couv': "Le moteur la joue en partie : {etat}",
+  'loupe.src.oracle': "Lue d'après son texte Oracle : aucun script Forge pour elle sur cet appareil.",
+  'loupe.src.manuel': "Jouée d'après le comportement écrit à la main pour cette carte.",
   'pile.rang': p => (p.n === 1 ? '1er' : p.n + 'e') + ' à se résoudre',
   'pile.aVous': "à vous",
   'pile.maintenant': "Se résout maintenant",

@@ -172,7 +172,8 @@ function openImport(cible) {
         fresh.push(c.name);
       } else known++;
       if (e.set) {
-        noterImpression(c, e.set, e.num, e.qty);
+        /* Une liste de deck dit quelle édition on joue, non combien on en possède : seule la collection compte des exemplaires. */
+        noterImpression(c, e.set, e.num, versDeck ? 0 : e.qty);
         avecEdition++;
       }
       if (!versDeck) {

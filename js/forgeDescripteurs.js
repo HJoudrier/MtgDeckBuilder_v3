@@ -69,8 +69,8 @@ function emplacementForge(t, face) {
   if (/singleTarget|numTargets EQ1/.test(t.TargetType || '')) desc.uneCible = true;
   const restrB = {...(t.TargetsWithDefinedController ? {ctrlDefini: t.TargetsWithDefinedController} : {}),
     ...(/^\d+$/.test(t.MaxTotalTargetCMC || '') ? {cmcMax: +t.MaxTotalTargetCMC} : {}), ...(t.TargetValidTargeting ? {visant: t.TargetValidTargeting} : {})};
-  /* Un autre joueur choisit la cible (js/forgeChoisisseur.js). */
-  const choisisseur = t.TargetingPlayer === 'Player.Opponent' ? {choisisseur: 'adversaire', controle: t.TargetingPlayerControls === 'True'} : {};
+  /* Un autre joueur choisit la cible (js/forgeChoisisseur.js) : un adversaire au choix de qui active, ou le joueur que le déclencheur désigne (js/forgeParamsS.js). */
+  const choisisseur = t.TargetingPlayer ? {choisisseur: /^(Player\.)?Opponent$/.test(t.TargetingPlayer) ? 'adversaire' : t.TargetingPlayer, controle: t.TargetingPlayerControls === 'True'} : {};
   return {desc, min, max, ...choisisseur, ...(maxExpr && !/xPaid|^X$/.test(maxExpr) ? {maxExpr, maxFace: face} : {}), ...restrB,
     /* Les restrictions entre cibles, jugées après le choix (js/jeuLancer.js). */
     ...(t.TargetsWithSameController === 'True' || t.DifferentNames === 'True' || t.TargetsForEachPlayer === 'True' || t.TargetsWithDifferentControllers === 'True' || t.TargetsWithSameCreatureType === 'True' || t.TargetsWithSameCardType === 'True'

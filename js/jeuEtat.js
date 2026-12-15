@@ -112,6 +112,8 @@ function deplace(P, id, vers, opts = {}) {
   const depuis = o.zone;
   /* Exhumée, elle part en exil où qu'elle aille (règle 702.84a). */
   if (o.exhume && depuis === 'champ' && vers !== 'exil') vers = 'exil';
+  /* Un marqueur de finalité fait de même (Hundred-Battle Veteran, js/forgeFinalite.js). */
+  if (o.marq && o.marq.finality > 0 && depuis === 'champ' && vers === 'cimetiere') vers = 'exil';
   /* Les remplacements (« exile it instead », js/forgeRemplacements.js). */
   if (vers === 'cimetiere' && typeof destinationRemplacee === 'function') vers = destinationRemplacee(P, o, depuis, vers);
   const lki = depuis === 'champ' ? instantane(P, o) : null;
@@ -228,7 +230,7 @@ function piocheN(P, j, n) {
     /* Le rang de la carte dans l'étape en cours : « except the first one they draw in each of their draw steps ». */
     const pe = J.piocheEtape && J.piocheEtape.tour === P.tour && J.piocheEtape.etape === P.etape ? J.piocheEtape : (J.piocheEtape = {tour: P.tour, etape: P.etape, n: 0});
     pe.n++;
-    emet(P, {t: 'pioche', joueur: j, n: J.piochesTour, etape: P.etape, rangEtape: pe.n});
+    emet(P, {t: 'pioche', joueur: j, id, n: J.piochesTour, etape: P.etape, rangEtape: pe.n});
   }
 }
 

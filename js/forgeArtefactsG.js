@@ -58,7 +58,7 @@ noteHistorique = (g => function (P, e) {
 })(noteHistorique);
 forgeMode('Unattached', ['ValidAttachment', 'ValidObject'], (P, t, e, s, env) => e.t === 'detache' && (t.ValidAttachment !== 'Card.Self' || e.id === s.id || e.id === s.ancien));
 definisEtendus = (g => function (P, v, env) {
-  if (v === 'TriggeredObjectLKICopy') { const e = env.ctx && env.ctx.evt, h = e && e.hote != null ? obj(P, e.hote) : null; return h && h.zone === 'champ' ? [h] : []; }
+  if (v === 'TriggeredObjectLKICopy') { const e = env.ctx && env.ctx.evt, h = e && e.hote != null ? obj(P, e.hote) : e && e.t === 'marqueur' ? obj(P, e.id) : null; return h && h.zone === 'champ' ? [h] : []; }
   return g(P, v, env);
 })(definisEtendus);
 forgeSait('defini', 'TriggeredObjectLKICopy');

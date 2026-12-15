@@ -44,7 +44,7 @@ function formeRemplacement(face, r) {
 }
 
 forgeSait('repl', 'Untap', 'Counter', 'DamageDone', 'AddCounter', 'CreateToken', 'GainLife');
-forgeSait('param', 'AddCounter.ReplaceWith', 'CreateToken.ReplaceWith', 'GainLife.ReplaceWith', 'AddCounter.ValidCard', 'AddCounter.ValidCounterType', 'AddCounter.ValidSource', 'AddCounter.ValidObject', 'AddCounter.EffectOnly',
+forgeSait('param', 'AddCounter.ReplaceWith', 'CreateToken.ReplaceWith', 'GainLife.ReplaceWith', 'AddCounter.ValidCard', 'AddCounter.ValidCounterType', 'AddCounter.ValidSource', 'AddCounter.ValidObject', 'AddCounter.ValidPlayer', 'AddCounter.EffectOnly',
   'AddCounter.ActiveZones', 'CreateToken.ValidToken', 'CreateToken.EffectOnly', 'CreateToken.ActiveZones', 'GainLife.ValidPlayer', 'GainLife.ActiveZones',
   'DamageDone.ReplaceWith', 'ReplaceCounter.Amount', 'ReplaceCounter.ValidCounterType', 'ReplaceCounter.ChooseCounter', 'ReplaceToken.Type',
   'ReplaceToken.Amount', 'ReplaceEffect.VarName', 'ReplaceEffect.VarValue');
@@ -86,7 +86,8 @@ function destinationRemplacee(P, o, depuis, vers) {
 /* Les remplacements « au lieu du cimetière » qui valent pour cet objet, d'où il part. Un
    `Fizzle$ False` ne vaut qu'à la résolution (`o.resolu`), non quand le sort est contrecarré. */
 function exilsApplicables(P, o, depuis) {
-  const tous = [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P).filter(x => x.src.id !== o.id)];
+  /* Ceux de la définition se comptent à part ; ceux qu'une statique accorde à l'objet (js/forgeUniquesN.js) restent dans la liste. */
+  const tous = [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P).filter(x => x.src.id !== o.id || !(o.def.remplacements || []).includes(x.r))];
   const res = [];
   for (const {src, r} of tous) {
     if (r.forme !== 'exil') continue;
@@ -110,7 +111,7 @@ function entreeEngageeParAutre(P, d, ctrl, o) {
 
 /* « ~ doesn't untap during your untap step ». */
 function degagementEmpeche(P, o) {
-  return [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P).filter(x => x.src.id !== o.id)]
+  return [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P).filter(x => x.src.id !== o.id || !(o.def.remplacements || []).includes(x.r))]
     .some(({src, r}) => r.forme === 'untap' && forgeValideObjet(P, o, r.t.ValidCard, src, src.ctrl, envRemplacement(src, r), true));
 }
 
@@ -158,7 +159,9 @@ function quantiteRemplacee(P, evenement, n, quoi) {
     const objet = (v, o) => !v || (!!o && (o.j != null ? forgeValideJoueur(P, o.j, v, src.ctrl, env) : forgeValideObjet(P, o, v, src, src.ctrl, env, true)));
     if (evenement === 'AddCounter') {
       const type = t.ValidCounterType || w.ValidCounterType;
-      if ((type && genreMarqueur(type) !== quoi.genre) || !objet(t.ValidCard || t.ValidObject, quoi.o) || !sourceDeMarqueurs(P, t.ValidSource, quoi.src, src, env)) continue;
+      /* Des marqueurs sur un joueur (poison, énergie) : seule une clause `ValidPlayer$` les vise, et elle ne vise qu'eux (Winding Constrictor). */
+      if (quoi.j != null ? !t.ValidPlayer || !forgeValideJoueur(P, quoi.j, t.ValidPlayer, src.ctrl, env) : !!t.ValidPlayer) continue;
+      if ((type && genreMarqueur(type) !== quoi.genre) || (quoi.j == null && !objet(t.ValidCard || t.ValidObject, quoi.o)) || !sourceDeMarqueurs(P, t.ValidSource, quoi.src, src, env)) continue;
     }
     if (evenement === 'CreateToken' && t.ValidToken && !forgeValideDef(quoi.def, t.ValidToken, src.ctrl, quoi.j)) continue;
     if (evenement === 'GainLife' && t.ValidPlayer && !forgeValideJoueur(P, quoi.j, t.ValidPlayer, src.ctrl, env)) continue;

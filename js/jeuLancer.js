@@ -109,7 +109,7 @@ function actionsLegales(P, j) {
     variantesSort(P, j, o, depuis).forEach(v => {
       if (seulement && v.variante !== seulement) return;
       const d = v.def || o.def;
-      if (d.types.includes('land') || (!rituel && !estEphemere(d) && v.variante !== 'sneak' && !flashAccorde(P, j, o, d))) return;
+      if (d.types.includes('land') || (!rituel && !estEphemere(d) && !/^(sneak|offrande)/.test(v.variante || '') && !flashAccorde(P, j, o, d))) return;
       if (sortInterdit(P, j, o, depuis, d)) return;
       if (d.sort && !effetCiblable(P, j, o, d.sort, d.couleurs)) return;
       if (d.aura && !ciblesLegales(P, {desc: d.aura, min: 1, max: 1}, o, j, d.couleurs).length) return;
@@ -142,8 +142,11 @@ function actionsLegales(P, j) {
   }));
   for (const id of P.champ) {
     const o = obj(P, id);
-    if (o.ctrl !== j) continue;
+    /* « Any player may activate » : la capacité d'un permanent qu'on ne contrôle pas (js/forgeActiveurs.js). */
+    const autrui = o.ctrl !== j;
+    if (autrui && !capacitesDe(P, o).some(k => activeParAutrui(k, j, o))) continue;
     capacitesDe(P, o).forEach((k, i) => {
+      if (autrui && !activeParAutrui(k, j, o)) return;
       if (k.zone || ((k.genre === 'activee' || k.genre === 'loyaute') && activationInterdite(P, j, o, k))) return;
       if (k.phases && !dansPhases(P, k.phases)) return;
       if (k.genre === 'activee') {
@@ -159,7 +162,7 @@ function actionsLegales(P, j) {
         r.push({k: 'activer', id, i});
       }
     });
-    if (o.def.equipe && (rituel || equipEclair(P, j, o)) && planPaiement(P, j, coutEquipement(P, j, o), 0, {capacite: o}) && (!o.def.equipeAutre || coutAutrePossible(P, j, o, o.def.equipeAutre)) &&
+    if (!autrui && o.def.equipe && (rituel || equipEclair(P, j, o)) && planPaiement(P, j, coutEquipement(P, j, o), 0, {capacite: o}) && (!o.def.equipeAutre || coutAutrePossible(P, j, o, o.def.equipeAutre)) &&
         champDe(P, j).some(c => estCreature(c) && c.id !== o.att)) r.push({k: 'equiper', id});
   }
   r.push(...actionsManuelles(P, j), ...actionsManaFiltre(P, j), ...actionsManaAutre(P, j), PASSE);
@@ -178,9 +181,9 @@ function actionsPossibles(P, j) {
     J.commandement.some(id => estEphemere(obj(P, id).def)) || horsChamp(J.main, 'main') || horsChamp(J.cimetiere, 'cimetiere') || horsChamp(J.commandement, 'commandement') ||
     J.cimetiere.some(id => { const d = obj(P, id).def; return lancableDuCimetiere(d, obj(P, id), P) && estEphemere(d); }) ||
     J.exil.some(id => { const o = obj(P, id); return ((o.presageTour != null && o.presageTour < P.tour) || o.aventure || exilLancable(P, o, false)) && estEphemere(o.def); }) ||
-    cartesPermises(P, j).some(x => estEphemere(x.o.def)) || flashPossible(P, j) || actionsPrepare(P, j, false).length || sneakPossible(P, j) ||
+    cartesPermises(P, j).some(x => estEphemere(x.o.def)) || flashPossible(P, j) || actionsPrepare(P, j, false).length || sneakPossible(P, j) || J.main.some(id => obj(P, id).def.offrande) ||
     champDe(P, j).some(o => retournable(P, j, o)) ||
-    P.champ.some(id => { const o = obj(P, id); return o.ctrl === j && capacitesDe(P, o).some(k => k.genre === 'activee' && !k.zone && k.vitesse !== 'rituel'); });
+    P.champ.some(id => { const o = obj(P, id); return capacitesDe(P, o).some(k => k.genre === 'activee' && !k.zone && k.vitesse !== 'rituel' && (o.ctrl === j || activeParAutrui(k, j, o))); });
   return peut ? actionsLegales(P, j) : [PASSE];
 }
 
@@ -192,7 +195,7 @@ function* choisitCibles(P, j, src, slots, couleurs, extra) {
     const sl = slots[si];
     /* Un contrôleur imposé par le déclencheur (js/forgeEntrees.js). */
     /* Les cibles qu'un adversaire choisit (« target creature of an opponent's choice they control », Arena) : js/forgeChoisisseur.js. */
-    const qui = sl.choisisseur ? yield* adversaireChoisisseur(P, j, src) : j;
+    const qui = sl.choisisseur ? yield* adversaireChoisisseur(P, j, src, sl, extra) : j;
     const cands = enTournante(P, sl, candidatsDuControleur(P, sl, ciblesLegales(P, sl, src, j, couleurs), src, j, extra, choix))
       .filter(c => !sl.choisisseur || !sl.controle || (typeof c === 'number' ? (obj(P, c) || {}).ctrl : c.j) === qui);
     if (cands.length < sl.min) return null;
@@ -201,6 +204,8 @@ function* choisitCibles(P, j, src, slots, couleurs, extra) {
     const max = Math.min(plafond, cands.length);
     /* « Exactly X targets » : X est annoncé avant les cibles (js/forgeInstantsG.js). */
     if (sl.minX && cands.length < plafond) return null;
+    /* « Chosen at random » : le hasard choisit, pas le joueur (js/forgeUniquesC.js). */
+    if (sl.auHasard) { choix.push(restreintCibles(P, sl, melangeHasard(P.rng, cands.slice()).slice(0, max))); continue; }
     const r = yield question(P, qui, 'cibles', cands, {min: sl.minX ? plafond : sl.min, max, multi: true, source: src && src.id, extra: {slot: sl, indice: si, ...extra}});
     const pris = restreintCibles(P, sl, (Array.isArray(r) ? r : [r]).map(i => cands[i]).filter(x => x != null));
     /* Un choix que la restriction a réduit sous le minimum n'est pas un choix. */
@@ -224,7 +229,9 @@ function* prepareEffets(P, j, src, effet, couleurs, extra) {
     const plancher = m.minForge ? Math.max(0, forgeNombre(P, m.minForge.v, envM(m.minForge))) : m.min;
     if (ok.length < plancher) return null;
     const plafond = m.maxForge ? Math.max(plancher, forgeNombre(P, m.maxForge.v, envM(m.maxForge))) : m.max;
-    const r = yield question(P, j, 'modes', ok.map(o => o.texte), {min: plancher, max: Math.min(plafond, ok.length), multi: true, source: src && src.id, extra: {options: ok}});
+    const exige = m.exact ? Math.min(plafond, ok.length) : plancher;
+    /* Summon: Magus Sisters : le mode se tire au hasard, personne ne le choisit. */
+    const r = m.hasard && ok.length ? [entierHasard(P.rng, ok.length)] : yield question(P, j, 'modes', ok.map(o => o.texte), {min: exige, max: Math.min(plafond, ok.length), multi: true, source: src && src.id, extra: {options: ok}});
     options = (Array.isArray(r) ? r : [r]).map(i => ok[i]).filter(Boolean);
     if (m.restr && src && P.cartes[src.cid]) { const k2 = P.cartes[src.cid]; k2.modesPris = k2.modesPris || {}; options.forEach(o => { k2.modesPris[o.texte] = P.tour; }); }
   }

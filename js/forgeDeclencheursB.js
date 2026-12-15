@@ -37,7 +37,7 @@ forgeMode('Taps', ['ValidCard', 'Attacker'], (P, t, e, s, env) => e.t === 'engag
   (t.Attacker !== 'True' || e.attaque));
 forgeMode('TapsForMana', ['ValidCard', 'Activator'], (P, t, e, s, env) => e.t === 'engage' && e.mana &&
   valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) && joueurOuRien(P, e.ctrl, t.Activator, s, env));
-forgeMode('Untaps', ['ValidCard'], (P, t, e, s, env) => e.t === 'degage' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env));
+forgeMode('Untaps', ['ValidCard', 'Phase'], (P, t, e, s, env) => e.t === 'degage' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) && (!t.Phase || dansPhases(P, t.Phase)));
 
 forgeMode('ChangesZoneAll', ['ValidCards', 'Origin', 'Destination'], (P, t, e, s, env) =>
   FORGE_MODES.ChangesZone(P, {Origin: t.Origin, Destination: t.Destination, ValidCard: t.ValidCards}, e, s, env));
@@ -96,7 +96,9 @@ forgeMode('CounterAddedOnce', ['CounterType', 'ValidCard', 'ValidSource'], marqu
 
 forgeMode('AttackerBlockedByCreature', ['ValidCard', 'ValidBlocker'], (P, t, e, s, env) => e.t === 'bloquePar' &&
   valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) && valideOuRien(P, obj(P, e.bloqueur), t.ValidBlocker, s, env));
-forgeMode('AttackerUnblocked', ['ValidCard'], (P, t, e, s, env) => e.t === 'nonBloque' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env));
+/* Master of Cruelties : `ValidDefender$ Player`, le joueur que l'attaquant visait. */
+forgeMode('AttackerUnblocked', ['ValidCard', 'ValidDefender'], (P, t, e, s, env) => e.t === 'nonBloque' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) &&
+  (!t.ValidDefender || (!!e.defenseur && e.defenseur.j != null && forgeValideJoueur(P, e.defenseur.j, t.ValidDefender, s.ctrl, env))));
 forgeSait('param', 'AttackerBlocked.ValidBlocker');
 
 forgeMode('LandPlayed', ['ValidCard', 'Origin'], (P, t, e, s, env) => e.t === 'terrainJoue' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) &&

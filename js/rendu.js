@@ -29,6 +29,7 @@ function renderAll() {
   renderL();
   renderB();
   renderC();
+  renderA();
   renderD();
   renderE();
   renderN();

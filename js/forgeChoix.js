@@ -111,6 +111,14 @@ forgeEffet('ChooseNumber', ['Max', 'Min'], function* (P, t, env) {
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 forgeEffet('ChooseCard', ['Choices', 'ChoiceZone', 'Amount', 'Mandatory', 'RememberChosen', 'MinAmount'], function* (P, t, env) {
+  /* « Choose target creature card in a graveyard » (Command the Dreadhorde) : la cible est le choix. Sans `Choices$`, rien d'autre
+     n'est à prendre ; redemander parmi le champ de bataille offrirait des permanents que la carte ne vise pas. */
+  if (t.ValidTgts && !t.Choices) {
+    const pris = ciblesForge(P, env, false).filter(x => x && x.j == null && x.id != null).map(x => x.id);
+    choixDe(P, env.src).cartes = pris;
+    if (t.RememberChosen === 'True') pris.forEach(id => retiensForge(env.ctx, id));
+    return;
+  }
   const j = joueursForge(P, t, env)[0];
   if (j == null) return;
   const zone = ZONES_FORGE[t.ChoiceZone] || 'champ';

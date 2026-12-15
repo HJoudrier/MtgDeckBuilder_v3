@@ -229,6 +229,8 @@ Object.assign(VERSION_EN, {
   'loupe.retirerChoix': "Remove from the choice",
   'loupe.bloquer': "Block {nom}",
   'loupe.couv': "The engine plays it in part: {etat}",
+  'loupe.src.oracle': "Read from its Oracle text: no Forge script for it on this device.",
+  'loupe.src.manuel': "Played from the behaviour written by hand for this card.",
   'pile.rang': p => p.n + ({1: 'st', 2: 'nd', 3: 'rd'}[p.n] || 'th') + ' to resolve',
   'pile.aVous': "yours",
   'pile.maintenant': "Resolving now",

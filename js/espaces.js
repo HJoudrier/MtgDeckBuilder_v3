@@ -24,7 +24,7 @@
    ===================================================================== */
 
 const ESPACES = {
-  collection:  {icone:'library',   vues:['collection', 'wishlist']},
+  collection:  {icone:'library',   vues:['collection', 'statistiques', 'wishlist']},
   decks:       {icone:'layers',    vues:['decks', 'externes']},
   construire:  {icone:'hammer',    vues:['deck', 'analyse', 'simulation']},
   suggestions: {icone:'lightbulb', vues:['graphe', 'edhrec', 'catalogue']},

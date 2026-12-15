@@ -10,13 +10,13 @@
    répartit sa force : le létal à chacun dans l'ordre, le reste au dernier.
    ===================================================================== */
 
-forgeSait('param', 'Continuous.CanBlockAmount');
+forgeSait('param', 'Continuous.CanBlockAmount', 'Continuous.CanBlockAny');
 
 /* Combien d'attaquants de plus ce bloqueur peut arrêter. */
 function blocsSupDe(P, b) {
   let n = 0;
   for (const {src, s} of statiquesEnJeu(P))
-    if (s.s === 'forge' && /Continuous/.test(s.t.Mode) && s.t.CanBlockAmount && viseForge(P, src, s, b)) n += +s.t.CanBlockAmount || 0;
+    if (s.s === 'forge' && /Continuous/.test(s.t.Mode) && (s.t.CanBlockAmount || s.t.CanBlockAny) && viseForge(P, src, s, b)) n += s.t.CanBlockAny === 'True' ? 99 : +s.t.CanBlockAmount || 0;
   return n;
 }
 

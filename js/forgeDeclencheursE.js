@@ -89,7 +89,8 @@ FORGE_MODES.ChangesZone = (juge => function (P, t, e, s, env) {
     const de = e.t === 'zone' ? e.de : null;
     if (t.ExcludedOrigins.split(',').some(z => ZONES_FORGE[z.trim()] === de)) return false;
   }
-  if (t.Phase && !(t.Phase === 'BeginCombat->EndCombat' && ETAPES_COMBAT.includes(P.etape))) return false;
+  /* Une liste de phases (Moraug : « Phase$ Main1,Main2 ») se lit comme celle d'un déclencheur de phase. */
+  if (t.Phase && !(t.Phase === 'BeginCombat->EndCombat' ? ETAPES_COMBAT.includes(P.etape) : phasesForge(t).includes(P.etape))) return false;
   return true;
 })(FORGE_MODES.ChangesZone);
 forgeSait('param', 'ChangesZone.ExcludedOrigins', 'ChangesZone.Phase', 'AttackersDeclared.CheckDefinedPlayer');

@@ -13,7 +13,7 @@ document.addEventListener('click', ev => {
   if (!b) return;
 
   const act = b.dataset.act;
-  [gestesDeckConfig, gestesDecks, gestesAcquisition, gestesVue, gestesReglages, gestesDeck, gestesDonnees, gestesNuage,
+  [gestesDeckConfig, gestesDecks, gestesStats, gestesAcquisition, gestesVue, gestesReglages, gestesDeck, gestesDonnees, gestesNuage,
     gestesSimulation, gestesAnalyse, gestesTable, gestesForge, gestesGraphe].some(g => g(act, b));
 });
 
@@ -153,6 +153,8 @@ document.addEventListener('change', ev => {
   if (el.dataset.sim && el.type === 'number') { renderK(); return; }
   /* La section « Synchronisation » : ses champs agissent sur place. */
   if (gestesNuageChange(el)) return;
+  /* Les sélecteurs de la fenêtre du générateur de deck. */
+  if (gestesStatsChange(el)) return;
   /* Les sélecteurs et les cases de la fenêtre d'un deck : ils ne lèvent pas
      d'évènement `input` sur tous les navigateurs. */
   if (saisieDeck(el)) return;

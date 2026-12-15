@@ -49,9 +49,11 @@ function effetForge(face, t0, jetons, racine) {
     const max = maxV ? (/xPaid/.test(maxV) || t0.MinCharmNum == null ? null : opts.length) : +(t0.CharmNum || 1);
     /* Un minimum qui se calcule aussi (« choose any number if kicked » : X vaut 0 ou 3). */
     const minV = t0.MinCharmNum != null && !/^\d+$/.test(t0.MinCharmNum) ? String(face.svars[t0.MinCharmNum] || t0.MinCharmNum) : null;
-    const min = t0.MinCharmNum != null ? (minV ? 0 : +t0.MinCharmNum) : max;
-    if (max == null || min == null) return null;
-    return {ops: [], cibles: [], modes: {min, max, options: opts, restr: t0.ChoiceRestriction || null, ...(maxV ? {maxForge: {v: maxV, face}} : {}), ...(minV ? {minForge: {v: minV, face}} : {})}};
+    /* « Choose one. If kicked, choose both » sans minimum écrit : autant que le plafond calculé (`exact`). */
+    const exact = !!maxV && t0.MinCharmNum == null && !/xPaid/.test(maxV);
+    const min = exact ? 1 : t0.MinCharmNum != null ? (minV ? 0 : +t0.MinCharmNum) : max;
+    if ((max == null && !exact) || min == null) return null;
+    return {ops: [], cibles: [], modes: {min, max: exact ? opts.length : max, options: opts, restr: t0.ChoiceRestriction || null, ...(exact ? {exact} : {}), ...(t0.Random === 'True' ? {hasard: true} : {}), ...(maxV ? {maxForge: {v: maxV, face}} : {}), ...(minV ? {minForge: {v: minV, face}} : {})}};
   }
   const ops = [], cibles = [], chaine = ++CHAINES_FORGE;
   let t = t0, parent = null, garde = 0;
@@ -127,9 +129,11 @@ function capaciteForge(def, face, t, jetons) {
   /* Le planificateur de paiement ne sait ni choisir X ni payer ces morceaux. */
   /* Un coût que le solveur ne sait pas payer ne sert pas au paiement automatique : la capacité se joue à la main
      (js/jeuManaAutre.js) — sauf si son mana est restreint : la réserve ne porte pas de restriction, la capacité vaudrait plus. */
-  if (api === 'Mana' && t.RestrictValid && typeof manaSansSolveur === 'function' && manaSansSolveur(c.cout)) return false;
+  /* Passer par la pile le garde pourtant : le mana restreint de l'effet va à la réserve restreinte (Slobad, Iron Goblin), non au solveur. */
+  const parLaPile = api === 'Mana' && t.RestrictValid && typeof manaSansSolveur === 'function' && manaSansSolveur(c.cout);
+  if (parLaPile && !FORGE_API.Mana) return false;
   /* Une capacité de loyauté qui ajoute du mana n'est pas une capacité de mana : elle utilise la pile, et la loyauté se paie (Chandra, Jaya Ballard). */
-  if (api === 'Mana' && t.Planeswalker !== 'True' && (!t.SubAbility || resteEngage)) {
+  if (api === 'Mana' && !parLaPile && t.Planeswalker !== 'True' && (!t.SubAbility || resteEngage)) {
     /* Le mana de l'identité du commandant : calculé par le moteur, qui
        sait qui commande (js/jeuMana.js). */
     if (/^Combo ColorIdentity$/.test(t.Produced || '') && (t.Amount || '1') === '1' && tableJouable(t)) {

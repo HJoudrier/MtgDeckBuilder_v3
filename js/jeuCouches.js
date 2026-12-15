@@ -65,11 +65,13 @@ function couchesStatiques(P) {
       if (!voulu.has(id)) voulu.set(id, {anime: [], ctrl: null});
       const v = voulu.get(id);
       if (t.GainControl === 'You') v.ctrl = x.src.ctrl;
+      /* Fealty to the Realm : le monarque, quel qu'il soit, et personne tant qu'il n'y en a pas. */
+      if (t.GainControl === 'Player.isMonarch' && P.monarque != null) v.ctrl = P.monarque;
       const ty = t.AddType ? typesCouche(P, x.src, t.AddType) : null;
       if (ty || t.RemoveCardTypes || t.RemoveCreatureTypes || t.RemoveAllAbilities || t.RemoveLandTypes || t.AddAllCreatureTypes || t.RemoveType || t.RemoveArtifactTypes) {
         v.anime.push({stat: true, types: ty ? ty.types : [], sousTypes: ty ? ty.sousTypes : [], changelin: !!(ty && ty.changelin) || t.AddAllCreatureTypes === 'True',
           retireTypes: t.RemoveCardTypes === 'True', retireSousTypes: t.RemoveCreatureTypes === 'True', perdTout: t.RemoveAllAbilities === 'True',
-          retireTerrains: t.RemoveLandTypes === 'True', retireArtefacts: t.RemoveArtifactTypes === 'True', ...(t.RemoveType ? {retireType: typesForge(t.RemoveType).types} : {})});
+          retireTerrains: t.RemoveLandTypes === 'True', retireArtefacts: t.RemoveArtifactTypes === 'True', ...(t.RemoveType ? {retireType: typesForge(t.RemoveType).types, retireSuper: supersForge(t.RemoveType)} : {})});
       }
     }
   }

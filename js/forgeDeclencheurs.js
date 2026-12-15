@@ -72,7 +72,7 @@ forgeMode('ChangesZone', ['Origin', 'Destination', 'ValidCard'], (P, t, e, s, en
 forgeSait('param', 'Attacks.NoResolvingCheck', 'ChangesZone.NoResolvingCheck', 'Phase.NoResolvingCheck');
 /* Les paramètres que `forgeDeclenche()` juge pour tous les modes. */
 const FORGE_PARAMS_DECL = ['PlayerTurn', 'ActivationLimit', 'FirstTime'];
-forgeMode('Attacks', ['ValidCard', 'Attacked', 'Alone'], (P, t, e, s, env) => e.t === 'attaque' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) &&
+forgeMode('Attacks', ['ValidCard', 'Attacked', 'Alone', 'ValidSource'], (P, t, e, s, env) => e.t === 'attaque' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) &&
   (t.Alone !== 'True' || (!!P.combat && P.combat.attaquants.size === 1)) &&
   (!t.Attacked || (t.Attacked === 'Player' ? e.defenseur != null : false)));
 forgeMode('Blocks', ['ValidCard'], (P, t, e, s, env) => e.t === 'bloque' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env));
@@ -80,7 +80,7 @@ forgeMode('AttackerBlocked', ['ValidCard'], (P, t, e, s, env) => e.t === 'estBlo
   (!t.ValidBlocker || (!!P.combat && (P.combat.bloquesPar.get(e.id) || []).some(b => valideOuRien(P, obj(P, b), t.ValidBlocker, s, env)))));
 forgeMode('Phase', ['Phase', 'ValidPlayer'], (P, t, e, s, env) => e.t === 'etape' && phasesForge(t).includes(e.etape) &&
   joueurOuRien(P, e.actif, t.ValidPlayer, s, env));
-forgeMode('SpellCast', ['ValidCard', 'ValidActivatingPlayer', 'ActivatorThisTurnCast', 'TargetsValid'], (P, t, e, s, env) => e.t === 'lance' &&
+forgeMode('SpellCast', ['ValidCard', 'ValidActivatingPlayer', 'ActivatorThisTurnCast', 'TargetsValid', 'Phase'], (P, t, e, s, env) => e.t === 'lance' && (!t.Phase || dansPhases(P, t.Phase)) &&
   (t.OpponentTurn !== 'True' || P.actif !== s.ctrl) &&
   (!t.ValidCard || forgeValideDef(e.def, t.ValidCard, s.ctrl, e.joueur, e.id, P, s, e.depuis)) && joueurOuRien(P, e.joueur, t.ValidActivatingPlayer, s, env) &&
   (!t.ActivatorThisTurnCast || seuilForge(P, P.joueurs[e.joueur].sortsTour.length, t.ActivatorThisTurnCast, env)) &&
@@ -104,7 +104,7 @@ forgeMode('DamageDone', ['ValidSource', 'ValidTarget', 'CombatDamage'], (P, t, e
 FORGE_MODES.DamageDoneOnce = FORGE_MODES.DamageDone;
 forgeSait('trig', 'DamageDoneOnce');
 forgeSait('param', 'DamageDoneOnce.ValidSource', 'DamageDoneOnce.ValidTarget', 'DamageDoneOnce.CombatDamage');
-forgeMode('Drawn', ['ValidCard', 'Number'], (P, t, e, s) => e.t === 'pioche' && joueurDeCarte(e.joueur, t.ValidCard, s.ctrl) &&
+forgeMode('Drawn', ['ValidCard', 'Number', 'ForReveal'], (P, t, e, s) => e.t === 'pioche' && joueurDeCarte(e.joueur, t.ValidCard, s.ctrl) &&
   (!t.Number || (/^\d+$/.test(t.Number) && +t.Number === e.n)));
 forgeMode('Discarded', ['ValidCard'], (P, t, e, s) => e.t === 'defausse' && joueurDeCarte(e.joueur, t.ValidCard, s.ctrl));
 forgeMode('LifeGained', ['ValidPlayer'], (P, t, e, s, env) => e.t === 'vie' && joueurOuRien(P, e.joueur, t.ValidPlayer, s, env));
@@ -136,10 +136,12 @@ function forgeDeclenche(P, ec, e, s) {
   if (ec.viaMana && e.t === 'active' && !(([...P.pile].reverse().find(x => x.capacite && x.source === e.id) || {}).manaDeSources || []).includes(s.id)) return false;
   const cle = s.id + '|' + (ec.uid || t.Mode);
   if (MODES_PAR_LOT.has(t.Mode) && P._lot && P._lot.has(cle)) return false;
-  const limite = t.ActivationLimit ? +t.ActivationLimit : t.FirstTime === 'True' || t.Valiant === 'True' ? 1 : 0;
+  const limite = t.ActivationLimit ? +t.ActivationLimit : (t.FirstTime === 'True' && t.Mode !== 'CounterTypeAddedAll') || t.Valiant === 'True' ? 1 : 0;
   if (!P.declTour || P.declTour.tour !== P.tour) P.declTour = {tour: P.tour, m: new Map()};
   if (limite && (P.declTour.m.get(cle) || 0) >= limite) return false;
-  const env = {face: ec.face, ctx: {evt: e, cibles: [], memo: [], memoJ: []}, src: s, ctrl: s.ctrl, op: {}};
+  /* Un effet juge ses déclencheurs avec ce qu'il a retenu (« attacks during its controller's next combat », Trench Behemoth). */
+  const env = {face: ec.face, ctx: {evt: e, cibles: [], memo: s.zone === 'effet' ? (s.memo || []).slice() : [], memoJ: s.zone === 'effet' ? (s.memoJ || []).slice() : []},
+    src: s, ctrl: s.ctrl, op: {}};
   if (!juge(P, t, e, s, env) || !conditionForge(P, t, env)) return false;
   if (limite) P.declTour.m.set(cle, (P.declTour.m.get(cle) || 0) + 1);
   if (MODES_PAR_LOT.has(t.Mode)) noteLotDeclencheur(P, t, e, s, env, juge);

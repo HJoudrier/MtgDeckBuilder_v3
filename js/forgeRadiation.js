@@ -30,8 +30,12 @@ paradigmesDebutPrincipale = (g => function* (P) {
       deplace(P, id, 'cimetiere', {meule: true});
     }
     if (non > 0) {
-      const k = vieReduite(P, j, non, false);
-      if (k > 0) { J.vie -= k; emet(P, {t: 'perteVie', joueur: j, n: k}); }
+      /* Strong, the Brutish Thespian : la radiation fait gagner de la vie au lieu d'en faire perdre. */
+      if (statiqueQui(P, 'GainLifeRadiation', (t, src, env) => joueurStatique(P, j, t.ValidPlayer, src, env))) gagneVie(P, j, non);
+      else {
+        const k = vieReduite(P, j, non, false);
+        if (k > 0) { J.vie -= k; emet(P, {t: 'perteVie', joueur: j, n: k}); }
+      }
       J.marqueurs.rad = Math.max(0, n - non);
     }
     jn(P, 'jn.radiation', {jo: J.nom, n: non});
@@ -41,3 +45,4 @@ paradigmesDebutPrincipale = (g => function* (P) {
 })(paradigmesDebutPrincipale);
 
 forgeSait('param', 'Radiation.Num');
+forgeStatique('GainLifeRadiation', ['ValidPlayer'], () => {});

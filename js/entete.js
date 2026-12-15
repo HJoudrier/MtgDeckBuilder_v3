@@ -229,6 +229,7 @@ function activerOnglet(cle, opts) {
      avant d'être montrée, pour que le défilement retrouvé tombe sur la page
      finale et non sur celle d'avant. */
   if (typeof rattraperAnalyse === 'function') rattraperAnalyse();
+  if (typeof rattraperStats === 'function') rattraperStats();
   renderOnglets();
   if (change) {
     if (!(opts && opts.sansDefiler) && typeof window !== 'undefined')

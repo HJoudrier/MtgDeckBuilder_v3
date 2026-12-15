@@ -9,6 +9,7 @@ Object.assign(VERSION_EN, {
   'q.choisirMarqueur': "Choose a counter",
   'q.pv.attaquer': "Pay {n} life to attack?",
   'q.attacherAdversaire': "Attach to which opponent?",
+  'q.attacherA': "Attach {carte} to which creature?",
   'q.combienMana': "How much mana to pay?",
   'qv.choisirSource': "Choose a source",
   'qv.marqueursARetirer': "Counters to remove",
@@ -102,5 +103,8 @@ Object.assign(VERSION_EN, {
   'qv.engagerConspire': "Tap (conspire)",
   'qv.exiler': "Exile",
   'q.greffe': "Graft",
+  'qv.pair': "Even",
+  'qv.impair': "Odd",
+  'q.pairOuImpair': "Choose odd or even",
   'qv.apparier': "Pair",
 });

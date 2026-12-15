@@ -147,6 +147,7 @@ function loupeHTML(v) {
         ${etat && !retournee ? `<div class="small tl-etat">${esc(etat)}</div>` : ''}
         <div class="small tl-oracle">${texteOracleHTML(texteAffiche(nomVu, f.texte || ''))}</div>
         ${f.couv && f.couv !== 'complete' ? `<div class="small muted">${esc(t('loupe.couv', {etat: t('couv.' + f.couv)}))}</div>` : ''}
+        ${f.src === 'oracle' || f.src === 'manuel' ? `<div class="small muted">${esc(t('loupe.src.' + f.src))}</div>` : ''}
         ${actions ? `<div class="tl-actions">${actions}</div>` : ''}
       </div>
       <button type="button" class="btn sm tl-ferme" data-act="tFermeLoupe" aria-label="${t('commun.fermer')}">✕</button>

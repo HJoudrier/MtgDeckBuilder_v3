@@ -104,18 +104,13 @@ function gestesVue(act, b) {
     return true;
   }
 
-  if (act === 'versionPrec' || act === 'versionSuiv') {
-    faireDefilerVersion(b.dataset.name, act === 'versionSuiv' ? 1 : -1);
-    return true;
-  }
-
-  if (act === 'versionsPossedees' || act === 'versionsToutes') {
-    basculerSourceVersions(b.dataset.name, act === 'versionsToutes' ? 'toutes' : 'possedees');
-    return true;
-  }
-
-  if (act === 'choisirVersion') {
-    choisirVersion(b.dataset.name, b.dataset.cle);
+  if (act === 'ouvrirEditions') { ouvrirEditions(b.dataset.name); return true; }
+  if (act === 'choisirVersion') { choisirVersion(b.dataset.name, b.dataset.cle, !!b.dataset.grille); return true; }
+  if (act === 'versionsGriser') { basculeGriser(); return true; }
+  if (act === 'ficheDepuisEditions') { openCardModal(b.dataset.name); return true; }
+  if (act === 'editionsRetente') {
+    const card = find(b.dataset.name);
+    if (card) { card.editionsEtat = ''; ouvrirEditions(card.name); }
     return true;
   }
   return false;

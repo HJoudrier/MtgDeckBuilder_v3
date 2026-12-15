@@ -78,7 +78,8 @@ FORGE_API.FlipCoin.prepare = (p => function (t, op) {
 FORGE_API.FlipCoin.gen = (g => function* (P, t, env) {
   if (t.FlipUntilYouLose !== 'True') return yield* g(P, t, env);
   let victoires = 0;
-  while (entierHasard(P.rng, 2) === 0 && victoires < 50) victoires++;
+  while (entierHasard(P.rng, 2) === 0 && victoires < 50) { victoires++; emet(P, {t: 'piece', joueur: env.ctrl, gagne: true}); }
+  emet(P, {t: 'piece', joueur: env.ctrl, gagne: false});
   jn(P, 'jn.jusquaPerdre', {n: victoires});
   varsDe(env.ctx).Wins = victoires;
   if (victoires > 0 && t.WinSubAbility) yield* joueSous(P, env, t.WinSubAbility);

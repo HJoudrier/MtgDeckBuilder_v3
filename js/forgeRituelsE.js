@@ -70,7 +70,7 @@ variantesEtendues = (g => function (P, j, o, depuis, essaie) {
 /* —— Forecast ———————————————————————————————————————————————————— */
 
 /* « Activate only during your upkeep and only once each turn », depuis la main. */
-forgeSait('param', 'Draw.Forecast');
+forgeSait('param', 'Draw.Forecast', 'Effect.Forecast');
 capaciteForge = (g => function (def, face, t, jetons) {
   if (t.Forecast !== 'True') return g(def, face, t, jetons);
   const {Forecast, ...reste} = t;

@@ -42,7 +42,8 @@ const ARCH_BASE = {
   liste:[],           // thèmes publiés par EDHREC : {slug, label, n}
   themes:{},          // thèmes dont la liste de cartes est chargée : slug -> {n}
   index:new Map(),    // nom normalisé -> Set(slug)
-  enCours:new Set()   // thèmes en cours de chargement
+  enCours:new Set(),  // thèmes en cours de chargement
+  lot:false           // un chargement de tous les thèmes est en cours (js/statsThemes.js) : ni sauvegarde ni repeint à chaque thème
 };
 
 /* ---------------------------------------------------------------------

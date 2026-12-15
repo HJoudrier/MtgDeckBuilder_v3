@@ -29,17 +29,26 @@ function dansZonesForge(o, zones) {
    `MayPlayText$` (Muldrotha : un terrain, et un permanent de chaque type), la sienne. */
 function clePermis(x) { return 'permis|' + x.src.id + (x.s.t.MayPlayText ? '|' + x.s.t.MayPlayText : ''); }
 
+/* Qui peut se servir d'une permission : son contrôleur, ou — `MayPlayPlayer$` — le propriétaire de la carte (Suspend // Aggression : « its owner may play it »), ou le joueur dont c'est le tour. */
+function joueurDuPermis(P, x, o, j) {
+  const q = x.s.t.MayPlayPlayer;
+  if (q === 'CardOwner') return o.prop === j;
+  if (q === 'ActivePlayer' || q === 'Player.Active') return P.actif === j;
+  return x.src.ctrl === j;
+}
+
 /* La permission qui laisse `j` jouer `o` depuis sa zone : `{src, s}`, ou
    `null`. La limite « une fois par tour » se tient dans `P.unefois`. */
 function permisDeJouer(P, j, o) {
   const libre = x => !(x.s.t.MayPlayLimit && P.unefois.has(clePermis(x)));
   for (const x of statiquesPermis(P)) {
-    if (x.src.ctrl !== j || !dansZonesForge(o, x.s.t.AffectedZone) || !libre(x)) continue;
+    if (!joueurDuPermis(P, x, o, j) || !dansZonesForge(o, x.s.t.AffectedZone) || !libre(x)) continue;
     if (viseForge(P, x.src, x.s, o)) return x;
   }
   /* La carte qui se permet elle-même, depuis là où elle est. */
   for (const s of o.def.statiques) {
-    if (s.s !== 'forge' || s.t.MayPlay !== 'True' || !s.t.EffectZone || !dansZonesForge(o, s.t.AffectedZone)) continue;
+    /* `ValidSA` : une permission réservée à une façon de lancer (le warp, js/forgeWarp.js). */
+    if (s.s !== 'forge' || s.t.MayPlay !== 'True' || s.t.ValidSA === 'Spell.Warp' || !s.t.EffectZone || !dansZonesForge(o, s.t.AffectedZone)) continue;
     if (o.prop === j && libre({src: o, s}) && viseForge(P, o, s, o)) return {src: o, s};
   }
   return null;

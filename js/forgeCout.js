@@ -35,7 +35,7 @@ function coutForge(txt) {
     if (m === 'Mandatory' || m === 'XMin1') continue;
     /* Fourrager : exiler trois cartes de son cimetière (ou sacrifier un
        Food — simplification : toujours le cimetière). */
-    if (m === 'Forage') { cout.exileCimetiere = {n: 3, desc: descForge('Card')}; continue; }
+    if (m === 'Forage') { cout.exileCimetiere = {n: 3, desc: descForge('Card'), forage: true}; continue; }
     const tout = /^(\w+)<([^>]*)>$/.exec(m), parts = tout ? tout[2].split('/') : [];
     /* Une quantité X (« remove X storage counters », « pay X life ») : X se
        choisit à l'activation, ou c'est celui du sort (js/jeuCoutsX.js). */
@@ -62,7 +62,7 @@ function coutForge(txt) {
         if (soi) { if (n !== 1) return null; cout.defausseSoi = true; break; }
         /* `Discard<0/Hand>` : toute la main (Lion's Eye Diamond). */
         if (n === 0 && type === 'Hand') { cout.defausseTout = true; break; }
-        cout.defausse = type === 'Card' || !type ? {n} : {n, desc: {...descForge(type), genre: 'carte', zone: 'main'}};
+        cout.defausse = type === 'Random' ? {n, aleatoire: true} : type === 'Card' || !type ? {n} : {n, desc: {...descForge(type), genre: 'carte', zone: 'main'}};
         break;
       /* Exiler une carte de sa main (Force of Will) : comme une défausse,
          vers l'exil. */
@@ -79,7 +79,7 @@ function coutForge(txt) {
       case 'Return':
         if (soi) { if (n !== 1) return null; cout.renvoieSoi = true; break; }
         if (typeof n !== 'number') return null; cout.renvoie = {n, desc: descForge(type || 'Permanent')}; break;
-      case 'Reveal': if (typeof n !== 'number') return null; if (!soi) cout.revele = {n, desc: descForge(type || 'Card')}; break;
+      case 'Reveal': if (typeof n !== 'number' && n !== 'X') return null; if (!soi) cout.revele = {n, desc: descForge(type || 'Card')}; break;
       case 'PayEnergy': if (!nx) return null; cout.energie = n; break;
       case 'Draw': if (!nx || (type && type !== 'You')) return null; cout.pioche = n; break;
       case 'SubCounter': case 'AddCounter': {

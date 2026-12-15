@@ -233,7 +233,7 @@ FORGE_API.Pump.gen = (g => function* (P, t, env) {
     const k = P.cartes[o.cid]; k.perpetuel = {f: ((k.perpetuel || {}).f || 0) + f, e: ((k.perpetuel || {}).e || 0) + e}; o.perpetuel = k.perpetuel; P.ver++;
   });
 })(FORGE_API.Pump.gen);
-FORGE_API.Pump.prepare = (p => (t, op) => t.Duration === 'Perpetual' && !t.KW && /^[+-]?\d+$/.test(t.NumAtt || '0') && /^[+-]?\d+$/.test(t.NumDef || '0') ? true : p(t, op))(FORGE_API.Pump.prepare);
+FORGE_API.Pump.prepare = (p => (t, op) => t.Duration === 'Perpetual' && !t.KW && /^[+-]?(\d+|[XY]|Count\$[^|]+)$/.test(t.NumAtt || '0') && /^[+-]?(\d+|[XY]|Count\$[^|]+)$/.test(t.NumDef || '0') ? true : p(t, op))(FORGE_API.Pump.prepare);
 forgeSait('param', 'Pump.PumpZone');
 
 /* L'objet naît avec ce que sa carte a gagné, et `animation()` le lit. */

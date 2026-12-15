@@ -30,7 +30,11 @@ function sousEffets(op, noms) {
   } finally { PROFONDEUR_SOUS--; }
 }
 
-function* joueSous(P, env, nom) { const ops = env.op.sous && env.op.sous[nom]; if (ops) yield* executeOps(P, ops, env.ctx); }
+/* Une sous-capacité qui n'a pas de cible à elle lit celle de son parent : « that player discards that card » (Nightsnare) vise le joueur que la capacité d'avant a visé. */
+function* joueSous(P, env, nom) {
+  const ops = env.op.sous && env.op.sous[nom], parent = env.op.slot != null ? env.op.slot : env.op.slotParent;
+  if (ops) yield* executeOps(P, parent == null ? ops : ops.map(o => o.slot == null && o.slotParent == null ? {...o, slotParent: parent} : o), env.ctx);
+}
 
 function varsDe(ctx) { return ctx.vars || (ctx.vars = {}); }
 
@@ -97,13 +101,13 @@ function tranchesDe(v) {
   return String(v || '').split(',').map(x => /^\s*(\d+)(?:-(\d+))?:(\w+)\s*$/.exec(x)).filter(Boolean).map(m => ({a: +m[1], b: +(m[2] || m[1]), nom: m[3]}));
 }
 forgeEffet('RollDice', ['Sides', 'Amount', 'Modifier', 'ResultSVar', 'ResultSubAbilities'], function* (P, t, env) {
-  const faces = forgeNombre(P, t.Sides || 20, env), n = forgeNombre(P, t.Amount || 1, env);
+  const faces = forgeNombre(P, t.Sides || 6, env), n = forgeNombre(P, t.Amount || 1, env);
   let total = forgeNombre(P, t.Modifier || 0, env);
   for (let k = 0; k < n; k++) total += 1 + entierHasard(P.rng, faces);
   if (n === 1) total = yield* modifieJet(P, env.ctrl, total, faces);
   jn(P, 'jn.lanceDe', {jo: P.joueurs[env.ctrl].nom, n: total});
   if (t.ResultSVar) varsDe(env.ctx)[t.ResultSVar] = total;
-  emet(P, {t: 'de', joueur: env.ctrl, n: total});
+  emet(P, {t: 'de', joueur: env.ctrl, n: total, faces, nb: n});
   const tr = tranchesDe(t.ResultSubAbilities).find(x => total >= x.a && total <= x.b);
   if (tr) yield* joueSous(P, env, tr.nom);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; }, {prepare: (t, op) => sousEffets(op, tranchesDe(t.ResultSubAbilities).map(x => x.nom))});
@@ -111,6 +115,8 @@ forgeEffet('RollDice', ['Sides', 'Amount', 'Modifier', 'ResultSVar', 'ResultSubA
 forgeEffet('FlipCoin', ['WinSubAbility', 'LoseSubAbility', 'HeadsSubAbility', 'TailsSubAbility', 'NoCall'], function* (P, t, env) {
   const gagne = entierHasard(P.rng, 2) === 0;
   jn(P, 'jn.pileOuFace', {res: msg(gagne ? 'jn.gagneRes' : 'jn.perdu')});
+  /* « Whenever you win a coin flip » (js/forgeDeclencheursI.js) : sans appel, ni gagnant ni perdant. */
+  emet(P, {t: 'piece', joueur: env.ctrl, gagne: t.NoCall === 'True' ? null : gagne});
   yield* joueSous(P, env, gagne ? t.WinSubAbility || t.HeadsSubAbility : t.LoseSubAbility || t.TailsSubAbility);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; },
 {prepare: (t, op) => !t.Amount && !t.FlipUntilYouLose && sousEffets(op, [t.WinSubAbility, t.LoseSubAbility, t.HeadsSubAbility, t.TailsSubAbility])});

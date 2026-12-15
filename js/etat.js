@@ -61,7 +61,8 @@ const ONGLETS = {
   decks: {get label() { return t('ongletsNom.decks'); }, sections:['secI'], liste:null},
   externes: {get label() { return t('ongletsNom.externes'); }, sections:['secM'], liste:null},
   wishlist: {get label() { return t('ongletsNom.wishlist'); }, sections:['secL','secJ'], liste:'achats'},
-  collection: {get label() { return t('ongletsNom.collection'); }, sections:['secC','secB'], liste:'collection'},
+  collection: {get label() { return t('ongletsNom.collection'); }, sections:['secB'], liste:'collection'},
+  statistiques: {get label() { return t('ongletsNom.statistiques'); }, sections:['secA','secC'], liste:null},
   deck: {get label() { return t('ongletsNom.deck'); }, sections:['secE'],        liste:'deck'},
   analyse: {get label() { return t('ongletsNom.analyse'); }, sections:['secN'],        liste:null},
   graphe: {get label() { return t('ongletsNom.graphe'); }, sections:['secD','secG'], liste:'graphe'},
@@ -190,6 +191,7 @@ const S = {
   exploreMax: 6000,        // plafond du chargement paginé par l'API Scryfall
   candidatsMax: 20000,     // plafond des candidats tirés du catalogue local
   catalogueNumeriques: false,  // cartes d'Alchemy, d'Arena, de MTGO : écartées par défaut
+  versionsGrisees: false,      // fenêtre des éditions : les versions hors collection s'effacent
   exploreTotal: 0,
   exploreCharge: 0,
   exploreReste: false,

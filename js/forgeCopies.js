@@ -128,6 +128,10 @@ function copiesFin(P) {
       const n = deplace(P, id, o.finEtape);
       /* Warp : relançable de l'exil à partir du tour suivant. */
       if (o.warp && n != null && obj(P, n)) obj(P, n).warpTour = P.tour;
-    } else sacrifie(P, id);
+    } else {
+      /* Un sacrifice qu'une statique interdit n'a lieu qu'une fois, comme le déclencheur dont il tient lieu (Zurgo, Thunder's Decree) : le jeton reste. */
+      if (typeof sacrificeInterdit === 'function' && sacrificeInterdit(P, o, false)) o.finEtape = null;
+      else sacrifie(P, id);
+    }
   });
 }

@@ -147,6 +147,8 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
   if (!no) return n;
   /* Un sort de permanent garde qui l'a lancé, d'où, avec quel mana. */
   if (o.lance) no.lance = o.lance;
+  /* Et quelles créatures l'ont convoqué (« for each creature that convoked it », Ancient Imperiosaur). */
+  if (o.convoquees) no.convoquees = o.convoquees;
   if (opts.face) no.def = opts.face;
   if (opts.faceCachee) { no.vraieDef = P.cartes[no.cid].def; no.faceCachee = true; no.def = defFaceCachee(no.vraieDef); }
   if (no.def.loyaute != null) no.marq.loyaute = no.def.loyaute;
@@ -167,6 +169,10 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
   if (no.def.entree && no.def.entree.forge) yield* effetsEntree(P, no);
   /* Ce que les autres permanents font à ce qui entre (js/forgeEntrees.js). */
   yield* entreesAutres(P, no);
+  /* Tribut (js/forgeTribut.js) : un adversaire peut doter la créature de marqueurs, avant qu'elle ne soit là pour les déclencheurs. */
+  if (no.def.tribut && obj(P, n)) yield* tribut(P, no);
+  /* Amplify (js/forgeMotsClesK.js) : des marqueurs pour chaque carte de la main qui partage un type de créature. */
+  if (no.def.amplify && obj(P, n)) amplifieEntree(P, no);
   if (ent.marqueursForge && obj(P, n)) {
     const m = ent.marqueursForge, env = {face: m.face, ctx: {x, kicked: !!opts.kicked, cibles: [], memo: [], memoJ: []}, src: no, ctrl, op: {}};
     const vise = (!m.cond || !m.cond.ValidCard || forgeValideObjet(P, no, m.cond.ValidCard, no, ctrl, env, true)) && conditionEntree(P, m.cond, no, ctrl);

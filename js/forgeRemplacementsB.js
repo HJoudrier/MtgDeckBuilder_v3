@@ -44,5 +44,5 @@ function flashbackAccorde(P, o) { return !!o && o.flashbackTemp === P.tour; }
 forgeMode('Scry', ['ValidPlayer'], (P, t, e, s, env) => e.t === 'scry' && joueurOuRien(P, e.joueur, t.ValidPlayer, s, env));
 forgeMode('Surveil', ['ValidPlayer'], (P, t, e, s, env) => e.t === 'surveil' && joueurOuRien(P, e.joueur, t.ValidPlayer, s, env));
 forgeMode('RolledDie', ['ValidPlayer', 'ValidResult'], (P, t, e, s, env) => e.t === 'de' && joueurOuRien(P, e.joueur, t.ValidPlayer, s, env) &&
-  (!t.ValidResult || seuilForge(P, e.n, t.ValidResult, env)));
+  (!t.ValidResult || seuilForge(P, e.n, /^\d+$/.test(t.ValidResult) ? 'EQ' + t.ValidResult : t.ValidResult, env)));
 forgeMode('BecomeMonstrous', ['ValidCard'], (P, t, e, s, env) => e.t === 'monstrueux' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env));

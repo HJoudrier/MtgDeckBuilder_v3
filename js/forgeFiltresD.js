@@ -39,9 +39,13 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
     case 'greatestCMC_Artifact': return !!P && !P.champ.some(id => { const x = obj(P, id); return x.ctrl === joueur && estType(x, 'artifact') && mvDe(x) > mvDe(o); });
     /* La plus grande force parmi les créatures du champ, de qui que ce soit — à égalité, toutes y sont :
        « Count$Valid Card.greatestPower » compte donc les ex æquo (Selvala, Heart of the Wilds). */
-    case 'greatestPower': return !!P && (c.types || []).includes('creature') && !P.champ.some(id => { const x = obj(P, id); return estCreature(x) && car(P, x).force > c.force; });
+    case 'greatestPower': {
+      /* Sans caractéristiques données (un objet hors du champ, jugé de loin), on lit les siennes : le filtre ne plante plus. */
+      const k = c || (o.lki ? o : P && car(P, o));
+      return !!P && !!k && (k.types || []).includes('creature') && !P.champ.some(id => { const x = obj(P, id); return estCreature(x) && car(P, x).force > k.force; });
+    }
     case 'sharesPermanentTypeWith':
-      return !!src && !!src.def && TYPES_PERMANENTS.some(t => (c.types || []).includes(t) && (src.lki ? src.types : car(P, src).types).includes(t));
+      { const k = c || (o.lki ? o : P && car(P, o)); return !!src && !!src.def && !!k && TYPES_PERMANENTS.some(t => (k.types || []).includes(t) && ((src.lki ? src.types : car(P, src).types) || []).includes(t)); }
     case 'TopGraveyardCreature': {
       if (!P || o.zone !== 'cimetiere') return false;
       const G = P.joueurs[o.prop].cimetiere;

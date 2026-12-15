@@ -38,4 +38,7 @@ function noteLimitePartie(P, o, k) {
   l[cleLimite(o, k)] = (l[cleLimite(o, k)] || 0) + 1;
 }
 
+/* Une limite à la partie vaut pour toute capacité : `limitePartie` est lu à l'activation, quel que soit l'effet (lot F113). */
+FORGE_COMMUNS.add('GameActivationLimit');
+forgeSait('param', 'GameActivationLimit');
 forgeSait('param', 'Seek.GameActivationLimit');

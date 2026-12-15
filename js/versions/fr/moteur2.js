@@ -9,6 +9,7 @@ Object.assign(VERSION_FR, {
   'q.choisirMarqueur': "Choisir un marqueur",
   'q.pv.attaquer': "Payer {n} PV pour attaquer ?",
   'q.attacherAdversaire': "Attacher à quel adversaire ?",
+  'q.attacherA': "Attacher {carte} à quelle créature ?",
   'q.combienMana': "Combien de mana payer ?",
   'qv.choisirSource': "Choisir une source",
   'qv.marqueursARetirer': "Marqueurs à retirer",
@@ -102,5 +103,8 @@ Object.assign(VERSION_FR, {
   'qv.engagerConspire': "Engager (conspire)",
   'qv.exiler': "Exiler",
   'q.greffe': "Greffe",
+  'qv.pair': "Pair",
+  'qv.impair': "Impair",
+  'q.pairOuImpair': "Choisir pair ou impair",
   'qv.apparier': "Apparier",
 });

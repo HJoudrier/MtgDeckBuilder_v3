@@ -51,7 +51,7 @@ forgeEffet('PeekAndReveal', ['PeekAmount', 'RevealValid', 'RevealOptional', 'Rem
 /* Révéler jusqu'à trouver : les trouvées vont où `FoundDestination$` le
    dit, les autres où `RevealedDestination$` le dit. */
 forgeEffet('DigUntil', ['Valid', 'Amount', 'FoundDestination', 'RevealedDestination', 'RevealedLibraryPosition', 'FoundLibraryPosition',
-  'RememberFound', 'RememberRevealed', 'Shuffle', 'RevealRandomOrder', 'MinTotalCMC', 'Tapped', 'GainControl'], function* (P, t, env) {
+  'RememberFound', 'RememberRevealed', 'Shuffle', 'RevealRandomOrder', 'MinTotalCMC', 'Tapped', 'GainControl', 'NoMoveRevealed'], function* (P, t, env) {
   for (const j of joueursForge(P, t, env)) {
     const B = P.joueurs[j].bibliotheque, voulu = forgeNombre(P, t.Amount || 1, env), trouves = [], reveles = [];
     /* « Until you exile cards with total mana value N or greater » : on s'arrête
@@ -70,7 +70,9 @@ forgeEffet('DigUntil', ['Valid', 'Amount', 'FoundDestination', 'RevealedDestinat
     [...reveles, ...trouves].forEach(id => B.push(id));
     /* Sans `FoundDestination$`, la carte trouvée suit les révélées, et se
        retient avec elles (Treasure Hunt, Balustrade Spy, Sanar). */
-    const rd = zoneForge(t.RevealedDestination) || 'cimetiere', fd = zoneForge(t.FoundDestination) || rd;
+    /* « NoMoveRevealed » : ce qu'on a révélé reste dans la bibliothèque, là où il était ; la carte trouvée aussi si rien ne dit où elle va (Neera). */
+    const sansBouger = t.NoMoveRevealed === 'True';
+    const rd = zoneForge(t.RevealedDestination) || 'cimetiere', fd = zoneForge(t.FoundDestination) || (sansBouger ? 'bibliotheque' : rd);
     for (const id of trouves) {
       /* « You may put that card onto the battlefield. If you don't, put it into your hand » (Songbirds' Blessing). */
       let dest = fd;
@@ -79,7 +81,8 @@ forgeEffet('DigUntil', ['Valid', 'Amount', 'FoundDestination', 'RevealedDestinat
       if (n != null && (t.RememberFound === 'True' || (t.RememberRevealed === 'True' && (!t.FoundDestination || seuil != null)))) retiensForge(env.ctx, n);
     }
     for (const id of reveles) {
-      if (rd === 'bibliotheque') { retireDe(B, id); if (t.RevealedLibraryPosition === '-1') B.unshift(id); else B.push(id); }
+      if (sansBouger) { /* rien à déplacer */ }
+      else if (rd === 'bibliotheque') { retireDe(B, id); if (t.RevealedLibraryPosition === '-1') B.unshift(id); else B.push(id); }
       else yield* deplaceForge(P, obj(P, id), rd, env, {});
       if (t.RememberRevealed === 'True') retiensForge(env.ctx, id);
     }

@@ -71,7 +71,9 @@ function* resoudre(P, item) {
       return ok;
     });
   }
-  if (avait && !reste) {
+  /* « This ability still resolves if its target becomes illegal » (CantFizzle) : le reste de la chaîne se joue sans cible. */
+  const toujours = item.effets.some(ef => (ef.ops || []).some(op => op.t && op.t.CantFizzle === 'True'));
+  if (avait && !reste && !toujours) {
     jn(P, 'jn.plusDeCible', {carte: item.sort ? item.def.nom : item.nom});
     if (item.sort && obj(P, item.id)) deplace(P, item.id, 'cimetiere');
     return;
@@ -93,7 +95,7 @@ function* resoudre(P, item) {
   }
   const ctx = {source: item.sort ? item.id : item.source, lki: item.lki, ctrl: item.ctrl, x: item.x,
     evt: item.evt, cibles: [], trouves: [], fait: undefined, kicked: !!item.kicked, memo: item.memo, memoJ: item.memoJ, nombre: item.nombre || 0,
-    optionnel: item.variante === 'optionnel', retires: item.retires || 0, engages: item.engages || null, coutPaye: item.coutPaye || null, manaDepense: item.manaDepense || null, spawner: item.spawner || null, variante: item.variante || null};
+    optionnel: item.variante === 'optionnel', retires: item.retires || 0, engages: item.engages || null, coutPaye: item.coutPaye || null, manaDepense: item.manaDepense || null, manaDeSources: item.manaDeSources || null, manaTresors: item.manaTresors || 0, spawner: item.spawner || null, variante: item.variante || null};
   /* Le cadeau promis se donne avant le reste du sort (js/forgeMotsClesE.js). */
   if (item.sort && item.variante === 'gift') yield* donneCadeau(P, item.def, item.id, ctx);
   for (const ef of item.effets) {

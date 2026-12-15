@@ -35,26 +35,33 @@ function* paieAutre(P, j, o, c) {
   }
   if (c.defausse) {
     const ids = P.joueurs[j].main.filter(id => id !== o.id && (!c.defausse.desc || correspond(P, obj(P, id), c.defausse.desc, o, j)));
-    const pris = yield* choisitCartes(P, j, ids, c.defausse.n, c.defausse.exil ? msg('qv.exilerMain') : msg('qv.defausser'), 'defausse');
+    /* « Discard a card at random » : le hasard du jeu choisit, non le joueur (Barbarian Bully). */
+    const pris = c.defausse.aleatoire ? melangeHasard(P.rng, ids.slice()).slice(0, c.defausse.n)
+      : yield* choisitCartes(P, j, ids, c.defausse.n, c.defausse.exil ? msg('qv.exilerMain') : msg('qv.defausser'), 'defausse');
     /* « If the discarded card was a creature card » : ce que le coût a défaussé se lit à la résolution (`Discarded`, js/forgeFiltresE.js). */
-    P.coutPaye = {...(P.coutPaye || {}), defausses: pris.map(id => { if (c.defausse.exil) return deplace(P, id, 'exil'); return defausseCarte(P, id, j); })};
+    const rendus = pris.map(id => { if (c.defausse.exil) return deplace(P, id, 'exil'); return defausseCarte(P, id, j); });
+    P.coutPaye = {...(P.coutPaye || {}), defausses: rendus, ...(c.defausse.exil ? {exiles: [...((P.coutPaye || {}).exiles || []), ...rendus]} : {})};
   }
   const J = P.joueurs[j];
   if (c.defausseTout) J.main.slice().forEach(id => defausseCarte(P, id, j));
   if (c.exileCimetiere) {
     const ids = J.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.exileCimetiere.desc, o, j));
-    (yield* choisitCartes(P, j, ids, c.exileCimetiere.n, msg('qv.exilerCimetiere'))).forEach(id => deplace(P, id, 'exil'));
+    const partis = (yield* choisitCartes(P, j, ids, c.exileCimetiere.n, msg('qv.exilerCimetiere'))).map(id => deplace(P, id, 'exil'));
+    /* Ce que le coût a exilé se lit à la résolution (`Exiled`, js/forgeDefiniD.js). */
+    P.coutPaye = {...(P.coutPaye || {}), exiles: [...((P.coutPaye || {}).exiles || []), ...partis]};
+    /* Fourrager (js/forgeDeclencheursG.js) : le coût payé est un évènement, que « whenever you forage » écoute. */
+    if (c.exileCimetiere.forage) emet(P, {t: 'forage', joueur: j, source: o.id});
   }
   if (c.renvoie) {
     const ids = champDe(P, j).filter(x => correspond(P, x, c.renvoie.desc, o, j)).map(x => x.id);
     const rendues = yield* choisitCartes(P, j, ids, c.renvoie.n, msg('qv.renvoyerMain'));
     P.coutPaye = {...(P.coutPaye || {}), renvoyes: rendues.map(id => deplace(P, id, 'main'))};
   }
-  if (c.energie) J.energie -= c.energie;
+  if (c.energie) { J.energie -= c.energie; noteEnergiePerdue(P, j, c.energie); }
   if (c.pioche) yield* pioche(P, j, c.pioche);
   if (c.equipage) yield* paieEquipage(P, j, o, c.equipage);
   if (coutSpecial(c)) yield* paieAutreB(P, j, o, c);
-  if (c.defausseSoi && obj(P, o.id)) { lki = instantane(P, o); defausseCarte(P, o.id, j); }
+  if (c.defausseSoi && obj(P, o.id)) { lki = instantane(P, o); P.coutPaye = {...(P.coutPaye || {}), defausses: [...((P.coutPaye || {}).defausses || []), defausseCarte(P, o.id, j)]}; }
   if (c.sacSoi && obj(P, o.id)) { lki = instantane(P, o); sacrifie(P, o.id); }
   if (c.exileSoi && obj(P, o.id)) { lki = instantane(P, o); deplace(P, o.id, 'exil'); }
   /* Renvoyer la carte elle-même en main (« Return CARDNAME to its owner's hand »). */
@@ -233,9 +240,9 @@ function* activeCapacite(P, j, a) {
        l'instantané de la carte, partie au cimetière. */
     if (k.cycle) { if (lki) P.partis.push(lki); emet(P, {t: 'cycle', joueur: j, lki}); }
   }
-  P.pile.push({id: P.prochainId++, capacite: true, source: o.id, lki, ctrl: j, effets, x, nom: o.def.nom, texte: k.texte || '', retires, engages: P.engagesCout || null, coutPaye: P.coutPaye || null, manaDeSources: pourC ? pourC.sources : null, manaDepense: pourC ? pourC.depense || null : null});
+  P.pile.push({id: P.prochainId++, capacite: true, source: o.id, lki, ctrl: j, effets, x, nom: o.def.nom, texte: k.texte || '', retires, engages: P.engagesCout || null, coutPaye: P.coutPaye || null, manaDeSources: pourC ? pourC.sources : null, manaTresors: pourC && typeof tresorsDe === 'function' ? tresorsDe(P, pourC.sources) : 0, manaDepense: pourC ? pourC.depense || null : null});
   jn(P, 'jn.active', {jo: P.joueurs[j].nom, carte: o.def.nom});
-  emet(P, {t: 'active', id: o.id, joueur: j, loyaute: k.genre === 'loyaute', lki});
+  emet(P, {t: 'active', id: o.id, joueur: j, loyaute: k.genre === 'loyaute', lki, cap: k});
   emetCibles(P, j, o, effets);
   return true;
 }

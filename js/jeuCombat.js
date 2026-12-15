@@ -27,7 +27,7 @@ function peutBloquer(P, b, a) {
   /* La traversée imprimée, celle qu'une pompe accorde (Fabled Path of Searo Point), celle qu'un effet ôte (Hammerheim). */
   const passe = a.mods.some(m => m.sansPassage) ? null : [...(a.def.params.passage || []), ...a.mods.flatMap(m => m.passage || [])];
   if (passe && champDe(P, b.ctrl).some(l => estType(l, 'land') && passe.some(f => forgeValideObjet(P, l, f, null, b.ctrl, null, true)))) return false;
-  if (ca.pasPar && ca.pasPar.some(x => forgeValideObjet(P, b, x.v, x.src, x.src.ctrl, null, true))) return false;
+  if (ca.pasPar && ca.pasPar.some(x => x.joueur ? forgeValideJoueur(P, b.ctrl, x.v, x.src.ctrl) : forgeValideObjet(P, b, x.v, x.src, x.src.ctrl, null, true))) return false;
   if ((ca.mots & MOT.VOL) && !(cb.mots & (MOT.VOL | MOT.PORTEE))) return false;
   /* Ombre, cavalerie, furtivité (js/forgeMotsClesB.js). */
   if (!!a.def.params.ombre !== !!b.def.params.ombre) return false;
@@ -44,7 +44,7 @@ function peutBloquer(P, b, a) {
 function* declareAttaquants(P) {
   const j = P.actif;
   const cands = champDe(P, j).filter(o => peutAttaquer(P, o)).map(o => o.id);
-  P.combat = {attaquants: new Map(), bloqueurs: new Map(), bloquesPar: new Map(), blocsSup: new Map(), frappe: new Set(), bloque: new Set()};
+  P.combat = {attaquants: new Map(), bloqueurs: new Map(), bloquesPar: new Map(), blocsSup: new Map(), frappe: new Set(), bloque: new Set(), forces: new Set()};
   if (!cands.length) return 0;
   const defenseurs = adversaires(P, j).map(i => ({j: i}));
   P.champ.forEach(id => { const o = obj(P, id); if (o.ctrl !== j && estType(o, 'planeswalker')) defenseurs.push({pw: id}); });
@@ -75,6 +75,7 @@ function* declareAttaquants(P) {
   for (const [id, def] of choisis) {
     const o = obj(P, id);
     P.combat.attaquants.set(id, def);
+    if (doitAttaquer(P, o)) P.combat.forces.add(id);
     P.attaquantsTour = (P.attaquantsTour || 0) + 1;
     if (!aMot(P, o, MOT.VIGILANCE)) engageObjet(P, o, false, true);
     /* Le rang de cette attaque pour ce permanent, ce tour (« attacks for the first time each turn »). */
@@ -142,6 +143,8 @@ function* declareBloqueurs(P) {
     blqs.forEach(b => { if (!cb.bloqueurs.has(b)) pose(b, attaquantImpose(P, obj(P, b), atts)); });
     bloqueursImposes(P, atts, blqs, pose);
   }
+  /* « Can't block alone » (js/forgeSeuls.js) : le seul bloqueur du combat ne bloque pas. */
+  if (typeof retireBloqueursSeuls === 'function') retireBloqueursSeuls(P, cb);
   /* La menace, et « can't be blocked except by three or more » : un
      attaquant bloqué par trop peu de créatures ne l'est pas. */
   for (const [a, bs] of cb.bloquesPar) {
@@ -153,7 +156,7 @@ function* declareBloqueurs(P) {
     emet(P, {t: 'estBloque', id: a, defenseur: P.combat.attaquants.get(a)});
     bs.forEach(b => { emet(P, {t: 'bloque', id: b}); emet(P, {t: 'bloquePar', id: a, bloqueur: b}); });
   }
-  for (const a of cb.attaquants.keys()) if (!cb.bloque.has(a)) emet(P, {t: 'nonBloque', id: a});
+  for (const a of cb.attaquants.keys()) if (!cb.bloque.has(a)) emet(P, {t: 'nonBloque', id: a, defenseur: cb.attaquants.get(a)});
 }
 
 /* Y a-t-il une étape de dégâts d'initiative ? */
@@ -232,7 +235,7 @@ function* degatsCombat(P, passe) {
     if (!cb.bloque.has(aid) || commeNonBloque(P, a)) { if (cible) coups.push([a, cible, force]); continue; }
     const bs = (cb.bloquesPar.get(aid) || []).map(id => obj(P, id)).filter(Boolean);
     if (!bs.length) { if (aMot(P, a, MOT.PIETINEMENT) && cible) coups.push([a, cible, force]); continue; }
-    for (const [b, n] of yield* repartition(P, a, bs, force, cible)) { const c = b || cible; if (c) coups.push([a, c, n]); }
+    for (const [b, n] of yield* repartition(P, a, bs, force, cible)) { const c = b || cible; if (c) coups.push(...coupsPietinePW(P, a, c, n, !b)); }
   }
   for (const [bid, aid] of cb.bloqueurs) {
     const b = obj(P, bid), a = obj(P, aid);

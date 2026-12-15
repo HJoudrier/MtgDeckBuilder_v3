@@ -148,7 +148,8 @@ function propObjet(P, o, c, p, src, ctrl, env) {
     case 'YouOwn': return o.prop === ctrl;
     case 'OppOwn': return o.prop !== ctrl;
     case 'Other': case 'StrictlyOther': return !src || o.id !== src.id;
-    case 'Self': case 'StrictlySelf': return !!src && (o.id === src.id || (P && suit(P, src.id) === o.id));
+    /* Une source partie (dernier état connu) reste la même carte : elle se reconnaît à son identifiant de carte, où qu'elle soit allée. */
+    case 'Self': case 'StrictlySelf': return !!src && (o.id === src.id || (P && suit(P, src.id) === o.id) || (!!src.lki && src.cid != null && o.cid === src.cid));
     case 'token': return !!o.jeton;
     case 'kicked': return !!o.kicked;
     case 'IsCommander': return !!o.cmd;
@@ -247,8 +248,8 @@ function propObjet(P, o, c, p, src, ctrl, env) {
     if (bit == null) return false;
     return m[1] ? (c.mots & bit) === 0 : (c.mots & bit) !== 0;
   }
-  /* Une virgule du nom s'écrit « ; » dans un filtre (« Bruna; the Fading Light »). */
-  if ((m = /^named(.+)$/.exec(p))) return o.def.nom === m[1].replace(/;/g, ',');
+  /* Une virgule du nom s'écrit « ; » dans un filtre (« Bruna; the Fading Light »), et parfois une espace « _ » (`namedBlazing_Effigy`). */
+  if ((m = /^named(.+)$/.exec(p))) return o.def.nom === m[1].replace(/;/g, ',').replace(/_/g, ' ');
   if ((m = /^in(?:Real)?Zone(\w+)$/.exec(p))) return ZONES_FORGE[m[1]] === (o.lki ? 'champ' : o.zone);
   if ((m = /^AttachedTo (.+)$/.exec(p))) { const h = P && o.att != null ? obj(P, o.att) : null; return !!h && forgeValideObjet(P, h, m[1], src, ctrl, env); }
   if ((m = /^non(.+)$/.exec(p))) {

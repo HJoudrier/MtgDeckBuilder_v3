@@ -28,7 +28,9 @@ function* fouilleForge(P, t, env, j) {
   const libre = t.AnyNumber === 'True' || t.Optional === 'True';
   /* « An opponent chooses one of them » (`Choser$ Player.Opponent`, Karn, Scion of Urza). */
   const chooser = t.Choser ? joueurDe(forgeDefinis(P, t.Choser, env)[0]) : null;
-  const pris = yield* choisitCartes(P, chooser != null ? chooser : env.ctrl, ok, k, msg('qv.prendre'), 'cartes', libre ? 0 : k);
+  let pris = yield* choisitCartes(P, chooser != null ? chooser : env.ctrl, ok, k, msg('qv.prendre'), 'cartes', libre ? 0 : k);
+  /* « With total mana value 4 or less » (Ao, Smelting Vat) : ce qui dépasse retourne avec le reste. */
+  if (t.WithTotalCMC) pris = restreintValeurTotale(P, forgeNombre(P, t.WithTotalCMC, env), pris);
   const d1 = zoneForge(t.DestinationZone) || 'main', d2 = zoneForge(t.DestinationZone2) || 'bibliotheque';
   for (const id of pris) {
     const nid = yield* deplaceForge(P, obj(P, id), d1, env, {dessous: t.LibraryPosition === '-1', marqueurs: t.WithCounters ? {[genreMarqueur(t.WithCounters)]: 1} : null});
@@ -155,7 +157,7 @@ forgeEffet('DestroyAll', ['ValidCards', 'NoRegen'], function* (P, t, env) {
   detruitForge(P, objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.ValidCards || 'Permanent', env.src, env.ctrl, env)), t.NoRegen === 'True');
 }, (t, op) => { op.op = 'detruit'; op.a = {chaque: descForge(t.ValidCards || 'Permanent')}; op.hostile = false; });
 
-forgeEffet('Sacrifice', ['SacValid', 'Amount', 'RememberSacrificed'], function* (P, t, env) {
+forgeEffet('Sacrifice', ['SacValid', 'Amount', 'RememberSacrificed', 'Random'], function* (P, t, env) {
   const v = t.SacValid || 'Self';
   if (/^(Self|CARDNAME|Card\.Self)$/.test(v)) {
     const o = forgeDefinis(P, 'Self', env)[0];
@@ -165,7 +167,8 @@ forgeEffet('Sacrifice', ['SacValid', 'Amount', 'RememberSacrificed'], function* 
   const n = forgeNombre(P, t.Amount || 1, env);
   for (const j of joueursForge(P, t, env)) {
     const ids = champDe(P, j).filter(o => forgeValideObjet(P, o, v, env.src, env.ctrl, env)).map(o => o.id);
-    const choix = yield* choisitCartes(P, j, ids, n, msg('qv.sacrifier'), 'sacrifice');
+    /* Tyrant of Discord : « sacrifices a permanent at random » — le hasard, non le choix du joueur. */
+    const choix = t.Random === 'True' ? melangeHasard(P.rng, ids.slice()).slice(0, n) : yield* choisitCartes(P, j, ids, n, msg('qv.sacrifier'), 'sacrifice');
     choix.forEach(id => {
       const lki = instantane(P, obj(P, id));
       sacrifie(P, id);
@@ -231,9 +234,10 @@ forgeEffet('PutCounter', ['CounterType', 'CounterNum', 'ETB'], function* (P, t, 
   const l = env.op.slot != null ? ciblesForge(P, env, false) : forgeDefinis(P, t.Defined || 'Self', env);
   l.forEach(x => {
     if (x.j != null) {
-      const J = P.joueurs[x.j];
-      if (g === 'energy') J.energie = (J.energie || 0) + n; else if (g === 'poison') J.poison += n;
-      else (J.marqueurs = J.marqueurs || {})[g] = ((J.marqueurs || {})[g] || 0) + n;
+      const J = P.joueurs[x.j], m = quantiteRemplacee(P, 'AddCounter', n, {genre: g, o: null, j: x.j, src: env.src});
+      if (g === 'energy') J.energie = (J.energie || 0) + m; else if (g === 'poison') J.poison += m;
+      else (J.marqueurs = J.marqueurs || {})[g] = ((J.marqueurs || {})[g] || 0) + m;
+      if (m > 0) emet(P, {t: 'marqueurJoueur', joueur: x.j, genre: g, n: m, source: env.src ? env.src.id : null});
       return;
     }
     if (x.zone === 'champ' && !x.lki) poseMarqueurs(P, x, g, n, env.src);

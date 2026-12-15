@@ -99,30 +99,25 @@ function ficheHTML(card) {
   };
   const noeuds = [...new Set(card.an.edges.flatMap(e => [e.from, e.to]))];
 
-  /* La même liste que le sélecteur d'éditions, et non les seules éditions
-     possédées : sans quoi une carte possédée en un seul exemplaire laissait
-     défiler les illustrations publiées sans jamais changer son visuel. */
-  const vers = listeVersions(card);
-  const vCour = vers.length ? versionCourante(card) : null;
-  const vCle = vCour ? cleVersion(vCour) : '';
-  const vAffichee = !vCour || vCle === cleImpression(card.set, card.num);
-  const vSrc = vCour ? visuelVersion(card, vCour, true) : faceVisible(card, true);
+  /* Le visuel est celui que la carte porte : l'édition retenue, qu'on choisit
+     dans la fenêtre des éditions (js/fenEditions.js). */
+  const vSrc = faceVisible(card, true);
   /* Trois états : le visuel est là, il se cherche encore, ou il n'y en a pas. */
   const faceSurcouche = aDeuxFaces(card) ? (RETOURNEES.has(card.name) ? 1 : 0) : null;
-  const miniFace = vAffichee && aDeuxFaces(card) && autreFace(card) ? `<button type="button" class="miniface" data-act="flip" data-name="${esc(card.name)}"
+  const miniFace = aDeuxFaces(card) && autreFace(card) ? `<button type="button" class="miniface" data-act="flip" data-name="${esc(card.name)}"
             title="${RETOURNEES.has(card.name) ? t('fiche.afficherRecto') : t('fiche.afficherVerso')}">
             <img src="${esc(autreFace(card))}" alt="">
             <span>${RETOURNEES.has(card.name) ? t('fiche.recto') : t('fiche.verso')}</span>
           </button>` : '';
-  const cote = (vAffichee ? boutonSurcouche(card.name, faceSurcouche) : '') + miniFace;
+  const cote = boutonSurcouche(card.name, faceSurcouche) + miniFace;
   const blocVisuel = vSrc ? `<div class="visuwrap">
-        <span class="fr-carte"><img class="visu" src="${esc(vSrc)}" alt="${esc(card.name)}" data-name="${esc(card.name)}" onerror="ficheImageKO(this)">${vAffichee ? surcoucheFr(card.name, faceSurcouche) : ''}</span>
+        <span class="fr-carte"><img class="visu" src="${esc(vSrc)}" alt="${esc(card.name)}" data-name="${esc(card.name)}" onerror="ficheImageKO(this)">${surcoucheFr(card.name, faceSurcouche)}</span>
         ${cote ? `<div class="visu-cote">${cote}</div>` : ''}
       </div>`
-    : visuelEnRecherche(card, vCour) ? visuelAttenteHTML()
+    : visuelEnRecherche(card, null) ? visuelAttenteHTML()
     : ficheTexteHTML(card);
 
-  return `<div class="fiche" data-fiche="${esc(card.name)}">
+  return `<div class="fiche" data-fiche="${esc(card.name)}" style="--visu-w:${largeurFiche()}px">
       <div class="visucol">
       ${blocVisuel}
       ${blocVersions(card)}
@@ -132,7 +127,7 @@ function ficheHTML(card) {
         ${(() => {
           const ed = libelleImpression(card);
           if (!ed) return '';
-          const autres = (card.impressions || []).filter(i => i.set !== card.set || i.num !== card.num);
+          const autres = (card.impressions || []).filter(i => (i.qty || 0) > 0 && (i.set !== card.set || i.num !== card.num));
           const suivie = card.imgImpression === cleImpression(card.set, card.num);
           return `<div class="small muted" title="${esc(suivie ? t('fiche.editionSuivie') : t('fiche.editionKO'))}">${esc(t('fiche.edition', {ed}))}${
             card.setName ? ` — ${esc(card.setName)}` : ''}${
