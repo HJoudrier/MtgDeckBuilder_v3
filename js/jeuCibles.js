@@ -100,7 +100,8 @@ function defCorrespond(def, d) {
    par ce joueur, avec une source de ces couleurs ? La garde se paie au
    lancement (js/jeuLancer.js), elle n'interdit rien. */
 function ciblable(P, o, ctrl, couleurs, src) {
-  if (o.zone !== 'champ') return true;
+  /* Hors du champ, seule une statique qui nomme la zone protège (Ground Seal). */
+  if (o.zone !== 'champ') return !(src && cibleInterdite(P, o, src, ctrl));
   const m = car(P, o).mots;
   if (m & MOT.INTOUCHABLE) return false;
   if ((m & MOT.LINCEUL) && o.ctrl !== ctrl && !hexproofIgnore(P, o, ctrl)) return false;

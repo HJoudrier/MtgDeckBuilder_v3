@@ -199,6 +199,7 @@ Object.assign(VERSION_FR, {
   'cap.evocation': "Évoqué : sacrifié",
   'cap.echo': "Écho",
   'q.echo': "Payer l'écho de {carte} ?",
+  'q.coutAttaque': "Payer le coût exigé pour que {carte} attaque ?",
   'cap.folie': "Folie",
   'q.folie': "Lancer {carte} pour son coût de folie ?",
   'cap.suspension': "Suspension",

@@ -199,6 +199,7 @@ Object.assign(VERSION_EN, {
   'cap.evocation': "Evoked: sacrificed",
   'cap.echo': "Echo",
   'q.echo': "Pay the echo of {carte}?",
+  'q.coutAttaque': "Pay the cost required for {carte} to attack?",
   'cap.folie': "Madness",
   'q.folie': "Cast {carte} for its madness cost?",
   'cap.suspension': "Suspend",
