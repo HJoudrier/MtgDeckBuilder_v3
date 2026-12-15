@@ -20,6 +20,11 @@
      vantardise), et celle du dash (js/forgeReductionVariante.js) ;
    - l'animation qui dure tant que la source reste engagée (Blackstaff of
      Waterdeep), ou jusqu'au prochain entretien.
+
+   Lot F243 :
+   - la permission de tout joueur (Aluren), qui n'ouvre aucune zone, et le
+     flash qu'elle porte hors de sa phase principale ;
+   - le sort lancé avec kicker, ou pour son coût de warp (Verazol, Cantor).
    ===================================================================== */
 
 /* —— La taxe d'attaque en permanents ————————————————————————————————— */
@@ -132,3 +137,34 @@ hotePart = (g => function (P, id) {
   g(P, id);
   leveDureesObjets(P, a => a.fin === 'hoteDegage' && a.hote === id);
 })(hotePart);
+
+/* —— F243 : la permission de tout joueur ———————————————————————————— */
+
+/* « Any player may cast creature spells with mana value 3 or less without paying their mana cost » (Aluren) : chacun pour
+   ses propres cartes. `MayPlayDontGrantZonePermissions$` dit que la permission n'ouvre aucune zone : elle ne vaut que là
+   d'où l'on lance déjà, la main et la zone de commandement. */
+joueurDuPermis = (g => function (P, x, o, j) {
+  return x.s.t.MayPlayPlayer === 'Player' ? o.prop === j : g(P, x, o, j);
+})(joueurDuPermis);
+statiquesPermis = (g => function (P) {
+  return g(P).map(x => x.s.t.MayPlayDontGrantZonePermissions !== 'True' ? x
+    : {...x, s: {...x.s, t: {...x.s.t, AffectedZone: String(x.s.t.AffectedZone || '').split(',').filter(z => /^(Hand|Command)$/.test(z.trim())).join(',')}}});
+})(statiquesPermis);
+statiqueTenable = (g => function (t) {
+  return g(t.MayPlay && t.MayPlayPlayer === 'Player' ? {...t, MayPlayPlayer: 'CardOwner'} : t);
+})(statiqueTenable);
+/* Hors de sa phase principale, la main n'est regardée que si un flash est possible : la permission qui le porte en est un. */
+flashPossible = (g => function (P, j) {
+  return g(P, j) || (statiquesPermis(P).some(x => x.s.t.MayPlayWithFlash === 'True') &&
+    P.joueurs[j].main.some(id => { const px = permisDeJouer(P, j, obj(P, id)); return !!px && px.s.t.MayPlayWithFlash === 'True'; }));
+})(flashPossible);
+
+/* « Whenever you cast a kicked spell » (Verazol), « when you cast a spell for its warp cost » (Cantor of the Refrain) :
+   la façon de lancer reste sur le sort (`varianteLance`, js/jeuActions.js). */
+const SA_VARIANTES = {'Spell.Kicked': 'kicker', 'Spell.Warp': 'warp'};
+saLisible = (g => function (v) { return !!SA_VARIANTES[v] || g(v); })(saLisible);
+saValide = (g => function (P, v, e, s, env) {
+  if (!SA_VARIANTES[v]) return g(P, v, e, s, env);
+  const o = obj(P, e.id);
+  return !!o && (o.varianteLance === SA_VARIANTES[v] || (v === 'Spell.Kicked' && !!o.kicked));
+})(saValide);
