@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2431 fonctions**, 552 modules, 3411 Ko de JavaScript.
+**2432 fonctions**, 553 modules, 3418 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -376,6 +376,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsT.js`](#jsforgeparamstjs) | Lot F191 : traversées ignorées, pair ou impair, | 2 | 94 |
 | [`forgeParamsU.js`](#jsforgeparamsujs) | Lot F192 : ce dont le tour se souvient, et des | 2 | 137 |
 | [`forgeParamsV.js`](#jsforgeparamsvjs) | Lot F193 : des mots-clés qu'un effet accorde | 4 | 84 |
+| [`forgeParamsW.js`](#jsforgeparamswjs) | Lot F194 : partager avec un filtre, ce que le | 1 | 120 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4535,6 +4536,18 @@ Lot F193 : des mots-clés qu'un effet accorde. *4 fonctions, 84 lignes, 4.3 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `KW_DECLENCHEURS` | — |
+
+## js/forgeParamsW.js
+
+Lot F194 : partager avec un filtre, ce que le. *1 fonctions, 120 lignes, 7.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `typesTerrain(P, x)` | Les types de terrain d'un objet, pour « shares a land type ». |
+
+| Donnée | Rôle |
+|---|---|
+| `ZONES_VALID` | — |
 
 ## js/forgeCiblesPile.js
 
