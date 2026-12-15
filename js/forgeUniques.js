@@ -1,7 +1,8 @@
 /* =====================================================================
    js/forgeUniques.js — Lot F198 : ce qu'une seule carte demandait
 
-   - Threshold sur un déclencheur d'étape (De-Evolve) ;
+   - Threshold sur un déclencheur d'étape (De-Evolve), que la condition
+     générale juge déjà (js/forgeDeclencheursE.js) : il manquait la déclaration ;
    - un bouclier qui n'arrête que les dégâts de combat (Decorated Griffin) ;
    - les adversaires attaqués par le contrôleur de la carte du déclencheur
      (Militant Angel) ; les joueurs qui contrôlent exactement X créatures
@@ -16,11 +17,6 @@
    - des paramètres que le moteur tenait déjà sans les déclarer : `OneOff$`
      de trois modes, `OpponentTurn$` d'une capacité de mana (Lavinia).
    ===================================================================== */
-
-conditionForge = (g => function (P, t, env) {
-  if (t.Threshold === 'True' && t.Mode === 'Phase' && P.joueurs[env.ctrl].cimetiere.length < 7) return false;
-  return g(P, t, env);
-})(conditionForge);
 
 /* —— Le bouclier de combat ——————————————————————————————————————————— */
 

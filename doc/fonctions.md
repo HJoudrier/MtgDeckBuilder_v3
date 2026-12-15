@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2435 fonctions**, 557 modules, 3445 Ko de JavaScript.
+**2435 fonctions**, 558 modules, 3451 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -380,7 +380,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsX.js`](#jsforgeparamsxjs) | Lot F195 : joueurs qui contrôlent le plus, dégâts | 2 | 147 |
 | [`forgeParamsY.js`](#jsforgeparamsyjs) | Lot F196 : prévention accordée, contexte du | 0 | 58 |
 | [`forgeParamsZ.js`](#jsforgeparamszjs) | Lot F197 : des paramètres isolés | 0 | 105 |
-| [`forgeUniques.js`](#jsforgeuniquesjs) | Lot F198 : ce qu'une seule carte demandait | 1 | 115 |
+| [`forgeUniques.js`](#jsforgeuniquesjs) | Lot F198 : ce qu'une seule carte demandait | 1 | 111 |
+| [`forgeUniquesB.js`](#jsforgeuniquesbjs) | Lot F199 : ce qu'une seule carte demandait, II | 0 | 110 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4576,11 +4577,15 @@ Lot F197 : des paramètres isolés. *0 fonctions, 105 lignes, 6.1 Ko.*
 
 ## js/forgeUniques.js
 
-Lot F198 : ce qu'une seule carte demandait. *1 fonctions, 115 lignes, 6.7 Ko.*
+Lot F198 : ce qu'une seule carte demandait. *1 fonctions, 111 lignes, 6.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `toursDepuis(P, j)` | Les tours joués depuis le début du dernier tour de ce joueur, celui en cours compris. |
+
+## js/forgeUniquesB.js
+
+Lot F199 : ce qu'une seule carte demandait, II. *0 fonctions, 110 lignes, 6.5 Ko.*
 
 ## js/forgeCiblesPile.js
 
