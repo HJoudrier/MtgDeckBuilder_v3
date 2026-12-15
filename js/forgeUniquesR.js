@@ -13,6 +13,9 @@
    marqueur — et la couverture qui refuse désormais ceux qu'on ne lit pas.
 
    Lot F256 : ce qui ne peut pas s'attacher (`CantAttach`).
+
+   Lot F257 : le bloqueur retiré du combat rend non bloqués les attaquants
+   qu'il était seul à bloquer (Imprison, Ydwen Efreet).
    ===================================================================== */
 
 /* —— Les Defilers ——————————————————————————————————————————————————————— */
@@ -150,3 +153,18 @@ appliqueSBA = (g => function (P) {
   }
   return g(P) || change;
 })(appliqueSBA);
+
+/* —— Le bloqueur retiré du combat ——————————————————————————————————————————— */
+
+/* `UnblockCreaturesBlockedOnlyBy$ Self` (Ydwen Efreet, Imprison) : les
+   attaquants que seul ce bloqueur bloquait redeviennent non bloqués, et
+   frappent le joueur défenseur ; d'ordinaire un attaquant reste bloqué
+   même si son bloqueur quitte le combat (règle 509.1h). */
+FORGE_API.RemoveFromCombat.gen = (g => function* (P, t, env) {
+  if (!t.UnblockCreaturesBlockedOnlyBy || !P.combat) return yield* g(P, t, env);
+  const ids = forgeDefinis(P, t.UnblockCreaturesBlockedOnlyBy, env).map(o => o && o.id).filter(id => id != null);
+  const seuls = [...P.combat.bloquesPar].filter(([, l]) => l.length && l.every(b => ids.includes(b))).map(([a]) => a);
+  yield* g(P, t, env);
+  seuls.forEach(a => { if (!(P.combat.bloquesPar.get(a) || []).length) { P.combat.bloque.delete(a); P.ver++; } });
+})(FORGE_API.RemoveFromCombat.gen);
+forgeSait('param', 'RemoveFromCombat.UnblockCreaturesBlockedOnlyBy');
