@@ -123,6 +123,7 @@ Object.assign(VERSION_FR, {
   'etape.nettoyage': "Étape de nettoyage",
   'cap.ondulation': "Ondulation {n}",
   'cap.embaumement': "Embaumement",
+  'cap.undying': "Immortel",
   'cap.persistance': "Persistance",
   'cap.transformer': "Transformer — {cout}",
   'cap.exhumation': "Exhumation — {cout}",

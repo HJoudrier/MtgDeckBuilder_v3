@@ -123,6 +123,7 @@ Object.assign(VERSION_EN, {
   'etape.nettoyage': "Cleanup step",
   'cap.ondulation': "Ripple {n}",
   'cap.embaumement': "Embalm",
+  'cap.undying': "Undying",
   'cap.persistance': "Persist",
   'cap.transformer': "Transform — {cout}",
   'cap.exhumation': "Unearth — {cout}",

@@ -288,6 +288,7 @@ js/                 modules, chargés dans cet ordre :
   forgeParamsS.js       la cible qu'un autre joueur choisit ; marqueurs d'un retour en masse ; flashback gratuit
   forgeParamsT.js       traversées ignorées, pair ou impair, fouille au hasard, troisième SVar
   forgeParamsU.js       ce dont le tour se souvient (blocages, main, retournements, marqueurs) ; couleur dominante ; coûts hybrides
+  forgeParamsV.js       mots-clés accordés par un effet : mêlée, flanquement, évanescence, entretien cumulatif, undying
   forgeCouleursTout.js  Colors$ All : devenir des cinq couleurs (Tam, Mindful First-Year)
   forgeAttaches.js      « whenever it becomes attached » : l'évènement `attache`, `TriggeredTarget` comme hôte
   forgeDeclencheursG.js fourrager (`Forage`), `CounterTypeAddedAll`, `Taps | NoResolvingCheck`
