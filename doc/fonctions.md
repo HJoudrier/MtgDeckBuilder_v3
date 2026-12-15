@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2483 fonctions**, 584 modules, 3577 Ko de JavaScript.
+**2484 fonctions**, 584 modules, 3580 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -406,7 +406,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeAssimilation.js`](#jsforgeassimilationjs) | Lot F222 : assimiler (Star Trek) | 0 | 32 |
 | [`forgeCopiesChaque.js`](#jsforgecopieschaquejs) | Lot F223 : « copy the spell for each other | 2 | 83 |
 | [`forgePaieFois.js`](#jsforgepaiefoisjs) | Lot F224 : « you may pay {1}{G} any number of | 1 | 50 |
-| [`forgeUniquesM.js`](#jsforgeuniquesmjs) | Lot F225 et suivants : des pièces isolées | 2 | 139 |
+| [`forgeUniquesM.js`](#jsforgeuniquesmjs) | Lot F225 et suivants : des pièces isolées | 3 | 201 |
 | [`forgeSansMarqueurs.js`](#jsforgesansmarqueursjs) | Lot F227 : « players can't get counters », | 3 | 60 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
@@ -4854,12 +4854,13 @@ Lot F224 : « you may pay {1}{G} any number of. *1 fonctions, 50 lignes, 2.5 Ko.
 
 ## js/forgeUniquesM.js
 
-Lot F225 et suivants : des pièces isolées. *2 fonctions, 139 lignes, 7.7 Ko.*
+Lot F225 et suivants : des pièces isolées. *3 fonctions, 201 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `estRetenue(P, env, id)` | Une créature retenue, même si elle a changé d'identifiant depuis. |
 | `domaineDe(P, j)` | Les types de terrain de base parmi les terrains d'un joueur. |
+| `objetsDeZoneForge(P, t, env)` | Les cartes d'une zone autre que le champ (`ValidZone$ Exile`) : leurs marqueurs de temps changent sans passer par les remplacements des permanents. |
 
 ## js/forgeSansMarqueurs.js
 

@@ -23,6 +23,10 @@
      (`Count$Madness.A.B`), le domaine d'un autre joueur
      (`TriggeredPlayer$DomainPlayer`), la force de la carte choisie, les
      blessures reçues ce tour par le joueur visé.
+   - Lot F232 : retenir ce qu'on dégage (Breaking Wave), des marqueurs sur
+     les cartes exilées (`ValidZone$ Exile`, Dust of Moments), se sacrifier
+     soi-même (`ValidCard$ Card.Self`), manifester des cartes désignées puis
+     mélanger (Ghastly Conscription, Jeskai Infiltrator).
    ===================================================================== */
 
 /* Une créature retenue, même si elle a changé d'identifiant depuis. */
@@ -136,3 +140,61 @@ exprEtendue = (g => function (P, tete, q, env) {
   return g(P, tete, q, env);
 })(exprEtendue);
 forgeSait('expr', 'Count$Madness', 'TriggeredPlayer$DomainPlayer', 'TargetedPlayer$DamageThisTurn', 'ChosenCard$CardPower');
+
+/* —— Des paramètres isolés ———————————————————————————————————————————— */
+
+FORGE_API.UntapAll.gen = (g => function* (P, t, env) {
+  if (t.RememberUntapped !== 'True') return yield* g(P, t, env);
+  const engages = objetsZone(P, 'champ').filter(o => o.engage);
+  yield* g(P, t, env);
+  engages.filter(o => !o.engage).forEach(o => retiensForge(env.ctx, o.id));
+})(FORGE_API.UntapAll.gen);
+forgeSait('param', 'UntapAll.RememberUntapped');
+
+/* Les cartes d'une zone autre que le champ (`ValidZone$ Exile`) : leurs marqueurs
+   de temps changent sans passer par les remplacements des permanents. */
+function objetsDeZoneForge(P, t, env) {
+  const zones = String(t.ValidZone || '').split(',').map(z => ZONES_FORGE[z.trim()]).filter(Boolean);
+  return [].concat(...zones.map(z => objetsZone(P, z))).filter(o => forgeValideObjet(P, o, t.ValidCards || 'Card', env.src, env.ctrl, env));
+}
+FORGE_API.PutCounterAll.gen = (g => function* (P, t, env) {
+  if (!t.ValidZone || t.ValidZone === 'Battlefield') return yield* g(P, t, env);
+  const genre = genreMarqueur(t.CounterType), n = forgeNombre(P, t.CounterNum || 1, env);
+  objetsDeZoneForge(P, t, env).forEach(o => {
+    if (genre === 'time' && o.suspendu) o.temps = (o.temps || 0) + n; else o.marq[genre] = (o.marq[genre] || 0) + n;
+    P.ver++;
+  });
+})(FORGE_API.PutCounterAll.gen);
+FORGE_API.RemoveCounterAll.gen = (g => function* (P, t, env) {
+  if (!t.ValidZone || t.ValidZone === 'Battlefield') return yield* g(P, t, env);
+  const genre = genreMarqueur(t.CounterType), n = forgeNombre(P, t.CounterNum || 1, env);
+  const avant = tempsEnExil(P);
+  objetsDeZoneForge(P, t, env).forEach(o => {
+    /* Le dernier marqueur de temps ôté d'une carte suspendue : on la lance, comme à l'entretien (js/jeuVariantes.js). */
+    if (genre === 'time' && o.suspendu) {
+      if (!o.temps) return;
+      o.temps = Math.max(0, o.temps - n); P.ver++;
+      if (!o.temps) P.enAttente.push({src: o.id, ctrl: o.prop, cap: CAP_SUSPENSION, evt: {t: 'etape', etape: P.etape, actif: P.actif}});
+    } else if (o.marq[genre]) { o.marq[genre] = Math.max(0, o.marq[genre] - n); P.ver++; }
+  });
+  emetTempsRetires(P, avant, env.ctrl);
+})(FORGE_API.RemoveCounterAll.gen);
+forgeSait('param', 'PutCounterAll.ValidZone');
+
+FORGE_API.Sacrifice.gen = (g => function* (P, t, env) {
+  return yield* g(P, t.ValidCard === 'Card.Self' && !t.SacValid ? {...t, SacValid: 'Self'} : t, env);
+})(FORGE_API.Sacrifice.gen);
+forgeSait('param', 'Sacrifice.ValidCard');
+forgeValeurs('Sacrifice.ValidCard', ['Card.Self']);
+
+/* Manifester les cartes désignées (exilées face cachée, retenues), puis mélanger. */
+FORGE_API.Manifest.gen = (g => function* (P, t, env) {
+  if (t.Defined) {
+    for (const o of forgeDefinis(P, t.Defined, env).filter(x => x && x.j == null && !x.lki && x.zone !== 'champ')) {
+      const n = yield* manifeste(P, env.ctrl, o.id);
+      if (n != null && t.RememberManifested === 'True') retiensForge(env.ctx, n);
+    }
+  } else yield* g(P, t, env);
+  if (t.Shuffle === 'True') melangeHasard(P.rng, P.joueurs[env.ctrl].bibliotheque);
+})(FORGE_API.Manifest.gen);
+forgeSait('param', 'Manifest.Shuffle', 'Manifest.Defined', 'Pump.OptionQuestion');
