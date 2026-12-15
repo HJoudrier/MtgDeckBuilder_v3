@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2499 fonctions**, 589 modules, 3631 Ko de JavaScript.
+**2500 fonctions**, 589 modules, 3632 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -412,7 +412,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEntretiensEffets.js`](#jsforgeentretienseffetsjs) | L'écho et l'entretien cumulatif qui ne se paient pas en mana | 1 | 85 |
 | [`forgeUniquesO.js`](#jsforgeuniquesojs) | D'autres tournures rares, suite de js/forgeUniquesN.js | 8 | 211 |
 | [`forgeUniquesP.js`](#jsforgeuniquespjs) | D'autres tournures rares, suite de js/forgeUniquesO.js | 4 | 259 |
-| [`forgeUniquesQ.js`](#jsforgeuniquesqjs) | D'autres tournures rares, suite de js/forgeUniquesP.js | 0 | 85 |
+| [`forgeUniquesQ.js`](#jsforgeuniquesqjs) | D'autres tournures rares, suite de js/forgeUniquesP.js | 1 | 116 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4945,13 +4945,18 @@ D'autres tournures rares, suite de js/forgeUniquesO.js. *4 fonctions, 259 lignes
 
 ## js/forgeUniquesQ.js
 
-D'autres tournures rares, suite de js/forgeUniquesP.js. *0 fonctions, 85 lignes, 4.9 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesP.js. *1 fonctions, 116 lignes, 6.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `sansRegard(t)` | `Mode$ LookYouChoose` (Mind Warp, Extortion) : on regarde la main au lieu qu'elle soit révélée, le choix est le même — celui du lanceur. |
 
 | Donnée | Rôle |
 |---|---|
 | `MEMOIRE_SEULE` | Un déclencheur statique sans zone qui ne fait que retenir ou oublier écoute de partout : Suffocation doit savoir, depuis la main, qu'un sort rouge vient de blesser son joueur. |
 | `ZONES_MEMOIRE` | — |
 | `ENCORE_VALEUR` | `Encore:X:XAlternative$ Number$ConvertedManaCost` (Graywaters Fixer) : X est la valeur de mana de la carte qui le reçoit, du mana générique. |
+| `DEFENSEUR_CONTROLE_LISTE` | `UnlessDefender$ controlsEnchantment,Permanent.enchanted` (Godhunter Octopus) : la virgule sépare des filtres de carte, l'un ou l'autre suffit. |
 
 ## js/forgeCiblesPile.js
 

@@ -12,6 +12,9 @@
 
    Lot F250 : faire gagner des points de vie à chaque autre joueur en guise de
    coût (Reverent Silence), l'encore accordé dont X est la valeur de mana.
+
+   Lot F251 : la défausse choisie par qui regarde la main (`LookYouChoose`),
+   le défenseur qui contrôle l'un ou l'autre.
    ===================================================================== */
 
 /* —— Cleave ———————————————————————————————————————————————————————— */
@@ -85,3 +88,28 @@ paieAutreB = (g => function* (P, j, o, c) {
 const ENCORE_VALEUR = /^(\w+):X:XAlternative\$ Number\$ConvertedManaCost$/;
 motAccordable = (g => k => g(k.replace(ENCORE_VALEUR, '$1:1')))(motAccordable);
 defAvecMots = (g => (base, mots) => g(base, mots.map(k => k.replace(ENCORE_VALEUR, '$1:' + (base.mv || 0)))))(defAvecMots);
+
+/* —— Défausser au choix de qui regarde ———————————————————————————————————— */
+
+/* `Mode$ LookYouChoose` (Mind Warp, Extortion) : on regarde la main au lieu
+   qu'elle soit révélée, le choix est le même — celui du lanceur. La
+   défausse n'en connaissait pas le nom et ne faisait rien. */
+const sansRegard = t => t.Mode === 'LookYouChoose' ? {...t, Mode: 'RevealYouChoose'} : t;
+FORGE_API.Discard.gen = (g => function* (P, t, env) { return yield* g(P, sansRegard(t), env); })(FORGE_API.Discard.gen);
+FORGE_API.Discard.prepare = (p => function (t, op) { return p.call(this, sansRegard(t), op); })(FORGE_API.Discard.prepare);
+
+/* —— Le défenseur qui contrôle l'un ou l'autre ——————————————————————————— */
+
+/* `UnlessDefender$ controlsEnchantment,Permanent.enchanted` (Godhunter
+   Octopus) : la virgule sépare des filtres de carte, l'un ou l'autre suffit.
+   Le filtre de Forge sait déjà lire la liste entière. */
+const DEFENSEUR_CONTROLE_LISTE = /^(!)?controls(\w+(?:\.[^,]+)?(?:,\w+(?:\.[^,]+)?)+)$/;
+proprieteDefenseur = (g => function (P, d, prop, o) {
+  const m = DEFENSEUR_CONTROLE_LISTE.exec(prop);
+  if (!m) return g(P, d, prop, o);
+  const r = champDe(P, d).some(x => forgeValideObjet(P, x, m[2], o, o.ctrl, null, true));
+  return m[1] ? !r : r;
+})(proprieteDefenseur);
+statiqueTenable = (g => function (t) {
+  return g(t.UnlessDefender && DEFENSEUR_CONTROLE_LISTE.test(t.UnlessDefender) ? {...t, UnlessDefender: 'hasFewerCreaturesInPlayThanYou'} : t);
+})(statiqueTenable);
