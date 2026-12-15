@@ -242,7 +242,7 @@ function* activeCapacite(P, j, a) {
   }
   P.pile.push({id: P.prochainId++, capacite: true, source: o.id, lki, ctrl: j, effets, x, nom: o.def.nom, texte: k.texte || '', retires, engages: P.engagesCout || null, coutPaye: P.coutPaye || null, manaDeSources: pourC ? pourC.sources : null, manaTresors: pourC && typeof tresorsDe === 'function' ? tresorsDe(P, pourC.sources) : 0, manaDepense: pourC ? pourC.depense || null : null});
   jn(P, 'jn.active', {jo: P.joueurs[j].nom, carte: o.def.nom});
-  emet(P, {t: 'active', id: o.id, joueur: j, loyaute: k.genre === 'loyaute', lki});
+  emet(P, {t: 'active', id: o.id, joueur: j, loyaute: k.genre === 'loyaute', lki, cap: k});
   emetCibles(P, j, o, effets);
   return true;
 }

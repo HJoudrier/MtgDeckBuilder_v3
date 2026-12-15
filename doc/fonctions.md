@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2442 fonctions**, 560 modules, 3465 Ko de JavaScript.
+**2444 fonctions**, 561 modules, 3469 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -384,6 +384,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesB.js`](#jsforgeuniquesbjs) | Lot F199 : ce qu'une seule carte demandait, II | 0 | 110 |
 | [`forgePompesAccords.js`](#jsforgepompesaccordsjs) | Lot F200 : protection, équipement et | 6 | 112 |
 | [`forgeUniquesC.js`](#jsforgeuniquescjs) | Lot F201 : ce qu'une seule carte demandait, III | 1 | 132 |
+| [`forgeUniquesD.js`](#jsforgeuniquesdjs) | Lot F202 : ce qu'une seule carte demandait, IV | 2 | 80 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4614,6 +4615,15 @@ Lot F201 : ce qu'une seule carte demandait, III. *1 fonctions, 132 lignes, 7 Ko.
 | Fonction | Rôle |
 |---|---|
 | `retireMarqueursFin(P, quand)` | — |
+
+## js/forgeUniquesD.js
+
+Lot F202 : ce qu'une seule carte demandait, IV. *2 fonctions, 80 lignes, 4.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `tempsEnExil(P)` | —— Les marqueurs de temps d'une carte suspendue ——————————————————— |
+| `emetTempsRetires(P, avant, par)` | Celui qui retire est nommé (`par`) : le déclencheur « whenever you remove » le lit (js/forgeUniquesC.js). |
 
 ## js/forgeCiblesPile.js
 
