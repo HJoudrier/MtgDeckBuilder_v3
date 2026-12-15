@@ -184,3 +184,28 @@ FORGE_MODES.ChangesZone = (j => (P, t, e, s, env) => j(P, t, e, s, env) &&
   (!t.ExcludedDestinations || !(e.t === 'zone' ? t.ExcludedDestinations.split(',').some(z => ZONES_FORGE[z.trim()] === e.vers)
     : t.ExcludedDestinations.split(',').some(z => z.trim() === 'Battlefield'))))(FORGE_MODES.ChangesZone);
 forgeSait('param', 'ChangesZone.ExcludedDestinations');
+
+/* —— F245 : finir la phase de combat ———————————————————————————————— */
+
+/* « Cast only during combat » : `ConditionPhases$ BeginCombat->EndCombat`, une plage comme celles d'`ActivationPhases$`. */
+conditionForge = (g => function (P, t, env) {
+  if (!t.ConditionPhases || !/->/.test(t.ConditionPhases)) return g(P, t, env);
+  return dansPhases(P, t.ConditionPhases) && g(P, {...t, ConditionPhases: undefined}, env);
+})(conditionForge);
+
+/* « End the combat phase » (Mandate of Peace, Merciful Mandate) : attaquants et bloqueurs quittent le combat, tout ce
+   qui est sur la pile part en exil, ce sort compris, et les étapes de combat qui restent n'ont pas lieu. */
+forgeEffet('EndCombatPhase', ['Optional'], function* (P, t, env) {
+  if (!dansPhases(P, 'BeginCombat->EndCombat')) return;
+  if (t.Optional === 'True' && (yield question(P, env.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.finirCombat'), source: env.ctx.source})) !== 1) return;
+  for (const it of P.pile.splice(0)) if (it.sort && obj(P, it.id)) deplace(P, it.id, 'exil');
+  if (env.src && env.src.zone === 'pile') env.src.exilApres = true;
+  if (P.combat) { P.combat.attaquants.clear(); P.combat.bloqueurs.clear(); P.combat.bloquesPar.clear(); }
+  P.combatFini = true; P.sansCombat = true; P.ver++;
+  jn(P, 'jn.combatFini', {});
+}, (t, op) => { op.op = 'forge'; op.hostile = false; });
+declareAttaquants = (g => function* (P) {
+  if (P.combatFini) { P.combat = null; return 0; }
+  return yield* g(P);
+})(declareAttaquants);
+finCombat = (g => function (P) { g(P); P.combatFini = false; })(finCombat);
