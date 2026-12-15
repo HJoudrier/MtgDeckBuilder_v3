@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2435 fonctions**, 558 modules, 3451 Ko de JavaScript.
+**2441 fonctions**, 559 modules, 3458 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -382,6 +382,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsZ.js`](#jsforgeparamszjs) | Lot F197 : des paramètres isolés | 0 | 105 |
 | [`forgeUniques.js`](#jsforgeuniquesjs) | Lot F198 : ce qu'une seule carte demandait | 1 | 111 |
 | [`forgeUniquesB.js`](#jsforgeuniquesbjs) | Lot F199 : ce qu'une seule carte demandait, II | 0 | 110 |
+| [`forgePompesAccords.js`](#jsforgepompesaccordsjs) | Lot F200 : protection, équipement et | 6 | 112 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4586,6 +4587,24 @@ Lot F198 : ce qu'une seule carte demandait. *1 fonctions, 111 lignes, 6.6 Ko.*
 ## js/forgeUniquesB.js
 
 Lot F199 : ce qu'une seule carte demandait, II. *0 fonctions, 110 lignes, 6.5 Ko.*
+
+## js/forgePompesAccords.js
+
+Lot F200 : protection, équipement et. *6 fonctions, 112 lignes, 6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `motsDe(t)` | — |
+| `filtreProtection(v)` | Les filtres de protection écrits pour un sort (`Spell.Instant`) se lisent sur la carte du sort. |
+| `protectionsAccordees(t)` | — |
+| `coutTotal(c)` | —— Un second coût d'équipement ————————————————————————————————————— |
+| `motsAPart(t)` | Ce que la pompe de base ne doit pas voir : l'équipement perpétuel, la mobilisation d'un sort. |
+| `seulsAPart(t, reste)` | Une pompe sur la pile qui n'accorde que ces mots : la pompe de base, qui ne sait pas la pile, n'a rien à faire. |
+
+| Donnée | Rôle |
+|---|---|
+| `KW_PROTECTION_ACCORDEE` | — |
+| `KW_EQUIPE` | —— Les mots retirés de la pompe, accordés à part —————————————————————— |
 
 ## js/forgeCiblesPile.js
 

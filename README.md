@@ -295,6 +295,7 @@ js/                 modules, chargés dans cet ordre :
   forgeParamsZ.js       paramètres isolés : Adamant d'entrée, premier lot de jetons, réduction par étape, combat qui exile, dernier tour d'un joueur
   forgeUniques.js       ce qu'une seule carte demandait : bouclier de combat, Threshold d'étape, terre engagée pour du mana, part de dégâts exacte
   forgeUniquesB.js      ce qu'une seule carte demandait, II : défenseur empoisonné, sort sans mana de couleur, régénérations du tour, dégager exactement N
+  forgePompesAccords.js protection accordée pour le tour ou pour toujours ; second coût d'équipement perpétuel ; mobilisation d'un sort sur la pile
   forgeCouleursTout.js  Colors$ All : devenir des cinq couleurs (Tam, Mindful First-Year)
   forgeAttaches.js      « whenever it becomes attached » : l'évènement `attache`, `TriggeredTarget` comme hôte
   forgeDeclencheursG.js fourrager (`Forage`), `CounterTypeAddedAll`, `Taps | NoResolvingCheck`
