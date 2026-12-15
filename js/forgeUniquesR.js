@@ -7,6 +7,10 @@
      de plus, accordée depuis le champ ;
    - exiler un sort de la pile en guise de coût (Nivmagus Elemental,
      Dragon's Approach).
+
+   Lot F255 : les coûts « unless » qui ne se payaient jamais — quantité tirée
+   d'une SVar, coût de mana de la carte, faire piocher un joueur, poser un
+   marqueur — et la couverture qui refuse désormais ceux qu'on ne lit pas.
    ===================================================================== */
 
 /* —— Les Defilers ——————————————————————————————————————————————————————— */
@@ -59,3 +63,62 @@ paieAutreB = (g => function* (P, j, o, c) {
   }
   yield* g(P, j, o, c);
 })(paieAutreB);
+
+/* —— Les coûts « unless » qui se lisaient mal ——————————————————————————— */
+
+/* `PayLife<Y>`, `DamageYou<X>`, `Discard<Y/Card>`, `PayEnergy<N>` : la
+   quantité est une SVar, calculée au moment de payer. `DefinedCost_Self`
+   (Pendrell Flux, Essence Leak) : le coût de mana de la carte qui porte la
+   capacité. Sans cela le coût restait illisible, donc jamais payé. */
+const QUANTITE_NOMMEE = /<([A-Z]\w*)\b/g;
+/* `Draw<1/Player.Activator>` (Shakedown Heavy, Academy Loremaster, Kuroki) :
+   payer, c'est faire piocher ce joueur-là — le contrôleur de la capacité,
+   le joueur du déclencheur ou le joueur visé. */
+const PIOCHE_DE = /\s*Draw<(\d+)\/Player\.(Activator|TriggeredPlayer|targetedBy)>/;
+const PIOCHEUR = {Activator: 'You', TriggeredPlayer: 'TriggeredPlayer', targetedBy: 'Targeted'};
+/* `AddCounter<1/M1M1/Creature.YouCtrl/…>` (Tourach's Chant) : le payeur
+   pose le marqueur sur une créature à lui ; `…/CARDNAME>` (Cheering Crowd) :
+   sur la carte même. Sur la créature visée (Sanctuary Wall), non. */
+const MARQUEUR_UNLESS = /^AddCounter<(\d+)\/(\w+)\/(CARDNAME|Creature\.YouCtrl)(?:\/[^>]*)?>$/;
+coutUnless = (g => function (P, v, env) {
+  const s = String(v || '').trim(), d = PIOCHE_DE.exec(s), k = MARQUEUR_UNLESS.exec(s);
+  if (k) return {cout: {mana: coutManaVide(), marqueurPaye: {n: +k[1], genre: genreMarqueur(k[2]), soi: k[3] === 'CARDNAME'}}};
+  if (d) {
+    const reste = s.replace(PIOCHE_DE, '').trim(), c = reste ? coutUnless(P, reste, env) : {cout: {mana: coutManaVide()}};
+    const j = forgeDefinis(P, PIOCHEUR[d[2]], env).map(x => joueurDe(x)).find(x => x != null);
+    return c && j != null ? {...c, cout: {...c.cout, piocheDe: {j, n: +d[1]}}} : null;
+  }
+  if (s === 'DefinedCost_Self') {
+    const src = env.src && (env.src.lki ? env.src : obj(P, env.src.id) || env.src);
+    return src && src.def && src.def.cout ? {cout: {mana: src.def.cout}} : null;
+  }
+  const c = g(P, v, env);
+  if (c || !QUANTITE_NOMMEE.test(s)) return c;
+  const n = s.replace(QUANTITE_NOMMEE, (m, nom) => nom === 'X' || (env.face && env.face.svars[nom] != null) ? '<' + Math.max(0, forgeNombre(P, nom, env)) : m);
+  return n !== s ? g(P, n, env) : null;
+})(coutUnless);
+
+/* La couverture : un coût « unless » qu'on ne sait pas lire rend la carte
+   incomplète (Tourach's Chant, Kuroki) ; il passait inaperçu, n'étant qu'une
+   suite de mots-clés de coût connus. */
+const unlessLisible = s => /^\w+$/.test(s) || MARQUEUR_UNLESS.test(s) || PIOCHE_DE.test(s) && (!s.replace(PIOCHE_DE, '').trim() || unlessLisible(s.replace(PIOCHE_DE, '').trim())) ||
+  !!coutForge(s.replace(QUANTITE_NOMMEE, '<1'));
+CHAMPS_COUTS_B.push('piocheDe', 'marqueurPaye');
+const porteursMarqueur = (P, j, o, m) => m.soi ? (o && o.zone === 'champ' ? [o.id] : []) : champDe(P, j).filter(estCreature).map(x => x.id);
+coutAutrePossibleB = (g => function (P, j, o, c) {
+  return (!c.marqueurPaye || porteursMarqueur(P, j, o, c.marqueurPaye).length > 0) && g(P, j, o, c);
+})(coutAutrePossibleB);
+paieAutreB = (g => function* (P, j, o, c) {
+  if (c.piocheDe) yield* pioche(P, c.piocheDe.j, c.piocheDe.n);
+  const m = c.marqueurPaye;
+  if (m) {
+    const l = porteursMarqueur(P, j, o, m);
+    const pris = m.soi ? l : yield* choisitCartes(P, j, l, 1, msg('qv.poserMarqueur'), undefined, 1);
+    pris.forEach(id => poseMarqueurs(P, obj(P, id), m.genre, m.n, o));
+  }
+  yield* g(P, j, o, c);
+})(paieAutreB);
+elementsTable = (g => function (face, t, genre, out, vus) {
+  if (t.UnlessCost && !unlessLisible(String(t.UnlessCost).trim())) out.add('cout:UnlessCost ' + t.UnlessCost);
+  return g(face, t, genre, out, vus);
+})(elementsTable);

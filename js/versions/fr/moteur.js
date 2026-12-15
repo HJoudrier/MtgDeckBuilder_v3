@@ -236,6 +236,7 @@ Object.assign(VERSION_FR, {
   'q.forceTotale': "Choisir des créatures, de force totale {n} au plus",
   'qv.retirerMarqueur': "Retirer un marqueur",
   'qv.retirerMarqueurs': "Retirer des marqueurs",
+  'qv.poserMarqueur': "Poser un marqueur",
   'q.nouvelleCible': "Nouvelle cible pour {carte}",
   'q.revelerRemettre': "Révéler {carte} et le remettre sur votre bibliothèque ?",
   'qv.piocherN': "Piocher {n}",

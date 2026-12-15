@@ -236,6 +236,7 @@ Object.assign(VERSION_EN, {
   'q.forceTotale': "Choose creatures with total power {n} or less",
   'qv.retirerMarqueur': "Remove a counter",
   'qv.retirerMarqueurs': "Remove counters",
+  'qv.poserMarqueur': "Put a counter",
   'q.nouvelleCible': "New target for {carte}",
   'q.revelerRemettre': "Reveal {carte} and put it back on top of your library?",
   'qv.piocherN': "Draw {n}",
