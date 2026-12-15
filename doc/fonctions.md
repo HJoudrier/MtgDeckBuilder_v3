@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2487 fonctions**, 586 modules, 3597 Ko de JavaScript.
+**2490 fonctions**, 587 modules, 3601 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -410,6 +410,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeSansMarqueurs.js`](#jsforgesansmarqueursjs) | Lot F227 : « players can't get counters », | 3 | 60 |
 | [`forgeUniquesN.js`](#jsforgeuniquesnjs) | Des tournures qui ne reviennent que sur deux ou trois cartes | 2 | 198 |
 | [`forgeEntretiensEffets.js`](#jsforgeentretienseffetsjs) | L'écho et l'entretien cumulatif qui ne se paient pas en mana | 1 | 85 |
+| [`forgeUniquesO.js`](#jsforgeuniquesojs) | D'autres tournures rares, suite de js/forgeUniquesN.js | 3 | 73 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4898,6 +4899,20 @@ L'écho et l'entretien cumulatif qui ne se paient pas en mana. *1 fonctions, 85 
 | Donnée | Rôle |
 |---|---|
 | `CUMUL_EFFETS_B` | Chaque forme : l'effet d'un paiement, écrit en Forge, et ce qu'il faut sur la table pour en faire `k`. |
+
+## js/forgeUniquesO.js
+
+D'autres tournures rares, suite de js/forgeUniquesN.js. *3 fonctions, 73 lignes, 4.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `sansTextesDePile(t)` | Une capacité sans ses textes d'affichage ; le contre d'un sort, pour chaque sort qui répond. |
+| `statiquesPropresDuSort(P, s, mode)` | `EffectZone$ Stack` (Banefire, Demonfire, Dream Leash) : la statique vaut tant que le sort se lance ou se résout. |
+| `avecXDuSort(P, s, env)` | « If X is 5 or more » : le X payé se lit sur la pile, que l'environnement d'une statique ou d'un remplacement ne porte pas. |
+
+| Donnée | Rôle |
+|---|---|
+| `SOI_LE_SORT` | — |
 
 ## js/forgeCiblesPile.js
 
