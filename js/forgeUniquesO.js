@@ -133,3 +133,59 @@ FORGE_API.Discard.gen = (g => function* (P, t, env) {
 FORGE_API.Discard.prepare = (p => function (t, op) {
   return p.call(this, defausseRegardeeFacultative(t) ? {...t, Optional: undefined} : t, op);
 })(FORGE_API.Discard.prepare);
+
+/* —— F238 : attaquer un joueur désigné ———————————————————————————————— */
+
+/* « Attacks you each combat if able » (Alluring Siren), « attacks the chosen player » (Ruhan), « attack enchanted creature's
+   controller » (Public Enemy) : la statique force l'attaque (`doitAttaquer()`), et le défenseur se lit comme pour l'incitation. */
+const ATTAQUE_DESIGNEE = /^(You|ChosenPlayer|RememberedPlayer|EnchantedController|Player\.IsRemembered)$/;
+
+statiqueTenable = (g => function (t) {
+  return t.Mode === 'MustAttack' && ATTAQUE_DESIGNEE.test(t.MustAttack || '') ? g({...t, MustAttack: undefined}) : g(t);
+})(statiqueTenable);
+
+/* Le joueur qu'une statique impose à cet attaquant, ou `null`. */
+function joueurImpose(P, o) {
+  for (const {src, s} of statiquesMode(P, 'MustAttack')) {
+    if (!ATTAQUE_DESIGNEE.test(s.t.MustAttack || '')) continue;
+    const env = envStatique(src, s);
+    if (!objetOuRien(P, o, s.t.ValidCreature, src, env) || !conditionForge(P, s.t, env)) continue;
+    const v = s.t.MustAttack === 'RememberedPlayer' ? 'Player.IsRemembered' : s.t.MustAttack;
+    const j = forgeDefinis(P, v, env).map(x => joueurDe(x)).find(x => x != null && x !== o.ctrl);
+    if (j != null) return j;
+  }
+  return null;
+}
+
+defenseurIncite = (g => function (P, o, defenseurs, def) {
+  const j = statiquesMode(P, 'MustAttack').length ? joueurImpose(P, o) : null;
+  const d = j != null ? defenseurs.find(x => x.j === j && attaquePermise(P, o, x) && !taxeAttaque(P, o, x)) : null;
+  return d || g(P, o, defenseurs, def);
+})(defenseurIncite);
+
+/* —— F238 : ne pas se dégager au prochain dégagement ——————————————————— */
+
+/* Exhaustion, Misstep, Mana Vapors : un effet accorde « doesn't untap during your next untap step » aux permanents d'un joueur,
+   et s'exile au début de son dégagement. Le moteur tient déjà ce drapeau (`o.exerce`, js/jeuTour.js) : il se pose à la
+   résolution sur chaque permanent visé. */
+const KW_PAS_DE_DEGAGEMENT = "This card doesn't untap during your next untap step.";
+function statiqueEngourdit(t, face) {
+  const noms = String(t.StaticAbilities || '').split(',').map(x => x.trim()).filter(Boolean);
+  const trig = face && face.svars[t.Triggers || ''], s = noms.length === 1 && face && face.svars[noms[0]] ? forgeTable(face.svars[noms[0]]) : null;
+  if (!s || t.Duration !== 'Permanent' || t.ReplacementEffects || t.Abilities || !trig) return null;
+  const tr = forgeTable(trig), ex = face.svars[tr.Execute || ''];
+  if (tr.Mode !== 'Phase' || tr.Phase !== 'Untap' || tr.Static !== 'True' || !/^DB\$ ChangeZone \| Defined\$ Self \| Origin\$ Command \| Destination\$ Exile$/.test(ex || '')) return null;
+  const autres = Object.keys(s).filter(k => !/^(Mode|AffectedZone|Affected|AddHiddenKeyword|Description)$/.test(k));
+  return s.Mode === 'Continuous' && s.AddHiddenKeyword === KW_PAS_DE_DEGAGEMENT && s.Affected && !autres.length && (!s.AffectedZone || s.AffectedZone === 'Battlefield') ? s : null;
+}
+
+FORGE_API.Effect.prepare = (p => (t, op) => !!statiqueEngourdit(t, op && op.face) || p(t, op))(FORGE_API.Effect.prepare);
+FORGE_API.Effect.gen = (g => function* (P, t, env) {
+  const s = statiqueEngourdit(t, env.face);
+  if (!s) return yield* g(P, t, env);
+  const ctx = {...env.ctx, memo: [], memoJ: []};
+  forgeDefinis(P, t.RememberObjects || 'Targeted', env).forEach(x => retiensForge(ctx, x));
+  const env2 = {...env, ctx};
+  objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, s.Affected, env.src, env.ctrl, env2)).forEach(o => { o.exerce = true; });
+  P.ver++;
+})(FORGE_API.Effect.gen);
