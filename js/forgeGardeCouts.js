@@ -17,7 +17,9 @@ motCleForge = (g => function (def, k, face, jetons) {
   return true;
 })(motCleForge);
 
+/* L'instantané que rend le paiement (la carte exilée ou sacrifiée en coût) passe tel quel : encore et embaumement le lisent. */
 paieAutre = (g => function* (P, j, o, c) {
-  yield* g(P, j, o, c);
+  const lki = yield* g(P, j, o, c);
   if (c.poisonSoi) { P.joueurs[j].poison += c.poisonSoi; P.ver++; }
+  return lki;
 })(paieAutre);

@@ -9,6 +9,9 @@
 
    Lot F249 : les remises à zéro de Forge au nettoyage (`Phase$ Cleanup |
    Static$ True`), et la mémoire qui écoute depuis la main.
+
+   Lot F250 : faire gagner des points de vie à chaque autre joueur en guise de
+   coût (Reverent Silence), l'encore accordé dont X est la valeur de mana.
    ===================================================================== */
 
 /* —— Cleave ———————————————————————————————————————————————————————— */
@@ -62,3 +65,23 @@ nettoyage = (g => function* (P) {
   if (P.suitesRemp && P.suitesRemp.length) yield* joueSuitesRemplacement(P);
   return yield* g(P);
 })(nettoyage);
+
+/* —— Faire gagner des points de vie, en guise de coût ——————————————————— */
+
+/* `GainLife<6/Player.Other/*>` (Reverent Silence) : chaque autre joueur en
+   gagne. La forme d'un seul adversaire est lue par js/forgeInstantsC.js. */
+COUTS_B.GainLife = (g => (c, n, p) => p[1] === 'Player.Other' ? !!(c.autresGagnent = n) : g(c, n, p))(COUTS_B.GainLife);
+CHAMPS_COUTS_B.push('autresGagnent');
+paieAutreB = (g => function* (P, j, o, c) {
+  if (c.autresGagnent) vivants(P).filter(J => J.i !== j).forEach(J => gagneVie(P, J.i, c.autresGagnent));
+  yield* g(P, j, o, c);
+})(paieAutreB);
+
+/* —— L'encore dont le coût est la valeur de mana —————————————————————————— */
+
+/* `Encore:X:XAlternative$ Number$ConvertedManaCost` (Graywaters Fixer) :
+   X est la valeur de mana de la carte qui le reçoit, du mana générique. La
+   définition augmentée l'écrit en clair, carte par carte. */
+const ENCORE_VALEUR = /^(\w+):X:XAlternative\$ Number\$ConvertedManaCost$/;
+motAccordable = (g => k => g(k.replace(ENCORE_VALEUR, '$1:1')))(motAccordable);
+defAvecMots = (g => (base, mots) => g(base, mots.map(k => k.replace(ENCORE_VALEUR, '$1:' + (base.mv || 0)))))(defAvecMots);
