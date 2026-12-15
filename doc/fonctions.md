@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2495 fonctions**, 587 modules, 3608 Ko de JavaScript.
+**2495 fonctions**, 587 modules, 3609 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -410,7 +410,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeSansMarqueurs.js`](#jsforgesansmarqueursjs) | Lot F227 : « players can't get counters », | 3 | 60 |
 | [`forgeUniquesN.js`](#jsforgeuniquesnjs) | Des tournures qui ne reviennent que sur deux ou trois cartes | 2 | 198 |
 | [`forgeEntretiensEffets.js`](#jsforgeentretienseffetsjs) | L'écho et l'entretien cumulatif qui ne se paient pas en mana | 1 | 85 |
-| [`forgeUniquesO.js`](#jsforgeuniquesojs) | D'autres tournures rares, suite de js/forgeUniquesN.js | 8 | 192 |
+| [`forgeUniquesO.js`](#jsforgeuniquesojs) | D'autres tournures rares, suite de js/forgeUniquesN.js | 8 | 211 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4902,7 +4902,7 @@ L'écho et l'entretien cumulatif qui ne se paient pas en mana. *1 fonctions, 85 
 
 ## js/forgeUniquesO.js
 
-D'autres tournures rares, suite de js/forgeUniquesN.js. *8 fonctions, 192 lignes, 11 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesN.js. *8 fonctions, 211 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4921,6 +4921,7 @@ D'autres tournures rares, suite de js/forgeUniquesN.js. *8 fonctions, 192 lignes
 | `SUPERS_ANIMES` | « Becomes snow », « isn't snow » (Thermal Flux) : un supertype animé va aux supertypes, non aux sous-types où l'animation rangeait tout ce qui n'est pas un type de carte —… |
 | `ATTAQUE_DESIGNEE` | « Attacks you each combat if able » (Alluring Siren), « attacks the chosen player » (Ruhan), « attack enchanted creature's controller » (Public Enemy) : la statique force l'attaque… |
 | `KW_PAS_DE_DEGAGEMENT` | Exhaustion, Misstep, Mana Vapors : un effet accorde « doesn't untap during your next untap step » aux permanents d'un joueur, et s'exile au début de son dégagement. |
+| `DEFENSEUR_PROPRIETE_B` | Les conditions sur le défenseur que le moteur ne lisait pas : le poison (Chained Throatseeker), la couronne (Crown-Hunter Hireling), le compte de terrains (Monstrous Hound), le cimetière… |
 
 ## js/forgeCiblesPile.js
 

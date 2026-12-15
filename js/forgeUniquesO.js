@@ -189,3 +189,22 @@ FORGE_API.Effect.gen = (g => function* (P, t, env) {
   objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, s.Affected, env.src, env.ctrl, env2)).forEach(o => { o.exerce = true; });
   P.ver++;
 })(FORGE_API.Effect.gen);
+
+/* —— F239 : « can't attack unless defending player… » ——————————————————— */
+
+/* Les conditions sur le défenseur que le moteur ne lisait pas : le poison (Chained Throatseeker), la couronne
+   (Crown-Hunter Hireling), le compte de terrains (Monstrous Hound), le cimetière garni (Vantress Gargoyle). */
+const DEFENSEUR_PROPRIETE_B = /^(!)?(IsPoisoned|isMonarch|hasFewerLandsInPlayThanYou|HasCardsInGraveyard_Card_GE(\d+))$/;
+proprieteDefenseur = (g => function (P, d, prop, o) {
+  const m = DEFENSEUR_PROPRIETE_B.exec(prop);
+  if (!m) return g(P, d, prop, o);
+  const J = P.joueurs[d], terrains = j => champDe(P, j).filter(x => estType(x, 'land')).length;
+  const r = m[2] === 'IsPoisoned' ? (J.poison || 0) > 0 : m[2] === 'isMonarch' ? P.monarque === d
+    : m[2] === 'hasFewerLandsInPlayThanYou' ? terrains(d) < terrains(o.ctrl) : J.cimetiere.length >= +m[3];
+  return m[1] ? !r : r;
+})(proprieteDefenseur);
+
+statiqueTenable = (g => function (t) {
+  if (t.UnlessDefender && DEFENSEUR_PROPRIETE_B.test(t.UnlessDefender)) return g({...t, UnlessDefender: 'hasFewerCreaturesInPlayThanYou'});
+  return g(t);
+})(statiqueTenable);
