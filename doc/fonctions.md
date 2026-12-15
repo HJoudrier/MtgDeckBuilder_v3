@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2459 fonctions**, 567 modules, 3510 Ko de JavaScript.
+**2460 fonctions**, 568 modules, 3515 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -391,6 +391,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesG.js`](#jsforgeuniquesgjs) | Lot F206 : des mots à valeur hors du champ, des | 5 | 202 |
 | [`forgeDeclencheursJ.js`](#jsforgedeclencheursjjs) | Lot F207 : des gestes qui deviennent des | 2 | 99 |
 | [`forgeUniquesH.js`](#jsforgeuniqueshjs) | Lots F208 et F209 : la vie, la pioche par le bas, | 5 | 134 |
+| [`forgeUniquesI.js`](#jsforgeuniquesijs) | Lot F210 : préparée, portes, permissions de | 1 | 83 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4690,6 +4691,14 @@ Lots F208 et F209 : la vie, la pioche par le bas,. *5 fonctions, 134 lignes, 8.1
 | `celeritePretee(P, o)` | — |
 | `motsPartages(P, liste, zone, filtre, env)` | « Gains flying if you control a creature with flying. |
 | `partageLisible(v)` | — |
+
+## js/forgeUniquesI.js
+
+Lot F210 : préparée, portes, permissions de. *1 fonctions, 83 lignes, 4.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `portesOuvertes(P, j)` | —— Les portes ouvertes ——————————————————————————————————————————————— |
 
 ## js/forgeCiblesPile.js
 
