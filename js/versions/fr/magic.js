@@ -70,6 +70,7 @@ Object.assign(VERSION_FR, {
   'variante.gratuit': "sans payer son coût",
   'variante.convertie': "convertie",
   'variante.complot': "complot",
+  'variante.profane': "vie payée pour la couleur",
   'act.zone.commandant': "commandant",
   'act.zone.flashback': "flashback",
   'act.depuis': "depuis {zone}",

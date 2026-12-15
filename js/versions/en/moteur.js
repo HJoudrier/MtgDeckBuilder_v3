@@ -170,6 +170,7 @@ Object.assign(VERSION_EN, {
   'cap.equiper': "Equip: attach this Equipment to target creature.",
   'q.pv.taxeAttaque': "Pay {{n}} to attack?",
   'qv.exilerUnCimetiere': "Exile from a graveyard",
+  'qv.exilerPile': "Exile a spell from the stack",
   'qv.exilVersCimetiere': "From exile to the graveyard",
   'qv.sousBibliotheque': "To the bottom of the library",
   'qv.champion': "Choose the creature to exile (or it is sacrificed)",

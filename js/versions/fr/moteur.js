@@ -170,6 +170,7 @@ Object.assign(VERSION_FR, {
   'cap.equiper': "Équiper : attache cet équipement à la créature visée.",
   'q.pv.taxeAttaque': "Payer {{n}} pour attaquer ?",
   'qv.exilerUnCimetiere': "Exiler d’un cimetière",
+  'qv.exilerPile': "Exiler un sort de la pile",
   'qv.exilVersCimetiere': "Du l’exil au cimetière",
   'qv.sousBibliotheque': "Sous la bibliothèque",
   'qv.champion': "Choisir la créature à exiler (sinon elle est sacrifiée)",
