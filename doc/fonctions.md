@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2475 fonctions**, 578 modules, 3554 Ko de JavaScript.
+**2475 fonctions**, 579 modules, 3556 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -402,6 +402,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDraft.js`](#jsforgedraftjs) | Lot F218 : « draft a card from CARDNAME's spellbook » | 0 | 24 |
 | [`forgeHeist.js`](#jsforgeheistjs) | Lot F219 : « heist target opponent's library » | 1 | 45 |
 | [`forgeJourNuit.js`](#jsforgejournuitjs) | Lot F220 : le jour et la nuit, par effet | 1 | 62 |
+| [`forgeMelanges.js`](#jsforgemelangesjs) | Lot F221 : « whenever a player shuffles their | 0 | 36 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4808,6 +4809,14 @@ Lot F220 : le jour et la nuit, par effet. *1 fonctions, 62 lignes, 2.9 Ko.*
 | Fonction | Rôle |
 |---|---|
 | `changeJourNuit(P, v)` | Le seul endroit où le jour et la nuit changent : la statique qui l'interdit est consultée, les faces s'accordent, et un vrai changement émet son évènement. |
+
+## js/forgeMelanges.js
+
+Lot F221 : « whenever a player shuffles their. *0 fonctions, 36 lignes, 1.5 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `PARTIE_DU_HASARD` | — |
 
 ## js/forgeCiblesPile.js
 
