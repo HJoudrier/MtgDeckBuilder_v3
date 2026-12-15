@@ -20,6 +20,9 @@
    Lot F258 : la boucle « pour chaque type de carte » (Atraxa, Grand Unifier).
 
    Lot F259 : des cibles qui partagent un type de carte (Daring Thief).
+
+   Lot F260 : un effet qui dort jusqu'au prochain tour de chaque adversaire
+   (Azor, the Lawbringer).
    ===================================================================== */
 
 /* —— Les Defilers ——————————————————————————————————————————————————————— */
@@ -224,3 +227,41 @@ candidatsDuControleur = (g => function (P, sl, cands, src, j, extra, choix) {
 })(candidatsDuControleur);
 FORGE_COMMUNS.add('TargetsWithSharedCardType');
 forgeSait('param', 'TargetsWithSharedCardType');
+
+/* —— « Pendant le prochain tour de ce joueur » ————————————————————————————— */
+
+/* Azor, the Lawbringer, Sphinx's Decree : chaque tour de boucle pose un effet
+   au nom du joueur (`EffectOwner$ Remembered`), qui dort jusqu'au prochain
+   tour de ce joueur et s'éteint à la fin de ce tour-là. Plutôt que de différer
+   la boucle, ce qui demanderait de garder une suite dans l'état de la partie,
+   l'effet est posé tout de suite avec son réveil (`attend`). Seules les
+   statiques savent dormir : la boucle refuse un effet qui porterait autre chose. */
+const effetEveille = (P, e) => !e.attend || (P.actif === e.attend.j && P.tour > e.attend.apres);
+
+FORGE_API.RepeatEach.gen = (g => function* (P, t, env) {
+  if (t.NextTurnForEachPlayer !== 'True') return yield* g(P, t, env);
+  const avant = new Set((P.effets || []).map(e => e.id));
+  const r = yield* g(P, t, env);
+  (P.effets || []).filter(e => !avant.has(e.id)).forEach(e => { e.fin = 'finProchainTour'; e.attend = {j: e.ctrl, apres: P.tour}; });
+  P.ver++;
+  return r;
+})(FORGE_API.RepeatEach.gen);
+FORGE_API.RepeatEach.prepare = (p => function (t, op) {
+  if (t.NextTurnForEachPlayer !== 'True') return p.call(this, t, op);
+  const s = op.face && op.face.svars[t.RepeatSubAbility], u = s && forgeTable(s);
+  const dort = u && forgeApi(u) === 'Effect' && u.EffectOwner === 'Remembered' && !u.Duration && !u.Triggers && !u.ReplacementEffects && !u.SubAbility;
+  return !!dort && !!t.RepeatPlayers && p.call(this, t, op);
+})(FORGE_API.RepeatEach.prepare);
+forgeSait('param', 'RepeatEach.NextTurnForEachPlayer');
+
+statiquesEnJeu = (g => function (P) {
+  const r = g(P);
+  return (P.effets || []).some(e => e.attend) ? r.filter(x => x.src.zone !== 'effet' || effetEveille(P, x.src)) : r;
+})(statiquesEnJeu);
+
+/* Le réveil change ce que les statiques valent : la version de l'état monte,
+   pour que les relevés gardés en mémoire se refassent. */
+debutDuTour = (g => function (P) {
+  g(P);
+  if ((P.effets || []).some(e => e.attend)) P.ver++;
+})(debutDuTour);
