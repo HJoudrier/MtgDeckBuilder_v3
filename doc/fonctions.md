@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2445 fonctions**, 563 modules, 3479 Ko de JavaScript.
+**2447 fonctions**, 564 modules, 3484 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -387,6 +387,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesD.js`](#jsforgeuniquesdjs) | Lot F202 : ce qu'une seule carte demandait, IV | 2 | 80 |
 | [`forgeUniquesE.js`](#jsforgeuniquesejs) | Lot F203 : ce qu'une seule carte demandait, V | 0 | 84 |
 | [`forgeDeclencheursI.js`](#jsforgedeclencheursijs) | Lot F204 : des déclencheurs nouveaux | 1 | 75 |
+| [`forgeUniquesF.js`](#jsforgeuniquesfjs) | Lot F205 : bloquer, garder ses blessures, conjurer | 2 | 96 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4638,6 +4639,15 @@ Lot F204 : des déclencheurs nouveaux. *1 fonctions, 75 lignes, 4.8 Ko.*
 | Fonction | Rôle |
 |---|---|
 | `exercees(l)` | L'exertion se lit sur le drapeau `exerce` : posé à l'attaque (js/forgeStatiquesB.js) ou par un coût (js/jeuCoutsB.js). |
+
+## js/forgeUniquesF.js
+
+Lot F205 : bloquer, garder ses blessures, conjurer. *2 fonctions, 96 lignes, 5.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `taxeBlocage(P, o)` | — |
+| `retireBloqueur(cb, b)` | — |
 
 ## js/forgeCiblesPile.js
 
