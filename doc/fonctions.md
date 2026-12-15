@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2479 fonctions**, 583 modules, 3566 Ko de JavaScript.
+**2479 fonctions**, 583 modules, 3568 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -406,7 +406,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeAssimilation.js`](#jsforgeassimilationjs) | Lot F222 : assimiler (Star Trek) | 0 | 32 |
 | [`forgeCopiesChaque.js`](#jsforgecopieschaquejs) | Lot F223 : « copy the spell for each other | 2 | 83 |
 | [`forgePaieFois.js`](#jsforgepaiefoisjs) | Lot F224 : « you may pay {1}{G} any number of | 1 | 50 |
-| [`forgeUniquesM.js`](#jsforgeuniquesmjs) | Lot F225 et suivants : des pièces isolées | 1 | 28 |
+| [`forgeUniquesM.js`](#jsforgeuniquesmjs) | Lot F225 et suivants : des pièces isolées | 1 | 57 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4853,7 +4853,7 @@ Lot F224 : « you may pay {1}{G} any number of. *1 fonctions, 50 lignes, 2.5 Ko.
 
 ## js/forgeUniquesM.js
 
-Lot F225 et suivants : des pièces isolées. *1 fonctions, 28 lignes, 1.3 Ko.*
+Lot F225 et suivants : des pièces isolées. *1 fonctions, 57 lignes, 3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
