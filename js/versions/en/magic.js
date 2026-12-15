@@ -65,6 +65,7 @@ Object.assign(VERSION_EN, {
   'variante.prowl': "prowl",
   'variante.cleave': "cleave",
   'variante.bestow': "bestow",
+  'variante.mutate': "mutate",
   'variante.airbend': "airbend",
   'variante.gratuit': "without paying its mana cost",
   'variante.convertie': "converted",
