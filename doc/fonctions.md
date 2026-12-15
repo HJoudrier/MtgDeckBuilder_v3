@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2452 fonctions**, 565 modules, 3496 Ko de JavaScript.
+**2454 fonctions**, 566 modules, 3502 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -389,6 +389,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDeclencheursI.js`](#jsforgedeclencheursijs) | Lot F204 : des déclencheurs nouveaux | 1 | 75 |
 | [`forgeUniquesF.js`](#jsforgeuniquesfjs) | Lot F205 : bloquer, garder ses blessures, conjurer | 2 | 96 |
 | [`forgeUniquesG.js`](#jsforgeuniquesgjs) | Lot F206 : des mots à valeur hors du champ, des | 5 | 202 |
+| [`forgeDeclencheursJ.js`](#jsforgedeclencheursjjs) | Lot F207 : des gestes qui deviennent des | 2 | 99 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4667,6 +4668,15 @@ Lot F206 : des mots à valeur hors du champ, des. *5 fonctions, 202 lignes, 11 K
 | `KW_ACCORDABLE` | Le moteur ne lit pas ces mots en bits (`motsForge()`) : il faut la définition entière, compilée de nouveau. |
 | `FACE_VIDE` | — |
 | `LETTRE_PRODUITE` | « A land that could produce {C} » (Obsidian Charmaw) : les capacités de mana de l'objet, telles qu'elles sont en jeu. |
+
+## js/forgeDeclencheursJ.js
+
+Lot F207 : des gestes qui deviennent des. *2 fonctions, 99 lignes, 6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `dephases(P)` | Ce qui était déphasé et se retrouve au champ : chaque chemin de retour passe par l'une de ces trois portes. |
+| `emetRetoursDePhase(P, avant)` | — |
 
 ## js/forgeCiblesPile.js
 
