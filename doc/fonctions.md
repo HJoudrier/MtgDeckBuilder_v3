@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2474 fonctions**, 577 modules, 3551 Ko de JavaScript.
+**2475 fonctions**, 578 modules, 3554 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -401,6 +401,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeSpecialisation.js`](#jsforgespecialisationjs) | Lot F217 : la spécialisation (Alchemy) | 1 | 83 |
 | [`forgeDraft.js`](#jsforgedraftjs) | Lot F218 : « draft a card from CARDNAME's spellbook » | 0 | 24 |
 | [`forgeHeist.js`](#jsforgeheistjs) | Lot F219 : « heist target opponent's library » | 1 | 45 |
+| [`forgeJourNuit.js`](#jsforgejournuitjs) | Lot F220 : le jour et la nuit, par effet | 1 | 62 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4799,6 +4800,14 @@ Lot F219 : « heist target opponent's library ». *1 fonctions, 45 lignes, 2.2 K
 |---|---|
 | `DEFS_VOLEES` | — |
 | `TEXTE_PERMIS_VOL` | — |
+
+## js/forgeJourNuit.js
+
+Lot F220 : le jour et la nuit, par effet. *1 fonctions, 62 lignes, 2.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `changeJourNuit(P, v)` | Le seul endroit où le jour et la nuit changent : la statique qui l'interdit est consultée, les faces s'accordent, et un vrai changement émet son évènement. |
 
 ## js/forgeCiblesPile.js
 
