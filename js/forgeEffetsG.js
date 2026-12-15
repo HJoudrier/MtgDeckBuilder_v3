@@ -115,6 +115,8 @@ forgeEffet('RollDice', ['Sides', 'Amount', 'Modifier', 'ResultSVar', 'ResultSubA
 forgeEffet('FlipCoin', ['WinSubAbility', 'LoseSubAbility', 'HeadsSubAbility', 'TailsSubAbility', 'NoCall'], function* (P, t, env) {
   const gagne = entierHasard(P.rng, 2) === 0;
   jn(P, 'jn.pileOuFace', {res: msg(gagne ? 'jn.gagneRes' : 'jn.perdu')});
+  /* « Whenever you win a coin flip » (js/forgeDeclencheursI.js) : sans appel, ni gagnant ni perdant. */
+  emet(P, {t: 'piece', joueur: env.ctrl, gagne: t.NoCall === 'True' ? null : gagne});
   yield* joueSous(P, env, gagne ? t.WinSubAbility || t.HeadsSubAbility : t.LoseSubAbility || t.TailsSubAbility);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; },
 {prepare: (t, op) => !t.Amount && !t.FlipUntilYouLose && sousEffets(op, [t.WinSubAbility, t.LoseSubAbility, t.HeadsSubAbility, t.TailsSubAbility])});

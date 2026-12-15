@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2444 fonctions**, 562 modules, 3474 Ko de JavaScript.
+**2445 fonctions**, 563 modules, 3479 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -142,7 +142,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsF.js`](#jsforgeeffetsfjs) | Les paramètres de plus des effets courants | 4 | 219 |
 | [`forgeCopiesB.js`](#jsforgecopiesbjs) | Des copies de plus (lot F81) | 0 | 43 |
 | [`forgeCopiesC.js`](#jsforgecopiescjs) | Des copies de plus, III (lot F89) | 0 | 66 |
-| [`forgeEffetsG.js`](#jsforgeeffetsgjs) | Les mécaniques de partie de Forge | 10 | 288 |
+| [`forgeEffetsG.js`](#jsforgeeffetsgjs) | Les mécaniques de partie de Forge | 10 | 290 |
 | [`forgeDephasage.js`](#jsforgedephasagejs) | Le phasing : hors du champ sans le quitter | 1 | 30 |
 | [`forgeEffetsH.js`](#jsforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 260 |
 | [`forgeEntrees.js`](#jsforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 9 | 159 |
@@ -305,7 +305,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEnchantementsC.js`](#jsforgeenchantementscjs) | Les enchantements d'EDHREC : des effets au détail | 1 | 115 |
 | [`forgeEnchantementsD.js`](#jsforgeenchantementsdjs) | Les enchantements d'EDHREC : des filtres, des déclencheurs | 0 | 122 |
 | [`forgeEnchantementsE.js`](#jsforgeenchantementsejs) | Les enchantements d'EDHREC : des effets au détail (suite) | 0 | 127 |
-| [`forgeEnchantementsF.js`](#jsforgeenchantementsfjs) | Les enchantements d'EDHREC : le hasard et la pile | 1 | 124 |
+| [`forgeEnchantementsF.js`](#jsforgeenchantementsfjs) | Les enchantements d'EDHREC : le hasard et la pile | 1 | 125 |
 | [`forgeEnchantementsG.js`](#jsforgeenchantementsgjs) | Les enchantements d'EDHREC : le déphasage | 1 | 83 |
 | [`forgeEnchantementsH.js`](#jsforgeenchantementshjs) | Les enchantements d'EDHREC : les types notés | 2 | 73 |
 | [`forgeBlocMultiple.js`](#jsforgeblocmultiplejs) | Un bloqueur qui arrête plusieurs attaquants | 4 | 52 |
@@ -386,6 +386,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesC.js`](#jsforgeuniquescjs) | Lot F201 : ce qu'une seule carte demandait, III | 1 | 132 |
 | [`forgeUniquesD.js`](#jsforgeuniquesdjs) | Lot F202 : ce qu'une seule carte demandait, IV | 2 | 80 |
 | [`forgeUniquesE.js`](#jsforgeuniquesejs) | Lot F203 : ce qu'une seule carte demandait, V | 0 | 84 |
+| [`forgeDeclencheursI.js`](#jsforgedeclencheursijs) | Lot F204 : des déclencheurs nouveaux | 1 | 75 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2461,7 +2462,7 @@ Des copies de plus, III (lot F89). *0 fonctions, 66 lignes, 4 Ko.*
 
 ## js/forgeEffetsG.js
 
-Les mécaniques de partie de Forge. *10 fonctions, 288 lignes, 20 Ko.*
+Les mécaniques de partie de Forge. *10 fonctions, 290 lignes, 20 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4057,7 +4058,7 @@ Les enchantements d'EDHREC : des effets au détail (suite). *0 fonctions, 127 li
 
 ## js/forgeEnchantementsF.js
 
-Les enchantements d'EDHREC : le hasard et la pile. *1 fonctions, 124 lignes, 7.3 Ko.*
+Les enchantements d'EDHREC : le hasard et la pile. *1 fonctions, 125 lignes, 7.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4629,6 +4630,14 @@ Lot F202 : ce qu'une seule carte demandait, IV. *2 fonctions, 80 lignes, 4.5 Ko.
 ## js/forgeUniquesE.js
 
 Lot F203 : ce qu'une seule carte demandait, V. *0 fonctions, 84 lignes, 5 Ko.*
+
+## js/forgeDeclencheursI.js
+
+Lot F204 : des déclencheurs nouveaux. *1 fonctions, 75 lignes, 4.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `exercees(l)` | L'exertion se lit sur le drapeau `exerce` : posé à l'attaque (js/forgeStatiquesB.js) ou par un coût (js/jeuCoutsB.js). |
 
 ## js/forgeCiblesPile.js
 
