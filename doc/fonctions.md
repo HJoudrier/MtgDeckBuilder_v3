@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2499 fonctions**, 588 modules, 3626 Ko de JavaScript.
+**2499 fonctions**, 589 modules, 3627 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -412,6 +412,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEntretiensEffets.js`](#jsforgeentretienseffetsjs) | L'écho et l'entretien cumulatif qui ne se paient pas en mana | 1 | 85 |
 | [`forgeUniquesO.js`](#jsforgeuniquesojs) | D'autres tournures rares, suite de js/forgeUniquesN.js | 8 | 211 |
 | [`forgeUniquesP.js`](#jsforgeuniquespjs) | D'autres tournures rares, suite de js/forgeUniquesO.js | 4 | 259 |
+| [`forgeUniquesQ.js`](#jsforgeuniquesqjs) | D'autres tournures rares, suite de js/forgeUniquesP.js | 0 | 22 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4941,6 +4942,10 @@ D'autres tournures rares, suite de js/forgeUniquesO.js. *4 fonctions, 259 lignes
 | `FAMILLES_CAPACITE` | « Exhaust abilities of other permanents you control cost {2} less » (Boom Scholar), et de même les capacités de mise sous tension (Hulk) et de vantardise (Dragonkin Berserker) : la… |
 | `FAMILLE_VISEE` | — |
 | `SA_VARIANTES` | « Whenever you cast a kicked spell » (Verazol), « when you cast a spell for its warp cost » (Cantor of the Refrain) : la façon de lancer reste sur le sort (`varianteLance`,… |
+
+## js/forgeUniquesQ.js
+
+D'autres tournures rares, suite de js/forgeUniquesP.js. *0 fonctions, 22 lignes, 1.4 Ko.*
 
 ## js/forgeCiblesPile.js
 
