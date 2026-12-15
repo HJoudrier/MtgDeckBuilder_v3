@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2434 fonctions**, 555 modules, 3432 Ko de JavaScript.
+**2434 fonctions**, 556 modules, 3438 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -379,6 +379,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsW.js`](#jsforgeparamswjs) | Lot F194 : partager avec un filtre, ce que le | 1 | 120 |
 | [`forgeParamsX.js`](#jsforgeparamsxjs) | Lot F195 : joueurs qui contrôlent le plus, dégâts | 2 | 147 |
 | [`forgeParamsY.js`](#jsforgeparamsyjs) | Lot F196 : prévention accordée, contexte du | 0 | 58 |
+| [`forgeParamsZ.js`](#jsforgeparamszjs) | Lot F197 : des paramètres isolés | 0 | 101 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4563,6 +4564,10 @@ Lot F195 : joueurs qui contrôlent le plus, dégâts. *2 fonctions, 147 lignes, 
 ## js/forgeParamsY.js
 
 Lot F196 : prévention accordée, contexte du. *0 fonctions, 58 lignes, 3.7 Ko.*
+
+## js/forgeParamsZ.js
+
+Lot F197 : des paramètres isolés. *0 fonctions, 101 lignes, 5.7 Ko.*
 
 ## js/forgeCiblesPile.js
 
