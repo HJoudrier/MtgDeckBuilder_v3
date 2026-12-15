@@ -81,6 +81,8 @@ Object.assign(VERSION_FR, {
   'q.mutation': "Où placer {carte} : au-dessus de {cible} ou en dessous ?",
   'qv.muteDessus': "Au-dessus",
   'qv.muteDessous': "En dessous",
+  'jn.specialise': "{carte} se spécialise : {nom}",
+  'q.specialiser': "Se spécialiser selon quelle couleur ?",
   'jn.vieContreEndurance': "{jo} échange sa vie avec l'endurance de {carte}",
   'jn.faceCachee': "{carte} est retourné face cachée",
   'jn.attractions': "{jo} n'a pas de pioche d'attractions : rien à ouvrir",

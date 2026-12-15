@@ -81,6 +81,8 @@ Object.assign(VERSION_EN, {
   'q.mutation': "Put {carte} on top of {cible} or under it?",
   'qv.muteDessus': "On top",
   'qv.muteDessous': "Underneath",
+  'jn.specialise': "{carte} specializes into {nom}",
+  'q.specialiser': "Specialize into which color?",
   'jn.vieContreEndurance': "{jo} exchanges their life total with {carte}'s toughness",
   'jn.faceCachee': "{carte} is turned face down",
   'jn.attractions': "{jo} has no attraction deck: nothing to open",
