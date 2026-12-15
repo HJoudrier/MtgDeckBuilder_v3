@@ -170,7 +170,8 @@ function taxeAttaque(P, o, def) {
   let n = 0;
   for (const x of statiquesMode(P, 'CantAttackUnless')) {
     const t = x.s.t, env = envStatique(x.src, x.s);
-    if (/^PayLife/.test(t.Cost || '') || t.Cost === 'WP') continue;
+    /* Sacrifier, renvoyer : un coût en permanents, payé à part (js/forgeUniquesP.js). */
+    if (/^PayLife/.test(t.Cost || '') || t.Cost === 'WP' || TAXE_ATTAQUE_PERMANENTS.test(t.Cost || '')) continue;
     if (!objetOuRien(P, o, t.ValidCard, x.src, env) || !defenseurVise(P, def, t.Target, x.src, env) || !conditionForge(P, t, env)) continue;
     n += forgeNombre(P, t.Cost, env);
   }
@@ -186,11 +187,13 @@ function preventionInterdite(P, s, combat) {
 }
 
 /* « ~ can't be the target of spells your opponents control » : une
-   statique qui interdit à cette source de cibler cet objet. */
+   statique qui interdit à cette source de cibler cet objet. Sans zone dite,
+   elle parle du champ ; « cards in graveyards can't be the targets » (Ground
+   Seal) nomme la sienne. */
 function cibleInterdite(P, o, s, ctrl) {
   if (!statiquesMode(P, 'CantTarget').length || !s || s.j != null) return false;
   const sort = s.zone === 'pile';
-  return !!statiqueQui(P, 'CantTarget', (t, src, env) => objetOuRien(P, o, t.ValidTarget, src, env) &&
+  return !!statiqueQui(P, 'CantTarget', (t, src, env) => zonesCibleInterdite(t).includes(o.zone) && objetOuRien(P, o, t.ValidTarget, src, env) &&
     objetOuRien(P, s, t.ValidSource, src, env) && joueurStatique(P, ctrl, t.Activator, src, env) &&
     (!t.ValidSA || (/^Spell/.test(t.ValidSA) ? sort : !sort)));
 }

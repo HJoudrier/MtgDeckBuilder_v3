@@ -58,7 +58,7 @@ preventionInterdite = (g => function (P, s, combat) {
 })(preventionInterdite);
 
 cibleInterdite = (g => function (P, o, s, ctrl) {
-  return g(P, o, s, ctrl) || (!!o && o.j == null && statiquesPropresDuSort(P, s, 'CantTarget').some(({x, env}) =>
+  return g(P, o, s, ctrl) || (!!o && o.j == null && o.zone === 'champ' && statiquesPropresDuSort(P, s, 'CantTarget').some(({x, env}) =>
     (!x.t.ValidSource || SOI_LE_SORT.test(x.t.ValidSource)) && objetOuRien(P, o, x.t.ValidTarget, s, env)));
 })(cibleInterdite);
 /* Ces statiques ne se lisent que pour le sort qui les porte : la zone de la pile ne vaut qu'à cette condition. */
