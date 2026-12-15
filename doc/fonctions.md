@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2434 fonctions**, 554 modules, 3428 Ko de JavaScript.
+**2434 fonctions**, 555 modules, 3432 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -25,7 +25,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 140 |
 | [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 277 |
-| [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 110 |
+| [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 111 |
 | [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversions/fr/statsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -41,7 +41,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 140 |
 | [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 277 |
-| [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 110 |
+| [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 111 |
 | [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversions/en/statsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
@@ -375,9 +375,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsS.js`](#jsforgeparamssjs) | Lot F190 : la cible qu'un autre joueur choisit | 0 | 91 |
 | [`forgeParamsT.js`](#jsforgeparamstjs) | Lot F191 : traversées ignorées, pair ou impair, | 2 | 94 |
 | [`forgeParamsU.js`](#jsforgeparamsujs) | Lot F192 : ce dont le tour se souvient, et des | 2 | 137 |
-| [`forgeParamsV.js`](#jsforgeparamsvjs) | Lot F193 : des mots-clés qu'un effet accorde | 4 | 84 |
+| [`forgeParamsV.js`](#jsforgeparamsvjs) | Lot F193 : des mots-clés qu'un effet accorde | 4 | 89 |
 | [`forgeParamsW.js`](#jsforgeparamswjs) | Lot F194 : partager avec un filtre, ce que le | 1 | 120 |
 | [`forgeParamsX.js`](#jsforgeparamsxjs) | Lot F195 : joueurs qui contrôlent le plus, dégâts | 2 | 147 |
+| [`forgeParamsY.js`](#jsforgeparamsyjs) | Lot F196 : prévention accordée, contexte du | 0 | 58 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -649,7 +650,7 @@ Le dictionnaire français : les messages du moteur : journal, libellés, questio
 
 ## js/versions/fr/moteur2.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 110 lignes, 4.5 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 111 lignes, 4.5 Ko.*
 
 ## js/versions/fr/table.js
 
@@ -713,7 +714,7 @@ Le dictionnaire anglais : les messages du moteur : journal, libellés, questions
 
 ## js/versions/en/moteur2.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 110 lignes, 4.2 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 111 lignes, 4.3 Ko.*
 
 ## js/versions/en/table.js
 
@@ -4525,7 +4526,7 @@ Lot F192 : ce dont le tour se souvient, et des. *2 fonctions, 137 lignes, 9.5 Ko
 
 ## js/forgeParamsV.js
 
-Lot F193 : des mots-clés qu'un effet accorde. *4 fonctions, 84 lignes, 4.3 Ko.*
+Lot F193 : des mots-clés qu'un effet accorde. *4 fonctions, 89 lignes, 4.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4558,6 +4559,10 @@ Lot F195 : joueurs qui contrôlent le plus, dégâts. *2 fonctions, 147 lignes, 
 |---|---|
 | `compteType(P, j, type)` | Combien de permanents d'un type un joueur contrôle (`Creature`, `Wizard`, `Land`). |
 | `estPremier(n)` | —— Des nombres ———————————————————————————————————————————————————— |
+
+## js/forgeParamsY.js
+
+Lot F196 : prévention accordée, contexte du. *0 fonctions, 58 lignes, 3.7 Ko.*
 
 ## js/forgeCiblesPile.js
 

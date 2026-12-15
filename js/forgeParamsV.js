@@ -7,13 +7,15 @@
    ses capacités s'ajoutent au permanent pour la durée de l'effet, comme
    l'exaltation de Rammas Echor (js/forgeArtefactsB.js). Fang of the Pack,
    Jabari's Banner, Maelstrom Djinn, Balduvian Shaman, Dreams of the Dead.
+   Lot F196 : le cri de guerre et la double équipe, accordés pour le tour ou
+   pour toujours (Reckless Pyrosurfer, Ulder Ravengard, Sworn to the Legion).
 
    Undying se lit à la mort, comme Persist (js/forgeArtefactsF.js) : la
    créature retenue revient avec un marqueur +1/+1 si elle n'en portait pas
    (Endling).
    ===================================================================== */
 
-const KW_DECLENCHEURS = /^(Melee|Flanking|Vanishing|Cumulative upkeep:\d+)$/;
+const KW_DECLENCHEURS = /^(Melee|Flanking|Vanishing|Cumulative upkeep:\d+|Battle cry|Double team)$/;
 
 /* Les capacités d'un mot-clé, compilées hors de toute carte. */
 function capacitesDuMot(kw, env) {
@@ -37,6 +39,8 @@ function accordeMots(P, l, ici, t, env) {
       continue;
     }
     const caps = capacitesDuMot(kw, env);
+    /* Perpétuel : la carte garde la capacité de zone en zone, même accordée sur la pile (Sworn to the Legion). */
+    if (caps && t.Duration === 'Perpetual') { l.forEach(o => perpetue(P, o, {capacites: caps})); continue; }
     if (caps) l.forEach(o => { (o.anime = o.anime || []).push({fin: fd.fin, ...(fd.par != null ? {par: fd.par} : {}), capacites: caps}); });
   }
   P.ver++;
@@ -45,7 +49,8 @@ function accordeMots(P, l, ici, t, env) {
 FORGE_API.Pump.gen = (g => function* (P, t, env) {
   const {ici, reste} = partageMots(t);
   if (!ici.length) return yield* g(P, t, env);
-  const l = objetsForge(P, t, env).filter(o => o && o.j == null && o.zone === 'champ' && !o.lki);
+  const zones = t.Duration === 'Perpetual' ? String(t.PumpZone || 'Battlefield').split(',').map(z => ZONES_FORGE[z.trim()]) : ['champ'];
+  const l = objetsForge(P, t, env).filter(o => o && o.j == null && zones.includes(o.zone) && !o.lki);
   yield* g(P, {...t, KW: reste.length ? reste.join(' & ') : undefined}, env);
   accordeMots(P, l, ici, t, env);
 })(FORGE_API.Pump.gen);
@@ -80,4 +85,4 @@ OPS.undyingRevient = function* (P, op, ctx) {
   yield* deplaceForge(P, o, 'champ', {ctrl: ctx.ctrl, ctx}, {ctrl: o.prop, marqueurs: {'+1/+1': 1}});
 };
 
-forgeSait('kwval', 'melee', 'flanking', 'vanishing', 'undying', ...[1, 2, 3].map(n => 'cumulative upkeep:' + n));
+forgeSait('kwval', 'melee', 'flanking', 'vanishing', 'undying', 'battle cry', 'double team', ...[1, 2, 3].map(n => 'cumulative upkeep:' + n));

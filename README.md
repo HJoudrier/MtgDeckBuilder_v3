@@ -291,6 +291,7 @@ js/                 modules, chargés dans cet ordre :
   forgeParamsV.js       mots-clés accordés par un effet : mêlée, flanquement, évanescence, entretien cumulatif, undying
   forgeParamsW.js       partager avec ce qu'un filtre trouve ; ce que le combat a vu ; bloqueurs, dessous de la bibliothèque
   forgeParamsX.js       le joueur qui contrôle le plus ; dégâts d'une source à un joueur ; nombres premiers, dés, plus petite main
+  forgeParamsY.js       prévention de combat accordée ; Spawner> au contexte du créateur ; protection choisie par le contrôleur ; AttachAfter
   forgeCouleursTout.js  Colors$ All : devenir des cinq couleurs (Tam, Mindful First-Year)
   forgeAttaches.js      « whenever it becomes attached » : l'évènement `attache`, `TriggeredTarget` comme hôte
   forgeDeclencheursG.js fourrager (`Forage`), `CounterTypeAddedAll`, `Taps | NoResolvingCheck`
