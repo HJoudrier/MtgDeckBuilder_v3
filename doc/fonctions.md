@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2432 fonctions**, 553 modules, 3418 Ko de JavaScript.
+**2434 fonctions**, 554 modules, 3428 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -377,6 +377,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsU.js`](#jsforgeparamsujs) | Lot F192 : ce dont le tour se souvient, et des | 2 | 137 |
 | [`forgeParamsV.js`](#jsforgeparamsvjs) | Lot F193 : des mots-clés qu'un effet accorde | 4 | 84 |
 | [`forgeParamsW.js`](#jsforgeparamswjs) | Lot F194 : partager avec un filtre, ce que le | 1 | 120 |
+| [`forgeParamsX.js`](#jsforgeparamsxjs) | Lot F195 : joueurs qui contrôlent le plus, dégâts | 2 | 147 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4548,6 +4549,15 @@ Lot F194 : partager avec un filtre, ce que le. *1 fonctions, 120 lignes, 7.4 Ko.
 | Donnée | Rôle |
 |---|---|
 | `ZONES_VALID` | — |
+
+## js/forgeParamsX.js
+
+Lot F195 : joueurs qui contrôlent le plus, dégâts. *2 fonctions, 147 lignes, 9.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `compteType(P, j, type)` | Combien de permanents d'un type un joueur contrôle (`Creature`, `Wizard`, `Land`). |
+| `estPremier(n)` | —— Des nombres ———————————————————————————————————————————————————— |
 
 ## js/forgeCiblesPile.js
 
