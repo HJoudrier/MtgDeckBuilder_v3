@@ -83,6 +83,8 @@ Object.assign(VERSION_FR, {
   'qv.muteDessous': "En dessous",
   'jn.specialise': "{carte} se spécialise : {nom}",
   'q.specialiser': "Se spécialiser selon quelle couleur ?",
+  'jn.draft': "{jo} prend {carte} dans le grimoire",
+  'q.draft': "Quelle carte prendre dans le grimoire ?",
   'jn.vieContreEndurance': "{jo} échange sa vie avec l'endurance de {carte}",
   'jn.faceCachee': "{carte} est retourné face cachée",
   'jn.attractions': "{jo} n'a pas de pioche d'attractions : rien à ouvrir",
