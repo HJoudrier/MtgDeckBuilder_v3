@@ -11,6 +11,10 @@
      Elfhame Sanctuary, Moment of Silence), ou tous les combats du prochain
      tour du joueur (`Start$ FromNext`, False Peace) : le saut porte son tour
      d'expiration, ou le tour après lequel il commence à valoir.
+   - Lot F228 : « target attacking creature becomes blocked » (Choking Vines,
+     Fog Patch) ; `Count$LastStateGraveyardWithFallback` (Aether Burst) ;
+     « Cleric spells you cast cost {W}{B} less », qui ne réduit que le mana de
+     couleur (`IgnoreGeneric$`, Edgewalker, Morophon).
    ===================================================================== */
 
 /* Une créature retenue, même si elle a changé d'identifiant depuis. */
@@ -54,3 +58,47 @@ etapeSautee = (g => function (P, e) {
   P.sauts = P.sauts.filter(s => !attente.includes(s));
   try { return g(P, e); } finally { P.sauts.push(...attente); }
 })(etapeSautee);
+
+/* —— Devenir bloqué ———————————————————————————————————————————————————— */
+
+/* Un attaquant bloqué sans bloqueur : il ne frappe personne, sauf
+   piétinement (js/jeuCombat.js). L'évènement est celui d'un vrai blocage. */
+forgeEffet('BecomesBlocked', [], function* (P, t, env) {
+  const cb = P.combat;
+  if (!cb) return;
+  for (const o of objetsForge(P, t, env, 'Targeted')) {
+    if (!o || o.j != null || !cb.attaquants.has(o.id) || cb.bloque.has(o.id)) continue;
+    cb.bloque.add(o.id); P.ver++;
+    emet(P, {t: 'estBloque', id: o.id, defenseur: cb.attaquants.get(o.id)});
+  }
+}, (t, op) => { op.op = 'forge'; op.hostile = true; });
+
+/* « The number of cards named Aether Burst in all graveyards as you cast
+   it » : le cimetière d'à présent, que la résolution suit de près. */
+exprEtendue = (g => function (P, tete, q, env) {
+  const m = tete === 'Count' && /^LastStateGraveyardWithFallback (.+)$/.exec(q);
+  if (m) return forgeExpression(P, 'Count$ValidGraveyard ' + m[1], env, 1);
+  return g(P, tete, q, env);
+})(exprEtendue);
+forgeSait('expr', 'Count$LastStateGraveyardWithFallback');
+
+/* Une réduction de mana de couleur posée par un permanent : chaque symbole
+   ôte un symbole de cette couleur du coût ; `IgnoreGeneric$` interdit d'en
+   reporter le reste sur le générique. */
+coutSort = (g => function (P, j, o, depuis, imprime) {
+  let c = g(P, j, o, depuis, imprime);
+  for (const {src, s} of statiquesMode(P, 'ReduceCost')) {
+    const t = s.t;
+    if (!t.Color || t.IgnoreGeneric !== 'True' || src.id === o.id || (t.Type && t.Type !== 'Spell') || t.ValidTarget || t.Cost) continue;
+    if ((t.Activator === 'You' && j !== src.ctrl) || (t.Activator === 'Opponent' && j === src.ctrl)) continue;
+    if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src)) continue;
+    const env = envCout(src, s);
+    if (!conditionForge(P, t, env)) continue;
+    const fois = forgeNombre(P, t.Amount || 1, env), couleurs = {};
+    String(t.Color).split(/\s+/).forEach(k => { if (/^[WUBRG]$/.test(k)) couleurs[k] = (couleurs[k] || 0) + fois; });
+    Object.keys(couleurs).forEach(k => { couleurs[k] = Math.min(couleurs[k], (c.couleurs || {})[k] || 0); });
+    c = moinsMana(c, {generique: 0, couleurs});
+  }
+  return c;
+})(coutSort);
+forgeSait('param', 'ReduceCost.IgnoreGeneric');
