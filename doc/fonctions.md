@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2425 fonctions**, 550 modules, 3397 Ko de JavaScript.
+**2427 fonctions**, 551 modules, 3406 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -374,6 +374,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsR.js`](#jsforgeparamsrjs) | Lot F189 : des lots qui se mesurent, des dégâts | 2 | 139 |
 | [`forgeParamsS.js`](#jsforgeparamssjs) | Lot F190 : la cible qu'un autre joueur choisit | 0 | 91 |
 | [`forgeParamsT.js`](#jsforgeparamstjs) | Lot F191 : traversées ignorées, pair ou impair, | 2 | 94 |
+| [`forgeParamsU.js`](#jsforgeparamsujs) | Lot F192 : ce dont le tour se souvient, et des | 2 | 137 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4505,6 +4506,19 @@ Lot F191 : traversées ignorées, pair ou impair,. *2 fonctions, 94 lignes, 5.1 
 |---|---|
 | `traverseesIgnorees(P, b)` | Les traversées que le bloqueur peut ignorer : `Landwalk:Swamp` donne « Swamp ». |
 | `pariteSouhaitee(P, j)` | L'IA choisit la parité où l'adversaire a le plus de force, moins la sienne : ce que Thanos détruit, ce dont Lavabrink se protège. |
+
+## js/forgeParamsU.js
+
+Lot F192 : ce dont le tour se souvient, et des. *2 fonctions, 137 lignes, 9.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `defenseurCle(d)` | Le défenseur d'un attaquant, joueur ou planeswalker, sous une forme qu'on compare. |
+| `chromaDe(o, lettre)` | Les symboles d'une couleur dans un coût de mana, hybrides compris. |
+
+| Donnée | Rôle |
+|---|---|
+| `LETTRES_COULEUR` | — |
 
 ## js/forgeCiblesPile.js
 
