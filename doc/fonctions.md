@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2457 fonctions**, 567 modules, 3507 Ko de JavaScript.
+**2459 fonctions**, 567 modules, 3510 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -390,7 +390,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesF.js`](#jsforgeuniquesfjs) | Lot F205 : bloquer, garder ses blessures, conjurer | 2 | 96 |
 | [`forgeUniquesG.js`](#jsforgeuniquesgjs) | Lot F206 : des mots à valeur hors du champ, des | 5 | 202 |
 | [`forgeDeclencheursJ.js`](#jsforgedeclencheursjjs) | Lot F207 : des gestes qui deviennent des | 2 | 99 |
-| [`forgeUniquesH.js`](#jsforgeuniqueshjs) | Lot F208 : la vie, la pioche par le bas, la | 3 | 96 |
+| [`forgeUniquesH.js`](#jsforgeuniqueshjs) | Lots F208 et F209 : la vie, la pioche par le bas, | 5 | 134 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4681,13 +4681,15 @@ Lot F207 : des gestes qui deviennent des. *2 fonctions, 99 lignes, 6 Ko.*
 
 ## js/forgeUniquesH.js
 
-Lot F208 : la vie, la pioche par le bas, la. *3 fonctions, 96 lignes, 5.4 Ko.*
+Lots F208 et F209 : la vie, la pioche par le bas,. *5 fonctions, 134 lignes, 8.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `plusRiche(P)` | Le joueur qui a plus de vie que chacun des autres : personne, s'ils sont plusieurs en tête. |
 | `piocheParLeBas(P, j)` | — |
 | `celeritePretee(P, o)` | — |
+| `motsPartages(P, liste, zone, filtre, env)` | « Gains flying if you control a creature with flying. |
+| `partageLisible(v)` | — |
 
 ## js/forgeCiblesPile.js
 

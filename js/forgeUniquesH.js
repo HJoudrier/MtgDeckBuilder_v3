@@ -1,6 +1,6 @@
 /* =====================================================================
-   js/forgeUniquesH.js — Lot F208 : la vie, la pioche par le bas, la
-   célérité prêtée, la force négative
+   js/forgeUniquesH.js — Lots F208 et F209 : la vie, la pioche par le bas,
+   la célérité prêtée, la force négative, les mots-clés partagés
 
    - « Exchange your life total with this creature's power »
      (`ExchangeLifeVariant | Mode$ Power`, Evra, Tree of Perdition) : la vie
@@ -12,7 +12,10 @@
    - « You draw cards from the bottom of your library » (`DrawFromBottom`) ;
    - « can attack as though it had haste » (`CanAttackIfHaste`) ;
    - « If its power is negative, it assigns combat damage as though its
-     power were positive » (`CombatDamageNegatePower`).
+     power were positive » (`CombatDamageNegatePower`) ;
+   - lot F209 : « has flying as long as a card exiled with it has flying.
+     The same is true for… » (`SharedKeywordsZone$`, Urborg Scavengers,
+     Majestic Myriarch) : les seuls mots-clés en bits se partagent.
    ===================================================================== */
 
 /* —— Échanger sa vie contre une caractéristique ———————————————————————— */
@@ -93,3 +96,38 @@ forceDeCombat = (g => function (P, o) {
   const n = g(P, o);
   return n < 0 && statiqueQui(P, 'CombatDamageNegatePower', (t, src, env) => objetOuRien(P, o, t.ValidCard, src, env)) ? -n : n;
 })(forceDeCombat);
+
+/* —— Les mots-clés partagés ———————————————————————————————————————————— */
+
+/* « Gains flying if you control a creature with flying. The same is true for first strike… » : de la liste,
+   les mots que porte au moins une carte de la zone qui répond à `SharedRestrictions$`. Seuls les mots en bits se partagent ici ;
+   la protection et la traversée, qui ont un objet, laissent la carte partielle. */
+function motsPartages(P, liste, zone, filtre, env) {
+  const noms = String(liste || '').split('&').map(k => k.trim()).filter(Boolean);
+  const l = objetsDesZones(P, zone, filtre || 'Card', env);
+  const portes = l.reduce((m, o) => m | (o.zone === 'champ' ? car(P, o).mots : o.def.mots), 0);
+  const gardes = noms.filter(k => portes & (MOTS_ANGLAIS[k.toLowerCase()] || 0));
+  return gardes.length ? gardes.join(' & ') : undefined;
+}
+const partageLisible = v => String(v || '').split('&').every(k => MOTS_ANGLAIS[k.trim().toLowerCase()]);
+
+FORGE_API.Pump.gen = (g => function* (P, t, env) {
+  if (!t.SharedKeywordsZone) return yield* g(P, t, env);
+  const kw = motsPartages(P, t.KW, t.SharedKeywordsZone, t.SharedRestrictions, env);
+  if (!kw && !t.NumAtt && !t.NumDef) return;
+  yield* g(P, {...t, KW: kw, SharedKeywordsZone: undefined, SharedRestrictions: undefined}, env);
+})(FORGE_API.Pump.gen);
+FORGE_API.Pump.prepare = (p => function (t, op) {
+  if (!t.SharedKeywordsZone) return !p || p.call(this, t, op);
+  return partageLisible(t.KW) && (!p || p.call(this, {...t, SharedKeywordsZone: undefined, SharedRestrictions: undefined}, op));
+})(FORGE_API.Pump.prepare);
+
+FORGE_STATIQUES.Continuous = (g => function (P, src, s, o, r) {
+  if (!s.t.SharedKeywordsZone) return g(P, src, s, o, r);
+  if (!partageLisible(s.t.AddKeyword)) return;
+  const kw = motsPartages(P, s.t.AddKeyword, s.t.SharedKeywordsZone, s.t.SharedRestrictions, envStatique(src, s));
+  if (kw) g(P, src, {...s, t: {...s.t, AddKeyword: kw}}, o, r);
+})(FORGE_STATIQUES.Continuous);
+forgeSait('param', 'Pump.SharedKeywordsZone', 'Pump.SharedRestrictions', 'Continuous.SharedKeywordsZone', 'Continuous.SharedRestrictions');
+/* La protection ou la traversée à partager : la statique est refusée, la carte reste partielle plutôt que de tout accorder. */
+statiqueTenable = (g => function (t) { return t.SharedKeywordsZone && !partageLisible(t.AddKeyword) ? false : g(t); })(statiqueTenable);
