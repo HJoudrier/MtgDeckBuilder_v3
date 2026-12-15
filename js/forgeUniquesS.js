@@ -5,6 +5,9 @@
    trigger » (Strict Proctor, Aboleth Spawn) — la capacité qui monte sur la
    pile à cause d'une arrivée émet son évènement, et le contre ou la copie
    qui la désignent (`Defined$ TriggeredSpellAbility`) la retrouvent.
+
+   Lot F262 : un lancement par effet à coût réduit (`PlayReduceCost$`) ; un
+   nom de la liste qui n'a pas encore été choisi (Garth One-Eye).
    ===================================================================== */
 
 /* —— Une capacité déclenchée par une arrivée ——————————————————————————— */
@@ -73,3 +76,46 @@ FORGE_API.CopySpellAbility.gen = (g => function* (P, t, env) {
   P.pile.push({...it, id: P.prochainId++, copie: true, ctrl: j, effets, nom: it.nom, manaDeSources: null});
   jn(P, 'jn.copieCapacite', {jo: P.joueurs[j].nom, carte: it.nom});
 })(FORGE_API.CopySpellAbility.gen);
+
+/* —— Un lancement par effet à coût réduit ——————————————————————————————— */
+
+/* « You may cast it. It costs {2} less » (God-Eternal Kefnet), « costs {4}
+   less » (Uvilda) : la réduction tient le temps que l'effet lance, et le coût
+   d'un sort lancé par un effet la lit (`coutSort()`, sur `o.lanceEffet`). */
+FORGE_API.Play.gen = (g => function* (P, t, env) {
+  if (!t.PlayReduceCost) return yield* g(P, t, env);
+  const avant = P._reductionLance;
+  P._reductionLance = forgeNombre(P, t.PlayReduceCost, env);
+  try { return yield* g(P, t, env); } finally { P._reductionLance = avant; }
+})(FORGE_API.Play.gen);
+forgeSait('param', 'Play.PlayReduceCost');
+
+coutSort = (g => function (P, j, o, depuis, imprime) {
+  const c = g(P, j, o, depuis, imprime), n = o.lanceEffet && !o.lanceEffet.gratuit ? P._reductionLance || 0 : 0;
+  if (!n) return c;
+  const generique = Math.max(0, c.generique - n);
+  return {...c, generique, total: c.total - c.generique + generique};
+})(coutSort);
+
+/* —— Un nom qui n'a pas encore été choisi ———————————————————————————————— */
+
+/* Garth One-Eye : chaque nom de la liste ne se choisit qu'une fois par ce
+   permanent. La mémoire suit l'objet, non la carte : revenu au champ, c'est
+   un autre Garth, qui a toute la liste devant lui. Le tirage au hasard
+   parmi plusieurs noms retenus (The Disciple of Nissa) reste refusé : on
+   ne garde qu'un nom choisi à la fois. */
+FORGE_API.NameCard.gen = (g => function* (P, t, env) {
+  if (t.ExcludeChosen !== 'True' || !env.src) return yield* g(P, t, env);
+  const ch = choixDe(P, env.src);
+  if (!ch.nomsPris || ch.nomsPris.id !== env.src.id) ch.nomsPris = {id: env.src.id, noms: []};
+  const pris = ch.nomsPris.noms;
+  const liste = t.ChooseFromList.split(',').map(x => x.trim()).filter(x => x && !pris.includes(x.replace(/;/g, ',')));
+  if (!liste.length) { delete ch.nom; return; }
+  yield* g(P, {...t, ChooseFromList: liste.join(',')}, env);
+  if (ch.nom) pris.push(ch.nom);
+})(FORGE_API.NameCard.gen);
+elementsTable = (g => function (face, t, genre, out, vus) {
+  if (forgeApi(t) === 'NameCard' && t.ExcludeChosen === 'True' && (!t.ChooseFromList || t.AtRandom === 'True')) out.add('param:NameCard.ExcludeChosen.AtRandom');
+  return g(face, t, genre, out, vus);
+})(elementsTable);
+forgeSait('param', 'NameCard.ExcludeChosen');
