@@ -15,6 +15,9 @@
 
    Lot F251 : la défausse choisie par qui regarde la main (`LookYouChoose`),
    le défenseur qui contrôle l'un ou l'autre.
+
+   Lot F252 : Balance, la pièce lancée par un autre joueur, sacrifier un
+   permanent de chaque sorte.
    ===================================================================== */
 
 /* —— Cleave ———————————————————————————————————————————————————————— */
@@ -113,3 +116,80 @@ proprieteDefenseur = (g => function (P, d, prop, o) {
 statiqueTenable = (g => function (t) {
   return g(t.UnlessDefender && DEFENSEUR_CONTROLE_LISTE.test(t.UnlessDefender) ? {...t, UnlessDefender: 'hasFewerCreaturesInPlayThanYou'} : t);
 })(statiqueTenable);
+
+/* —— Balance ———————————————————————————————————————————————————————————— */
+
+/* « Each player chooses a number of lands they control equal to the number
+   of lands controlled by the player who controls the fewest, then
+   sacrifices the rest » ; `Zone$ Hand` : les cartes en main, défaussées de
+   même. Chacun choisit, dans l'ordre des tours, ce qu'il perd ; tout part
+   ensuite d'un coup. */
+forgeEffet('Balance', ['Valid', 'Zone'], function* (P, t, env) {
+  const main = t.Zone === 'Hand', joueurs = vivants(P).map(J => J.i);
+  const parJoueur = j => main ? P.joueurs[j].main.slice()
+    : champDe(P, j).filter(o => forgeValideObjet(P, o, t.Valid || 'Permanent', env.src, env.ctrl, env)).map(o => o.id);
+  const listes = new Map(joueurs.map(j => [j, parJoueur(j)]));
+  const garde = Math.min(...[...listes.values()].map(l => l.length));
+  const perdus = [];
+  for (const j of ordreApnap(P)) {
+    const l = listes.get(j);
+    if (!l || l.length <= garde) continue;
+    const pris = main ? yield* choisitCartes(P, j, l, l.length - garde, msg('qv.defausser'), 'defausse', l.length - garde)
+      : yield* choisitCartes(P, j, l, l.length - garde, msg('qv.sacrifier'), 'sacrifice', l.length - garde);
+    perdus.push(...pris.map(id => [j, id]));
+  }
+  for (const [j, id] of perdus) if (main) defausseCarte(P, id, j); else if (obj(P, id) && obj(P, id).zone === 'champ') sacrifie(P, id);
+}, (t, op) => { op.op = 'forge'; op.hostile = false; });
+
+/* —— La pièce lancée par un autre ————————————————————————————————————————— */
+
+/* `Flipper$ TriggeredActivator` (Planar Chaos) : c'est le lanceur du sort
+   qui joue la pièce ; ce qu'elle déclenche (« whenever a player wins a coin
+   flip ») lui revient. Un seul joueur désigné ; chacun des joueurs
+   (`Flipper$ Player`) reste refusé. */
+const LANCEUR_PIECE = /^(TriggeredActivator|TriggeredPlayer|You)$/;
+FORGE_API.FlipCoin.gen = (g => function* (P, t, env) {
+  if (!t.Flipper) return yield* g(P, t, env);
+  const j = joueursForge(P, {Defined: t.Flipper}, env)[0], n = P.evts.length;
+  yield* g(P, t, env);
+  const e = P.evts.slice(n).find(x => x.t === 'piece');
+  if (e && j != null) e.joueur = j;
+})(FORGE_API.FlipCoin.gen);
+FORGE_API.FlipCoin.prepare = (p => function (t, op) {
+  return (!t.Flipper || LANCEUR_PIECE.test(t.Flipper)) && p.call(this, t, op);
+})(FORGE_API.FlipCoin.prepare);
+forgeSait('param', 'FlipCoin.Flipper');
+
+/* —— Sacrifier un de chaque ———————————————————————————————————————————————— */
+
+/* `SacValid$ Artifact & Land | SacEachValid$ True` (Structural Collapse) :
+   un permanent de chaque sorte, choisis l'un après l'autre — celui qui sert
+   pour l'un ne sert plus pour l'autre —, puis sacrifiés ensemble. */
+const partsChacun = t => String(t.SacValid).split(' & ').map(s => s.trim());
+FORGE_API.Sacrifice.gen = (g => function* (P, t, env) {
+  if (t.SacEachValid !== 'True') return yield* g(P, t, env);
+  const n = forgeNombre(P, t.Amount || 1, env);
+  for (const j of joueursForge(P, t, env)) {
+    const pris = [];
+    for (const v of partsChacun(t)) {
+      const ids = champDe(P, j).filter(o => !pris.includes(o.id) && forgeValideObjet(P, o, v, env.src, env.ctrl, env)).map(o => o.id);
+      pris.push(...(yield* choisitCartes(P, j, ids, n, msg('qv.sacrifier'), 'sacrifice')));
+    }
+    for (const id of pris) {
+      const lki = instantane(P, obj(P, id));
+      sacrifie(P, id);
+      (env.ctx.sacrifies = env.ctx.sacrifies || []).push(lki);
+      if (t.RememberSacrificed === 'True') retiensForge(env.ctx, lki.id);
+    }
+  }
+})(FORGE_API.Sacrifice.gen);
+FORGE_API.Sacrifice.prepare = (p => function (t, op) {
+  return !p || p.call(this, t.SacEachValid === 'True' ? {...t, SacValid: partsChacun(t)[0]} : t, op);
+})(FORGE_API.Sacrifice.prepare);
+forgeSait('param', 'Sacrifice.SacEachValid');
+/* La couverture juge chaque part comme un filtre à elle seule. */
+elementsTable = (g => function (face, t, genre, out, vus) {
+  if (t.SacEachValid !== 'True' || !/ & /.test(t.SacValid || '')) return g(face, t, genre, out, vus);
+  partsChacun(t).slice(1).forEach(v => famillesFiltre(v).forEach(e => out.add(e)));
+  return g(face, {...t, SacValid: partsChacun(t)[0]}, genre, out, vus);
+})(elementsTable);
