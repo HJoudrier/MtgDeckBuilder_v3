@@ -23,7 +23,7 @@ noteHistorique = (g => function (P, e) {
   const h = histoire(P);
   if (e.t === 'degatsJoueur' && !e.combat) plusUn(h.horsCombatRecus = h.horsCombatRecus || {}, e.joueur, e.n || 0);
   if (e.t === 'surveil') plusUn(h.surveils = h.surveils || {}, e.joueur);
-  if (e.t === 'de') plusUn(h.des = h.des || {}, e.joueur);
+  if (e.t === 'de') { plusUn(h.des = h.des || {}, e.joueur, e.nb || 1); e.rang = h.des[e.joueur]; }
   if (e.t === 'lance' && P.joueurs[e.joueur]) P.joueurs[e.joueur].lancesPartie = (P.joueurs[e.joueur].lancesPartie || 0) + 1;
 })(noteHistorique);
 

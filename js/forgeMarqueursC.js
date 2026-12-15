@@ -50,6 +50,6 @@ FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   jn(P, 'jn.desPairs', {jo: P.joueurs[env.ctrl].nom, n, pairs, impairs});
   Object.assign(varsDe(env.ctx), {EvenResults: pairs, OddResults: impairs});
   if (t.ResultSVar) varsDe(env.ctx)[t.ResultSVar] = total;
-  emet(P, {t: 'de', joueur: env.ctrl, n: total});
+  emet(P, {t: 'de', joueur: env.ctrl, n: total, faces, nb: n});
 })(FORGE_API.RollDice.gen);
 forgeSait('param', 'RollDice.EvenOddResults', 'RolledDie.ResolvedLimit');

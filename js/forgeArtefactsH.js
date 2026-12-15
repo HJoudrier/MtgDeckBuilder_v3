@@ -24,7 +24,7 @@ FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   jn(P, 'jn.lanceDes', {jo: P.joueurs[env.ctrl].nom, n, jets: r.join(', ')});
   varsDe(env.ctx).Doubles = n > 1 && r.every(x => x === r[0]) ? 1 : 0;
   for (const v of r) {
-    emet(P, {t: 'de', joueur: env.ctrl, n: v});
+    emet(P, {t: 'de', joueur: env.ctrl, n: v, faces});
     const tr = tranchesDe(t.ResultSubAbilities).find(x => v >= x.a && v <= x.b);
     if (tr) yield* joueSous(P, env, tr.nom);
   }

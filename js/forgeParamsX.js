@@ -49,7 +49,6 @@ noteHistorique = (g => function (P, e) {
   g(P, e);
   const h = histoire(P);
   if (e.t === 'degatsJoueur' && e.source != null) { const d = (h.degatsJoueurPar = h.degatsJoueurPar || {}); plusUn(d[e.joueur] = d[e.joueur] || {}, e.source, e.n || 0); }
-  if (e.t === 'de') plusUn(h.des = h.des || {}, e.joueur, 1);
 })(noteHistorique);
 
 /* `CheckDefinedPlayer$ Player.withMostTypeCreatureOnly` : un joueur au moins répond. La vérification

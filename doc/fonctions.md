@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2447 fonctions**, 564 modules, 3484 Ko de JavaScript.
+**2452 fonctions**, 565 modules, 3496 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -377,7 +377,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsU.js`](#jsforgeparamsujs) | Lot F192 : ce dont le tour se souvient, et des | 2 | 137 |
 | [`forgeParamsV.js`](#jsforgeparamsvjs) | Lot F193 : des mots-clés qu'un effet accorde | 4 | 89 |
 | [`forgeParamsW.js`](#jsforgeparamswjs) | Lot F194 : partager avec un filtre, ce que le | 1 | 120 |
-| [`forgeParamsX.js`](#jsforgeparamsxjs) | Lot F195 : joueurs qui contrôlent le plus, dégâts | 2 | 147 |
+| [`forgeParamsX.js`](#jsforgeparamsxjs) | Lot F195 : joueurs qui contrôlent le plus, dégâts | 2 | 146 |
 | [`forgeParamsY.js`](#jsforgeparamsyjs) | Lot F196 : prévention accordée, contexte du | 0 | 58 |
 | [`forgeParamsZ.js`](#jsforgeparamszjs) | Lot F197 : des paramètres isolés | 0 | 105 |
 | [`forgeUniques.js`](#jsforgeuniquesjs) | Lot F198 : ce qu'une seule carte demandait | 1 | 111 |
@@ -388,6 +388,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesE.js`](#jsforgeuniquesejs) | Lot F203 : ce qu'une seule carte demandait, V | 0 | 84 |
 | [`forgeDeclencheursI.js`](#jsforgedeclencheursijs) | Lot F204 : des déclencheurs nouveaux | 1 | 75 |
 | [`forgeUniquesF.js`](#jsforgeuniquesfjs) | Lot F205 : bloquer, garder ses blessures, conjurer | 2 | 96 |
+| [`forgeUniquesG.js`](#jsforgeuniquesgjs) | Lot F206 : des mots à valeur hors du champ, des | 5 | 202 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2778,7 +2779,7 @@ Deux façons d'entrer que le moteur ne lisait pas. *0 fonctions, 45 lignes, 2.9 
 
 ## js/forgeRemplacementsB.js
 
-Les remplacements de Forge, suite, et. *4 fonctions, 49 lignes, 3 Ko.*
+Les remplacements de Forge, suite, et. *4 fonctions, 49 lignes, 3.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4562,7 +4563,7 @@ Lot F194 : partager avec un filtre, ce que le. *1 fonctions, 120 lignes, 7.4 Ko.
 
 ## js/forgeParamsX.js
 
-Lot F195 : joueurs qui contrôlent le plus, dégâts. *2 fonctions, 147 lignes, 9.8 Ko.*
+Lot F195 : joueurs qui contrôlent le plus, dégâts. *2 fonctions, 146 lignes, 9.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4648,6 +4649,24 @@ Lot F205 : bloquer, garder ses blessures, conjurer. *2 fonctions, 96 lignes, 5.1
 |---|---|
 | `taxeBlocage(P, o)` | — |
 | `retireBloqueur(cb, b)` | — |
+
+## js/forgeUniquesG.js
+
+Lot F206 : des mots à valeur hors du champ, des. *5 fonctions, 202 lignes, 11 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `defAvecMot(def, kw)` | La définition d'un objet, avec un mot-clé de plus ; `CardManaCost` est le coût imprimé de la carte. |
+| `motsAccordables(t)` | — |
+| `resteDesMots(t, ici)` | — |
+| `accordeMotsValeur(P, objets, mots, perpetuel)` | Accorder : pour toujours, la carte change de définition ; pour le tour, l'objet seul, que le nettoyage rend. |
+| `zonesPompe(t)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `KW_ACCORDABLE` | Le moteur ne lit pas ces mots en bits (`motsForge()`) : il faut la définition entière, compilée de nouveau. |
+| `FACE_VIDE` | — |
+| `LETTRE_PRODUITE` | « A land that could produce {C} » (Obsidian Charmaw) : les capacités de mana de l'objet, telles qu'elles sont en jeu. |
 
 ## js/forgeCiblesPile.js
 

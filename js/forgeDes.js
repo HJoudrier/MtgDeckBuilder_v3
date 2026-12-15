@@ -39,7 +39,7 @@ FORGE_API.RollDice.gen = (g => function* (P, t, env) {
   if (jets.length === 1 && !t.ChosenSVar) total = yield* modifieJet(P, env.ctrl, total, faces);
   jn(P, 'jn.lanceDes', {jo: P.joueurs[env.ctrl].nom, n: jets.length, jets: jets.join(', ') + (gardes.length !== jets.length || t.ChosenSVar ? ' → ' + total : '')});
   if (t.ResultSVar) vars[t.ResultSVar] = total;
-  emet(P, {t: 'de', joueur: env.ctrl, n: total});
+  emet(P, {t: 'de', joueur: env.ctrl, n: total, faces, nb: jets.length});
   const tr = tranchesDe(t.ResultSubAbilities).find(x => total >= x.a && total <= x.b);
   if (tr) yield* joueSous(P, env, tr.nom);
 })(FORGE_API.RollDice.gen);
