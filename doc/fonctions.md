@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2485 fonctions**, 585 modules, 3588 Ko de JavaScript.
+**2486 fonctions**, 585 modules, 3592 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -155,7 +155,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 33 | 300 |
 | [`jeuCouches.js`](#jsjeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 118 |
 | [`forgeStatiquesB.js`](#jsforgestatiquesbjs) | Les statiques hors du champ | 18 | 205 |
-| [`forgeRemplacements.js`](#jsforgeremplacementsjs) | Les remplacements de Forge (`R:`) | 10 | 174 |
+| [`forgeRemplacements.js`](#jsforgeremplacementsjs) | Les remplacements de Forge (`R:`) | 10 | 175 |
 | [`forgeEntreesB.js`](#jsforgeentreesbjs) | « Ce sort entre avec des marqueurs de plus » | 1 | 44 |
 | [`forgeEntreesC.js`](#jsforgeentreescjs) | Deux façons d'entrer que le moteur ne lisait pas | 0 | 45 |
 | [`forgeRemplacementsB.js`](#jsforgeremplacementsbjs) | Les remplacements de Forge, suite, et | 4 | 49 |
@@ -408,7 +408,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgePaieFois.js`](#jsforgepaiefoisjs) | Lot F224 : « you may pay {1}{G} any number of | 1 | 50 |
 | [`forgeUniquesM.js`](#jsforgeuniquesmjs) | Lot F225 et suivants : des pièces isolées | 3 | 201 |
 | [`forgeSansMarqueurs.js`](#jsforgesansmarqueursjs) | Lot F227 : « players can't get counters », | 3 | 60 |
-| [`forgeUniquesN.js`](#jsforgeuniquesnjs) | Des tournures qui ne reviennent que sur deux ou trois cartes | 1 | 132 |
+| [`forgeUniquesN.js`](#jsforgeuniquesnjs) | Des tournures qui ne reviennent que sur deux ou trois cartes | 2 | 198 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2770,7 +2770,7 @@ Les statiques hors du champ. *18 fonctions, 205 lignes, 11 Ko.*
 
 ## js/forgeRemplacements.js
 
-Les remplacements de Forge (`R:`). *10 fonctions, 174 lignes, 11 Ko.*
+Les remplacements de Forge (`R:`). *10 fonctions, 175 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4875,11 +4875,12 @@ Lot F227 : « players can't get counters »,. *3 fonctions, 60 lignes, 2.9 Ko.*
 
 ## js/forgeUniquesN.js
 
-Des tournures qui ne reviennent que sur deux ou trois cartes. *1 fonctions, 132 lignes, 7.5 Ko.*
+Des tournures qui ne reviennent que sur deux ou trois cartes. *2 fonctions, 198 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `modelesDuNom(P, t, env)` | Les permanents dont on cherche le nom : les cartes choisies plus tôt, ou `Valid <filtre>`. |
+| `incorporeCout(P, o, texte)` | « That card perpetually incorporates {1}{G} » : le coût s'allonge et les couleurs suivent. |
 
 | Donnée | Rôle |
 |---|---|

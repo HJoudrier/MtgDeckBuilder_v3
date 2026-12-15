@@ -86,7 +86,8 @@ function destinationRemplacee(P, o, depuis, vers) {
 /* Les remplacements « au lieu du cimetière » qui valent pour cet objet, d'où il part. Un
    `Fizzle$ False` ne vaut qu'à la résolution (`o.resolu`), non quand le sort est contrecarré. */
 function exilsApplicables(P, o, depuis) {
-  const tous = [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P).filter(x => x.src.id !== o.id)];
+  /* Ceux de la définition se comptent à part ; ceux qu'une statique accorde à l'objet (js/forgeUniquesN.js) restent dans la liste. */
+  const tous = [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P).filter(x => x.src.id !== o.id || !(o.def.remplacements || []).includes(x.r))];
   const res = [];
   for (const {src, r} of tous) {
     if (r.forme !== 'exil') continue;
@@ -110,7 +111,7 @@ function entreeEngageeParAutre(P, d, ctrl, o) {
 
 /* « ~ doesn't untap during your untap step ». */
 function degagementEmpeche(P, o) {
-  return [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P).filter(x => x.src.id !== o.id)]
+  return [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P).filter(x => x.src.id !== o.id || !(o.def.remplacements || []).includes(x.r))]
     .some(({src, r}) => r.forme === 'untap' && forgeValideObjet(P, o, r.t.ValidCard, src, src.ctrl, envRemplacement(src, r), true));
 }
 

@@ -129,3 +129,69 @@ FORGE_API.ChangeZoneAll.gen = (g => function* (P, t, env) {
   bouges.forEach(id => retiensEmpreinte(e, id));
 })(FORGE_API.ChangeZoneAll.gen);
 forgeSait('param', 'ChangeZoneAll.Imprint');
+
+/* —— F234 : incorporer un coût, pour toujours ————————————————————————— */
+
+/* « That card perpetually incorporates {1}{G} » : le coût s'allonge et les couleurs suivent. Comme la
+   spécialisation (js/forgeSpecialisation.js), la carte change de définition, et l'objet avec elle. */
+function incorporeCout(P, o, texte) {
+  const k = P.cartes[o.cid], ajout = coutMana(String(texte).split(/\s+/).filter(Boolean).map(s => '{' + s + '}').join(''));
+  if (!k || !ajout) return;
+  const d = k.def, cout = sommeMana(d.cout || coutManaVide(), ajout);
+  const couleurs = [...new Set([...(d.couleurs || []), ...Object.keys(ajout.couleurs).filter(c => c !== 'C' && ajout.couleurs[c] > 0)])];
+  const nd = {...d, cout, mv: (d.mv || 0) + ajout.total, couleurs, coutTexte: (d.coutTexte || '') + String(texte).split(/\s+/).filter(Boolean).map(x => '{' + x + '}').join('')};
+  k.def = nd;
+  if (obj(P, o.id) && !o.faceCachee) o.def = nd;
+  P.ver++;
+}
+
+FORGE_API.Animate.gen = (g => function* (P, t, env) {
+  if (!t.Incorporate) return yield* g(P, t, env);
+  const objets = t.Defined ? forgeDefinis(P, t.Defined, env) : objetsForge(P, t, env, 'Targeted');
+  objets.filter(o => o && o.j == null && !o.lki).forEach(o => incorporeCout(P, o, t.Incorporate));
+  yield* g(P, {...t, Incorporate: undefined}, env);
+})(FORGE_API.Animate.gen);
+FORGE_API.Animate.prepare = (p => function (t, op) {
+  /* L'incorporation ne dure que pour toujours ; un coût texte qu'on ne sait lire est refusé. */
+  if (t.Incorporate && (t.Duration !== 'Perpetual' || !/^(\d+|[WUBRGC])(\s+(\d+|[WUBRGC]))*$/.test(t.Incorporate))) return false;
+  return p ? p.call(this, t, op) : true;
+})(FORGE_API.Animate.prepare);
+forgeSait('param', 'Animate.Incorporate');
+
+/* —— F234 : une statique qui accorde un remplacement ——————————————————— */
+
+/* « Enchanted creature has "If this creature would untap…" » : le remplacement se compile avec la statique,
+   et chaque objet qu'elle vise le porte comme le sien (`src` est l'objet, `Card.Self` le désigne). */
+statiqueForge = (g => function (face, t, jetons) {
+  const s = g(face, t, jetons);
+  if (!s || !t.AddReplacementEffect) return s;
+  s.accordeRemp = [];
+  for (const n of String(t.AddReplacementEffect).split('&').map(x => x.trim()).filter(Boolean)) {
+    const r = face.svars[n] && forgeTable(face.svars[n]), forme = r && formeRemplacement(face, {...r, ActiveZones: undefined});
+    if (!forme) return null;
+    s.accordeRemp.push({forme, t: r, face});
+  }
+  return s;
+})(statiqueForge);
+
+remplacementsEnJeu = (g => function (P) {
+  const r = g(P);
+  if (P._remAccV === P.ver && P._remAccBase === r) return P._remAcc;
+  const acc = [];
+  for (const {src, s} of statiquesEnJeu(P)) {
+    if (!s.accordeRemp) continue;
+    for (const id of P.champ) { const o = obj(P, id); if (viseForge(P, src, s, o)) s.accordeRemp.forEach(x => acc.push({src: o, r: x})); }
+  }
+  P._remAccV = P.ver; P._remAccBase = r; P._remAcc = acc.length ? r.concat(acc) : r;
+  return P._remAcc;
+})(remplacementsEnJeu);
+forgeSait('param', 'Continuous.AddReplacementEffect');
+
+/* « That card perpetually gains "When you cast this spell…" » : la capacité accordée pour toujours écoute le lancement, comme celles
+   de la définition, que `declencheursDeLancement()` est seul à lire. */
+declencheursDeLancement = (g => function (P, item) {
+  g(P, item);
+  const s = obj(P, item.id), k = s && P.cartes[s.cid];
+  const accordees = k && k.perpAnime ? [].concat(...k.perpAnime.map(a => a.capacites || [])) : [];
+  if (accordees.length) g(P, {...item, def: {...item.def, capacites: accordees}});
+})(declencheursDeLancement);
