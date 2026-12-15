@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2482 fonctions**, 584 modules, 3574 Ko de JavaScript.
+**2482 fonctions**, 584 modules, 3575 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -387,7 +387,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesD.js`](#jsforgeuniquesdjs) | Lot F202 : ce qu'une seule carte demandait, IV | 2 | 80 |
 | [`forgeUniquesE.js`](#jsforgeuniquesejs) | Lot F203 : ce qu'une seule carte demandait, V | 0 | 84 |
 | [`forgeDeclencheursI.js`](#jsforgedeclencheursijs) | Lot F204 : des déclencheurs nouveaux | 1 | 75 |
-| [`forgeUniquesF.js`](#jsforgeuniquesfjs) | Lot F205 : bloquer, garder ses blessures, conjurer | 2 | 96 |
+| [`forgeUniquesF.js`](#jsforgeuniquesfjs) | Lot F205 : bloquer, garder ses blessures, conjurer | 2 | 113 |
 | [`forgeUniquesG.js`](#jsforgeuniquesgjs) | Lot F206 : des mots à valeur hors du champ, des | 5 | 202 |
 | [`forgeDeclencheursJ.js`](#jsforgedeclencheursjjs) | Lot F207 : des gestes qui deviennent des | 2 | 99 |
 | [`forgeUniquesH.js`](#jsforgeuniqueshjs) | Lots F208 et F209 : la vie, la pioche par le bas, | 5 | 134 |
@@ -4662,11 +4662,11 @@ Lot F204 : des déclencheurs nouveaux. *1 fonctions, 75 lignes, 4.8 Ko.*
 
 ## js/forgeUniquesF.js
 
-Lot F205 : bloquer, garder ses blessures, conjurer. *2 fonctions, 96 lignes, 5.1 Ko.*
+Lot F205 : bloquer, garder ses blessures, conjurer. *2 fonctions, 113 lignes, 6.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `taxeBlocage(P, o)` | — |
+| `taxeBlocage(P, o, vie)` | La taxe d'un bloqueur, en mana ou en vie (`PayLife<1>`, Heat Wave). |
 | `retireBloqueur(cb, b)` | — |
 
 ## js/forgeUniquesG.js

@@ -14,13 +14,18 @@
 
 /* —— La taxe de blocage ——————————————————————————————————————————————— */
 
-forgeStatique('CantBlockUnless', ['ValidCard', 'Cost'], () => {});
-function taxeBlocage(P, o) {
+forgeStatique('CantBlockUnless', ['ValidCard', 'Cost', 'Attacker'], () => {});
+/* La taxe d'un bloqueur, en mana ou en vie (`PayLife<1>`, Heat Wave).
+   `Attacker$` : seulement s'il bloque un attaquant de ce genre (Hipparion,
+   « can't block creatures with power 3 or greater unless you pay {1} »). */
+function taxeBlocage(P, o, vie) {
   let n = 0;
+  const bloques = P.combat ? [P.combat.bloqueurs.get(o.id), ...((P.combat.blocsSup && P.combat.blocsSup.get(o.id)) || [])].filter(x => x != null).map(id => obj(P, id)).filter(Boolean) : [];
   for (const x of statiquesMode(P, 'CantBlockUnless')) {
-    const t = x.s.t, env = envStatique(x.src, x.s);
-    if (!objetOuRien(P, o, t.ValidCard, x.src, env) || !conditionForge(P, t, env)) continue;
-    n += forgeNombre(P, t.Cost, {...env, src: x.src});
+    const t = x.s.t, env = envStatique(x.src, x.s), m = /^PayLife<(\d+)>$/.exec(String(t.Cost || '').trim());
+    if (!!m !== !!vie || !objetOuRien(P, o, t.ValidCard, x.src, env) || !conditionForge(P, t, env)) continue;
+    if (t.Attacker && !bloques.some(a => forgeValideObjet(P, a, t.Attacker, x.src, x.src.ctrl, env))) continue;
+    n += m ? +m[1] : forgeNombre(P, t.Cost, {...env, src: x.src});
   }
   return n;
 }
@@ -46,6 +51,18 @@ retireBloqueursSeuls = (g => function (P, cb) {
     let total = taxes.reduce((s, x) => s + x[1], 0);
     while (taxes.length && !planPaiement(P, j, cout(total), 0)) { const [b, n] = taxes.pop(); retireBloqueur(cb, b); total -= n; }
     if (taxes.length && !paieMana(P, j, cout(total), 0)) taxes.forEach(([b]) => retireBloqueur(cb, b));
+  }
+  /* La taxe en vie : payée tant que la vie la couvre, les plus chers renonçant d'abord. */
+  const parVie = new Map();
+  for (const b of cb.bloqueurs.keys()) {
+    const o = obj(P, b), n = o ? taxeBlocage(P, o, true) : 0;
+    if (n > 0) (parVie.get(o.ctrl) || parVie.set(o.ctrl, []).get(o.ctrl)).push([b, n]);
+  }
+  for (const [j, taxes] of parVie) {
+    taxes.sort((a, b) => a[1] - b[1]);
+    let total = taxes.reduce((s, x) => s + x[1], 0);
+    while (taxes.length && P.joueurs[j].vie < total) { const [b, n] = taxes.pop(); retireBloqueur(cb, b); total -= n; }
+    if (total > 0) { payeVie(P, j, total); P.ver++; }
   }
   return g(P, cb);
 })(retireBloqueursSeuls);
