@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2498 fonctions**, 588 modules, 3615 Ko de JavaScript.
+**2499 fonctions**, 588 modules, 3618 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -340,7 +340,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeSoifX.js`](#jsforgesoifxjs) | « Bloodthirst X » | 0 | 25 |
 | [`forgePietinePW.js`](#jsforgepietinepwjs) | « Trample over planeswalkers » | 1 | 24 |
 | [`forgeChampionListe.js`](#jsforgechampionlistejs) | « Champion a Goblin or Shaman » | 0 | 17 |
-| [`forgeReductionVariante.js`](#jsforgereductionvariantejs) | « costs {2} less to cast if it's bargained » | 2 | 59 |
+| [`forgeReductionVariante.js`](#jsforgereductionvariantejs) | « costs {2} less to cast if it's bargained » | 2 | 60 |
 | [`forgeReduitTypes.js`](#jsforgereduittypesjs) | « the first instant or sorcery spell you cast each turn costs {3} less » | 0 | 26 |
 | [`forgeAttaqueVers.js`](#jsforgeattaqueversjs) | « target creature attacks target opponent this turn if able » | 2 | 40 |
 | [`forgeTravailEquipe.js`](#jsforgetravailequipejs) | Teamwork N | 0 | 43 |
@@ -411,7 +411,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesN.js`](#jsforgeuniquesnjs) | Des tournures qui ne reviennent que sur deux ou trois cartes | 2 | 198 |
 | [`forgeEntretiensEffets.js`](#jsforgeentretienseffetsjs) | L'écho et l'entretien cumulatif qui ne se paient pas en mana | 1 | 85 |
 | [`forgeUniquesO.js`](#jsforgeuniquesojs) | D'autres tournures rares, suite de js/forgeUniquesN.js | 8 | 211 |
-| [`forgeUniquesP.js`](#jsforgeuniquespjs) | D'autres tournures rares, suite de js/forgeUniquesO.js | 3 | 91 |
+| [`forgeUniquesP.js`](#jsforgeuniquespjs) | D'autres tournures rares, suite de js/forgeUniquesO.js | 4 | 135 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4335,7 +4335,7 @@ retourner en payant autre chose que du mana. *0 fonctions, 36 lignes, 1.6 Ko.*
 
 ## js/forgeReductionVariante.js
 
-« costs {2} less to cast if it's bargained ». *2 fonctions, 59 lignes, 3.1 Ko.*
+« costs {2} less to cast if it's bargained ». *2 fonctions, 60 lignes, 3.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4344,7 +4344,7 @@ retourner en payant autre chose que du mana. *0 fonctions, 36 lignes, 1.6 Ko.*
 
 | Donnée | Rôle |
 |---|---|
-| `VARIANTES_REDUITES` | — |
+| `VARIANTES_REDUITES` | Le dash aussi (Warbringer, « dash costs you pay cost {2} less »), lot F242. |
 
 ## js/forgeReduitTypes.js
 
@@ -4926,17 +4926,20 @@ D'autres tournures rares, suite de js/forgeUniquesN.js. *8 fonctions, 211 lignes
 
 ## js/forgeUniquesP.js
 
-D'autres tournures rares, suite de js/forgeUniquesO.js. *3 fonctions, 91 lignes, 4.8 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesO.js. *4 fonctions, 135 lignes, 7.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `taxeEnPermanents(t)` | Le coût lisible d'une taxe en permanents, ou rien. |
 | `taxesPermanentsDe(P, o, def)` | Les coûts en permanents qui frappent cet attaquant. |
 | `zonesCibleInterdite(t)` | Les zones où une statique `CantTarget` protège : le champ si elle n'en dit rien (Tomik en nomme deux). |
+| `familleDe(k, nom)` | — |
 
 | Donnée | Rôle |
 |---|---|
 | `TAXE_ATTAQUE_PERMANENTS` | —— La taxe d'attaque en permanents ————————————————————————————————— |
+| `FAMILLES_CAPACITE` | « Exhaust abilities of other permanents you control cost {2} less » (Boom Scholar), et de même les capacités de mise sous tension (Hulk) et de vantardise (Dragonkin Berserker) : la… |
+| `FAMILLE_VISEE` | — |
 
 ## js/forgeCiblesPile.js
 

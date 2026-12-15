@@ -14,6 +14,12 @@
      (Sightless Brawler, Pipsqueak, Stunning Strike), dans js/forgeStatiques.js ;
    - la créature non-jeton qui entre sans avoir été lancée part en exil
      (Containment Priest, Mistcaller).
+
+   Lot F242 :
+   - la réduction d'une famille de capacités (Exhaust, mise sous tension,
+     vantardise), et celle du dash (js/forgeReductionVariante.js) ;
+   - l'animation qui dure tant que la source reste engagée (Blackstaff of
+     Waterdeep), ou jusqu'au prochain entretien.
    ===================================================================== */
 
 /* —— La taxe d'attaque en permanents ————————————————————————————————— */
@@ -88,3 +94,41 @@ metEnJeu = (g => function* (P, id, ctrl, opts = {}) {
   jn(P, 'jn.exile', {carte: o.def.nom});
   return null;
 })(metEnJeu);
+
+/* —— F242 : la réduction d'une famille de capacités —————————————————— */
+
+/* « Exhaust abilities of other permanents you control cost {2} less » (Boom Scholar), et de même les capacités de mise
+   sous tension (Hulk) et de vantardise (Dragonkin Berserker) : la famille se lit sur la capacité elle-même. */
+const FAMILLES_CAPACITE = ['Exhaust', 'PowerUp', 'Boast'];
+const familleDe = (k, nom) => !!(k && k.effet && k.effet.ops[0] && k.effet.ops[0].t && k.effet.ops[0].t[nom] === 'True');
+const FAMILLE_VISEE = new RegExp('^Activated\\.(' + FAMILLES_CAPACITE.join('|') + ')$');
+
+capacitesLisibles = (g => function (t) {
+  return FAMILLE_VISEE.test(t.ValidSpell || '') && /^(ReduceCost|RaiseCost)$/.test(t.Mode) && !t.Cost && !t.ValidTarget ? true : g(t);
+})(capacitesLisibles);
+
+viseCapacite = (g => function (P, t, src, j, o, k) {
+  const m = FAMILLE_VISEE.exec(t.ValidSpell || '');
+  if (!m) return g(P, t, src, j, o, k);
+  return familleDe(k, m[1]) && g(P, {...t, ValidSpell: 'Activated'}, src, j, o, k);
+})(viseCapacite);
+
+/* —— Animer tant que la source reste engagée ——————————————————————— */
+
+/* « Becomes a 4/4 artifact creature for as long as The Blackstaff of Waterdeep remains tapped » (Hedge Whisperer aussi) :
+   l'animation tombe quand l'hôte se dégage ou quitte le champ. « Until your next upkeep » (Xenic Poltergeist) se lit
+   comme le prochain tour : rien ne se joue pendant le dégagement qui les sépare. */
+finAnimation = (g => function (t) {
+  return t.Duration === 'UntilUntaps' ? 'hoteDegage' : t.Duration === 'UntilYourNextUpkeep' ? 'prochainTour' : g(t);
+})(finAnimation);
+for (const api of ['Animate', 'AnimateAll']) FORGE_API[api].prepare = (p => (t, op) =>
+  p(/^(UntilUntaps|UntilYourNextUpkeep)$/.test(t.Duration || '') ? {...t, Duration: 'Permanent'} : t, op))(FORGE_API[api].prepare);
+degageObjet = (g => function (P, o) {
+  const avait = !!o && o.engage;
+  g(P, o);
+  if (avait && !o.engage) leveDureesObjets(P, a => a.fin === 'hoteDegage' && a.hote === o.id);
+})(degageObjet);
+hotePart = (g => function (P, id) {
+  g(P, id);
+  leveDureesObjets(P, a => a.fin === 'hoteDegage' && a.hote === id);
+})(hotePart);

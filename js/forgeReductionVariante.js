@@ -12,13 +12,14 @@
    passer par ces crochets.
    ===================================================================== */
 
-const VARIANTES_REDUITES = {'Spell.Bargain': 'bargain', 'Spell.isCastFaceDown': 'morph'};
+/* Le dash aussi (Warbringer, « dash costs you pay cost {2} less »), lot F242. */
+const VARIANTES_REDUITES = {'Spell.Bargain': 'bargain', 'Spell.isCastFaceDown': 'morph', 'Spell.Dash': 'dash'};
 
 forgeStatique('ReduceCostVariante', ['ValidCard', 'Type', 'Activator', 'Amount', 'EffectZone', 'Variante'], () => {});
 
 lisScriptForge = (g => function (texte) {
   const s = g(texte);
-  if (/ValidSpell\$ Spell\.(Bargain|isCastFaceDown)/.test(String(texte || ''))) {
+  if (/ValidSpell\$ Spell\.(Bargain|isCastFaceDown|Dash)\b/.test(String(texte || ''))) {
     s.faces.forEach(f => {
       f.s = f.s.map(t => {
         if (t.Mode !== 'ReduceCost' || !VARIANTES_REDUITES[t.ValidSpell] || !/^\d+$/.test(t.Amount || '') || t.Cost) return t;
@@ -45,7 +46,7 @@ function reductionVariante(P, j, o, variante) {
 }
 
 const essaieReduit = (P, j, o, essaie) => (variante, mana, autre, def) => {
-  const n = mana && (variante === 'bargain' || variante === 'morph') ? reductionVariante(P, j, o, variante) : 0;
+  const n = mana && (variante === 'bargain' || variante === 'morph' || variante === 'dash') ? reductionVariante(P, j, o, variante) : 0;
   if (!n) return essaie(variante, mana, autre, def);
   const generique = Math.max(0, mana.generique - n);
   return essaie(variante, {...mana, generique, total: mana.total - mana.generique + generique}, autre, def);
