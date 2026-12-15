@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2500 fonctions**, 589 modules, 3632 Ko de JavaScript.
+**2506 fonctions**, 590 modules, 3650 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -23,8 +23,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
-| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 142 |
-| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 303 |
+| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 143 |
+| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 305 |
 | [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 111 |
 | [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversions/fr/statsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
@@ -39,8 +39,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
-| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 142 |
-| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 303 |
+| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 143 |
+| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 305 |
 | [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 111 |
 | [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversions/en/statsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
@@ -412,7 +412,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEntretiensEffets.js`](#jsforgeentretienseffetsjs) | L'écho et l'entretien cumulatif qui ne se paient pas en mana | 1 | 85 |
 | [`forgeUniquesO.js`](#jsforgeuniquesojs) | D'autres tournures rares, suite de js/forgeUniquesN.js | 8 | 211 |
 | [`forgeUniquesP.js`](#jsforgeuniquespjs) | D'autres tournures rares, suite de js/forgeUniquesO.js | 4 | 259 |
-| [`forgeUniquesQ.js`](#jsforgeuniquesqjs) | D'autres tournures rares, suite de js/forgeUniquesP.js | 1 | 116 |
+| [`forgeUniquesQ.js`](#jsforgeuniquesqjs) | D'autres tournures rares, suite de js/forgeUniquesP.js | 2 | 251 |
+| [`forgeUniquesR.js`](#jsforgeuniquesrjs) | D'autres tournures rares, suite de js/forgeUniquesQ.js | 5 | 153 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -676,11 +677,11 @@ Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, e
 
 ## js/versions/fr/magic.js
 
-Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 142 lignes, 5.3 Ko.*
+Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 143 lignes, 5.4 Ko.*
 
 ## js/versions/fr/moteur.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 303 lignes, 14 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 305 lignes, 14 Ko.*
 
 ## js/versions/fr/moteur2.js
 
@@ -740,11 +741,11 @@ Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, exp
 
 ## js/versions/en/magic.js
 
-Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 142 lignes, 5 Ko.*
+Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 143 lignes, 5.1 Ko.*
 
 ## js/versions/en/moteur.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 303 lignes, 14 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 305 lignes, 14 Ko.*
 
 ## js/versions/en/moteur2.js
 
@@ -4945,11 +4946,12 @@ D'autres tournures rares, suite de js/forgeUniquesO.js. *4 fonctions, 259 lignes
 
 ## js/forgeUniquesQ.js
 
-D'autres tournures rares, suite de js/forgeUniquesP.js. *1 fonctions, 116 lignes, 6.7 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesP.js. *2 fonctions, 251 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `sansRegard(t)` | `Mode$ LookYouChoose` (Mind Warp, Extortion) : on regarde la main au lieu qu'elle soit révélée, le choix est le même — celui du lanceur. |
+| `partsChacun(t)` | `SacValid$ Artifact & Land \| SacEachValid$ True` (Structural Collapse) : un permanent de chaque sorte, choisis l'un après l'autre — celui qui sert pour l'un ne sert plus pour l'autre —,… |
 
 | Donnée | Rôle |
 |---|---|
@@ -4957,6 +4959,27 @@ D'autres tournures rares, suite de js/forgeUniquesP.js. *1 fonctions, 116 lignes
 | `ZONES_MEMOIRE` | — |
 | `ENCORE_VALEUR` | `Encore:X:XAlternative$ Number$ConvertedManaCost` (Graywaters Fixer) : X est la valeur de mana de la carte qui le reçoit, du mana générique. |
 | `DEFENSEUR_CONTROLE_LISTE` | `UnlessDefender$ controlsEnchantment,Permanent.enchanted` (Godhunter Octopus) : la virgule sépare des filtres de carte, l'un ou l'autre suffit. |
+| `LANCEUR_PIECE` | `Flipper$ TriggeredActivator` (Planar Chaos) : c'est le lanceur du sort qui joue la pièce ; ce qu'elle déclenche (« whenever a player wins a coin flip ») lui revient. |
+| `COMPARE_DECLENCHEUR` | Les Oaths : « target player who controls more creatures than they do and is their opponent » — le joueur de référence est celui dont c'est l'entretien (`TriggeredPlayer`), non le… |
+
+## js/forgeUniquesR.js
+
+D'autres tournures rares, suite de js/forgeUniquesQ.js. *5 fonctions, 153 lignes, 9.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `profaneTenable(t)` | La statique d'un permanent (`Activator$ You \| ReduceColor$ G`) et non celle du sort lui-même : le coût facultatif de base ne la voit pas. |
+| `sortsExilables(P, j, o, c)` | — |
+| `unlessLisible(s)` | La couverture : un coût « unless » qu'on ne sait pas lire rend la carte incomplète (Tourach's Chant, Kuroki) ; il passait inaperçu, n'étant qu'une suite de mots-clés de coût connus. |
+| `porteursMarqueur(P, j, o, m)` | — |
+| `attachInterdit(P, a, h)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `QUANTITE_NOMMEE` | `PayLife<Y>`, `DamageYou<X>`, `Discard<Y/Card>`, `PayEnergy<N>` : la quantité est une SVar, calculée au moment de payer. |
+| `PIOCHE_DE` | `Draw<1/Player.Activator>` (Shakedown Heavy, Academy Loremaster, Kuroki) : payer, c'est faire piocher ce joueur-là — le contrôleur de la capacité, le joueur du déclencheur ou le joueur visé. |
+| `PIOCHEUR` | — |
+| `MARQUEUR_UNLESS` | `AddCounter<1/M1M1/Creature.YouCtrl/…>` (Tourach's Chant) : le payeur pose le marqueur sur une créature à lui ; `…/CARDNAME>` (Cheering Crowd) : sur la carte même. |
 
 ## js/forgeCiblesPile.js
 

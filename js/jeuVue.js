@@ -89,7 +89,7 @@ function vue(P, j) {
 /* Les façons de lancer qui se nomment d'un mot. Deux boutons « Lancer
    Cyclonic Rift » ne disent pas lequel surcharge : chaque variante que
    produit un `essaie()` des fichiers de lancement a ici son nom. */
-const NOMS_VARIANTES = tableTraduite(['kicker', 'rachat', 'evocation', 'folie', 'suspension', 'morph', 'dash', 'spectacle', 'surge', 'escape', 'retrace', 'jumpstart', 'disturb', 'aftermath', 'prototype', 'fuse', 'entwine', 'casualty', 'offspring', 'blitz', 'warp', 'optionnel', 'surcharge', 'eveil', 'sneak', 'gift', 'bargain', 'conspire', 'mayhem', 'harmonie', 'toile', 'courseLibre', 'imminence', 'prowl', 'cleave', 'bestow', 'airbend', 'gratuit', 'convertie', 'complot'], 'variante.');
+const NOMS_VARIANTES = tableTraduite(['kicker', 'rachat', 'evocation', 'folie', 'suspension', 'morph', 'dash', 'spectacle', 'surge', 'escape', 'retrace', 'jumpstart', 'disturb', 'aftermath', 'prototype', 'fuse', 'entwine', 'casualty', 'offspring', 'blitz', 'warp', 'optionnel', 'surcharge', 'eveil', 'sneak', 'gift', 'bargain', 'conspire', 'mayhem', 'harmonie', 'toile', 'courseLibre', 'imminence', 'prowl', 'cleave', 'bestow', 'airbend', 'gratuit', 'convertie', 'complot', 'profane'], 'variante.');
 
 /* Ce qu'ajoute au nom d'un sort la façon de le lancer : la zone d'où il
    part, puis la variante. Une variante sans nom connu se nomme d'après sa

@@ -70,6 +70,7 @@ Object.assign(VERSION_EN, {
   'variante.gratuit': "without paying its mana cost",
   'variante.convertie': "converted",
   'variante.complot': "plot",
+  'variante.profane': "life paid for the colour",
   'act.zone.commandant': "commander",
   'act.zone.flashback': "flashback",
   'act.depuis': "from {zone}",
