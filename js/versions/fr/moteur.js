@@ -75,6 +75,8 @@ Object.assign(VERSION_FR, {
   'jn.echangentVie': "{a} et {b} échangent leur vie",
   'jn.vieContreForce': "{jo} échange sa vie avec la force de {carte}",
   'jn.intensite': "{carte} : intensité {n}",
+  'jn.licide': "{carte} devient une aura",
+  'jn.licideFin': "{jo} met fin à l'effet : {carte} redevient une créature",
   'jn.vieContreEndurance': "{jo} échange sa vie avec l'endurance de {carte}",
   'jn.faceCachee': "{carte} est retourné face cachée",
   'jn.attractions': "{jo} n'a pas de pioche d'attractions : rien à ouvrir",
