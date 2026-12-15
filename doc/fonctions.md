@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2434 fonctions**, 556 modules, 3438 Ko de JavaScript.
+**2435 fonctions**, 557 modules, 3445 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -379,7 +379,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeParamsW.js`](#jsforgeparamswjs) | Lot F194 : partager avec un filtre, ce que le | 1 | 120 |
 | [`forgeParamsX.js`](#jsforgeparamsxjs) | Lot F195 : joueurs qui contrôlent le plus, dégâts | 2 | 147 |
 | [`forgeParamsY.js`](#jsforgeparamsyjs) | Lot F196 : prévention accordée, contexte du | 0 | 58 |
-| [`forgeParamsZ.js`](#jsforgeparamszjs) | Lot F197 : des paramètres isolés | 0 | 101 |
+| [`forgeParamsZ.js`](#jsforgeparamszjs) | Lot F197 : des paramètres isolés | 0 | 105 |
+| [`forgeUniques.js`](#jsforgeuniquesjs) | Lot F198 : ce qu'une seule carte demandait | 1 | 115 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4567,7 +4568,19 @@ Lot F196 : prévention accordée, contexte du. *0 fonctions, 58 lignes, 3.7 Ko.*
 
 ## js/forgeParamsZ.js
 
-Lot F197 : des paramètres isolés. *0 fonctions, 101 lignes, 5.7 Ko.*
+Lot F197 : des paramètres isolés. *0 fonctions, 105 lignes, 6.1 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `MODES_PAR_ETAPE` | Les statiques qui ne valent qu'à une étape (Closing Statement, Final Word Phantom, Hand to Hand). |
+
+## js/forgeUniques.js
+
+Lot F198 : ce qu'une seule carte demandait. *1 fonctions, 115 lignes, 6.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `toursDepuis(P, j)` | Les tours joués depuis le début du dernier tour de ce joueur, celui en cours compris. |
 
 ## js/forgeCiblesPile.js
 

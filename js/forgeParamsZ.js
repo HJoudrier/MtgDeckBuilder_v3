@@ -42,6 +42,9 @@ FORGE_MODES.TokenCreatedOnce = (j => (P, t, e, s, env) => {
   return ((histoire(P).nbJetons || {})[e.ctrl] || 0) <= dansLot;
 })(FORGE_MODES.TokenCreatedOnce);
 
+/* Les statiques qui ne valent qu'à une étape (Closing Statement, Final Word Phantom, Hand to Hand). */
+const MODES_PAR_ETAPE = new Set(['ReduceCost', 'CastWithFlash', 'CantBeActivated']);
+
 conditionForge = (g => function (P, t, env) {
   let m;
   if (t.Adamant && t.Mode === 'ChangesZone') {
@@ -51,7 +54,8 @@ conditionForge = (g => function (P, t, env) {
   if (t.ConditionYouCastThisTurn && (m = /^(GE|LE|GT|LT|EQ|NE)(\d+)$/.exec(t.ConditionYouCastThisTurn)) &&
     !compareForge((P.joueurs[env.ctrl].sortsTour || []).length, m[1], +m[2])) return false;
   /* « During your end step » : l'étape, et le tour de qui contrôle la réduction. */
-  if (t.Phases && t.Mode === 'ReduceCost' && (!dansPhases(P, t.Phases) || (/^(You|True)$/.test(t.PlayerTurn || '') && P.actif !== env.ctrl))) return false;
+  if (t.Phases && MODES_PAR_ETAPE.has(t.Mode) && (!dansPhases(P, t.Phases) || (/^(You|True)$/.test(t.PlayerTurn || '') && P.actif !== env.ctrl) ||
+    (t.PlayerTurn === 'Opponent' && P.actif === env.ctrl))) return false;
   return g(P, t, env);
 })(conditionForge);
 
@@ -95,6 +99,6 @@ aProprieteJoueur = (g => function (P, j, prop, env) {
 })(aProprieteJoueur);
 
 forgeSait('param', 'AttackerBlockedByCreature.ValidBlocked', 'ChangesZone.Adamant', 'ChangesZone.ConditionYouCastThisTurn', 'TokenCreatedOnce.OnlyFirst',
-  'ReduceCost.Phases', 'Phase.PresentPlayer2', 'MoveCounter.RememberAmount');
+  'ReduceCost.Phases', 'CastWithFlash.Phases', 'CantBeActivated.Phases', 'Phase.PresentPlayer2', 'MoveCounter.RememberAmount');
 forgeSait('defini', 'TriggeredTargets', 'TriggeredCardLKICopy.Spider', "Player.controlsPermanent.namedBonder's Ornament", "Player.controlsPermanent.namedBonder's");
 forgeSait('expr', 'PlayerCountPlayers$HasPropertyattackedYouTheirLastTurn');
