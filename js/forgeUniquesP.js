@@ -229,3 +229,30 @@ exprEtendue = (g => function (P, tete, q, env) {
   return (cp.reveles || []).map(id => obj(P, id)).filter(Boolean).reduce((s, x) => s + mvDe(x), 0);
 })(exprEtendue);
 forgeSait('expr', 'Revealed$CardManaCost');
+
+/* —— F247 : des pièces comptées, un choix secret ———————————————————— */
+
+/* « Flip three coins. For each flip you win, create a Goblin » (Goblin Traprunner, Yusri) : `Amount$ | RememberNumber$ Wins`.
+   Les pièces se lancent toutes, puis chaque sous-capacité joue une fois avec son compte (`Wins`, `Losses`), la victoire
+   gardée en mémoire (`Count$RememberedNumber`). */
+FORGE_API.FlipCoin.gen = (g => function* (P, t, env) {
+  if (!t.Amount || t.RememberNumber !== 'Wins') return yield* g(P, t, env);
+  const n = forgeNombre(P, t.Amount, env);
+  let gagnees = 0;
+  for (let k = 0; k < n; k++) {
+    const gagne = entierHasard(P.rng, 2) === 0;
+    if (gagne) gagnees++;
+    emet(P, {t: 'piece', joueur: env.ctrl, gagne});
+  }
+  jn(P, 'jn.pieces', {n, faces: gagnees});
+  Object.assign(varsDe(env.ctx), {Wins: gagnees, Losses: n - gagnees});
+  env.ctx.nombre = gagnees;
+  if (gagnees > 0 && t.WinSubAbility) yield* joueSous(P, env, t.WinSubAbility);
+  if (n - gagnees > 0 && t.LoseSubAbility) yield* joueSous(P, env, t.LoseSubAbility);
+})(FORGE_API.FlipCoin.gen);
+FORGE_API.FlipCoin.prepare = (p => (t, op) => t.Amount && t.RememberNumber === 'Wins' && !t.HeadsSubAbility && !t.TailsSubAbility
+  ? sousEffets(op, [t.WinSubAbility, t.LoseSubAbility]) : p(t, op))(FORGE_API.FlipCoin.prepare);
+forgeSait('param', 'FlipCoin.RememberNumber');
+
+/* « Secretly choose » : le moteur ne montre pas le choix d'un joueur à l'autre avant qu'il serve ; le secret ne change rien. */
+forgeSait('param', 'ChooseCard.Secretly');
