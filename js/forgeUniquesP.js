@@ -209,3 +209,23 @@ declareAttaquants = (g => function* (P) {
   return yield* g(P);
 })(declareAttaquants);
 finCombat = (g => function (P) { g(P); P.combatFini = false; })(finCombat);
+
+/* —— F246 : la carte révélée pour payer ————————————————————————————— */
+
+/* « As an additional cost, reveal a creature card from your hand » se payait sans choix : la carte révélée compte pour la
+   suite (Disaster Radius, Living Destiny : « the revealed card's mana value »). Le coût la garde (`coutPaye.reveles`). */
+paieAutre = (g => function* (P, j, o, c) {
+  if (c.revele && typeof c.revele.n === 'number') {
+    const ids = P.joueurs[j].main.filter(id => id !== o.id && correspond(P, obj(P, id), c.revele.desc, o, j));
+    const pris = yield* choisitCartes(P, j, ids, c.revele.n, msg('qv.reveler'), undefined, c.revele.n);
+    P.coutPaye = {...(P.coutPaye || {}), reveles: pris};
+    if (pris.length) jn(P, 'jn.revele', {jo: P.joueurs[j].nom, cartes: pris.map(id => nomObj(P, id)).join(', ')});
+  }
+  return yield* g(P, j, o, c);
+})(paieAutre);
+exprEtendue = (g => function (P, tete, q, env) {
+  if (tete !== 'Revealed' || q !== 'CardManaCost') return g(P, tete, q, env);
+  const cp = (env.ctx && env.ctx.coutPaye) || (env.src && env.src.lance && env.src.lance.coutPaye) || {};
+  return (cp.reveles || []).map(id => obj(P, id)).filter(Boolean).reduce((s, x) => s + mvDe(x), 0);
+})(exprEtendue);
+forgeSait('expr', 'Revealed$CardManaCost');
