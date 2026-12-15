@@ -25,6 +25,9 @@
    - la permission de tout joueur (Aluren), qui n'ouvre aucune zone, et le
      flash qu'elle porte hors de sa phase principale ;
    - le sort lancé avec kicker, ou pour son coût de warp (Verazol, Cantor).
+
+   Lot F244 : « after blockers are declared » (Aleatory, Curtain of Light),
+   et les destinations exclues d'un changement de zone (Mathas, Hallow).
    ===================================================================== */
 
 /* —— La taxe d'attaque en permanents ————————————————————————————————— */
@@ -168,3 +171,16 @@ saValide = (g => function (P, v, e, s, env) {
   const o = obj(P, e.id);
   return !!o && (o.varianteLance === SA_VARIANTES[v] || (v === 'Spell.Kicked' && !!o.kicked));
 })(saValide);
+
+/* —— F244 : après les bloqueurs, et les zones exclues ———————————————— */
+
+/* « Cast this spell only during the declare blockers step, after blockers are declared » : le moteur ne donne la priorité
+   dans cette étape qu'une fois les bloqueurs déclarés (js/jeuTour.js) ; la fenêtre `ActivationPhases$` suffit. */
+FORGE_COMMUNS.add('ActivationAfterBlockers');
+forgeSait('param', 'ActivationAfterBlockers');
+
+/* « Leaves the battlefield for anywhere but the graveyard » (Mathas, Hallow) : `ExcludedDestinations$`. */
+FORGE_MODES.ChangesZone = (j => (P, t, e, s, env) => j(P, t, e, s, env) &&
+  (!t.ExcludedDestinations || !(e.t === 'zone' ? t.ExcludedDestinations.split(',').some(z => ZONES_FORGE[z.trim()] === e.vers)
+    : t.ExcludedDestinations.split(',').some(z => z.trim() === 'Battlefield'))))(FORGE_MODES.ChangesZone);
+forgeSait('param', 'ChangesZone.ExcludedDestinations');
