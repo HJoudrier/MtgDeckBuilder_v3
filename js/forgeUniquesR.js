@@ -11,6 +11,8 @@
    Lot F255 : les coûts « unless » qui ne se payaient jamais — quantité tirée
    d'une SVar, coût de mana de la carte, faire piocher un joueur, poser un
    marqueur — et la couverture qui refuse désormais ceux qu'on ne lit pas.
+
+   Lot F256 : ce qui ne peut pas s'attacher (`CantAttach`).
    ===================================================================== */
 
 /* —— Les Defilers ——————————————————————————————————————————————————————— */
@@ -122,3 +124,29 @@ elementsTable = (g => function (face, t, genre, out, vus) {
   if (t.UnlessCost && !unlessLisible(String(t.UnlessCost).trim())) out.add('cout:UnlessCost ' + t.UnlessCost);
   return g(face, t, genre, out, vus);
 })(elementsTable);
+
+/* —— Ce qui ne peut pas s'attacher ————————————————————————————————————————— */
+
+/* `CantAttach` : Gate Smasher ne s'attache qu'à une créature d'endurance 3
+   ou plus, Goblin Brawler ne peut pas être équipé, Anti-Magic Aura ferme sa
+   créature aux autres Auras. L'Aura ou l'équipement ne peut pas viser cet
+   hôte ; s'il y est déjà, l'Aura va au cimetière, l'équipement se détache. */
+forgeStatique('CantAttach', ['ValidCard', 'Target'], () => {});
+const attachInterdit = (P, a, h) => !!statiqueQui(P, 'CantAttach', (t, src, env) =>
+  objetOuRien(P, a, t.ValidCard, src, env) && objetOuRien(P, h, t.Target, src, env));
+ciblable = (g => function (P, o, ctrl, couleurs, src) {
+  if (src && o.zone === 'champ' && (src.def.aura || src.def.equipe) && attachInterdit(P, src, o)) return false;
+  return g(P, o, ctrl, couleurs, src);
+})(ciblable);
+auraOrpheline = (g => function (P, o) {
+  const h = o.att != null ? obj(P, o.att) : null;
+  return (!!h && h.zone === 'champ' && attachInterdit(P, o, h)) || g(P, o);
+})(auraOrpheline);
+appliqueSBA = (g => function (P) {
+  let change = false;
+  for (const id of P.champ) {
+    const o = obj(P, id), h = o.att != null && !o.def.aura ? obj(P, o.att) : null;
+    if (h && attachInterdit(P, o, h)) { o.att = null; P.ver++; change = true; jn(P, 'jn.detache', {carte: o.def.nom}); }
+  }
+  return g(P) || change;
+})(appliqueSBA);
