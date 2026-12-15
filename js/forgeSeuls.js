@@ -20,7 +20,7 @@ motCleForge = (g => function (def, k, face, jetons) {
 
 limiteAttaquants = (g => function (P, choisis) {
   g(P, choisis);
-  if (choisis.size === 1) for (const id of [...choisis.keys()]) if (obj(P, id).def.params.attaquePasSeule) choisis.delete(id);
+  if (choisis.size === 1) for (const id of [...choisis.keys()]) if (obj(P, id).def.params.attaquePasSeule || statiquesForgeSur(P, obj(P, id)).attaquePasSeule) choisis.delete(id);
 })(limiteAttaquants);
 
 function retireBloqueursSeuls(P, cb) {

@@ -86,7 +86,9 @@ function statiqueTenable(t) {
 /* Les mots-clés cachés que le moteur tient : des interdictions. */
 const CACHES_TENUS = {"CARDNAME can't block.": {blocage: true}, "CARDNAME can't attack.": {attaque: true},
   "CARDNAME can't attack or block.": {attaque: true, blocage: true}, 'All creatures able to block CARDNAME do so.': {leurre: true},
-  'CARDNAME must be blocked if able.': {doitEtreBloque: true}, 'CARDNAME can only attack alone.': {seule: true}};
+  'CARDNAME must be blocked if able.': {doitEtreBloque: true}, 'CARDNAME can only attack alone.': {seule: true},
+  /* Accordés par une Aura (Sightless Brawler, Stunning Strike) : js/forgeSeuls.js, js/forgeRemplacements.js. */
+  "CARDNAME can't attack alone.": {pasSeule: true}, "This card doesn't untap during your next untap step.": {sansDegager: true}};
 
 function forgeStatique(mode, params, f) {
   FORGE_STATIQUES[mode] = f;
@@ -146,6 +148,7 @@ forgeStatique('Continuous', ['AddType', 'SetColor', 'AddColor', 'Affected', 'Aff
   if (t.AddHiddenKeyword) t.AddHiddenKeyword.split('&').forEach(k => {
     const c = CACHES_TENUS[k.trim()] || {};
     if (c.attaque) r.attaque = true; if (c.blocage) r.blocage = true; if (c.leurre) r.leurre = true; if (c.doitEtreBloque) r.doitEtreBloque = true; if (c.seule) r.attaqueSeule = true;
+    if (c.pasSeule) r.attaquePasSeule = true; if (c.sansDegager) r.sansDegager = true;
   });
   if (t.AddType === 'ChosenType') { const k = choixDe(P, src).type; if (k) r.sousTypes.push(k); }
   else if (t.AddType) { const ty = typesForge(t.AddType); r.types.push(...ty.types); r.sousTypes.push(...ty.sousTypes); }

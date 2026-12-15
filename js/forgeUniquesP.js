@@ -8,6 +8,12 @@
      taxé la paie à la déclaration, ou reste à terre ;
    - « cards in graveyards can't be the targets of spells or abilities »
      (Ground Seal, Silent Gravestone) : `CantTarget` avec `AffectedZone`.
+
+   Lot F241 :
+   - « can't attack alone » et « doesn't untap » accordés par une statique
+     (Sightless Brawler, Pipsqueak, Stunning Strike), dans js/forgeStatiques.js ;
+   - la créature non-jeton qui entre sans avoir été lancée part en exil
+     (Containment Priest, Mistcaller).
    ===================================================================== */
 
 /* —— La taxe d'attaque en permanents ————————————————————————————————— */
@@ -61,3 +67,24 @@ statiqueTenable = (g => function (t) {
 forgeSait('param', 'CantTarget.AffectedZone');
 /* Les zones où une statique `CantTarget` protège : le champ si elle n'en dit rien (Tomik en nomme deux). */
 function zonesCibleInterdite(t) { return t.AffectedZone ? String(t.AffectedZone).split(',').map(z => ZONES_FORGE[z.trim()]) : ['champ']; }
+
+/* —— Entrer sans avoir été lancée ——————————————————————————————————— */
+
+/* « If a nontoken creature would enter and it wasn't cast, exile it instead » (Containment Priest, Mistcaller). Le jeton
+   naît sans passer par l'entrée commune (`metEnJeu()`) : seul un filtre qui les écarte (`!token`) se lit. */
+formeRemplacement = (g => function (face, r) {
+  const f = g(face, r);
+  if (f || r.Event !== 'Moved' || r.Destination !== 'Battlefield' || r.Origin || !/!token/.test(r.ValidCard || '') || /\bSelf\b/.test(r.ValidCard)) return f;
+  if (r.ActiveZones && r.ActiveZones !== 'Battlefield') return f;
+  const w = forgeSousCapacite(face, r.ReplaceWith);
+  return w && w.DB === 'ChangeZone' && w.Defined === 'ReplacedCard' && w.Destination === 'Exile' && (!w.Origin || w.Origin === 'All') && !w.SubAbility ? 'entreeExilee' : f;
+})(formeRemplacement);
+
+metEnJeu = (g => function* (P, id, ctrl, opts = {}) {
+  const o = obj(P, id);
+  const x = o && remplacementsEnJeu(P).find(({src, r}) => r.forme === 'entreeExilee' && forgeValideObjet(P, o, r.t.ValidCard, src, src.ctrl, envRemplacement(src, r), true));
+  if (!x) return yield* g(P, id, ctrl, opts);
+  deplace(P, id, 'exil');
+  jn(P, 'jn.exile', {carte: o.def.nom});
+  return null;
+})(metEnJeu);
