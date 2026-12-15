@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2460 fonctions**, 569 modules, 3518 Ko de JavaScript.
+**2464 fonctions**, 570 modules, 3526 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -393,6 +393,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesH.js`](#jsforgeuniqueshjs) | Lots F208 et F209 : la vie, la pioche par le bas, | 5 | 134 |
 | [`forgeUniquesI.js`](#jsforgeuniquesijs) | Lot F210 : préparée, portes, permissions de | 1 | 83 |
 | [`forgeUniquesJ.js`](#jsforgeuniquesjjs) | Lot F211 : l'exil au lieu du cimetière, le X | 0 | 69 |
+| [`forgeUniquesK.js`](#jsforgeuniqueskjs) | Lot F212 : le X d'une couleur, qui pose les | 4 | 136 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4709,6 +4710,21 @@ Lot F211 : l'exil au lieu du cimetière, le X. *0 fonctions, 69 lignes, 3.7 Ko.*
 |---|---|
 | `filtreExilPlay` | Le filtre du lancement en cours : `lanceDepuisEffet` ôte la marque d'exil à ce qu'il refuse. |
 | `evtPanharmonicon` | L'évènement en cours de jugement, que `conditionForge` lit pour `ValidTarget$`. |
+
+## js/forgeUniquesK.js
+
+Lot F212 : le X d'une couleur, qui pose les. *4 fonctions, 136 lignes, 7.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `manaXCouleur(c, x)` | Le coût où X devient autant de symboles de sa couleur : la recherche de sources n'a plus qu'à le payer. |
+| `avecXSort(c, pour)` | Un sort lancé porte la couleur de son X sur sa définition, au cas où une réduction aurait recomposé le coût. |
+| `decideurForge(P, v, env)` | Le joueur désigné décide à la place du contrôleur ; ce qui change reste à qui il est. |
+| `cibleDuFiltre(P, c, v, s, env)` | Un des termes du filtre convient-il à cette cible ? Les joueurs par les termes de joueur, le reste par ceux d'objet. |
+
+| Donnée | Rôle |
+|---|---|
+| `LETTRE_XCOULEUR` | —— Le X d'une seule couleur ————————————————————————————————————————— |
 
 ## js/forgeCiblesPile.js
 
