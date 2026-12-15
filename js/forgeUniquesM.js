@@ -19,6 +19,10 @@
      (js/forgeDeclencheurs.js `forgeDeclenche()`) : le joueur qui contrôle la
      créature retenue (`controlsCreature.IsRemembered_GE1`, Trench Behemoth)
      se reconnaît au début de son combat.
+   - Lot F231 : des expressions — le sort lancé par la folie
+     (`Count$Madness.A.B`), le domaine d'un autre joueur
+     (`TriggeredPlayer$DomainPlayer`), la force de la carte choisie, les
+     blessures reçues ce tour par le joueur visé.
    ===================================================================== */
 
 /* Une créature retenue, même si elle a changé d'identifiant depuis. */
@@ -108,3 +112,27 @@ coutSort = (g => function (P, j, o, depuis, imprime) {
 forgeSait('param', 'ReduceCost.IgnoreGeneric');
 
 forgeSait('filtre', 'controlsCreature.IsRemembered_GE1');
+
+/* —— Des expressions ———————————————————————————————————————————————— */
+
+/* Les types de terrain de base parmi les terrains d'un joueur. */
+function domaineDe(P, j) {
+  return ['plains', 'island', 'swamp', 'mountain', 'forest'].filter(t => champDe(P, j).some(o => estType(o, 'land') && car(P, o).sousTypes.includes(t))).length;
+}
+
+exprEtendue = (g => function (P, tete, q, env) {
+  let m;
+  /* « If you cast this spell for its madness cost » : la variante de lancement que la résolution porte. */
+  if (tete === 'Count' && (m = /^Madness\.([^.]+)\.(.+)$/.exec(q))) {
+    const folie = !!env.ctx && env.ctx.variante === 'folie';
+    return forgeNombre(P, folie ? m[1] : m[2], env);
+  }
+  if ((tete === 'TriggeredPlayer' || tete === 'TargetedPlayer') && (q === 'DomainPlayer' || q === 'DamageThisTurn')) {
+    const j = forgeDefinis(P, tete, env).map(x => joueurDe(x)).find(x => x != null);
+    if (j == null) return 0;
+    return q === 'DomainPlayer' ? domaineDe(P, j) : (histoire(P).degatsRecus || {})[j] || 0;
+  }
+  if (tete === 'ChosenCard' && q === 'CardPower') return caracForge(P, obj(P, (cartesChoisies(P, env) || [])[0]), 'CardPower');
+  return g(P, tete, q, env);
+})(exprEtendue);
+forgeSait('expr', 'Count$Madness', 'TriggeredPlayer$DomainPlayer', 'TargetedPlayer$DamageThisTurn', 'ChosenCard$CardPower');
