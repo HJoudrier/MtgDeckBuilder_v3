@@ -63,6 +63,19 @@ variantesEtendues = (g => function (P, j, o, depuis, essaie) {
   const bleues = P.joueurs[j].main.filter(id => id !== o.id && forgeValideObjet(P, obj(P, id), f, o, j, {ctx: {cibles: [], memo: [], memoJ: []}, op: {}}, true)).length;
   for (let n = 1; n <= bleues; n++) {
     const c = coutForge(`ExileFromHand<${n}/${f}/blue cards>`);
-    if (c) essaie('exile' + n, moinsMana(coutSort(P, j, o, depuis), {generique: 2 * n, couleurs: {}}), autresCout(c.cout));
+    if (c) essaie('exile' + n, avecRemise(coutSort(P, j, o, depuis), 2 * n), autresCout(c.cout));
   }
 })(variantesEtendues);
+
+/* La remise d'un sort à X (March of Wretched Sorrow : {X}{B}, deux de moins
+   par carte exilée) porte sur tout le générique, X compris : X se choisit,
+   puis la remise s'applique. Ôtée du seul générique écrit, elle se perdait. */
+function avecRemise(c, n) {
+  const sur = Math.min(n, c.generique || 0), r = moinsMana(c, {generique: sur, couleurs: {}});
+  return c.x && n > sur ? {...r, remise: n - sur} : r;
+}
+/* Le solveur, le paiement et le choix du mana voient un coût sans X, déjà remisé. */
+const sansRemise = (cout, x) => [{...cout, generique: Math.max(0, (cout.generique || 0) + (cout.x || 0) * (x || 0) - cout.remise), x: 0, remise: 0}, 0];
+planPaiement = (g => function (P, j, cout, x, pour) { return cout && cout.remise ? g(P, j, ...sansRemise(cout, x), pour) : g(P, j, cout, x, pour); })(planPaiement);
+paieMana = (g => function (P, j, cout, x, pour) { return cout && cout.remise ? g(P, j, ...sansRemise(cout, x), pour) : g(P, j, cout, x, pour); })(paieMana);
+manaAChoisir = (g => function (P, j, cout, x) { return cout && cout.remise ? g(P, j, ...sansRemise(cout, x)) : g(P, j, cout, x); })(manaAChoisir);
