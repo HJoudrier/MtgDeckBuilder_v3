@@ -269,6 +269,7 @@ OPS.attache = function* (P, op, ctx) {
 
 /* Jouer un terrain : pas de pile, un par tour (règle 305). */
 function* joueTerrain(P, j, a) {
+  if (terrainInterdit(P, j, obj(P, a.id), a.depuis || 'main')) return false;
   P.joueurs[j].terrainsJoues++;
   if (a.depuis) permisUtilise(P, j, obj(P, a.id));
   jn(P, 'jn.joue', {jo: P.joueurs[j].nom, carte: nomObj(P, a.id)});

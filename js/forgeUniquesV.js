@@ -9,6 +9,11 @@
    Bottle) ; ce qu'un permanent exile par remplacement lui reste lié, et le
    coût « a card exiled with ~ » le cherche dans l'exil de chacun (Void Maw,
    Shelob, Jester's Scepter).
+
+   Lot F282 : des filtres à argument qu'une désignation lit (la couleur la
+   plus répandue, deux cartes retenues qui partagent une couleur ou un type,
+   attaquer une bataille…) ; « can't cast spells with the same name as a
+   nontoken permanent ».
    ===================================================================== */
 
 /* —— Défaussée par un adversaire, mise en jeu ————————————————————————————— */
@@ -137,3 +142,48 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   return !!P && !!s && (s.versCimPaye || []).some(id => { const x = obj(P, id); return !!x && x.def.nom === o.def.nom; });
 })(proprieteDesignee);
 forgeSait('filtre', 'sharesNameWith MovedToGrave');
+
+/* —— Des filtres à argument qu'une désignation lit ——————————————————————— */
+
+/* La mesure lit désormais le filtre entier d'un `Targeted$Valid …` ou d'un
+   `Remembered$Valid …`, argument compris (js/forgeCouverture.js) : ces
+   propriétés passaient sans que le moteur les connaisse, et la condition
+   qui les portait ne tenait jamais. Barrin's Unmaking (« the most common
+   color among all permanents »), Bazaar of Wonders, Goblin Welder,
+   Grindstone et The Tale of Tamiyo (« two cards that share a color / a card
+   type »), Rampaging Geoderm, Within Range. */
+const COULEURS_CINQ = ['W', 'U', 'B', 'R', 'G'];
+function couleursDominantes(P) {
+  const n = {};
+  P.champ.forEach(id => { const o = obj(P, id); (car(P, o).couleurs || []).forEach(k => { n[k] = (n[k] || 0) + 1; }); });
+  const max = Math.max(0, ...COULEURS_CINQ.map(k => n[k] || 0));
+  return max ? COULEURS_CINQ.filter(k => n[k] === max) : [];
+}
+const ctrlOuProp = x => x.zone === 'champ' ? x.ctrl : x.prop;
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  if (!P) return g(P, o, p, c, src, ctrl, env);
+  let m;
+  if (p === 'SharesColorWith MostProminentColor') { const d = couleursDominantes(P); return (c.couleurs || []).some(k => d.includes(k)); }
+  if (p === 'sharesNameWith Graveyard') return P.joueurs.some(J => J.cimetiere.some(id => id !== o.id && obj(P, id).def.nom === o.def.nom));
+  if (p === 'sharesNameWith NonToken') return P.champ.some(id => { const x = obj(P, id); return id !== o.id && !x.jeton && x.def.nom === o.def.nom; });
+  if ((m = /^sharesControllerWith (Imprinted|Remembered)$/.exec(p))) return env ? forgeDefinis(P, m[1], env).some(x => x && x.j == null && ctrlOuProp(x) === ctrlOuProp(o)) : false;
+  if ((m = /^(SharesColorWithOther|sharesCardTypeWithOther) Remembered$/.exec(p))) {
+    const autres = env ? forgeDefinis(P, 'Remembered', env).filter(x => x && x.j == null && x.id !== o.id) : [];
+    return m[1] === 'SharesColorWithOther' ? autres.some(x => (x.def.couleurs || []).some(k => (o.def.couleurs || []).includes(k)))
+      : autres.some(x => (x.def.types || []).some(t => (o.def.types || []).includes(t)));
+  }
+  if (p === 'attackingBattle') { const d = P.combat && P.combat.attaquants.get(o.id), b = d && d.pw != null && obj(P, d.pw); return !!b && (b.def.types || []).includes('Battle'); }
+  if (p === 'attacking RememberedPlayer') { const d = P.combat && P.combat.attaquants.get(o.id), j = joueurAttaque(P, {defenseur: d}); return j != null && !!env && (env.ctx.memoJ || []).includes(j) && !(d.pw != null); }
+  return g(P, o, p, c, src, ctrl, env);
+})(proprieteDesignee);
+forgeSait('filtre', 'SharesColorWith MostProminentColor', 'sharesNameWith Graveyard', 'sharesNameWith NonToken', 'sharesControllerWith Imprinted', 'sharesControllerWith Remembered',
+  'SharesColorWithOther Remembered', 'sharesCardTypeWithOther Remembered', 'attackingBattle', 'attacking RememberedPlayer',
+  ...Object.keys(LETTRE_PRODUITE).map(k => 'canProduceManaColor ' + k));
+
+/* Cornered Market : « players can't cast spells with the same name as a
+   nontoken permanent ». `sortInterdit()` juge le filtre sans la partie ;
+   celui-ci ne se lit qu'avec elle. */
+sortInterdit = (g => function (P, j, o, depuis, d) {
+  return g(P, j, o, depuis, d) || !!statiqueQui(P, 'CantBeCast', (t, src, env) => /sharesNameWith NonToken/.test(t.ValidCard || '') &&
+    joueurStatique(P, j, t.Caster, src, env) && zoneOuRien(t.Origin, depuis) && forgeValideDef(d, t.ValidCard, src.ctrl, j, o.id, P, src, depuis));
+})(sortInterdit);
