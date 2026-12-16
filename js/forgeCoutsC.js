@@ -128,6 +128,9 @@ flashAccorde = (g => function (P, j, o, d) {
     if (sa === 'Activated.Loyalty') return false;
     const m = /^Spell\.IsTargeting Valid (\S+)$/.exec(sa);
     if (m && !P.champ.some(id => forgeValideObjet(P, obj(P, id), m[1], o, j, env, true))) return false;
+    /* « Hero spells » (`Spell.Hero`, Blur of Heroism) : le sort est de ce type. */
+    const ty = /^Spell\.([A-Z][a-z]+)$/.exec(sa);
+    if (ty && !forgeValideDef(d, ty[1], src === o ? j : src.ctrl, j, o.id)) return false;
     return !t.ValidCard || forgeValideDef(d, t.ValidCard, src === o ? j : src.ctrl, j, o.id);
   }, o);
 })(flashAccorde);

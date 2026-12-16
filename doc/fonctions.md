@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2532 fonctions**, 595 modules, 3728 Ko de JavaScript.
+**2533 fonctions**, 596 modules, 3749 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -198,7 +198,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeHideaway.js`](#jsforgehideawayjs) | Hideaway : cacher une carte, la jouer plus tard | 0 | 35 |
 | [`forgeAlias.js`](#jsforgealiasjs) | Ce que Forge a tiré de « Pump » | 0 | 53 |
 | [`forgeActivations.js`](#jsforgeactivationsjs) | Lancer et activer autrement | 6 | 167 |
-| [`forgeCoutsC.js`](#jsforgecoutscjs) | Ce que les statiques font au coût de jouer et au | 6 | 142 |
+| [`forgeCoutsC.js`](#jsforgecoutscjs) | Ce que les statiques font au coût de jouer et au | 6 | 145 |
 | [`forgeChoixC.js`](#jsforgechoixcjs) | Choisir, défausser, répéter, sacrifier : ce que les | 3 | 216 |
 | [`forgeExprC.js`](#jsforgeexprcjs) | Des quantités de plus | 1 | 102 |
 | [`forgeExprD.js`](#jsforgeexprdjs) | Des quantités sur les joueurs | 3 | 141 |
@@ -418,7 +418,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesT.js`](#jsforgeuniquestjs) | D'autres tournures rares, suite de js/forgeUniquesS.js | 1 | 293 |
 | [`forgeUniquesU.js`](#jsforgeuniquesujs) | D'autres tournures rares, suite de js/forgeUniquesT.js | 10 | 280 |
 | [`forgeUniquesV.js`](#jsforgeuniquesvjs) | D'autres tournures rares, suite de js/forgeUniquesU.js | 5 | 230 |
-| [`forgeUniquesW.js`](#jsforgeuniqueswjs) | D'autres tournures rares, suite de js/forgeUniquesV.js | 0 | 47 |
+| [`forgeUniquesW.js`](#jsforgeuniqueswjs) | D'autres tournures rares, suite de js/forgeUniquesV.js | 1 | 257 |
+| [`forgeUniquesX.js`](#jsforgeuniquesxjs) | D'autres tournures rares, suite de js/forgeUniquesW.js | 0 | 132 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -3322,7 +3323,7 @@ Lancer et activer autrement. *6 fonctions, 167 lignes, 9.3 Ko.*
 
 ## js/forgeCoutsC.js
 
-Ce que les statiques font au coût de jouer et au. *6 fonctions, 142 lignes, 8 Ko.*
+Ce que les statiques font au coût de jouer et au. *6 fonctions, 145 lignes, 8.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5058,7 +5059,19 @@ D'autres tournures rares, suite de js/forgeUniquesU.js. *5 fonctions, 230 lignes
 
 ## js/forgeUniquesW.js
 
-D'autres tournures rares, suite de js/forgeUniquesV.js. *0 fonctions, 47 lignes, 2.5 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesV.js. *1 fonctions, 257 lignes, 15 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `copieRetenue(t, face)` | Nalfeshnee, Mizzix, Spider-Verse : « if it's a permanent spell, the copy gains haste [and is sacrificed at the beginning of the end step] ». |
+
+| Donnée | Rôle |
+|---|---|
+| `AGREGAT_RETENU` | Scalpelexis : « if two or more of those cards have the same name, repeat this process » (`Remembered$DifferentCardNames` contre le nombre retenu) ; Atemsis : « cards with at least six… |
+
+## js/forgeUniquesX.js
+
+D'autres tournures rares, suite de js/forgeUniquesW.js. *0 fonctions, 132 lignes, 8.5 Ko.*
 
 ## js/forgeCiblesPile.js
 
