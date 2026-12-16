@@ -11,6 +11,8 @@
 
    Lot F263 : l'adversaire qui trie devient le joueur choisi (Allure of the
    Unknown) ; « that opponent may cast » : c'est lui qui décide.
+
+   Lot F264 : la main révélée gardée en empreinte (Dreams of Steel and Oil).
    ===================================================================== */
 
 /* —— Une capacité déclenchée par une arrivée ——————————————————————————— */
@@ -137,3 +139,18 @@ FORGE_API.Dig.gen = (g => function* (P, t, env) {
   return yield* g(P, t, env);
 })(FORGE_API.Dig.gen);
 forgeSait('param', 'Dig.SetChosenPlayer');
+
+/* —— La main révélée, gardée en empreinte ———————————————————————————————— */
+
+/* Dreams of Steel and Oil : les cartes de la main révélée sont retenues en
+   empreinte (`ImprintRevealed$`), que le choix suivant relit (`IsImprinted`)
+   pour ne prendre que parmi elles. */
+FORGE_API.RevealHand.gen = (g => function* (P, t, env) {
+  const r = yield* g(P, t, env);
+  if (t.ImprintRevealed === 'True') {
+    const e = empreinteDe(P, env.ctx, env.src);
+    for (const j of joueursForge(P, t, env)) P.joueurs[j].main.forEach(id => retiensEmpreinte(e, id));
+  }
+  return r;
+})(FORGE_API.RevealHand.gen);
+forgeSait('param', 'RevealHand.ImprintRevealed');
