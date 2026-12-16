@@ -17,6 +17,10 @@
    regardée en partie (Slayer's Bounty) ; le dessus rangé par un autre
    (Tahngarth's Glare) ; la traversée du terrain sacrifié (Excavator) ; des
    capacités « as an instant » (Mana Screw, Jack-in-the-Mox).
+
+   Lot F303 : les cartes mises au cimetière par la fouille, retenues
+   (Discerning Taste) ; l'empreinte ôtée (Distant Memories) ; un marqueur
+   au choix par créature (Invoke the Ancients).
    ===================================================================== */
 
 /* La force d'une carte, où qu'elle soit. */
@@ -208,12 +212,47 @@ FORGE_API.Pump.gen = (g => function* (P, t, env) {
   objets.forEach(o => { o.mods[o.mods.length - 1].passage = types; });
 })(FORGE_API.Pump.gen);
 
+/* « Then put the cards you didn't choose into your graveyard », retenues
+   (Discerning Taste) : ce que la fouille a ajouté au cimetière. */
+FORGE_API.Dig.gen = (g => function* (P, t, env) {
+  if (t.RememberMovedToZone !== '2') return yield* g(P, t, env);
+  const J = P.joueurs[env.ctrl], avant = new Set(J.cimetiere);
+  yield* g(P, {...t, RememberMovedToZone: undefined}, env);
+  J.cimetiere.filter(id => !avant.has(id)).forEach(id => retiensForge(env.ctx, id));
+})(FORGE_API.Dig.gen);
+
+/* « Put that card into their hand » (Distant Memories) : la carte partie
+   n'est plus empreinte. */
+FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
+  if (t.Unimprint !== 'True') return yield* g(P, t, env);
+  const partis = objetsForge(P, t, env).filter(Boolean).map(o => o.id);
+  yield* g(P, {...t, Unimprint: undefined}, env);
+  const e = empreinteDe(P, env.ctx, env.src);
+  partis.forEach(id => { const i = e.indexOf(id); if (i >= 0) e.splice(i, 1); });
+})(FORGE_API.ChangeZone.gen);
+
+/* « For each of them, put your choice of a vigilance, reach, or trample
+   counter on it » (Invoke the Ancients) : un choix par objet désigné. */
+FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
+  if (t.CounterTypePerDefined !== 'True') return yield* g(P, t, env);
+  const opts = String(t.CounterType || '').split(',').map(x => x.trim()).filter(Boolean), n = forgeNombre(P, t.CounterNum || 1, env);
+  for (const o of forgeDefinis(P, t.Defined || 'Self', env).filter(x => x && x.j == null && x.zone === 'champ' && !x.lki)) {
+    const c = opts[yield* choisitUn(P, env.ctrl, opts, msg('qv.choisir'), 0, env.ctx.source)] || opts[0];
+    poseMarqueurs(P, o, genreMarqueur(c), n, env.src);
+  }
+})(FORGE_API.PutCounter.gen);
+
 /* Deux précisions sans effet sur la partie : ce qu'on regarde de la main
    révélée (Slayer's Bounty), qui range le dessus d'une bibliothèque, que le
    moteur laisse dans l'ordre (Tahngarth's Glare). */
 forgeSait('param', 'RevealHand.RevealType', 'RearrangeTopOfLibrary.RearrangePlayer', 'Dig.ForEachColorPair', 'Pump.DefinedLandwalk');
 /* « Activate only as an instant » : la vitesse d'une capacité activée qui
    passe par la pile, et l'indice laissé à l'automate de Forge (Frozen Solid). */
+forgeSait('param', 'Dig.RememberMovedToZone', 'ChangeZone.Unimprint', 'PutCounter.CounterTypePerDefined', 'ChangeZoneAll.Random');
+forgeValeurs('Dig.RememberMovedToZone', ['2']);
+/* « Shuffles their hand and graveyard into their library » : `Random$` ne dit
+   que l'ordre au hasard, que le mélange donne déjà (Mine, Mine, Mine!). */
+forgeValeurs('ChangeZoneAll.Random', v => v === 'True');
 forgeSait('param', 'FlipCoin.InstantSpeed', 'RollDice.InstantSpeed', 'PreventDamage.InstantSpeed', 'Untap.AddSVar');
 
 forgeSait('param', 'ChangeZone.WithTotalCardTypes', 'Fight.TargetsWithoutSameCreatureType', 'PutCounter.ChooseDifferent', 'RemoveCounter.ChoiceNum');
