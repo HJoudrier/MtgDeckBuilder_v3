@@ -11,6 +11,10 @@
    défaussées par le joueur ciblé, la force de la carte révélée, « each player
    other than target player », le permanent activé ce tour, la valeur de mana
    de la carte défaussée, le dégagement des seuls permanents du joueur ciblé.
+
+   Lot F272 : qui a attaqué ce tour, et qui ; le contrôleur de la cible ou de
+   la carte de l'évènement ; la couleur de la créature équipée ; une
+   propriété de joueur niée.
    ===================================================================== */
 
 /* —— Ce qui se lisait déjà ———————————————————————————————————————————————— */
@@ -109,3 +113,63 @@ FORGE_API.UntapAll.gen = (g => function* (P, t, env) {
   objetsZone(P, 'champ').filter(o => qui.includes(o.ctrl) && forgeValideObjet(P, o, t.ValidCards || 'Permanent', env.src, env.ctrl, env)).forEach(o => degageObjet(P, o));
 })(FORGE_API.UntapAll.gen);
 forgeSait('param', 'UntapAll.ControllerUntaps');
+
+/* —— Lot F272 : qui a attaqué, qui contrôle la cible ————————————————————— */
+
+/* Les attaques du tour : qui a déclaré des attaquants, et chaque créature
+   avec les joueurs qu'elle a attaqués (non les planeswalkers ni les batailles). */
+noteHistorique = (g => function (P, e) {
+  g(P, e);
+  if (e.t !== 'attaquants') return;
+  const h = histoire(P);
+  (h.attaquantsDe = h.attaquantsDe || {})[e.joueur] = true;
+  const vise = h.attaqueJoueurs = h.attaqueJoueurs || {};
+  (e.ids || []).forEach((id, i) => { const d = (e.defs || [])[i]; if (d && d.j != null) (vise[id] = vise[id] || []).push(d.j); });
+})(noteHistorique);
+
+/* « Target player who declared an attacking creature this turn » (Fire and
+   Brimstone) ; « other than the token's controller » (Lucy MacLean) : le
+   contrôleur de la carte de l'évènement, lu aussi pendant le choix des cibles. */
+proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
+  if (p === 'attackedWithCreaturesThisTurn') return !!(histoire(P).attaquantsDe || {})[j];
+  if (p === 'TriggeredCardController') {
+    const e = (env && env.ctx && env.ctx.evt) || P.evtCible || {};
+    const o = e.id != null ? obj(P, e.id) || e.lki || P.lkis.get(e.id) : e.lki;
+    return !!o && (o.zone === 'champ' || o.lki ? o.ctrl : o.prop) === j;
+  }
+  return g(P, j, p, ctrl, env);
+})(proprieteJoueurEtendue);
+forgeSait('filtre', 'attackedWithCreaturesThisTurn', 'TriggeredCardController');
+
+/* Une propriété de joueur niée (`Player.!TriggeredCardController`) : la
+   négation n'était lue que pour les objets, et valait faux pour un joueur. */
+proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
+  return p[0] === '!' ? !forgeValideJoueur(P, j, 'Player.' + p.slice(1), ctrl, env) : g(P, j, p, ctrl, env);
+})(proprieteJoueurEtendue);
+
+/* « Creature that attacked you this turn » (Jabari's Influence) ; « creatures
+   that share a color with equipped creature » (Konda's Banner). */
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  if (p === 'attackedYouThisTurn') return ((histoire(P).attaqueJoueurs || {})[o.id] || []).includes(ctrl);
+  if (p === 'SharesColorWith Equipped') {
+    const e = src && src.att != null ? obj(P, src.att) : null;
+    return !!e && (car(P, e).couleurs || []).some(k => (c.couleurs || []).includes(k));
+  }
+  return g(P, o, p, c, src, ctrl, env);
+})(proprieteDesignee);
+forgeSait('filtre', 'attackedYouThisTurn', 'SharesColorWith Equipped');
+
+/* `ValidPlayers$ TargetedController` (Friendly Fire) : un filtre de joueur qui
+   n'est qu'une désignation ; « each player other than that permanent's
+   controller » (Fractured Identity) : `NonTargetedController`. */
+forgeValideJoueur = (g => function (P, j, valid, ctrl, env) {
+  if (String(valid || '').trim() === 'TargetedController' && env) return !P.joueurs[j].elimine && forgeDefinis(P, 'TargetedController', env).some(x => x.j === j);
+  return g(P, j, valid, ctrl, env);
+})(forgeValideJoueur);
+forgeDefinis = (g => function (P, val, env) {
+  if (String(val || '').trim() !== 'NonTargetedController') return g(P, val, env);
+  const t = g(P, 'TargetedController', env).map(x => x.j);
+  return vivants(P).map(J => J.i).filter(j => !t.includes(j)).map(j => ({j}));
+})(forgeDefinis);
+forgeSait('filtre', 'TargetedController');
+forgeSait('defini', 'NonTargetedController');
