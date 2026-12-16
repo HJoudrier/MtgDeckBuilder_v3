@@ -22,6 +22,9 @@
    and Linvala, Scheming Fence).
 
    Lot F268 : les capacités déclenchées empruntées (Koh, the Face Stealer).
+
+   Lot F269 : le monarque dans un filtre de joueur, les descentes comptées,
+   la carte d'un sort lancé ou d'une capacité activée (Kai Winn).
    ===================================================================== */
 
 /* —— Une capacité déclenchée par une arrivée ——————————————————————————— */
@@ -237,3 +240,40 @@ capacitesAccordees = (g => function (P, o) {
   return plus.length ? r.concat(plus) : r;
 })(capacitesAccordees);
 forgeSait('param', 'Continuous.GainsTriggerAbsOf');
+
+/* —— Petites tournures : monarque, descente comptée, carte du sort lancé ——— */
+
+/* `Player.isMonarch` dans un filtre de joueur (Archivist of Gondor). */
+proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
+  return p === 'isMonarch' ? P.monarque === j : g(P, j, p, ctrl, env);
+})(proprieteJoueurEtendue);
+forgeSait('filtre', 'isMonarch');
+
+/* « The number of times you descended this turn » (The Mycotyrant) : chaque
+   carte de permanent mise au cimetière compte, de n'importe où. */
+noteHistorique = (g => function (P, e) {
+  g(P, e);
+  if (e.t !== 'zone' || e.vers !== 'cimetiere' || e.id == null) return;
+  const o = obj(P, e.id), d = o && o.def;
+  if (d && (d.types || []).some(x => TYPES_PERMANENTS.includes(x))) { const h = histoire(P); (h.descentes = h.descentes || {})[o.prop] = (h.descentes[o.prop] || 0) + 1; }
+})(noteHistorique);
+exprEtendue = (g => function (P, tete, q, env) {
+  return tete === 'Count' && q === 'YouDescendedThisTurn' ? (histoire(P).descentes || {})[env.ctrl] || 0 : g(P, tete, q, env);
+})(exprEtendue);
+forgeSait('expr', 'Count$YouDescendedThisTurn');
+
+/* Kai Winn : `ValidCard$ Card.NamedCard` juge la carte du sort lancé, ou celle
+   dont la capacité est activée. Le sort payé avec le mana d'un Trésor
+   (`SpellAbility.ManaFromTreasure`, Vazi) reste refusé : la capacité activée
+   ne dit pas d'où vient son mana. */
+FORGE_MODES.SpellAbilityCast = (j => (P, t, e, s, env) => {
+  if (!j(P, t, e, s, env)) return false;
+  if (!t.ValidCard) return true;
+  const o = obj(P, e.id) || (e.def ? {def: e.def, id: e.id, zone: 'pile', ctrl: e.joueur, prop: e.joueur, marq: {}, mods: []} : null);
+  return valideOuRien(P, o, t.ValidCard, s, env);
+})(FORGE_MODES.SpellAbilityCast);
+forgeSait('param', 'SpellAbilityCast.ValidCard', 'ChooseCard.ChoiceTitleAppend');
+elementsTable = (g => function (face, t, genre, out, vus) {
+  if (t.Mode === 'SpellAbilityCast' && /ManaFromTreasure/.test(t.ValidSA || '') && !/^Spell\./.test(t.ValidSA)) out.add('param:SpellAbilityCast.ValidSA ' + t.ValidSA);
+  return g(face, t, genre, out, vus);
+})(elementsTable);
