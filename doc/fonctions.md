@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2546 fonctions**, 602 modules, 3837 Ko de JavaScript.
+**2546 fonctions**, 602 modules, 3839 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -425,7 +425,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresA.js`](#jsforgeraresajs) | D'autres tournures rares, suite de js/forgeUniquesZ.js | 1 | 266 |
 | [`forgeRaresB.js`](#jsforgeraresbjs) | D'autres tournures rares, suite de js/forgeRaresA.js | 3 | 263 |
 | [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 5 | 225 |
-| [`forgeRaresD.js`](#jsforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 1 | 116 |
+| [`forgeRaresD.js`](#jsforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 1 | 155 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -5136,7 +5136,7 @@ D'autres tournures rares, suite de js/forgeRaresB.js. *5 fonctions, 225 lignes, 
 
 ## js/forgeRaresD.js
 
-Lot F308 et suivants : des cartes rares, une à une. *1 fonctions, 116 lignes, 6.7 Ko.*
+Lot F308 et suivants : des cartes rares, une à une. *1 fonctions, 155 lignes, 9 Ko.*
 
 | Fonction | Rôle |
 |---|---|

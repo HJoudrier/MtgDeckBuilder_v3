@@ -113,3 +113,42 @@ FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
   choixDe(P, env.src).cartes = pris;
 })(FORGE_API.ChooseCard.gen);
 forgeSait('param', 'ChooseCard.ControlAndNot');
+
+/* —— F311 ———————————————————————————————————————————————————————————— */
+
+/* « The last creature card exiled with Duplicant » (`ImprintLast$`) :
+   l'empreinte ne garde que ce que ce déplacement vient d'y mettre. */
+FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
+  if (t.ImprintLast !== 'True') return yield* g(P, t, env);
+  const e = empreinteDe(P, env.ctx, env.src), avant = e.slice();
+  yield* g(P, {...t, ImprintLast: undefined}, env);
+  for (const id of avant) { const i = e.indexOf(id); if (i >= 0) e.splice(i, 1); }
+})(FORGE_API.ChangeZone.gen);
+forgeSait('param', 'ChangeZone.ImprintLast');
+/* « Has the creature types of the last creature card exiled with ~ » :
+   `AddType$ ImprintedCreatureType` devient les sous-types de cette carte. */
+typesCouche = (g => function (P, src, v) {
+  if (v !== 'ImprintedCreatureType') return g(P, src, v);
+  const types = empreinteDe(P, null, src).map(id => obj(P, id)).filter(x => x && estType(x, 'creature')).flatMap(x => x.def.sousTypes || []);
+  return {types: [], sousTypes: [...new Set(types)], changelin: false};
+})(typesCouche);
+/* Les couches posent ce type ; la statique n'a plus qu'à fixer force et endurance. */
+FORGE_STATIQUES.Continuous = (f => function (P, src, s, o, r) {
+  return f(P, src, s.t.AddType === 'ImprintedCreatureType' ? {...s, t: {...s.t, AddType: undefined}} : s, o, r);
+})(FORGE_STATIQUES.Continuous);
+
+/* « Create a token that's a copy of that creature and that's blocking that
+   creature » (Mirror Match) : la copie entre en bloquant l'attaquant désigné. */
+FORGE_API.CopyPermanent.gen = (g => function* (P, t, env) {
+  if (!t.TokenBlocking) return yield* g(P, t, env);
+  const avant = new Set(objetsZone(P, 'champ').map(o => o.id));
+  yield* g(P, {...t, TokenBlocking: undefined}, env);
+  const a = forgeDefinis(P, t.TokenBlocking, env).find(x => x && x.j == null && x.zone === 'champ'), cb = P.combat;
+  if (!a || !cb || !cb.attaquants.has(a.id)) return;
+  objetsZone(P, 'champ').filter(o => !avant.has(o.id) && estCreature(o) && !cb.bloqueurs.has(o.id)).forEach(b => {
+    cb.bloqueurs.set(b.id, a.id);
+    (cb.bloquesPar.get(a.id) || cb.bloquesPar.set(a.id, []).get(a.id)).push(b.id);
+    cb.bloque.add(a.id); P.ver++;
+  });
+})(FORGE_API.CopyPermanent.gen);
+forgeSait('param', 'CopyPermanent.TokenBlocking');
