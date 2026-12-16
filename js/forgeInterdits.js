@@ -284,7 +284,14 @@ forgeSait('param', 'Continuous.SetMaxHandSize', 'Continuous.RaiseMaxHandSize', '
 function sansDegatsDeCombat(P, o) { return !!statiqueQui(P, 'AssignNoCombatDamage', (t, src, env) => objetOuRien(P, o, t.ValidCard, src, env)); }
 function commeNonBloque(P, o) { return !!statiqueQui(P, 'AssignCombatDamageAsUnblocked', (t, src, env) => objetOuRien(P, o, t.ValidCard, src, env)); }
 function sansRegenerationStat(P, o) { return !!statiqueQui(P, 'CantRegenerate', (t, src, env) => objetOuRien(P, o, t.ValidCard, src, env)); }
-function terrainsInterdits(P, j) { return !!statiqueQui(P, 'CantPlayLand', (t, src, env) => joueurStatique(P, j, t.Player, src, env)); }
+/* Plus aucun terrain : seule une statique sans `ValidCard$` ni `Origin$` ferme tout ; les autres se jugent terrain par terrain. */
+function terrainsInterdits(P, j) { return !!statiqueQui(P, 'CantPlayLand', (t, src, env) => !t.ValidCard && !t.Origin && joueurStatique(P, j, t.Player, src, env)); }
+
+/* Ce terrain-là, joué d'où il est (« can't play land cards from graveyards », Cornered Market). */
+function terrainInterdit(P, j, o, depuis) {
+  return !!o && !!statiqueQui(P, 'CantPlayLand', (t, src, env) => joueurStatique(P, j, t.Player, src, env) && zoneOuRien(t.Origin, depuis) &&
+    (!t.ValidCard || forgeValideObjet(P, o, t.ValidCard, src, src.ctrl, env, true)));
+}
 
 /* Seedborn Muse : ses permanents se dégagent au dégagement des autres. */
 function degageAussi(P) {

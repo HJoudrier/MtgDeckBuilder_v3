@@ -88,7 +88,9 @@ function expressionsDe(v, face, vus) {
   const r = ['expr:' + m[1] + '$' + m[2]];
   const agg = /^Count\$Valid\w* [^$]+\$(\w+)/.exec(s);
   if (agg) r.push('expr:$' + agg[1]);
-  const f = /^Count\$Valid\w* ([^$\s/]+)/.exec(s);
+  /* Le filtre d'un compte, ou d'une désignation (`Targeted$Valid Card.sharesNameWith MovedToGrave`), jusqu'au
+     prochain `$` ou `/` : une propriété peut porter un argument après une espace. */
+  const f = /^(?:Count\$Valid\w*|[A-Za-z]+\$Valid) ([^$/]+)/.exec(s);
   if (f && typeof famillesFiltre === 'function') r.push(...famillesFiltre(f[1]));
   const c = /^Count\$Compare (\w+) /.exec(s);
   if (c && face && face.svars[c[1]] != null && !(vus && vus.has('c:' + c[1]))) {

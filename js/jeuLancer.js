@@ -98,6 +98,7 @@ function actionsLegales(P, j) {
   const terrains = rituel && J.terrainsJoues < terrainsParTour(P, j);
   if (terrains) J.main.forEach(id => {
     const d = obj(P, id).def;
+    if (terrainInterdit(P, j, obj(P, id), 'main')) return;
     if (estType(obj(P, id), 'land')) r.push({k: 'terrain', id});
     if (d.dos && d.modeFaces === 'Modal' && d.dos.types.includes('land')) r.push({k: 'terrain', id, variante: 'dos'});
   });
@@ -121,7 +122,7 @@ function actionsLegales(P, j) {
   J.cimetiere.forEach(id => { if (lancableDuCimetiere(obj(P, id).def, obj(P, id), P)) essaie(id, 'cimetiere'); });
   /* Ce qu'une permission laisse jouer d'ailleurs (js/jeuPermis.js). */
   cartesPermises(P, j).forEach(({o, depuis}) => {
-    if (estType(o, 'land')) { if (terrains) r.push({k: 'terrain', id: o.id, depuis}); }
+    if (estType(o, 'land')) { if (terrains && !terrainInterdit(P, j, o, depuis)) r.push({k: 'terrain', id: o.id, depuis}); }
     else essaie(o.id, depuis, 'permis');
   });
   J.exil.forEach(id => { const o = obj(P, id); if ((o.presageTour != null && o.presageTour < P.tour) || o.aventure || exilLancable(P, o, rituel)) essaie(id, 'exil'); });
