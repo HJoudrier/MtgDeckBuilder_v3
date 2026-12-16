@@ -10,6 +10,12 @@
    (Scalpelexis, Atemsis) ; la copie d'un sort de permanent pressée et
    sacrifiée (Nalfeshnee, Mizzix, Spider-Verse) ; la nouvelle cible d'un
    sort détourné, restreinte (Reflecting Mirror, Silver Wyvern).
+
+   Lot F286 : chroma des cartes retenues (Phosphorescent Feast) ; partager
+   un type parmi ceux qu'on nomme (Legerdemain) ; « another target »
+   appliqué (`TargetUnique$`) ; la taxe d'un nombre choisi (War Tax) ; le
+   flash d'un type de sort (Blur of Heroism) ; le sort qui vise ce qu'on dit,
+   détourné (Muck Drubb, Rebound).
    ===================================================================== */
 
 /* —— Le contrôleur de la carte ———————————————————————————————————————————— */
@@ -59,11 +65,13 @@ forgeSait('param', 'UnlessAI');
    `Count$Valid …$…`. */
 const AGREGAT_RETENU = /^(Different|Greatest|Least)Card\w+$/;
 exprEtendue = (g => function (P, tete, q, env) {
-  if (tete !== 'Remembered' || !AGREGAT_RETENU.test(q)) return g(P, tete, q, env);
+  const c = tete === 'Remembered' && /^ChromaSource\.(\w+)$/.exec(q);
+  if (tete !== 'Remembered' || !(AGREGAT_RETENU.test(q) || (c && LETTRE_COULEUR[c[1]]))) return g(P, tete, q, env);
   const l = ((env.ctx || {}).memo || []).map(id => passeOuPresent(P, id)).filter(o => o && o.j == null);
-  return agregeForge(P, l, q);
+  /* Chroma (Phosphorescent Feast, Sanity Grinding) : les symboles de la couleur dans les coûts des cartes révélées. */
+  return c ? l.reduce((s, o) => s + chromaDe(o, LETTRE_COULEUR[c[1]]), 0) : agregeForge(P, l, q);
 })(exprEtendue);
-forgeSait('expr', 'Remembered$DifferentCardNames', 'Remembered$DifferentCardManaCost', 'Remembered$GreatestCardManaCost', 'Remembered$GreatestCardPower', 'Remembered$GreatestCardToughness');
+forgeSait('expr', 'Remembered$DifferentCardNames', 'Remembered$DifferentCardManaCost', 'Remembered$GreatestCardManaCost', 'Remembered$GreatestCardPower', 'Remembered$GreatestCardToughness', 'Remembered$ChromaSource');
 
 /* —— La copie d'un sort de permanent, pressée ——————————————————————————— */
 
@@ -137,3 +145,68 @@ ciblesLegales = (g => function (P, ...r) {
     : forgeValideObjet(P, obj(P, c), x.valid, x.env.src, x.env.ctrl, x.env));
 })(ciblesLegales);
 forgeSait('param', 'ChangeTargets.TargetRestriction');
+
+/* —— Partager un type, parmi ceux que l'on nomme ———————————————————————— */
+
+/* Legerdemain, Gauntlets of Chaos : « another target permanent that shares
+   one of those types » — l'artefact, la créature ou le terrain, pas
+   n'importe quel type de carte (`TargetsWithSharedTypes$`). Le filtre de
+   js/forgeUniquesR.js garde un type commun ; celui-ci exige qu'il soit de la
+   liste. */
+emplacementForge = (g => function (t, face) {
+  const r = g(t, face);
+  return t.TargetsWithSharedTypes && r ? {...r, typesNommes: String(t.TargetsWithSharedTypes).split(',').map(x => x.trim().toLowerCase())} : r;
+})(emplacementForge);
+candidatsDuControleur = (g => function (P, sl, cands, src, j, extra, choix) {
+  const l = g(P, sl, cands, src, j, extra, choix);
+  if (!sl.typesNommes || sl.typePartage !== 'ParentTarget') return l;
+  const refs = (choix[choix.length - 1] || []).filter(c => typeof c === 'number').map(id => obj(P, id)).filter(o => o && o.j == null);
+  const types = new Set(refs.flatMap(o => typesCarteDe(P, o)).filter(k => sl.typesNommes.includes(k)));
+  return l.filter(c => typeof c === 'number' && typesCarteDe(P, obj(P, c)).some(k => types.has(k)));
+})(candidatsDuControleur);
+forgeSait('param', 'ExchangeControl.TargetsWithSharedTypes');
+
+/* —— Une autre cible ——————————————————————————————————————————————————— */
+
+/* « Another target permanent » (`TargetUnique$ True`, Legerdemain, Fling
+   the Gauntlet…) : ce qu'un emplacement précédent de la même capacité a déjà
+   visé n'est plus candidat. Le paramètre passait pour commun sans rien
+   faire ; échanger un permanent avec lui-même ne fait rien. */
+emplacementForge = (g => function (t, face) {
+  const r = g(t, face);
+  return t.TargetUnique === 'True' && r ? {...r, unique: true} : r;
+})(emplacementForge);
+candidatsDuControleur = (g => function (P, sl, cands, src, j, extra, choix) {
+  const l = g(P, sl, cands, src, j, extra, choix);
+  if (!sl.unique) return l;
+  const pris = [].concat(...(choix || []));
+  return l.filter(c => !pris.some(x => memeCible(x, c)));
+})(candidatsDuControleur);
+
+/* —— La taxe d'un nombre choisi —————————————————————————————————————————— */
+
+/* War Tax, War Cadence : « pays {X} for each attacking [blocking] creature »,
+   X payé à l'activation et retenu par l'effet (`SetChosenNumber$ X`), la
+   taxe lisant `XChosen` (`Count$ChosenNumber`). Une taxe en mana comme une
+   autre, dont le montant se lit à l'attaque ; le moteur la calcule déjà par
+   `forgeNombre()`. */
+statiqueTenable = (g => function (t) {
+  return /^Cant(Attack|Block)Unless$/.test(t.Mode) && t.Cost === 'XChosen' ? g({...t, Cost: 'X'}) : g(t);
+})(statiqueTenable);
+forgeSait('cout', 'XChosen');
+
+/* —— Le sort d'un type, avec flash ——————————————————————————————————————— */
+
+/* Blur of Heroism : « you may cast Hero spells as though they had flash »
+   (`ValidSA$ Spell.Hero`), que js/forgeCoutsC.js `flashAccorde()` juge sur
+   le type du sort. Un mot-clé à la place du type (`Spell.Teamwork`) est une
+   façon de lancer, que le moteur ne relie pas au flash : refusé. */
+flashLisible = (g => function (v) {
+  const m = /^Spell\.([A-Z][a-z]+)$/.exec(v || '');
+  return g(v) || (!!m && !FORGE_SAIT.kw.has(m[1]) && !/^XCost/.test(m[1]));
+})(flashLisible);
+
+/* Muck Drubb, Rebound : « target spell that targets only a single creature
+   [a player] » — le filtre du sort visé, que js/forgeEffetsI.js applique à
+   tout emplacement qui le porte (`visant`). */
+forgeSait('param', 'ChangeTargets.TargetValidTargeting');
