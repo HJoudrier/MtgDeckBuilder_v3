@@ -16,6 +16,10 @@
    appliqué (`TargetUnique$`) ; la taxe d'un nombre choisi (War Tax) ; le
    flash d'un type de sort (Blur of Heroism) ; le sort qui vise ce qu'on dit,
    détourné (Muck Drubb, Rebound).
+
+   Lot F287 (début) : contrecarré dessus ou dessous (Hinder) ; les couleurs
+   de la créature sacrifiée (Bound) ; les sorts lancés depuis votre dernier
+   tour (Concert Kaboomist). La suite du lot : js/forgeUniquesX.js.
    ===================================================================== */
 
 /* —— Le contrôleur de la carte ———————————————————————————————————————————— */
@@ -210,3 +214,43 @@ flashLisible = (g => function (v) {
    [a player] » — le filtre du sort visé, que js/forgeEffetsI.js applique à
    tout emplacement qui le porte (`visant`). */
 forgeSait('param', 'ChangeTargets.TargetValidTargeting');
+
+/* —— Contrecarré, dessus ou dessous ——————————————————————————————————————— */
+
+/* Hinder : « put that card on the top or bottom of its owner's library »
+   (`DestinationChoice$ BottomOfLibrary,TopOfLibrary`). Celui qui contrecarre
+   choisit ; le contre range la carte dessus, puis on la glisse dessous. */
+FORGE_API.Counter.gen = (g => function* (P, t, env) {
+  if (t.DestinationChoice !== 'BottomOfLibrary,TopOfLibrary' && t.DestinationChoice !== 'TopOfLibrary,BottomOfLibrary') return yield* g(P, t, env);
+  const vises = objetsForge(P, t, env, 'Targeted').filter(o => o.zone === 'pile' && !incontrecarrable(P, o)).map(o => [o.cid, o.prop]);
+  const dessous = vises.length && (yield* choisitUn(P, env.ctrl, [msg('qv.mettreDessus'), msg('qv.mettreDessous')], msg('q.dessousPlutot'), 1, env.src && env.src.id)) === 1;
+  yield* g(P, {...t, Destination: 'Library', DestinationChoice: undefined}, env);
+  if (!dessous) return;
+  for (const [cid, prop] of vises) {
+    const B = P.joueurs[prop].bibliotheque, k = B.length - 1;
+    if (k >= 0 && obj(P, B[k]).cid === cid) { B.unshift(B.pop()); P.ver++; }
+  }
+})(FORGE_API.Counter.gen);
+forgeSait('param', 'Counter.DestinationChoice');
+
+/* Bound : « X is the number of colors that creature was » — la créature
+   sacrifiée, retenue telle qu'elle était (js/forgeExprB.js). */
+forgeSait('expr', 'RememberedLKI$CardNumColors');
+
+/* —— Les sorts lancés depuis votre dernier tour —————————————————————————— */
+
+/* Concert Kaboomist : « the number of noncreature spells you've cast since
+   the beginning of your last turn » (`Count$CastSinceBeginningOfYourLastTurn_<filtre>`).
+   Les sorts du tour se vident à chaque tour (`sortsTour`) ; l'histoire du
+   tour, gardée jusqu'au suivant de chaque joueur (js/forgeParamsZ.js), les
+   retient donc aussi. */
+noteHistorique = (g => function (P, e) {
+  g(P, e);
+  if (e.t === 'lance' && e.def) (histoire(P).lances = histoire(P).lances || []).push({def: e.def, j: e.joueur, id: e.id});
+})(noteHistorique);
+exprEtendue = (g => function (P, tete, q, env) {
+  const k = tete === 'Count' && /^CastSinceBeginningOfYourLastTurn_(.+)$/.exec(q);
+  if (!k) return g(P, tete, q, env);
+  return toursDepuis(P, env.ctrl).reduce((s, h) => s + (h.lances || []).filter(x => forgeValideDef(x.def, k[1], env.ctrl, x.j, null)).length, 0);
+})(exprEtendue);
+forgeSait('expr', 'Count$CastSinceBeginningOfYourLastTurn');
