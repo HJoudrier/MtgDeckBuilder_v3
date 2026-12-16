@@ -9,6 +9,9 @@
    retenues en exil.
 
    Lot F277 : jusqu'à la fin de votre prochain entretien (Halfdane).
+
+   Lot F278 : camoufler ou manifester le dessus de la bibliothèque d'un
+   autre joueur (Etrata, Thieving Amalgam).
    ===================================================================== */
 
 /* —— Ce tour et le suivant ——————————————————————————————————————————————— */
@@ -137,3 +140,15 @@ finAnimation = (g => function (t) { return t.Duration === 'UntilTheEndOfYourNext
 FORGE_API.Animate.prepare = (p => function (t, op) {
   return p.call(this, t.Duration === 'UntilTheEndOfYourNextUpkeep' ? {...t, Duration: 'Permanent'} : t, op);
 })(FORGE_API.Animate.prepare);
+
+/* —— Le dessus de la bibliothèque d'un autre joueur ——————————————————————— */
+
+/* Etrata : « cloak the top card of that player's library » ; Thieving
+   Amalgam : « manifest the top card of that player's library ». La carte
+   désignée se camoufle ou se manifeste sous le contrôle de qui résout : le
+   moteur le savait pour une carte retenue, la préparation refusait cette
+   désignation. */
+const DESSUS_AUTRUI = /^ValidLibrary Card\.TopLibrary\+(OwnedBy|ControlledBy) Triggered(Target|Player)$/;
+for (const api of ['Cloak', 'Manifest']) FORGE_API[api].prepare = (p => function (t, op) {
+  return DESSUS_AUTRUI.test(t.Defined || '') && !t.Choices ? true : !p || p.call(this, t, op);
+})(FORGE_API[api].prepare);

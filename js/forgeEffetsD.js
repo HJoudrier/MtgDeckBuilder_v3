@@ -166,9 +166,10 @@ function animeForge(P, objets, t, env) {
 }
 
 /* Les capacités, déclencheurs et statiques qu'une animation accorde,
-   compilés une fois ; une seule qu'on ne sait pas jouer refuse le tout. */
+   compilés une fois ; une seule qu'on ne sait pas jouer refuse le tout.
+   Les noms se séparent par « & » ou par une virgule (Terminal Velocity). */
 function accordeAnimation(t, op) {
-  const tmp = {capacites: [], statiques: [], params: {}, mots: 0}, noms = v => String(v || '').split('&').map(x => x.trim()).filter(Boolean);
+  const tmp = {capacites: [], statiques: [], params: {}, mots: 0}, noms = v => String(v || '').split(/[&,]/).map(x => x.trim()).filter(Boolean);
   for (const n of noms(t.Abilities)) { const a = forgeSousCapacite(op.face, n); if (!a || !capaciteForge(tmp, op.face, a, op.jetons)) return false; }
   for (const n of noms(t.Triggers)) { if (!op.face.svars[n] || !declencheurForge(tmp, op.face, forgeTable(op.face.svars[n]), op.jetons)) return false; }
   for (const n of noms(t.staticAbilities)) { const s = op.face.svars[n] && statiqueForge(op.face, forgeTable(op.face.svars[n]), op.jetons); if (!s) return false; tmp.statiques.push(s); }
