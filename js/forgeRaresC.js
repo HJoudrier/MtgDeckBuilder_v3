@@ -45,3 +45,45 @@ FORGE_API.SetState.gen = (g => function* (P, t, env) { yield* g(P, versFaceCache
 
 forgeSait('param', 'Surveil.RememberKept', 'Token.ConditionChosenColor', 'ChooseColor.ExcludeColorsFrom', 'SetState.NewState');
 forgeValeurs('SetState.NewState', ['FaceDown']);
+
+/* —— F305 : la carte contemplée ———————————————————————————————————————— */
+
+/* « Behold a planeswalker… it perpetually gains » : la suite agit sur la
+   carte montrée, que le coût doit donc faire choisir — la plus forte
+   d'abord, pour que la force retenue reste celle qu'on lisait avant. */
+paieAutreB = (g => function* (P, j, o, c) {
+  if (!c.contemple) return yield* g(P, j, o, c);
+  const ids = [...champDe(P, j).map(x => x.id), ...P.joueurs[j].main]
+    .filter(id => id !== o.id && correspond(P, obj(P, id), c.contemple.desc, o, j))
+    .sort((a, b) => caracForge(P, obj(P, b), 'CardPower') - caracForge(P, obj(P, a), 'CardPower'));
+  const pris = yield* choisitCartes(P, j, ids, c.contemple.n, msg('qv.contempler'));
+  yield* g(P, j, o, c);
+  o.contempleIds = pris;
+  o.contemplee = Math.max(0, ...pris.map(id => caracForge(P, obj(P, id), 'CardPower')));
+})(paieAutreB);
+
+forgeDefinis = (g => function (P, val, env) {
+  if (val !== 'RevealedCards.!Self') return g(P, val, env);
+  const src = env && env.src;
+  return ((src && src.contempleIds) || []).filter(id => id !== src.id).map(id => obj(P, id)).filter(Boolean);
+})(forgeDefinis);
+forgeSait('defini', 'RevealedCards.!Self');
+forgeSait('param', 'Token.XMax');
+
+/* « Flip a coin for each opponent you have… deals 3 damage to that player »
+   (Mutalith Vortex Beast) : une pièce par joueur, dont la suite lit ce
+   joueur parmi les retenus le temps de sa pièce. */
+FORGE_API.FlipCoin.gen = (g => function* (P, t, env) {
+  if (!t.ForEachPlayer) return yield* g(P, t, env);
+  for (const j of [...new Set(forgeDefinis(P, t.ForEachPlayer, env).map(joueurDe))].filter(j => j != null && !P.joueurs[j].elimine)) {
+    const gagne = entierHasard(P.rng, 2) === 0;
+    jn(P, 'jn.pileOuFace', {res: msg(gagne ? 'jn.gagneRes' : 'jn.perdu')});
+    emet(P, {t: 'piece', joueur: env.ctrl, gagne});
+    Object.assign(varsDe(env.ctx), {Wins: gagne ? 1 : 0, Losses: gagne ? 0 : 1});
+    const avant = env.ctx.memoJ.splice(0);
+    env.ctx.memoJ.push(j);
+    try { yield* joueSous(P, env, gagne ? t.WinSubAbility : t.LoseSubAbility); }
+    finally { env.ctx.memoJ.splice(0, env.ctx.memoJ.length, ...avant); }
+  }
+})(FORGE_API.FlipCoin.gen);
+forgeSait('param', 'FlipCoin.ForEachPlayer');

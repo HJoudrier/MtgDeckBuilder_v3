@@ -178,6 +178,7 @@ Object.assign(VERSION_EN, {
   'qv.sousBibliotheque': "To the bottom of the library",
   'qv.champion': "Choose the creature to exile (or it is sacrificed)",
   'qv.contempleExile': "Behold a card to exile",
+  'qv.contempler': "Behold a card",
   'qv.choisirCarte': "Choose a card",
   'qv.mettreDessus': "Put on top",
   'q.entretienAdverse': "Pay the upkeep of {carte} ({k}): an opponent gains {n} life?",
