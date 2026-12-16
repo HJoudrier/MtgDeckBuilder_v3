@@ -18,6 +18,10 @@
 
    Lot F273 : les explorations du tour, le nombre de joueurs ciblés, le
    joueur retenu qui est monarque.
+
+   Lot F274 : ce qui ne fait que s'afficher ; l'annonce des « March of … » ;
+   un nombre sans plafond ; la puissance totale sacrifiée par un sort ; une
+   cible jugée sur X ; une carte du même nom que la cible.
    ===================================================================== */
 
 /* —— Ce qui se lisait déjà ———————————————————————————————————————————————— */
@@ -198,3 +202,91 @@ exprEtendue = (g => function (P, tete, q, env) {
   return g(P, tete, q, env);
 })(exprEtendue);
 forgeSait('expr', 'PlayerCountPropertyYou$ExploredThisTurn', 'TargetedPlayer$Amount', 'PlayerCountRememberedPlayer$HasPropertyisMonarch');
+
+/* —— Lot F274 : ce qui ne fait que s'afficher ——————————————————————————— */
+
+/* Le titre d'une annonce, l'invite d'un choix, un message au journal de
+   Forge : ils décrivent ce que le joueur voit, sans rien changer au jeu.
+   Le paramètre qu'ils accompagnent (`Announce$`, le choix) se juge à part. */
+const PARAMS_AFFICHES = /\.(AnnounceTitle|XAnnounceTitle|ChoicePrompt|OptionPrompt|Notify|DontNotify|ShowMessage|LogMessage|ValidMessage|DiscardMessage)$/;
+forgeConnu = (g => function (el) {
+  return g(el) || (el.startsWith('param:') && PARAMS_AFFICHES.test(el));
+})(forgeConnu);
+tableJouable = (g => function (t) {
+  const api = forgeApi(t), k = Object.keys(t).filter(c => !PARAMS_AFFICHES.test('.' + c));
+  return k.length === Object.keys(t).length || !api ? g(t) : g(Object.fromEntries(k.map(c => [c, t[c]])));
+})(tableJouable);
+
+/* Les « March of … » annoncent `Exiled`, le nombre de cartes exilées de la
+   main en coût facultatif : js/forgeInstantsG.js en fait déjà une façon de
+   lancer le sort par nombre possible. Une autre annonce (le X d'un coût à
+   détacher ou à sacrifier) reste inconnue. */
+['Dig', 'DealDamage', 'TargetOnly'].forEach(api => { forgeValeurs(api + '.Announce', ['Exiled']); forgeSait('param', api + '.Announce'); });
+
+/* —— Un nombre sans plafond —————————————————————————————————————————— */
+
+/* Choice of Damnations : « target opponent chooses a number », sans `Max$`.
+   Le moteur bornait le choix à `Max$` absent, donc à zéro : l'adversaire
+   perdait toujours tout. Sans plafond, on offre trente de plus que le
+   minimum. L'adversaire de Damnation vise ce qui coûte le moins des deux
+   issues : autant que ses permanents, sans aller jusqu'à sa vie. */
+FORGE_API.ChooseNumber.gen = (g => function* (P, t, env) {
+  if (t.Max != null || t.Random === 'True' || t.ChooseAnyNumber === 'True' || t.Secretly === 'True') return yield* g(P, t, env);
+  const j = joueursForge(P, t, env)[0];
+  if (j == null) return;
+  const min = forgeNombre(P, t.Min || 0, env), options = Array.from({length: 31}, (_, k) => String(min + k));
+  const permanents = champDe(P, j).length, vie = P.joueurs[j].vie;
+  const pref = t.AILogic === 'Damnation' ? Math.max(0, Math.min(permanents, vie - 1) - min) : options.length - 1;
+  const n = min + (yield* choisitUn(P, j, options, msg('q.choisirNombre'), Math.min(pref, 30), env.ctx.source));
+  choixDe(P, env.src).nombre = n;
+  if (t.Notify === 'True') jn(P, 'jn.nombreChoisi', {jo: P.joueurs[j].nom, n});
+})(FORGE_API.ChooseNumber.gen);
+forgeSait('param', 'ChooseNumber.Notify');
+
+/* —— Ce qu'un sort a sacrifié pour être lancé —————————————————————————— */
+
+/* Corpse Cobble : « where X is the total power of the sacrificed creatures ».
+   Un sort ne porte pas `coutPaye` dans son contexte, seulement sur son objet
+   (`lance.coutPaye`) ; et Forge additionne la caractéristique sur toutes les
+   cartes sacrifiées, quand le moteur ne lisait que la première. */
+exprEtendue = (g => function (P, tete, q, env) {
+  if (tete === 'Sacrificed' && /^Card(Power|Toughness|ManaCost)$/.test(q)) {
+    const ctx = env.ctx || {}, src = env.src;
+    const l = ctx.sacrifies || (ctx.coutPaye && ctx.coutPaye.sacrifies) || (src && src.lance && src.lance.coutPaye && src.lance.coutPaye.sacrifies) || [];
+    if (l.length) return l.reduce((s, x) => s + (caracForge(P, x, q) || 0), 0);
+  }
+  return g(P, tete, q, env);
+})(exprEtendue);
+
+/* —— Une cible jugée sur X —————————————————————————————————————————————— */
+
+/* March of Burgeoning Life : « target creature with mana value less than X ».
+   Le sort annonce, X se choisit donc avant la cible (js/forgeInstantsG.js) ;
+   et pour savoir s'il se lance, on juge la cible au plus grand X que le mana
+   et les cartes à exiler permettraient. */
+emplacementForge = (g => function (t, face) {
+  const r = g(t, face);
+  if (t.Announce == null || !/cmc(LT|LE|EQ|GE|GT)X\b/.test(t.ValidTgts || '') || !/xPaid/.test(face.svars.X || '')) return r;
+  return {...r, xCibles: true, xFiltre: true};
+})(emplacementForge);
+effetCiblable = (g => function (P, j, src, effet, couleurs) {
+  const l = effet ? (effet.modes ? [].concat(...effet.modes.options.map(o => o.cibles)) : effet.cibles || []) : [];
+  if (!src || src.xAnnonce != null || !l.some(sl => sl.xFiltre)) return g(P, j, src, effet, couleurs);
+  const exilables = src.def && src.def.exileFacultatif ? P.joueurs[j].main.length - 1 : 0;
+  src.xAnnonce = maxX(P, j, coutSort(P, j, src, src.zone === 'main' ? 'main' : src.zone)) + 2 * Math.max(0, exilables);
+  try { return g(P, j, src, effet, couleurs); } finally { delete src.xAnnonce; }
+})(effetCiblable);
+
+/* —— Une carte du même nom que la cible ————————————————————————————————— */
+
+/* Bifurcate, Mask of the Mimic, March of Burgeoning Life : `ChangeType$
+   Targeted.Creature+sameName` cherche dans la bibliothèque une carte du nom
+   de la cible. Le filtre prenait « Targeted » pour un type de carte, que
+   rien ne porte : la recherche ne trouvait jamais rien. */
+forgeValideObjet = (g => function (P, o, valid, src, ctrl, env, base) {
+  const m = typeof valid === 'string' && /^Targeted\.([^,]*)$/.exec(valid);
+  if (!m || !o || !P || !env || !m[1].split('+').includes('sameName')) return g(P, o, valid, src, ctrl, env, base);
+  const noms = forgeDefinis(P, 'Targeted', env).filter(x => x && x.j == null && x.def).map(x => x.def.nom);
+  const reste = m[1].split('+').filter(p => p !== 'sameName').join('+');
+  return noms.includes(o.def.nom) && g(P, o, reste ? 'Card.' + reste : 'Card', src, ctrl, env, base);
+})(forgeValideObjet);

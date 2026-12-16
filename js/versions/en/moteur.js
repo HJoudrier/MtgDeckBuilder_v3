@@ -134,6 +134,7 @@ Object.assign(VERSION_EN, {
   'jn.personne': "nobody",
   'jn.vote': "Vote: {liste}",
   'jn.nombres': "Numbers: {liste}",
+  'jn.nombreChoisi': "{jo} chooses {n}",
   'jn.nuit': "Night falls",
   'jn.jour': "Day breaks",
   'jn.nulle': "Draw ({raison})",

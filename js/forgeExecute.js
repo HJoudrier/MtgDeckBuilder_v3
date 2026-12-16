@@ -100,7 +100,8 @@ function* executeForge(P, op, ctx) {
       const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: op.texte || msg('q.leFaire'), source: ctx.source, extra: {ops: [op], ...(rev ? {revelees: rev} : {})}});
       if (r === 1) oui.push(j);
     }
-    if (!oui.length) return;
+    /* Refuser un déclencheur facultatif (« you may … ») le saute en entier, comme Forge : sa suite ne se joue pas. */
+    if (!oui.length) { if (op.declencheurFacultatif) ctx.coupe = op.chaine; return; }
     if (chacun) env.seuls = oui;
   }
   if (t.UnlessCost) {

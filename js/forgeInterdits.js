@@ -192,10 +192,16 @@ function preventionInterdite(P, s, combat) {
    Seal) nomme la sienne. */
 function cibleInterdite(P, o, s, ctrl) {
   if (!statiquesMode(P, 'CantTarget').length || !s || s.j != null) return false;
-  const sort = s.zone === 'pile';
   return !!statiqueQui(P, 'CantTarget', (t, src, env) => zonesCibleInterdite(t).includes(o.zone) && objetOuRien(P, o, t.ValidTarget, src, env) &&
-    objetOuRien(P, s, t.ValidSource, src, env) && joueurStatique(P, ctrl, t.Activator, src, env) &&
-    (!t.ValidSA || (/^Spell/.test(t.ValidSA) ? sort : !sort)));
+    objetOuRien(P, s, t.ValidSource, src, env) && joueurStatique(P, ctrl, t.Activator, src, env) && saInterdit(t.ValidSA, s));
+}
+
+/* `ValidSA$ Spell,Activated` : chaque forme compte. Un sort se reconnaît sur
+   la pile, ou dans la main pendant qu'on le lance et qu'on juge ses cibles. */
+function saInterdit(v, s) {
+  if (!v) return true;
+  const sort = s.zone === 'pile' || (s.zone === 'main' && !!s.def && !!(s.def.sort || s.def.aura));
+  return String(v).split(',').some(f => /^Spell/.test(f.trim()) ? sort : !sort);
 }
 
 /* —— Déclencher deux fois ————————————————————————————————————————— */

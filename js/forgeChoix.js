@@ -150,7 +150,9 @@ forgeEffet('GenericChoice', ['Choices', 'ShowChoice', 'TempRemember'], function*
   const notes = modes.map(m => payable(m) ? scoreEffet(P, env.ctrl, m.effet, env.src) : -Infinity);
   const pref = j === env.ctrl ? notes.indexOf(Math.max(...notes)) : notes.indexOf(Math.min(...notes));
   const i = yield* choisitUn(P, j, modes.map(m => m.texte), msg('qv.choisir'), pref, env.ctx.source);
-  yield* executeOps(P, modes[i].effet.ops, env.ctx);
+  /* Le mode choisi lit la cible d'avant le choix (« ParentTarget ») comme une sous-capacité. */
+  const parent = env.op.slot != null ? env.op.slot : env.op.slotParent, ops = modes[i].effet.ops;
+  yield* executeOps(P, parent == null ? ops : ops.map(o => o.slot == null && o.slotParent == null ? {...o, slotParent: parent} : o), env.ctx);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; }, {
   prepare(t, op) {
     op.modes = String(t.Choices || '').split(',').map(n => n.trim()).filter(Boolean).map(n => {
