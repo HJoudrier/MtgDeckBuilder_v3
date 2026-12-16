@@ -9,6 +9,11 @@
    contrôle le plus de créatures (No Witnesses) ; la persistance comme
    filtre (Melira, Sylvok Outcast) ; la destruction remplacée par le
    retrait des marqueurs et des blessures (Dr. McCoy).
+
+   Lot F298 : l'entretien sauté sans carte en main (Gibbering Descent) ; le
+   sacrifice payé par l'émergence (Foul Emissary) ; la créature flétrie par
+   le coût (Grub) ; entrer en bloquant (Aetherplasm) ; les marqueurs posés
+   sur soi par `ValidCards$ Self` (Kardum).
    ===================================================================== */
 
 /* Les autres permanents du même genre que la cible qui partagent une de ses
@@ -120,6 +125,68 @@ proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
 
 MOTS_FILTRE.Persist = 'Persist';
 
-forgeSait('param', 'Destroy.ActiveZones', 'Destroy.Radiance', 'Untap.Radiance', 'Protection.Radiance', 'DealDamage.RelativeTarget');
+/* « Skip your upkeep step if you have no cards in hand » (Gibbering
+   Descent) : l'entretien sauté, sous la condition Hellbent du joueur actif. */
+formeRemplacementB = (g => function (r) {
+  if (r.Event === 'BeginPhase' && r.Skip === 'True' && r.Phase === 'Upkeep') return 'saute';
+  return g(r);
+})(formeRemplacementB);
+etapeSautee = (g => function (P, e) {
+  if (e === 'entretien' && remplacementsEnJeu(P).some(({src, r}) => r.forme === 'saute' && r.t.Phase === 'Upkeep' &&
+    (r.t.Hellbent !== 'True' || !P.joueurs[src.ctrl].main.length) &&
+    (!r.t.ValidPlayer || forgeValideJoueur(P, P.actif, r.t.ValidPlayer, src.ctrl, envRemplacement(src, r))))) return true;
+  return g(P, e);
+})(etapeSautee);
+
+/* « When you sacrifice it while casting a spell with emerge » : le
+   sacrifice que paie l'émergence se marque sur son évènement. */
+paieAutre = (g => function* (P, j, o, c) {
+  if (!c || c.sacId == null) return yield* g(P, j, o, c);
+  P.sacEmerge = c.sacId;
+  try { return yield* g(P, j, o, c); } finally { delete P.sacEmerge; }
+})(paieAutre);
+noteHistorique = (g => function (P, e) {
+  if (e.t === 'sacrifie' && P.sacEmerge != null && e.lki && e.lki.id === P.sacEmerge) e.emerge = true;
+  g(P, e);
+})(noteHistorique);
+FORGE_MODES.Sacrificed = (g => function (P, t, e, s, env) {
+  if (t.WhileKeyword === 'Spell.withEmerge' && !e.emerge) return false;
+  return g(P, t, e, s, env);
+})(FORGE_MODES.Sacrificed);
+
+/* « Create a token that's a copy of the blighted creature » (Grub) : la
+   dernière créature sur laquelle la source a posé des marqueurs. */
+poseMarqueurs = (g => function (P, o, genre, n, src) {
+  const k = g(P, o, genre, n, src);
+  if (k > 0 && src && src.j == null && o) src.marquee = {id: o.id, lki: instantane(P, o)};
+  return k;
+})(poseMarqueurs);
+forgeDefinis = (g => function (P, val, env) {
+  if (val !== 'CounterPutCards') return g(P, val, env);
+  const m = env && env.src && env.src.marquee;
+  if (!m) return [];
+  const o = obj(P, m.id);
+  return [o && o.zone === 'champ' ? o : m.lki];
+})(forgeDefinis);
+
+/* « Put a creature card from your hand onto the battlefield blocking that
+   creature » (Aetherplasm) : ce qui entre bloque l'attaquant désigné. */
+FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
+  if (!t.Blocking) return yield* g(P, t, env);
+  const avant = new Set(objetsZone(P, 'champ').map(o => o.id));
+  yield* g(P, {...t, Blocking: undefined}, env);
+  const a = forgeDefinis(P, t.Blocking, env).find(x => x && x.j == null && x.zone === 'champ');
+  const cb = P.combat;
+  if (!a || !cb || !cb.attaquants.has(a.id)) return;
+  objetsZone(P, 'champ').filter(o => !avant.has(o.id) && estCreature(o) && !cb.bloqueurs.has(o.id)).forEach(b => {
+    cb.bloqueurs.set(b.id, a.id);
+    (cb.bloquesPar.get(a.id) || cb.bloquesPar.set(a.id, []).get(a.id)).push(b.id);
+    cb.bloque.add(a.id); P.ver++;
+  });
+})(FORGE_API.ChangeZone.gen);
+
+forgeSait('param', 'Sacrificed.WhileKeyword', 'PutCounter.ValidCards', 'BeginPhase.Hellbent', 'ChangeZone.Blocking', 'Destroy.ActiveZones', 'Destroy.Radiance', 'Untap.Radiance', 'Protection.Radiance', 'DealDamage.RelativeTarget');
 forgeSait('filtre', 'surveilledThisTurn', 'withPersist', 'withMostTypeCreature');
-forgeSait('defini', 'Player.withMostTypeCreature');
+forgeSait('defini', 'Player.withMostTypeCreature', 'CounterPutCards');
+forgeValeurs('Sacrificed.WhileKeyword', ['Spell.withEmerge']);
+forgeValeurs('PutCounter.ValidCards', ['Self']);
