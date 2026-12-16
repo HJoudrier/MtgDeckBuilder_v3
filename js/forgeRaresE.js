@@ -9,6 +9,10 @@
      (Dragon Cultist), le total du tour de chaque source.
    - F317 : un effet joué au lieu du dégagement (Freyalise's Winds,
      Bewitching Leechcraft).
+   - F318 : des dégâts détournés vers une cible retenue, joueur ou permanent
+     (Glarecaster, Mirrorwood Treefolk) ; un mot-clé ou une animation posés
+     sur un sort, gardés pour le permanent qu'il devient (Swiftspear's
+     Teachings, Strago and Relm).
    ===================================================================== */
 
 /* —— F315 : un marqueur ôté d'une carte en exil ———————————————————————— */
@@ -120,3 +124,64 @@ degagement = (g => {
 })(degagement);
 degagementEmpeche = (g => function (P, o) { return g(P, o) || !!degagementRemplace(P, o); })(degagementEmpeche);
 forgeSait('param', 'Untap.ReplaceWith');
+
+/* —— F318 : un sort qui gagne un mot-clé pour le permanent qu'il deviendra ———— */
+
+/* « When you cast a creature spell, it gains your choice of prowess or haste » (Swiftspear's Teachings) :
+   `Pump | PumpZone$ Stack | Duration$ Permanent`. Le mot attend sur la carte (`auChampMots`, `auChamp` pour un
+   mot qui est une capacité), et le permanent qui naît du sort le reçoit par une animation sans fin, comme la
+   mobilisation de Waystone's Guidance (js/forgePompesAccords.js). */
+const motsDeLaPompe = t => String(t.KWChoice || t.KW || '').split(t.KWChoice ? ',' : '&').map(k => k.trim()).filter(Boolean);
+const pompePilePermanente = t => t.PumpZone === 'Stack' && t.Duration === 'Permanent' && !t.NumAtt && !t.NumDef && !(t.KW && t.KWChoice);
+const motPourPermanent = (k, env) => (motsForge(k) || 0) !== 0 || !!capacitesDuMot(k, env || {face: {svars: {}}});
+
+FORGE_API.Pump.prepare = (p => function (t, op) {
+  if (pompePilePermanente(t) && /^(Mobilize|Rebound)/.test(String(t.KW || '')) === false) {
+    const l = motsDeLaPompe(t);
+    if (l.length && l.every(k => motPourPermanent(k))) return true;
+  }
+  return p ? p.call(this, t, op) : true;
+})(FORGE_API.Pump.prepare);
+
+FORGE_API.Pump.gen = (g => function* (P, t, env) {
+  if (!pompePilePermanente(t) || /^(Mobilize|Rebound)/.test(String(t.KW || ''))) return yield* g(P, t, env);
+  let l = motsDeLaPompe(t);
+  if (!l.length || !l.every(k => motPourPermanent(k, env))) return yield* g(P, t, env);
+  if (t.KWChoice) { const i = yield* choisitUn(P, env.ctrl, l, msg('q.motCle'), 0, env.ctx.source); l = [l[i] || l[0]]; }
+  for (const o of objetsForge(P, t, env).filter(x => x && x.zone === 'pile')) {
+    const k = P.cartes[o.cid];
+    if (!k) continue;
+    for (const kw of l) {
+      const bits = motsForge(kw) || 0;
+      if (bits) k.auChampMots = (k.auChampMots || 0) | bits;
+      else (k.auChamp = k.auChamp || []).push(...capacitesDuMot(kw, env));
+    }
+  }
+  P.ver++;
+})(FORGE_API.Pump.gen);
+
+/* Une animation sans fin posée sur le sort (« it gains "At the beginning of the end step, sacrifice this creature" »,
+   Strago and Relm) attend de même : construite sur un objet de passage, elle est rendue au permanent. */
+animeForge = (g => function (P, objets, t, env) {
+  g(P, objets, t, env);
+  if (finAnimation(t) !== 'jamais') return;
+  for (const o of objets.filter(x => x && x.j == null && x.zone === 'pile' && !x.lki)) {
+    const passage = {zone: 'champ', j: null, anime: []}, k = P.cartes[o.cid];
+    g(P, [passage], t, env);
+    if (k && passage.anime.length) (k.auChampAnime = k.auChampAnime || []).push(...passage.anime);
+  }
+})(animeForge);
+
+/* Le sort contrecarré ou renvoyé ne garde rien de ce qu'il attendait pour le champ. */
+creeObjet = (g => function (P, cid, prop, zone, ctrl) {
+  const o = g(P, cid, prop, zone, ctrl), k = P.cartes[cid];
+  if (!k || zone === 'pile') return o;
+  if (zone === 'champ' && (k.auChampMots || k.auChampAnime)) {
+    if (k.auChampMots) (o.anime = o.anime || []).push({fin: 'jamais', mots: k.auChampMots});
+    if (k.auChampAnime) (o.anime = o.anime || []).push(...k.auChampAnime);
+    P.ver++;
+  }
+  k.auChampMots = 0;
+  k.auChampAnime = null;
+  return o;
+})(creeObjet);
