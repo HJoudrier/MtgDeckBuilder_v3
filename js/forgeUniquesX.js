@@ -12,6 +12,18 @@
    the Tower) ; le deuxième sort du tour (Second Guess) ; les défausses du
    tour (The Raven Man) ; la valeur de mana du permanent enchanté (Soul
    Tithe).
+
+   Lot F288 : le cyclage à part (Abandoned Sarcophagus) ; l'autre parité
+   (Ashling's Prerogative) ; sans pourriture (Wilhelt) ; attaquer le joueur
+   de l'évènement (Namor) ; la pompe suivie d'un sacrifice (Tears of Rage) ;
+   les adversaires qui contrôlent un permanent retenu (Sudden Salvation).
+
+   Lot F289 : les types de la carte du déclencheur réflexe (Mount Velus
+   Manticore) ; la vitesse maximale comme quantité (Surge of Acclaim,
+   Hazoret) ; la cible du parent filtrée (Sygg's Command) ; la cible jugée
+   contre la précédente (Puca's Mischief, Spawnbroker).
+
+   Lot F290 : la copie qui vise sa source (Ivy, Gleeful Spellthief).
    ===================================================================== */
 
 /* —— Ce que la carte retenue portait ———————————————————————————————————— */
@@ -129,3 +141,154 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   return o.zone === 'pile' && !!l[1] && l[1].id === o.id;
 })(proprieteDesignee);
 forgeSait('filtre', 'SecondSpellCastThisTurn');
+
+/* —— Le cyclage, à part ———————————————————————————————————————————————— */
+
+/* Abandoned Sarcophagus : « if a card that has a cycling ability would be
+   put into your graveyard from anywhere other than the battlefield, exile it
+   instead », sauf quand on la cycle (`Cycling$ False`). Le temps d'une
+   activation de cyclage, ces remplacements se taisent ; seule la carte cyclée
+   bouge pendant que la capacité se paie. */
+activeCapacite = (g => function* (P, j, a) {
+  const o = obj(P, a.id), k = o && capacitesDe(P, o)[a.i];
+  if (!k || !k.cycle) return yield* g(P, j, a);
+  const avant = P.cyclage;
+  P.cyclage = true;
+  try { return yield* g(P, j, a); } finally { P.cyclage = avant; }
+})(activeCapacite);
+remplacementsEnJeu = (g => function (P) {
+  const l = g(P);
+  return P.cyclage ? l.filter(x => !(x.r && x.r.t && x.r.t.Cycling === 'False')) : l;
+})(remplacementsEnJeu);
+forgeSait('param', 'Moved.Cycling');
+
+/* Allied Strategies : le domaine du joueur ciblé, que js/forgeUniquesM.js
+   calcule déjà comme celui du joueur de l'évènement. */
+forgeSait('expr', 'TargetedPlayer$DomainPlayer');
+
+/* Ashling's Prerogative : « each creature without mana value of the chosen
+   quality enters tapped » — l'autre parité ; rien tant qu'aucune n'est choisie. */
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  if (p !== 'cmcNotChosenEvenOdd') return g(P, o, p, c, src, ctrl, env);
+  const k = P && src && choixDe(P, src).parite;
+  return !!k && (mvDe(o) % 2 === 1) !== (k === 'impair');
+})(proprieteDesignee);
+forgeSait('filtre', 'cmcNotChosenEvenOdd');
+/* Ce « enters tapped » d'un autre permanent se juge sur la définition de
+   l'arrivant (js/forgeRemplacements.js), sans la partie ni la source : la
+   parité choisie, que la source retient, restait introuvable. On les donne. */
+entreeEngageeParAutre = (g => function (P, d, ctrl, o) {
+  return g(P, d, ctrl, o) || remplacementsEnJeu(P).some(({src, r}) => r.forme === 'engagee' && /ChosenEvenOdd/.test(r.t.ValidCard || '') && forgeValideDef(d, r.t.ValidCard, src.ctrl, ctrl, o.id, P, src));
+})(entreeEngageeParAutre);
+
+/* —— Encore des propriétés ———————————————————————————————————————————————— */
+
+/* Wilhelt : « if it didn't have decayed » ; Namor : « other creatures you
+   control attacking that player » (`attacking TriggeredDefender`). */
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  if (p === 'withoutDecayed') return !(o.def && o.def.params && o.def.params.decayed) && !(o.mods || []).some(m => m.decayed);
+  if (p === 'attacking TriggeredDefender') {
+    const d = P && P.combat && P.combat.attaquants.get(o.id), e = (env && env.ctx && env.ctx.evt) || {}, v = e.defenseur;
+    if (!d || v == null) return false;
+    return typeof v === 'object' ? (v.j != null ? d.j === v.j : d.pw === v.pw) : d.j === v;
+  }
+  return g(P, o, p, c, src, ctrl, env);
+})(proprieteDesignee);
+forgeSait('filtre', 'withoutDecayed', 'attacking TriggeredDefender');
+
+/* Wake the Dead, Nettling Imp : « cast [activate] only during an opponent's
+   turn » — la restriction que js/forgeEffetsL.js `restrictionSort()` lit
+   déjà sur toute capacité ou tout sort. */
+forgeSait('param', 'ChangeZone.OpponentTurn', 'Animate.OpponentTurn');
+
+/* Tears of Rage : « sacrifice those creatures at the beginning of the next
+   end step » — celles que la pompe a touchées, relevées avant elle. */
+FORGE_API.PumpAll.gen = (g => function* (P, t, env) {
+  if (t.AtEOT !== 'Sacrifice') return yield* g(P, t, env);
+  const vises = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.ValidCards || 'Creature', env.src, env.ctrl, env)).map(o => o.id);
+  yield* g(P, {...t, AtEOT: undefined}, env);
+  vises.forEach(id => { const o = obj(P, id); if (o && o.zone === 'champ') o.finEtape = 'sacrifice'; });
+})(FORGE_API.PumpAll.gen);
+forgeSait('param', 'PumpAll.AtEOT');
+forgeValeurs('PumpAll.AtEOT', ['Sacrifice']);
+
+/* Sudden Salvation : « each opponent who controls one or more of those
+   permanents draws… » se compte comme les adversaires qui contrôlent un
+   permanent retenu. */
+exprEtendue = (g => function (P, tete, q, env) {
+  if (tete !== 'PlayerCountOpponents' || q !== 'HasPropertycontrolsPermanent.IsRemembered') return g(P, tete, q, env);
+  const ctrl = ((env.ctx || {}).memo || []).map(id => obj(P, suit(P, id))).filter(o => o && o.zone === 'champ').map(o => o.ctrl);
+  return adversaires(P, env.ctrl).filter(j => ctrl.includes(j)).length;
+})(exprEtendue);
+forgeSait('expr', 'PlayerCountOpponents$HasPropertycontrolsPermanent');
+
+/* —— Encore des quantités ————————————————————————————————————————————————— */
+
+/* Mount Velus Manticore : « damage equal to the number of card types of the
+   discarded card » — la carte que le déclencheur réflexe a retenue.
+   Shimian Specter : la bibliothèque du joueur frappé. Surge of Acclaim,
+   Hazoret : « if you have max speed ». */
+exprEtendue = (g => function (P, tete, q, env) {
+  if (tete === 'TriggerRemembered' && q === 'CardTypes') return agregeForge(P, ((env.ctx || {}).memo || []).map(id => passeOuPresent(P, id)).filter(o => o && o.j == null), 'CardTypes');
+  if (tete === 'TriggeredTarget' && q === 'CardsInLibrary') {
+    const j = forgeDefinis(P, tete, env).map(x => joueurDe(x)).find(x => x != null);
+    return j != null ? P.joueurs[j].bibliotheque.length : 0;
+  }
+  if (tete === 'Count' && /^MaxSpeed\.[^.]+\.[^.]+$/.test(q)) return siSinon(P, q, FORGE_CONDITIONS.MaxSpeed(P, {ctrl: env.ctrl}), env);
+  if (tete === 'PlayerCountPropertyYou' && q === 'HasPropertyMaxSpeed') return FORGE_CONDITIONS.MaxSpeed(P, {ctrl: env.ctrl}) ? 1 : 0;
+  return g(P, tete, q, env);
+})(exprEtendue);
+forgeSait('expr', 'TriggerRemembered$CardTypes', 'TriggeredTarget$CardsInLibrary', 'Count$MaxSpeed', 'PlayerCountPropertyYou$HasPropertyMaxSpeed');
+
+/* Sygg's Command : « tap target creature, put a stun counter on it » — la
+   cible du parent, filtrée (`ParentTarget.Creature`). */
+forgeDefinis = (g => function (P, val, env) {
+  const m = /^ParentTarget\.(\w+)$/.exec(val || '');
+  if (!m || !/^(Creature|Artifact|Land|Permanent|Planeswalker)$/.test(m[1])) return g(P, val, env);
+  return forgeDefinis(P, 'ParentTarget', env).filter(o => o && o.j == null && forgeValideObjet(P, o, m[1], env.src, env.ctrl, env));
+})(forgeDefinis);
+forgeSait('defini', 'ParentTarget.Creature');
+
+/* —— Une cible jugée contre la précédente ——————————————————————————————— */
+
+/* Puca's Mischief : « with mana value less than or equal to that
+   permanent's » ; Spawnbroker : « with power less than or equal to that
+   creature's » (`TargetsWithRelatedProperty$ LECMC | LEPower`). La
+   référence est la cible de l'emplacement d'avant, au moment du choix. */
+const PROPRIETES_RELATIVES = {LECMC: (P, o) => mvDe(o), LEPower: (P, o) => car(P, o).force};
+emplacementForge = (g => function (t, face) {
+  const r = g(t, face);
+  return PROPRIETES_RELATIVES[t.TargetsWithRelatedProperty] && r ? {...r, relatif: t.TargetsWithRelatedProperty} : r;
+})(emplacementForge);
+candidatsDuControleur = (g => function (P, sl, cands, src, j, extra, choix) {
+  const l = g(P, sl, cands, src, j, extra, choix);
+  if (!sl.relatif) return l;
+  const f = PROPRIETES_RELATIVES[sl.relatif];
+  const refs = ((choix || [])[choix.length - 1] || []).filter(c => typeof c === 'number').map(id => obj(P, id)).filter(Boolean);
+  if (!refs.length) return [];
+  const plafond = Math.min(...refs.map(o => f(P, o)));
+  return l.filter(c => typeof c === 'number' && obj(P, c) && f(P, obj(P, c)) <= plafond);
+})(candidatsDuControleur);
+forgeSait('param', 'ExchangeControl.TargetsWithRelatedProperty');
+forgeValeurs('ExchangeControl.TargetsWithRelatedProperty', ['LECMC', 'LEPower']);
+
+/* —— La copie qui vise la source ———————————————————————————————————————— */
+
+/* Ivy : « copy that spell. The copy targets Ivy » (`DefinedTarget$ Self`).
+   La copie garde ses cibles, puis l'unique cible de chaque emplacement
+   devient la source, si le sort pouvait la viser ; sinon la cible reste. */
+FORGE_API.CopySpellAbility.gen = (g => function* (P, t, env) {
+  if (t.DefinedTarget !== 'Self') return yield* g(P, t, env);
+  const n = P.pile.length, s = env.src && obj(P, env.src.id);
+  yield* g(P, {...t, DefinedTarget: undefined, MayChooseTarget: undefined}, env);
+  if (!s || s.zone !== 'champ') return;
+  for (const it of P.pile.slice(n)) {
+    const so = obj(P, it.source) || it.lki;
+    for (const ef of it.effets || []) (ef.slots || []).forEach((sl, i) => {
+      if ((ef.cibles[i] || []).length !== 1 || !so) return;
+      if (ciblesLegales(P, sl, so, it.ctrl, (so.def && so.def.couleurs) || []).includes(s.id)) { ef.cibles[i] = [s.id]; P.ver++; }
+    });
+  }
+})(FORGE_API.CopySpellAbility.gen);
+forgeSait('param', 'CopySpellAbility.DefinedTarget');
+forgeValeurs('CopySpellAbility.DefinedTarget', ['Self']);
