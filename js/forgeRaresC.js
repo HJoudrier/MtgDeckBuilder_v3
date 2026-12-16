@@ -87,3 +87,85 @@ FORGE_API.FlipCoin.gen = (g => function* (P, t, env) {
   }
 })(FORGE_API.FlipCoin.gen);
 forgeSait('param', 'FlipCoin.ForEachPlayer');
+
+/* —— F306 ———————————————————————————————————————————————————————————— */
+
+/* « That damage can't be prevented or dealt instead to another permanent
+   or player » (Lava Burst) : le temps de ces dégâts, aucun remplacement ne
+   les détourne ni n'en partage une part. */
+FORGE_API.DealDamage.gen = (g => function* (P, t, env) {
+  if (t.NoRedirection !== 'True') return yield* g(P, t, env);
+  const avant = P.sansRedirection;
+  P.sansRedirection = true;
+  try { yield* g(P, t, env); } finally { P.sansRedirection = avant; }
+})(FORGE_API.DealDamage.gen);
+remplacementDegatsVaut = (g => function (P, x, src, c, n, combat) {
+  if (P.sansRedirection) { const k = chaineDegats(x.r.face, x.r.t.ReplaceWith); if (k && (k.genre === 'detourne' || k.genre === 'partage')) return false; }
+  return g(P, x, src, c, n, combat);
+})(remplacementDegatsVaut);
+forgeSait('param', 'DealDamage.NoRedirection');
+
+/* « X can't be greater than the greatest toughness among creatures you
+   control » (Blighted Nightmare) : le X d'une capacité activée se borne
+   par le `XMax$` de sa tête. Quand la cible se juge sur X (« with mana
+   value X or less »), X s'annonce avant elle, et le coût le reprend. */
+const teteXMax = (P, o, k) => { const op = k && k.effet && k.effet.ops && k.effet.ops[0]; return op && op.t && op.t.XMax ? op : null; };
+const xMaxDe = (P, j, o, op) => Math.max(0, forgeNombre(P, op.t.XMax, {src: o, ctrl: j, ctx: {memo: [], memoJ: [], cibles: []}, face: op.face, op}));
+activeCapacite = (g => function* (P, j, a) {
+  const o = obj(P, a.id), k = o && capacitesDe(P, o)[a.i], op = teteXMax(P, o, k);
+  if (!op) return yield* g(P, j, a);
+  const avant = [P.xMaxForge, P.xImpose];
+  P.xMaxForge = xMaxDe(P, j, o, op);
+  try {
+    if ((k.effet.cibles || []).some(sl => sl.xFiltre)) {
+      P.xImpose = o.xAnnonce = yield* choisitXAutre(P, j, o, k.cout, maxXAutre(P, j, o, k.cout), o.id);
+    }
+    return yield* g(P, j, a);
+  } finally { [P.xMaxForge, P.xImpose] = avant; delete o.xAnnonce; }
+})(activeCapacite);
+maxXAutre = (g => function (P, j, o, c) { const x = g(P, j, o, c); return P.xMaxForge != null ? Math.min(x, P.xMaxForge) : x; })(maxXAutre);
+choisitXAutre = (g => function* (P, j, o, c, max, source) { return P.xImpose != null ? P.xImpose : yield* g(P, j, o, c, max, source); })(choisitXAutre);
+/* Pour savoir si elle s'active, la cible se juge au plus grand X permis. */
+effetCiblable = (g => function (P, j, src, effet, couleurs) {
+  const k = src && src.zone === 'champ' && src.xAnnonce == null && capacitesDe(P, src).find(x => x.effet === effet), op = k && teteXMax(P, src, k);
+  if (!op || !(effet.cibles || []).some(sl => sl.xFiltre)) return g(P, j, src, effet, couleurs);
+  src.xAnnonce = Math.min(maxXAutre(P, j, src, k.cout), xMaxDe(P, j, src, op));
+  try { return g(P, j, src, effet, couleurs); } finally { delete src.xAnnonce; }
+})(effetCiblable);
+/* À la résolution, la cible se revérifie sur le X payé, que la source
+   (souvent partie : « Return CARDNAME ») ne porte plus. */
+resoudre = (g => function* (P, item) {
+  const src = !item.sort && item.x != null && (item.effets || []).some(ef => (ef.slots || []).some(sl => sl && sl.xFiltre)) ? obj(P, item.source) || item.lki : null;
+  if (!src || src.xAnnonce != null) return yield* g(P, item);
+  src.xAnnonce = item.x;
+  try { return yield* g(P, item); } finally { delete src.xAnnonce; }
+})(resoudre);
+forgeSait('param', 'ChangeZone.XMax');
+
+/* « You may pay any amount of {R} » (Leyline Tyrant) : le X d'un coût
+   interne prend la couleur de `XColor$`, le temps de payer. */
+executeForge = (g => function* (P, op, ctx) {
+  const x = op && op.coutInterne && op.t && op.t.XColor, l = x && (LETTRE_XCOULEUR[x] || (/^[WUBRG]$/.test(x) ? x : null));
+  if (!l) return yield* g(P, op, ctx);
+  const avant = P.xCouleurInterne;
+  P.xCouleurInterne = l;
+  try { return yield* g(P, op, ctx); } finally { P.xCouleurInterne = avant; }
+})(executeForge);
+const avecXInterne = (P, c) => P.xCouleurInterne && c && c.x && !c.xCouleur ? {...c, xCouleur: P.xCouleurInterne} : c;
+planPaiement = (g => function (P, j, cout, x, pour) { return g(P, j, avecXInterne(P, cout), x, pour); })(planPaiement);
+paieMana = (g => function (P, j, cout, x, pour) { return g(P, j, avecXInterne(P, cout), x, pour); })(paieMana);
+forgeSait('param', 'ImmediateTrigger.XColor');
+forgeValeurs('ImmediateTrigger.XColor', ['R', ...Object.keys(LETTRE_XCOULEUR)]);
+
+/* « When you do, it deals that much damage » : le déclencheur réflexe
+   emporte le X payé par le coût qui l'a créé, et le rend à la pile. */
+FORGE_API.ImmediateTrigger.gen = (g => function* (P, t, env) {
+  const n0 = P.enAttente.length;
+  yield* g(P, t, env);
+  if (env.ctx.x) P.enAttente.slice(n0).forEach(e => { e.xPaye = env.ctx.x; });
+})(FORGE_API.ImmediateTrigger.gen);
+prepareDeclencheur = (g => function* (P, t) {
+  const r = yield* g(P, t);
+  if (r && t.xPaye) r.x = t.xPaye;
+  return r;
+})(prepareDeclencheur);

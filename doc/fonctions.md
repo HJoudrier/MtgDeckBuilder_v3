@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2541 fonctions**, 601 modules, 3822 Ko de JavaScript.
+**2544 fonctions**, 601 modules, 3827 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -424,7 +424,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesZ.js`](#jsforgeuniqueszjs) | D'autres tournures rares, suite de js/forgeUniquesY.js | 1 | 245 |
 | [`forgeRaresA.js`](#jsforgeraresajs) | D'autres tournures rares, suite de js/forgeUniquesZ.js | 1 | 266 |
 | [`forgeRaresB.js`](#jsforgeraresbjs) | D'autres tournures rares, suite de js/forgeRaresA.js | 3 | 263 |
-| [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 1 | 90 |
+| [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 4 | 172 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -5123,11 +5123,14 @@ D'autres tournures rares, suite de js/forgeRaresA.js. *3 fonctions, 263 lignes, 
 
 ## js/forgeRaresC.js
 
-D'autres tournures rares, suite de js/forgeRaresB.js. *1 fonctions, 90 lignes, 5.3 Ko.*
+D'autres tournures rares, suite de js/forgeRaresB.js. *4 fonctions, 172 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `versFaceCachee(t)` | « Turn it face down » (Skittish Valesk) : l'autre façon de l'écrire. |
+| `teteXMax(P, o, k)` | « X can't be greater than the greatest toughness among creatures you control » (Blighted Nightmare) : le X d'une capacité activée se borne par le `XMax$` de sa tête. |
+| `xMaxDe(P, j, o, op)` | — |
+| `avecXInterne(P, c)` | — |
 
 ## js/forgeCiblesPile.js
 
