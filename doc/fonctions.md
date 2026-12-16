@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2536 fonctions**, 598 modules, 3787 Ko de JavaScript.
+**2537 fonctions**, 599 modules, 3794 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -111,7 +111,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuPermis.js`](#jsjeupermisjs) | Jouer une carte depuis une autre zone | 9 | 103 |
 | [`jeuPrepare.js`](#jsjeupreparejs) | Lancer le sort d'une créature préparée | 2 | 37 |
 | [`jeuPile.js`](#jsjeupilejs) | La priorité, la pile, la résolution | 5 | 155 |
-| [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 15 | 257 |
+| [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 15 | 259 |
 | [`jeuRepartition.js`](#jsjeurepartitionjs) | Répartir des blessures : celui qui les inflige décide | 2 | 46 |
 | [`jeuSeries.js`](#jsjeuseriesjs) | Chaque joueur, à la fin de son tour | 2 | 42 |
 | [`jeuTour.js`](#jsjeutourjs) | Les étapes d'un tour | 6 | 136 |
@@ -422,6 +422,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesX.js`](#jsforgeuniquesxjs) | D'autres tournures rares, suite de js/forgeUniquesW.js | 0 | 295 |
 | [`forgeUniquesY.js`](#jsforgeuniquesyjs) | D'autres tournures rares, suite de js/forgeUniquesX.js | 2 | 256 |
 | [`forgeUniquesZ.js`](#jsforgeuniqueszjs) | D'autres tournures rares, suite de js/forgeUniquesY.js | 1 | 245 |
+| [`forgeRaresA.js`](#jsforgeraresajs) | D'autres tournures rares, suite de js/forgeUniquesZ.js | 1 | 126 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2031,7 +2032,7 @@ La priorité, la pile, la résolution. *5 fonctions, 155 lignes, 9.1 Ko.*
 
 ## js/jeuCombat.js
 
-Attaquants, bloqueurs, dégâts de combat. *15 fonctions, 257 lignes, 15 Ko.*
+Attaquants, bloqueurs, dégâts de combat. *15 fonctions, 259 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5095,6 +5096,14 @@ D'autres tournures rares, suite de js/forgeUniquesY.js. *1 fonctions, 245 lignes
 | Fonction | Rôle |
 |---|---|
 | `depuisEntretien(P, j)` | Pendant l'entretien de ce joueur, « your last upkeep » est le précédent. |
+
+## js/forgeRaresA.js
+
+D'autres tournures rares, suite de js/forgeUniquesZ.js. *1 fonctions, 126 lignes, 6.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `rayonne(P, t, env, objets)` | Les autres permanents du même genre que la cible qui partagent une de ses couleurs : la cible dit le genre par son propre filtre de ciblage. |
 
 ## js/forgeCiblesPile.js
 

@@ -1,0 +1,125 @@
+/* =====================================================================
+   js/forgeRaresA.js — D'autres tournures rares, suite de js/forgeUniquesZ.js
+
+   Lot F297 : le Radiance qui détruit, dégage ou protège (Leave No Trace,
+   Rally the Righteous, Bathe in Light) ; chaque enchantement qui blesse son
+   propre contrôleur (Aura Barbs) ; « whenever one or more creatures
+   block » (Tide of War) ; les cartes surveillées ce tour (Eye of
+   Duskmantle) ; retirer les blessures marquées (Pyramids) ; le joueur qui
+   contrôle le plus de créatures (No Witnesses) ; la persistance comme
+   filtre (Melira, Sylvok Outcast) ; la destruction remplacée par le
+   retrait des marqueurs et des blessures (Dr. McCoy).
+   ===================================================================== */
+
+/* Les autres permanents du même genre que la cible qui partagent une de ses
+   couleurs : la cible dit le genre par son propre filtre de ciblage. */
+function rayonne(P, t, env, objets) {
+  const c = objets[0];
+  if (!c || c.j != null || c.zone !== 'champ') return objets;
+  const autres = objetsZone(P, 'champ').filter(o => o.id !== c.id && !o.lki && memeCouleur(P, c, o)
+    && forgeValideObjet(P, o, t.ValidTgts || 'Creature', env.src, env.ctrl, env));
+  return [...new Set([...objets, ...autres])];
+}
+
+FORGE_API.Destroy.gen = (g => function* (P, t, env) {
+  if (t.Radiance !== 'True') return yield* g(P, t, env);
+  detruitForge(P, rayonne(P, t, env, objetsForge(P, t, env, 'Targeted')), t.NoRegen === 'True');
+})(FORGE_API.Destroy.gen);
+
+FORGE_API.Untap.gen = (g => function* (P, t, env) {
+  if (t.Radiance !== 'True') return yield* g(P, t, env);
+  rayonne(P, t, env, objetsForge(P, t, env)).filter(o => o.zone === 'champ' && !o.lki).forEach(o => degageObjet(P, o));
+})(FORGE_API.Untap.gen);
+
+/* La protection rayonnante ne passe que par une couleur choisie : le reste
+   de la préparation de Protection juge les autres formes. */
+FORGE_API.Protection.prepare = (p => function (t, op) {
+  if (t.Radiance !== 'True') return p(t, op);
+  return !t.Duration && /^(Choice|ChosenColor)$/.test(t.Gains || '');
+})(FORGE_API.Protection.prepare);
+FORGE_API.Protection.gen = (g => function* (P, t, env) {
+  if (t.Radiance !== 'True') return yield* g(P, t, env);
+  const objets = rayonne(P, t, env, objetsForge(P, t, env)).filter(o => o.zone === 'champ' && !o.lki);
+  const couleurs = yield* couleursProtection(P, t, env);
+  objets.forEach(o => { o.protTemp = [...(o.protTemp || []), ...couleurs]; P.ver++; });
+})(FORGE_API.Protection.gen);
+
+/* « Each enchantment deals 2 damage to its controller » : l'effet se répète
+   pour chaque source désignée, qui devient la source de la capacité le temps
+   de sa propre blessure, et donc de son contrôleur ou de ce qu'elle enchante. */
+FORGE_API.DealDamage.gen = (g => function* (P, t, env) {
+  if (t.RelativeTarget !== 'True' || !t.DamageSource) return yield* g(P, t, env);
+  const sources = forgeDefinis(P, t.DamageSource, env).filter(x => x && x.j == null && !x.lki && x.zone === 'champ');
+  for (const s of sources) yield* g(P, {...t, DamageSource: undefined, RelativeTarget: undefined}, {...env, src: s, ctrl: s.ctrl});
+})(FORGE_API.DealDamage.gen);
+
+/* « Whenever one or more creatures block » : une seule fois quand les
+   bloqueurs sont déclarés, qui retient bloqueurs et créatures bloquées. */
+forgeMode('BlockersDeclared', [], (P, t, e) => e.t === 'bloqueurs');
+forgeDefinis = (g => function (P, val, env) {
+  const e = env && env.ctx && env.ctx.evt;
+  if (e && e.t === 'bloqueurs' && (val === 'TriggeredBlockers' || val === 'TriggeredAttackers'))
+    return (val === 'TriggeredBlockers' ? e.ids : e.attaques).map(id => obj(P, id)).filter(o => o && o.zone === 'champ');
+  return g(P, val, env);
+})(forgeDefinis);
+
+/* Les cartes surveillées ce tour : qui les a surveillées, et quand. */
+regardeForge = (g => function* (P, j, n, cimetiere) {
+  const deplaces = yield* g(P, j, n, cimetiere);
+  if (cimetiere) (deplaces || []).forEach(id => { const o = obj(P, id); if (o) o.surveille = {j, tour: P.tour}; });
+  return deplaces;
+})(regardeForge);
+
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  if (p === 'surveilledThisTurn') return !!P && !!o.surveille && o.surveille.tour === P.tour && o.surveille.j === ctrl;
+  return g(P, o, p, c, src, ctrl, env);
+})(proprieteDesignee);
+
+/* « Remove all damage marked on it » (Dr. McCoy, Pyramids). */
+forgeEffet('HealDamage', [], function* (P, t, env) {
+  objetsForge(P, t, env).filter(o => o && o.zone === 'champ' && !o.lki).forEach(o => { o.bless = 0; o.toucheMortel = false; P.ver++; });
+}, (t, op) => { op.op = 'forge'; op.hostile = false; });
+
+/* « Instead remove all +1/+1 counters from it and all damage from it »
+   (Dr. McCoy) : deux pas de plus dans la chaîne qu'on sait jouer d'un trait. */
+chaineDestruction = (g => function (face, nom) {
+  const pas = [];
+  for (let n = nom, vus = new Set(); n; ) {
+    if (vus.has(n)) return null;
+    vus.add(n);
+    const w = forgeSousCapacite(face, n), api = w && forgeApi(w), cles = w ? Object.keys(w) : [];
+    if (api === 'HealDamage' && w.Defined === 'ReplacedCard' && cles.every(k => /^(DB|Defined|SubAbility|SpellDescription)$/.test(k))) pas.push({genre: 'soigne'});
+    else if (api === 'RemoveCounter' && w.Defined === 'ReplacedCard' && w.CounterNum === 'All' && w.CounterType &&
+      cles.every(k => /^(DB|Defined|CounterType|CounterNum|SubAbility|SpellDescription)$/.test(k))) pas.push({genre: 'retire', marque: genreMarqueur(w.CounterType)});
+    else if (!pas.length) return g(face, nom);
+    else return null;
+    n = w.SubAbility;
+  }
+  return pas.length ? pas : null;
+})(chaineDestruction);
+
+detruitObjet = (g => function (P, o, sansRegen) {
+  const x = o && o.zone === 'champ' && !o.lki ? remplacementDestruction(P, o) : null;
+  const chaine = x && CHAINES_DESTRUCTION.get(x.r.t);
+  if (!chaine || !chaine.some(p => p.genre === 'soigne' || p.genre === 'retire')) return g(P, o, sansRegen);
+  chaine.forEach(p => {
+    if (p.genre === 'soigne') { o.bless = 0; o.toucheMortel = false; }
+    else if (p.genre === 'retire' && o.marq[p.marque]) { const n = o.marq[p.marque]; o.marq[p.marque] = 0; emet(P, {t: 'marqueurRetire', id: o.id, genre: p.marque, n}); }
+  });
+  P.ver++;
+  return false;
+})(detruitObjet);
+
+proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
+  if (p === 'withMostTypeCreature') {
+    const n = k => champDe(P, k).filter(estCreature).length;
+    return n(j) >= Math.max(...P.joueurs.map((J, k) => J.elimine ? 0 : n(k)));
+  }
+  return g(P, j, p, ctrl, env);
+})(proprieteJoueurEtendue);
+
+MOTS_FILTRE.Persist = 'Persist';
+
+forgeSait('param', 'Destroy.ActiveZones', 'Destroy.Radiance', 'Untap.Radiance', 'Protection.Radiance', 'DealDamage.RelativeTarget');
+forgeSait('filtre', 'surveilledThisTurn', 'withPersist', 'withMostTypeCreature');
+forgeSait('defini', 'Player.withMostTypeCreature');

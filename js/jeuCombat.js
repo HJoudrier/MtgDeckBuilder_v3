@@ -156,6 +156,8 @@ function* declareBloqueurs(P) {
     emet(P, {t: 'estBloque', id: a, defenseur: P.combat.attaquants.get(a)});
     bs.forEach(b => { emet(P, {t: 'bloque', id: b}); emet(P, {t: 'bloquePar', id: a, bloqueur: b}); });
   }
+  /* « Whenever one or more creatures block » (Tide of War) : un seul évènement pour toute la déclaration. */
+  if (cb.bloquesPar.size) emet(P, {t: 'bloqueurs', ids: [...cb.bloquesPar.values()].flat(), attaques: [...cb.bloquesPar.keys()]});
   for (const a of cb.attaquants.keys()) if (!cb.bloque.has(a)) emet(P, {t: 'nonBloque', id: a, defenseur: cb.attaquants.get(a)});
 }
 
