@@ -14,6 +14,12 @@
    sacrifice payé par l'émergence (Foul Emissary) ; la créature flétrie par
    le coût (Grub) ; entrer en bloquant (Aetherplasm) ; les marqueurs posés
    sur soi par `ValidCards$ Self` (Kardum).
+
+   Lot F299 : le crime commis ce tour comme condition de déclencheur
+   (Servant of the Stinger) ; les autres attaquants (Jin Sakai) ; les
+   terrains dégagés au début du tour (Power Surge) ; la dévotion du sort
+   lancé (Managorger Phoenix) ; la carte du créateur d'un retardé (Desert
+   Warfare, Three Dog).
    ===================================================================== */
 
 /* Les autres permanents du même genre que la cible qui partagent une de ses
@@ -185,8 +191,75 @@ FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
   });
 })(FORGE_API.ChangeZone.gen);
 
-forgeSait('param', 'Sacrificed.WhileKeyword', 'PutCounter.ValidCards', 'BeginPhase.Hellbent', 'ChangeZone.Blocking', 'Destroy.ActiveZones', 'Destroy.Radiance', 'Untap.Radiance', 'Protection.Radiance', 'DealDamage.RelativeTarget');
-forgeSait('filtre', 'surveilledThisTurn', 'withPersist', 'withMostTypeCreature');
-forgeSait('defini', 'Player.withMostTypeCreature', 'CounterPutCards');
+/* « If you've committed a crime this turn » sur un déclencheur (Servant of
+   the Stinger) : la condition passe sous une clé propre, que la lecture des
+   joueurs cochés de js/forgeDeclencheursC.js ne refuse pas. */
+declencheurForge = (g => function (def, face, t, jetons) {
+  const m = /^(You|Opponent)\.committedCrimeThisTurn$/.exec(t.CheckDefinedPlayer || '');
+  return g(def, face, m ? {...t, CheckDefinedPlayer: undefined, CrimeDe: m[1]} : t, jetons);
+})(declencheurForge);
+conditionForge = (g => function (P, t, env) {
+  if (t.CrimeDe) {
+    const qui = t.CrimeDe === 'Opponent' ? adversaires(P, env.ctrl) : [env.ctrl];
+    if (!qui.some(j => (P.crimeTour || {})[j] === P.tour)) return false;
+  }
+  return g(P, t, env);
+})(conditionForge);
+
+/* « If no other creatures are attacking that player » (Jin Sakai) : hors
+   des attaquants que l'évènement désigne. */
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  if (p === 'NotDefinedTriggeredAttackers') { const e = env && env.ctx && env.ctx.evt; return !e || !(e.ids || [e.id]).includes(o.id); }
+  return g(P, o, p, c, src, ctrl, env);
+})(proprieteDesignee);
+
+/* « The number of untapped lands that player controlled at the beginning
+   of this turn » (Power Surge) : relevé là où Sengir relève la vie, avant
+   le dégagement du tour suivant. */
+noteSortsDuTour = (g => function (P) {
+  P.terrainsLibresDebut = P.joueurs.map((J, j) => champDe(P, j).filter(o => estType(o, 'land') && !o.engage).length);
+  return g(P);
+})(noteSortsDuTour);
+
+/* « Put a flame counter for each {R} in that spell's mana cost »
+   (Managorger Phoenix) : les symboles purs et hybrides du sort lancé. */
+exprEtendue = (g => function (P, tete, q, env) {
+  if (tete === 'TriggeredPlayer' && q === 'NumPowerSurgeLands') {
+    const j = forgeDefinis(P, 'TriggeredPlayer', env).map(x => x && x.j).find(x => x != null);
+    return j == null ? 0 : (P.terrainsLibresDebut || [])[j] || 0;
+  }
+  const m = tete === 'Count' && /^TriggeredManaCostDevotion\.(\w+)$/.exec(q);
+  if (m) {
+    const e = env.ctx && env.ctx.evt, o = e && (obj(P, e.id) || e.lki), k = COULEURS_FORGE_LETTRE[m[1]], c = (o && o.def.cout) || {};
+    return k ? ((c.couleurs || {})[k] || 0) + (c.hybrides || []).filter(h => String(h).includes(k)).length : 0;
+  }
+  return g(P, tete, q, env);
+})(exprEtendue);
+
+/* « Put that card onto the battlefield » (Desert Warfare) : la carte
+   sacrifiée que retient le créateur du retardé, suivie jusqu'au cimetière. */
+forgeDefinis = (g => function (P, val, env) {
+  const l = g(P, val, env);
+  if (val !== 'Spawner>TriggeredCard') return l;
+  const auCimetiere = x => P.joueurs[x.prop].cimetiere.map(id => obj(P, id)).find(o => o && o.cid === x.cid);
+  return l.map(x => x && x.j == null && x.lki ? auCimetiere(x) || x : x);
+})(forgeDefinis);
+
+/* « When you sacrifice an Aura this way » (Three Dog) : la condition du
+   déclencheur réflexe porte sur ce que son coût a sacrifié, et se juge donc
+   après le paiement, non avant. */
+conditionForge = (g => function (P, t, env) {
+  if (env && env.op && env.op.coutInterne && env.op.api === 'ImmediateTrigger' && t === env.op.t && t.ConditionDefined && !env.apresCout) return true;
+  return g(P, t, env);
+})(conditionForge);
+FORGE_API.ImmediateTrigger.gen = (g => function* (P, t, env) {
+  if (env.op && env.op.coutInterne && t.ConditionDefined && !conditionForge(P, t, {...env, apresCout: true})) return;
+  yield* g(P, t, env);
+})(FORGE_API.ImmediateTrigger.gen);
+
+forgeSait('expr', 'TriggeredPlayer$NumPowerSurgeLands', 'Count$TriggeredManaCostDevotion');
+forgeSait('param', 'DamageDone.CheckDefinedPlayer', 'Sacrificed.WhileKeyword', 'PutCounter.ValidCards', 'BeginPhase.Hellbent', 'ChangeZone.Blocking', 'Destroy.ActiveZones', 'Destroy.Radiance', 'Untap.Radiance', 'Protection.Radiance', 'DealDamage.RelativeTarget');
+forgeSait('filtre', 'NotDefinedTriggeredAttackers', 'surveilledThisTurn', 'withPersist', 'withMostTypeCreature');
+forgeSait('defini', 'Player.withMostTypeCreature', 'CounterPutCards', 'Spawner>TriggeredCard', 'Spawner>Sacrificed');
 forgeValeurs('Sacrificed.WhileKeyword', ['Spell.withEmerge']);
 forgeValeurs('PutCounter.ValidCards', ['Self']);
