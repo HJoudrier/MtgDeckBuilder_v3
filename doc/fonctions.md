@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2537 fonctions**, 599 modules, 3802 Ko de JavaScript.
+**2540 fonctions**, 600 modules, 3816 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -423,6 +423,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesY.js`](#jsforgeuniquesyjs) | D'autres tournures rares, suite de js/forgeUniquesX.js | 2 | 256 |
 | [`forgeUniquesZ.js`](#jsforgeuniqueszjs) | D'autres tournures rares, suite de js/forgeUniquesY.js | 1 | 245 |
 | [`forgeRaresA.js`](#jsforgeraresajs) | D'autres tournures rares, suite de js/forgeUniquesZ.js | 1 | 266 |
+| [`forgeRaresB.js`](#jsforgeraresbjs) | D'autres tournures rares, suite de js/forgeRaresA.js | 3 | 263 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -5104,6 +5105,20 @@ D'autres tournures rares, suite de js/forgeUniquesZ.js. *1 fonctions, 266 lignes
 | Fonction | Rôle |
 |---|---|
 | `rayonne(P, t, env, objets)` | Les autres permanents du même genre que la cible qui partagent une de ses couleurs : la cible dit le genre par son propre filtre de ciblage. |
+
+## js/forgeRaresB.js
+
+D'autres tournures rares, suite de js/forgeRaresA.js. *3 fonctions, 263 lignes, 15 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `forceDe(P, o)` | La force d'une carte, où qu'elle soit. |
+| `contrainteForge(P, t, env)` | La contrainte que dit la table, ou `null`. |
+| `sousContrainte(P, t, env, g)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `PAIRES_COULEURS` | « For each color pair, choose a card that's exactly those colors from among them » (Niv-Mizzet Reborn) : une carte par paire, le reste dessous dans un ordre au hasard. |
 
 ## js/forgeCiblesPile.js
 
