@@ -72,11 +72,13 @@ function* executeForge(P, op, ctx) {
     const r = !ok ? 0 : /\bMandatory\b/.test(op.coutInterne) ? 1
       : yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: questionPayer(op.coutInterne), source: ctx.source, extra: {ops: [op]}});
     if (r === 1 && payeX) {
-      const max = maxX(P, ctx.ctrl, brut.cout.mana), opts = Array.from({length: max + 1}, (_, i) => i);
+      /* « X can't be greater than the amount of life you lost this turn » (`XMax$`). */
+      const max = Math.min(maxX(P, ctx.ctrl, brut.cout.mana), t.XMax ? Math.max(0, forgeNombre(P, t.XMax, env)) : Infinity), opts = Array.from({length: max + 1}, (_, i) => i);
       ctx.x = opts[(yield question(P, ctx.ctrl, 'x', opts, {defaut: max, source: ctx.source}))] || 0;
     }
     /* Le X du mana se paie par `paieMana()` lui-même : le coût garde son X. */
-    if (r !== 1 || !paieMana(P, ctx.ctrl, c.cout.mana, payeX ? ctx.x : 0)) { ctx.coupe = op.chaine; return; }
+    /* Le coût résolu a déjà lu X (encore nul) : le X choisi se paie sur le coût brut, qui garde son symbole. */
+    if (r !== 1 || !paieMana(P, ctx.ctrl, payeX ? brut.cout.mana : c.cout.mana, payeX ? ctx.x : 0)) { ctx.coupe = op.chaine; return; }
     P.coutPaye = null;
     if (autre) yield* paieAutre(P, ctx.ctrl, porteur, autre);
     /* Ce que le coût interne a sacrifié ou défaussé se lit ensuite (`Sacrificed`, `Discarded`). */
