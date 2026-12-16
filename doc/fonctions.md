@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2533 fonctions**, 596 modules, 3758 Ko de JavaScript.
+**2535 fonctions**, 598 modules, 3777 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -420,6 +420,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesV.js`](#jsforgeuniquesvjs) | D'autres tournures rares, suite de js/forgeUniquesU.js | 5 | 230 |
 | [`forgeUniquesW.js`](#jsforgeuniqueswjs) | D'autres tournures rares, suite de js/forgeUniquesV.js | 1 | 257 |
 | [`forgeUniquesX.js`](#jsforgeuniquesxjs) | D'autres tournures rares, suite de js/forgeUniquesW.js | 0 | 295 |
+| [`forgeUniquesY.js`](#jsforgeuniquesyjs) | D'autres tournures rares, suite de js/forgeUniquesX.js | 2 | 256 |
+| [`forgeUniquesZ.js`](#jsforgeuniqueszjs) | D'autres tournures rares, suite de js/forgeUniquesY.js | 0 | 71 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -5076,6 +5078,19 @@ D'autres tournures rares, suite de js/forgeUniquesW.js. *0 fonctions, 295 lignes
 | Donnée | Rôle |
 |---|---|
 | `PROPRIETES_RELATIVES` | Puca's Mischief : « with mana value less than or equal to that permanent's » ; Spawnbroker : « with power less than or equal to that creature's » (`TargetsWithRelatedProperty$ LECMC \|… |
+
+## js/forgeUniquesY.js
+
+D'autres tournures rares, suite de js/forgeUniquesX.js. *2 fonctions, 256 lignes, 15 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `attachable(P, s, h)` | « Attach all Equipment » (Vulshok Battlemaster), « you may attach any number of Equipment » (Battlefield Improvisation, Heavenly Blademaster) : `Object$ Valid …` désigne un ensemble,… |
+| `estDephase(P, o)` | — |
+
+## js/forgeUniquesZ.js
+
+D'autres tournures rares, suite de js/forgeUniquesY.js. *0 fonctions, 71 lignes, 4.3 Ko.*
 
 ## js/forgeCiblesPile.js
 
