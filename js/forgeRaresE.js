@@ -13,6 +13,8 @@
      (Glarecaster, Mirrorwood Treefolk) ; un mot-clé ou une animation posés
      sur un sort, gardés pour le permanent qu'il devient (Swiftspear's
      Teachings, Strago and Relm).
+   - F321 : entrer avec un nombre calculé de marqueurs (Jean-Luc, Mon
+     Capitaine).
    ===================================================================== */
 
 /* —— F315 : un marqueur ôté d'une carte en exil ———————————————————————— */
@@ -185,3 +187,26 @@ creeObjet = (g => function (P, cid, prop, zone, ctrl) {
   k.auChampAnime = null;
   return o;
 })(creeObjet);
+
+/* —— F321 : entrer avec un nombre calculé de marqueurs ———————————————— */
+
+/* « Faeries you control enter with an additional +1/+1 counter on them for each creature type among non-Borg
+   creatures you control » (Jean-Luc, Mon Capitaine) : comme le marqueur de plus pour tous
+   (js/forgePlaneswalkersB.js), mais le nombre se calcule quand la créature entre. */
+formeRemplacement = (g => function (face, r) {
+  const b = g(face, r);
+  if (b || r.Event !== 'Moved' || r.Destination !== 'Battlefield' || !r.ValidCard || r.ValidCard === 'Card.IsRemembered' || /Self/.test(r.ValidCard) || r.Origin || !r.ReplaceWith) return b;
+  const w = forgeSousCapacite(face, r.ReplaceWith);
+  return w && forgeApi(w) === 'PutCounter' && w.Defined === 'ReplacedCard' && w.ETB === 'True' && !w.SubAbility && genreMarqueur(w.CounterType) &&
+    w.CounterNum && !/^\d+$/.test(w.CounterNum) ? 'entreAvecCalcule' : b;
+})(formeRemplacement);
+entreAvecPrevu = (g => function (P, id) {
+  const l = g(P, id), o = obj(P, id);
+  if (!o) return l;
+  for (const {src, r} of remplacementsEnJeu(P)) {
+    if (r.forme !== 'entreAvecCalcule' || !forgeValideObjet(P, o, r.t.ValidCard, src, src.ctrl, envRemplacement(src, r), true)) continue;
+    const w = forgeSousCapacite(r.face, r.t.ReplaceWith), n = forgeNombre(P, w.CounterNum, envRemplacement(src, r));
+    if (n > 0) l.push({genre: genreMarqueur(w.CounterType), n});
+  }
+  return l;
+})(entreAvecPrevu);
