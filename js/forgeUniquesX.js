@@ -22,6 +22,8 @@
    Manticore) ; la vitesse maximale comme quantité (Surge of Acclaim,
    Hazoret) ; la cible du parent filtrée (Sygg's Command) ; la cible jugée
    contre la précédente (Puca's Mischief, Spawnbroker).
+
+   Lot F290 : la copie qui vise sa source (Ivy, Gleeful Spellthief).
    ===================================================================== */
 
 /* —— Ce que la carte retenue portait ———————————————————————————————————— */
@@ -269,3 +271,24 @@ candidatsDuControleur = (g => function (P, sl, cands, src, j, extra, choix) {
 })(candidatsDuControleur);
 forgeSait('param', 'ExchangeControl.TargetsWithRelatedProperty');
 forgeValeurs('ExchangeControl.TargetsWithRelatedProperty', ['LECMC', 'LEPower']);
+
+/* —— La copie qui vise la source ———————————————————————————————————————— */
+
+/* Ivy : « copy that spell. The copy targets Ivy » (`DefinedTarget$ Self`).
+   La copie garde ses cibles, puis l'unique cible de chaque emplacement
+   devient la source, si le sort pouvait la viser ; sinon la cible reste. */
+FORGE_API.CopySpellAbility.gen = (g => function* (P, t, env) {
+  if (t.DefinedTarget !== 'Self') return yield* g(P, t, env);
+  const n = P.pile.length, s = env.src && obj(P, env.src.id);
+  yield* g(P, {...t, DefinedTarget: undefined, MayChooseTarget: undefined}, env);
+  if (!s || s.zone !== 'champ') return;
+  for (const it of P.pile.slice(n)) {
+    const so = obj(P, it.source) || it.lki;
+    for (const ef of it.effets || []) (ef.slots || []).forEach((sl, i) => {
+      if ((ef.cibles[i] || []).length !== 1 || !so) return;
+      if (ciblesLegales(P, sl, so, it.ctrl, (so.def && so.def.couleurs) || []).includes(s.id)) { ef.cibles[i] = [s.id]; P.ver++; }
+    });
+  }
+})(FORGE_API.CopySpellAbility.gen);
+forgeSait('param', 'CopySpellAbility.DefinedTarget');
+forgeValeurs('CopySpellAbility.DefinedTarget', ['Self']);
