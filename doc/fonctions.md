@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2554 fonctions**, 603 modules, 3856 Ko de JavaScript.
+**2556 fonctions**, 603 modules, 3857 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -274,7 +274,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeInstants.js`](#jsforgeinstantsjs) | Les instants : conditions, cibles, quantités | 2 | 100 |
 | [`forgeInstantsB.js`](#jsforgeinstantsbjs) | Les instants : mémoires, tours en plus, combats | 5 | 229 |
 | [`forgeInstantsC.js`](#jsforgeinstantscjs) | Les instants : la pile, les coûts facultatifs | 0 | 131 |
-| [`forgeInstantsD.js`](#jsforgeinstantsdjs) | Les instants : mots accordés, vie, déclarations | 3 | 127 |
+| [`forgeInstantsD.js`](#jsforgeinstantsdjs) | Les instants : mots accordés, vie, déclarations | 5 | 140 |
 | [`forgeInstantsE.js`](#jsforgeinstantsejs) | Les instants : filtres, marqueurs, piles, coûts | 0 | 233 |
 | [`forgeInstantsF.js`](#jsforgeinstantsfjs) | Les instants : la pile, la réserve, les dés | 1 | 127 |
 | [`forgeInstantsG.js`](#jsforgeinstantsgjs) | Les instants : un nombre de cibles annoncé | 5 | 82 |
@@ -3871,10 +3871,12 @@ Les instants : la pile, les coûts facultatifs. *0 fonctions, 131 lignes, 6.9 Ko
 
 ## js/forgeInstantsD.js
 
-Les instants : mots accordés, vie, déclarations. *3 fonctions, 127 lignes, 7.6 Ko.*
+Les instants : mots accordés, vie, déclarations. *5 fonctions, 140 lignes, 8.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
+| `suspendEnExil(P, objets)` | Les marqueurs de temps posés en exilant la carte (`WithCountersType$ TIME`) sont des marqueurs ordinaires : la suspension les compte à part (`o.temps`), sans quoi la carte se lancerait… |
+| `pompeSuspend(t)` | — |
 | `vieInperdable(P, j)` | — |
 | `estRebuke(t, face)` | Le motif d'une capacité qui n'a pas d'autre forme : l'effet pose, pour le tour, « quand ce permanent blesse celui qui a lancé le sort, sacrifie-le ; son contrôleur perd 2 points de vie ». |
 | `marqueDirection(P, cle, j)` | Pour un tour, celui qui a lancé le sort répond à la place du joueur qui déclare. |

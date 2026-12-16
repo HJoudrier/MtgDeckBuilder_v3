@@ -41,14 +41,27 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
   if (cibles.some(x => x.zone === 'champ')) yield* g(P, t, env);
 })(FORGE_API.PutCounter.gen);
 forgeSait('param', 'PutCounter.CounterType');
-FORGE_API.Pump.gen = (g => function* (P, t, env) {
-  if (t.PumpZone !== 'Exile' || String(t.KW).trim().toLowerCase() !== 'suspend') return yield* g(P, t, env);
-  for (const o of objetsForge(P, t, env).filter(x => x && x.j == null && x.zone === 'exil')) { o.suspendu = true; o.suspendDe = o.prop; }
+/* Les marqueurs de temps posés en exilant la carte (`WithCountersType$ TIME`) sont des marqueurs ordinaires : la
+   suspension les compte à part (`o.temps`), sans quoi la carte se lancerait sur-le-champ, sans entretien. */
+function suspendEnExil(P, objets) {
+  for (const o of objets.filter(x => x && x.j == null && x.zone === 'exil')) {
+    o.suspendu = true; o.suspendDe = o.prop;
+    if (o.marq && o.marq.time) { o.temps = (o.temps || 0) + o.marq.time; o.marq.time = 0; }
+  }
   P.ver++;
+}
+const pompeSuspend = t => t.PumpZone === 'Exile' && String(t.KW).trim().toLowerCase() === 'suspend' && !t.NumAtt && !t.NumDef;
+FORGE_API.Pump.gen = (g => function* (P, t, env) {
+  if (!pompeSuspend(t)) return yield* g(P, t, env);
+  suspendEnExil(P, objetsForge(P, t, env));
 })(FORGE_API.Pump.gen);
-FORGE_API.Pump.prepare = (p => function (t, op) {
-  return (t.PumpZone === 'Exile' && String(t.KW).trim().toLowerCase() === 'suspend') || p.call(this, t, op);
-})(FORGE_API.Pump.prepare);
+FORGE_API.Pump.prepare = (p => function (t, op) { return pompeSuspend(t) || p.call(this, t, op); })(FORGE_API.Pump.prepare);
+/* « Each card exiled this way that doesn't have suspend gains suspend » (Sinister Concierge, Talon Gates). */
+FORGE_API.PumpAll.gen = (g => function* (P, t, env) {
+  if (!pompeSuspend(t)) return yield* g(P, t, env);
+  suspendEnExil(P, objetsZone(P, 'exil').filter(o => forgeValideObjet(P, o, t.ValidCards || 'Card', env.src, env.ctrl, env)));
+})(FORGE_API.PumpAll.gen);
+FORGE_API.PumpAll.prepare = (p => function (t, op) { return pompeSuspend(t) || p.call(this, t, op); })(FORGE_API.PumpAll.prepare);
 forgeSait('kwval', 'suspend');
 
 /* —— Perdre de la vie ——————————————————————————————————————————————— */
