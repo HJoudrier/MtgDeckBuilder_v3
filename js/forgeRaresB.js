@@ -12,6 +12,11 @@
    sans type de créature commun (Rivals' Duel) ; deux marqueurs différents
    au choix (Grimdancer) ; un marqueur ôté de chacune de deux créatures
    (Dyadrine) ; les paires de couleurs (Niv-Mizzet, Guildpact).
+
+   Lot F302 : une carte par paire de couleurs (Niv-Mizzet Reborn) ; la main
+   regardée en partie (Slayer's Bounty) ; le dessus rangé par un autre
+   (Tahngarth's Glare) ; la traversée du terrain sacrifié (Excavator) ; des
+   capacités « as an instant » (Mana Screw, Jack-in-the-Mox).
    ===================================================================== */
 
 /* La force d'une carte, où qu'elle soit. */
@@ -162,6 +167,54 @@ agregeForge = (g => function (P, l, agg) {
   l.forEach(o => { const c = [...new Set(car(P, o).couleurs || [])].sort(); c.forEach((a, i) => c.slice(i + 1).forEach(b => paires.add(a + b))); });
   return paires.size;
 })(agregeForge);
+
+/* « For each color pair, choose a card that's exactly those colors from
+   among them » (Niv-Mizzet Reborn) : une carte par paire, le reste dessous
+   dans un ordre au hasard. */
+const PAIRES_COULEURS = ['WU', 'UB', 'BR', 'RG', 'GW', 'WB', 'UR', 'BG', 'RW', 'GU'];
+FORGE_API.Dig.gen = (g => function* (P, t, env) {
+  if (t.ForEachColorPair !== 'True') return yield* g(P, t, env);
+  const j = env.ctrl, B = P.joueurs[j].bibliotheque, dessus = B.slice(-forgeNombre(P, t.DigNum || 1, env)).reverse();
+  const exactement = (id, [a, b]) => { const c = new Set(obj(P, id).def.couleurs || []); return c.size === 2 && c.has(a) && c.has(b); };
+  const pris = [];
+  for (const paire of PAIRES_COULEURS) {
+    const ids = dessus.filter(id => !pris.includes(id) && exactement(id, paire));
+    if (ids.length) pris.push(...(ids.length === 1 ? ids : yield* choisitCartes(P, j, ids, 1, msg('qv.prendre'), undefined, 1)));
+  }
+  for (const id of pris) yield* deplaceForge(P, obj(P, id), 'main', env, {});
+  melangeHasard(P.rng, dessus.filter(id => !pris.includes(id))).forEach(id => { retireDe(B, id); B.unshift(id); });
+  P.ver++;
+})(FORGE_API.Dig.gen);
+
+/* Ce que le coût d'activation a sacrifié : l'élément de pile le garde dans
+   son coût payé, que la résolution d'une capacité activée ne recopie pas
+   parmi les sacrifiés du contexte. */
+forgeDefinis = (g => function (P, val, env) {
+  const l = g(P, val, env);
+  if (l.length || (val !== 'Sacrificed' && val !== 'SacrificedCards')) return l;
+  const cp = env && env.ctx && env.ctx.coutPaye;
+  return ((cp && cp.sacrifies) || []).filter(Boolean);
+})(forgeDefinis);
+
+/* « Gains landwalk of each of the land types of the sacrificed land »
+   (Excavator) : une traversée par type de base du terrain sacrifié. */
+FORGE_API.Pump.gen = (g => function* (P, t, env) {
+  if (!t.DefinedLandwalk) return yield* g(P, t, env);
+  const types = [...new Set([].concat(...forgeDefinis(P, t.DefinedLandwalk, env).filter(x => x && x.j == null).map(x => x.def.sousTypes || [])))]
+    .filter(x => TERRAINS_DE_BASE.includes(x)).map(majuscule);
+  if (!types.length) return;
+  const objets = objetsForge(P, t, env).filter(o => o && o.zone === 'champ' && !o.lki);
+  pompeForge(P, objets, {}, env);
+  objets.forEach(o => { o.mods[o.mods.length - 1].passage = types; });
+})(FORGE_API.Pump.gen);
+
+/* Deux précisions sans effet sur la partie : ce qu'on regarde de la main
+   révélée (Slayer's Bounty), qui range le dessus d'une bibliothèque, que le
+   moteur laisse dans l'ordre (Tahngarth's Glare). */
+forgeSait('param', 'RevealHand.RevealType', 'RearrangeTopOfLibrary.RearrangePlayer', 'Dig.ForEachColorPair', 'Pump.DefinedLandwalk');
+/* « Activate only as an instant » : la vitesse d'une capacité activée qui
+   passe par la pile, et l'indice laissé à l'automate de Forge (Frozen Solid). */
+forgeSait('param', 'FlipCoin.InstantSpeed', 'RollDice.InstantSpeed', 'PreventDamage.InstantSpeed', 'Untap.AddSVar');
 
 forgeSait('param', 'ChangeZone.WithTotalCardTypes', 'Fight.TargetsWithoutSameCreatureType', 'PutCounter.ChooseDifferent', 'RemoveCounter.ChoiceNum');
 forgeSait('expr', '$DifferentColorPair');
