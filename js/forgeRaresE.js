@@ -5,6 +5,8 @@
    - F315 : retirer des marqueurs d'une carte choisie hors du champ
      (`RemoveCounter | Choices$ … | ChoiceZone$ Exile`, Mari, the Killing
      Quill ; Amy Pond).
+   - F316 : « if a source you controlled dealt 5 or more damage this turn »
+     (Dragon Cultist), le total du tour de chaque source.
    ===================================================================== */
 
 /* —— F315 : un marqueur ôté d'une carte en exil ———————————————————————— */
@@ -43,3 +45,32 @@ FORGE_API.RemoveCounter.prepare = (p => function (t, op) {
     !t.ChoiceNum && t.CounterNumShared !== 'True' && (!p || p.call(this, {...t, ChoiceZone: undefined}, op));
 })(FORGE_API.RemoveCounter.prepare);
 forgeSait('param', 'RemoveCounter.ChoiceZone');
+
+/* —— F316 : une source qu'on contrôlait a infligé N dégâts ce tour ——————— */
+
+/* « If a source you controlled dealt 5 or more damage this turn » (Dragon Cultist) : chaque source garde le total
+   de ses dégâts du tour, à tout ce qu'elle a touché, avec le contrôleur qu'elle avait en les infligeant. */
+noteHistorique = (g => function (P, e) {
+  g(P, e);
+  if ((e.t !== 'degatsJoueur' && e.t !== 'degatsObjet') || e.source == null) return;
+  const h = histoire(P), d = (h.degatsSource = h.degatsSource || {});
+  const x = d[e.source] = d[e.source] || {n: 0, ctrl: e.ctrl};
+  x.n += e.n || 0;
+})(noteHistorique);
+
+const SOURCE_UNIQUE = /^You\.damageDoneSingleSource (GE|GT|EQ)(\d+)$/;
+/* La condition se range sous un nom à elle, que `conditionForge()` juge ; l'ancienne liste des joueurs cochés la refuserait. */
+declencheurForge = (g => function (def, face, t, jetons) {
+  const m = t.CheckDefinedPlayer && SOURCE_UNIQUE.exec(t.CheckDefinedPlayer);
+  if (!m) return g(def, face, t, jetons);
+  const u = {...t, SourceUniqueDegats: m[1] + ' ' + m[2]};
+  delete u.CheckDefinedPlayer;
+  return g(def, face, u, jetons);
+})(declencheurForge);
+conditionForge = (g => function (P, t, env) {
+  if (t.SourceUniqueDegats) {
+    const [op, n] = t.SourceUniqueDegats.split(' ');
+    if (!Object.values(histoire(P).degatsSource || {}).some(x => x.ctrl === env.ctrl && compareForge(x.n, op, +n))) return false;
+  }
+  return g(P, t, env);
+})(conditionForge);
