@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2551 fonctions**, 603 modules, 3853 Ko de JavaScript.
+**2556 fonctions**, 603 modules, 3859 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -82,7 +82,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`oracleStatiques.js`](#jsoraclestatiquesjs) | Lire une capacité statique, et la façon d'entrer | 4 | 94 |
 | [`oracleLignes.js`](#jsoraclelignesjs) | Ranger chaque ligne d'une carte | 7 | 155 |
 | [`definitions.js`](#jsdefinitionsjs) | D'une carte à sa définition de jeu | 12 | 191 |
-| [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 8 | 126 |
+| [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 8 | 127 |
 | [`forgeCouverture.js`](#jsforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 206 |
 | [`jeuHasard.js`](#jsjeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
 | [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 247 |
@@ -274,7 +274,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeInstants.js`](#jsforgeinstantsjs) | Les instants : conditions, cibles, quantités | 2 | 100 |
 | [`forgeInstantsB.js`](#jsforgeinstantsbjs) | Les instants : mémoires, tours en plus, combats | 5 | 229 |
 | [`forgeInstantsC.js`](#jsforgeinstantscjs) | Les instants : la pile, les coûts facultatifs | 0 | 131 |
-| [`forgeInstantsD.js`](#jsforgeinstantsdjs) | Les instants : mots accordés, vie, déclarations | 3 | 127 |
+| [`forgeInstantsD.js`](#jsforgeinstantsdjs) | Les instants : mots accordés, vie, déclarations | 5 | 140 |
 | [`forgeInstantsE.js`](#jsforgeinstantsejs) | Les instants : filtres, marqueurs, piles, coûts | 0 | 233 |
 | [`forgeInstantsF.js`](#jsforgeinstantsfjs) | Les instants : la pile, la réserve, les dés | 1 | 127 |
 | [`forgeInstantsG.js`](#jsforgeinstantsgjs) | Les instants : un nombre de cibles annoncé | 5 | 82 |
@@ -426,7 +426,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresB.js`](#jsforgeraresbjs) | D'autres tournures rares, suite de js/forgeRaresA.js | 3 | 263 |
 | [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 5 | 225 |
 | [`forgeRaresD.js`](#jsforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 3 | 266 |
-| [`forgeRaresE.js`](#jsforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 3 | 123 |
+| [`forgeRaresE.js`](#jsforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 6 | 213 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1519,7 +1519,7 @@ D'une carte à sa définition de jeu. *12 fonctions, 191 lignes, 10 Ko.*
 
 ## js/forgeScript.js
 
-Lire un script de carte de Forge. *8 fonctions, 126 lignes, 6 Ko.*
+Lire un script de carte de Forge. *8 fonctions, 127 lignes, 6.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3871,10 +3871,12 @@ Les instants : la pile, les coûts facultatifs. *0 fonctions, 131 lignes, 6.9 Ko
 
 ## js/forgeInstantsD.js
 
-Les instants : mots accordés, vie, déclarations. *3 fonctions, 127 lignes, 7.6 Ko.*
+Les instants : mots accordés, vie, déclarations. *5 fonctions, 140 lignes, 8.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
+| `suspendEnExil(P, objets)` | Les marqueurs de temps posés en exilant la carte (`WithCountersType$ TIME`) sont des marqueurs ordinaires : la suspension les compte à part (`o.temps`), sans quoi la carte se lancerait… |
+| `pompeSuspend(t)` | — |
 | `vieInperdable(P, j)` | — |
 | `estRebuke(t, face)` | Le motif d'une capacité qui n'a pas d'autre forme : l'effet pose, pour le tour, « quand ce permanent blesse celui qui a lancé le sort, sacrifie-le ; son contrôleur perd 2 points de vie ». |
 | `marqueDirection(P, cle, j)` | Pour un tour, celui qui a lancé le sort répond à la place du joueur qui déclare. |
@@ -5147,13 +5149,16 @@ Lot F308 et suivants : des cartes rares, une à une. *3 fonctions, 266 lignes, 1
 
 ## js/forgeRaresE.js
 
-Lots F315 et suivants : ce qui manque encore à des. *3 fonctions, 123 lignes, 6.8 Ko.*
+Lots F315 et suivants : ce qui manque encore à des. *6 fonctions, 213 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `marqueursEnZone(o, genre)` | Les marqueurs de temps d'une carte suspendue vivent à part (`o.temps`, js/forgeUniquesM.js) : le dernier ôté la fait lancer, comme à l'entretien. |
 | `chaineDegagement(x)` | — |
 | `degagementRemplace(P, o)` | Le remplacement qui vaut pour ce permanent, le sien d'abord. |
+| `motsDeLaPompe(t)` | « When you cast a creature spell, it gains your choice of prowess or haste » (Swiftspear's Teachings) : `Pump \| PumpZone$ Stack \| Duration$ Permanent`. |
+| `pompePilePermanente(t)` | — |
+| `motPourPermanent(k, env)` | — |
 
 | Donnée | Rôle |
 |---|---|

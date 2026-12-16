@@ -31,7 +31,7 @@ function chaineDegats(face, nom) {
   let k = null;
   if (!w || w.DivideShield) k = null;
   else if (api === 'ReplaceDamage') k = {genre: 'reduit', w, suite: suite(w.SubAbility)};
-  else if (api === 'ReplaceEffect' && w.VarName === 'Affected' && /^(Card|Player)$/.test(w.VarType || '') && w.VarValue) k = {genre: 'detourne', w, suite: suite(w.SubAbility)};
+  else if (api === 'ReplaceEffect' && w.VarName === 'Affected' && /^(Card|Player|GameEntity)$/.test(w.VarType || '') && w.VarValue) k = {genre: 'detourne', w, suite: suite(w.SubAbility)};
   else if (api === 'ReplaceSplitDamage' && w.DamageTarget) k = {genre: 'partage', w, suite: suite(w.SubAbility)};
   else if (api !== 'ReplaceEffect') { const e = effetForge(face, w, {}); k = e && !e.cibles.length && !e.modes ? {genre: 'chaine', w, suite: e} : null; }
   if (k && k.suite === false) k = null;
