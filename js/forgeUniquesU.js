@@ -7,6 +7,8 @@
    Lot F276 : garder le contrôle jusqu'à la fin de son prochain tour ;
    incitée tant qu'un joueur la contrôle ; une hausse de coût pour les cartes
    retenues en exil.
+
+   Lot F277 : jusqu'à la fin de votre prochain entretien (Halfdane).
    ===================================================================== */
 
 /* —— Ce tour et le suivant ——————————————————————————————————————————————— */
@@ -124,3 +126,14 @@ coutsForge = (g => function (P, j, o, ...r) {
     .reduce((a, {s}) => a + +s.t.Amount, 0);
   return [plus + n, moins];
 })(coutsForge);
+
+/* —— Jusqu'à la fin de votre prochain entretien ————————————————————————— */
+
+/* Halfdane : « until the end of your next upkeep ». Lu comme le prochain
+   tour, ainsi que « until your next upkeep » (js/forgeUniquesP.js) : la
+   valeur tombe au début du tour plutôt qu'à la fin de l'entretien, et le
+   nouveau déclencheur d'entretien de Halfdane la repose aussitôt. */
+finAnimation = (g => function (t) { return t.Duration === 'UntilTheEndOfYourNextUpkeep' ? 'prochainTour' : g(t); })(finAnimation);
+FORGE_API.Animate.prepare = (p => function (t, op) {
+  return p.call(this, t.Duration === 'UntilTheEndOfYourNextUpkeep' ? {...t, Duration: 'Permanent'} : t, op);
+})(FORGE_API.Animate.prepare);
