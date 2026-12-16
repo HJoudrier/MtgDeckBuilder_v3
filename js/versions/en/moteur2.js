@@ -98,6 +98,7 @@ Object.assign(VERSION_EN, {
   'qv.manifester': "Manifest",
   'q.quelMarqueur': "Which counter?",
   'q.voter': "Vote",
+  'q.voteEnPlus': "Vote an additional time?",
   'qv.cacher': "Hide",
   'qv.greffer': "Splice",
   'qv.engagerConspire': "Tap (conspire)",
