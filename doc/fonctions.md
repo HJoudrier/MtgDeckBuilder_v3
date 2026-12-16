@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2510 fonctions**, 591 modules, 3667 Ko de JavaScript.
+**2511 fonctions**, 591 modules, 3668 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -414,7 +414,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesP.js`](#jsforgeuniquespjs) | D'autres tournures rares, suite de js/forgeUniquesO.js | 4 | 259 |
 | [`forgeUniquesQ.js`](#jsforgeuniquesqjs) | D'autres tournures rares, suite de js/forgeUniquesP.js | 2 | 251 |
 | [`forgeUniquesR.js`](#jsforgeuniquesrjs) | D'autres tournures rares, suite de js/forgeUniquesQ.js | 7 | 268 |
-| [`forgeUniquesS.js`](#jsforgeuniquessjs) | D'autres tournures rares, suite de js/forgeUniquesR.js | 2 | 190 |
+| [`forgeUniquesS.js`](#jsforgeuniquessjs) | D'autres tournures rares, suite de js/forgeUniquesR.js | 3 | 216 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4987,12 +4987,13 @@ D'autres tournures rares, suite de js/forgeUniquesQ.js. *7 fonctions, 268 lignes
 
 ## js/forgeUniquesS.js
 
-D'autres tournures rares, suite de js/forgeUniquesR.js. *2 fonctions, 190 lignes, 10 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesR.js. *3 fonctions, 216 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `entreeDeclenche(e)` | L'évènement part quand l'élément est prêt, juste avant qu'il monte : la collecte suivante de `stabilise()` place la réponse au-dessus de lui. |
 | `capaciteDeclenchee(P, env)` | L'élément de pile que l'évènement désigne, s'il y est encore. |
+| `conversionEmpruntee(t)` | Drana and Linvala, Scheming Fence : « you may spend mana as though it were mana of any type to activate those abilities ». |
 
 ## js/forgeCiblesPile.js
 

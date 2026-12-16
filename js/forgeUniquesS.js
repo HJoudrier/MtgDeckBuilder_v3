@@ -17,6 +17,9 @@
    Lot F265 : la traversée du type de terrain choisi (Illusionary Presence).
 
    Lot F266 : les jetons d'une copie gardés en empreinte (Shredder).
+
+   Lot F267 : le mana de toute sorte pour les capacités empruntées (Drana
+   and Linvala, Scheming Fence).
    ===================================================================== */
 
 /* —— Une capacité déclenchée par une arrivée ——————————————————————————— */
@@ -187,3 +190,26 @@ FORGE_API.CopyPermanent.gen = (g => function* (P, t, env) {
   return r;
 })(FORGE_API.CopyPermanent.gen);
 forgeSait('param', 'CopyPermanent.ImprintTokens');
+
+/* —— Le mana de toute sorte pour les capacités empruntées ——————————————— */
+
+/* Drana and Linvala, Scheming Fence : « you may spend mana as though it
+   were mana of any type to activate those abilities ». Le paiement ne dit
+   pas quelle capacité il sert, seulement l'objet : la conversion vaut pour
+   toute activation de la carte. Ni l'une ni l'autre n'a de capacité activée
+   propre ; seule une capacité accordée par un tiers en profiterait à tort.
+   Les autres formes (une autre couleur, un autre porteur) restent refusées. */
+const conversionEmpruntee = t => t.ManaConversion === 'AnyType->AnyColor' && t.AffectedDefined === 'Self' && !t.Affected;
+conversionsMana = (g => function (P, j, pour) {
+  const r = g(P, j, pour);
+  if (r.tout || !pour || !pour.capacite) return r;
+  const o = pour.capacite;
+  const ok = statiquesMode(P, 'Continuous').some(x => conversionEmpruntee(x.s.t) && x.src.id === o.id && x.src.ctrl === j &&
+    conditionForge(P, x.s.t, envStatique(x.src, x.s)));
+  return ok ? {...r, tout: true} : r;
+})(conversionsMana);
+forgeSait('param', 'Continuous.ManaConversion');
+elementsTable = (g => function (face, t, genre, out, vus) {
+  if (t.Mode === 'Continuous' && t.ManaConversion && !conversionEmpruntee(t)) out.add('param:Continuous.ManaConversion ' + t.ManaConversion);
+  return g(face, t, genre, out, vus);
+})(elementsTable);
