@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2518 fonctions**, 593 modules, 3701 Ko de JavaScript.
+**2525 fonctions**, 593 modules, 3708 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -416,7 +416,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesR.js`](#jsforgeuniquesrjs) | D'autres tournures rares, suite de js/forgeUniquesQ.js | 7 | 268 |
 | [`forgeUniquesS.js`](#jsforgeuniquessjs) | D'autres tournures rares, suite de js/forgeUniquesR.js | 3 | 280 |
 | [`forgeUniquesT.js`](#jsforgeuniquestjs) | D'autres tournures rares, suite de js/forgeUniquesS.js | 1 | 293 |
-| [`forgeUniquesU.js`](#jsforgeuniquesujs) | D'autres tournures rares, suite de js/forgeUniquesT.js | 3 | 155 |
+| [`forgeUniquesU.js`](#jsforgeuniquesujs) | D'autres tournures rares, suite de js/forgeUniquesT.js | 10 | 280 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -5015,17 +5015,26 @@ D'autres tournures rares, suite de js/forgeUniquesS.js. *1 fonctions, 293 lignes
 
 ## js/forgeUniquesU.js
 
-D'autres tournures rares, suite de js/forgeUniquesT.js. *3 fonctions, 155 lignes, 9.2 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesT.js. *10 fonctions, 280 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `joueurCibleInterdit(P, j, s, ctrl)` | Peace Talks : « players and permanents can't be the targets of spells or activated abilities ». |
 | `entreeChezAdversaire(face, r)` | Captive Audience, Pendant of Prosperity, Abby : « enters under the control of an opponent of your choice ». |
 | `hausseRetenues(t)` | Invasion of Gobakhan : « spells cast from among cards exiled this way cost {2} more ». |
+| `typeSA(f)` | — |
+| `formeSA(f)` | — |
+| `formesSA(v)` | — |
+| `listeSA(v)` | — |
+| `taxeManaLoyaute(t)` | Eidolon of Obstruction : « loyalty abilities of planeswalkers your opponents control cost {1} more to activate ». |
+| `manaLoyaute(P, j, o, k)` | — |
+| `reduitVariante(t)` | — |
 
 | Donnée | Rôle |
 |---|---|
 | `DESSUS_AUTRUI` | Etrata : « cloak the top card of that player's library » ; Thieving Amalgam : « manifest the top card of that player's library ». |
+| `SA_TYPE` | Danitha : « whenever you cast an Equipment spell or a spell that targets a creature you control » (`ValidSA$ Spell.Equipment,Spell.IsTargeting Valid Creature.YouCtrl`). |
+| `VARIANTE_SPELL` | Vine Gecko : « the first kicked spell you cast each turn costs {1} less » ; Memory Crystal : « buyback costs cost {2} less ». |
 
 ## js/forgeCiblesPile.js
 
