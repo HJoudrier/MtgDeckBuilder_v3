@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2540 fonctions**, 600 modules, 3807 Ko de JavaScript.
+**2540 fonctions**, 600 modules, 3811 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -423,7 +423,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesY.js`](#jsforgeuniquesyjs) | D'autres tournures rares, suite de js/forgeUniquesX.js | 2 | 256 |
 | [`forgeUniquesZ.js`](#jsforgeuniqueszjs) | D'autres tournures rares, suite de js/forgeUniquesY.js | 1 | 245 |
 | [`forgeRaresA.js`](#jsforgeraresajs) | D'autres tournures rares, suite de js/forgeUniquesZ.js | 1 | 266 |
-| [`forgeRaresB.js`](#jsforgeraresbjs) | D'autres tournures rares, suite de js/forgeRaresA.js | 3 | 92 |
+| [`forgeRaresB.js`](#jsforgeraresbjs) | D'autres tournures rares, suite de js/forgeRaresA.js | 3 | 171 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -5108,7 +5108,7 @@ D'autres tournures rares, suite de js/forgeUniquesZ.js. *1 fonctions, 266 lignes
 
 ## js/forgeRaresB.js
 
-D'autres tournures rares, suite de js/forgeRaresA.js. *3 fonctions, 92 lignes, 5.1 Ko.*
+D'autres tournures rares, suite de js/forgeRaresA.js. *3 fonctions, 171 lignes, 9.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|

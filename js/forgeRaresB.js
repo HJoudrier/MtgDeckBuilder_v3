@@ -7,6 +7,11 @@
    présente (Celestial Judgment) ; le nombre de cibles du sort lancé
    (Voracious Bibliophile) ; le nombre de joueurs attaqués (Commander Liara
    Portyr) ; les créatures que la cible a bloquées (Sewers of Estark).
+
+   Lot F301 : quatre types parmi les cartes choisies (Winter) ; deux cibles
+   sans type de créature commun (Rivals' Duel) ; deux marqueurs différents
+   au choix (Grimdancer) ; un marqueur ôté de chacune de deux créatures
+   (Dyadrine) ; les paires de couleurs (Niv-Mizzet, Guildpact).
    ===================================================================== */
 
 /* La force d'une carte, où qu'elle soit. */
@@ -86,6 +91,80 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   return murs.length > 0 && (histoire(P).blocs || []).some(b => b.att === o.id && murs.includes(b.blq));
 })(proprieteDesignee);
 
+/* « Cards with four or more card types among them » (Winter) : un choix
+   qui n'atteint pas le compte ne se fait pas du tout. */
+choisitCartes = (g => function* (P, j, ids, n, texte, q, min) {
+  const v = P && P.validationChoix;
+  if (!v) return yield* g(P, j, ids, n, texte, q, min);
+  P.validationChoix = null;
+  const pris = yield* g(P, j, ids, n, texte, q, min);
+  return v(pris.map(id => obj(P, id)).filter(Boolean)) ? pris : [];
+})(choisitCartes);
+FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
+  if (!t.WithTotalCardTypes) return yield* g(P, t, env);
+  const k = forgeNombre(P, t.WithTotalCardTypes, env);
+  P.validationChoix = l => new Set([].concat(...l.map(o => o.def.types || []))).size >= k;
+  try { yield* g(P, {...t, WithTotalCardTypes: undefined}, env); } finally { P.validationChoix = null; }
+})(FORGE_API.ChangeZone.gen);
+
+/* « Two target creatures that share no creature types » (Rivals' Duel) :
+   une restriction entre cibles, jugée après le choix comme les autres. */
+emplacementForge = (g => function (t, face) {
+  const sl = g(t, face);
+  if (sl && t.TargetsWithoutSameCreatureType === 'True') sl.restr = {...(sl.restr || {}), sansType: true};
+  return sl;
+})(emplacementForge);
+restreintCibles = (g => function (P, sl, l) {
+  const r = g(P, sl, l);
+  if (!sl.restr || !sl.restr.sansType) return r;
+  const out = [];
+  for (const c of r) {
+    const o = typeof c === 'number' ? obj(P, c) : null;
+    if (!o || !out.some(x => typeof x === 'number' && obj(P, x) && partageTypeCreature(P, o, obj(P, x)))) out.push(c);
+  }
+  return out;
+})(restreintCibles);
+
+/* « Your choice of two different counters from among menace, deathtouch,
+   and lifelink » (Grimdancer) : un marqueur de chaque sorte choisie. */
+FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
+  if (!t.ChooseDifferent) return yield* g(P, t, env);
+  const opts = String(t.CounterType || '').split(',').map(x => x.trim()).filter(Boolean), n = Math.min(+t.ChooseDifferent || 1, opts.length);
+  const pris = [];
+  while (pris.length < n) {
+    const reste = opts.filter(x => !pris.includes(x));
+    pris.push(reste[yield* choisitUn(P, env.ctrl, reste, msg('qv.choisir'), 0, env.ctx.source)] || reste[0]);
+  }
+  for (const c of pris) yield* g(P, {...t, CounterType: c, ChooseDifferent: undefined}, env);
+})(FORGE_API.PutCounter.gen);
+
+/* « Remove a +1/+1 counter from each of two creatures you control. If you
+   do… » (Dyadrine) : il en faut autant que demandé, sinon rien. */
+FORGE_API.RemoveCounter.gen = (g => function* (P, t, env) {
+  if (!t.Choices || !t.ChoiceNum) return yield* g(P, t, env);
+  const genre = genreMarqueur(t.CounterType), n = forgeNombre(P, t.ChoiceNum, env), k = forgeNombre(P, t.CounterNum || 1, env);
+  const ids = P.champ.map(id => obj(P, id)).filter(o => o && (o.marq[genre] || 0) >= k && forgeValideObjet(P, o, t.Choices, env.src, env.ctrl, env)).map(o => o.id);
+  let total = 0;
+  if (ids.length >= n) {
+    for (const id of yield* choisitCartes(P, env.ctrl, ids, n, msg('qv.retirerMarqueurs'), undefined, n)) {
+      const o = obj(P, id); o.marq[genre] -= k; total += k; P.ver++;
+      emet(P, {t: 'marqueurRetire', id, genre, n: k});
+    }
+  }
+  if (t.RememberAmount === 'True') env.ctx.nombre = total;
+})(FORGE_API.RemoveCounter.gen);
+
+/* « The number of different two-color combinations among permanents you
+   control » (Niv-Mizzet, the Firemind… Guildpact). */
+agregeForge = (g => function (P, l, agg) {
+  if (agg !== 'DifferentColorPair') return g(P, l, agg);
+  const paires = new Set();
+  l.forEach(o => { const c = [...new Set(car(P, o).couleurs || [])].sort(); c.forEach((a, i) => c.slice(i + 1).forEach(b => paires.add(a + b))); });
+  return paires.size;
+})(agregeForge);
+
+forgeSait('param', 'ChangeZone.WithTotalCardTypes', 'Fight.TargetsWithoutSameCreatureType', 'PutCounter.ChooseDifferent', 'RemoveCounter.ChoiceNum');
+forgeSait('expr', '$DifferentColorPair');
 forgeSait('param', 'ChangeZone.DifferentCMC', 'ChangeZone.DifferentPower', 'ChangeZone.WithTotalPower', 'Dig.WithDifferentPowers', 'ChooseCard.EachDifferentPower');
 forgeSait('expr', 'TriggeredSpellAbility>TargetedObjects$Amount', 'TriggeredPlayersAttackedTarget$Amount');
 forgeSait('filtre', 'blockedByValidThisTurn Targeted');
