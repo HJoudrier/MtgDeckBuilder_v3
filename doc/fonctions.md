@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2511 fonctions**, 591 modules, 3672 Ko de JavaScript.
+**2511 fonctions**, 592 modules, 3674 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -415,6 +415,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesQ.js`](#jsforgeuniquesqjs) | D'autres tournures rares, suite de js/forgeUniquesP.js | 2 | 251 |
 | [`forgeUniquesR.js`](#jsforgeuniquesrjs) | D'autres tournures rares, suite de js/forgeUniquesQ.js | 7 | 268 |
 | [`forgeUniquesS.js`](#jsforgeuniquessjs) | D'autres tournures rares, suite de js/forgeUniquesR.js | 3 | 280 |
+| [`forgeUniquesT.js`](#jsforgeuniquestjs) | D'autres tournures rares, suite de js/forgeUniquesS.js | 0 | 42 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4994,6 +4995,10 @@ D'autres tournures rares, suite de js/forgeUniquesR.js. *3 fonctions, 280 lignes
 | `entreeDeclenche(e)` | L'évènement part quand l'élément est prêt, juste avant qu'il monte : la collecte suivante de `stabilise()` place la réponse au-dessus de lui. |
 | `capaciteDeclenchee(P, env)` | L'élément de pile que l'évènement désigne, s'il y est encore. |
 | `conversionEmpruntee(t)` | Drana and Linvala, Scheming Fence : « you may spend mana as though it were mana of any type to activate those abilities ». |
+
+## js/forgeUniquesT.js
+
+D'autres tournures rares, suite de js/forgeUniquesS.js. *0 fonctions, 42 lignes, 2.5 Ko.*
 
 ## js/forgeCiblesPile.js
 
