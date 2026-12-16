@@ -78,6 +78,7 @@ Object.assign(VERSION_EN, {
   'jn.vieContreForce': "{jo} exchanges their life total with {carte}'s power",
   'jn.intensite': "{carte}: intensity {n}",
   'jn.licide': "{carte} becomes an Aura",
+  'jn.effetIgnore': "{jo} pays to ignore the effect of {carte} until end of turn",
   'jn.licideFin': "{jo} ends the effect: {carte} becomes a creature again",
   'jn.mute': "{carte} mutates onto {cible}",
   'q.mutation': "Put {carte} on top of {cible} or under it?",

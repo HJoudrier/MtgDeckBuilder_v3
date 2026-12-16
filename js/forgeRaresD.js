@@ -196,3 +196,70 @@ forgeValideDef = (g => function (def, valid, ctrl, lanceur, id, P = null, source
 forgeSait('kwval', 'unearth:5', 'jump-start', 'warp:0', 'flashback:2 r g');
 /* La clé est coupée en deux : le « non » anglais passerait, sinon, pour un texte français écrit en dur (outils/verifLangues.js). */
 forgeSait('kwval', 'protection:creature.oppctrl:creatures your opponents control', 'protection:creature.nonhuman:no' + 'n-human creatures.');
+
+/* —— F314 : payer pour ignorer l'effet (Lost in Thought, Volrath's Curse) ——————— */
+
+/* « Its controller may exile three cards from their graveyard for that player to ignore this effect until end of
+   turn » : une action spéciale, comme celle des Licids (js/forgeLicides.js). Le champ ne se lit ici que sur la
+   créature enchantée : l'ignorer pour son contrôleur revient à taire la statique entière, ce que fait le filtre
+   de `statiquesEnJeu()`. L'automate ne la prend pas. */
+const ignorable = t => !!t.IgnoreEffectCost && t.AffectedDefined === 'Enchanted' && !!coutForge(t.IgnoreEffectCost);
+
+function effetsIgnorables(P, j) {
+  const ig = P.effetsIgnores && P.effetsIgnores.tour === P.tour ? P.effetsIgnores.ids : null;
+  const r = [];
+  for (const {src, s} of statiquesEnJeu.brut(P)) {
+    if (s.s !== 'forge' || !ignorable(s.t) || (ig && ig.has(src.id)) || src.zone !== 'champ') continue;
+    const cible = src.att != null && obj(P, src.att);
+    if (!cible || cible.ctrl !== j) continue;
+    const c = coutForge(s.t.IgnoreEffectCost).cout;
+    if (!coutAutrePossible(P, j, src, c) || (c.mana && c.mana.total > 0 && !planPaiement(P, j, c.mana, 0))) continue;
+    if (!r.some(x => x.id === src.id)) r.push({k: 'ignorerEffet', id: src.id});
+  }
+  return r;
+}
+
+statiquesEnJeu = (g => {
+  const f = function (P) {
+    const r = g(P), ig = P.effetsIgnores;
+    if (!ig || ig.tour !== P.tour || !ig.ids.size) return r;
+    if (P._statIgDe !== r) { P._statIgDe = r; P._statIg = r.filter(x => !(x.s.t && x.s.t.IgnoreEffectCost && ig.ids.has(x.src.id))); }
+    return P._statIg;
+  };
+  f.brut = g;
+  return f;
+})(statiquesEnJeu);
+
+actionsLegales = (g => function (P, j) {
+  const r = g(P, j);
+  if (secondeFendue(P)) return r;
+  const plus = effetsIgnorables(P, j);
+  if (!plus.length) return r;
+  const i = r.lastIndexOf(PASSE);
+  return i < 0 ? r.concat(plus) : [...r.slice(0, i), ...plus, ...r.slice(i)];
+})(actionsLegales);
+actionsPossibles = (g => function (P, j) {
+  const r = g(P, j);
+  return r.length === 1 && r[0] === PASSE && effetsIgnorables(P, j).length ? actionsLegales(P, j) : r;
+})(actionsPossibles);
+
+executeAction = (g => function* (P, j, a) {
+  if (a.k !== 'ignorerEffet') return yield* g(P, j, a);
+  const src = obj(P, a.id), x = src && src.def.statiques.find(s => s.s === 'forge' && ignorable(s.t));
+  if (!x || !effetsIgnorables(P, j).some(e => e.id === src.id)) return false;
+  const c = coutForge(x.t.IgnoreEffectCost).cout;
+  if (c.mana && c.mana.total > 0 && !paieMana(P, j, c.mana, 0)) return false;
+  yield* paieAutre(P, j, src, c);
+  if (!P.effetsIgnores || P.effetsIgnores.tour !== P.tour) P.effetsIgnores = {tour: P.tour, ids: new Set()};
+  P.effetsIgnores.ids.add(src.id);
+  P.ver++;
+  jn(P, 'jn.effetIgnore', {jo: P.joueurs[j].nom, carte: src.def.nom});
+  return true;
+})(executeAction);
+
+libelleAction = (g => function (P, a) {
+  if (a.k !== 'ignorerEffet') return g(P, a);
+  const o = obj(P, a.id);
+  return msg('act.ignorerEffet', {nom: o ? o.def.nom : '?'});
+})(libelleAction);
+forgeSait('param', 'Continuous,CantAttack,CantBlock,CantBeActivated.IgnoreEffectCost');
