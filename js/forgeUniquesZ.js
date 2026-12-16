@@ -5,6 +5,13 @@
    dégât d'une source ce tour (Impact Resonance) ; deux cartes défaussées
    qui partagent un type (Rowdy Crew) ; votre domaine (Path to the
    Festival) ; le coût « unless » payé dans une couleur (Cyclone).
+
+   Lot F294 : des conditions de déclencheur (Screeching Silcaw, Deadeye
+   Brawler, Persistent Marshstalker) ; le sacrifice de soi (Wormfang
+   Drake) ; le plus gros total de combat reçu (Sidequest: Play Blitzball) ;
+   la créature qui a blessé une créature au combat (Thirsting Axe) ;
+   l'attaque ou le blocage depuis le dernier entretien (Shape of the
+   Wiitigo) ; trois terrains ou moins (Sheltering Prayers).
    ===================================================================== */
 
 /* —— Le dernier sort lancé ce tour ———————————————————————————————————————— */
@@ -68,3 +75,56 @@ paieUnlessForge = (g => function* (P, t, env) {
   return yield* g(P, {...t, UnlessCost: n ? Array(n).fill(t.UnlessColor).join(' ') : '0', UnlessColor: undefined}, env);
 })(paieUnlessForge);
 forgeSait('param', 'Sacrifice.UnlessColor');
+
+/* —— Lot F294 : des conditions de déclencheur ———————————————————————————— */
+
+/* Screeching Silcaw (métallurgie), Deadeye Brawler (bénédiction de la
+   cité), Persistent Marshstalker (seuil) : la condition écrite en paramètre
+   du déclencheur, que js/forgeDeclencheursE.js juge déjà pour tout mode. */
+forgeSait('param', 'DamageDone.Metalcraft', 'DamageDone.Blessing', 'AttackersDeclared.Threshold');
+
+/* Wormfang Drake : « sacrifice it » écrit `Defined$ Card.Self`. */
+forgeDefinis = (g => function (P, val, env) { return g(P, val === 'Card.Self' ? 'Self' : val, env); })(forgeDefinis);
+forgeSait('defini', 'Card.Self');
+
+/* —— Des mémoires de combat —————————————————————————————————————————————— */
+
+/* Sidequest: Play Blitzball : « if a player was dealt 6 or more combat
+   damage this turn » — le plus gros total de combat reçu par un joueur.
+   Thirsting Axe : « if equipped creature didn't deal combat damage to a
+   creature this turn ». Shape of the Wiitigo : « if it attacked or
+   blocked since your last upkeep » — chaque attaque ou blocage prend un
+   rang, et chaque entretien retient le rang atteint. */
+noteHistorique = (g => function (P, e) {
+  g(P, e);
+  const h = histoire(P);
+  if (e.t === 'degatsJoueur' && e.combat && e.n > 0) plusUn(h.combatRecu = h.combatRecu || {}, e.joueur, e.n);
+  if (e.t === 'degatsObjet' && e.combat && e.n > 0 && obj(P, e.id) && estCreature(obj(P, e.id))) (h.combatSurCreature = h.combatSurCreature || new Set()).add(e.source);
+  if ((e.t === 'attaque' || e.t === 'bloque') && obj(P, e.id)) obj(P, e.id).rangCombat = P.rangCombat = (P.rangCombat || 0) + 1;
+  if (e.t === 'etape' && e.etape === 'entretien') {
+    const l = (P.entretiensRang = P.entretiensRang || {})[e.actif] || [0, 0];
+    P.entretiensRang[e.actif] = [l[1], P.rangCombat || 0];
+  }
+})(noteHistorique);
+
+exprEtendue = (g => function (P, tete, q, env) {
+  if (tete === 'Count' && q === 'MaxCombatDamageThisTurn') return Math.max(0, ...Object.values(histoire(P).combatRecu || {}));
+  return g(P, tete, q, env);
+})(exprEtendue);
+forgeSait('expr', 'Count$MaxCombatDamageThisTurn');
+
+/* Pendant l'entretien de ce joueur, « your last upkeep » est le précédent. */
+const depuisEntretien = (P, j) => {
+  const l = (P.entretiensRang || {})[j] || [0, 0];
+  return P.actif === j && P.etape === 'entretien' ? l[0] : l[1];
+};
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  switch (p) {
+    case 'dealtCombatDamageThisTurn Creature': return !!P && (histoire(P).combatSurCreature || new Set()).has(o.id);
+    case 'attackedOrBlockedSinceYourLastUpkeep': return !!P && (o.rangCombat || 0) > depuisEntretien(P, src ? src.ctrl : ctrl);
+    /* Sheltering Prayers : « as long as that player controls three or fewer lands ». */
+    case 'ControllerControlsLand_LE3': return !!P && champDe(P, o.ctrl).filter(x => estType(x, 'land')).length <= 3;
+  }
+  return g(P, o, p, c, src, ctrl, env);
+})(proprieteDesignee);
+forgeSait('filtre', 'dealtCombatDamageThisTurn Creature', 'attackedOrBlockedSinceYourLastUpkeep', 'ControllerControlsLand_LE3');
