@@ -28,6 +28,8 @@ Object.assign(VERSION_FR, {
   'jn.copie': "{jo} copie {carte}",
   'jn.copieCapacite': "{jo} copie la capacité de {carte}",
   'jn.remetDessus': "{jo} remet {carte} sur sa bibliothèque",
+  'jn.defausseEnJeu': "{jo} met {carte} en jeu au lieu de la défausser",
+  'jn.paieEchappe': "{jo} paie {cout} et y échappe",
   'jn.exileAuLieu': "{jo} exile {n} cartes au lieu de payer {n} PV",
   'jn.detruit': "Détruit : {cartes}",
   'jn.contrecarre': "{carte} est contrecarré",
