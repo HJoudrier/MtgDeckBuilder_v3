@@ -15,6 +15,8 @@
    Lot F264 : la main révélée gardée en empreinte (Dreams of Steel and Oil).
 
    Lot F265 : la traversée du type de terrain choisi (Illusionary Presence).
+
+   Lot F266 : les jetons d'une copie gardés en empreinte (Shredder).
    ===================================================================== */
 
 /* —— Une capacité déclenchée par une arrivée ——————————————————————————— */
@@ -170,3 +172,18 @@ pompeForge = (g => function (P, objets, t, env) {
   return g(P, objets, {...t, KW: t.KW.replace(/Landwalk:ChosenType/g, 'Landwalk:' + terrain), DefinedKW: undefined}, env);
 })(pompeForge);
 forgeSait('kwval', 'landwalk:chosentype');
+
+/* —— Les copies gardées en empreinte —————————————————————————————————————— */
+
+/* Shredder, Form of the Stax Player : les jetons que la copie crée sont
+   retenus en empreinte (`ImprintTokens$`), que le sacrifice de fin de combat
+   ou de fin de tour désigne ensuite (`Imprinted`, `ImprintedLKI`). */
+FORGE_API.CopyPermanent.gen = (g => function* (P, t, env) {
+  if (t.ImprintTokens !== 'True') return yield* g(P, t, env);
+  const avant = new Set(P.champ);
+  const r = yield* g(P, t, env);
+  const e = empreinteDe(P, env.ctx, env.src);
+  P.champ.filter(id => !avant.has(id) && obj(P, id).jeton).forEach(id => retiensEmpreinte(e, id));
+  return r;
+})(FORGE_API.CopyPermanent.gen);
+forgeSait('param', 'CopyPermanent.ImprintTokens');
