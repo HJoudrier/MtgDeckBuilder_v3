@@ -152,3 +152,39 @@ FORGE_API.CopyPermanent.gen = (g => function* (P, t, env) {
   });
 })(FORGE_API.CopyPermanent.gen);
 forgeSait('param', 'CopyPermanent.TokenBlocking');
+
+/* —— F312 ———————————————————————————————————————————————————————————— */
+
+/* « Sacrifice Knowledge Vault. If you do… » : ce que `SacrificeAll` a
+   sacrifié entre dans l'empreinte, tel qu'il est au cimetière, pour que la
+   suite sache que le sacrifice a eu lieu. */
+FORGE_API.SacrificeAll.gen = (g => function* (P, t, env) {
+  if (t.ImprintSacrificed !== 'True') return yield* g(P, t, env);
+  const avant = objetsZone(P, 'champ').map(o => ({cid: o.cid, prop: o.prop}));
+  yield* g(P, {...t, ImprintSacrificed: undefined}, env);
+  const restants = new Set(objetsZone(P, 'champ').map(o => o.cid)), e = empreinteDe(P, env.ctx, env.src);
+  for (const a of avant) {
+    if (restants.has(a.cid)) continue;
+    const id = P.joueurs[a.prop] && P.joueurs[a.prop].cimetiere.find(i => obj(P, i).cid === a.cid);
+    if (id != null && !e.includes(id)) e.push(id);
+  }
+})(FORGE_API.SacrificeAll.gen);
+/* « Secretly choose a number » : le secret ne regarde que l'écran. */
+forgeSait('param', 'SacrificeAll.ImprintSacrificed', 'ChooseNumber.KeepSecret');
+/* `ChangeZoneAll | ChangeType$ Remembered` : les cartes retenues, que le
+   filtre ne lisait pas sous ce nom nu. */
+FORGE_API.ChangeZoneAll.gen = (g => function* (P, t, env) {
+  const nu = {Remembered: 'Card.IsRemembered', Imprinted: 'Card.IsImprinted'}[t.ChangeType];
+  return yield* g(P, nu ? {...t, ChangeType: nu} : t, env);
+})(FORGE_API.ChangeZoneAll.gen);
+
+/* « A spell with mana value equal to the chosen number » (Ominous Lockbox) :
+   un filtre de déclencheur qui compare à une expression (`cmcEQCount$…`)
+   la calcule depuis la source, que le jugement sans contexte ignorait. */
+forgeValideDef = (g => function (def, valid, ctrl, lanceur, id, P = null, source = null, depuis = null) {
+  if (!P || !source || source.def == null || !/(cmc|power|toughness)(EQ|NE|LT|LE|GT|GE)[A-Za-z]+\$/.test(String(valid || ''))) return g(def, valid, ctrl, lanceur, id, P, source, depuis);
+  const pseudo = {id, def, lki: true, zone: 'pile', ctrl: lanceur, prop: lanceur, types: def.types, sousTypes: def.sousTypes,
+    supers: def.supers, couleurs: def.couleurs, mots: def.mots, force: def.force || 0, endurance: def.endurance || 0, marq: {},
+    ...(depuis ? {lance: {par: lanceur, depuis}} : {})};
+  return forgeValideObjet(P, pseudo, valid, source, ctrl, {src: source, ctrl, ctx: {memo: [], memoJ: [], cibles: []}, op: {}, face: {svars: {}}});
+})(forgeValideDef);
