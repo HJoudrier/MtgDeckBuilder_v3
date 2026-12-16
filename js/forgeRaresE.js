@@ -7,6 +7,8 @@
      Quill ; Amy Pond).
    - F316 : « if a source you controlled dealt 5 or more damage this turn »
      (Dragon Cultist), le total du tour de chaque source.
+   - F317 : un effet joué au lieu du dégagement (Freyalise's Winds,
+     Bewitching Leechcraft).
    ===================================================================== */
 
 /* —— F315 : un marqueur ôté d'une carte en exil ———————————————————————— */
@@ -74,3 +76,47 @@ conditionForge = (g => function (P, t, env) {
   }
   return g(P, t, env);
 })(conditionForge);
+
+/* —— F317 : un effet au lieu du dégagement ——————————————————————————— */
+
+/* « If a permanent with a wind counter on it would untap during its controller's untap step, remove all wind
+   counters from it instead » (Freyalise's Winds), ou le remplacement qu'une aura accorde (Bewitching Leechcraft,
+   qui dégage elle-même la créature si un marqueur a été ôté). Le dégagement ne se fait pas ; la chaîne se joue
+   juste après, comme les suites de dégâts (`suiteRemplacement()`, js/forgeRemplacementsC.js). Seul le joueur
+   actif dégage : « during its controller's untap step » est toujours vrai ici. */
+const CHAINES_DEGAGEMENT = new WeakMap();
+function chaineDegagement(x) {
+  if (!CHAINES_DEGAGEMENT.has(x.t)) {
+    const e = effetForge(x.face, forgeSousCapacite(x.face, x.t.ReplaceWith), {});
+    CHAINES_DEGAGEMENT.set(x.t, e && !e.cibles.length && !e.modes ? e : null);
+  }
+  return CHAINES_DEGAGEMENT.get(x.t);
+}
+
+formeRemplacement = (g => function (face, r) {
+  const f = g(face, r);
+  if (f || r.Event !== 'Untap' || !r.ReplaceWith || r.Layer || !r.ValidCard || (r.ValidStepTurnToController && r.ValidStepTurnToController !== 'You')) return f;
+  if (r.ActiveZones && r.ActiveZones !== 'Battlefield') return null;
+  return chaineDegagement({t: r, face}) ? 'degageAuLieu' : null;
+})(formeRemplacement);
+
+/* Le remplacement qui vaut pour ce permanent, le sien d'abord. */
+function degagementRemplace(P, o) {
+  return [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P).filter(x => x.src.id !== o.id || !(o.def.remplacements || []).includes(x.r))]
+    .find(({src, r}) => r.forme === 'degageAuLieu' && forgeValideObjet(P, o, r.t.ValidCard, src, src.ctrl, envRemplacement(src, r), true));
+}
+
+degagement = (g => {
+  const empecheAvant = degagementEmpeche;
+  return function (P) {
+    const remplaces = P.champ.map(id => obj(P, id)).filter(o => o && o.ctrl === P.actif && o.engage && !o.exerce && !empecheAvant(P, o))
+      .map(o => ({o, x: degagementRemplace(P, o)})).filter(y => y.x);
+    g(P);
+    for (const {o, x} of remplaces) {
+      suiteRemplacement(P, chaineDegagement(x.r).ops, {source: x.src.id, ctrl: x.src.ctrl, cibles: [], trouves: [], x: 0,
+        memo: [], memoJ: [], evt: {t: 'remplace', id: o.id}});
+    }
+  };
+})(degagement);
+degagementEmpeche = (g => function (P, o) { return g(P, o) || !!degagementRemplace(P, o); })(degagementEmpeche);
+forgeSait('param', 'Untap.ReplaceWith');
