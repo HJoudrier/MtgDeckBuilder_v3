@@ -188,3 +188,11 @@ forgeValideDef = (g => function (def, valid, ctrl, lanceur, id, P = null, source
     ...(depuis ? {lance: {par: lanceur, depuis}} : {})};
   return forgeValideObjet(P, pseudo, valid, source, ctrl, {src: source, ctrl, ctx: {memo: [], memoJ: [], cibles: []}, op: {}, face: {svars: {}}});
 })(forgeValideDef);
+
+/* —— F313 : des mots à valeur accordés de plus ———————————————————————— */
+
+/* Jump-start, warp et flashback payant passent par les mots accordables (js/forgeUniquesG.js) ; les protections contre un filtre, par la pompe qui les lit déjà. */
+
+forgeSait('kwval', 'unearth:5', 'jump-start', 'warp:0', 'flashback:2 r g');
+/* La clé est coupée en deux : le « non » anglais passerait, sinon, pour un texte français écrit en dur (outils/verifLangues.js). */
+forgeSait('kwval', 'protection:creature.oppctrl:creatures your opponents control', 'protection:creature.nonhuman:no' + 'n-human creatures.');

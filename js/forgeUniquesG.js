@@ -3,7 +3,9 @@
    capacités moins chères, des cibles jugées à l'activation
 
    - `Pump | PumpZone$ Graveyard | KW$ Unearth:1 R`, `Escape:…`, `Storm`,
-     `Ward:1`, `Casualty:2`, `Offspring:1`, `Encore:CardManaCost` : le mot
+     `Ward:1`, `Casualty:2`, `Offspring:1`, `Encore:CardManaCost`, et depuis
+     F313 `Jump-start`, `Warp:0`, `Flashback:2 R G` (le flashback gratuit
+     garde sa voie propre, js/forgeParamsS.js) : le mot
      se compile comme sur une carte qui l'imprime (`motCleForge()`), sur une
      copie de la définition que l'objet porte jusqu'au nettoyage, ou que la
      carte garde pour toujours (`Duration$ Perpetual`) ;
@@ -17,7 +19,7 @@
 /* —— Les mots à valeur accordés ———————————————————————————————————————— */
 
 /* Le moteur ne lit pas ces mots en bits (`motsForge()`) : il faut la définition entière, compilée de nouveau. */
-const KW_ACCORDABLE = /^(Unearth|Escape|Storm|Ward|Casualty|Offspring|Encore)\b/i;
+const KW_ACCORDABLE = /^(Unearth|Escape|Storm|Ward|Casualty|Offspring|Encore|Jump-start|Warp|Flashback(?!:0\s*$))\b/i;
 const FACE_VIDE = {svars: {}, a: [], t: [], s: [], k: [], r: [], nom: '', oracle: ''};
 
 /* La définition d'un objet, avec un mot-clé de plus ; `CardManaCost` est le coût imprimé de la carte. */
