@@ -112,7 +112,7 @@ forgeSait('param', 'DealDamage.NoRedirection');
 const teteXMax = (P, o, k) => { const op = k && k.effet && k.effet.ops && k.effet.ops[0]; return op && op.t && op.t.XMax ? op : null; };
 const xMaxDe = (P, j, o, op) => Math.max(0, forgeNombre(P, op.t.XMax, {src: o, ctrl: j, ctx: {memo: [], memoJ: [], cibles: []}, face: op.face, op}));
 activeCapacite = (g => function* (P, j, a) {
-  const o = obj(P, a.id), k = o && capacitesDe(P, o)[a.i], op = teteXMax(P, o, k);
+  const o = a && obj(P, a.id), k = o && capacitesDe(P, o)[a.i], op = teteXMax(P, o, k);
   if (!op) return yield* g(P, j, a);
   const avant = [P.xMaxForge, P.xImpose];
   P.xMaxForge = xMaxDe(P, j, o, op);

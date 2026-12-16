@@ -16,16 +16,19 @@ function questionPayer(cout) {
 }
 
 /* « Unless … pays » : rend vrai si le payeur a payé. Le mana, la vie, un
-   sacrifice, une défausse se proposent ; s'engager ou se sacrifier soi-même,
-   non. */
+   sacrifice, une défausse se proposent ; s'engager, non. Se sacrifier
+   soi-même (« unless you sacrifice it », Withercrown) se propose au seul
+   contrôleur d'une source encore sur le champ. */
 function* paieUnlessForge(P, t, env) {
   const payeurs = forgeDefinis(P, t.UnlessPayer || (env.op.slot != null ? 'TargetedController' : 'You'), env).map(x => joueurDe(x));
   const c = coutUnless(P, t.UnlessCost, env);
-  if (!c || c.cout.engage || c.cout.sacSoi || c.cout.defausseSoi || c.cout.exileSoi || c.cout.renvoieSoi) return false;
+  const surChamp = !!env.src && !env.src.lki && env.src.zone === 'champ';
+  if (!c || c.cout.engage || (c.cout.sacSoi && !surChamp) || c.cout.defausseSoi || c.cout.exileSoi || c.cout.renvoieSoi) return false;
   const autre = autresCout(c.cout), porteur = env.src && !env.src.lki ? env.src : {id: -1, zone: '', marq: {}};
   for (const j of payeurs) {
     if (j == null || P.joueurs[j].elimine) continue;
     if (c.cout.vie && P.joueurs[j].vie <= c.cout.vie) continue;
+    if (c.cout.sacSoi && porteur.ctrl !== j) continue;
     if (autre && !coutAutrePossible(P, j, porteur, autre)) continue;
     if (!planPaiement(P, j, c.cout.mana, 0)) continue;
     const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: questionPayer(t.UnlessCost), source: env.ctx.source,
