@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2514 fonctions**, 592 modules, 3691 Ko de JavaScript.
+**2517 fonctions**, 593 modules, 3695 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -152,7 +152,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 10 | 151 |
 | [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 129 |
 | [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 12 | 252 |
-| [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 33 | 303 |
+| [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 34 | 309 |
 | [`jeuCouches.js`](#jsjeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 118 |
 | [`forgeStatiquesB.js`](#jsforgestatiquesbjs) | Les statiques hors du champ | 18 | 205 |
 | [`forgeRemplacements.js`](#jsforgeremplacementsjs) | Les remplacements de Forge (`R:`) | 10 | 177 |
@@ -416,6 +416,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesR.js`](#jsforgeuniquesrjs) | D'autres tournures rares, suite de js/forgeUniquesQ.js | 7 | 268 |
 | [`forgeUniquesS.js`](#jsforgeuniquessjs) | D'autres tournures rares, suite de js/forgeUniquesR.js | 3 | 280 |
 | [`forgeUniquesT.js`](#jsforgeuniquestjs) | D'autres tournures rares, suite de js/forgeUniquesS.js | 1 | 293 |
+| [`forgeUniquesU.js`](#jsforgeuniquesujs) | D'autres tournures rares, suite de js/forgeUniquesT.js | 2 | 68 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2683,7 +2684,7 @@ Les capacités statiques de Forge. *12 fonctions, 252 lignes, 16 Ko.*
 
 ## js/forgeInterdits.js
 
-Ce que les statiques de Forge interdisent,. *33 fonctions, 303 lignes, 17 Ko.*
+Ce que les statiques de Forge interdisent,. *34 fonctions, 309 lignes, 18 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2709,6 +2710,7 @@ Ce que les statiques de Forge interdisent,. *33 fonctions, 303 lignes, 17 Ko.*
 | `vieBloquee(P, j)` | —— Vie, dégâts, cibles ————————————————————————————————————————— |
 | `preventionInterdite(P, s, combat)` | — |
 | `cibleInterdite(P, o, s, ctrl)` | « ~ can't be the target of spells your opponents control » : une statique qui interdit à cette source de cibler cet objet. |
+| `saInterdit(v, s)` | `ValidSA$ Spell,Activated` : chaque forme compte. |
 | `mouvementEvt(P, e)` | Le mouvement que décrit un évènement, pour `Origin$`, `Destination$` et `ValidCause$`. |
 | `declenchementsEnPlus(P, s, cap, e)` | Panharmonicon : combien de fois de plus la capacité `cap` de `s` se déclenche pour l'évènement `e`. |
 | `statiquesJoueur(P, j, cle)` | Les statiques `Continuous` qui visent ce joueur (`Affected$ You`). |
@@ -5010,6 +5012,15 @@ D'autres tournures rares, suite de js/forgeUniquesS.js. *1 fonctions, 293 lignes
 |---|---|
 | `JOUEUR_DE_TETE` | — |
 | `PARAMS_AFFICHES` | Le titre d'une annonce, l'invite d'un choix, un message au journal de Forge : ils décrivent ce que le joueur voit, sans rien changer au jeu. |
+
+## js/forgeUniquesU.js
+
+D'autres tournures rares, suite de js/forgeUniquesT.js. *2 fonctions, 68 lignes, 4.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `joueurCibleInterdit(P, j, s, ctrl)` | Peace Talks : « players and permanents can't be the targets of spells or activated abilities ». |
+| `entreeChezAdversaire(face, r)` | Captive Audience, Pendant of Prosperity, Abby : « enters under the control of an opponent of your choice ». |
 
 ## js/forgeCiblesPile.js
 
