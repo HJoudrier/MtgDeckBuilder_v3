@@ -17,6 +17,11 @@
    (Ashling's Prerogative) ; sans pourriture (Wilhelt) ; attaquer le joueur
    de l'évènement (Namor) ; la pompe suivie d'un sacrifice (Tears of Rage) ;
    les adversaires qui contrôlent un permanent retenu (Sudden Salvation).
+
+   Lot F289 : les types de la carte du déclencheur réflexe (Mount Velus
+   Manticore) ; la vitesse maximale comme quantité (Surge of Acclaim,
+   Hazoret) ; la cible du parent filtrée (Sygg's Command) ; la cible jugée
+   contre la précédente (Puca's Mischief, Spawnbroker).
    ===================================================================== */
 
 /* —— Ce que la carte retenue portait ———————————————————————————————————— */
@@ -214,3 +219,53 @@ exprEtendue = (g => function (P, tete, q, env) {
   return adversaires(P, env.ctrl).filter(j => ctrl.includes(j)).length;
 })(exprEtendue);
 forgeSait('expr', 'PlayerCountOpponents$HasPropertycontrolsPermanent');
+
+/* —— Encore des quantités ————————————————————————————————————————————————— */
+
+/* Mount Velus Manticore : « damage equal to the number of card types of the
+   discarded card » — la carte que le déclencheur réflexe a retenue.
+   Shimian Specter : la bibliothèque du joueur frappé. Surge of Acclaim,
+   Hazoret : « if you have max speed ». */
+exprEtendue = (g => function (P, tete, q, env) {
+  if (tete === 'TriggerRemembered' && q === 'CardTypes') return agregeForge(P, ((env.ctx || {}).memo || []).map(id => passeOuPresent(P, id)).filter(o => o && o.j == null), 'CardTypes');
+  if (tete === 'TriggeredTarget' && q === 'CardsInLibrary') {
+    const j = forgeDefinis(P, tete, env).map(x => joueurDe(x)).find(x => x != null);
+    return j != null ? P.joueurs[j].bibliotheque.length : 0;
+  }
+  if (tete === 'Count' && /^MaxSpeed\.[^.]+\.[^.]+$/.test(q)) return siSinon(P, q, FORGE_CONDITIONS.MaxSpeed(P, {ctrl: env.ctrl}), env);
+  if (tete === 'PlayerCountPropertyYou' && q === 'HasPropertyMaxSpeed') return FORGE_CONDITIONS.MaxSpeed(P, {ctrl: env.ctrl}) ? 1 : 0;
+  return g(P, tete, q, env);
+})(exprEtendue);
+forgeSait('expr', 'TriggerRemembered$CardTypes', 'TriggeredTarget$CardsInLibrary', 'Count$MaxSpeed', 'PlayerCountPropertyYou$HasPropertyMaxSpeed');
+
+/* Sygg's Command : « tap target creature, put a stun counter on it » — la
+   cible du parent, filtrée (`ParentTarget.Creature`). */
+forgeDefinis = (g => function (P, val, env) {
+  const m = /^ParentTarget\.(\w+)$/.exec(val || '');
+  if (!m || !/^(Creature|Artifact|Land|Permanent|Planeswalker)$/.test(m[1])) return g(P, val, env);
+  return forgeDefinis(P, 'ParentTarget', env).filter(o => o && o.j == null && forgeValideObjet(P, o, m[1], env.src, env.ctrl, env));
+})(forgeDefinis);
+forgeSait('defini', 'ParentTarget.Creature');
+
+/* —— Une cible jugée contre la précédente ——————————————————————————————— */
+
+/* Puca's Mischief : « with mana value less than or equal to that
+   permanent's » ; Spawnbroker : « with power less than or equal to that
+   creature's » (`TargetsWithRelatedProperty$ LECMC | LEPower`). La
+   référence est la cible de l'emplacement d'avant, au moment du choix. */
+const PROPRIETES_RELATIVES = {LECMC: (P, o) => mvDe(o), LEPower: (P, o) => car(P, o).force};
+emplacementForge = (g => function (t, face) {
+  const r = g(t, face);
+  return PROPRIETES_RELATIVES[t.TargetsWithRelatedProperty] && r ? {...r, relatif: t.TargetsWithRelatedProperty} : r;
+})(emplacementForge);
+candidatsDuControleur = (g => function (P, sl, cands, src, j, extra, choix) {
+  const l = g(P, sl, cands, src, j, extra, choix);
+  if (!sl.relatif) return l;
+  const f = PROPRIETES_RELATIVES[sl.relatif];
+  const refs = ((choix || [])[choix.length - 1] || []).filter(c => typeof c === 'number').map(id => obj(P, id)).filter(Boolean);
+  if (!refs.length) return [];
+  const plafond = Math.min(...refs.map(o => f(P, o)));
+  return l.filter(c => typeof c === 'number' && obj(P, c) && f(P, obj(P, c)) <= plafond);
+})(candidatsDuControleur);
+forgeSait('param', 'ExchangeControl.TargetsWithRelatedProperty');
+forgeValeurs('ExchangeControl.TargetsWithRelatedProperty', ['LECMC', 'LEPower']);
