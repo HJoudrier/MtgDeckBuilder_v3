@@ -78,6 +78,7 @@ Object.assign(VERSION_FR, {
   'jn.vieContreForce': "{jo} échange sa vie avec la force de {carte}",
   'jn.intensite': "{carte} : intensité {n}",
   'jn.licide': "{carte} devient une aura",
+  'jn.effetIgnore': "{jo} paie pour ignorer l'effet de {carte} jusqu'à la fin du tour",
   'jn.licideFin': "{jo} met fin à l'effet : {carte} redevient une créature",
   'jn.mute': "{carte} mute sur {cible}",
   'q.mutation': "Où placer {carte} : au-dessus de {cible} ou en dessous ?",

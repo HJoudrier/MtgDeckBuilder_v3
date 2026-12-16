@@ -95,6 +95,7 @@ Object.assign(VERSION_FR, {
   'act.payerMain': "Payer le mana à la main",
   'act.payerAuto': "Payer le mana automatiquement",
   'act.retourner': "Retourner {nom}",
+  'act.ignorerEffet': "Ignorer l'effet de {nom} jusqu'à la fin du tour",
   'act.licide': "Payer {cout} : {nom} redevient une créature",
   'act.equiper': "Équiper : {nom}",
   'act.presager': "Présager {nom}",
