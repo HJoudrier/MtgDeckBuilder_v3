@@ -18,6 +18,11 @@
    retenue (Stronghold Gambit) ; la capacité d'épuisement (Sala) ; le
    filtre cherché partout (Spy Network) ; un nombre libre (Volcano
    Hellion) ; la meule qui ne choisit rien (Vicious Rumors).
+
+   Lot F296 : bloqué par la cible du parent (Glyph of Reincarnation) ; le
+   nom de la carte exilée interdit (Ixalan's Binding) ; l'adversaire à
+   gauche (Barroom Brawl) ; le contrôleur d'avant (Kharn the Betrayer) ; le
+   joueur de l'entretien aux commandes (Free-for-All).
    ===================================================================== */
 
 /* —— Le dernier sort lancé ce tour ———————————————————————————————————————— */
@@ -189,3 +194,51 @@ FORGE_API.ChooseNumber.gen = (g => function* (P, t, env) {
    la meule ne choisit rien. */
 forgeSait('param', 'DamageResolve.NoPrevention', 'Mill.Mode');
 forgeValeurs('Mill.Mode', ['TgtChoose']);
+
+/* —— Lot F296 : bloqué par la cible du parent ———————————————————————————— */
+
+/* Glyph of Reincarnation, Glyph of Delusion : « creatures that were blocked
+   by target Wall this turn ». Les blocages du tour sont déjà notés
+   (`histoire(P).blocs`, js/forgeFiltresE.js). */
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  if (p !== 'blockedByValidThisTurn ParentTarget') return g(P, o, p, c, src, ctrl, env);
+  const murs = P && env ? forgeDefinis(P, 'ParentTarget', env).map(x => x && x.id).filter(x => x != null) : [];
+  return murs.length > 0 && (histoire(P).blocs || []).some(b => b.att === o.id && murs.includes(b.blq));
+})(proprieteDesignee);
+forgeSait('filtre', 'blockedByValidThisTurn ParentTarget');
+
+/* Ixalan's Binding : « spells with the same name as the exiled card ». Le
+   filtre ne se lit qu'avec la partie : `sortInterdit()` le rejuge avec elle,
+   comme pour Mana Maze plus haut. */
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  if (p !== 'sharesNameWith ExiledWith') return g(P, o, p, c, src, ctrl, env);
+  if (!P || !src) return false;
+  return forgeDefinis(P, 'ExiledWith', {ctx: {cibles: [], memo: [], memoJ: []}, src, ctrl: src.ctrl, op: {}}).some(x => x && x.def && x.def.nom === o.def.nom);
+})(proprieteDesignee);
+forgeSait('filtre', 'sharesNameWith ExiledWith');
+sortInterdit = (g => function (P, j, o, depuis, d) {
+  return g(P, j, o, depuis, d) || !!statiqueQui(P, 'CantBeCast', (t, src, env) => /sharesNameWith ExiledWith/.test(t.ValidCard || '') &&
+    joueurStatique(P, j, t.Caster, src, env) && zoneOuRien(t.Origin, depuis) && forgeValideDef(d, t.ValidCard, src.ctrl, j, o.id, P, src, depuis));
+})(sortInterdit);
+
+/* —— Qui contrôle, qui suit ——————————————————————————————————————————————— */
+
+/* Barroom Brawl : « the opponent to your left » — le prochain adversaire
+   encore en jeu dans l'ordre des sièges. Kharn the Betrayer : « when you
+   lose control of ~, draw two cards » — le contrôleur d'avant le changement
+   (`de`, js/forgeArtefactsG.js) contrôle le déclencheur. */
+forgeDefinis = (g => function (P, val, env) {
+  if (val === 'NextOpponentToYourLeft') {
+    const n = P.joueurs.length;
+    for (let k = 1; k < n; k++) { const J = P.joueurs[(env.ctrl + k) % n]; if (!J.elimine) return [{j: J.i}]; }
+    return [];
+  }
+  if (val === 'TriggeredOriginalController') { const e = env.ctx && env.ctx.evt; return e && e.de != null ? [{j: e.de}] : []; }
+  return g(P, val, env);
+})(forgeDefinis);
+forgeSait('defini', 'NextOpponentToYourLeft', 'TriggeredOriginalController');
+
+/* Free-for-All : « that player chooses a card exiled with ~ » — le joueur
+   de l'entretien contrôle le déclencheur, comme pour les autres modes
+   (js/forgeDeclencheursC.js). */
+forgeSait('param', 'Phase.TriggerController', 'ChangesController.TriggerController');
