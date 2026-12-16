@@ -11,6 +11,20 @@
 
    Lot F263 : l'adversaire qui trie devient le joueur choisi (Allure of the
    Unknown) ; « that opponent may cast » : c'est lui qui décide.
+
+   Lot F264 : la main révélée gardée en empreinte (Dreams of Steel and Oil).
+
+   Lot F265 : la traversée du type de terrain choisi (Illusionary Presence).
+
+   Lot F266 : les jetons d'une copie gardés en empreinte (Shredder).
+
+   Lot F267 : le mana de toute sorte pour les capacités empruntées (Drana
+   and Linvala, Scheming Fence).
+
+   Lot F268 : les capacités déclenchées empruntées (Koh, the Face Stealer).
+
+   Lot F269 : le monarque dans un filtre de joueur, les descentes comptées,
+   la carte d'un sort lancé ou d'une capacité activée (Kai Winn).
    ===================================================================== */
 
 /* —— Une capacité déclenchée par une arrivée ——————————————————————————— */
@@ -137,3 +151,129 @@ FORGE_API.Dig.gen = (g => function* (P, t, env) {
   return yield* g(P, t, env);
 })(FORGE_API.Dig.gen);
 forgeSait('param', 'Dig.SetChosenPlayer');
+
+/* —— La main révélée, gardée en empreinte ———————————————————————————————— */
+
+/* Dreams of Steel and Oil : les cartes de la main révélée sont retenues en
+   empreinte (`ImprintRevealed$`), que le choix suivant relit (`IsImprinted`)
+   pour ne prendre que parmi elles. */
+FORGE_API.RevealHand.gen = (g => function* (P, t, env) {
+  const r = yield* g(P, t, env);
+  if (t.ImprintRevealed === 'True') {
+    const e = empreinteDe(P, env.ctx, env.src);
+    for (const j of joueursForge(P, t, env)) P.joueurs[j].main.forEach(id => retiensEmpreinte(e, id));
+  }
+  return r;
+})(FORGE_API.RevealHand.gen);
+forgeSait('param', 'RevealHand.ImprintRevealed');
+
+/* —— La traversée du type choisi ————————————————————————————————————————— */
+
+/* Giant Slug, Illusionary Presence : `KW$ Landwalk:ChosenType | DefinedKW$
+   ChosenType` — le type de terrain que la carte vient de choisir prend la
+   place du mot, puis la pompe l'accorde comme une traversée écrite. */
+pompeForge = (g => function (P, objets, t, env) {
+  if (t.DefinedKW !== 'ChosenType' || !/Landwalk:ChosenType/.test(t.KW || '')) return g(P, objets, t, env);
+  const k = env && env.src ? choixDe(P, env.src).type : null;
+  const terrain = k && TERRAINS_ACCORDES.find(x => x.toLowerCase() === String(k).toLowerCase());
+  if (!terrain) return;
+  return g(P, objets, {...t, KW: t.KW.replace(/Landwalk:ChosenType/g, 'Landwalk:' + terrain), DefinedKW: undefined}, env);
+})(pompeForge);
+forgeSait('kwval', 'landwalk:chosentype');
+
+/* —— Les copies gardées en empreinte —————————————————————————————————————— */
+
+/* Shredder, Form of the Stax Player : les jetons que la copie crée sont
+   retenus en empreinte (`ImprintTokens$`), que le sacrifice de fin de combat
+   ou de fin de tour désigne ensuite (`Imprinted`, `ImprintedLKI`). */
+FORGE_API.CopyPermanent.gen = (g => function* (P, t, env) {
+  if (t.ImprintTokens !== 'True') return yield* g(P, t, env);
+  const avant = new Set(P.champ);
+  const r = yield* g(P, t, env);
+  const e = empreinteDe(P, env.ctx, env.src);
+  P.champ.filter(id => !avant.has(id) && obj(P, id).jeton).forEach(id => retiensEmpreinte(e, id));
+  return r;
+})(FORGE_API.CopyPermanent.gen);
+forgeSait('param', 'CopyPermanent.ImprintTokens');
+
+/* —— Le mana de toute sorte pour les capacités empruntées ——————————————— */
+
+/* Drana and Linvala, Scheming Fence : « you may spend mana as though it
+   were mana of any type to activate those abilities ». Le paiement ne dit
+   pas quelle capacité il sert, seulement l'objet : la conversion vaut pour
+   toute activation de la carte. Ni l'une ni l'autre n'a de capacité activée
+   propre ; seule une capacité accordée par un tiers en profiterait à tort.
+   Les autres formes (une autre couleur, un autre porteur) restent refusées. */
+const conversionEmpruntee = t => t.ManaConversion === 'AnyType->AnyColor' && t.AffectedDefined === 'Self' && !t.Affected;
+conversionsMana = (g => function (P, j, pour) {
+  const r = g(P, j, pour);
+  if (r.tout || !pour || !pour.capacite) return r;
+  const o = pour.capacite;
+  const ok = statiquesMode(P, 'Continuous').some(x => conversionEmpruntee(x.s.t) && x.src.id === o.id && x.src.ctrl === j &&
+    conditionForge(P, x.s.t, envStatique(x.src, x.s)));
+  return ok ? {...r, tout: true} : r;
+})(conversionsMana);
+forgeSait('param', 'Continuous.ManaConversion');
+elementsTable = (g => function (face, t, genre, out, vus) {
+  if (t.Mode === 'Continuous' && t.ManaConversion && !conversionEmpruntee(t)) out.add('param:Continuous.ManaConversion ' + t.ManaConversion);
+  return g(face, t, genre, out, vus);
+})(elementsTable);
+
+/* —— Les capacités déclenchées empruntées ————————————————————————————————— */
+
+/* Koh, the Face Stealer, Idris : `GainsTriggerAbsOf$` prête aussi les
+   déclencheurs de la carte désignée, cherchée dans les mêmes zones que ses
+   capacités activées. Ils se jugent sur le porteur, qui devient leur
+   « CARDNAME » : c'est lui qui entre, attaque ou inflige les blessures. */
+capacitesAccordees = (g => function (P, o) {
+  const r = g(P, o);
+  const l = statiquesMode(P, 'Continuous').filter(x => x.s.t.GainsTriggerAbsOf);
+  if (!l.length) return r;
+  const plus = [];
+  for (const {src, s} of l) {
+    if (!viseForge(P, src, s, o)) continue;
+    const t = s.t, env = envStatique(src, s);
+    const zones = String(t.GainsAbilitiesOfZones || 'Battlefield').split(',').map(z => ZONES_FORGE[z.trim()]).filter(Boolean);
+    [].concat(...zones.map(z => objetsZone(P, z))).filter(so => so.id !== o.id && forgeValideObjet(P, so, t.GainsTriggerAbsOf, src, src.ctrl, env))
+      .forEach(so => so.def.capacites.forEach(k => { if (k.genre === 'declenchee' && !r.includes(k) && !plus.includes(k) && !o.def.capacites.includes(k)) plus.push(k); }));
+  }
+  return plus.length ? r.concat(plus) : r;
+})(capacitesAccordees);
+forgeSait('param', 'Continuous.GainsTriggerAbsOf');
+
+/* —— Petites tournures : monarque, descente comptée, carte du sort lancé ——— */
+
+/* `Player.isMonarch` dans un filtre de joueur (Archivist of Gondor). */
+proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
+  return p === 'isMonarch' ? P.monarque === j : g(P, j, p, ctrl, env);
+})(proprieteJoueurEtendue);
+forgeSait('filtre', 'isMonarch');
+
+/* « The number of times you descended this turn » (The Mycotyrant) : chaque
+   carte de permanent mise au cimetière compte, de n'importe où. */
+noteHistorique = (g => function (P, e) {
+  g(P, e);
+  if (e.t !== 'zone' || e.vers !== 'cimetiere' || e.id == null) return;
+  const o = obj(P, e.id), d = o && o.def;
+  if (d && (d.types || []).some(x => TYPES_PERMANENTS.includes(x))) { const h = histoire(P); (h.descentes = h.descentes || {})[o.prop] = (h.descentes[o.prop] || 0) + 1; }
+})(noteHistorique);
+exprEtendue = (g => function (P, tete, q, env) {
+  return tete === 'Count' && q === 'YouDescendedThisTurn' ? (histoire(P).descentes || {})[env.ctrl] || 0 : g(P, tete, q, env);
+})(exprEtendue);
+forgeSait('expr', 'Count$YouDescendedThisTurn');
+
+/* Kai Winn : `ValidCard$ Card.NamedCard` juge la carte du sort lancé, ou celle
+   dont la capacité est activée. Le sort payé avec le mana d'un Trésor
+   (`SpellAbility.ManaFromTreasure`, Vazi) reste refusé : la capacité activée
+   ne dit pas d'où vient son mana. */
+FORGE_MODES.SpellAbilityCast = (j => (P, t, e, s, env) => {
+  if (!j(P, t, e, s, env)) return false;
+  if (!t.ValidCard) return true;
+  const o = obj(P, e.id) || (e.def ? {def: e.def, id: e.id, zone: 'pile', ctrl: e.joueur, prop: e.joueur, marq: {}, mods: []} : null);
+  return valideOuRien(P, o, t.ValidCard, s, env);
+})(FORGE_MODES.SpellAbilityCast);
+forgeSait('param', 'SpellAbilityCast.ValidCard', 'ChooseCard.ChoiceTitleAppend');
+elementsTable = (g => function (face, t, genre, out, vus) {
+  if (t.Mode === 'SpellAbilityCast' && /ManaFromTreasure/.test(t.ValidSA || '') && !/^Spell\./.test(t.ValidSA)) out.add('param:SpellAbilityCast.ValidSA ' + t.ValidSA);
+  return g(face, t, genre, out, vus);
+})(elementsTable);
