@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2540 fonctions**, 600 modules, 3816 Ko de JavaScript.
+**2541 fonctions**, 601 modules, 3819 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -424,6 +424,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesZ.js`](#jsforgeuniqueszjs) | D'autres tournures rares, suite de js/forgeUniquesY.js | 1 | 245 |
 | [`forgeRaresA.js`](#jsforgeraresajs) | D'autres tournures rares, suite de js/forgeUniquesZ.js | 1 | 266 |
 | [`forgeRaresB.js`](#jsforgeraresbjs) | D'autres tournures rares, suite de js/forgeRaresA.js | 3 | 263 |
+| [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 1 | 48 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -5119,6 +5120,14 @@ D'autres tournures rares, suite de js/forgeRaresA.js. *3 fonctions, 263 lignes, 
 | Donnée | Rôle |
 |---|---|
 | `PAIRES_COULEURS` | « For each color pair, choose a card that's exactly those colors from among them » (Niv-Mizzet Reborn) : une carte par paire, le reste dessous dans un ordre au hasard. |
+
+## js/forgeRaresC.js
+
+D'autres tournures rares, suite de js/forgeRaresB.js. *1 fonctions, 48 lignes, 3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `versFaceCachee(t)` | « Turn it face down » (Skittish Valesk) : l'autre façon de l'écrire. |
 
 ## js/forgeCiblesPile.js
 
