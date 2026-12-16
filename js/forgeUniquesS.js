@@ -13,6 +13,8 @@
    Unknown) ; « that opponent may cast » : c'est lui qui décide.
 
    Lot F264 : la main révélée gardée en empreinte (Dreams of Steel and Oil).
+
+   Lot F265 : la traversée du type de terrain choisi (Illusionary Presence).
    ===================================================================== */
 
 /* —— Une capacité déclenchée par une arrivée ——————————————————————————— */
@@ -154,3 +156,17 @@ FORGE_API.RevealHand.gen = (g => function* (P, t, env) {
   return r;
 })(FORGE_API.RevealHand.gen);
 forgeSait('param', 'RevealHand.ImprintRevealed');
+
+/* —— La traversée du type choisi ————————————————————————————————————————— */
+
+/* Giant Slug, Illusionary Presence : `KW$ Landwalk:ChosenType | DefinedKW$
+   ChosenType` — le type de terrain que la carte vient de choisir prend la
+   place du mot, puis la pompe l'accorde comme une traversée écrite. */
+pompeForge = (g => function (P, objets, t, env) {
+  if (t.DefinedKW !== 'ChosenType' || !/Landwalk:ChosenType/.test(t.KW || '')) return g(P, objets, t, env);
+  const k = env && env.src ? choixDe(P, env.src).type : null;
+  const terrain = k && TERRAINS_ACCORDES.find(x => x.toLowerCase() === String(k).toLowerCase());
+  if (!terrain) return;
+  return g(P, objets, {...t, KW: t.KW.replace(/Landwalk:ChosenType/g, 'Landwalk:' + terrain), DefinedKW: undefined}, env);
+})(pompeForge);
+forgeSait('kwval', 'landwalk:chosentype');
