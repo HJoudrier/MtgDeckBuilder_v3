@@ -3,6 +3,10 @@
 
    Lot F275 : « this turn and next turn » et le joueur qu'on ne peut cibler
    (Peace Talks) ; entrer sous le contrôle d'un adversaire choisi.
+
+   Lot F276 : garder le contrôle jusqu'à la fin de son prochain tour ;
+   incitée tant qu'un joueur la contrôle ; une hausse de coût pour les cartes
+   retenues en exil.
    ===================================================================== */
 
 /* —— Ce tour et le suivant ——————————————————————————————————————————————— */
@@ -65,3 +69,58 @@ metEnJeu = (g => function* (P, id, ctrl, opts = {}) {
   const i = yield* choisitUn(P, ctrl, advs.map(j => P.joueurs[j].nom), msg('q.choisirJoueur'), 0, id);
   return yield* g(P, id, advs[i], opts);
 })(metEnJeu);
+
+/* —— Garder le contrôle jusqu'à la fin de son prochain tour —————————————— */
+
+/* Wyll, Evil's Thrall, Power of Persuasion : `LoseControl$
+   UntilTheEndOfYourNextTurn`. Le contrôle revient au nettoyage du prochain
+   tour de celui qui l'a pris, pas à celui de ce tour-ci. */
+FORGE_API.GainControl.prepare = (p => function (t, op) {
+  const u = t.LoseControl === 'UntilTheEndOfYourNextTurn' ? {...t, LoseControl: undefined} : t;
+  return !p || p.call(this, u, op);
+})(FORGE_API.GainControl.prepare);
+FORGE_API.GainControl.gen = (g => function* (P, t, env) {
+  if (t.LoseControl !== 'UntilTheEndOfYourNextTurn') return yield* g(P, t, env);
+  const vises = (t._ids ? t._ids.map(id => obj(P, id)).filter(Boolean) : objetsForge(P, t, env, 'Targeted')).filter(o => o.zone === 'champ' && !o.lki);
+  const avant = new Map(vises.map(o => [o.id, o.ctrl]));
+  yield* g(P, {...t, LoseControl: undefined}, env);
+  vises.forEach(o => { if (avant.get(o.id) !== o.ctrl) o.ctrlRetour = {rendu: avant.get(o.id), j: o.ctrl, tour: P.tour}; });
+})(FORGE_API.GainControl.gen);
+finDuTour = (g => function (P) {
+  P.champ.forEach(id => {
+    const o = obj(P, id), r = o.ctrlRetour;
+    if (r && (o.ctrl !== r.j || (P.actif === r.j && P.tour > r.tour))) { if (o.ctrl === r.j) o.ctrl = r.rendu; o.ctrlRetour = null; P.ver++; }
+  });
+  g(P);
+})(finDuTour);
+
+/* —— Incitée tant qu'un joueur la contrôle ——————————————————————————————— */
+
+/* Vislor Turlough : « it's goaded for as long as they control it ». La
+   créature donnée est incitée par son ancien contrôleur, tant que le nouveau
+   la garde. */
+FORGE_API.Goad.prepare = (p => function (t, op) {
+  return t.Duration === 'AsLongAsControl' || !p || p.call(this, t, op);
+})(FORGE_API.Goad.prepare);
+FORGE_API.Goad.gen = (g => function* (P, t, env) {
+  if (t.Duration !== 'AsLongAsControl') return yield* g(P, t, env);
+  objetsForge(P, t, env, 'Targeted').filter(o => o.zone === 'champ' && !o.lki).forEach(o => { o.goad = {par: env.ctrl, tour: P.tour, tantQue: o.ctrl}; P.ver++; });
+})(FORGE_API.Goad.gen);
+goadActif = (g => function (P, o) { return !!o.goad && o.goad.tantQue != null ? o.ctrl === o.goad.tantQue : g(P, o); })(goadActif);
+
+/* —— Une hausse de coût pour les cartes retenues en exil ————————————————— */
+
+/* Invasion of Gobakhan : « spells cast from among cards exiled this way
+   cost {2} more ». La hausse ne vise que les cartes que l'effet retient
+   encore ; `coutsForge()` juge sans contexte, la mémoire se lit donc ici,
+   sur la carte qu'on lance depuis l'exil. */
+const hausseRetenues = t => t.Mode === 'RaiseCost' && !t.Cost && t.AffectedZone === 'Exile' && t.ValidCard === 'Card.IsRemembered' &&
+  (!t.Type || t.Type === 'Spell') && /^\d+$/.test(t.Amount || '');
+statiqueTenable = (g => function (t) { return hausseRetenues(t) || g(t); })(statiqueTenable);
+coutsForge = (g => function (P, j, o, ...r) {
+  const [plus, moins] = g(P, j, o, ...r);
+  if (!o || o.zone !== 'exil') return [plus, moins];
+  const n = statiquesEnJeu(P).filter(({src, s}) => s.s === 'forge' && s.t && hausseRetenues(s.t) && (src.memo || []).some(x => x === o.id || suit(P, x) === o.id))
+    .reduce((a, {s}) => a + +s.t.Amount, 0);
+  return [plus + n, moins];
+})(coutsForge);

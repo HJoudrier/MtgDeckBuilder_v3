@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2517 fonctions**, 593 modules, 3695 Ko de JavaScript.
+**2518 fonctions**, 593 modules, 3699 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -130,7 +130,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 151 |
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 237 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
-| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 149 |
+| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 150 |
 | [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 266 |
 | [`forgeEffetsC.js`](#jsforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 215 |
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 210 |
@@ -416,7 +416,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesR.js`](#jsforgeuniquesrjs) | D'autres tournures rares, suite de js/forgeUniquesQ.js | 7 | 268 |
 | [`forgeUniquesS.js`](#jsforgeuniquessjs) | D'autres tournures rares, suite de js/forgeUniquesR.js | 3 | 280 |
 | [`forgeUniquesT.js`](#jsforgeuniquestjs) | D'autres tournures rares, suite de js/forgeUniquesS.js | 1 | 293 |
-| [`forgeUniquesU.js`](#jsforgeuniquesujs) | D'autres tournures rares, suite de js/forgeUniquesT.js | 2 | 68 |
+| [`forgeUniquesU.js`](#jsforgeuniquesujs) | D'autres tournures rares, suite de js/forgeUniquesT.js | 3 | 127 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2338,7 +2338,7 @@ Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 237 lignes
 
 ## js/forgeExecute.js
 
-La porte des effets de Forge : `executeForge()`. *6 fonctions, 149 lignes, 9.6 Ko.*
+La porte des effets de Forge : `executeForge()`. *6 fonctions, 150 lignes, 9.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5015,12 +5015,13 @@ D'autres tournures rares, suite de js/forgeUniquesS.js. *1 fonctions, 293 lignes
 
 ## js/forgeUniquesU.js
 
-D'autres tournures rares, suite de js/forgeUniquesT.js. *2 fonctions, 68 lignes, 4.1 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesT.js. *3 fonctions, 127 lignes, 7.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `joueurCibleInterdit(P, j, s, ctrl)` | Peace Talks : « players and permanents can't be the targets of spells or activated abilities ». |
 | `entreeChezAdversaire(face, r)` | Captive Audience, Pendant of Prosperity, Abby : « enters under the control of an opponent of your choice ». |
+| `hausseRetenues(t)` | Invasion of Gobakhan : « spells cast from among cards exiled this way cost {2} more ». |
 
 ## js/forgeCiblesPile.js
 

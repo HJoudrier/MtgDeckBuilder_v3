@@ -181,7 +181,7 @@ function declencheurForge(def, face, t, jetons) {
   const exe = forgeSousCapacite(face, t.Execute);
   const effet = effetForge(face, exe, jetons);
   if (!effet) return false;
-  if (t.OptionalDecider && effet.ops[0]) effet.ops[0] = {...effet.ops[0], t: {...effet.ops[0].t, OptionalDecider: t.OptionalDecider}};
+  if (t.OptionalDecider && effet.ops[0]) effet.ops[0] = {...effet.ops[0], t: {...effet.ops[0].t, OptionalDecider: t.OptionalDecider}, declencheurFacultatif: true};
   def.capacites.push({genre: 'declenchee', ecoutes: [{evt: 'forge', t, face, uid: ++FORGE_UID}], effet, texte: texteForge(face, t),
     zones: zones && !(zones.length === 1 && zones[0] === 'champ') ? zones : null});
   return true;
