@@ -65,3 +65,51 @@ FORGE_API.Cloak.gen = (g => function* (P, t, env) {
   for (const j of joueurs) yield* g(P, {...t, DefinedPlayer: undefined}, {...env, ctrl: j});
 })(FORGE_API.Cloak.gen);
 forgeSait('param', 'Cloak.DefinedPlayer');
+
+/* —— F310 ———————————————————————————————————————————————————————————— */
+
+/* « For each kind of counter on permanents you control » : les sortes de
+   marqueurs que portent les permanents du filtre (`EachType_Permanent.YouCtrl`). */
+function sortesDeMarqueurs(P, filtre, env) {
+  const l = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, filtre, env.src, env.ctrl, env));
+  return [...new Set(l.flatMap(o => Object.keys(o.marq || {}).filter(g => o.marq[g] > 0)))];
+}
+/* Bribe Taker : pour chaque sorte, un marqueur de cette sorte ou un +1/+1
+   (`AltChoiceForEach$ P1P1`) ; Exotic Pets : pour chaque sorte, un marqueur
+   sur l'une des cartes au choix (`SpecifyCounter$`). */
+FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
+  const m = /^EachType_(.+)$/.exec(t.CounterTypes || '');
+  if (!m) return yield* g(P, t, env);
+  const src = env.src && env.src.id;
+  for (const genre of sortesDeMarqueurs(P, m[1], env)) {
+    if (t.SpecifyCounter === 'True') {
+      const ids = forgeDefinis(P, 'Valid ' + (t.Choices || 'Card.Self'), env).map(o => o.id);
+      const [id] = yield* choisitCartes(P, env.ctrl, ids, 1, msg('q.marqueurOu', {genre}), undefined, 1);
+      if (id != null) poseMarqueurs(P, obj(P, id), genre, 1, env.src);
+      continue;
+    }
+    let g2 = genre;
+    if (t.AltChoiceForEach) {
+      const alt = genreMarqueur(t.AltChoiceForEach), opts = genre === alt ? [genre] : [alt, genre];
+      g2 = opts[opts.length > 1 ? yield* choisitUn(P, env.ctrl, opts, msg('q.sorteMarqueur'), 0, src) : 0];
+    }
+    for (const o of forgeDefinis(P, t.Defined || 'Self', env)) if (o && o.j == null && o.zone === 'champ') poseMarqueurs(P, o, g2, 1, env.src);
+  }
+})(FORGE_API.PutCounter.gen);
+FORGE_API.PutCounter.prepare = (p => (t, op) => /^EachType_/.test(t.CounterTypes || '') ? !t.ValidTgts : p(t, op))(FORGE_API.PutCounter.prepare);
+forgeSait('param', 'PutCounter.AltChoiceForEach', 'PutCounter.SpecifyCounter');
+
+/* « Each player secretly chooses a creature they control and a creature
+   they don't control » (Call to the Void) : deux choix par joueur, que la
+   suite lit ensemble. */
+FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
+  if (t.ControlAndNot !== 'True') return yield* g(P, t, env);
+  const n = forgeNombre(P, t.Amount || 1, env), pris = [];
+  const l = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices || 'Card', env.src, env.ctrl, env));
+  for (const j of joueursForge(P, t, env)) {
+    pris.push(...yield* choisitCartes(P, j, l.filter(o => o.ctrl === j).map(o => o.id), n, msg('qv.choisir'), undefined, n));
+    pris.push(...yield* choisitCartes(P, j, l.filter(o => o.ctrl !== j).map(o => o.id), n, msg('qv.choisir'), undefined, n));
+  }
+  choixDe(P, env.src).cartes = pris;
+})(FORGE_API.ChooseCard.gen);
+forgeSait('param', 'ChooseCard.ControlAndNot');

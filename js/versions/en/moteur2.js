@@ -99,6 +99,7 @@ Object.assign(VERSION_EN, {
   'q.quelMarqueur': "Which counter?",
   'q.voter': "Vote",
   'q.voteEnPlus': "Vote an additional time?",
+  'q.marqueurOu': "Which card gets a {genre} counter?",
   'qv.cacher': "Hide",
   'qv.greffer': "Splice",
   'qv.engagerConspire': "Tap (conspire)",
