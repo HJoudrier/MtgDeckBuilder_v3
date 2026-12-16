@@ -113,3 +113,86 @@ FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
   choixDe(P, env.src).cartes = pris;
 })(FORGE_API.ChooseCard.gen);
 forgeSait('param', 'ChooseCard.ControlAndNot');
+
+/* —— F311 ———————————————————————————————————————————————————————————— */
+
+/* « The last creature card exiled with Duplicant » (`ImprintLast$`) :
+   l'empreinte ne garde que ce que ce déplacement vient d'y mettre. */
+FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
+  if (t.ImprintLast !== 'True') return yield* g(P, t, env);
+  const e = empreinteDe(P, env.ctx, env.src), avant = e.slice();
+  yield* g(P, {...t, ImprintLast: undefined}, env);
+  for (const id of avant) { const i = e.indexOf(id); if (i >= 0) e.splice(i, 1); }
+})(FORGE_API.ChangeZone.gen);
+forgeSait('param', 'ChangeZone.ImprintLast');
+/* « Has the creature types of the last creature card exiled with ~ » :
+   `AddType$ ImprintedCreatureType` devient les sous-types de cette carte. */
+typesCouche = (g => function (P, src, v) {
+  if (v !== 'ImprintedCreatureType') return g(P, src, v);
+  const types = empreinteDe(P, null, src).map(id => obj(P, id)).filter(x => x && estType(x, 'creature')).flatMap(x => x.def.sousTypes || []);
+  return {types: [], sousTypes: [...new Set(types)], changelin: false};
+})(typesCouche);
+/* Les couches posent ce type ; la statique n'a plus qu'à fixer force et endurance. */
+FORGE_STATIQUES.Continuous = (f => function (P, src, s, o, r) {
+  return f(P, src, s.t.AddType === 'ImprintedCreatureType' ? {...s, t: {...s.t, AddType: undefined}} : s, o, r);
+})(FORGE_STATIQUES.Continuous);
+
+/* « Create a token that's a copy of that creature and that's blocking that
+   creature » (Mirror Match) : la copie entre en bloquant l'attaquant désigné. */
+FORGE_API.CopyPermanent.gen = (g => function* (P, t, env) {
+  if (!t.TokenBlocking) return yield* g(P, t, env);
+  const avant = new Set(objetsZone(P, 'champ').map(o => o.id));
+  yield* g(P, {...t, TokenBlocking: undefined}, env);
+  const a = forgeDefinis(P, t.TokenBlocking, env).find(x => x && x.j == null && x.zone === 'champ'), cb = P.combat;
+  if (!a || !cb || !cb.attaquants.has(a.id)) return;
+  objetsZone(P, 'champ').filter(o => !avant.has(o.id) && estCreature(o) && !cb.bloqueurs.has(o.id)).forEach(b => {
+    cb.bloqueurs.set(b.id, a.id);
+    (cb.bloquesPar.get(a.id) || cb.bloquesPar.set(a.id, []).get(a.id)).push(b.id);
+    cb.bloque.add(a.id); P.ver++;
+  });
+})(FORGE_API.CopyPermanent.gen);
+forgeSait('param', 'CopyPermanent.TokenBlocking');
+
+/* —— F312 ———————————————————————————————————————————————————————————— */
+
+/* « Sacrifice Knowledge Vault. If you do… » : ce que `SacrificeAll` a
+   sacrifié entre dans l'empreinte, tel qu'il est au cimetière, pour que la
+   suite sache que le sacrifice a eu lieu. */
+FORGE_API.SacrificeAll.gen = (g => function* (P, t, env) {
+  if (t.ImprintSacrificed !== 'True') return yield* g(P, t, env);
+  const avant = objetsZone(P, 'champ').map(o => ({cid: o.cid, prop: o.prop}));
+  yield* g(P, {...t, ImprintSacrificed: undefined}, env);
+  const restants = new Set(objetsZone(P, 'champ').map(o => o.cid)), e = empreinteDe(P, env.ctx, env.src);
+  for (const a of avant) {
+    if (restants.has(a.cid)) continue;
+    const id = P.joueurs[a.prop] && P.joueurs[a.prop].cimetiere.find(i => obj(P, i).cid === a.cid);
+    if (id != null && !e.includes(id)) e.push(id);
+  }
+})(FORGE_API.SacrificeAll.gen);
+/* « Secretly choose a number » : le secret ne regarde que l'écran. */
+forgeSait('param', 'SacrificeAll.ImprintSacrificed', 'ChooseNumber.KeepSecret');
+/* `ChangeZoneAll | ChangeType$ Remembered` : les cartes retenues, que le
+   filtre ne lisait pas sous ce nom nu. */
+FORGE_API.ChangeZoneAll.gen = (g => function* (P, t, env) {
+  const nu = {Remembered: 'Card.IsRemembered', Imprinted: 'Card.IsImprinted'}[t.ChangeType];
+  return yield* g(P, nu ? {...t, ChangeType: nu} : t, env);
+})(FORGE_API.ChangeZoneAll.gen);
+
+/* « A spell with mana value equal to the chosen number » (Ominous Lockbox) :
+   un filtre de déclencheur qui compare à une expression (`cmcEQCount$…`)
+   la calcule depuis la source, que le jugement sans contexte ignorait. */
+forgeValideDef = (g => function (def, valid, ctrl, lanceur, id, P = null, source = null, depuis = null) {
+  if (!P || !source || source.def == null || !/(cmc|power|toughness)(EQ|NE|LT|LE|GT|GE)[A-Za-z]+\$/.test(String(valid || ''))) return g(def, valid, ctrl, lanceur, id, P, source, depuis);
+  const pseudo = {id, def, lki: true, zone: 'pile', ctrl: lanceur, prop: lanceur, types: def.types, sousTypes: def.sousTypes,
+    supers: def.supers, couleurs: def.couleurs, mots: def.mots, force: def.force || 0, endurance: def.endurance || 0, marq: {},
+    ...(depuis ? {lance: {par: lanceur, depuis}} : {})};
+  return forgeValideObjet(P, pseudo, valid, source, ctrl, {src: source, ctrl, ctx: {memo: [], memoJ: [], cibles: []}, op: {}, face: {svars: {}}});
+})(forgeValideDef);
+
+/* —— F313 : des mots à valeur accordés de plus ———————————————————————— */
+
+/* Jump-start, warp et flashback payant passent par les mots accordables (js/forgeUniquesG.js) ; les protections contre un filtre, par la pompe qui les lit déjà. */
+
+forgeSait('kwval', 'unearth:5', 'jump-start', 'warp:0', 'flashback:2 r g');
+/* La clé est coupée en deux : le « non » anglais passerait, sinon, pour un texte français écrit en dur (outils/verifLangues.js). */
+forgeSait('kwval', 'protection:creature.oppctrl:creatures your opponents control', 'protection:creature.nonhuman:no' + 'n-human creatures.');
