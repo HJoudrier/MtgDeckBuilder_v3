@@ -4,6 +4,11 @@
    Lot F280 : la carte défaussée par un adversaire qui entre en jeu à la
    place (Loxodon Smiter, Dodecapod) ; payer avant l'étape pour échapper à
    un effet (Nafs Asp, Quenchable Fire).
+
+   Lot F281 : jouer la carte exilée jusqu'à son prochain entretien (Elkin
+   Bottle) ; ce qu'un permanent exile par remplacement lui reste lié, et le
+   coût « a card exiled with ~ » le cherche dans l'exil de chacun (Void Maw,
+   Shelob, Jester's Scepter).
    ===================================================================== */
 
 /* —— Défaussée par un adversaire, mise en jeu ————————————————————————————— */
@@ -89,3 +94,46 @@ OPS.rachatEffet = function* (P, op, ctx) {
   }
   yield* executeOps(P, op.suite, ctx);
 };
+
+/* —— Jouer la carte exilée jusqu'à son prochain entretien ———————————————— */
+
+/* Elkin Bottle, Grinning Totem : « until the beginning of your next upkeep,
+   you may play that card ». Lu comme le prochain tour, ainsi que Xenic
+   Poltergeist (js/forgeUniquesP.js) : rien ne se joue pendant le dégagement
+   qui les sépare. Seul un effet qui ne fait que permettre de jouer s'y
+   prête ; un « doesn't untap » finirait trop tôt. */
+const jusquEntretien = (t, face) => t.Duration === 'UntilYourNextUpkeep' && !t.ReplacementEffects && !t.Triggers && !!t.StaticAbilities &&
+  String(t.StaticAbilities).split(',').every(n => { const s = face.svars[n.trim()] && forgeTable(face.svars[n.trim()]); return !!s && s.Mode === 'Continuous' && s.MayPlay === 'True' && !s.AddKeyword && !s.AddPower; });
+FORGE_API.Effect.prepare = (p => function (t, op) {
+  if (!jusquEntretien(t, op.face)) return p.call(this, t, op);
+  op.jusquEntretien = true;
+  return p.call(this, {...t, Duration: 'UntilYourNextTurn'}, op);
+})(FORGE_API.Effect.prepare);
+FORGE_API.Effect.gen = (g => function* (P, t, env) {
+  return yield* g(P, env.op.jusquEntretien ? {...t, Duration: 'UntilYourNextTurn'} : t, env);
+})(FORGE_API.Effect.gen);
+
+/* —— Exilée par le remplacement d'un permanent ——————————————————————————— */
+
+/* Void Maw : « if another creature would die, exile it instead », puis
+   « put a card exiled with Void Maw into its owner's graveyard ». Forge lie
+   à la source tout ce que ses capacités exilent, remplacement compris ;
+   `deplace()` en note le nouvel identifiant (`exileAvec`). */
+destinationRemplacee = (g => function (P, o, depuis, vers) {
+  const r = g(P, o, depuis, vers);
+  if (r !== 'exil' || vers !== 'cimetiere' || o.exileAvec != null) return r;
+  const x = exilsApplicables(P, o, depuis).find(y => !(y.r.t.Optional === 'True' && o.refuseRemp));
+  if (x && x.src.zone === 'champ' && x.src.id !== o.id && x.src.cid != null) o.exileAvec = x.src.cid;
+  return r;
+})(destinationRemplacee);
+
+/* Jester's Scepter : « counter target spell if it has the same name as that
+   card » — la carte que le coût a renvoyée au cimetière
+   (`sharesNameWith MovedToGrave`), notée sur la source au paiement
+   (js/jeuCoutsB.js). */
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  if (p !== 'sharesNameWith MovedToGrave') return g(P, o, p, c, src, ctrl, env);
+  const s = src && (P && obj(P, src.id) || src);
+  return !!P && !!s && (s.versCimPaye || []).some(id => { const x = obj(P, id); return !!x && x.def.nom === o.def.nom; });
+})(proprieteDesignee);
+forgeSait('filtre', 'sharesNameWith MovedToGrave');

@@ -30,10 +30,17 @@ function coutAutrePossibleB(P, j, o, c) {
   if (c.exerce && (o.zone !== 'champ' || o.exerce)) return false;
   if (c.fletrit && !champDe(P, j).some(estCreature)) return false;
   if (c.indices && J.cimetiere.filter(id => id !== o.id).reduce((s, id) => s + mvDe(obj(P, id)), 0) < c.indices) return false;
-  if (c.exilVersCim && J.exil.filter(id => correspond(P, obj(P, id), c.exilVersCim.desc, o, j)).length < c.exilVersCim.n) return false;
+  if (c.exilVersCim && exilesPourCout(P, j, o, c).length < c.exilVersCim.n) return false;
   if (c.contemple && [...champDe(P, j).map(x => x.id), ...J.main].filter(id => id !== o.id && correspond(P, obj(P, id), c.contemple.desc, o, j)).length < c.contemple.n) return false;
   if (c.versBib && J.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.versBib.desc, o, j)).length < c.versBib.n) return false;
   return coutAutrePossibleX(P, j, o, c);
+}
+
+/* Les cartes exilées que le coût peut renvoyer au cimetière : de son propre
+   exil, ou, pour « a card exiled with ~ », de l'exil de chacun. */
+function exilesPourCout(P, j, o, c) {
+  const ids = c.exilVersCim.avecSource ? [].concat(...P.joueurs.map(J => J.exil)) : P.joueurs[j].exil;
+  return ids.filter(id => correspond(P, obj(P, id), c.exilVersCim.desc, o, j));
 }
 
 function* paieAutreB(P, j, o, c) {
@@ -66,8 +73,9 @@ function* paieAutreB(P, j, o, c) {
     });
   }
   if (c.exilVersCim) {
-    const ids = J.exil.filter(id => correspond(P, obj(P, id), c.exilVersCim.desc, o, j));
-    (yield* choisitCartes(P, j, ids, c.exilVersCim.n, msg('qv.exilVersCimetiere'))).forEach(id => deplace(P, id, 'cimetiere'));
+    const ids = exilesPourCout(P, j, o, c);
+    /* Ce qui est parti au cimetière, que la capacité relit (`MovedToGrave`, Jester's Scepter). */
+    o.versCimPaye = (yield* choisitCartes(P, j, ids, c.exilVersCim.n, msg('qv.exilVersCimetiere'))).map(id => deplace(P, id, 'cimetiere'));
   }
   if (c.versBib) {
     const ids = J.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.versBib.desc, o, j));

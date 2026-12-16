@@ -129,7 +129,8 @@ const COUTS_B = {
   Blight: (c, n) => { c.fletrit = n; return true; },
   CollectEvidence: (c, n) => { c.indices = n; return true; },
   Waterbend: (c, n, p, mana) => { mana.push(String(n)); return true; },
-  ExiledMoveToGrave: (c, n, p) => !/ExiledWithSource|Triggered/.test(p[1] || '') && (c.exilVersCim = {n, desc: descForge(p[1] || 'Card')}),
+  /* « A card exiled with ~ » : cherchée dans l'exil de chaque joueur (js/jeuCoutsB.js). */
+  ExiledMoveToGrave: (c, n, p) => !/Triggered/.test(p[1] || '') && (c.exilVersCim = {n, desc: descForge(p[1] || 'Card'), avecSource: /ExiledWithSource/.test(p[1] || '')}),
   Behold: (c, n, p) => !/Chosen/.test(p[1] || '') && (c.contemple = {n, desc: descForge(p[1] || 'Card')}),
   PutCardToLibFromGrave: (c, n, p) => (c.versBib = {n, desc: descForge(String(p[2] || 'Card').split(';')[0])}),
   PutCardToLibFromHand: (c, n, p) => (c.mainVersBib = {n, desc: descForge(String(p[2] || 'Card').split(';')[0])}),
