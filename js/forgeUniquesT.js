@@ -15,6 +15,9 @@
    Lot F272 : qui a attaqué ce tour, et qui ; le contrôleur de la cible ou de
    la carte de l'évènement ; la couleur de la créature équipée ; une
    propriété de joueur niée.
+
+   Lot F273 : les explorations du tour, le nombre de joueurs ciblés, le
+   joueur retenu qui est monarque.
    ===================================================================== */
 
 /* —— Ce qui se lisait déjà ———————————————————————————————————————————————— */
@@ -173,3 +176,25 @@ forgeDefinis = (g => function (P, val, env) {
 })(forgeDefinis);
 forgeSait('filtre', 'TargetedController');
 forgeSait('defini', 'NonTargetedController');
+
+/* —— Lot F273 : explorer, joueurs ciblés, joueur retenu monarque ————————— */
+
+noteHistorique = (g => function (P, e) {
+  g(P, e);
+  if (e.t === 'explore' && e.joueur != null) { const h = histoire(P); (h.explorations = h.explorations || {})[e.joueur] = (h.explorations[e.joueur] || 0) + 1; }
+})(noteHistorique);
+
+/* « If a permanent you controlled explored this turn » (Herald's Reveille) ;
+   « for each of those opponents » (Hollow Marauder : le nombre de joueurs
+   ciblés) ; « as long as that player is the monarch » (Garland, Royal
+   Kidnapper : le joueur que l'effet retient). */
+exprEtendue = (g => function (P, tete, q, env) {
+  if (tete === 'PlayerCountPropertyYou' && q === 'ExploredThisTurn') return (histoire(P).explorations || {})[env.ctrl] || 0;
+  if (tete === 'TargetedPlayer' && q === 'Amount') return forgeDefinis(P, 'TargetedPlayer', env).filter(x => x && x.j != null).length;
+  if (tete === 'PlayerCountRememberedPlayer' && q === 'HasPropertyisMonarch') {
+    const memoJ = (env.ctx && env.ctx.memoJ && env.ctx.memoJ.length ? env.ctx.memoJ : (env.src && env.src.memoJ)) || [];
+    return memoJ.filter(j => P.monarque === j).length;
+  }
+  return g(P, tete, q, env);
+})(exprEtendue);
+forgeSait('expr', 'PlayerCountPropertyYou$ExploredThisTurn', 'TargetedPlayer$Amount', 'PlayerCountRememberedPlayer$HasPropertyisMonarch');
