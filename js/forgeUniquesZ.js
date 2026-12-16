@@ -12,6 +12,12 @@
    la créature qui a blessé une créature au combat (Thirsting Axe) ;
    l'attaque ou le blocage depuis le dernier entretien (Shape of the
    Wiitigo) ; trois terrains ou moins (Sheltering Prayers).
+
+   Lot F295 : bloqué par la cible retenue (Trial // Error) ; la bataille
+   que protège le joueur (Rampaging Raptor) ; la plus petite valeur de mana
+   retenue (Stronghold Gambit) ; la capacité d'épuisement (Sala) ; le
+   filtre cherché partout (Spy Network) ; un nombre libre (Volcano
+   Hellion) ; la meule qui ne choisit rien (Vicious Rumors).
    ===================================================================== */
 
 /* —— Le dernier sort lancé ce tour ———————————————————————————————————————— */
@@ -128,3 +134,58 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   return g(P, o, p, c, src, ctrl, env);
 })(proprieteDesignee);
 forgeSait('filtre', 'dealtCombatDamageThisTurn Creature', 'attackedOrBlockedSinceYourLastUpkeep', 'ControllerControlsLand_LE3');
+
+/* —— Lot F295 : des filtres de combat et de mémoire ——————————————————————— */
+
+/* Trial // Error : « return all creatures blocking or blocked by target
+   creature ». Rampaging Raptor : « battle that player protects ». Stronghold
+   Gambit : la créature retenue de plus petite valeur de mana. Sala : une
+   créature qui porte une capacité d'épuisement (`epuisable()`,
+   js/forgeEffetsI.js). */
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  switch (p) {
+    case 'isBlockedByRemembered': {
+      if (!P || !P.combat) return false;
+      return memoObjets(P, env).some(b => P.combat.bloqueurs.get(b.id) === o.id || (P.combat.blocsSup.get(b.id) || []).includes(o.id));
+    }
+    case 'ProtectedBy TriggeredTarget': {
+      const j = P ? forgeDefinis(P, 'TriggeredTarget', env || {}).map(x => x && x.j).find(x => x != null) : null;
+      return j != null && estType(o, 'battle') && protecteurDeBataille(P, o) === j;
+    }
+    case 'lowestRememberedCMC': {
+      const l = P ? memoObjets(P, env) : [];
+      return l.some(x => x.id === o.id) && mvDe(o) === Math.min(...l.map(mvDe));
+    }
+    case 'hasAbility Activated.Exhaust': return !!P && capacitesDe(P, o).some(k => k.genre === 'activee' && epuisable(k));
+  }
+  return g(P, o, p, c, src, ctrl, env);
+})(proprieteDesignee);
+forgeSait('filtre', 'isBlockedByRemembered', 'ProtectedBy TriggeredTarget', 'lowestRememberedCMC', 'hasAbility Activated.Exhaust');
+
+/* Spy Network : « the top card of that player's library » (`ValidAll`) —
+   le filtre cherché dans toutes les zones. */
+forgeDefinis = (g => function (P, val, env) {
+  const m = /^ValidAll (.+)$/.exec(val || '');
+  if (!m) return g(P, val, env);
+  return ['Valid', 'ValidHand', 'ValidGraveyard', 'ValidExile', 'ValidLibrary', 'ValidStack'].flatMap(z => g(P, z + ' ' + m[1], env));
+})(forgeDefinis);
+forgeSait('defini', 'ValidAll');
+
+/* Volcano Hellion : « an amount of damage of your choice ». Les autres
+   `ChooseAnyNumber$` sont une quantité de mana à payer, bornée par le mana
+   disponible (js/forgePlaneswalkersC.js) ; celui-ci est un nombre libre,
+   que l'automate prend au plus bas. */
+FORGE_API.ChooseNumber.gen = (g => function* (P, t, env) {
+  if (t.ChooseAnyNumber !== 'True' || /mana/i.test(t.ListTitle || 'mana')) return yield* g(P, t, env);
+  const j = joueursForge(P, t, env)[0];
+  if (j == null) return;
+  const options = Array.from({length: 31}, (_, k) => String(k));
+  choixDe(P, env.src).nombre = yield* choisitUn(P, j, options, msg('q.choisirNombre'), t.AILogic === 'Min' ? 0 : 1, env.ctx.source);
+})(FORGE_API.ChooseNumber.gen);
+
+/* Volcano Hellion : les dégâts réunis par `DamageMap$` sont déjà infligés à
+   mesure, chacun avec son propre `NoPrevention$` (js/forgeRemplacementsC.js).
+   Vicious Rumors : `Mode$ TgtChoose` sur une meule, que Forge ignore aussi —
+   la meule ne choisit rien. */
+forgeSait('param', 'DamageResolve.NoPrevention', 'Mill.Mode');
+forgeValeurs('Mill.Mode', ['TgtChoose']);
