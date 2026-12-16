@@ -82,7 +82,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`oracleStatiques.js`](#jsoraclestatiquesjs) | Lire une capacité statique, et la façon d'entrer | 4 | 94 |
 | [`oracleLignes.js`](#jsoraclelignesjs) | Ranger chaque ligne d'une carte | 7 | 155 |
 | [`definitions.js`](#jsdefinitionsjs) | D'une carte à sa définition de jeu | 12 | 191 |
-| [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 8 | 126 |
+| [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 8 | 127 |
 | [`forgeCouverture.js`](#jsforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 206 |
 | [`jeuHasard.js`](#jsjeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
 | [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 247 |
@@ -1519,7 +1519,7 @@ D'une carte à sa définition de jeu. *12 fonctions, 191 lignes, 10 Ko.*
 
 ## js/forgeScript.js
 
-Lire un script de carte de Forge. *8 fonctions, 126 lignes, 6 Ko.*
+Lire un script de carte de Forge. *8 fonctions, 127 lignes, 6.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|

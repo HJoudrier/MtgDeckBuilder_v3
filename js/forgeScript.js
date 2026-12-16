@@ -18,10 +18,11 @@
 
 /* Une capacité `Clé$ Valeur | Clé$ Valeur` en table. La première clé dit
    sa nature : `SP` (sort), `AB` (activée), `DB` (sous-capacité), ou `Mode`
-   pour un déclencheur, une statique ; `Event` pour un remplacement. */
+   pour un déclencheur, une statique ; `Event` pour un remplacement. Forge
+   coupe sur chaque barre, espacée ou non : quelques scripts l'écrivent collée. */
 function forgeTable(txt) {
   const t = {};
-  String(txt || '').split(' | ').forEach(morceau => {
+  String(txt || '').split('|').forEach(morceau => {
     const i = morceau.indexOf('$');
     if (i < 0) return;
     t[morceau.slice(0, i).trim()] = morceau.slice(i + 1).trim();
