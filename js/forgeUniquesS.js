@@ -20,6 +20,8 @@
 
    Lot F267 : le mana de toute sorte pour les capacités empruntées (Drana
    and Linvala, Scheming Fence).
+
+   Lot F268 : les capacités déclenchées empruntées (Koh, the Face Stealer).
    ===================================================================== */
 
 /* —— Une capacité déclenchée par une arrivée ——————————————————————————— */
@@ -213,3 +215,25 @@ elementsTable = (g => function (face, t, genre, out, vus) {
   if (t.Mode === 'Continuous' && t.ManaConversion && !conversionEmpruntee(t)) out.add('param:Continuous.ManaConversion ' + t.ManaConversion);
   return g(face, t, genre, out, vus);
 })(elementsTable);
+
+/* —— Les capacités déclenchées empruntées ————————————————————————————————— */
+
+/* Koh, the Face Stealer, Idris : `GainsTriggerAbsOf$` prête aussi les
+   déclencheurs de la carte désignée, cherchée dans les mêmes zones que ses
+   capacités activées. Ils se jugent sur le porteur, qui devient leur
+   « CARDNAME » : c'est lui qui entre, attaque ou inflige les blessures. */
+capacitesAccordees = (g => function (P, o) {
+  const r = g(P, o);
+  const l = statiquesMode(P, 'Continuous').filter(x => x.s.t.GainsTriggerAbsOf);
+  if (!l.length) return r;
+  const plus = [];
+  for (const {src, s} of l) {
+    if (!viseForge(P, src, s, o)) continue;
+    const t = s.t, env = envStatique(src, s);
+    const zones = String(t.GainsAbilitiesOfZones || 'Battlefield').split(',').map(z => ZONES_FORGE[z.trim()]).filter(Boolean);
+    [].concat(...zones.map(z => objetsZone(P, z))).filter(so => so.id !== o.id && forgeValideObjet(P, so, t.GainsTriggerAbsOf, src, src.ctrl, env))
+      .forEach(so => so.def.capacites.forEach(k => { if (k.genre === 'declenchee' && !r.includes(k) && !plus.includes(k) && !o.def.capacites.includes(k)) plus.push(k); }));
+  }
+  return plus.length ? r.concat(plus) : r;
+})(capacitesAccordees);
+forgeSait('param', 'Continuous.GainsTriggerAbsOf');
