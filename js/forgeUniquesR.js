@@ -13,6 +13,16 @@
    marqueur — et la couverture qui refuse désormais ceux qu'on ne lit pas.
 
    Lot F256 : ce qui ne peut pas s'attacher (`CantAttach`).
+
+   Lot F257 : le bloqueur retiré du combat rend non bloqués les attaquants
+   qu'il était seul à bloquer (Imprison, Ydwen Efreet).
+
+   Lot F258 : la boucle « pour chaque type de carte » (Atraxa, Grand Unifier).
+
+   Lot F259 : des cibles qui partagent un type de carte (Daring Thief).
+
+   Lot F260 : un effet qui dort jusqu'au prochain tour de chaque adversaire
+   (Azor, the Lawbringer).
    ===================================================================== */
 
 /* —— Les Defilers ——————————————————————————————————————————————————————— */
@@ -150,3 +160,108 @@ appliqueSBA = (g => function (P) {
   }
   return g(P) || change;
 })(appliqueSBA);
+
+/* —— Le bloqueur retiré du combat ——————————————————————————————————————————— */
+
+/* `UnblockCreaturesBlockedOnlyBy$ Self` (Ydwen Efreet, Imprison) : les
+   attaquants que seul ce bloqueur bloquait redeviennent non bloqués, et
+   frappent le joueur défenseur ; d'ordinaire un attaquant reste bloqué
+   même si son bloqueur quitte le combat (règle 509.1h). */
+FORGE_API.RemoveFromCombat.gen = (g => function* (P, t, env) {
+  if (!t.UnblockCreaturesBlockedOnlyBy || !P.combat) return yield* g(P, t, env);
+  const ids = forgeDefinis(P, t.UnblockCreaturesBlockedOnlyBy, env).map(o => o && o.id).filter(id => id != null);
+  const seuls = [...P.combat.bloquesPar].filter(([, l]) => l.length && l.every(b => ids.includes(b))).map(([a]) => a);
+  yield* g(P, t, env);
+  seuls.forEach(a => { if (!(P.combat.bloquesPar.get(a) || []).length) { P.combat.bloque.delete(a); P.ver++; } });
+})(FORGE_API.RemoveFromCombat.gen);
+forgeSait('param', 'RemoveFromCombat.UnblockCreaturesBlockedOnlyBy');
+
+/* —— « Pour chaque type de carte » —————————————————————————————————————— */
+
+/* Atraxa, Grand Unifier, Portent of Calamity : la boucle passe sur les types
+   de carte présents parmi les cartes désignées (`ValidLibrary Card.IsImprinted`),
+   chacun posé le temps d'un tour comme type choisi de la carte, que la
+   sous-capacité relit (`Card.ChosenType`). Le choix d'avant est rendu ensuite,
+   pour qu'une carte qui avait nommé un type le retrouve. */
+const TYPES_DE_BOUCLE = /^Valid(Library|Graveyard|Hand|Exile|Battlefield) (.+)$/;
+FORGE_API.RepeatEach.gen = (g => function* (P, t, env) {
+  const m = t.RepeatTypesFrom && TYPES_DE_BOUCLE.exec(t.RepeatTypesFrom);
+  if (!m) return yield* g(P, t, env);
+  const cartes = objetsZone(P, ZONES_FORGE[m[1]]).filter(o => forgeValideObjet(P, o, m[2], env.src, env.ctrl, env));
+  const types = TYPES_DE_CARTE_CHOISIS.filter(k => cartes.some(o => (caracsJugees(P, o, false).types || []).includes(k)));
+  const ch = choixDe(P, env.src), avant = ch.type;
+  try {
+    for (const k of types) {
+      ch.type = k;
+      yield* joueSous(P, env, t.RepeatSubAbility);
+      if (P.fin) return;
+    }
+  } finally { if (avant === undefined) delete ch.type; else ch.type = avant; }
+})(FORGE_API.RepeatEach.gen);
+FORGE_API.RepeatEach.prepare = (p => function (t, op) {
+  return t.RepeatTypesFrom ? TYPES_DE_BOUCLE.test(t.RepeatTypesFrom) && sousEffets(op, [t.RepeatSubAbility]) : p.call(this, t, op);
+})(FORGE_API.RepeatEach.prepare);
+forgeSait('param', 'RepeatEach.RepeatTypesFrom');
+
+/* —— Des cibles qui partagent un type de carte ————————————————————————————— */
+
+/* « Target permanent an opponent controls that shares a card type with it » :
+   l'emplacement retient la référence (`TargetsWithSharedCardType$ ParentTarget`
+   ou `TriggeredCard`), et ses candidats se filtrent comme ceux d'un contrôleur
+   désigné, au moment du choix, contre la cible d'avant ou la carte de l'évènement. */
+emplacementForge = (g => function (t, face) {
+  const r = g(t, face);
+  return t.TargetsWithSharedCardType ? {...r, typePartage: t.TargetsWithSharedCardType} : r;
+})(emplacementForge);
+
+const typesCarteDe = (P, o) => ((o.lki ? o : caracsJugees(P, o, false)).types || []);
+
+candidatsDuControleur = (g => function (P, sl, cands, src, j, extra, choix) {
+  const l = g(P, sl, cands, src, j, extra, choix);
+  if (!sl.typePartage) return l;
+  const refs = sl.typePartage === 'ParentTarget'
+    ? (choix[choix.length - 1] || []).filter(c => typeof c === 'number').map(id => obj(P, id))
+    : forgeDefinis(P, sl.typePartage, {ctx: {evt: (extra && extra.evt) || P.evtCible || {}, cibles: choix, memo: [], memoJ: []}, src, ctrl: j, op: {}});
+  const types = new Set(refs.filter(o => o && o.j == null).flatMap(o => typesCarteDe(P, o)));
+  return l.filter(c => typeof c === 'number' && typesCarteDe(P, obj(P, c)).some(k => types.has(k)));
+})(candidatsDuControleur);
+FORGE_COMMUNS.add('TargetsWithSharedCardType');
+forgeSait('param', 'TargetsWithSharedCardType');
+
+/* —— « Pendant le prochain tour de ce joueur » ————————————————————————————— */
+
+/* Azor, the Lawbringer, Sphinx's Decree : chaque tour de boucle pose un effet
+   au nom du joueur (`EffectOwner$ Remembered`), qui dort jusqu'au prochain
+   tour de ce joueur et s'éteint à la fin de ce tour-là. Plutôt que de différer
+   la boucle, ce qui demanderait de garder une suite dans l'état de la partie,
+   l'effet est posé tout de suite avec son réveil (`attend`). Seules les
+   statiques savent dormir : la boucle refuse un effet qui porterait autre chose. */
+const effetEveille = (P, e) => !e.attend || (P.actif === e.attend.j && P.tour > e.attend.apres);
+
+FORGE_API.RepeatEach.gen = (g => function* (P, t, env) {
+  if (t.NextTurnForEachPlayer !== 'True') return yield* g(P, t, env);
+  const avant = new Set((P.effets || []).map(e => e.id));
+  const r = yield* g(P, t, env);
+  (P.effets || []).filter(e => !avant.has(e.id)).forEach(e => { e.fin = 'finProchainTour'; e.attend = {j: e.ctrl, apres: P.tour}; });
+  P.ver++;
+  return r;
+})(FORGE_API.RepeatEach.gen);
+FORGE_API.RepeatEach.prepare = (p => function (t, op) {
+  if (t.NextTurnForEachPlayer !== 'True') return p.call(this, t, op);
+  const s = op.face && op.face.svars[t.RepeatSubAbility], u = s && forgeTable(s);
+  const dort = u && forgeApi(u) === 'Effect' && u.EffectOwner === 'Remembered' && !u.Duration && !u.Triggers && !u.ReplacementEffects && !u.SubAbility;
+  return !!dort && !!t.RepeatPlayers && p.call(this, t, op);
+})(FORGE_API.RepeatEach.prepare);
+forgeSait('param', 'RepeatEach.NextTurnForEachPlayer');
+
+statiquesEnJeu = (g => function (P) {
+  const r = g(P);
+  return (P.effets || []).some(e => e.attend) ? r.filter(x => x.src.zone !== 'effet' || effetEveille(P, x.src)) : r;
+})(statiquesEnJeu);
+
+/* Le réveil change ce que les statiques valent : la version de l'état monte,
+   pour que les relevés gardés en mémoire se refassent. */
+debutDuTour = (g => function (P) {
+  g(P);
+  if ((P.effets || []).some(e => e.attend)) P.ver++;
+})(debutDuTour);

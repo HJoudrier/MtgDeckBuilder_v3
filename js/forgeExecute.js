@@ -90,7 +90,10 @@ function* executeForge(P, op, ctx) {
     /* Celui qui décide est nommé, jamais déduit des cibles. `OptionalDecider$ True` :
        chaque joueur que l'effet touche décide pour lui-même (« each player may draw a card »). */
     const chacun = t.OptionalDecider === 'True';
-    const qui = chacun ? joueursForge(P, t, env) : [t.OptionalDecider ? forgeDefinis(P, t.OptionalDecider, env).map(x => joueurDe(x)).find(x => x != null) : ctx.ctrl];
+    /* « That opponent may cast the exiled card » : sans décideur nommé, celui qui
+       lancerait (`Controller$` d'un `Play`) décide, comme Forge le lui demande. */
+    const decideur = t.OptionalDecider || (forgeApi(t) === 'Play' && t.Controller) || null;
+    const qui = chacun ? joueursForge(P, t, env) : [decideur ? forgeDefinis(P, decideur, env).map(x => joueurDe(x)).find(x => x != null) : ctx.ctrl];
     /* Ce qu'on a révélé juste avant (Etali : les cartes exilées) se montre avec la question (js/jeuRevelations.js). */
     const rev = revelationPour(P, null), oui = [];
     for (const j of qui.filter(x => x != null)) {

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2506 fonctions**, 590 modules, 3650 Ko de JavaScript.
+**2510 fonctions**, 591 modules, 3664 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -130,7 +130,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 151 |
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 237 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
-| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 146 |
+| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 149 |
 | [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 266 |
 | [`forgeEffetsC.js`](#jsforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 215 |
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 210 |
@@ -413,7 +413,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesO.js`](#jsforgeuniquesojs) | D'autres tournures rares, suite de js/forgeUniquesN.js | 8 | 211 |
 | [`forgeUniquesP.js`](#jsforgeuniquespjs) | D'autres tournures rares, suite de js/forgeUniquesO.js | 4 | 259 |
 | [`forgeUniquesQ.js`](#jsforgeuniquesqjs) | D'autres tournures rares, suite de js/forgeUniquesP.js | 2 | 251 |
-| [`forgeUniquesR.js`](#jsforgeuniquesrjs) | D'autres tournures rares, suite de js/forgeUniquesQ.js | 5 | 153 |
+| [`forgeUniquesR.js`](#jsforgeuniquesrjs) | D'autres tournures rares, suite de js/forgeUniquesQ.js | 7 | 268 |
+| [`forgeUniquesS.js`](#jsforgeuniquessjs) | D'autres tournures rares, suite de js/forgeUniquesR.js | 2 | 140 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2335,7 +2336,7 @@ Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 237 lignes
 
 ## js/forgeExecute.js
 
-La porte des effets de Forge : `executeForge()`. *6 fonctions, 146 lignes, 9.4 Ko.*
+La porte des effets de Forge : `executeForge()`. *6 fonctions, 149 lignes, 9.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4964,7 +4965,7 @@ D'autres tournures rares, suite de js/forgeUniquesP.js. *2 fonctions, 251 lignes
 
 ## js/forgeUniquesR.js
 
-D'autres tournures rares, suite de js/forgeUniquesQ.js. *5 fonctions, 153 lignes, 9.2 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesQ.js. *7 fonctions, 268 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4973,6 +4974,8 @@ D'autres tournures rares, suite de js/forgeUniquesQ.js. *5 fonctions, 153 lignes
 | `unlessLisible(s)` | La couverture : un coût « unless » qu'on ne sait pas lire rend la carte incomplète (Tourach's Chant, Kuroki) ; il passait inaperçu, n'étant qu'une suite de mots-clés de coût connus. |
 | `porteursMarqueur(P, j, o, m)` | — |
 | `attachInterdit(P, a, h)` | — |
+| `typesCarteDe(P, o)` | — |
+| `effetEveille(P, e)` | Azor, the Lawbringer, Sphinx's Decree : chaque tour de boucle pose un effet au nom du joueur (`EffectOwner$ Remembered`), qui dort jusqu'au prochain tour de ce joueur et s'éteint à la… |
 
 | Donnée | Rôle |
 |---|---|
@@ -4980,6 +4983,16 @@ D'autres tournures rares, suite de js/forgeUniquesQ.js. *5 fonctions, 153 lignes
 | `PIOCHE_DE` | `Draw<1/Player.Activator>` (Shakedown Heavy, Academy Loremaster, Kuroki) : payer, c'est faire piocher ce joueur-là — le contrôleur de la capacité, le joueur du déclencheur ou le joueur visé. |
 | `PIOCHEUR` | — |
 | `MARQUEUR_UNLESS` | `AddCounter<1/M1M1/Creature.YouCtrl/…>` (Tourach's Chant) : le payeur pose le marqueur sur une créature à lui ; `…/CARDNAME>` (Cheering Crowd) : sur la carte même. |
+| `TYPES_DE_BOUCLE` | Atraxa, Grand Unifier, Portent of Calamity : la boucle passe sur les types de carte présents parmi les cartes désignées (`ValidLibrary Card.IsImprinted`), chacun posé le temps d'un tour… |
+
+## js/forgeUniquesS.js
+
+D'autres tournures rares, suite de js/forgeUniquesR.js. *2 fonctions, 140 lignes, 7.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `entreeDeclenche(e)` | L'évènement part quand l'élément est prêt, juste avant qu'il monte : la collecte suivante de `stabilise()` place la réponse au-dessus de lui. |
+| `capaciteDeclenchee(P, env)` | L'élément de pile que l'évènement désigne, s'il y est encore. |
 
 ## js/forgeCiblesPile.js
 
