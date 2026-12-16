@@ -6,6 +6,11 @@
    `controlsCreature.White_GE1`) ; la force de la source d'un évènement, les
    marqueurs de la carte retenue, « if it isn't your main phase » ; le
    permanent que son propriétaire ne contrôle pas (Bronze Bombshell).
+
+   Lot F271 : les blessures reçues par les adversaires ce tour, les cartes
+   défaussées par le joueur ciblé, la force de la carte révélée, « each player
+   other than target player », le permanent activé ce tour, la valeur de mana
+   de la carte défaussée, le dégagement des seuls permanents du joueur ciblé.
    ===================================================================== */
 
 /* —— Ce qui se lisait déjà ———————————————————————————————————————————————— */
@@ -39,3 +44,68 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   return p === 'OwnerDoesntControl' ? o.zone === 'champ' && o.prop !== o.ctrl : g(P, o, p, c, src, ctrl, env);
 })(proprieteDesignee);
 forgeSait('filtre', 'OwnerDoesntControl');
+
+/* —— Lot F271 : la mémoire du tour, encore ————————————————————————————— */
+
+/* Les blessures reçues par chaque joueur ce tour, de toute source, et les
+   permanents dont une capacité a été activée ce tour. */
+noteHistorique = (g => function (P, e) {
+  g(P, e);
+  const h = histoire(P);
+  if (e.t === 'degatsJoueur' && e.n > 0 && e.joueur != null) (h.blessesRecues = h.blessesRecues || {})[e.joueur] = (h.blessesRecues[e.joueur] || 0) + e.n;
+  if (e.t === 'active' && e.id != null) (h.activesTour = h.activesTour || []).push(e.id);
+})(noteHistorique);
+
+/* « An opponent has been dealt damage this turn » (Bloodcrazed Goblin,
+   Antagonism) : les blessures reçues par les adversaires du joueur nommé. */
+const blessuresAdverses = (P, j) => j == null ? 0 : adversaires(P, j).reduce((s, a) => s + ((histoire(P).blessesRecues || {})[a] || 0), 0);
+const JOUEUR_DE_TETE = {
+  PlayerCountPropertyYou: (P, env) => env.ctrl,
+  TriggeredPlayer: (P, env) => { const e = (env.ctx || {}).evt || {}; return e.joueur != null ? e.joueur : e.actif; },
+  TargetedPlayer: (P, env) => (forgeDefinis(P, 'TargetedPlayer', env)[0] || {}).j
+};
+exprEtendue = (g => function (P, tete, q, env) {
+  if (q === 'DamageToOppsThisTurn') {
+    if (tete === 'PlayerCountOpponents') return adversaires(P, env.ctrl).reduce((s, a) => s + blessuresAdverses(P, a), 0);
+    if (JOUEUR_DE_TETE[tete]) return blessuresAdverses(P, JOUEUR_DE_TETE[tete](P, env));
+  }
+  /* « Return up to X cards, where X is the number of cards that player discarded this turn » (Dream Salvage). */
+  if (tete === 'TargetedPlayer' && q === 'CardsDiscardedThisTurn') { const j = JOUEUR_DE_TETE.TargetedPlayer(P, env); return j == null ? 0 : (histoire(P).defausses || {})[j] || 0; }
+  /* La force de la carte révélée pour payer (Charge of the Forever-Beast). */
+  if (tete === 'Revealed' && /^Card(Power|Toughness)$/.test(q)) {
+    const cp = (env.ctx && env.ctx.coutPaye) || (env.src && env.src.lance && env.src.lance.coutPaye) || {};
+    return (cp.reveles || []).map(id => obj(P, id)).filter(Boolean).reduce((s, x) => s + caracForge(P, x, q), 0);
+  }
+  return g(P, tete, q, env);
+})(exprEtendue);
+forgeSait('expr', 'PlayerCountPropertyYou$DamageToOppsThisTurn', 'TriggeredPlayer$DamageToOppsThisTurn', 'PlayerCountOpponents$DamageToOppsThisTurn',
+  'TargetedPlayer$DamageToOppsThisTurn', 'TargetedPlayer$CardsDiscardedThisTurn', 'Revealed$CardPower', 'Revealed$CardToughness');
+
+/* « Each player other than target player » (Death by Dragons). */
+forgeDefinis = (g => function (P, val, env) {
+  if (String(val || '').trim() !== 'NonTargeted') return g(P, val, env);
+  const t = ciblesForge(P, env, false).map(x => joueurDe(x));
+  return vivants(P).map(J => J.i).filter(j => !t.includes(j)).map(j => ({j}));
+})(forgeDefinis);
+forgeSait('defini', 'NonTargeted');
+
+/* « Target planeswalker that was activated this turn » (Cut Short) ; « a card
+   with the same mana value as the discarded card » (Disciple of Deceit). */
+proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
+  if (p === 'activated') return (histoire(P).activesTour || []).includes(o.id);
+  if (p === 'SharesCMCWith Discarded') {
+    const cp = (env && env.ctx && env.ctx.coutPaye) || {};
+    return objetsDeIds(P, cp.defausses || []).some(x => mvDe(x) === mvDe(o));
+  }
+  return g(P, o, p, c, src, ctrl, env);
+})(proprieteDesignee);
+forgeSait('filtre', 'activated', 'SharesCMCWith Discarded');
+
+/* « Target player untaps all basic lands they control » (Early Harvest) :
+   un dégagement ciblant des joueurs ne touche que leurs permanents. */
+FORGE_API.UntapAll.gen = (g => function* (P, t, env) {
+  const qui = env.op.slot != null ? ciblesForge(P, env, false).map(x => joueurDe(x)).filter(j => j != null) : null;
+  if (!qui) return yield* g(P, t, env);
+  objetsZone(P, 'champ').filter(o => qui.includes(o.ctrl) && forgeValideObjet(P, o, t.ValidCards || 'Permanent', env.src, env.ctrl, env)).forEach(o => degageObjet(P, o));
+})(FORGE_API.UntapAll.gen);
+forgeSait('param', 'UntapAll.ControllerUntaps');

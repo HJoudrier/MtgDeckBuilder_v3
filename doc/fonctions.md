@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2511 fonctions**, 592 modules, 3674 Ko de JavaScript.
+**2512 fonctions**, 592 modules, 3679 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -415,7 +415,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesQ.js`](#jsforgeuniquesqjs) | D'autres tournures rares, suite de js/forgeUniquesP.js | 2 | 251 |
 | [`forgeUniquesR.js`](#jsforgeuniquesrjs) | D'autres tournures rares, suite de js/forgeUniquesQ.js | 7 | 268 |
 | [`forgeUniquesS.js`](#jsforgeuniquessjs) | D'autres tournures rares, suite de js/forgeUniquesR.js | 3 | 280 |
-| [`forgeUniquesT.js`](#jsforgeuniquestjs) | D'autres tournures rares, suite de js/forgeUniquesS.js | 0 | 42 |
+| [`forgeUniquesT.js`](#jsforgeuniquestjs) | D'autres tournures rares, suite de js/forgeUniquesS.js | 1 | 112 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -4998,7 +4998,15 @@ D'autres tournures rares, suite de js/forgeUniquesR.js. *3 fonctions, 280 lignes
 
 ## js/forgeUniquesT.js
 
-D'autres tournures rares, suite de js/forgeUniquesS.js. *0 fonctions, 42 lignes, 2.5 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesS.js. *1 fonctions, 112 lignes, 6.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `blessuresAdverses(P, j)` | « An opponent has been dealt damage this turn » (Bloodcrazed Goblin, Antagonism) : les blessures reçues par les adversaires du joueur nommé. |
+
+| Donnée | Rôle |
+|---|---|
+| `JOUEUR_DE_TETE` | — |
 
 ## js/forgeCiblesPile.js
 
