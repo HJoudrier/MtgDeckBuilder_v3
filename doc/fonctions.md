@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2548 fonctions**, 602 modules, 3846 Ko de JavaScript.
+**2549 fonctions**, 603 modules, 3849 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -426,6 +426,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresB.js`](#jsforgeraresbjs) | D'autres tournures rares, suite de js/forgeRaresA.js | 3 | 263 |
 | [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 5 | 225 |
 | [`forgeRaresD.js`](#jsforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 3 | 266 |
+| [`forgeRaresE.js`](#jsforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 1 | 46 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -5143,6 +5144,14 @@ Lot F308 et suivants : des cartes rares, une à une. *3 fonctions, 266 lignes, 1
 | `sortesDeMarqueurs(P, filtre, env)` | « For each kind of counter on permanents you control » : les sortes de marqueurs que portent les permanents du filtre (`EachType_Permanent.YouCtrl`). |
 | `ignorable(t)` | « Its controller may exile three cards from their graveyard for that player to ignore this effect until end of turn » : une action spéciale, comme celle des Licids (js/forgeLicides.js). |
 | `effetsIgnorables(P, j)` | — |
+
+## js/forgeRaresE.js
+
+Lots F315 et suivants : ce qui manque encore à des. *1 fonctions, 46 lignes, 2.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `marqueursEnZone(o, genre)` | Les marqueurs de temps d'une carte suspendue vivent à part (`o.temps`, js/forgeUniquesM.js) : le dernier ôté la fait lancer, comme à l'entretien. |
 
 ## js/forgeCiblesPile.js
 
