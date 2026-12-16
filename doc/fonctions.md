@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2532 fonctions**, 594 modules, 3725 Ko de JavaScript.
+**2532 fonctions**, 595 modules, 3728 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -418,6 +418,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesT.js`](#jsforgeuniquestjs) | D'autres tournures rares, suite de js/forgeUniquesS.js | 1 | 293 |
 | [`forgeUniquesU.js`](#jsforgeuniquesujs) | D'autres tournures rares, suite de js/forgeUniquesT.js | 10 | 280 |
 | [`forgeUniquesV.js`](#jsforgeuniquesvjs) | D'autres tournures rares, suite de js/forgeUniquesU.js | 5 | 230 |
+| [`forgeUniquesW.js`](#jsforgeuniqueswjs) | D'autres tournures rares, suite de js/forgeUniquesV.js | 0 | 47 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -5054,6 +5055,10 @@ D'autres tournures rares, suite de js/forgeUniquesU.js. *5 fonctions, 230 lignes
 | Donnée | Rôle |
 |---|---|
 | `COULEURS_CINQ` | La mesure lit désormais le filtre entier d'un `Targeted$Valid …` ou d'un `Remembered$Valid …`, argument compris (js/forgeCouverture.js) : ces propriétés passaient sans que le moteur les… |
+
+## js/forgeUniquesW.js
+
+D'autres tournures rares, suite de js/forgeUniquesV.js. *0 fonctions, 47 lignes, 2.5 Ko.*
 
 ## js/forgeCiblesPile.js
 
