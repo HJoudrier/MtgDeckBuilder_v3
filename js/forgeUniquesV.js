@@ -14,6 +14,9 @@
    plus répandue, deux cartes retenues qui partagent une couleur ou un type,
    attaquer une bataille…) ; « can't cast spells with the same name as a
    nontoken permanent ».
+
+   Lot F283 : sauter les phases principales du tour (Fatespinner) ; ôter un
+   marqueur de n'importe quelle sorte d'une créature choisie (Mister Hyde).
    ===================================================================== */
 
 /* —— Défaussée par un adversaire, mise en jeu ————————————————————————————— */
@@ -187,3 +190,40 @@ sortInterdit = (g => function (P, j, o, depuis, d) {
   return g(P, j, o, depuis, d) || !!statiqueQui(P, 'CantBeCast', (t, src, env) => /sharesNameWith NonToken/.test(t.ValidCard || '') &&
     joueurStatique(P, j, t.Caster, src, env) && zoneOuRien(t.Origin, depuis) && forgeValideDef(d, t.ValidCard, src.ctrl, j, o.id, P, src, depuis));
 })(sortInterdit);
+
+/* —— Sauter les phases principales du tour ————————————————————————————————— */
+
+/* Fatespinner : « the player skips each instance of the chosen step or
+   phase this turn » — la phase principale, c'est les deux du tour. */
+FORGE_API.SkipPhase.prepare = (p => function (t, op) {
+  return t.Phase === 'Main' && !t.Step && t.Duration === 'EndOfTurn' && !t.Start ? true : p(t, op);
+})(FORGE_API.SkipPhase.prepare);
+FORGE_API.SkipPhase.gen = (g => function* (P, t, env) {
+  if (t.Phase !== 'Main') return yield* g(P, t, env);
+  for (const j of joueursForge(P, t, env)) (P.sauts = P.sauts || []).push({j, e: 'principale1', finTour: P.tour}, {j, e: 'principale2', finTour: P.tour});
+})(FORGE_API.SkipPhase.gen);
+
+/* —— Un marqueur de n'importe quelle sorte, sur une créature choisie ——————— */
+
+/* Mister Hyde : « remove a counter from a creature you control. If you do,
+   draw a card ». La créature d'abord, parmi celles qui portent un marqueur,
+   puis la sorte si elle en porte plusieurs — l'automate ôte de préférence un
+   -1/-1. `RememberRemoved$` retient un élément par marqueur ôté, que
+   `Count$RememberedSize` compte. */
+const marqueurSorteLibre = t => !!t.Choices && t.CounterType === 'Any' && /^\d+$/.test(t.CounterNum || '1') && !t.ChoiceOptional && !t.UpTo && !t.CounterNumShared;
+FORGE_API.RemoveCounter.prepare = (p => function (t, op) { return marqueurSorteLibre(t) ? true : p.call(this, t, op); })(FORGE_API.RemoveCounter.prepare);
+FORGE_API.RemoveCounter.gen = (g => function* (P, t, env) {
+  if (!marqueurSorteLibre(t)) return yield* g(P, t, env);
+  const sortes = o => Object.keys(o.marq || {}).filter(k => (o.marq[k] || 0) > 0);
+  const ids = P.champ.map(id => obj(P, id)).filter(o => o && sortes(o).length && forgeValideObjet(P, o, t.Choices, env.src, env.ctrl, env)).map(o => o.id);
+  if (!ids.length) return;
+  const [id] = yield* choisitCartes(P, env.ctrl, ids, 1, msg('qv.retirerMarqueur'), undefined, 1);
+  const o = id != null && obj(P, id);
+  if (!o) return;
+  const ss = sortes(o), pref = Math.max(0, ss.indexOf('-1/-1'));
+  const genre = ss.length > 1 ? ss[yield* choisitUn(P, env.ctrl, ss, msg('q.quelMarqueur'), pref, env.ctx.source)] || ss[0] : ss[0];
+  const k = Math.min(o.marq[genre] || 0, +(t.CounterNum || 1));
+  o.marq[genre] -= k; P.ver++;
+  if (k > 0) emet(P, {t: 'marqueurRetire', id: o.id, genre, n: k});
+  if (t.RememberRemoved === 'True') for (let i = 0; i < k; i++) env.ctx.memo.push(-1 - i);
+})(FORGE_API.RemoveCounter.gen);

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2531 fonctions**, 594 modules, 3722 Ko de JavaScript.
+**2532 fonctions**, 594 modules, 3725 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -417,7 +417,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesS.js`](#jsforgeuniquessjs) | D'autres tournures rares, suite de js/forgeUniquesR.js | 3 | 280 |
 | [`forgeUniquesT.js`](#jsforgeuniquestjs) | D'autres tournures rares, suite de js/forgeUniquesS.js | 1 | 293 |
 | [`forgeUniquesU.js`](#jsforgeuniquesujs) | D'autres tournures rares, suite de js/forgeUniquesT.js | 10 | 280 |
-| [`forgeUniquesV.js`](#jsforgeuniquesvjs) | D'autres tournures rares, suite de js/forgeUniquesU.js | 4 | 190 |
+| [`forgeUniquesV.js`](#jsforgeuniquesvjs) | D'autres tournures rares, suite de js/forgeUniquesU.js | 5 | 230 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -5041,7 +5041,7 @@ D'autres tournures rares, suite de js/forgeUniquesT.js. *10 fonctions, 280 ligne
 
 ## js/forgeUniquesV.js
 
-D'autres tournures rares, suite de js/forgeUniquesU.js. *4 fonctions, 190 lignes, 13 Ko.*
+D'autres tournures rares, suite de js/forgeUniquesU.js. *5 fonctions, 230 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5049,6 +5049,7 @@ D'autres tournures rares, suite de js/forgeUniquesU.js. *4 fonctions, 190 lignes
 | `jusquEntretien(t, face)` | Elkin Bottle, Grinning Totem : « until the beginning of your next upkeep, you may play that card ». |
 | `couleursDominantes(P)` | — |
 | `ctrlOuProp(x)` | — |
+| `marqueurSorteLibre(t)` | Mister Hyde : « remove a counter from a creature you control. |
 
 | Donnée | Rôle |
 |---|---|
