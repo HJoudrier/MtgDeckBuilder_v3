@@ -8,6 +8,9 @@
 
    Lot F262 : un lancement par effet à coût réduit (`PlayReduceCost$`) ; un
    nom de la liste qui n'a pas encore été choisi (Garth One-Eye).
+
+   Lot F263 : l'adversaire qui trie devient le joueur choisi (Allure of the
+   Unknown) ; « that opponent may cast » : c'est lui qui décide.
    ===================================================================== */
 
 /* —— Une capacité déclenchée par une arrivée ——————————————————————————— */
@@ -119,3 +122,18 @@ elementsTable = (g => function (face, t, genre, out, vus) {
   return g(face, t, genre, out, vus);
 })(elementsTable);
 forgeSait('param', 'NameCard.ExcludeChosen');
+
+/* —— L'adversaire qui choisit devient le joueur choisi ———————————————————— */
+
+/* Allure of the Unknown, Memories Returning : `SetChosenPlayer$` retient
+   celui qui trie (`Choser$`), que la suite désigne (`ChosenPlayer`) pour
+   lancer la carte ou trier à nouveau. Il est retenu avant le tri, comme le
+   tri le désigne lui-même. */
+FORGE_API.Dig.gen = (g => function* (P, t, env) {
+  if (t.SetChosenPlayer === 'True' && t.Choser && env.src) {
+    const j = joueurDe(forgeDefinis(P, t.Choser, env)[0]);
+    if (j != null) choixDe(P, env.src).joueur = j;
+  }
+  return yield* g(P, t, env);
+})(FORGE_API.Dig.gen);
+forgeSait('param', 'Dig.SetChosenPlayer');
