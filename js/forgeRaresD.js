@@ -1,0 +1,115 @@
+/* =====================================================================
+   js/forgeRaresD.js — Lot F308 et suivants : des cartes rares, une à une
+
+   Chaque lot ajoute ce qui manquait à quelques cartes, vérifié en partie.
+   ===================================================================== */
+
+/* —— F308 ———————————————————————————————————————————————————————————— */
+
+/* « If they do, you may discard a card. If you do, draw a card » : le
+   libellé du choix contraire (`OrString$`), que l'écran dit déjà. */
+forgeSait('param', 'Draw.OrString', 'ChooseCard.OrString');
+
+
+/* « Loses all abilities except mana abilities » (Town-razer Tyrant) : il
+   perd tout, puis ses capacités de mana lui reviennent. */
+animeForge = (g => function (P, objets, t, env) {
+  if (t.RemoveNonManaAbilities !== 'True') return g(P, objets, t, env);
+  g(P, objets, {...t, RemoveAllAbilities: 'True'}, env);
+  objets.filter(o => o && o.anime && o.anime.length && !o.lki).forEach(o => { o.anime[o.anime.length - 1].saufMana = true; });
+})(animeForge);
+capacitesDe = (g => function (P, o) {
+  const r = g(P, o);
+  if (!o || o.zone !== 'champ' || !o.anime || !o.anime.some(a => a.saufMana)) return r;
+  const mana = o.def.capacites.filter(k => k.genre === 'mana' && !r.includes(k));
+  return mana.length ? mana.concat(r) : r;
+})(capacitesDe);
+forgeSait('param', 'Animate.RemoveNonManaAbilities');
+
+/* —— F309 ———————————————————————————————————————————————————————————— */
+
+/* « Until an artifact card or X cards are revealed, whichever comes first »
+   (Thought Dissector) : le temps de la fouille, la bibliothèque n'a que
+   ses X cartes du dessus ; le reste revient dessous, dans le même ordre. */
+FORGE_API.DigUntil.gen = (g => function* (P, t, env) {
+  if (t.MaxRevealed == null) return yield* g(P, t, env);
+  const n = Math.max(0, forgeNombre(P, t.MaxRevealed, env));
+  const bas = P.joueurs.map(J => J.bibliotheque.splice(0, Math.max(0, J.bibliotheque.length - n)));
+  try { yield* g(P, t, env); } finally { P.joueurs.forEach((J, j) => J.bibliotheque.unshift(...bas[j])); }
+})(FORGE_API.DigUntil.gen);
+forgeSait('param', 'DigUntil.MaxRevealed');
+
+/* « If a modular triggered ability would put one or more +1/+1 counters »
+   (Zabaz) : la pose du déclencheur modulaire synthétique (js/forgeMotsClesB.js,
+   `CounterNum$ ModX`) se signale, et le remplacement qui exige cette cause
+   n'est en jeu que pendant elle. */
+FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
+  if (t.CounterNum !== 'ModX') return yield* g(P, t, env);
+  const avant = P.causeModulaire;
+  P.causeModulaire = true;
+  try { yield* g(P, t, env); } finally { P.causeModulaire = avant; }
+})(FORGE_API.PutCounter.gen);
+remplacementsEnJeu = (g => function (P) {
+  const l = g(P);
+  return P.causeModulaire ? l : l.filter(x => !(x.r && x.r.t && x.r.t.ValidCause === 'Triggered.Modular'));
+})(remplacementsEnJeu);
+forgeSait('param', 'AddCounter.ValidCause');
+forgeValeurs('AddCounter.ValidCause', ['Triggered.Modular']);
+
+/* « For each permanent exiled this way, its controller cloaks the top card
+   of their library » (Unexplained Absence) : un camouflage par joueur
+   désigné, autant de fois qu'il est désigné, chacun de sa bibliothèque. */
+FORGE_API.Cloak.gen = (g => function* (P, t, env) {
+  if (!t.DefinedPlayer) return yield* g(P, t, env);
+  const joueurs = forgeDefinis(P, t.DefinedPlayer, env).map(x => joueurDe(x)).filter(j => j != null && !P.joueurs[j].elimine);
+  for (const j of joueurs) yield* g(P, {...t, DefinedPlayer: undefined}, {...env, ctrl: j});
+})(FORGE_API.Cloak.gen);
+forgeSait('param', 'Cloak.DefinedPlayer');
+
+/* —— F310 ———————————————————————————————————————————————————————————— */
+
+/* « For each kind of counter on permanents you control » : les sortes de
+   marqueurs que portent les permanents du filtre (`EachType_Permanent.YouCtrl`). */
+function sortesDeMarqueurs(P, filtre, env) {
+  const l = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, filtre, env.src, env.ctrl, env));
+  return [...new Set(l.flatMap(o => Object.keys(o.marq || {}).filter(g => o.marq[g] > 0)))];
+}
+/* Bribe Taker : pour chaque sorte, un marqueur de cette sorte ou un +1/+1
+   (`AltChoiceForEach$ P1P1`) ; Exotic Pets : pour chaque sorte, un marqueur
+   sur l'une des cartes au choix (`SpecifyCounter$`). */
+FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
+  const m = /^EachType_(.+)$/.exec(t.CounterTypes || '');
+  if (!m) return yield* g(P, t, env);
+  const src = env.src && env.src.id;
+  for (const genre of sortesDeMarqueurs(P, m[1], env)) {
+    if (t.SpecifyCounter === 'True') {
+      const ids = forgeDefinis(P, 'Valid ' + (t.Choices || 'Card.Self'), env).map(o => o.id);
+      const [id] = yield* choisitCartes(P, env.ctrl, ids, 1, msg('q.marqueurOu', {genre}), undefined, 1);
+      if (id != null) poseMarqueurs(P, obj(P, id), genre, 1, env.src);
+      continue;
+    }
+    let g2 = genre;
+    if (t.AltChoiceForEach) {
+      const alt = genreMarqueur(t.AltChoiceForEach), opts = genre === alt ? [genre] : [alt, genre];
+      g2 = opts[opts.length > 1 ? yield* choisitUn(P, env.ctrl, opts, msg('q.sorteMarqueur'), 0, src) : 0];
+    }
+    for (const o of forgeDefinis(P, t.Defined || 'Self', env)) if (o && o.j == null && o.zone === 'champ') poseMarqueurs(P, o, g2, 1, env.src);
+  }
+})(FORGE_API.PutCounter.gen);
+FORGE_API.PutCounter.prepare = (p => (t, op) => /^EachType_/.test(t.CounterTypes || '') ? !t.ValidTgts : p(t, op))(FORGE_API.PutCounter.prepare);
+forgeSait('param', 'PutCounter.AltChoiceForEach', 'PutCounter.SpecifyCounter');
+
+/* « Each player secretly chooses a creature they control and a creature
+   they don't control » (Call to the Void) : deux choix par joueur, que la
+   suite lit ensemble. */
+FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
+  if (t.ControlAndNot !== 'True') return yield* g(P, t, env);
+  const n = forgeNombre(P, t.Amount || 1, env), pris = [];
+  const l = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices || 'Card', env.src, env.ctrl, env));
+  for (const j of joueursForge(P, t, env)) {
+    pris.push(...yield* choisitCartes(P, j, l.filter(o => o.ctrl === j).map(o => o.id), n, msg('qv.choisir'), undefined, n));
+    pris.push(...yield* choisitCartes(P, j, l.filter(o => o.ctrl !== j).map(o => o.id), n, msg('qv.choisir'), undefined, n));
+  }
+  choixDe(P, env.src).cartes = pris;
+})(FORGE_API.ChooseCard.gen);
+forgeSait('param', 'ChooseCard.ControlAndNot');

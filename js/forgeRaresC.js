@@ -112,7 +112,7 @@ forgeSait('param', 'DealDamage.NoRedirection');
 const teteXMax = (P, o, k) => { const op = k && k.effet && k.effet.ops && k.effet.ops[0]; return op && op.t && op.t.XMax ? op : null; };
 const xMaxDe = (P, j, o, op) => Math.max(0, forgeNombre(P, op.t.XMax, {src: o, ctrl: j, ctx: {memo: [], memoJ: [], cibles: []}, face: op.face, op}));
 activeCapacite = (g => function* (P, j, a) {
-  const o = obj(P, a.id), k = o && capacitesDe(P, o)[a.i], op = teteXMax(P, o, k);
+  const o = a && obj(P, a.id), k = o && capacitesDe(P, o)[a.i], op = teteXMax(P, o, k);
   if (!op) return yield* g(P, j, a);
   const avant = [P.xMaxForge, P.xImpose];
   P.xMaxForge = xMaxDe(P, j, o, op);
@@ -169,3 +169,56 @@ prepareDeclencheur = (g => function* (P, t) {
   if (r && t.xPaye) r.x = t.xPaye;
   return r;
 })(prepareDeclencheur);
+
+/* —— F307 ———————————————————————————————————————————————————————————— */
+
+/* « Spend only black mana on X » sur un sort qui commence par retenir une
+   valeur (Drain Life) : la couleur se pose comme pour des dégâts. */
+forgeSait('param', 'StoreSVar.XColor');
+forgeValeurs('StoreSVar.XColor', Object.keys(LETTRE_XCOULEUR));
+capaciteForge = (g => function (def, face, t, jetons) {
+  const r = g(def, face, t, jetons), l = LETTRE_XCOULEUR[t.XColor];
+  if (r && l && t.SP && def.sort && !def.xCouleur) {
+    def.xCouleur = l;
+    if (def.cout && def.cout.x) def.cout = {...def.cout, xCouleur: l};
+  }
+  return r;
+})(capaciteForge);
+
+/* `StoreSVar | Type$ Targeted | Expression$ CardToughness` : la valeur se
+   lit sur la cible, comme `Targeted$CardToughness`. */
+FORGE_API.StoreSVar.prepare = (p => (t, op) => t.Type === 'Targeted' ? /^[A-Za-z.]+$/.test(t.Expression || '') : p(t, op))(FORGE_API.StoreSVar.prepare);
+FORGE_API.StoreSVar.gen = (g => function* (P, t, env) {
+  if (t.Type !== 'Targeted') return yield* g(P, t, env);
+  varsDe(env.ctx)[t.SVar] = forgeNombre(P, 'Targeted$' + t.Expression, env);
+})(FORGE_API.StoreSVar.gen);
+forgeValeurs('StoreSVar.Type', v => /^(Number|Count|CountSVar|Calculate|Targeted)$/.test(v));
+
+/* « While voting, you get an additional vote » (Brago's Representative),
+   « you may vote an additional time » (Ballot Broker) : chaque voix de plus
+   fait revenir le votant dans la liste, juste après lui-même. */
+function voixEnPlus(P, j, cle) {
+  return champDe(P, j).reduce((s, o) => s + o.def.statiques.filter(x => x.s === 'forge' && x.t.Mode === 'Continuous' && x.t.Affected === 'You' && x.t[cle])
+    .reduce((n, x) => n + (+x.t[cle] || 0), 0), 0);
+}
+FORGE_API.Vote.gen = (g => function* (P, t, env) {
+  const votants = forgeDefinis(P, t.Defined || 'Player', env).map(x => joueurDe(x)).filter(j => j != null && !P.joueurs[j].elimine);
+  const plus = new Map();
+  for (const j of votants) {
+    let n = voixEnPlus(P, j, 'AdditionalVote');
+    for (let k = voixEnPlus(P, j, 'AdditionalOptionalVote'); k > 0; k--)
+      if ((yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.voteEnPlus'), defaut: 1, source: env.src && env.src.id})) === 1) n++;
+    if (n) plus.set(j, n);
+  }
+  if (!plus.size) return yield* g(P, t, env);
+  const avant = P.voixEnPlus;
+  P.voixEnPlus = {defini: t.Defined || 'Player', plus};
+  try { yield* g(P, t, env); } finally { P.voixEnPlus = avant; }
+})(FORGE_API.Vote.gen);
+forgeDefinis = (g => function (P, val, env) {
+  const l = g(P, val, env), v = P && P.voixEnPlus;
+  if (!v || val !== v.defini) return l;
+  P.voixEnPlus = null;
+  return l.flatMap(x => { const j = joueurDe(x); return [x, ...Array(v.plus.get(j) || 0).fill(x)]; });
+})(forgeDefinis);
+forgeSait('param', 'Continuous.AdditionalVote', 'Continuous.AdditionalOptionalVote');

@@ -98,6 +98,8 @@ Object.assign(VERSION_FR, {
   'qv.manifester': "Manifester",
   'q.quelMarqueur': "Quel marqueur ?",
   'q.voter': "Voter",
+  'q.voteEnPlus': "Voter une fois de plus ?",
+  'q.marqueurOu': "Sur quelle carte poser un marqueur {genre} ?",
   'qv.cacher': "Cacher",
   'qv.greffer': "Greffer (splice)",
   'qv.engagerConspire': "Engager (conspire)",
