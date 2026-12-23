@@ -83,7 +83,7 @@ function variantesSort(P, j, o, depuis) {
   if (depuis === 'exil' && o.gratuit) { essaie('gratuit', coutManaVide(), null); return r; }
   /* Une permission de jouer d'ailleurs, ou de lancer gratuitement depuis
      la main (js/jeu/jeuPermis.js). */
-  const px = depuis !== 'commandement' && (depuis !== 'main' || statiquesPermis(P).length) ? permisDeJouer(P, j, o) : null;
+  const px = depuis !== 'commandement' && (depuis !== 'main' || statiquesPermis(P).length || d.statiques.some(s => s.t && s.t.MayPlay === 'True')) ? permisDeJouer(P, j, o) : null;
   /* Depuis la main, la permission ne vaut que si elle change le coût : gratuit, ou un autre coût (js/forge/lecture/forgeParamsQ.js). */
   if (px && (depuis !== 'main' || px.s.t.MayPlayWithoutManaCost === 'True' || px.s.t.MayPlayAltManaCost != null)) essaie('permis', coutPermis(P, j, o, depuis, px), autrePermis(d, px));
   const base = coutSort(P, j, o, depuis);
