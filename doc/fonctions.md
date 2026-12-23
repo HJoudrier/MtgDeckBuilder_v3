@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2807 fonctions**, 670 modules, 4456 Ko de JavaScript.
+**2816 fonctions**, 671 modules, 4471 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -24,7 +24,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres2.js`](#jsversionsfrfenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversionsfrfenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversionsfrmagicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
-| [`versions/fr/moteur.js`](#jsversionsfrmoteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 335 |
+| [`versions/fr/moteur.js`](#jsversionsfrmoteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 338 |
 | [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 132 |
 | [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
@@ -40,7 +40,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres2.js`](#jsversionsenfenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversionsenfenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversionsenmagicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
-| [`versions/en/moteur.js`](#jsversionsenmoteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 335 |
+| [`versions/en/moteur.js`](#jsversionsenmoteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 338 |
 | [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 132 |
 | [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
@@ -500,6 +500,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/cartes/forgeDerniersF.js`](#jsforgecartesforgederniersfjs) | Ce qu'une seule carte demandait encore, V | 4 | 282 |
 | [`forge/cartes/forgeDerniersG.js`](#jsforgecartesforgederniersgjs) | Du mana venu d'ailleurs, et teinté | 6 | 133 |
 | [`forge/cartes/forgeDerniersH.js`](#jsforgecartesforgederniershjs) | Ce qu'une seule carte demandait encore, VI | 8 | 269 |
+| [`forge/cartes/forgeDerniersI.js`](#jsforgecartesforgederniersijs) | Ce qu'une seule carte demandait encore, VII | 9 | 233 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -761,7 +762,7 @@ Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes
 
 ## js/versions/fr/moteur.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 335 lignes, 16 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 338 lignes, 16 Ko.*
 
 ## js/versions/fr/moteur2.js
 
@@ -825,7 +826,7 @@ Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, 
 
 ## js/versions/en/moteur.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 335 lignes, 15 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 338 lignes, 15 Ko.*
 
 ## js/versions/en/moteur2.js
 
@@ -1890,7 +1891,7 @@ Exécuter une action choisie à la priorité. *6 fonctions, 289 lignes, 17 Ko.*
 
 ## js/jeu/jeuVariantes.js
 
-Les autres façons de lancer et de payer. *12 fonctions, 234 lignes, 11 Ko.*
+Les autres façons de lancer et de payer. *12 fonctions, 234 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6216,6 +6217,29 @@ Ce qu'une seule carte demandait encore, VI. *8 fonctions, 269 lignes, 20 Ko.*
 | `mvDuCoutLu` | — |
 | `REMPL_RETOUR` | — |
 | `TOXIQUE_PERPETUEL` | « Insects you control perpetually gain toxic 1 » : un mot à valeur, que la carte garde partout. |
+
+## js/forge/cartes/forgeDerniersI.js
+
+Ce qu'une seule carte demandait encore, VII. *9 fonctions, 233 lignes, 15 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `limiteMultiple(t)` | Une permission bornée à N cartes se compte sur ce qui la donne : l'effet, ou le permanent pour ce tour-ci. |
+| `permisEpuise(P, x)` | — |
+| `MAIN_D_AUTRUI(t)` | — |
+| `refletVaut(P, d)` | — |
+| `statiquesSansFin(t, face)` | Des statiques données pour toujours à des cartes de sa main : elles entrent dans la définition de chacune, qui les lit de partout. |
+| `degatsFermes(c)` | — |
+| `cibleNonBloque(P, a, def, cible)` | Non bloqué, l'attaquant peut frapper une créature du défenseur plutôt que lui (Cunning Giant) ; un automate garde le joueur, sauf s'il tue plus gros que ses dégâts. |
+| `fendParArtefact(t)` | — |
+| `detruirait(P, id, valide, env)` | « Counter target spell if it would destroy a land you control » : lu sur les effets du sort, avec ses cibles déjà choisies. |
+
+| Donnée | Rôle |
+|---|---|
+| `PHRASES_CLES` | Des phrases entières que Forge donne pour mots-clés. |
+| `DEGATS_FERMES` | —— Combat, blessures, pile —————————————————————————————————————————————— |
+| `cibleFermee` | — |
+| `FENDUE_PAR_ARTEFACT` | — |
 
 ## js/bots/iaValeur.js
 

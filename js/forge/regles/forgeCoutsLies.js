@@ -59,7 +59,7 @@ CHAMPS_COUTS_B.push('lot', 'retireSur');
 
 function candidatsLies(P, j, o, champ, desc) {
   if (champ === 'defausse' || champ === 'revele') return P.joueurs[j].main.filter(id => id !== o.id && correspond(P, obj(P, id), desc, o, j));
-  return champDe(P, j).filter(x => correspond(P, x, desc, o, j) && (champ === 'sac' ? !sacrificeInterdit(P, x, true) : !x.engage && x.id !== o.id)).map(x => x.id);
+  return champDe(P, j).filter(x => correspond(P, x, desc, o, j) && (champ === 'sac' ? !sacrificeInterdit(P, x, true) : x.id !== o.id && (champ !== 'engageAutres' || !x.engage))).map(x => x.id);
 }
 
 /* Les cartes qu'on peut prendre à cette place sans empêcher de remplir les suivantes. */

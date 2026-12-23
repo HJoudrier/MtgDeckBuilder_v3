@@ -254,7 +254,7 @@ function* degatsCombat(P, passe) {
     /* Butcher Orgg : ses dégâts vont où il veut, bloqué ou non (js/forge/regles/forgeCombatMots.js). */
     if (a.def.params.partageLibre && cible) { coups.push(...yield* partageLibre(P, a, def, cible, force)); continue; }
     /* Thorn Elemental : ses dégâts vont au joueur comme s'il n'était pas bloqué. */
-    if (!cb.bloque.has(aid) || commeNonBloque(P, a)) { if (cible) coups.push([a, cible, force]); continue; }
+    if (!cb.bloque.has(aid) || commeNonBloque(P, a)) { const c = yield* cibleNonBloque(P, a, def, cible); if (c) coups.push([a, c, force]); continue; }
     const bs = (cb.bloquesPar.get(aid) || []).map(id => obj(P, id)).filter(Boolean);
     if (!bs.length) { if (aMot(P, a, MOT.PIETINEMENT) && cible) coups.push([a, cible, force]); continue; }
     for (const [b, n] of yield* repartition(P, a, bs, force, cible)) { const c = b || cible; if (c) coups.push(...coupsPietinePW(P, a, c, n, !b)); }

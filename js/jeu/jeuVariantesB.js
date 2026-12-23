@@ -15,7 +15,7 @@ function variantesEtendues(P, j, o, depuis, essaie) {
     (d.statiques || []).forEach((s, i) => {
       if (s.s !== 'forge' || s.t.Mode !== 'AlternativeCost') return;
       const env = {face: s.face, ctx: {cibles: [], memo: [], memoJ: []}, src: o, ctrl: j, op: {}, base: true};
-      const c = coutForge(s.t.Cost);
+      const c = coutForge(s.t.XAlternative === 'Count$CardManaCost' ? String(mvDe(o)) : s.t.Cost);
       if (c && conditionForge(P, s.t, env)) essaie('alt' + i, coutSort(P, j, o, depuis, c.cout.mana), autresCout(c.cout));
     });
     if (d.dash) essaie('dash', coutSort(P, j, o, depuis, d.dash.mana), autresCout(d.dash));
