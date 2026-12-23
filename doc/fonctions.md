@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2760 fonctions**, 658 modules, 4314 Ko de JavaScript.
+**2764 fonctions**, 659 modules, 4325 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -166,7 +166,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/motsCles/forgeMotsClesB.js`](#jsforgemotsclesforgemotsclesbjs) | Les mots-clés des permanents, suite | 5 | 170 |
 | [`forge/motsCles/forgeMotsClesC.js`](#jsforgemotsclesforgemotsclescjs) | Les mots-clés de lancement, suite | 14 | 219 |
 | [`forge/motsCles/forgeMotsClesD.js`](#jsforgemotsclesforgemotsclesdjs) | Les mots-clés des permanents, troisième partie | 8 | 247 |
-| [`forge/motsCles/forgeMotsClesE.js`](#jsforgemotsclesforgemotsclesejs) | Les mots-clés de lancement, II | 10 | 281 |
+| [`forge/motsCles/forgeMotsClesE.js`](#jsforgemotsclesforgemotsclesejs) | Les mots-clés de lancement, II | 10 | 285 |
 | [`forge/regles/forgeEffetsI.js`](#jsforgereglesforgeeffetsijs) | Les effets nouveaux, II | 4 | 287 |
 | [`forge/regles/forgeAuras.js`](#jsforgereglesforgeaurasjs) | Les auras de joueur, Bestow, Reconfigure | 3 | 104 |
 | [`forge/forgeDefinition.js`](#jsforgeforgedefinitionjs) | D'un script de Forge à une définition de jeu | 13 | 337 |
@@ -204,7 +204,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/lecture/forgeChoixC.js`](#jsforgelectureforgechoixcjs) | Choisir, défausser, répéter, sacrifier : ce que les | 3 | 217 |
 | [`forge/lecture/forgeExprC.js`](#jsforgelectureforgeexprcjs) | Des quantités de plus | 1 | 102 |
 | [`forge/lecture/forgeExprD.js`](#jsforgelectureforgeexprdjs) | Des quantités sur les joueurs | 3 | 147 |
-| [`forge/lecture/forgeDefiniC.js`](#jsforgelectureforgedefinicjs) | Ce que `Defined$` désigne encore | 0 | 63 |
+| [`forge/lecture/forgeDefiniC.js`](#jsforgelectureforgedefinicjs) | Ce que `Defined$` désigne encore | 1 | 71 |
 | [`forge/regles/forgeStatiquesC.js`](#jsforgereglesforgestatiquescjs) | Des statiques que la construction refusait | 1 | 55 |
 | [`forge/regles/forgeStatiquesD.js`](#jsforgereglesforgestatiquesdjs) | Des statiques que le moteur ne connaissait pas | 10 | 164 |
 | [`forge/regles/forgeInterditsB.js`](#jsforgereglesforgeinterditsbjs) | Ce qu'on ne peut pas faire, II | 0 | 51 |
@@ -488,6 +488,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeMaitrises.js`](#jsforgereglesforgemaitrisesjs) | Maîtriser les quatre éléments | 1 | 40 |
 | [`forge/regles/forgePiecesNotees.js`](#jsforgereglesforgepiecesnoteesjs) | Des pièces que l'on retient | 1 | 37 |
 | [`forge/cartes/forgeCommanderRestesB.js`](#jsforgecartesforgecommanderrestesbjs) | D'autres commandants et leurs voisins | 5 | 215 |
+| [`forge/regles/forgeMuets.js`](#jsforgereglesforgemuetsjs) | Des sorts compris, et pourtant sans effet | 3 | 154 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -3020,7 +3021,7 @@ Les mots-clés des permanents, troisième partie. *8 fonctions, 247 lignes, 14 K
 
 ## js/forge/motsCles/forgeMotsClesE.js
 
-Les mots-clés de lancement, II. *10 fonctions, 281 lignes, 17 Ko.*
+Les mots-clés de lancement, II. *10 fonctions, 285 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3473,7 +3474,11 @@ Des quantités sur les joueurs. *3 fonctions, 147 lignes, 9.9 Ko.*
 
 ## js/forge/lecture/forgeDefiniC.js
 
-Ce que `Defined$` désigne encore. *0 fonctions, 63 lignes, 4.3 Ko.*
+Ce que `Defined$` désigne encore. *1 fonctions, 71 lignes, 4.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `sacrifiesDe(env)` | Ce qui vient d'être sacrifié : par l'effet, sinon au coût de la capacité, sinon au coût du sort lui-même (Endemic Plague), que lui seul retient. |
 
 ## js/forge/regles/forgeStatiquesC.js
 
@@ -5145,7 +5150,7 @@ D'autres tournures rares, suite de js/forge/cartes/forgeUniquesS.js. *1 fonction
 |---|---|
 | `JOUEUR_DE_TETE` | — |
 | `PARAMS_AFFICHES` | Le titre d'une annonce, l'invite d'un choix, un message au journal de Forge : ils décrivent ce que le joueur voit, sans rien changer au jeu. |
-| `JUGE_DEPUIS` | `TargetedCard.sameName`, `Remembered.sameName` (Surgical Extraction, Extirpate, Crumble to Dust, Lobotomy), `Targeted.Creature+sameName` (Bifurcate), `Targeted.Equipment+Attached` (Fires… |
+| `JUGE_DEPUIS` | `TargetedCard.sameName`, `Remembered.sameName` (Surgical Extraction, Extirpate, Crumble to Dust, Lobotomy), `Targeted.Creature+sameName` (Bifurcate), `Aura.AttachedTo Targeted` (Strip… |
 | `JUGE_DEPUIS_MOT` | — |
 
 ## js/forge/cartes/forgeUniquesU.js
@@ -6020,6 +6025,16 @@ D'autres commandants et leurs voisins. *5 fonctions, 215 lignes, 15 Ko.*
 |---|---|
 | `RACHAT_OFFERT` | « The next time you cast an instant or sorcery spell from your hand this turn, put that card into your hand » : deux effets emboîtés dans le script, un rachat offert au prochain sort… |
 | `MOTS_A_OBJET` | « The same is true for fear, … landwalk, protection » : ces mots portent un objet, et se partagent tels que chacun les a. |
+
+## js/forge/regles/forgeMuets.js
+
+Des sorts compris, et pourtant sans effet. *3 fonctions, 154 lignes, 10 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `texteSoutien(qui, n)` | — |
+| `estUnSort(def)` | —— Le sort lui-même ——————————————————————————————————————————————— |
+| `joueurAbrite(P, c, ctrl)` | — |
 
 ## js/bots/iaValeur.js
 

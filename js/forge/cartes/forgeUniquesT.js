@@ -280,15 +280,15 @@ effetCiblable = (g => function (P, j, src, effet, couleurs) {
 /* —— Un filtre jugé depuis une autre carte ———————————————————————————————— */
 
 /* `TargetedCard.sameName`, `Remembered.sameName` (Surgical Extraction, Extirpate, Crumble to Dust, Lobotomy), `Targeted.Creature+sameName`
-   (Bifurcate), `Targeted.Equipment+Attached` (Fires of Mount Doom), `Triggered.Other+sharesPermanentTypeWith` (Cloudstone Curio) : le premier
+   (Bifurcate), `Aura.AttachedTo Targeted` (Strip Bare), `Targeted.Equipment+Attached` (Fires of Mount Doom), `Triggered.Other+sharesPermanentTypeWith` (Cloudstone Curio) : le premier
    mot n'est pas un type, il dit de quelle carte se juge le reste. Pris pour un type, que rien ne porte, il ne trouvait jamais rien. */
 const JUGE_DEPUIS = {Targeted: 'Targeted', TargetedCard: 'Targeted', Remembered: 'Remembered', RememberedCard: 'Remembered', Triggered: 'TriggeredCard', TriggeredCard: 'TriggeredCard', TriggeredAttacker: 'TriggeredAttacker'};
-const JUGE_DEPUIS_MOT = /(^|,)\s*(Targeted|TargetedCard|Remembered|RememberedCard|Triggered|TriggeredCard|TriggeredAttacker)\./;
+const JUGE_DEPUIS_MOT = /(^|,)\s*(Targeted|TargetedCard|Remembered|RememberedCard|Triggered|TriggeredCard|TriggeredAttacker)(?=[.,]|$)/;
 forgeValideObjet = (g => function (P, o, valid, src, ctrl, env, base) {
   const r = g(P, o, valid, src, ctrl, env, base);
   if (r || !o || !P || !env || typeof valid !== 'string' || !JUGE_DEPUIS_MOT.test(valid)) return r;
   return valid.split(',').some(clause => {
-    const m = /^(\w+)\.(.+)$/.exec(clause.trim());
+    const m = /^(\w+)\.(.+)$/.exec(clause.trim() + (clause.includes('.') ? '' : '.Self'));
     return !!m && !!JUGE_DEPUIS[m[1]] && forgeDefinis(P, JUGE_DEPUIS[m[1]], env).some(x => x && x.j == null && x.def &&
       (!m[2].split('+').includes('Attached') || o.att === x.id) && g(P, o, 'Card.' + m[2], x, ctrl, env, base));
   });
