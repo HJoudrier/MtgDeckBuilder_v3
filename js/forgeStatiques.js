@@ -189,6 +189,9 @@ function statiquesForgeSur(P, o) {
   return r;
 }
 
+/* D'où l'on lance ce sort : la zone où il est, ou celle d'où il est venu sur la pile (« spells you cast from exile cost {1} less »). */
+const zoneDeLancement = o => o.zone === 'pile' ? (o.lance || {}).depuis || null : o.zone;
+
 /* Les réductions et les hausses de coût de Forge pour un sort que `j`
    lance : `[plus, moins]`. */
 function coutsForge(P, j, o) {
@@ -206,9 +209,9 @@ function coutsForge(P, j, o) {
     if ((t.Type && t.Type !== 'Spell') || t.ValidTarget || t.Cost || t.Color || t.Relative === 'True' || (t.ValidSpell && !/^Spell/.test(t.ValidSpell))) continue;
     if (t.Activator === 'You' && j !== src.ctrl) continue;
     if (t.Activator === 'Opponent' && j === src.ctrl) continue;
-    if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src)) continue;
+    if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src, zoneDeLancement(o), envCout(src, s))) continue;
     /* « The first creature spell you cast each turn » : aucun sort pareil lancé avant. */
-    if (t.OnlyFirstSpell === 'True' && P.joueurs[j].sortsTour.some(d => !t.ValidCard || forgeValideDef(d, t.ValidCard, src.ctrl, j))) continue;
+    if (t.OnlyFirstSpell === 'True' && P.joueurs[j].sortsTour.some(d => !t.ValidCard || forgeValideDef(d, t.ValidCard, src.ctrl, j, null, P, src, null, envCout(src, s)))) continue;
     const env = envCout(src, s);
     if (!conditionForge(P, t, env)) continue;
     const n = forgeNombre(P, t.Amount || 1, env);
@@ -229,7 +232,7 @@ function reductionParCibles(P, j, o, effets) {
     const t = s.t;
     if (s.s !== 'forge' || (t.Mode !== 'ReduceCost' && t.Mode !== 'RaiseCost') || !t.ValidTarget || t.Cost || (t.Type && t.Type !== 'Spell')) continue;
     if ((t.Activator === 'You' && j !== src.ctrl) || (t.Activator === 'Opponent' && j === src.ctrl)) continue;
-    if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id)) continue;
+    if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src, zoneDeLancement(o), envCout(src, s))) continue;
     const env = envCout(src, s);
     if (!cibles.some(c => c.j != null ? forgeValideJoueur(P, c.j, t.ValidTarget, src.ctrl, env) : forgeValideObjet(P, c, t.ValidTarget, src, src.ctrl, env, true))) continue;
     if (conditionForge(P, t, env)) n += (t.Mode === 'ReduceCost' ? 1 : -1) * forgeNombre(P, t.Amount || 1, env);

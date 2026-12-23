@@ -202,7 +202,7 @@ function* choisitCibles(P, j, src, slots, couleurs, extra) {
       .filter(c => !sl.choisisseur || !sl.controle || (typeof c === 'number' ? (obj(P, c) || {}).ctrl : c.j) === qui);
     if (cands.length < sl.min) return null;
     if (!cands.length) { choix.push([]); continue; }
-    const plafond = sl.maxExpr ? Math.max(sl.min, forgeNombre(P, sl.maxExpr, {face: sl.maxFace || {svars: {}}, ctx: {cibles: [], memo: [], memoJ: [], x: (src && src.xAnnonce) || 0, ...(P.ctxCibles || {})}, src, ctrl: j, op: {}})) : sl.max;
+    const plafond = sl.maxExpr ? Math.max(sl.min, forgeNombre(P, sl.maxExpr, {face: sl.maxFace || {svars: {}}, ctx: {memo: [], memoJ: [], x: (src && src.xAnnonce) || 0, ...(P.ctxCibles || {}), cibles: choix}, src, ctrl: j, op: {}})) : sl.max;
     const max = Math.min(plafond, cands.length);
     /* « Exactly X targets » : X est annoncé avant les cibles (js/forgeInstantsG.js). */
     if (sl.minX && cands.length < plafond) return null;

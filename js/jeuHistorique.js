@@ -37,7 +37,7 @@ function noteHistorique(P, e) {
       /* Infliger des dégâts de combat au monarque prend la couronne. */
       if (e.t === 'degatsJoueur' && e.combat && P.monarque === e.joueur) { const s = obj(P, e.source) || P.lkis.get(e.source); if (s && s.ctrl != null && s.ctrl !== P.monarque) { const avant = P.monarque; P.monarque = s.ctrl; emet(P, {t: 'monarque', joueur: s.ctrl, avant}); } }
       break;
-    case 'sacrifie': plusUn(h.sacrifies, e.joueur); break;
+    case 'sacrifie': plusUn(h.sacrifies, e.joueur); (h.sacrifiesQui = h.sacrifiesQui || []).push({j: e.joueur, lki: e.lki}); break;
     case 'defausse': plusUn(h.defausses, e.joueur); break;
     case 'marqueur': h.marqueurs += e.n || 0; break;
     /* Les activations du tour, pour `Count$ThisTurnActivated` (js/forgeActivationsB.js). */

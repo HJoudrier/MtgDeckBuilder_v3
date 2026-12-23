@@ -103,7 +103,7 @@ coutSort = (g => function (P, j, o, depuis, imprime) {
     const t = s.t;
     if (!t.Color || t.IgnoreGeneric !== 'True' || src.id === o.id || (t.Type && t.Type !== 'Spell') || t.ValidTarget || t.Cost) continue;
     if ((t.Activator === 'You' && j !== src.ctrl) || (t.Activator === 'Opponent' && j === src.ctrl)) continue;
-    if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src)) continue;
+    if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src, zoneDeLancement(o), envCout(src, s))) continue;
     const env = envCout(src, s);
     if (!conditionForge(P, t, env)) continue;
     const fois = forgeNombre(P, t.Amount || 1, env), couleurs = {};

@@ -106,7 +106,7 @@ function coutsParCible(P, j, o, cibles) {
     if (s.s !== 'forge' || !t || (t.Mode !== 'ReduceCost' && t.Mode !== 'RaiseCost') || t.Relative !== 'True') continue;
     const m = PAR_CIBLE.exec(s.face.svars[t.Amount] || '');
     if (!m || (t.Activator === 'You' && j !== src.ctrl) || (t.Activator === 'Opponent' && j === src.ctrl)) continue;
-    if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id)) continue;
+    if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src, zoneDeLancement(o), envCout(src, s))) continue;
     const env = envCout(src, s);
     if (!conditionForge(P, t, env)) continue;
     const k = cibles.filter(c => !m[1] || (typeof c !== 'object' && forgeValideObjet(P, obj(P, c), m[1], src, src.ctrl, env))).length;

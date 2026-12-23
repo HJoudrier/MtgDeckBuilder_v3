@@ -181,8 +181,8 @@ FORGE_API.ChangeZoneAll.gen = (g => function* (P, t, env) {
 /* « A spell with mana value equal to the chosen number » (Ominous Lockbox) :
    un filtre de déclencheur qui compare à une expression (`cmcEQCount$…`)
    la calcule depuis la source, que le jugement sans contexte ignorait. */
-forgeValideDef = (g => function (def, valid, ctrl, lanceur, id, P = null, source = null, depuis = null) {
-  if (!P || !source || source.def == null || !/(cmc|power|toughness)(EQ|NE|LT|LE|GT|GE)[A-Za-z]+\$/.test(String(valid || ''))) return g(def, valid, ctrl, lanceur, id, P, source, depuis);
+forgeValideDef = (g => function (def, valid, ctrl, lanceur, id, P = null, source = null, depuis = null, env = null) {
+  if (!P || !source || source.def == null || !/(cmc|power|toughness)(EQ|NE|LT|LE|GT|GE)[A-Za-z]+\$/.test(String(valid || ''))) return g(def, valid, ctrl, lanceur, id, P, source, depuis, env);
   const pseudo = {id, def, lki: true, zone: 'pile', ctrl: lanceur, prop: lanceur, types: def.types, sousTypes: def.sousTypes,
     supers: def.supers, couleurs: def.couleurs, mots: def.mots, force: def.force || 0, endurance: def.endurance || 0, marq: {},
     cmd: !!P && id != null && !!(obj(P, id) || {}).cmd, ...(depuis ? {lance: {par: lanceur, depuis}} : {})};

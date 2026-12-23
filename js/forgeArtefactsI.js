@@ -48,7 +48,8 @@ forgeEffet('ChangeCombatants', ['Attacking', 'Defined'], function* (P, t, env) {
     const proprio = a.ctrl, autres = vivants(P).map(J => J.i).filter(i => i !== proprio);
     if (!autres.length) continue;
     let d;
-    if (t.Attacking === 'RememberedPlayer') d = env.ctx.memoJ[0];
+    /* « They're now attacking target player » (Portal Manipulator) : le joueur visé d'abord. */
+    if (t.Attacking === 'TargetedPlayer') d = ([].concat(...env.ctx.cibles).find(c => c && typeof c === 'object' && c.j != null) || {}).j;
     else d = autres[yield* choisitUn(P, env.ctrl, autres.map(i => P.joueurs[i].nom), msg('q.queAttaque', {carte: a.def.nom}), 0, env.ctx.source)];
     if (d == null || d === proprio) continue;
     cb.attaquants.set(a.id, {j: d});

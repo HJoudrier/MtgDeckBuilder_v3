@@ -246,7 +246,7 @@ forgeSait('expr', 'RememberedLKI$CardNumColors');
    retient donc aussi. */
 noteHistorique = (g => function (P, e) {
   g(P, e);
-  if (e.t === 'lance' && e.def) (histoire(P).lances = histoire(P).lances || []).push({def: e.def, j: e.joueur, id: e.id});
+  if (e.t === 'lance' && e.def) (histoire(P).lances = histoire(P).lances || []).push({def: e.def, j: e.joueur, id: e.id, depuis: e.depuis});
 })(noteHistorique);
 exprEtendue = (g => function (P, tete, q, env) {
   const k = tete === 'Count' && /^CastSinceBeginningOfYourLastTurn_(.+)$/.exec(q);

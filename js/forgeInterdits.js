@@ -63,13 +63,13 @@ forgeSait('param', 'CantAttack,CantBlock,CantBeActivated.ValidCard', 'CantBlock,
 function sortInterdit(P, j, o, depuis, d) {
   return !!statiqueQui(P, 'CantBeCast', (t, src, env) => {
     if (!joueurStatique(P, j, t.Caster, src, env) || !zoneOuRien(t.Origin, depuis)) return false;
-    if (t.ValidCard && !forgeValideDef(d, t.ValidCard, src.ctrl, j, o.id, null, null, depuis)) return false;
+    if (t.ValidCard && !forgeValideDef(d, t.ValidCard, src.ctrl, j, o.id, P, src, depuis, env)) return false;
     if (t.OnlySorcerySpeed === 'True' && enPhasePrincipale(P, j)) return false;
     /* Marisi : pas de sort pendant le combat. Lavinia : pas de sort plus cher que le nombre de terrains du lanceur. */
     if (t.Phases && !dansPhases(P, t.Phases)) return false;
     if (t.cmcGT && mvDe(o) <= (t.cmcGT === 'Land' ? champDe(P, j).filter(l => estType(l, 'land')).length : forgeNombre(P, t.cmcGT, env))) return false;
     if (t.NumLimitEachTurn) {
-      const deja = P.joueurs[j].sortsTour.filter(x => !t.ValidCard || forgeValideDef(x, t.ValidCard, src.ctrl, j)).length;
+      const deja = P.joueurs[j].sortsTour.filter(x => !t.ValidCard || forgeValideDef(x, t.ValidCard, src.ctrl, j, null, P, src, null, env)).length;
       if (deja < forgeNombre(P, t.NumLimitEachTurn, env)) return false;
     }
     return true;
@@ -79,7 +79,7 @@ function sortInterdit(P, j, o, depuis, d) {
 /* « You may cast creature spells as though they had flash ». */
 function flashAccorde(P, j, o, d) {
   return !!statiqueQui(P, 'CastWithFlash', (t, src, env) => joueurStatique(P, j, t.Caster, src, env) &&
-    (!t.ValidCard || forgeValideDef(d, t.ValidCard, src === o ? j : src.ctrl, j, o.id)), o);
+    (!t.ValidCard || forgeValideDef(d, t.ValidCard, src === o ? j : src.ctrl, j, o.id, P, src, null, env)), o);
 }
 
 /* Quelqu'un peut-il recevoir le flash d'une statique, d'un permanent ou
