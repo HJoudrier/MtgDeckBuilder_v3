@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2911 fonctions**, 694 modules, 4672 Ko de JavaScript.
+**2922 fonctions**, 698 modules, 4683 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -16,6 +16,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/analyses2.js`](#jsversionsfranalyses2js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/fr/analyses3.js`](#jsversionsfranalyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 120 |
 | [`versions/fr/simSeries.js`](#jsversionsfrsimseriesjs) | Le dictionnaire français : les courbes d'un lot, tour après tour | 0 | 42 |
+| [`versions/fr/simDetails.js`](#jsversionsfrsimdetailsjs) | Le dictionnaire français : la marge d'un gain, la durée d'un lot, les victoires selon le départ | 0 | 28 |
 | [`versions/fr/atelier.js`](#jsversionsfratelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 271 |
 | [`versions/fr/atelier2.js`](#jsversionsfratelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 275 |
 | [`versions/fr/atelier3.js`](#jsversionsfratelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 172 |
@@ -33,6 +34,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/analyses2.js`](#jsversionsenanalyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses3.js`](#jsversionsenanalyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 120 |
 | [`versions/en/simSeries.js`](#jsversionsensimseriesjs) | Le dictionnaire anglais : les courbes d'un lot, tour après tour | 0 | 42 |
+| [`versions/en/simDetails.js`](#jsversionsensimdetailsjs) | Le dictionnaire anglais : la marge d'un gain, la durée d'un lot, les victoires selon le départ | 0 | 28 |
 | [`versions/en/atelier.js`](#jsversionsenatelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 271 |
 | [`versions/en/atelier2.js`](#jsversionsenatelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 275 |
 | [`versions/en/atelier3.js`](#jsversionsenatelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 172 |
@@ -607,7 +609,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`simulation/simCartes.js`](#jssimulationsimcartesjs) | D'un nom de carte à sa fiche de jeu | 10 | 132 |
 | [`simulation/simSources.js`](#jssimulationsimsourcesjs) | Ce qui peut s'asseoir à un siège de la simulation | 9 | 50 |
 | [`simulation/simPreparation.js`](#jssimulationsimpreparationjs) | D'un deck à un siège de table | 13 | 145 |
-| [`simulation/simStats.js`](#jssimulationsimstatsjs) | Ce qu'on retient d'une partie, et d'un lot | 8 | 128 |
+| [`simulation/simStats.js`](#jssimulationsimstatsjs) | Ce qu'on retient d'une partie, et d'un lot | 8 | 130 |
+| [`simulation/simIncertitude.js`](#jssimulationsimincertitudejs) | Ce qu'un chiffre d'un lot vaut vraiment | 6 | 55 |
+| [`simulation/simDetails.js`](#jssimulationsimdetailsjs) | La durée des parties, et ce qui les décide tôt | 5 | 74 |
 | [`simulation/simStockage.js`](#jssimulationsimstockagejs) | Les résultats des lots, gardés et comparés | 9 | 67 |
 | [`simulation/simulation.js`](#jssimulationsimulationjs) | Un lot de parties, par tranches | 11 | 155 |
 | [`simulation/simSection.js`](#jssimulationsimsectionjs) | La section « Simulation », sous « Construire » | 9 | 146 |
@@ -615,7 +619,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/forgeDepot.js`](#jsforgeforgedepotjs) | Les scripts de cartes de Forge, téléchargés et gardés | 15 | 215 |
 | [`forge/forgeVue.js`](#jsforgeforgevuejs) | Les cartes Forge sous les yeux | 11 | 171 |
 | [`graphe/lectureGraphe.js`](#jsgraphelecturegraphejs) | Quelle lecture pour le graphe : le script ou le texte | 8 | 115 |
-| [`simulation/simResultats.js`](#jssimulationsimresultatsjs) | Les résultats d'un lot, l'historique, le classement | 8 | 112 |
+| [`simulation/simResultats.js`](#jssimulationsimresultatsjs) | Les résultats d'un lot, l'historique, le classement | 8 | 115 |
 | [`simulation/simSeries.js`](#jssimulationsimseriesjs) | Les courbes d'un lot : chaque mesure, tour après tour | 5 | 112 |
 | [`socle/outils.js`](#jssocleoutilsjs) | Menue monnaie de l'atelier | 5 | 53 |
 | [`socle/theme.js`](#jssoclethemejs) | Le thème clair et le thème sombre | 4 | 59 |
@@ -751,6 +755,10 @@ Le dictionnaire français : le graphe, l'analyse du deck, les simulations. *0 fo
 
 Le dictionnaire français : les courbes d'un lot, tour après tour. *0 fonctions, 42 lignes, 2.6 Ko.*
 
+## js/versions/fr/simDetails.js
+
+Le dictionnaire français : la marge d'un gain, la durée d'un lot, les victoires selon le départ. *0 fonctions, 28 lignes, 1.7 Ko.*
+
 ## js/versions/fr/atelier.js
 
 Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 271 lignes, 19 Ko.*
@@ -818,6 +826,10 @@ Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonc
 ## js/versions/en/simSeries.js
 
 Le dictionnaire anglais : les courbes d'un lot, tour après tour. *0 fonctions, 42 lignes, 2.4 Ko.*
+
+## js/versions/en/simDetails.js
+
+Le dictionnaire anglais : la marge d'un gain, la durée d'un lot, les victoires selon le départ. *0 fonctions, 28 lignes, 1.6 Ko.*
 
 ## js/versions/en/atelier.js
 
@@ -7971,7 +7983,7 @@ D'un deck à un siège de table. *13 fonctions, 145 lignes, 7.6 Ko.*
 
 ## js/simulation/simStats.js
 
-Ce qu'on retient d'une partie, et d'un lot. *8 fonctions, 128 lignes, 6.7 Ko.*
+Ce qu'on retient d'une partie, et d'un lot. *8 fonctions, 130 lignes, 6.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7983,6 +7995,36 @@ Ce qu'on retient d'une partie, et d'un lot. *8 fonctions, 128 lignes, 6.7 Ko.*
 | `nouvelleSerie(N)` | Ce que chaque deck de la table a relevé, tour après tour (js/jeu/jeuSeries.js) : pour chaque mesure et chaque tour de ce joueur, le nombre de parties qui l'ont atteint, la somme et la… |
 | `cumuleSerie(acc, P, places)` | Verser une partie dans le cumul. `places[k]` : le deck assis au siège k. Une partie en erreur ne dit rien de fiable. |
 | `resumeSerie(acc)` | Le cumul rendu en [parties, moyenne, écart-type] : l'écart-type de l'échantillon (n − 1), nul quand une seule partie a atteint ce tour. |
+
+## js/simulation/simIncertitude.js
+
+Ce qu'un chiffre d'un lot vaut vraiment. *6 fonctions, 55 lignes, 3.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `ecartProportions(k1, n1, k2, n2)` | L'intervalle à 95 % de l'écart entre deux proportions, k1/n1 − k2/n2, par la méthode de Newcombe : les intervalles de Wilson des deux, combinés. |
+| `verdictEcart(e)` | Ce qu'un écart permet de conclure. |
+| `margeSVG(val, bas, haut, min, max, repere, classe = '')` | Le point, sa marge et le repère, sur une échelle commune à toutes les lignes. |
+| `pointsSignes(x)` | Un écart en points de pourcentage, avec son signe. |
+| `ecartsCartes(cartes)` | L'écart de chaque carte, et l'échelle qui les contient tous : celle des cartes assez vues, arrondie à dix points, cinquante au plus. |
+| `gainHTML(ecart, max)` | Les deux cases d'une carte : son gain et sa marge, puis le dessin et ce qu'on peut en conclure. |
+
+## js/simulation/simDetails.js
+
+La durée des parties, et ce qui les décide tôt. *5 fonctions, 74 lignes, 4.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `parTranche(jouees, cle, bornes)` | Combien de parties et de victoires dans chaque tranche d'une mesure. |
+| `dureeHTML(lot)` | — |
+| `trancheHTML(label, [n, v], moyenneLot)` | Une ligne par tranche : le taux, sa marge, et la moyenne du lot pour repère. |
+| `selonHTML(titre, tranches, labels, r)` | — |
+| `detailsLotHTML(lot)` | Le bloc : la durée, puis les victoires selon le départ. |
+
+| Donnée | Rôle |
+|---|---|
+| `TRANCHES_MULL` | Les tranches : la borne basse de chacune, dans l'ordre. |
+| `DUREE_COLONNES` | Au-delà, les colonnes deviennent illisibles sur un téléphone : on groupe les tours. |
 
 ## js/simulation/simStockage.js
 
@@ -8148,7 +8190,7 @@ Quelle lecture pour le graphe : le script ou le texte. *8 fonctions, 115 lignes,
 
 ## js/simulation/simResultats.js
 
-Les résultats d'un lot, l'historique, le classement. *8 fonctions, 112 lignes, 7.7 Ko.*
+Les résultats d'un lot, l'historique, le classement. *8 fonctions, 115 lignes, 7.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|

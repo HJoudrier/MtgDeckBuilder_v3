@@ -61,6 +61,8 @@ function agrege(recs, N, terrains) {
     n, v, d, nul, erreurs: recs.length - n, taux: n ? v / n : 0, bas, haut, N,
     indice: n ? v / n * N : 0, indiceBas: bas * N, indiceHaut: haut * N,
     parPlace, victoiresPar, causes, histo,
+    /* Les victoires selon les mulligans et les terrains du quatrième tour (js/simulation/simDetails.js). */
+    parMull: parTranche(jouees, 'mull', TRANCHES_MULL), parT4: parTranche(jouees, 't4', TRANCHES_T4),
     tourVictoire: moyenne(jouees.filter(r => r.res === 'v').map(r => r.toursT)),
     tourDefaite: moyenne(jouees.filter(r => r.res === 'd').map(r => r.toursT)),
     rondes: moyenne(jouees.map(r => r.rondes)),
