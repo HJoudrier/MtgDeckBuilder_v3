@@ -45,7 +45,13 @@ forgeDeclenche = (g => function (P, ec, e, s) {
 
 forgeMode('Evolved', ['ValidCard'], (P, t, e, s, env) => e.t === 'evolue' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env));
 forgeMode('BecomesCrewed', ['ValidCard'], (P, t, e, s, env) => e.t === 'equipe' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env));
-forgeMode('LosesGame', ['ValidPlayer'], (P, t, e, s, env) => e.t === 'perdPartie' && joueurOuRien(P, e.joueur, t.ValidPlayer, s, env));
+/* Le perdant se juge comme il était en jeu : éliminé, il ne répond plus à aucun filtre, et « whenever a player loses the game » ne s'entendait jamais. */
+forgeMode('LosesGame', ['ValidPlayer'], (P, t, e, s, env) => {
+  if (e.t !== 'perdPartie') return false;
+  const J = P.joueurs[e.joueur], avant = J.elimine;
+  J.elimine = false;
+  try { return joueurOuRien(P, e.joueur, t.ValidPlayer, s, env); } finally { J.elimine = avant; }
+});
 
 /* « Whenever you sacrifice a Food » : `Origin$` et `Destination$` ne disent rien de plus — un sacrifice part
    toujours du champ. */

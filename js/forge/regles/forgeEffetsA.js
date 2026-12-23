@@ -162,15 +162,27 @@ forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'S
     objets = pris.map(id => obj(P, id));
     if (zones.includes('bibliotheque') && t.Shuffle !== 'False' && t.NoShuffle !== 'True') ctx._melange = j;
   } else objets = objetsForge(P, t, env).filter(o => dansOrigine(o, t.Origin));
+  const poses = [];
   for (const o of objets) {
     const n = yield* deplaceForge(P, o, dest, env, opts);
+    if (n != null) poses.push(n);
     if (n != null && (t.RememberChanged === 'True' || t.RememberLKI === 'True')) retiensForge(ctx, n);
     if (n != null && t.Imprint === 'True') retiensEmpreinte(empreinteDe(P, ctx, env.src), n);
     if (t.ForgetChanged === 'True') { const i = ctx.memo.indexOf(o.id); if (i >= 0) ctx.memo.splice(i, 1); }
     if (n != null && dest === 'exil' && env.src && P.cartes[env.src.cid]) (P.cartes[env.src.cid].exilees = P.cartes[env.src.cid].exilees || []).push(n);
     if (n != null && jusqua && dest === 'exil') durees(P).retours.push({hote: env.src.id, ids: [n]});
   }
-  if (ctx._melange != null) { melangeHasard(P.rng, P.joueurs[ctx._melange].bibliotheque); ctx._melange = null; }
+  if (ctx._melange != null) {
+    const B = P.joueurs[ctx._melange].bibliotheque;
+    melangeHasard(P.rng, B);
+    ctx._melange = null;
+    /* « Search, then shuffle and put that card on top » (Worldly Tutor, Vampiric Tutor) : la carte se pose après le
+       mélange. Posée avant, elle s'y perdait. `LibraryPosition$ 2` : la troisième en partant du dessus (Long-Term Plans). */
+    if (dest === 'bibliotheque') for (const id of poses) {
+      retireDe(B, id);
+      B.splice(t.LibraryPosition === '-1' ? 0 : Math.max(0, B.length - (+t.LibraryPosition || 0)), 0, id);
+    }
+  }
 }, (t, op) => {
   const o = String(t.Origin || ''), d = t.Destination;
   if (/Library|Hand/.test(o) && op.slot == null && !t.Defined) {
