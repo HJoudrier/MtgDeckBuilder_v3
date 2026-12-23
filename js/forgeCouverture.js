@@ -23,7 +23,7 @@ const FORGE_SAIT = {api: new Set(), trig: new Set(), stat: new Set(), repl: new 
 /* Les paramètres dont la valeur est un filtre (js/forgeValide.js), et ceux
    qui désignent (js/forgeDefini.js) : leurs propriétés et leurs valeurs
    comptent dans la couverture comme des éléments à part entière. */
-const FORGE_CLES_FILTRE = /^(ValidTgts|ValidCards?|Affected|ChangeType|ChangeValid|SacValid|ValidTarget|ValidSource|ValidPlayers?|ValidActivatingPlayer|ValidAttacker|ValidBlocker|IsPresent|IsPresent2|ValidDefender|Valid|ConditionPresent|ValidCause|RememberAll)$/;
+const FORGE_CLES_FILTRE = /^(ValidTgts|ValidCards?|Affected|ChangeType|ChangeValid|SacValid|ValidTarget|ValidSource|ValidPlayers?|ValidActivatingPlayer|ValidAttacker|ValidBlocker|Attacked|IsPresent|IsPresent2|ValidDefender|Valid|ConditionPresent|ValidCause|RememberAll)$/;
 const FORGE_CLES_DEFINI = /^(Defined(Player|Cards)?|RememberObjects|ForgetDefined|AttachedTo|TokenOwner|NewController|DamageSource|Controller|AffectedDefined|ConditionDefined|ChooseFromDefined|Object|PresentDefined)$/;
 
 /* Les paramètres qu'on ne lit que pour certaines valeurs : `forgeValeurs('ChangeZone.Activator', ['You.!Active'])`. */

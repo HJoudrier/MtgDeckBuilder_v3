@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2661 fonctions**, 628 modules, 4085 Ko de JavaScript.
+**2670 fonctions**, 631 modules, 4102 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -96,7 +96,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 207 |
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 3 | 102 |
-| [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 278 |
+| [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 282 |
 | [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 300 |
 | [`jeuVariantes.js`](#jsjeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 304 |
 | [`jeuVariantesB.js`](#jsjeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
@@ -149,7 +149,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDurees.js`](#jsforgedureesjs) | Ce qui dure sur un objet, et les attributs | 7 | 146 |
 | [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 211 |
 | [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 128 |
-| [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 10 | 153 |
+| [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 11 | 159 |
 | [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 129 |
 | [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 12 | 254 |
 | [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 35 | 316 |
@@ -390,7 +390,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeUniquesF.js`](#jsforgeuniquesfjs) | Lot F205 : bloquer, garder ses blessures, conjurer | 2 | 113 |
 | [`forgeUniquesG.js`](#jsforgeuniquesgjs) | Lot F206 : des mots à valeur hors du champ, des | 5 | 204 |
 | [`forgeDeclencheursJ.js`](#jsforgedeclencheursjjs) | Lot F207 : des gestes qui deviennent des | 2 | 99 |
-| [`forgeUniquesH.js`](#jsforgeuniqueshjs) | Lots F208 et F209 : la vie, la pioche par le bas, | 5 | 134 |
+| [`forgeUniquesH.js`](#jsforgeuniqueshjs) | Lots F208 et F209 : la vie, la pioche par le bas, | 5 | 136 |
 | [`forgeUniquesI.js`](#jsforgeuniquesijs) | Lot F210 : préparée, portes, permissions de | 1 | 83 |
 | [`forgeUniquesJ.js`](#jsforgeuniquesjjs) | Lot F211 : l'exil au lieu du cimetière, le X | 0 | 69 |
 | [`forgeUniquesK.js`](#jsforgeuniqueskjs) | Lot F212 : le X d'une couleur, qui pose les | 4 | 136 |
@@ -452,6 +452,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEntreContre.js`](#jsforgeentrecontrejs) | Entrer « attaquant ce joueur » | 2 | 34 |
 | [`forgeClonesB.js`](#jsforgeclonesbjs) | Devenir la copie d'un modèle désigné | 1 | 63 |
 | [`jeuBandes.js`](#jsjeubandesjs) | Le regroupement (règle 702.22) | 8 | 155 |
+| [`forgeBoucliersSuite.js`](#jsforgebouclierssuitejs) | « If damage is prevented this way… » | 2 | 56 |
+| [`forgeRaresO.js`](#jsforgeraresojs) | Conditions de joueur, modes d'en face, vieux jetons | 2 | 150 |
+| [`forgeCiblesContexte.js`](#jsforgeciblescontextejs) | Choisir une cible en sachant pourquoi | 4 | 69 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -459,7 +462,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeMotsClesH.js`](#jsforgemotscleshjs) | Des mots-clés de plus, pour EDHREC | 0 | 98 |
 | [`forgeEffetsP.js`](#jsforgeeffetspjs) | Des effets et des filtres de plus, pour EDHREC | 0 | 61 |
 | [`iaValeur.js`](#jsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
-| [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 130 |
+| [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`iaPriorite.js`](#jsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
 | [`iaActiveurs.js`](#jsiaactiveursjs) | L'IA et les capacités que tout joueur peut activer | 0 | 12 |
 | [`iaCombat.js`](#jsiacombatjs) | Attaquer et bloquer, pour le joueur automatique | 6 | 95 |
@@ -1674,7 +1677,7 @@ Ce qu'un permanent est en ce moment. *9 fonctions, 178 lignes, 9.8 Ko.*
 
 ## js/jeuCibles.js
 
-Juger un objet contre un descripteur. *12 fonctions, 165 lignes, 8 Ko.*
+Juger un objet contre un descripteur. *12 fonctions, 165 lignes, 8.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1796,7 +1799,7 @@ Les actions d'état, et un joueur qui perd. *3 fonctions, 102 lignes, 4.6 Ko.*
 
 ## js/jeuLancer.js
 
-Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 278 lignes, 18 Ko.*
+Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 282 lignes, 18 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2662,7 +2665,7 @@ La pioche remplacée, Dredge, Miracle. *7 fonctions, 128 lignes, 6.7 Ko.*
 
 ## js/forgeDeclencheurs.js
 
-Quand une capacité déclenchée de Forge se. *10 fonctions, 153 lignes, 9.9 Ko.*
+Quand une capacité déclenchée de Forge se. *11 fonctions, 159 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2674,6 +2677,7 @@ Quand une capacité déclenchée de Forge se. *10 fonctions, 153 lignes, 9.9 Ko.
 | `valideOuRien(P, o, v, s, env)` | — |
 | `joueurOuRien(P, j, v, s, env)` | — |
 | `joueurDeCarte(j, v, ctrl)` | Ce que « Card.YouOwn » veut dire d'une pioche ou d'une défausse, dont l'évènement ne nomme que le joueur. |
+| `attaqueVise(P, valid, d, s, env)` | « Whenever a creature attacks you or a planeswalker you control » : ce qui est attaqué, joueur ou permanent, répond-il au filtre ? |
 | `ciblesDuSort(P, id)` | Les cibles d'un sort encore sur la pile. |
 | `forgeDeclenche(P, ec, e, s)` | Une écoute de Forge répond-elle à un évènement, pour la source `s` ? La zone d'où l'on écoute est le champ — ou, pour qui vient de le quitter, l'instantané qui regarde son propre départ. |
 
@@ -4763,7 +4767,7 @@ Lot F207 : des gestes qui deviennent des. *2 fonctions, 99 lignes, 6 Ko.*
 
 ## js/forgeUniquesH.js
 
-Lots F208 et F209 : la vie, la pioche par le bas,. *5 fonctions, 134 lignes, 8.1 Ko.*
+Lots F208 et F209 : la vie, la pioche par le bas,. *5 fonctions, 136 lignes, 8.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5555,6 +5559,43 @@ Le regroupement (règle 702.22). *8 fonctions, 155 lignes, 8.1 Ko.*
 | `partageSubi(P, a, l, force)` | Le partage le moins douloureux pour celui qui le subit : tout sur une créature qui y survit, sinon juste assez peu sur chacune pour n'en perdre aucune, sinon tout sur celle qui vaut le… |
 | `campRepartit(P, l)` | Cette bande de bloqueurs répartit-elle ce qu'elle subit ? Un seul regroupement suffit, ou deux X dont l'une a « bands with other X ». |
 
+## js/forgeBoucliersSuite.js
+
+« If damage is prevented this way… ». *2 fonctions, 56 lignes, 3.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `faceBouclier(face, n)` | — |
+| `suiteBouclier(op, t, n)` | — |
+
+## js/forgeRaresO.js
+
+Conditions de joueur, modes d'en face, vieux jetons. *2 fonctions, 150 lignes, 8.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `sansConstat(t)` | — |
+| `sansCompagnie(P, param, ids, retire)` | En retirer une peut en priver une autre de sa compagnie : on recommence jusqu'à ce que rien ne bouge. |
+
+| Donnée | Rôle |
+|---|---|
+| `ACCOMPAGNE` | —— Attaquer, bloquer accompagné —————————————————————————————————————————————— |
+
+## js/forgeCiblesContexte.js
+
+Choisir une cible en sachant pourquoi. *4 fonctions, 69 lignes, 4.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `filtreLie(valid, face)` | Ce filtre a-t-il besoin du contexte ? X payé se lit déjà sur le sort (`xAnnonce`). |
+| `contexteCible(t)` | Le contexte d'un déclencheur ou d'un élément de pile. |
+| `avecContexteCible(P, ctx, suite)` | — |
+| `jugeEnContexte(P, slot, src, ctrl, juge)` | Juger avec les variables du script : `correspondObjet()` et `joueurCorrespond()` (js/jeuCibles.js) lisent `P.envCibles`. |
+
+| Donnée | Rôle |
+|---|---|
+| `FILTRE_LIE` | — |
+
 ## js/forgeCiblesPile.js
 
 Viser une capacité sur la pile. *6 fonctions, 126 lignes, 7.1 Ko.*
@@ -5614,7 +5655,7 @@ Ce que vaut une carte, un permanent, un adversaire. *8 fonctions, 85 lignes, 3.9
 
 ## js/iaChoix.js
 
-Les choix du joueur automatique hors de la priorité. *7 fonctions, 130 lignes, 6.3 Ko.*
+Les choix du joueur automatique hors de la priorité. *7 fonctions, 132 lignes, 6.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|

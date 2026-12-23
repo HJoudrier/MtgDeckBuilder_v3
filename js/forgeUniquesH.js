@@ -50,10 +50,12 @@ function plusRiche(P) {
   const l = vivants(P), max = Math.max(...l.map(J => J.vie)), tete = l.filter(J => J.vie === max);
   return tete.length === 1 ? tete[0].i : null;
 }
-proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
-  if (p === 'withMostLife') return plusRiche(P) === j;
-  return g(P, j, p, ctrl, env);
-})(proprieteJoueurEtendue);
+/* Désigné, c'est lui seul ; en filtre (« the player with the most life or tied »), un ex æquo convient (js/forgeFiltresE.js). */
+definisEtendus = (g => function (P, v, env) {
+  if (v !== 'Player.withMostLife') return g(P, v, env);
+  const j = plusRiche(P);
+  return j == null ? [] : [{j}];
+})(definisEtendus);
 FORGE_MODES.Phase = (j => (P, t, e, s, env) => j(P, t, e, s, env) && (t.APlayerHasMoreLifeThanEachOther !== 'True' || plusRiche(P) != null))(FORGE_MODES.Phase);
 forgeSait('param', 'Phase.APlayerHasMoreLifeThanEachOther');
 forgeSait('defini', 'Player.withMostLife');

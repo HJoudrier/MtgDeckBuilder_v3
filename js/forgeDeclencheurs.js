@@ -72,9 +72,15 @@ forgeMode('ChangesZone', ['Origin', 'Destination', 'ValidCard'], (P, t, e, s, en
 forgeSait('param', 'Attacks.NoResolvingCheck', 'ChangesZone.NoResolvingCheck', 'Phase.NoResolvingCheck');
 /* Les paramètres que `forgeDeclenche()` juge pour tous les modes. */
 const FORGE_PARAMS_DECL = ['PlayerTurn', 'ActivationLimit', 'FirstTime'];
+/* « Whenever a creature attacks you or a planeswalker you control » : ce qui est attaqué, joueur ou permanent, répond-il au filtre ? */
+function attaqueVise(P, valid, d, s, env) {
+  if (!d) return false;
+  const pw = d.j == null ? obj(P, d.pw) : null;
+  return valid.split(',').map(v => v.trim()).some(v => d.j != null ? forgeValideJoueur(P, d.j, v, s.ctrl, env) : !!pw && forgeValideObjet(P, pw, v, s, s.ctrl, env));
+}
 forgeMode('Attacks', ['ValidCard', 'Attacked', 'Alone', 'ValidSource'], (P, t, e, s, env) => e.t === 'attaque' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) &&
   (t.Alone !== 'True' || (!!P.combat && P.combat.attaquants.size === 1)) &&
-  (!t.Attacked || (t.Attacked === 'Player' ? e.defenseur != null : false)));
+  (!t.Attacked || attaqueVise(P, t.Attacked, e.defenseur, s, env)));
 forgeMode('Blocks', ['ValidCard'], (P, t, e, s, env) => e.t === 'bloque' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env));
 forgeMode('AttackerBlocked', ['ValidCard'], (P, t, e, s, env) => e.t === 'estBloque' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) &&
   (!t.ValidBlocker || (!!P.combat && (P.combat.bloquesPar.get(e.id) || []).some(b => valideOuRien(P, obj(P, b), t.ValidBlocker, s, env)))));
