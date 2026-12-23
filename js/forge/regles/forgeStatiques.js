@@ -152,6 +152,7 @@ forgeStatique('Continuous', ['AddType', 'SetColor', 'AddColor', 'Affected', 'Aff
     if (c.pasSeule) r.attaquePasSeule = true; if (c.sansDegager) r.sansDegager = true;
   });
   if (t.AddType === 'ChosenType') { const k = choixDe(P, src).type; if (k) r.sousTypes.push(k); }
+  else if (t.AddType === 'ChosenType2') { const k = choixDe(P, src).type2; if (k) r.sousTypes.push(k); }
   else if (t.AddType) { const ty = typesForge(t.AddType); r.types.push(...ty.types); r.sousTypes.push(...ty.sousTypes); }
   if (t.SetColor) r.couleurs = couleursStatique(P, src, t.SetColor);
   if (t.AddColor) r.couleurs = [...new Set([...(r.couleurs || o.def.couleurs), ...couleursStatique(P, src, t.AddColor)])];

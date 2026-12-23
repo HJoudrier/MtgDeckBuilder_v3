@@ -18,12 +18,19 @@
 
 /* —— Doubler le X d'un sort ————————————————————————————————————— */
 
+/* Le X d'un sort se lit sur la pile, et sur la carte elle-même : c'est elle que lit un permanent qui entre avec X marqueurs. */
+function changeX(P, it, x) {
+  it.x = x;
+  const o = it.capacite ? null : obj(P, it.id);
+  if (o) { o.x = x; if (o.xAnnonce != null) o.xAnnonce = x; }
+  jn(P, 'jn.xDevient', {quoi: it.nom || msg('jn.leSort'), x});
+  P.ver++;
+}
+
 forgeEffet('ChangeX', ['Value'], function* (P, t, env) {
   const e = (env.ctx && env.ctx.evt) || {}, it = P.pile.find(x => x.id === e.id);
   if (!it || !/xPaid\/Twice/.test(t.Value || '')) return;
-  it.x = (it.x || 0) * 2;
-  jn(P, 'jn.xDevient', {quoi: it.nom || msg('jn.leSort'), x: it.x});
-  P.ver++;
+  changeX(P, it, (it.x || 0) * 2);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 /* Un sort lancé ou une capacité activée dont le coût contient {X} : l'instantané, le rituel, l'activée, selon `ValidSA`. */

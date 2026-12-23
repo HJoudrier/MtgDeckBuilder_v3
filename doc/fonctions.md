@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2777 fonctions**, 664 modules, 4372 Ko de JavaScript.
+**2785 fonctions**, 666 modules, 4398 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -24,7 +24,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres2.js`](#jsversionsfrfenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversionsfrfenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversionsfrmagicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
-| [`versions/fr/moteur.js`](#jsversionsfrmoteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 328 |
+| [`versions/fr/moteur.js`](#jsversionsfrmoteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 329 |
 | [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 132 |
 | [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
@@ -40,7 +40,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres2.js`](#jsversionsenfenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversionsenfenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversionsenmagicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
-| [`versions/en/moteur.js`](#jsversionsenmoteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 328 |
+| [`versions/en/moteur.js`](#jsversionsenmoteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 329 |
 | [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 132 |
 | [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
@@ -153,7 +153,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuPioche.js`](#jsjeujeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 128 |
 | [`forge/regles/forgeDeclencheurs.js`](#jsforgereglesforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 11 | 159 |
 | [`forge/regles/forgeDeclencheursB.js`](#jsforgereglesforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 132 |
-| [`forge/regles/forgeStatiques.js`](#jsforgereglesforgestatiquesjs) | Les capacités statiques de Forge | 16 | 275 |
+| [`forge/regles/forgeStatiques.js`](#jsforgereglesforgestatiquesjs) | Les capacités statiques de Forge | 16 | 276 |
 | [`forge/regles/forgeInterdits.js`](#jsforgereglesforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 35 | 317 |
 | [`jeu/jeuCouches.js`](#jsjeujeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 121 |
 | [`forge/regles/forgeStatiquesB.js`](#jsforgereglesforgestatiquesbjs) | Les statiques hors du champ | 18 | 222 |
@@ -307,7 +307,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/cartes/forgeEnchantementsC.js`](#jsforgecartesforgeenchantementscjs) | Les enchantements d'EDHREC : des effets au détail | 1 | 115 |
 | [`forge/cartes/forgeEnchantementsD.js`](#jsforgecartesforgeenchantementsdjs) | Les enchantements d'EDHREC : des filtres, des déclencheurs | 0 | 122 |
 | [`forge/cartes/forgeEnchantementsE.js`](#jsforgecartesforgeenchantementsejs) | Les enchantements d'EDHREC : des effets au détail (suite) | 0 | 127 |
-| [`forge/cartes/forgeEnchantementsF.js`](#jsforgecartesforgeenchantementsfjs) | Les enchantements d'EDHREC : le hasard et la pile | 1 | 125 |
+| [`forge/cartes/forgeEnchantementsF.js`](#jsforgecartesforgeenchantementsfjs) | Les enchantements d'EDHREC : le hasard et la pile | 2 | 132 |
 | [`forge/cartes/forgeEnchantementsG.js`](#jsforgecartesforgeenchantementsgjs) | Les enchantements d'EDHREC : le déphasage | 1 | 83 |
 | [`forge/cartes/forgeEnchantementsH.js`](#jsforgecartesforgeenchantementshjs) | Les enchantements d'EDHREC : les types notés | 2 | 73 |
 | [`forge/regles/forgeBlocMultiple.js`](#jsforgereglesforgeblocmultiplejs) | Un bloqueur qui arrête plusieurs attaquants | 5 | 57 |
@@ -494,6 +494,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeCiblesX.js`](#jsforgereglesforgeciblesxjs) | « X target … » : autant de cibles que X | 2 | 43 |
 | [`forge/cartes/forgeDerniersA.js`](#jsforgecartesforgederniersajs) | Lot F361 : ce qu'une seule carte demandait encore, I | 0 | 241 |
 | [`forge/cartes/forgeDerniersB.js`](#jsforgecartesforgederniersbjs) | Lot F362 : ce qu'une seule carte demandait encore, II | 6 | 180 |
+| [`forge/cartes/forgeDerniersC.js`](#jsforgecartesforgedernierscjs) | Lot F363 : ce qu'une seule carte demandait encore, III | 3 | 192 |
+| [`forge/cartes/forgeDerniersD.js`](#jsforgecartesforgederniersdjs) | Lot F363 : ce qu'une seule carte demandait encore, IV | 4 | 185 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -755,7 +757,7 @@ Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes
 
 ## js/versions/fr/moteur.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 328 lignes, 16 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 329 lignes, 16 Ko.*
 
 ## js/versions/fr/moteur2.js
 
@@ -819,7 +821,7 @@ Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, 
 
 ## js/versions/en/moteur.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 328 lignes, 15 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 329 lignes, 15 Ko.*
 
 ## js/versions/en/moteur2.js
 
@@ -1735,7 +1737,7 @@ Juger un objet contre un descripteur. *13 fonctions, 175 lignes, 8.8 Ko.*
 
 ## js/jeu/jeuMana.js
 
-La réserve de mana, et le paiement automatique. *13 fonctions, 286 lignes, 15 Ko.*
+La réserve de mana, et le paiement automatique. *13 fonctions, 286 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2768,7 +2770,7 @@ Les déclencheurs de Forge, suite : engager,. *6 fonctions, 132 lignes, 8.7 Ko.*
 
 ## js/forge/regles/forgeStatiques.js
 
-Les capacités statiques de Forge. *16 fonctions, 275 lignes, 18 Ko.*
+Les capacités statiques de Forge. *16 fonctions, 276 lignes, 18 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4233,10 +4235,11 @@ Les enchantements d'EDHREC : des effets au détail (suite). *0 fonctions, 127 li
 
 ## js/forge/cartes/forgeEnchantementsF.js
 
-Les enchantements d'EDHREC : le hasard et la pile. *1 fonctions, 125 lignes, 7.4 Ko.*
+Les enchantements d'EDHREC : le hasard et la pile. *2 fonctions, 132 lignes, 7.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
+| `changeX(P, it, x)` | Le X d'un sort se lit sur la pile, et sur la carte elle-même : c'est elle que lit un permanent qui entre avec X marqueurs. |
 | `modifieJet(P, j, total, faces)` | Un seul dé, un seul décalage par tour et par source (Night Shift of the Living Dead). |
 
 ## js/forge/cartes/forgeEnchantementsG.js
@@ -6112,6 +6115,36 @@ Lot F362 : ce qu'une seule carte demandait encore, II. *6 fonctions, 180 lignes,
 | `NOMME_PLANESWALKER` | — |
 | `FLASH_RESERVE` | — |
 | `CAUSES_PREVENUES` | « Prevent all damage that would be dealt to ~ by spells that target it » (Bronze Horse) ; « … by spells or abilities » (Silhouette) : ce qui se résout vise-t-il celui qui serait blessé ?… |
+
+## js/forge/cartes/forgeDerniersC.js
+
+Lot F363 : ce qu'une seule carte demandait encore, III. *3 fonctions, 192 lignes, 13 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `signatureResolution(item)` | Deux capacités d'un permanent se distinguent par ce qu'elles font : Sahir dit la même chose dans deux déclencheurs, qui n'en sont qu'un. |
+| `exilablesPayables(P, j, o, k)` | Les cartes du cimetière dont on peut payer le prix ; un terrain n'en a pas. |
+| `restrictionVariante(pour)` | « You may pay {R}{G} rather than this spell's mana cost. |
+
+| Donnée | Rôle |
+|---|---|
+| `COUT_PAR_FOIS` | « Pay {1} for each +1/+1 counter on ~ » (Skeleton Scavengers), « exile a creature card from your graveyard and pay its mana cost » (Back from the Brink) : le prix se lit au moment de payer. |
+| `PREND_AU_CHOIX` | « That player chooses a contested land and gains control of it » (Turf War), « an opponent may gain control of a creature you control of their choice » (Infernal Denizen) : le choix… |
+
+## js/forge/cartes/forgeDerniersD.js
+
+Lot F363 : ce qu'une seule carte demandait encore, IV. *4 fonctions, 185 lignes, 13 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `FORCE_NOMMEE(txt)` | « Choose a creature card name with the same mana cost as that creature » (Killer Cosplay) : les scripts connus en proposent parfois des centaines ; on garde les soixante plus imposantes. |
+| `creaturesDeMemeCout(nom)` | — |
+| `borneDegagement(t, face)` | — |
+| `deuxDegagements(t, face)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `BORNE_DEGAGEMENT` | « Until its controller's next untap step » : le déclencheur muet que Forge pose sur l'étape de dégagement n'a pas d'évènement ici ; l'effet porte la borne, et l'étape le juge. |
 
 ## js/bots/iaValeur.js
 

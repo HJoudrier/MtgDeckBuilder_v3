@@ -126,7 +126,7 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
     if (!l.length) return;
     const min = Math.min(...l.map(o => car(P, o).endurance));
     const pris = yield* choisitCartes(P, env.ctrl, l.filter(o => car(P, o).endurance === min).map(o => o.id), 1, msg('qv.renforcer'), 'cartes', 1);
-    pris.forEach(id => poseMarqueurs(P, obj(P, id), g2, n(), env.src));
+    pris.forEach(id => { poseMarqueurs(P, obj(P, id), g2, n(), env.src); if (t.RememberCards === 'True') retiensForge(env.ctx, id); });
     return;
   }
   if (t.Adapt) {
