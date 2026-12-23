@@ -40,6 +40,19 @@ function* entreesAutres(P, no) {
   }
 }
 
+/* Un jeton entre comme une carte : la copie d'un Clone choisit son modèle, celle d'une créature à marqueurs les
+   reçoit, et ce que les autres permanents font à ce qui entre lui est fait. Rend vrai s'il est toujours là. */
+function* entreeJeton(P, o) {
+  const ent = o.def.entree;
+  if (ent) {
+    if (ent.engagee && !ent.payeVie && !ent.sauf && !ent.saufCompte && !ent.condForge && !ent.saufRevele) o.engage = true;
+    if (typeof ent.marqueurs === 'number' && !ent.siKicke) o.marq[ent.genre === 'loyalty' ? 'loyaute' : ent.genre] = ent.marqueurs;
+    if (ent.forge) yield* effetsEntree(P, o);
+  }
+  if (obj(P, o.id)) yield* entreesAutres(P, o);
+  return !!obj(P, o.id) && o.zone === 'champ';
+}
+
 /* —— L'entrée de la carte elle-même, écrite en remplacement ———————————— */
 
 /* Ce qu'un effet d'entrée peut faire sans décider si la carte entre :

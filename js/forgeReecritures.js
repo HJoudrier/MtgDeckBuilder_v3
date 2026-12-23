@@ -30,7 +30,9 @@ const FORGE_REECRITURES = [
   /* Scarlet Spider, Pharika's Spawn : entrer avec des marqueurs, à condition d'avoir été lancé de telle façon. */
   [/^R:Event\$ Moved \| ValidCard\$ Card\.Self\+webSlinged\+wasCast \|.*ReplaceWith\$ AddExtraCounter .*$/m, 'K:etbCounter:P1P1:X:ValidCard$$ Card.Self+webSlinged+wasCast'],
   [/^R:Event\$ Moved \| ValidCard\$ Card\.Self\+escaped \|.*ReplaceWith\$ ETBCounters \|(?=[^]*^SVar:DBTrigger:DB\$ ImmediateTrigger \| Execute\$ DBSac).*$/m,
-    'K:etbCounter:P1P1:2:ValidCard$$ Card.Self+escaped\nT:Mode$$ ChangesZone | Origin$$ Any | Destination$$ Battlefield | ValidCard$$ Card.Self+escaped | Execute$$ DBSac | TriggerDescription$$ When it enters this way, each opponent sacrifices a non-Gorgon creature.']
+    'K:etbCounter:P1P1:2:ValidCard$$ Card.Self+escaped\nT:Mode$$ ChangesZone | Origin$$ Any | Destination$$ Battlefield | ValidCard$$ Card.Self+escaped | Execute$$ DBSac | TriggerDescription$$ When it enters this way, each opponent sacrifices a non-Gorgon creature.'],
+  /* Spark Double : le marqueur en plus n'attend pas un effet du commandement, il se pose sur la copie qui vient d'entrer. */
+  [/^SVar:DBConditionEffect:DB\$ Effect \| RememberObjects\$ Self \| ReplacementEffects\$ ETBCreatPlans$/m, 'SVar:DBConditionEffect:DB$$ PutCounter | Defined$$ Self | ConditionDefined$$ Self | ConditionPresent$$ Creature | CounterType$$ P1P1 | CounterNum$$ 1 | SubAbility$$ DBLoyaute\nSVar:DBLoyaute:DB$$ PutCounter | Defined$$ Self | ConditionDefined$$ Self | ConditionPresent$$ Planeswalker | CounterType$$ LOYALTY | CounterNum$$ 1']
 ];
 
 lisScriptForge = (g => function (texte) {

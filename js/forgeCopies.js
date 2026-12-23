@@ -61,6 +61,7 @@ forgeEffet('CopyPermanent', ['NumCopies', 'AddTypes', 'AddKeywords', 'PumpKeywor
       P.ver++;
       /* « Except it enters with an additional +1/+1 counter » (Littjara Mirrorlake). */
       if (t.WithCountersType && genreMarqueur(t.WithCountersType)) poseMarqueurs(P, o, genreMarqueur(t.WithCountersType), forgeNombre(P, t.WithCountersAmount || 1, env), o);
+      if (!(yield* entreeJeton(P, o))) continue;
       emet(P, {t: 'entre', id: o.id, ctrl: j, jeton: true});
       noteEntree(P, null, 'champ', o);
       if (t.RememberCopied === 'True' || t.RememberTokens === 'True') retiensForge(env.ctx, o.id);

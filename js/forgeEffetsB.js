@@ -208,6 +208,7 @@ function* creeJetonsForge(P, defs, n0, qui, engage, env, retenir) {
     if (def.loyaute != null) o.marq.loyaute = def.loyaute;
     P.champ.push(o.id);
     P.ver++;
+    if (!(yield* entreeJeton(P, o))) continue;
     emet(P, {t: 'entre', id: o.id, ctrl: j, jeton: true});
     noteEntree(P, null, 'champ', o);
     if (retenir) retiensForge(env.ctx, o.id);

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2559 fonctions**, 605 modules, 3871 Ko de JavaScript.
+**2561 fonctions**, 606 modules, 3882 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -131,13 +131,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 237 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 155 |
-| [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 266 |
+| [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 267 |
 | [`forgeEffetsC.js`](#jsforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 215 |
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 211 |
 | [`forgeEffetsE.js`](#jsforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 152 |
 | [`forgeBatailles.js`](#jsforgebataillesjs) | Les batailles (Siege) : points de défense, | 4 | 63 |
-| [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 195 |
-| [`forgeCopies.js`](#jsforgecopiesjs) | Les copies de Forge : un jeton copie d'un | 4 | 138 |
+| [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 197 |
+| [`forgeCopies.js`](#jsforgecopiesjs) | Les copies de Forge : un jeton copie d'un | 4 | 139 |
 | [`forgeTraine.js`](#jsforgetrainejs) | La traîne : des mots-clés et des effets moins | 2 | 105 |
 | [`forgeEffetsF.js`](#jsforgeeffetsfjs) | Les paramètres de plus des effets courants | 4 | 219 |
 | [`forgeCopiesB.js`](#jsforgecopiesbjs) | Des copies de plus (lot F81) | 0 | 43 |
@@ -145,7 +145,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsG.js`](#jsforgeeffetsgjs) | Les mécaniques de partie de Forge | 10 | 290 |
 | [`forgeDephasage.js`](#jsforgedephasagejs) | Le phasing : hors du champ sans le quitter | 1 | 30 |
 | [`forgeEffetsH.js`](#jsforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 260 |
-| [`forgeEntrees.js`](#jsforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 9 | 159 |
+| [`forgeEntrees.js`](#jsforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 10 | 172 |
 | [`forgeDurees.js`](#jsforgedureesjs) | Ce qui dure sur un objet, et les attributs | 7 | 146 |
 | [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 206 |
 | [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 126 |
@@ -427,8 +427,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 5 | 225 |
 | [`forgeRaresD.js`](#jsforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 3 | 266 |
 | [`forgeRaresE.js`](#jsforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 6 | 213 |
-| [`forgeReecritures.js`](#jsforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 41 |
+| [`forgeReecritures.js`](#jsforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 43 |
 | [`forgeRaresF.js`](#jsforgeraresfjs) | Lots F322 et F323 : des filtres et des quantités | 3 | 156 |
+| [`forgeRaresG.js`](#jsforgeraresgjs) | Lots F324 et F325 : ce qui se décide en entrant | 1 | 159 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2368,7 +2369,7 @@ La porte des effets de Forge : `executeForge()`. *6 fonctions, 155 lignes, 10 Ko
 
 ## js/forgeEffetsB.js
 
-Les effets de Forge : regarder la bibliothèque,. *7 fonctions, 266 lignes, 18 Ko.*
+Les effets de Forge : regarder la bibliothèque,. *7 fonctions, 267 lignes, 18 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2444,7 +2445,7 @@ Les batailles (Siege) : points de défense,. *4 fonctions, 63 lignes, 2.7 Ko.*
 
 ## js/forgeChoix.js
 
-Les choix de Forge : une couleur, un type, une. *7 fonctions, 195 lignes, 11 Ko.*
+Les choix de Forge : une couleur, un type, une. *7 fonctions, 197 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2462,7 +2463,7 @@ Les choix de Forge : une couleur, un type, une. *7 fonctions, 195 lignes, 11 Ko.
 
 ## js/forgeCopies.js
 
-Les copies de Forge : un jeton copie d'un. *4 fonctions, 138 lignes, 8.8 Ko.*
+Les copies de Forge : un jeton copie d'un. *4 fonctions, 139 lignes, 8.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2557,12 +2558,13 @@ Les marqueurs qu'on double ou déplace, le nom. *8 fonctions, 260 lignes, 16 Ko.
 
 ## js/forgeEntrees.js
 
-Ce qui se passe en entrant, et qui le décide. *9 fonctions, 159 lignes, 8.9 Ko.*
+Ce qui se passe en entrant, et qui le décide. *10 fonctions, 172 lignes, 9.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `entreeAutres(def, effet, valid, optionnel)` | Un remplacement d'entrée pour les autres, porté par la définition. |
 | `entreesAutres(P, no)` | Jouer, sur l'objet qui vient d'entrer, les remplacements que portent les autres permanents. |
+| `entreeJeton(P, o)` | Un jeton entre comme une carte : la copie d'un Clone choisit son modèle, celle d'une créature à marqueurs les reçoit, et ce que les autres permanents font à ce qui entre lui est fait. |
 | `entreeSoiForge(def, face, r)` | `R:Event$ Moved \| ValidCard$ Card.Self \| Destination$ Battlefield \| ReplaceWith$ …` dont la chaîne ne fait que préparer l'entrée : un effet d'entrée comme ceux de `K:ETBReplacement`. |
 | `payeAvantForge(def, face, w)` | « If CARDNAME would enter, sacrifice a Forest instead. |
 | `payeAvantEntree(P, id, j, pa)` | Payer avant d'entrer : rend faux si l'on ne peut, ou ne veut, pas — la carte va alors au cimetière (js/jeuOpsB.js `metEnJeu()`). |
@@ -5169,7 +5171,7 @@ Lots F315 et suivants : ce qui manque encore à des. *6 fonctions, 213 lignes, 1
 
 ## js/forgeReecritures.js
 
-Deux façons d'écrire la même chose. *0 fonctions, 41 lignes, 3.2 Ko.*
+Deux façons d'écrire la même chose. *0 fonctions, 43 lignes, 3.8 Ko.*
 
 | Donnée | Rôle |
 |---|---|
@@ -5188,6 +5190,22 @@ Lots F322 et F323 : des filtres et des quantités. *3 fonctions, 156 lignes, 9.1
 | Donnée | Rôle |
 |---|---|
 | `PAR_CIBLE` | « Spells you cast cost {1} less to cast for each target they have » (Hinata), « for each creature it targets » (Battlefield Thaumaturge) : le nombre de cibles n'est connu qu'une fois prises. |
+
+## js/forgeRaresG.js
+
+Lots F324 et F325 : ce qui se décide en entrant. *1 fonctions, 159 lignes, 9.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `formeDeSoi(t, op)` | « CARDNAME is 2/2 with flying » : la carte devient la copie d'elle-même, avec une force et des mots en plus — des valeurs copiables, qu'un clone reprendra. |
+
+| Donnée | Rôle |
+|---|---|
+| `API_ENTREE_CHOIX` | Les effets qu'une carte peut jouer sur elle-même en entrant sans qu'aucun autre remplacement les lise : les mêmes que porte `K:ETBReplacement`, écrits ici comme un remplacement `Moved`. |
+| `CLES_ENTREE_SOI` | — |
+| `FORME_ENTREE` | Une force écrite `*` et décidée en entrant n'est pas une force que le moteur ignore. |
+| `PAIE_VIE_ENTREE` | « As it enters, pay any amount of life » : le montant reste sur la carte, que ses autres lignes liront plus tard par le nom de la variable. |
+| `TERRAINS_CHOISIS` | « Choose Island or Swamp » : le type de terrain de base, moins ceux que la carte écarte. |
 
 ## js/forgeCiblesPile.js
 
