@@ -70,11 +70,17 @@ function retourneFace(P, o) {
   emet(P, {t: 'retourne', id: o.id, ctrl: o.ctrl});
 }
 
+/* La face que montre la carte une fois retournée, si elle peut l'être. */
+function faceArriere(P, o) {
+  const k = P.cartes[o.cid];
+  return k && k.def.dos && (/^(DoubleFaced|Flip)$/.test(k.def.modeFaces) || k.def.modaleTransformable) ? k.def.dos : null;
+}
+
 /* Transformer une carte à deux faces : la face avant devient l'arrière, et
    inversement. */
 function transforme(P, o) {
   const k = P.cartes[o.cid];
-  if (!k || !k.def.dos || !(/^(DoubleFaced|Flip)$/.test(k.def.modeFaces) || k.def.modaleTransformable) || o.zone !== 'champ') return;
+  if (!faceArriere(P, o) || o.zone !== 'champ') return;
   o.def = o.def === k.def ? k.def.dos : k.def;
   P.ver++;
   jn(P, 'jn.transforme', {carte: o.def.nom});

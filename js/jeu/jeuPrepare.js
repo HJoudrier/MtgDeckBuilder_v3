@@ -27,6 +27,7 @@ function* lancePrepare(P, j, a) {
   if (!o || !o.prepare || !o.def.dos) return false;
   const cid = nouvelleCarte(P, o.def.dos, j, false, true);
   P.cartes[cid].copieSort = true;
+  P.cartes[cid].sortPrepare = true;
   const c = creeObjet(P, cid, j, 'main');
   P.joueurs[j].main.push(c.id);
   if (yield* lanceSort(P, j, {k: 'lancer', id: c.id, depuis: 'main'})) { o.prepare = false; P.ver++; return true; }

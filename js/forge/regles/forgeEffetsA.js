@@ -90,7 +90,8 @@ function* deplaceForge(P, o, dest, env, opts = {}) {
   if (dest === 'champ') {
     if (!o.def.types.some(x => TYPES_PERMANENTS.includes(x))) return null;
     const ctrl = opts.ctrl != null ? opts.ctrl : o.prop;
-    return yield* metEnJeu(P, o.id, ctrl, {engage: !!opts.engage, marqueurs: opts.marqueurs, faceCachee: !!opts.faceCachee});
+    const face = P.entreTransforme ? faceArriere(P, o) : null;
+    return yield* metEnJeu(P, o.id, ctrl, {engage: !!opts.engage, marqueurs: opts.marqueurs, faceCachee: !!opts.faceCachee, ...(face ? {face} : {})});
   }
   if (dest === 'bibliotheque') return deplace(P, o.id, opts.dessous ? 'dessous' : 'dessus');
   const n = deplace(P, o.id, dest);

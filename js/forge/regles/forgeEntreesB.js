@@ -34,6 +34,8 @@ function entreAvecPrevu(P, id) {
   const l = [];
   for (const {src, r} of remplacementsEnJeu(P)) {
     if (!/^entre(Avec|Engage|AvecEngage)$/.test(r.forme) || !(src.memo || []).includes(id)) continue;
+    /* « The land enters tapped if you played it this way » : la carte a été jouée grâce à la permission, non remise en jeu autrement. */
+    if (/\.MayPlaySource$/.test(r.t.ValidCause || '') && !joueeParPermission(P, id)) continue;
     if (r.forme === 'entreEngage') { l.push({engage: true}); continue; }
     if (r.forme === 'entreAvecEngage') l.push({engage: true});
     const w = forgeSousCapacite(r.face, r.t.ReplaceWith), n = forgeNombre(P, w.CounterNum || 1, envRemplacement(src, r));

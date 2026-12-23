@@ -168,11 +168,15 @@ forgeEffet('ExchangeControl', ['Defined'], function* (P, t, env) {
   a.ctrl = b.ctrl; b.ctrl = c; a.pret = false; b.pret = false; P.ver++;
 }, (t, op) => { op.op = 'forge'; op.hostile = true; });
 
-/* « Return it to the battlefield transformed » (js/jeu/jeuFaces.js
-   `transforme()`). */
-etendEffet('ChangeZone', ['Transformed'], null, function* (P, t, env, touches, nouveaux) {
-  if (t.Transformed === 'True') nouveaux.forEach(o => transforme(P, o));
-});
+/* « Return it to the battlefield transformed » : la carte entre directement par sa face arrière. La retourner une fois entrée la
+   privait de ce qu'on reçoit en entrant — la loyauté d'un planeswalker, qui mourait aussitôt — et comptait pour une transformation. */
+FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
+  if (t.Transformed !== 'True') return yield* g(P, t, env);
+  const avant = P.entreTransforme;
+  P.entreTransforme = true;
+  try { yield* g(P, t, env); } finally { P.entreTransforme = avant; }
+})(FORGE_API.ChangeZone.gen);
+forgeSait('param', 'ChangeZone.Transformed');
 
 /* « That creature is a black Zombie in addition » : `StaticEffect$` nomme
    une statique, posée par un effet permanent qui retient l'objet arrivé

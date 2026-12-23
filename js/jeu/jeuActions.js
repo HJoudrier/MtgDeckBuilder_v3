@@ -247,36 +247,17 @@ function* activeCapacite(P, j, a) {
   }
   P.pile.push({id: P.prochainId++, capacite: true, source: o.id, lki, ctrl: j, effets, x, nom: o.def.nom, texte: k.texte || '', retires, engages: P.engagesCout || null, coutPaye: P.coutPaye || null, manaDeSources: pourC ? pourC.sources : null, manaTresors: pourC && typeof tresorsDe === 'function' ? tresorsDe(P, pourC.sources) : 0, manaDepense: pourC ? pourC.depense || null : null});
   jn(P, 'jn.active', {jo: P.joueurs[j].nom, carte: o.def.nom});
-  emet(P, {t: 'active', id: o.id, joueur: j, loyaute: k.genre === 'loyaute', lki, cap: k});
+  emet(P, {t: 'active', id: o.id, joueur: j, loyaute: k.genre === 'loyaute', lki, cap: k, tresors: P.pile[P.pile.length - 1].manaTresors});
   emetCibles(P, j, o, effets);
   return true;
 }
-
-/* Équiper : une capacité à vitesse de rituel qui attache l'équipement. */
-function* equipe(P, j, a) {
-  const o = obj(P, a.id);
-  const slot = {desc: {genre: 'objet', types: ['creature'], non: [], sousTypes: [], couleurs: [], filtres: [], zone: 'champ', mots: 0, ctrl: 'vous', autre: true}, min: 1, max: 1};
-  const c = yield* choisitCibles(P, j, o, [slot], o.def.couleurs, {equipe: true});
-  if (!c || !c[0].length || (o.def.equipeAutre && !coutAutrePossible(P, j, o, o.def.equipeAutre)) || !paieMana(P, j, coutEquipement(P, j, o), 0, {capacite: o, equip: true})) return false;
-  if (o.def.equipeAutre) yield* paieAutre(P, j, o, o.def.equipeAutre);
-  emet(P, {t: 'active', id: o.id, joueur: j, equip: true, loyaute: false, lki: instantane(P, o)});
-  P.pile.push({id: P.prochainId++, capacite: true, source: o.id, ctrl: j, x: 0, nom: o.def.nom, texte: msg('cap.equiper'),
-    effets: [{ops: [{op: 'attache', a: {cible: 0}}], slots: [slot], cibles: c}]});
-  return true;
-}
-
-OPS.attache = function* (P, op, ctx) {
-  const s = sourceCtx(P, ctx), h = resous(P, op.a, ctx)[0];
-  if (!s || s.lki || s.zone !== 'champ' || !h || h.j != null || h.zone !== 'champ' || s.ctrl !== ctx.ctrl) return;
-  s.att = h.id;
-  P.ver++;
-};
 
 /* Jouer un terrain : pas de pile, un par tour (règle 305). */
 function* joueTerrain(P, j, a) {
   if (terrainInterdit(P, j, obj(P, a.id), a.depuis || 'main')) return false;
   P.joueurs[j].terrainsJoues++;
   if (a.depuis) permisUtilise(P, j, obj(P, a.id));
+  P.terrainPermis = a.depuis ? a.id : null;
   jn(P, 'jn.joue', {jo: P.joueurs[j].nom, carte: nomObj(P, a.id)});
   const n = yield* metEnJeu(P, a.id, j, a.variante === 'dos' ? {face: obj(P, a.id).def.dos, terrainJoue: true} : {terrainJoue: true});
   emet(P, {t: 'terrainJoue', id: n, joueur: j, depuis: a.depuis || 'main'});
