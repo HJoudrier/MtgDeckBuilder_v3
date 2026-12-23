@@ -26,7 +26,7 @@ infligeUnePart = (g => function (P, src, cible, n, combat) {
     t.par[src.ctrl] = (t.par[src.ctrl] || 0) + r;
     if (vie != null && r > vie) {
       const h = histoire(P);
-      (h.exces = h.exces || []).push({...instantane(P, o), degatsPar: t});
+      (h.exces = h.exces || []).push({...instantane(P, o), degatsPar: t, enTrop: r - vie});
     }
   }
   return r;

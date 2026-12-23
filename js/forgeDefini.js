@@ -31,6 +31,16 @@ function ciblesForge(P, env, parent) {
   return (env.ctx.cibles[i] || []).map(c => typeof c === 'object' ? c : obj(P, suit(P, c)) || P.lkis.get(c)).filter(Boolean);
 }
 
+/* « Destroy target artifact, target creature, target enchantment, and target land » : quatre emplacements, puis un effet qui les nomme tous d'un
+   mot. Sans cible à lui, un effet dit « Targeted » de toutes celles de la chaîne — de sa moitié seulement, pour deux moitiés fusionnées. */
+function ciblesDeLaChaine(P, env) {
+  const op = env.op || {}, l = (env.ctx && env.ctx.cibles) || [];
+  if (op.slot != null || op.slotParent == null || l.length < 2) return ciblesForge(P, env, false);
+  const [a, b] = op.moitie || [0, l.length], r = [];
+  for (let i = a; i < b; i++) ciblesForge(P, {...env, op: {slot: i}}, false).forEach(x => { if (!r.some(y => x.j != null ? y.j === x.j : y === x)) r.push(x); });
+  return r;
+}
+
 /* Le contrôleur d'un objet, ou le joueur lui-même. */
 function joueurDe(x, proprio) { return x.j != null ? x.j : proprio ? x.prop : x.ctrl; }
 
@@ -54,7 +64,8 @@ function forgeDefinis(P, val, env) {
   switch (v) {
     case 'Self': case 'CorrectedSelf': { const o = src && !src.lki ? obj(P, suit(P, src.id)) : src; return o ? [o] : []; }
     case 'You': return [{j: ctrl}];
-    case 'Targeted': case 'ThisTargetedCard': return ciblesForge(P, env, false).filter(x => v === 'Targeted' || x.j == null);
+    case 'Targeted': return ciblesDeLaChaine(P, env);
+    case 'ThisTargetedCard': return ciblesForge(P, env, false).filter(x => x.j == null);
     case 'ThisTargetedPlayer': return ciblesForge(P, env, false).filter(x => x.j != null);
     case 'TargetedAndYou': return [...ciblesForge(P, env, false), ...(ciblesForge(P, env, false).some(x => x.j === ctrl) ? [] : [{j: ctrl}])];
     /* Le sort lui-même, sur la pile (« shuffle this spell into its owner's
@@ -134,7 +145,11 @@ function forgeDefinis(P, val, env) {
 function joueursForge(P, t, env, cle = 'Defined') {
   let l;
   if (env.op && env.op.slot != null) l = ciblesForge(P, env, false);
-  else if (t[cle]) l = forgeDefinis(P, t[cle], env);
+  else if (t[cle]) {
+    l = forgeDefinis(P, t[cle], env);
+    /* Un joueur et des cartes visés ensemble : c'est au joueur que l'effet s'adresse (Suffer the Past). */
+    if (t[cle] === 'Targeted' && l.some(x => x && x.j != null)) l = l.filter(x => x && x.j != null);
+  }
   else return [env.ctrl];
   /* `env.seuls` : ceux qui ont accepté un effet facultatif (js/forgeExecute.js). */
   return [...new Set(l.map(x => joueurDe(x)))].filter(j => j != null && P.joueurs[j] && !P.joueurs[j].elimine && (!env.seuls || env.seuls.includes(j)));

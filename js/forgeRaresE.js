@@ -205,7 +205,9 @@ entreAvecPrevu = (g => function (P, id) {
   if (!o) return l;
   for (const {src, r} of remplacementsEnJeu(P)) {
     if (r.forme !== 'entreAvecCalcule' || !forgeValideObjet(P, o, r.t.ValidCard, src, src.ctrl, envRemplacement(src, r), true)) continue;
-    const w = forgeSousCapacite(r.face, r.t.ReplaceWith), n = forgeNombre(P, w.CounterNum, envRemplacement(src, r));
+    const w = forgeSousCapacite(r.face, r.t.ReplaceWith), env = envRemplacement(src, r);
+    /* Le compte peut porter sur la carte qui entre : le mana qui l'a payée (Kalain, Coin of Mastery). */
+    const n = forgeNombre(P, w.CounterNum, {...env, ctx: {...env.ctx, evt: {t: 'entre', id}}});
     if (n > 0) l.push({genre: genreMarqueur(w.CounterType), n});
   }
   return l;

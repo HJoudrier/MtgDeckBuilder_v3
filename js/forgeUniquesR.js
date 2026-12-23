@@ -86,8 +86,8 @@ const QUANTITE_NOMMEE = /<([A-Z]\w*)\b/g;
 /* `Draw<1/Player.Activator>` (Shakedown Heavy, Academy Loremaster, Kuroki) :
    payer, c'est faire piocher ce joueur-là — le contrôleur de la capacité,
    le joueur du déclencheur ou le joueur visé. */
-const PIOCHE_DE = /\s*Draw<(\d+)\/Player\.(Activator|TriggeredPlayer|targetedBy)>/;
-const PIOCHEUR = {Activator: 'You', TriggeredPlayer: 'TriggeredPlayer', targetedBy: 'Targeted'};
+const PIOCHE_DE = /\s*Draw<(\d+)\/Player\.(Activator|TriggeredPlayer|TriggeredTarget|targetedBy)>/;
+const PIOCHEUR = {Activator: 'You', TriggeredPlayer: 'TriggeredPlayer', TriggeredTarget: 'TriggeredTarget', targetedBy: 'Targeted'};
 /* `AddCounter<1/M1M1/Creature.YouCtrl/…>` (Tourach's Chant) : le payeur
    pose le marqueur sur une créature à lui ; `…/CARDNAME>` (Cheering Crowd) :
    sur la carte même. Sur la créature visée (Sanctuary Wall), non. */

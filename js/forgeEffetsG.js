@@ -102,12 +102,12 @@ function tranchesDe(v) {
 }
 forgeEffet('RollDice', ['Sides', 'Amount', 'Modifier', 'ResultSVar', 'ResultSubAbilities'], function* (P, t, env) {
   const faces = forgeNombre(P, t.Sides || 6, env), n = forgeNombre(P, t.Amount || 1, env);
-  let total = forgeNombre(P, t.Modifier || 0, env);
-  for (let k = 0; k < n; k++) total += 1 + entierHasard(P.rng, faces);
-  if (n === 1) total = yield* modifieJet(P, env.ctrl, total, faces);
+  let total = forgeNombre(P, t.Modifier || 0, env), max = 0;
+  for (let k = 0; k < n; k++) { const r = 1 + entierHasard(P.rng, faces); total += r; max = Math.max(max, r); }
+  if (n === 1) max = total = yield* modifieJet(P, env.ctrl, total, faces);
   jn(P, 'jn.lanceDe', {jo: P.joueurs[env.ctrl].nom, n: total});
   if (t.ResultSVar) varsDe(env.ctx)[t.ResultSVar] = total;
-  emet(P, {t: 'de', joueur: env.ctrl, n: total, faces, nb: n});
+  emet(P, {t: 'de', joueur: env.ctrl, n: total, faces, nb: n, max});
   const tr = tranchesDe(t.ResultSubAbilities).find(x => total >= x.a && total <= x.b);
   if (tr) yield* joueSous(P, env, tr.nom);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; }, {prepare: (t, op) => sousEffets(op, tranchesDe(t.ResultSubAbilities).map(x => x.nom))});

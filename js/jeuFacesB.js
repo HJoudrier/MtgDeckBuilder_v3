@@ -52,7 +52,7 @@ function defFusionnee(d) {
   const a = d.sort, b = d.dos && d.dos.sort;
   if (!a || !b || a.modes || b.modes) return null;
   const k = a.cibles.length, decale = v => v == null ? v : v + k;
-  const ops = [...a.ops, ...b.ops.map(op => ({...op, slot: decale(op.slot), slotParent: decale(op.slotParent)}))];
+  const ops = [...a.ops.map(op => ({...op, moitie: [0, k]})), ...b.ops.map(op => ({...op, moitie: [k, k + b.cibles.length], slot: decale(op.slot), slotParent: decale(op.slotParent)}))];
   return {...d, nom: d.nom + ' // ' + d.dos.nom, sort: {ops, cibles: [...a.cibles, ...b.cibles], modes: null}, _eph: undefined};
 }
 
