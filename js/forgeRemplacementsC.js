@@ -29,7 +29,7 @@ function chaineDegats(face, nom) {
   const w = forgeSousCapacite(face, nom), api = w && forgeApi(w);
   const suite = sub => { if (!sub) return null; const e = effetForge(face, forgeSousCapacite(face, sub), {}); return e && !e.cibles.length && !e.modes ? e : false; };
   let k = null;
-  if (!w || w.DivideShield) k = null;
+  if (!w) k = null;
   else if (api === 'ReplaceDamage') k = {genre: 'reduit', w, suite: suite(w.SubAbility)};
   else if (api === 'ReplaceEffect' && w.VarName === 'Affected' && /^(Card|Player|GameEntity)$/.test(w.VarType || '') && w.VarValue) k = {genre: 'detourne', w, suite: suite(w.SubAbility)};
   else if (api === 'ReplaceSplitDamage' && w.DamageTarget) k = {genre: 'partage', w, suite: suite(w.SubAbility)};
@@ -91,6 +91,10 @@ function appliqueRemplacementDegats(P, x, src, p, combat, file) {
     const b = bouclierDegats(P, h, k.w.Amount || '1', env), q = previent ? Math.min(b.n, p.n) : 0;
     p.n -= q;
     useBouclier(P, h, b, q);
+    /* « If damage is prevented this way, that much » : la suite compte ce que le bouclier a pris, et se tait s'il n'a rien pris. */
+    if (!q) return;
+    if (k.suite) suiteRemplacement(P, k.suite.ops, ctxRemplacement(h, src, cibleAvant, q));
+    return;
   } else if (k.genre === 'detourne') {
     const c = cibleDetournee(P, h, k.w.VarValue, env);
     if (!c) return;

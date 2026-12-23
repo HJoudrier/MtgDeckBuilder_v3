@@ -51,7 +51,7 @@ function motsDuTexte(def, mots) {
 
 /* Un sort en pile garde ses effets déjà choisis : leurs mots changent sur place, les cibles restent. */
 function changeMotEnPile(P, o, de, vers) {
-  P.pile.filter(it => !it.capacite && it.obj === o.id && it.effets).forEach(it => {
+  P.pile.filter(it => !it.capacite && it.id === o.id && it.effets).forEach(it => {
     it.effets = it.effets.map(ef => ({...ef, ops: defTexteChange(ef.ops, de, vers), slots: ef.slots ? defTexteChange(ef.slots, de, vers) : ef.slots}));
   });
 }

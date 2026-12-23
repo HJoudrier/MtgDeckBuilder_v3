@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2616 fonctions**, 615 modules, 3966 Ko de JavaScript.
+**2624 fonctions**, 616 modules, 3981 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -25,7 +25,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
 | [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 320 |
-| [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 113 |
+| [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 116 |
 | [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversions/fr/statsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -41,7 +41,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
 | [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 320 |
-| [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 113 |
+| [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 116 |
 | [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversions/en/statsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
@@ -147,8 +147,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsH.js`](#jsforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 260 |
 | [`forgeEntrees.js`](#jsforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 10 | 172 |
 | [`forgeDurees.js`](#jsforgedureesjs) | Ce qui dure sur un objet, et les attributs | 7 | 146 |
-| [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 206 |
-| [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 126 |
+| [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 210 |
+| [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 128 |
 | [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 10 | 151 |
 | [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 129 |
 | [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 12 | 252 |
@@ -439,6 +439,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeMotsTexte.js`](#jsforgemotstextejs) | Changer les mots d'une carte | 11 | 137 |
 | [`forgeExtensions.js`](#jsforgeextensionsjs) | Les cartes jugées sur leur première extension | 0 | 60 |
 | [`forgeCombatMots.js`](#jsforgecombatmotsjs) | Attaquer, bloquer, tuer sous condition | 3 | 156 |
+| [`forgeRaresK.js`](#jsforgerareskjs) | Boucliers, portes et pioches en plus | 8 | 206 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -710,7 +711,7 @@ Le dictionnaire français : les messages du moteur : journal, libellés, questio
 
 ## js/versions/fr/moteur2.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 113 lignes, 4.7 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 116 lignes, 4.8 Ko.*
 
 ## js/versions/fr/table.js
 
@@ -774,7 +775,7 @@ Le dictionnaire anglais : les messages du moteur : journal, libellés, questions
 
 ## js/versions/en/moteur2.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 113 lignes, 4.4 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 116 lignes, 4.5 Ko.*
 
 ## js/versions/en/table.js
 
@@ -2606,7 +2607,7 @@ Ce qui dure sur un objet, et les attributs. *7 fonctions, 146 lignes, 8.3 Ko.*
 
 ## js/forgeRemplacementsC.js
 
-Les dégâts remplacés. *12 fonctions, 206 lignes, 11 Ko.*
+Les dégâts remplacés. *12 fonctions, 210 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2629,7 +2630,7 @@ Les dégâts remplacés. *12 fonctions, 206 lignes, 11 Ko.*
 
 ## js/jeuPioche.js
 
-La pioche remplacée, Dredge, Miracle. *7 fonctions, 126 lignes, 6.5 Ko.*
+La pioche remplacée, Dredge, Miracle. *7 fonctions, 128 lignes, 6.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5374,6 +5375,21 @@ Attaquer, bloquer, tuer sous condition. *3 fonctions, 156 lignes, 10 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `PHRASES_COMBAT` | — |
+
+## js/forgeRaresK.js
+
+Boucliers, portes et pioches en plus. *8 fonctions, 206 lignes, 14 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `defRoomFermee(k)` | Une Room aux deux portes fermées : ni nom, ni texte, seulement de quoi les rouvrir. |
+| `portesOuvertes(s, k)` | — |
+| `poseEtatRoom(P, s, k, cotes)` | — |
+| `estRoom(P, s)` | — |
+| `ouvrePorte(P, s, cote)` | — |
+| `piochesEnPlus(P, j)` | Les pioches du tour, sans celle de l'étape de pioche : vaut zéro tant que rien ne s'est ajouté. |
+| `manaDesCouleurs(t)` | « Add three mana in any combination of its colors » : la carte révélée donne ses couleurs, une à une. |
+| `equilibreTerres(face, r)` | — |
 
 ## js/forgeCiblesPile.js
 
