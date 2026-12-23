@@ -49,6 +49,13 @@ function uniquesJ(liste) {
   return liste.filter(j => j != null && !vus.has(j) && vus.add(j)).map(j => ({j}));
 }
 
+/* « Return ~ to its owner's hand » dit par une source qui a quitté le champ depuis (`Origin$ Graveyard`) : la carte, là où elle est
+   tombée du champ, non son dernier instantané, qu'on ne saurait déplacer. */
+function sourcePartie(P, src, env) {
+  const t = env.op && env.op.t, zones = t && t.Origin ? String(t.Origin).split(',').map(z => ZONES_FORGE[z.trim()]).filter(z => z === 'cimetiere' || z === 'exil') : [];
+  return zones.map(z => objetsZone(P, z).find(o => o.cid === src.cid && o.venuDe === 'champ')).find(Boolean) || null;
+}
+
 /* Résoudre une valeur de `Defined$`. Plusieurs se joignent par ` & `. */
 function forgeDefinis(P, val, env) {
   const v = String(val || '').trim();
@@ -62,7 +69,7 @@ function forgeDefinis(P, val, env) {
     return objetsZone(P, zone).filter(o => forgeValideObjet(P, o, m[2], src, ctrl, env));
   }
   switch (v) {
-    case 'Self': case 'CorrectedSelf': { const o = src && !src.lki ? obj(P, suit(P, src.id)) : src; return o ? [o] : []; }
+    case 'Self': case 'CorrectedSelf': { const o = src && !src.lki ? obj(P, suit(P, src.id)) : src && sourcePartie(P, src, env) || src; return o ? [o] : []; }
     case 'You': return [{j: ctrl}];
     case 'Targeted': return ciblesDeLaChaine(P, env);
     case 'ThisTargetedCard': return ciblesForge(P, env, false).filter(x => x.j == null);

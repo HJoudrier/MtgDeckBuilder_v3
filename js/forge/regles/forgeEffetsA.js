@@ -88,7 +88,8 @@ function* deplaceForge(P, o, dest, env, opts = {}) {
   if (!obj(P, o.id)) return null;
   if (o.zone === 'pile') retireDeLaPile(P, o.id);
   if (dest === 'champ') {
-    if (!o.def.types.some(x => TYPES_PERMANENTS.includes(x))) return null;
+    /* Face cachée, un rituel ou un éphémère tient au champ (Magar of the Magic Strings). */
+    if (!opts.faceCachee && !o.def.types.some(x => TYPES_PERMANENTS.includes(x))) return null;
     const ctrl = opts.ctrl != null ? opts.ctrl : o.prop;
     const face = P.entreTransforme ? faceArriere(P, o) : null;
     return yield* metEnJeu(P, o.id, ctrl, {engage: !!opts.engage, marqueurs: opts.marqueurs, faceCachee: !!opts.faceCachee, ...(face ? {face} : {})});

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2845 fonctions**, 678 modules, 4542 Ko de JavaScript.
+**2852 fonctions**, 680 modules, 4563 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -85,7 +85,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/forgeScript.js`](#jsforgeforgescriptjs) | Lire un script de carte de Forge | 9 | 133 |
 | [`forge/forgeCouverture.js`](#jsforgeforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 206 |
 | [`jeu/jeuHasard.js`](#jsjeujeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
-| [`jeu/jeuEtat.js`](#jsjeujeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 250 |
+| [`jeu/jeuEtat.js`](#jsjeujeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 253 |
 | [`jeu/jeuGestes.js`](#jsjeujeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeu/jeuHistorique.js`](#jsjeujeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 80 |
 | [`jeu/jeuCaracteristiques.js`](#jsjeujeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 14 | 215 |
@@ -127,10 +127,10 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/lecture/forgeDescripteurs.js`](#jsforgelectureforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
 | [`forge/lecture/forgeExpr.js`](#jsforgelectureforgeexprjs) | Les quantités de Forge | 9 | 190 |
 | [`forge/lecture/forgeExprB.js`](#jsforgelectureforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 166 |
-| [`forge/lecture/forgeDefini.js`](#jsforgelectureforgedefinijs) | Ce que `Defined$` désigne | 7 | 176 |
+| [`forge/lecture/forgeDefini.js`](#jsforgelectureforgedefinijs) | Ce que `Defined$` désigne | 8 | 183 |
 | [`forge/lecture/forgeDesignations.js`](#jsforgelectureforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
 | [`forge/regles/forgeCout.js`](#jsforgereglesforgecoutjs) | Lire un coût de Forge | 3 | 156 |
-| [`forge/regles/forgeEffetsA.js`](#jsforgereglesforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 247 |
+| [`forge/regles/forgeEffetsA.js`](#jsforgereglesforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 248 |
 | [`forge/regles/forgeChaque.js`](#jsforgereglesforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forge/forgeExecute.js`](#jsforgeforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 173 |
 | [`forge/regles/forgeEffetsB.js`](#jsforgereglesforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 268 |
@@ -508,6 +508,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeReserve.js`](#jsforgereglesforgereservejs) | La réserve : les cartes hors de la partie | 0 | 72 |
 | [`forge/cartes/forgeDerniersN.js`](#jsforgecartesforgederniersnjs) | Les grimoires, et les cartes tirées de toutes celles qui existent | 4 | 130 |
 | [`forge/cartes/forgeDerniersO.js`](#jsforgecartesforgederniersojs) | Les faveurs, les seuils doubles et les mains échangées | 1 | 138 |
+| [`forge/cartes/forgeDerniersP.js`](#jsforgecartesforgedernierspjs) | Le hasard des vieilles cartes, tous les noms, les coûts singuliers | 5 | 165 |
+| [`forge/cartes/forgeDerniersQ.js`](#jsforgecartesforgederniersqjs) | L'aura qui saute, le sort devenu créature, l'attaquant prêté | 1 | 126 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -1654,7 +1656,7 @@ Le hasard semé du moteur. *5 fonctions, 52 lignes, 1.8 Ko.*
 
 ## js/jeu/jeuEtat.js
 
-Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 250 lignes, 13 Ko.*
+Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 253 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2382,7 +2384,7 @@ Les expressions de Forge, suite : la mémoire, les. *7 fonctions, 166 lignes, 11
 
 ## js/forge/lecture/forgeDefini.js
 
-Ce que `Defined$` désigne. *7 fonctions, 176 lignes, 12 Ko.*
+Ce que `Defined$` désigne. *8 fonctions, 183 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2390,6 +2392,7 @@ Ce que `Defined$` désigne. *7 fonctions, 176 lignes, 12 Ko.*
 | `ciblesDeLaChaine(P, env)` | « Destroy target artifact, target creature, target enchantment, and target land » : quatre emplacements, puis un effet qui les nomme tous d'un mot. |
 | `joueurDe(x, proprio)` | Le contrôleur d'un objet, ou le joueur lui-même. |
 | `uniquesJ(liste)` | — |
+| `sourcePartie(P, src, env)` | « Return ~ to its owner's hand » dit par une source qui a quitté le champ depuis (`Origin$ Graveyard`) : la carte, là où elle est tombée du champ, non son dernier instantané, qu'on ne… |
 | `forgeDefinis(P, val, env)` | Résoudre une valeur de `Defined$`. Plusieurs se joignent par ` & `. |
 | `joueursForge(P, t, env, cle = 'Defined')` | Les joueurs d'une capacité : ceux qu'elle cible, sinon ceux que `Defined$` nomme, sinon son contrôleur. |
 | `objetsForge(P, t, env, defaut = 'Self')` | Les objets d'une capacité : ceux qu'elle cible, sinon ceux que `Defined$` nomme, sinon sa source. |
@@ -2428,7 +2431,7 @@ Lire un coût de Forge. *3 fonctions, 156 lignes, 9.4 Ko.*
 
 ## js/forge/regles/forgeEffetsA.js
 
-Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 247 lignes, 17 Ko.*
+Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 248 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6344,6 +6347,26 @@ Les faveurs, les seuils doubles et les mains échangées. *1 fonctions, 138 lign
 |---|---|
 | `DESSUS_SEUL` | —— Le dessus de la bibliothèque ————————————————————————————————————————— |
 | `VISE_CREATURE` | « The first spell you cast during each of your turns that targets a creature costs {W}{B} less » (Head of the Class) : on ne sait ce que le sort vise qu'une fois ses cibles prises, et un… |
+
+## js/forge/cartes/forgeDerniersP.js
+
+Le hasard des vieilles cartes, tous les noms, les coûts singuliers. *5 fonctions, 165 lignes, 12 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `cibleAuHasard(P, t, env)` | « Random creature or player » : les deux filtres font un seul lot, d'où un seul sort. |
+| `portePlusieursNoms(P, o)` | L'équipement n'ajoute que les noms des cartes de créature non légendaires (Spy Kit). |
+| `nomDeCreatureSimple(d)` | — |
+| `equipementsPortes(P, o)` | — |
+| `exilablesIciOuLa(P, j, o, d)` | — |
+
+## js/forge/cartes/forgeDerniersQ.js
+
+L'aura qui saute, le sort devenu créature, l'attaquant prêté. *1 fonctions, 126 lignes, 8.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `motsVusPerpetuels(t)` | Les mots des cartes regardées, gagnés pour toujours ; une protection se prend telle qu'elle est écrite sur la carte. |
 
 ## js/bots/iaValeur.js
 

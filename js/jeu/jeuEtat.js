@@ -125,6 +125,9 @@ function deplace(P, id, vers, opts = {}) {
     P.champ.forEach(k => { const a = obj(P, k); if (a.att === id) { a.att = null; lki.attaches.push(k); lki.attachesCid.push(a.cid); } });
     P.partis.push(lki);
     P.lkis.set(id, lki);
+    /* Une capacité déclenchée ou activée qui attend encore garde sa source telle qu'elle était : l'aura suit sa victime au
+       cimetière avant que « when enchanted creature dies, return ~ to its owner's hand » ne se résolve (Demonic Vigor). */
+    for (const it of [...P.enAttente, ...P.pile]) if (!it.sort && !it.lki && (it.src === id || it.source === id)) it.lki = lki;
   }
   P.objets.delete(id);
   P.ver++;
