@@ -124,7 +124,9 @@ forgeEffet('Play', ['Valid', 'ValidZone', 'ValidSA', 'Amount', 'Controller', 'Wi
   const ids = l.length > n ? yield* choisitCartes(P, j, l.map(o => o.id), n, msg('qv.jouer'), 'cartes', 0) : l.map(o => o.id);
   for (const id of ids) {
     if (t.ReplaceGraveyard === 'Exile' && obj(P, id)) obj(P, id)._exilApres = true;
-    const ok = yield* lanceDepuisEffet(P, j, obj(P, id), t.WithoutManaCost === 'True');
+    /* « Pay its suspend cost rather than its mana cost » (The Face of Boe). */
+    const susp = t.PlayCost === 'SuspendCost' && obj(P, id) && obj(P, id).def.suspension;
+    const ok = yield* lanceDepuisEffet(P, j, obj(P, id), t.WithoutManaCost === 'True', susp ? susp.cout : undefined);
     if (ok && t.RememberPlayed === 'True') retiensForge(env.ctx, id);
     if (ok && t.ImprintPlayed === 'True') retiensEmpreinte(empreinteDe(P, env.ctx, env.src), id);
   }

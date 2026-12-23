@@ -55,7 +55,7 @@ forgeEffet('CopyPermanent', ['NumCopies', 'AddTypes', 'AddKeywords', 'PumpKeywor
       /* `AtEOTTrig$` : le jeton porte lui-même « at the beginning of the end step,
          sacrifice this token » — même départ, à la même étape. */
       const fin = t.AtEOT || t.AtEOTTrig;
-      if (fin) { o.finEtape = fin === 'Exile' ? 'exil' : 'sacrifice'; o.finEtapeSi = conditionFinEtape(P, t, env); }
+      if (fin) finEtapeForge([o], fin, conditionFinEtape(P, t, env), env.ctrl);
       if (t.TokenTapped === 'True') o.engage = true;
       P.champ.push(o.id);
       P.ver++;
@@ -65,10 +65,10 @@ forgeEffet('CopyPermanent', ['NumCopies', 'AddTypes', 'AddKeywords', 'PumpKeywor
       emet(P, {t: 'entre', id: o.id, ctrl: o.ctrl, jeton: true});
       noteEntree(P, null, 'champ', o);
       if (t.RememberCopied === 'True' || t.RememberTokens === 'True') retiensForge(env.ctx, o.id);
-      /* « Tapped and attacking » : dans le combat en cours, sans être déclaré. */
-      if (t.TokenAttacking === 'True') entreAttaquant(P, o, env);
-      /* Echoing Assault : le jeton attaque le même défenseur que la créature copiée. */
-      else if (t.TokenAttacking === 'TriggeredAttackedTarget') entreAttaquant(P, o, {...env, src: m});
+      /* « Tapped and attacking » : dans le combat en cours, sans être déclaré.
+         Echoing Assault : le jeton attaque le même défenseur que la créature copiée. */
+      if (t.TokenAttacking === 'TriggeredAttackedTarget') entreAttaquant(P, o, {...env, src: m});
+      else if (t.TokenAttacking) yield* entreContre(P, o, t.TokenAttacking, env);
     }
     jn(P, 'jn.copies', {n, carte: m.def.nom});
   }

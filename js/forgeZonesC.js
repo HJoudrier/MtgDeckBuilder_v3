@@ -20,7 +20,7 @@
 /* —— Creuser ————————————————————————————————————————————————————————— */
 
 etendEffet('Dig', ['Attacking', 'SkipReorder'], null, function* (P, t, env, touches, nouveaux) {
-  if (t.Attacking === 'True') nouveaux.forEach(o => entreAttaquant(P, o, env));
+  if (t.Attacking) for (const o of nouveaux) yield* entreContre(P, o, t.Attacking, env);
 });
 
 /* —— Chercher, avec une valeur de mana totale ———————————————————————— */
@@ -56,7 +56,7 @@ forgeSait('param', 'ChangeZone.WithTotalCMC', 'ChangeZone.RememberSearcher');
 /* —— Tout déplacer, et le reprendre à l'étape de fin —————————————————— */
 
 etendEffet('ChangeZoneAll', ['AtEOT', 'ExileFaceDown'], null, function* (P, t, env, touches, nouveaux) {
-  if (t.AtEOT) finEtapeForge(nouveaux, t.AtEOT);
+  if (t.AtEOT) finEtapeForge(nouveaux, t.AtEOT, null, env.ctrl);
 });
 /* Seuls « sacrifice » et « exile » à l'étape de fin se jouent ; « exile at your next upkeep » (Rally the Ancestors) non. */
 FORGE_API.ChangeZoneAll.prepare = (p => (t, op) => (!t.AtEOT || /^(Sacrifice|Exile)$/.test(t.AtEOT)) && (!p || p(t, op)))(FORGE_API.ChangeZoneAll.prepare);

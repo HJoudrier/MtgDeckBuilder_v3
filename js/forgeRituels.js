@@ -100,7 +100,7 @@ variantesSort = (g => function (P, j, o, depuis) {
   /* À la vitesse d'un rituel, le sort se lance comme d'ordinaire ; à celle d'un éphémère, il n'a que la variante qui coûte plus. */
   if (enPhasePrincipale(P, j)) return r;
   const base = coutSort(P, j, o, depuis), c = d.mayFlashCost;
-  const mana = c.mana && c.mana.total ? sommeMana(base, c.mana) : base, autre = autresCout(c);
+  const mana = c.mana && c.mana.total ? sommeMana(base, c.mana) : base, autre = autresCout(c) || {};
   return payableAvec(P, j, o, mana, 0) && (!Object.keys(autre).length || coutAutrePossible(P, j, o, autre)) ? [{variante: 'flashcost', mana, autre: Object.keys(autre).length ? autre : d.coutSup || null, def: null}] : [];
 })(variantesSort);
 

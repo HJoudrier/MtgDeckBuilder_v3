@@ -162,7 +162,7 @@ function animeForge(P, objets, t, env) {
     capacites: ((env.op && env.op.accorde) || {}).capacites || null, statiques: ((env.op && env.op.accorde) || {}).statiques || null};
   objets.filter(o => o && o.j == null && o.zone === 'champ' && !o.lki).forEach(o => {
     (o.anime = o.anime || []).push({...a});
-    if (t.AtEOT) o.finEtape = /Exile$/.test(t.AtEOT) ? 'exil' : t.AtEOT === 'Hand' ? 'main' : 'sacrifice';
+    if (t.AtEOT) finEtapeForge([o], t.AtEOT, null, env.ctrl);
     P.ver++;
   });
 }

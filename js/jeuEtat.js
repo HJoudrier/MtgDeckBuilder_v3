@@ -121,8 +121,8 @@ function deplace(P, id, vers, opts = {}) {
   /* Un permanent hors phase qu'un effet déplace quitte aussi la liste d'attente. */
   if (depuis === 'champ' && P.horsPhase && P.horsPhase.length) P.horsPhase = P.horsPhase.filter(x => x.id !== id);
   if (depuis === 'champ') {
-    lki.attaches = [];
-    P.champ.forEach(k => { const a = obj(P, k); if (a.att === id) { a.att = null; lki.attaches.push(k); } });
+    lki.attaches = []; lki.attachesCid = [];
+    P.champ.forEach(k => { const a = obj(P, k); if (a.att === id) { a.att = null; lki.attaches.push(k); lki.attachesCid.push(a.cid); } });
     P.partis.push(lki);
     P.lkis.set(id, lki);
   }

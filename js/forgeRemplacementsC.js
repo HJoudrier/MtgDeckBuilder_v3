@@ -86,6 +86,7 @@ function appliqueRemplacementDegats(P, x, src, p, combat, file) {
   const {src: h, r} = x, t = r.t, k = chaineDegats(r.face, t.ReplaceWith), env = envRemplacement(h, r);
   const avant = p.n, cibleAvant = p.c;
   env.ctx.remplace = {n: p.n};
+  env.ctx.evt = {t: 'remplace', remSource: src, remCible: p.c, n: p.n};
   const previent = (t.PreventionEffect === 'True' || k.genre === 'reduit') && !preventionInterdite(P, src, combat);
   if (k.genre === 'reduit') {
     const b = bouclierDegats(P, h, k.w.Amount || '1', env), q = previent ? Math.min(b.n, p.n) : 0;

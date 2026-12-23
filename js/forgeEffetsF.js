@@ -26,10 +26,12 @@ function etendEffet(api, params, avant, apres) {
 
 /* « At the beginning of the next end step, sacrifice / exile it » : le
    départ que js/forgeCopies.js `copiesFin()` joue à l'étape de fin. */
-function finEtapeForge(objets, v, cond) {
+function finEtapeForge(objets, v, cond, j) {
+  const e = echeanceForge(v, j);
   objets.filter(o => o && o.zone === 'champ' && !o.lki).forEach(o => {
-    o.finEtape = v === 'Exile' ? 'exil' : 'sacrifice';
+    o.finEtape = e.sort;
     o.finEtapeSi = cond || null;
+    o.finQuand = e.etape === 'fin' && e.j == null ? null : {etape: e.etape, j: e.j};
   });
 }
 
@@ -53,7 +55,7 @@ function entreAttaquant(P, o, env) {
   P.ver++;
 }
 
-etendEffet('Pump', ['AtEOT', 'KWChoice'], (P, t) => t, function* (P, t, env, touches) { if (t.AtEOT) finEtapeForge(touches, t.AtEOT); });
+etendEffet('Pump', ['AtEOT', 'KWChoice'], (P, t) => t, function* (P, t, env, touches) { if (t.AtEOT) finEtapeForge(touches, t.AtEOT, null, env.ctrl); });
 FORGE_API.Pump.gen = (g => function* (P, t, env) {
   if (!t.KWChoice) return yield* g(P, t, env);
   const mots = t.KWChoice.split(',').map(x => x.trim());
@@ -64,13 +66,13 @@ FORGE_API.PumpAll.prepare = t => !t.PumpZone || t.PumpZone === 'Battlefield';
 forgeSait('param', 'PumpAll.PumpZone');
 
 etendEffet('Token', ['TokenAttacking', 'AtEOT', 'AtEOTCondition'], null, function* (P, t, env, touches, nouveaux) {
-  if (t.TokenAttacking === 'True') nouveaux.forEach(o => entreAttaquant(P, o, env));
-  if (t.AtEOT) finEtapeForge(nouveaux, t.AtEOT, conditionFinEtape(P, t, env));
+  if (t.TokenAttacking) for (const o of nouveaux) yield* entreContre(P, o, t.TokenAttacking, env);
+  if (t.AtEOT) finEtapeForge(nouveaux, t.AtEOT, conditionFinEtape(P, t, env), env.ctrl);
 });
 
 etendEffet('ChangeZone', ['Attacking', 'AtRandom', 'AttachedTo', 'AtEOT'], null, function* (P, t, env, touches, nouveaux) {
-  if (t.Attacking === 'True') nouveaux.forEach(o => entreAttaquant(P, o, env));
-  if (t.AtEOT) finEtapeForge(nouveaux, t.AtEOT);
+  if (t.Attacking) for (const o of nouveaux) yield* entreContre(P, o, t.Attacking, env);
+  if (t.AtEOT) finEtapeForge(nouveaux, t.AtEOT, null, env.ctrl);
   if (t.AttachedTo) {
     const h = forgeDefinis(P, t.AttachedTo, env).find(x => x && x.j == null && x.zone === 'champ');
     if (h) nouveaux.filter(o => o.def.aura || o.def.equipe).forEach(o => { o.att = h.id; P.ver++; });
