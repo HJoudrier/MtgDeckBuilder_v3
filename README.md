@@ -85,6 +85,7 @@ js/                 modules, chargés dans cet ordre :
   jeu/jeuMana.js                         la réserve, et le paiement automatique
   jeu/jeuManaFiltres.js                  le mana qui coûte du mana : terrains-filtres, Cabal Coffers, Grinning Ignus — un complément du solveur de paiement
   jeu/jeuManaManuel.js                   le paiement manuel : engager ses sources soi-même, et choisir la couleur d'un effet de mana
+  jeu/jeuManaAutre.js                    les capacités de mana qu'on paie autrement qu'en mana
   jeu/jeuOpsA.js                         exécuter les opérations : références, dégâts, vie, cartes, retraits
   jeu/jeuOpsB.js                         jetons, marqueurs, pompes, recherches ; l'enchaînement
   jeu/jeuDeclencheurs.js                 des évènements aux capacités déclenchées
@@ -166,9 +167,12 @@ js/                 modules, chargés dans cet ordre :
   forge/regles/forgeEffetsL.js           des effets et conditions de plus : finir le tour, excès de dégâts, jeton bloquant, restrictions de moment
   forge/regles/forgeEffetsM.js           Blight, Exploit, et les déclencheurs d'exploration, d'exploitation et de dés
   forge/regles/forgeEffetsN.js           la seconde paire de PutCounterAll, une destination de rechange pour ChangeZone
+  forge/regles/forgeEffetsO.js           poser des marqueurs de plusieurs sortes, ou les répartir (lot F87)
+  forge/regles/forgeActivationsB.js      compter les capacités activées ce tour (lot F86)
   forge/regles/forgeManaD.js             dépenser du mana d'une autre couleur (ManaConvert), compter la dépense du tour (ManaExpend)
   forge/regles/forgeDeclencheursF.js     marqueurs posés par lot, vie à l'entretien, déclencheurs d'entrée coupés
   forge/regles/forgeCopiesB.js           ce que la copie reçoit de plus : couleurs, types ôtés, mot-clé du tour, entrée engagée
+  forge/regles/forgeCopiesC.js           ce que l'effet de copie retire, ajoute ou va chercher ailleurs qu'au champ (lot F89)
   forge/regles/forgeEntreesB.js          « ce sort entre avec des marqueurs de plus / engagé » : un effet qui retient le sort lancé
   forge/regles/forgeEntreesC.js          entrer engagé sauf si l'on révèle ou contrôle ; sacrifier les homonymes avant d'entrer
   forge/regles/forgeChaque.js            « EACH Forest & Plains » : chercher une carte par filtre
@@ -198,6 +202,7 @@ js/                 modules, chargés dans cet ordre :
   forge/regles/forgeManaRestreintB.js    engager à la main une source de mana restreint (Herd Heirloom)
   jeu/jeuManaChoix.js                    choisir quel mana de la réserve paie le générique
   jeu/jeuRevelations.js                  montrer toutes les cartes révélées, les non choisissables grisées
+  forge/regles/forgeDes.js               les dés dont on garde le meilleur, ou dont on choisit le résultat (lot F88)
   table/tableAnnuler.js                  « Annuler » : rejouer la partie sans la dernière réponse
   forge/lecture/forgeFiltresE.js         filtres et désignations qui n'étaient lus de personne : extrêmes, ce tour, lot d'un déclencheur, ce que le coût a payé, protection au choix
   forge/regles/forgeVieDuTour.js         les joueurs que la vie perdue ce tour désigne (`Opponent.LostLifeThisTurn GE3`, Davros, Dalek Creator)
@@ -275,6 +280,49 @@ js/                 modules, chargés dans cet ordre :
   forge/lecture/forgeExprJ.js            Chroma, dessus de bibliothèque, Count$YouScryThisTurn, hasKeywordLandwalk, Metalcraft, ManaSpent
   forge/lecture/forgeParamsG.js          attackingAlone, blockingAlone, blockedThisCombat, DefendingPlayerCtrl, CanBlockAny, paramètres déjà jugés
   forge/lecture/forgeParamsH.js          Radiance (DealDamage, Pump), Sacrifice Destroy, Seek Types
+  forge/regles/forgeVitesseMax.js        ce que la vitesse maximale (« Max speed ») accorde à la carte (lot F140)
+  forge/regles/forgeAttacheHote.js       une capacité qui se paie en détachant l'Équipement qui l'accorde (lot F141)
+  forge/regles/forgeTaxeExil.js          jouer une carte exilée, mais plus cher (lot F142)
+  forge/regles/forgeMainVisee.js         retirer une carte de la main d'un joueur visé (lot F142)
+  forge/lecture/forgeChoixE.js           choisir un type de carte, n'importe lequel (lot F144)
+  forge/regles/forgeHausseCouleur.js     les sorts d'une couleur coûtent du mana coloré en plus (lot F145)
+  forge/regles/forgeControleEngage.js    garder le contrôle tant que la source reste engagée (lot F146)
+  forge/regles/forgeFinCombat.js         le jeton copié qui s'exile à la fin du combat (lot F147)
+  forge/regles/forgeActiveurs.js         une capacité que n'importe quel joueur peut activer (lot F148)
+  forge/regles/forgeSansDegats.js        la créature qui ne reçoit jamais de dégâts (lot F149)
+  forge/regles/forgeRetraits.js          une animation qui ôte un type : ne plus être un Équipement, une créature (lot F150)
+  forge/regles/forgeMarqueursJoueur.js   écouter les marqueurs qu'un joueur reçoit : énergie, poison (lot F151)
+  forge/regles/forgeMarqueursPlafond.js  poser des marqueurs jusqu'à un plafond (lot F152)
+  forge/regles/forgeHistoire.js          Storied, et l'histoire durable qu'un joueur garde (lot F153)
+  forge/regles/forgeAnte.js              la phrase de mise (ante), lue et sans effet (lot F153)
+  forge/motsCles/forgeSuspensionX.js     la suspension à X variable (lot F154)
+  forge/regles/forgeLimiteActivations.js un effet qui n'agit qu'à partir de la énième activation du tour (lot F155)
+  forge/regles/forgeMarqueursChaque.js   un marqueur de plus de chaque genre déjà porté (lot F156)
+  forge/regles/forgeCloneProchain.js     copier « jusqu'à votre prochain tour » (lot F157)
+  forge/motsCles/forgeMorphAutre.js      retourner une carte en payant autre chose que du mana (lot F158)
+  forge/motsCles/forgeSoifX.js           Bloodthirst X (lot F159)
+  forge/regles/forgePietinePW.js         le piétinement par-dessus un planeswalker (lot F160)
+  forge/motsCles/forgeChampionListe.js   Champion à deux types (lot F161)
+  forge/regles/forgeReductionVariante.js une réduction qui tient à la façon de lancer : marchandé, face cachée (lot F162)
+  forge/regles/forgeReduitTypes.js       la réduction du premier éphémère ou rituel du tour (lot F163)
+  forge/regles/forgeAttaqueVers.js       forcer une créature à attaquer un adversaire désigné (lot F164)
+  forge/motsCles/forgeTravailEquipe.js   Teamwork : engager des créatures en coût facultatif (lot F165)
+  forge/motsCles/forgeEpique.js          Epic : ne plus lancer de sort, recopier celui-ci à chaque entretien (lot F166)
+  forge/regles/forgePermisFlash.js       une permission de jouer qui porte aussi le flash (lot F168)
+  forge/regles/forgeVoyageTemps.js       le voyage dans le temps : ajouter ou retirer un marqueur de temps (lot F169)
+  forge/regles/forgeTypeAuHasard.js      un type de créature tiré au hasard dans le deck adverse (lot F172)
+  forge/regles/forgeTransforme.js        le filtre des permanents qui montrent leur face arrière
+  forge/regles/forgeCompteRetraits.js    compter les marqueurs retirés ce tour (lot F174)
+  forge/regles/forgeReflexeChaque.js     un déclencheur réflexe par objet retenu (lot F174)
+  forge/motsCles/forgeGardeCouts.js      la garde (Ward) qui se paie en autre chose que du mana (lot F175)
+  forge/regles/forgeDevores.js           compter les créatures dévorées à l'entrée (lot F175)
+  forge/lecture/forgeFiltresTour.js      des filtres qui se lisent sur le tour ou sur la pile (lot F176)
+  forge/regles/forgeTapeur.js            savoir quel joueur engage, et non qui contrôle ce qui s'engage (lot F176)
+  forge/forgeCartesJeton.js              des cartes neuves créées en nombre, dans la zone dite (lot F176)
+  forge/regles/forgeSoiCimetiere.js      exiler la carte même depuis son cimetière, à son départ du champ (lot F176)
+  forge/regles/forgeCamoufle.js          Cloak : entrer face cachée avec la garde {2} (lot F177)
+  forge/lecture/forgeParamsSimples.js    des paramètres que le moteur lisait déjà, déclarés (lot F177)
+  forge/regles/forgeMainVide.js          Hellbent en nombre et en condition de phase (lot F177)
   forge/motsCles/forgeAvecMots.js        with/without<mot-clé>, surge, Boast, Forecast, bloquer l'équipé
   forge/lecture/forgeExprJoueurs.js      historique de joueur : vie perdue au tour d'avant, surveillances, dés, mana dépensé (trésors)
   forge/lecture/forgeParamsI.js          Pump Card.Self, AtEOT d'Effect, DigUntil attaquant, malédiction attachée à un joueur, MustBeBlockedByAll
@@ -414,6 +462,7 @@ js/                 modules, chargés dans cet ordre :
   bots/iaValeur.js                       ce que vaut une carte, un permanent, un adversaire
   bots/iaChoix.js                        garder sa main, cibler, chercher, défausser
   bots/iaPriorite.js                     ce que le joueur automatique fait de sa priorité — jamais perdre de la vie ou activer du mana de pile sans un sort que ce mana rend payable
+  bots/iaActiveurs.js                    l'IA et les capacités que tout joueur peut activer (lot F148)
   bots/iaCombat.js                       attaquer et bloquer
   bots/iaEvaluation.js                   ce que vaut une position : la note commune que le combat calculé et la recherche comparent
   bots/iaCombatCalcul.js                 le combat calculé : alpha-bêta à deux niveaux sur un modèle réduit du combat

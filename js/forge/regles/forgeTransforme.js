@@ -1,3 +1,7 @@
+/* =====================================================================
+   js/forge/regles/forgeTransforme.js — Le permanent qui montre sa face arrière
+   ===================================================================== */
+
 /* Le filtre `Transformed` : un permanent dont c'est la face arrière qui est
    visible (Mutagen Connoisseur, Corruption of Towashi, Invasion of Pyrulea).
    La comparaison se fait à la carte d'origine, car `transforme()` échange

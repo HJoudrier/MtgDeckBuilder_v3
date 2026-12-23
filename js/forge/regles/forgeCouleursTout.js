@@ -1,3 +1,7 @@
+/* =====================================================================
+   js/forge/regles/forgeCouleursTout.js — `Colors$ All` : les cinq couleurs
+   ===================================================================== */
+
 /* —— « Becomes all colors » : Tam, Mindful First-Year ————————————————————————————
 
    Forge écrit `Colors$ All` pour les cinq couleurs d'un coup ; la lecture des mots de couleur,
