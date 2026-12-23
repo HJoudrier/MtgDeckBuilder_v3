@@ -19,14 +19,14 @@
 /* —— Les mots à valeur accordés ———————————————————————————————————————— */
 
 /* Le moteur ne lit pas ces mots en bits (`motsForge()`) : il faut la définition entière, compilée de nouveau. */
-const KW_ACCORDABLE = /^(Unearth|Escape|Storm|Ward|Casualty|Offspring|Encore|Jump-start|Warp|Flashback(?!:0\s*$))\b/i;
+const KW_ACCORDABLE = /^(Unearth|Blitz|Escape|Storm|Ward|Casualty|Offspring|Encore|Jump-start|Warp|Flashback(?!:0\s*$))\b/i;
 const FACE_VIDE = {svars: {}, a: [], t: [], s: [], k: [], r: [], nom: '', oracle: ''};
 
 /* La définition d'un objet, avec un mot-clé de plus ; `CardManaCost` est le coût imprimé de la carte. */
 function defAvecMot(def, kw) {
   const d = {...def, capacites: [...def.capacites], statiques: [...def.statiques], params: {...def.params},
     ...(def.motsForge ? {motsForge: [...def.motsForge]} : {})};
-  const k = kw.replace(/CardManaCost/g, String(def.coutTexte || '0').trim() || '0');
+  const k = kw.replace(/CardManaCost/g, String(def.coutTexte || '0').replace(/[{}]+/g, ' ').trim() || '0');
   return motCleForge(d, k, FACE_VIDE, {}) ? d : null;
 }
 
