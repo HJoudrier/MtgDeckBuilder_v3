@@ -248,7 +248,7 @@ function reductionParCibles(P, j, o, effets) {
   let n = 0;
   for (const {src, s} of [...statiquesEnJeu(P).filter(x => x.src.id !== o.id), ...siennes]) {
     const t = s.t;
-    if (s.s !== 'forge' || (t.Mode !== 'ReduceCost' && t.Mode !== 'RaiseCost') || !t.ValidTarget || t.Cost || (t.Type && t.Type !== 'Spell')) continue;
+    if (s.s !== 'forge' || (t.Mode !== 'ReduceCost' && t.Mode !== 'RaiseCost') || !t.ValidTarget || t.UnlessValidTarget || t.Cost || (t.Type && t.Type !== 'Spell')) continue;
     if ((t.Activator === 'You' && j !== src.ctrl) || (t.Activator === 'Opponent' && j === src.ctrl)) continue;
     if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src, zoneDeLancement(o), envCout(src, s))) continue;
     const env = envCout(src, s);

@@ -14,6 +14,8 @@
 
 /* `[motif, remplacement]`, appliqués dans l'ordre au texte entier. */
 const FORGE_REECRITURES = [
+  /* Lavabrink Floodgates : « may » s'adresse au joueur désigné. */
+  [/(DB\$ AddOrRemoveCounter \|.*DefinedPlayer\$ (\w+) \|.*)Optional\$ True/, '$1OptionalDecider$$ $2'],
   /* Kodama of the Center Tree : « has soulshift X », X compté par la statique. */
   [/^S:Mode\$ Continuous \| AffectedDefined\$ Self \| AddKeyword\$ Soulshift:N \| CalcKeywordN\$ X \|.*$/m, 'K:Soulshift:X'],
   /* Mana Web, Faces of the Past : la comparaison portée par la carte déclenchante se dit de l'objet comparé. */

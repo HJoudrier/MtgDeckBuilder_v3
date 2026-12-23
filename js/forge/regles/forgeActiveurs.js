@@ -15,7 +15,7 @@
    - l'IA ne s'en sert jamais sur le permanent d'un autre (js/bots/iaActiveurs.js).
    ===================================================================== */
 
-const ACTIVEURS_FORGE = ['Player', 'Player.Opponent'];
+const ACTIVEURS_FORGE = ['Player', 'Player.Opponent', 'Player.EnchantedController'];
 
 /* Un effet qui lisait déjà `Activator$` à sa manière (« Activate only if it's not your turn ») garde sa lecture, à laquelle s'ajoutent
    ces deux valeurs ; celui qui l'ignorait tout net la lit désormais. */
@@ -38,5 +38,10 @@ capaciteForge = (g => function (def, face, t, jetons) {
 
 /* Le joueur j peut-il activer cette capacité sur un permanent qu'il ne contrôle pas ? */
 function activeParAutrui(k, j, o) {
-  return !!k && !!k.activateur && o.ctrl !== j && (k.activateur === 'Player' || k.activateur === 'Player.Opponent');
+  return !!k && !!k.activateur && o.ctrl !== j && ACTIVEURS_FORGE.includes(k.activateur);
 }
+/* « Only enchanted creature's controller may activate this ability » (Merseine) : lui seul, qu'il contrôle l'aura ou non. */
+activationInterdite = (g => function (P, j, o, k) {
+  if (k.activateur === 'Player.EnchantedController' && (obj(P, o.att) || {}).ctrl !== j) return true;
+  return g(P, j, o, k);
+})(activationInterdite);

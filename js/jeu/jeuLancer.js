@@ -197,7 +197,7 @@ function* choisitCibles(P, j, src, slots, couleurs, extra) {
     const sl = slots[si];
     /* Un contrôleur imposé par le déclencheur (js/forge/regles/forgeEntrees.js). */
     /* Les cibles qu'un adversaire choisit (« target creature of an opponent's choice they control », Arena) : js/forge/regles/forgeChoisisseur.js. */
-    const qui = sl.choisisseur ? yield* adversaireChoisisseur(P, j, src, sl, extra) : j;
+    const qui = sl.choisisseur ? yield* adversaireChoisisseur(P, j, src, sl, extra, choix) : j;
     let cands = enTournante(P, sl, candidatsDuControleur(P, sl, ciblesLegales(P, sl, src, j, couleurs), src, j, extra, choix))
       .filter(c => !sl.choisisseur || !sl.controle || (typeof c === 'number' ? (obj(P, c) || {}).ctrl : c.j) === qui);
     if (cands.length < sl.min) return null;
@@ -210,7 +210,7 @@ function* choisitCibles(P, j, src, slots, couleurs, extra) {
     /* « Exactly X targets » : X est annoncé avant les cibles (js/forge/cartes/forgeInstantsG.js). */
     if (sl.minX && cands.length < plafond) return null;
     /* « Chosen at random » : le hasard choisit, pas le joueur (js/forge/cartes/forgeUniquesC.js). */
-    if (sl.auHasard) { choix.push(restreintCibles(P, sl, melangeHasard(P.rng, cands.slice()).slice(0, max))); continue; }
+    if (sl.auHasard) { choix.push(restreintCibles(P, sl, melangeHasard(P.rng, cands.slice()).slice(0, sl.nombreAuHasard ? entierHasard(P.rng, max + 1) : max))); continue; }
     const r = yield question(P, qui, 'cibles', cands, {min: sl.minX ? plafond : drapeaux ? Math.max(1, sl.min) : sl.min, max, multi: true, source: src && src.id, extra: {slot: sl, indice: si, ...extra}});
     const pris = restreintCibles(P, sl, (Array.isArray(r) ? r : [r]).map(i => cands[i]).filter(x => x != null));
     if (drapeaux && !pris.some(c => drapeaux.includes(c))) pris.splice(0, pris.length >= max ? 1 : 0, drapeaux[0]);

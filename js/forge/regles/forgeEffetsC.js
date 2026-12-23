@@ -206,7 +206,8 @@ forgeEffet('ImmediateTrigger', ['Execute', 'RememberObjects', 'RememberSVarAmoun
   const effet = effetForge(env.op.face, forgeSousCapacite(env.op.face, t.Execute), env.op.jetons);
   if (!effet) return;
   const s = env.src;
-  P.enAttente.push({src: s ? s.id : null, lki: s && s.lki ? s : null, ctrl: env.ctrl,
+  /* Un sort aura quitté la pile quand son déclencheur réflexe se résoudra : sans son instantané, la capacité n'avait plus de source, et ses dégâts étaient perdus. */
+  P.enAttente.push({src: s ? s.id : null, lki: s && s.lki ? s : s && s.zone === 'pile' ? instantane(P, s) : null, ctrl: env.ctrl,
     cap: {genre: 'declenchee', effet, texte: t.SpellDescription || t.TriggerDescription || ''}, evt: env.ctx.evt,
     /* « Roll a d20. When you do… X » : la valeur de la SVar à cet instant, que lira `Count$TriggerRememberAmount`. */
     nombre: t.RememberSVarAmount ? (env.ctx.vars || {})[t.RememberSVarAmount] || 0 : undefined});

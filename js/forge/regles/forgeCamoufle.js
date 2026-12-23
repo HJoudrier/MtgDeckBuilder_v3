@@ -12,7 +12,7 @@
 forgeEffet('Cloak', ['Defined', 'RememberCloaked'], function* (P, t, env) {
   const j = env.ctrl, B = P.joueurs[j].bibliotheque;
   const ids = !t.Defined || t.Defined === 'TopOfLibrary' ? (B.length ? [B[B.length - 1]] : [])
-    : forgeDefinis(P, t.Defined, env).filter(x => x && x.j == null && /^(bibliotheque|main)$/.test(x.zone)).map(x => x.id);
+    : forgeDefinis(P, t.Defined, env).filter(x => x && x.j == null && /^(bibliotheque|main|exil)$/.test(x.zone)).map(x => x.id);
   for (const id of ids) {
     const n = yield* metEnJeu(P, id, j, {faceCachee: true});
     const o = n != null ? obj(P, n) : null;

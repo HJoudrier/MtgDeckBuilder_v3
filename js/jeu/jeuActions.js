@@ -115,8 +115,8 @@ function* lanceSort(P, j, a) {
   };
   /* Un sort dont les cibles se comptent en X : X se choisit avant elles (js/forge/cartes/forgeInstantsG.js). */
   let xAvant = null;
-  if (d.sort && (d.cout.x || cout0.x) && sortXCibles(d.sort)) {
-    xAvant = yield* choisitXAvant(P, j, s, d, cout0, nid);
+  if (d.sort && (d.cout.x || cout0.x || aCoutX(v.autre)) && sortXCibles(d.sort)) {
+    xAvant = yield* choisitXAvant(P, j, s, d, cout0, nid, v.autre);
     if (xAvant == null) return annule();
     s.xAnnonce = xAvant;
   }

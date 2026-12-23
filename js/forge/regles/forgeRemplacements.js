@@ -109,6 +109,7 @@ function exilsApplicables(P, o, depuis) {
    permanent : jugé sur sa définition et sur qui le contrôlera. */
 function entreeEngageeParAutre(P, d, ctrl, o) {
   return remplacementsEnJeu(P).some(({src, r}) => r.forme === 'engagee' && (!/\.MayPlaySource$/.test(r.t.ValidCause || '') || joueeParPermission(P, o.id)) &&
+    (r.t.ValidCause !== CAUSE_JOUEE_ADVERSE || (o.zone === 'pile' && src.ctrl !== ctrl)) &&
     forgeValideDef(d, r.t.ValidCard, src.ctrl, ctrl, o.id, P, src, null, envRemplacement(src, r)));
 }
 
