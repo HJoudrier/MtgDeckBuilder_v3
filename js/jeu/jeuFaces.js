@@ -51,12 +51,12 @@ function variantesFaces(P, j, o, depuis, essaie) {
 /* Retourner une créature face cachée : une action spéciale, sans la pile
    (règle 702.37e). Le méga-morph y pose un marqueur +1/+1. */
 function retournable(P, j, o) {
-  return o.faceCachee && o.ctrl === j && o.vraieDef && o.vraieDef.morph && !!planPaiement(P, j, morphTaxe(P, o), 0, {capacite: o});
+  return o.faceCachee && o.ctrl === j && o.vraieDef && o.vraieDef.morph && !!planPaiement(P, j, morphTaxe(P, o), 0, {retourne: o});
 }
 
 function* retourne(P, j, a) {
   const o = obj(P, a.id);
-  if (!o || !retournable(P, j, o) || !paieMana(P, j, morphTaxe(P, o), 0, {capacite: o})) return false;
+  if (!o || !retournable(P, j, o) || !paieMana(P, j, morphTaxe(P, o), 0, {retourne: o})) return false;
   retourneFace(P, o);
   return true;
 }

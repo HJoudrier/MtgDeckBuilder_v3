@@ -128,7 +128,7 @@ function actionsLegales(P, j) {
   });
   J.exil.forEach(id => { const o = obj(P, id); if ((o.presageTour != null && o.presageTour < P.tour) || o.aventure || exilLancable(P, o, rituel)) essaie(id, 'exil'); });
   r.push(...actionsComplot(P, j, rituel), ...actionsPrepare(P, j, rituel));
-  if (P.actif === j || presageTousTours(P, j)) J.main.forEach(id => { if (obj(P, id).def.presage && planPaiement(P, j, coutPresager(P, j), 0)) r.push({k: 'presager', id}); });
+  if (P.actif === j || presageTousTours(P, j)) J.main.forEach(id => { if (obj(P, id).def.presage && planPaiement(P, j, coutPresager(P, j), 0, {presage: true})) r.push({k: 'presager', id}); });
   J.main.forEach(id => { if (suspendable(P, j, obj(P, id), rituel)) r.push({k: 'suspendre', id}); });
   /* Les capacités qui s'activent depuis la main (cycle) ou le cimetière. */
   [['main', J.main], ['cimetiere', J.cimetiere], ['commandement', J.commandement], ['exil', J.exil]].forEach(([zone, ids]) => ids.forEach(id => {
@@ -137,7 +137,7 @@ function actionsLegales(P, j) {
       if (k.zone !== zone || k.genre !== 'activee') return;
       if ((k.vitesse === 'rituel' && !rituel) || (k.unefois && P.unefois.has(id + '|a' + i)) || (k.phases && !dansPhases(P, k.phases))) return;
       const kc = capaciteReduite(P, j, o, k);
-      if (!coutAutrePossible(P, j, o, kc.cout) || !planPaiement(P, j, kc.cout.mana, 0, {capacite: o}) || !effetCiblable(P, j, o, k.effet, o.def.couleurs)) return;
+      if (!coutAutrePossible(P, j, o, kc.cout) || !planPaiement(P, j, kc.cout.mana, 0, {capacite: o, cap: k}) || !effetCiblable(P, j, o, k.effet, o.def.couleurs)) return;
       if (activationInterdite(P, j, o, k)) return;
       r.push({k: 'activer', id, i});
     });
@@ -154,7 +154,7 @@ function actionsLegales(P, j) {
       if (k.genre === 'activee') {
         if ((k.vitesse === 'rituel' && !rituel) || (k.unefois && P.unefois.has(id + '|a' + i))) return;
         const kc = capaciteReduite(P, j, o, k);
-        if (!coutAutrePossible(P, j, o, kc.cout) || !planPaiement(P, j, kc.cout.mana, 0, {capacite: o})) return;
+        if (!coutAutrePossible(P, j, o, kc.cout) || !planPaiement(P, j, kc.cout.mana, 0, {capacite: o, cap: k})) return;
         if (!effetCiblable(P, j, o, k.effet, o.def.couleurs)) return;
         r.push({k: 'activer', id, i});
       } else if (k.genre === 'loyaute') {
@@ -164,7 +164,7 @@ function actionsLegales(P, j) {
         r.push({k: 'activer', id, i});
       }
     });
-    if (!autrui && o.def.equipe && (rituel || equipEclair(P, j, o)) && planPaiement(P, j, coutEquipement(P, j, o), 0, {capacite: o}) && (!o.def.equipeAutre || coutAutrePossible(P, j, o, o.def.equipeAutre)) &&
+    if (!autrui && o.def.equipe && (rituel || equipEclair(P, j, o)) && planPaiement(P, j, coutEquipement(P, j, o), 0, {capacite: o, equip: true}) && (!o.def.equipeAutre || coutAutrePossible(P, j, o, o.def.equipeAutre)) &&
         champDe(P, j).some(c => estCreature(c) && c.id !== o.att)) r.push({k: 'equiper', id});
   }
   r.push(...actionsManuelles(P, j), ...actionsManaFiltre(P, j), ...actionsManaAutre(P, j), PASSE);

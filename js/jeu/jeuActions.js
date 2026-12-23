@@ -69,10 +69,11 @@ function* paieAutre(P, j, o, c) {
   return lki;
 }
 
-/* Le plus grand X qu'un joueur peut payer en plus d'un coût. */
-function maxX(P, j, cout) {
+/* Le plus grand X qu'un joueur peut payer en plus d'un coût ; `pour` dit ce qu'on
+   paie, sans quoi un mana restreint n'y compterait pas. */
+function maxX(P, j, cout, pour) {
   let x = 0;
-  while (x < 30 && planPaiement(P, j, cout, x + 1)) x++;
+  while (x < 30 && planPaiement(P, j, cout, x + 1, pour)) x++;
   return x;
 }
 
@@ -97,6 +98,8 @@ function* lanceSort(P, j, a) {
   if (d !== s.def) s.def = d;
   /* La variante se lit dès le choix des cibles (« if this spell was bargained »). */
   s.varianteLance = a.variante || null;
+  /* D'où il part : « this mana can't be spent to cast spells from your hand » (js/forge/regles/forgeManaUsages.js). */
+  s.lanceDepuis = a.depuis;
   s.kicked = a.variante === 'kicker';
   /* Quand elle a été lancée : « if you cast it during your main phase » (Return to Dust). */
   s.lanceeEn = {etape: P.etape, actif: P.actif, forces: forcesAuLancement(P, j), comptes: comptesAuLancement(P, s)};
@@ -127,7 +130,7 @@ function* lanceSort(P, j, a) {
   const autreX = aCoutX(v.autre), coutX = d.cout.x || cout0.x;
   if (xAvant != null) x = xAvant;
   else if (coutX || autreX) {
-    let max = coutX ? maxX(P, j, cout0) : 30;
+    let max = coutX ? maxX(P, j, cout0, {sort: s}) : 30;
     if (autreX) max = Math.min(max, maxXAutre(P, j, s, v.autre));
     max = Math.min(max, plafondXEclair(P, j, d));
     if (!coutX) x = yield* choisitXAutre(P, j, s, v.autre, max, nid);
@@ -212,7 +215,7 @@ function* activeCapacite(P, j, a) {
     if (delta > 0) emet(P, {t: 'marqueur', id: o.id, genre: 'loyaute', n: delta, source: o.id});
     else if (delta < 0) emet(P, {t: 'marqueurRetire', id: o.id, genre: 'loyaute', n: -delta});
   } else {
-    if (k.cout.mana.x) x = maxX(P, j, k.cout.mana);
+    if (k.cout.mana.x) x = maxX(P, j, k.cout.mana, {capacite: o, cap: k});
     /* X dans le reste du coût : choisi, sans dépasser ce qu'on peut payer
        (js/jeu/jeuCoutsX.js) ; « remove all counters » se compte ici. */
     if (aCoutX(k.cout) && CHAMPS_X.some(([a, b]) => valeurX(k.cout, a, b) === 'X')) {
@@ -222,9 +225,9 @@ function* activeCapacite(P, j, a) {
     const cout = coutResolu(k.cout, x, o);
     retires = cout.retire ? cout.retire.n : 0;
     /* Les sources dont le mana a payé la capacité (« when you spend this mana to activate an ability », Sunken Palace). */
-    if (!coutAutrePossible(P, j, o, cout) || !planPaiement(P, j, cout.mana, x, {capacite: o})) return false;
+    if (!coutAutrePossible(P, j, o, cout) || !planPaiement(P, j, cout.mana, x, {capacite: o, cap: k})) return false;
     P.engagesCout = null; P.coutPaye = null;
-    pourC = {capacite: o, sources: []};
+    pourC = {capacite: o, cap: k, sources: []};
     /* « Sacrifice all lands » : le mana d'abord, avec ces terrains-là — après, il n'y en a plus (Tomb of Urami). */
     yield* choisitManaPaye(P, j, k.cout.mana, x);
     /* Les matériaux d'un artisanat aussi peuvent être ces terrains-là (js/forge/cartes/forgeRaresH.js). */
@@ -254,7 +257,7 @@ function* equipe(P, j, a) {
   const o = obj(P, a.id);
   const slot = {desc: {genre: 'objet', types: ['creature'], non: [], sousTypes: [], couleurs: [], filtres: [], zone: 'champ', mots: 0, ctrl: 'vous', autre: true}, min: 1, max: 1};
   const c = yield* choisitCibles(P, j, o, [slot], o.def.couleurs, {equipe: true});
-  if (!c || !c[0].length || (o.def.equipeAutre && !coutAutrePossible(P, j, o, o.def.equipeAutre)) || !paieMana(P, j, coutEquipement(P, j, o), 0, {capacite: o})) return false;
+  if (!c || !c[0].length || (o.def.equipeAutre && !coutAutrePossible(P, j, o, o.def.equipeAutre)) || !paieMana(P, j, coutEquipement(P, j, o), 0, {capacite: o, equip: true})) return false;
   if (o.def.equipeAutre) yield* paieAutre(P, j, o, o.def.equipeAutre);
   emet(P, {t: 'active', id: o.id, joueur: j, equip: true, loyaute: false, lki: instantane(P, o)});
   P.pile.push({id: P.prochainId++, capacite: true, source: o.id, ctrl: j, x: 0, nom: o.def.nom, texte: msg('cap.equiper'),

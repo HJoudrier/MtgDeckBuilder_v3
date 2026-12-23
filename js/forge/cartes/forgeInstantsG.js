@@ -34,7 +34,7 @@ function sortXCibles(effet) {
 function* choisitXAvant(P, j, s, d, cout0, nid) {
   const l = d.sort.modes ? [].concat(...d.sort.modes.options.map(o => o.cibles)) : d.sort.cibles;
   const offertes = Math.max(0, ...l.filter(sl => sl.xCibles).map(sl => ciblesLegales(P, sl, s, j, d.couleurs).length));
-  const max = maxX(P, j, cout0), opts = Array.from({length: max + 1}, (_, i) => i);
+  const max = maxX(P, j, cout0, {sort: s}), opts = Array.from({length: max + 1}, (_, i) => i);
   if (max === 0) return 0;
   /* « Exactly X targets » : autant que les cibles en offrent ; sinon X le plus grand que le mana permet. */
   const exact = l.some(sl => sl.xCibles && sl.minX);
