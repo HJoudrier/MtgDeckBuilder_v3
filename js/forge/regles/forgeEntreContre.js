@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEntreContre.js — Entrer « attaquant ce joueur »
+   js/forge/regles/forgeEntreContre.js — Entrer « attaquant ce joueur »
 
    `TokenAttacking$ RememberedPlayer`, `Attacking$ TriggeredDefender`… : le
    jeton d'Adeline attaque l'adversaire pour lequel il vient, ou un

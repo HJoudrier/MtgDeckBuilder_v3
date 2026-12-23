@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRadiation.js — Les marqueurs de radiation
+   js/forge/regles/forgeRadiation.js — Les marqueurs de radiation
 
    « Radiation » (règle 727) : au début de sa phase principale d'avant le
    combat, un joueur qui a des marqueurs de radiation met autant de cartes

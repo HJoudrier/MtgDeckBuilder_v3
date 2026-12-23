@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuPartie.js — Une partie, du mélange à la fin
+   js/jeu/jeuPartie.js — Une partie, du mélange à la fin
 
    Les bibliothèques sont mélangées, chacun garde ou rend sa main (mulligan
    de Londres : on repioche sept cartes, puis on en met autant dessous que de
@@ -52,15 +52,15 @@ function* partie(P) {
 
 /* Les tours qui suivent celui qui s'achève, jusqu'à la fin ou au
    plafond : la partie les enchaîne, la reprise d'une copie aussi
-   (js/jeuCopie.js). */
+   (js/jeu/jeuCopie.js). */
 function* suiteDesTours(P) {
   while (!P.fin) {
     if (P.tour >= P.plafondTours * P.nb) { P.fin = {nulle: true, raison: 'plafond'}; break; }
-    /* Un tour supplémentaire passe devant le suivant (js/forgeEffetsG.js). */
+    /* Un tour supplémentaire passe devant le suivant (js/forge/regles/forgeEffetsG.js). */
     const entree = (P.toursEnPlus || []).shift();
-    /* Un tour en plus peut porter un déclencheur retardé : l'entrée est alors un objet (js/forgeInstantsB.js). */
+    /* Un tour en plus peut porter un déclencheur retardé : l'entrée est alors un objet (js/forge/cartes/forgeInstantsB.js). */
     const enPlus = entree != null && typeof entree === 'object' ? entree.j : entree;
-    /* Un tour en plus qu'un remplacement saute n'a pas lieu (js/forgeRemplacementsD.js). */
+    /* Un tour en plus qu'un remplacement saute n'a pas lieu (js/forge/regles/forgeRemplacementsD.js). */
     const vrai = enPlus != null && !P.joueurs[enPlus].elimine && !tourEnPlusSaute(P, enPlus);
     P.actif = vrai ? enPlus : suivantNonSaute(P, P.actif);
     if (vrai) demarreTourEnPlus(P, entree);

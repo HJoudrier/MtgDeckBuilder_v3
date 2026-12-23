@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/gestesDecks.js — Les gestes des decks
+   js/decks/gestesDecks.js — Les gestes des decks
 
    Créer, ouvrir, configurer, dupliquer, supprimer — les deux derniers après une fenêtre qui demande confirmation ; et, dans la liste
    d'achats, exporter les wants de tous les decks à la fois.
 
-   Un maillon de la cascade de `js/app.js`, comme les autres : il rend `true`
+   Un maillon de la cascade de `js/socle/app.js`, comme les autres : il rend `true`
    s'il a traité le geste.
    ===================================================================== */
 

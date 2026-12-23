@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/gestesReglages.js — Les fenêtres de réglage et leurs boutons
+   js/cloud/gestesReglages.js — Les fenêtres de réglage et leurs boutons
 
    « Appliquer » et « Réinitialiser » des fenêtres de réglage — filtres,
    affichage, objectifs par rôle, format, paramètres, budget —, les jauges de
@@ -105,7 +105,7 @@ function gestesReglages(act, b) {
     const t = b.dataset.type, pas = b.dataset.pas;
     /* La clé dit tout : « graphe », « edhrec » ou « suggestions » pour une
        liste sans groupe, et « section:catégorie » pour une catégorie de l'une
-       d'elles (`cleLimiteSug`, js/sugListes.js). La section donne la liste où compter,
+       d'elles (`cleLimiteSug`, js/suggestions/sugListes.js). La section donne la liste où compter,
        le groupement en cours la catégorie où s'arrêter. */
     const i = t.indexOf(':');
     const section = i > 0 ? t.slice(0, i) : t;

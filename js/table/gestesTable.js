@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/gestesTable.js — Les gestes de la table interactive
+   js/table/gestesTable.js — Les gestes de la table interactive
 
    Le salon, la partie, les arrêts : branchés sur l'aiguillage unique de
-   js/app.js, comme tous les gestes de l'atelier.
+   js/socle/app.js, comme tous les gestes de l'atelier.
    ===================================================================== */
 
 function gestesTable(act, b) {
@@ -81,7 +81,7 @@ function manuelMoi() {
 
 /* Le paiement du mana choisi au menu : retenu pour les parties suivantes, et appliqué à
    celle-ci si la priorité est à nous — le réglage est une réponse du moteur
-   (js/jeuManaManuel.js), qu'on ne peut donner qu'à cette question. */
+   (js/jeu/jeuManaManuel.js), qu'on ne peut donner qu'à cette question. */
 function choisitPaiementMana(manuel) {
   S.table.paiementManuel = manuel;
   scheduleSave();

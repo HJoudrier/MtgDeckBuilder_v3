@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableReprise.js — Reprendre une partie après un rechargement
+   js/table/tableReprise.js — Reprendre une partie après un rechargement
 
    La partie hébergée ne tient que dans la mémoire de la page : un
    rechargement, un onglet fermé par mégarde, et elle est perdue. Or le

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeClones.js — Un clone qui garde les marqueurs de son modèle
+   js/forge/regles/forgeClones.js — Un clone qui garde les marqueurs de son modèle
 
    Lot F102. Dominion Saboteur : « you may have this creature enter as a
    copy of any artifact or creature on the battlefield, except it isn't

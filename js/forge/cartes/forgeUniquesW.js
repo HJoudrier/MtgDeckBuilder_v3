@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesW.js — D'autres tournures rares, suite de js/forgeUniquesV.js
+   js/forge/cartes/forgeUniquesW.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesV.js
 
    Lot F284 : le contrôleur de la carte (Xantcha, Traumatic Prank) ; la
    source d'un remplacement jugée par un filtre (Shadowbane, Judgment of
@@ -19,7 +19,7 @@
 
    Lot F287 (début) : contrecarré dessus ou dessous (Hinder) ; les couleurs
    de la créature sacrifiée (Bound) ; les sorts lancés depuis votre dernier
-   tour (Concert Kaboomist). La suite du lot : js/forgeUniquesX.js.
+   tour (Concert Kaboomist). La suite du lot : js/forge/cartes/forgeUniquesX.js.
    ===================================================================== */
 
 /* —— Le contrôleur de la carte ———————————————————————————————————————————— */
@@ -56,7 +56,7 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
 forgeSait('filtre', 'withMadness');
 
 /* `UnlessAI$ Never` dit à l'IA de Forge de ne pas payer : notre automate en
-   décide seul (js/iaChoix.js `iaOui()`), le paramètre ne change rien au jeu. */
+   décide seul (js/bots/iaChoix.js `iaOui()`), le paramètre ne change rien au jeu. */
 FORGE_COMMUNS.add('UnlessAI');
 forgeSait('param', 'UnlessAI');
 
@@ -83,7 +83,7 @@ forgeSait('expr', 'Remembered$DifferentCardNames', 'Remembered$DifferentCardMana
    gains haste [and is sacrificed at the beginning of the end step] ». Forge
    retient la copie (`RememberNewCard$`) pour l'animer ensuite ; chez nous la
    copie d'un sort de permanent n'est pas une carte sur la pile mais un jeton
-   promis (js/forgeInstantsC.js `copieJeton`). On reconnaît donc l'animation
+   promis (js/forge/cartes/forgeInstantsC.js `copieJeton`). On reconnaît donc l'animation
    qui suit et on la donne au jeton à son arrivée ; l'animation de Forge,
    faute de carte retenue, ne fait plus rien. Toute autre suite est refusée. */
 function copieRetenue(t, face) {
@@ -155,7 +155,7 @@ forgeSait('param', 'ChangeTargets.TargetRestriction');
 /* Legerdemain, Gauntlets of Chaos : « another target permanent that shares
    one of those types » — l'artefact, la créature ou le terrain, pas
    n'importe quel type de carte (`TargetsWithSharedTypes$`). Le filtre de
-   js/forgeUniquesR.js garde un type commun ; celui-ci exige qu'il soit de la
+   js/forge/cartes/forgeUniquesR.js garde un type commun ; celui-ci exige qu'il soit de la
    liste. */
 emplacementForge = (g => function (t, face) {
   const r = g(t, face);
@@ -202,7 +202,7 @@ forgeSait('cout', 'XChosen');
 /* —— Le sort d'un type, avec flash ——————————————————————————————————————— */
 
 /* Blur of Heroism : « you may cast Hero spells as though they had flash »
-   (`ValidSA$ Spell.Hero`), que js/forgeCoutsC.js `flashAccorde()` juge sur
+   (`ValidSA$ Spell.Hero`), que js/forge/regles/forgeCoutsC.js `flashAccorde()` juge sur
    le type du sort. Un mot-clé à la place du type (`Spell.Teamwork`) est une
    façon de lancer, que le moteur ne relie pas au flash : refusé. */
 flashLisible = (g => function (v) {
@@ -211,7 +211,7 @@ flashLisible = (g => function (v) {
 })(flashLisible);
 
 /* Muck Drubb, Rebound : « target spell that targets only a single creature
-   [a player] » — le filtre du sort visé, que js/forgeEffetsI.js applique à
+   [a player] » — le filtre du sort visé, que js/forge/regles/forgeEffetsI.js applique à
    tout emplacement qui le porte (`visant`). */
 forgeSait('param', 'ChangeTargets.TargetValidTargeting');
 
@@ -234,7 +234,7 @@ FORGE_API.Counter.gen = (g => function* (P, t, env) {
 forgeSait('param', 'Counter.DestinationChoice');
 
 /* Bound : « X is the number of colors that creature was » — la créature
-   sacrifiée, retenue telle qu'elle était (js/forgeExprB.js). */
+   sacrifiée, retenue telle qu'elle était (js/forge/lecture/forgeExprB.js). */
 forgeSait('expr', 'RememberedLKI$CardNumColors');
 
 /* —— Les sorts lancés depuis votre dernier tour —————————————————————————— */
@@ -242,7 +242,7 @@ forgeSait('expr', 'RememberedLKI$CardNumColors');
 /* Concert Kaboomist : « the number of noncreature spells you've cast since
    the beginning of your last turn » (`Count$CastSinceBeginningOfYourLastTurn_<filtre>`).
    Les sorts du tour se vident à chaque tour (`sortsTour`) ; l'histoire du
-   tour, gardée jusqu'au suivant de chaque joueur (js/forgeParamsZ.js), les
+   tour, gardée jusqu'au suivant de chaque joueur (js/forge/lecture/forgeParamsZ.js), les
    retient donc aussi. */
 noteHistorique = (g => function (P, e) {
   g(P, e);

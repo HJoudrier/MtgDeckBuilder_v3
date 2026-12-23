@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/notation.js — La note d'une carte candidate
+   js/suggestions/notation.js — La note d'une carte candidate
 
    Ce qu'une carte vaudrait dans ce deck-ci : ses interactions avec ce qui y est
    déjà, ce qu'elle comble de la courbe de mana et des rôles manquants, ce
@@ -91,7 +91,7 @@ function noteCarte(p, X) {
   });
 
   /* Les partenaires sont d'abord bâtis, puis triés : un déclencheur qui prend le
-     quart du deck ne s'intègre pas à chaque carte (js/liens.js), et ni le poids
+     quart du deck ne s'intègre pas à chaque carte (js/graphe/liens.js), et ni le poids
      ni le décompte ne doivent le payer soixante fois. */
   const partners = [...linkMap.entries()].map(([nm, m]) => ({name:nm, links:[...m.values()]}));
   const tri = classeLiens(partners, X.deck.length);

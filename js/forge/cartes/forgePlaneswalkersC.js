@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgePlaneswalkersC.js — Des planeswalkers, un à un (fin)
+   js/forge/cartes/forgePlaneswalkersC.js — Des planeswalkers, un à un (fin)
 
    Lot F100. Le rebound qu'un planeswalker donne à un sort (Narset
    Transcendent), plusieurs pièces à la fois (Ral Zarek), un emblème qui
@@ -10,7 +10,7 @@
 /* —— Donner le rebound à un sort sur la pile ———————————————————————— */
 
 /* « When you cast your next instant or sorcery spell from your hand this turn, it gains rebound » (Narset Transcendent) : `Pump | PumpZone$ Stack | KW$ Rebound`
-   marque l'élément de pile ; le sort résolu s'exile, et se relance à l'entretien (js/jeuPile.js). */
+   marque l'élément de pile ; le sort résolu s'exile, et se relance à l'entretien (js/jeu/jeuPile.js). */
 FORGE_API.Pump.gen = (g => function* (P, t, env) {
   if (t.PumpZone !== 'Stack' || t.KW !== 'Rebound') return yield* g(P, t, env);
   objetsForge(P, t, env).forEach(o => { const it = o && P.pile.find(x => x.sort && x.id === o.id); if (it) it.rebondTemp = true; });
@@ -51,7 +51,7 @@ forgeSait('filtre', 'controlsLegendary.Creature_EQ0', 'controlsPlaneswalker_LE0'
 /* —— Un emblème qui porte une capacité activée ——————————————————————————— */
 
 /* « You get an emblem with "Tap an untapped artifact you control: this emblem deals 1 damage to any target" » (Karn, Living Legacy ; Ob Nixilis of the Black Oath) :
-   l'emblème est un objet de la zone de commandement, sans type, dont la capacité s'active de là (`ActivationZone$ Command`, js/jeuLancer.js). */
+   l'emblème est un objet de la zone de commandement, sans type, dont la capacité s'active de là (`ActivationZone$ Command`, js/jeu/jeuLancer.js). */
 FORGE_API.Effect.prepare = (p => function (t, op) {
   if (!t.Abilities) return p.call(this, t, op);
   const tmp = {capacites: [], statiques: [], params: {}, mots: 0};

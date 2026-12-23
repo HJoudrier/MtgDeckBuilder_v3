@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresH.js — Lots F326 à F328 : des coûts qu'on ne voit qu'une fois
+   js/forge/cartes/forgeRaresH.js — Lots F326 à F328 : des coûts qu'on ne voit qu'une fois
 
    - F326 : poser un marqueur -1/-1 sur une créature à soi pour payer
      (Lethal Sting), exiler deux cartes d'un même cimetière (Night Soil),
@@ -58,7 +58,7 @@ exprEtendue = (g => function (P, tete, q, env) {
 forgeSait('expr', 'Count$JetPaye');
 
 /* Greater Gargadon : la capacité s'active depuis l'exil et ôte un marqueur de temps à la carte suspendue ; au dernier,
-   elle se lance, comme à l'entretien (js/jeuVariantes.js). */
+   elle se lance, comme à l'entretien (js/jeu/jeuVariantes.js). */
 FORGE_API.RemoveCounter.gen = (g => function* (P, t, env) {
   const o = env.src && !t.Choices && (!t.Defined || t.Defined === 'Self') ? obj(P, env.src.id) : null;
   if (!o || o.zone !== 'exil' || !o.suspendu || genreMarqueur(t.CounterType) !== 'time') return yield* g(P, t, env);

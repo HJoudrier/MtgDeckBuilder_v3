@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeUniquesB.js — Lot F199 : ce qu'une seule carte demandait, II
+   js/forge/cartes/forgeUniquesB.js — Lot F199 : ce qu'une seule carte demandait, II
 
    - Des conditions que le moteur juge déjà pour tout déclencheur
-     (js/forgeDeclencheursE.js, js/forgeEffetsL.js) et qu'il ne déclarait
+     (js/forge/regles/forgeDeclencheursE.js, js/forge/regles/forgeEffetsL.js) et qu'il ne déclarait
      que pour quelques modes : Threshold, Hellbent, Metalcraft, la
      bénédiction de la cité, `OpponentTurn$` (que `Drawn` lit désormais),
      une seconde présence ;
@@ -41,7 +41,7 @@ noteHistorique = (g => function (P, e) {
   g(P, e);
   if (e.t === 'exploite' && e.lki && P.cartes[e.lki.cid]) P.cartes[e.lki.cid].exploiteTour = P.tour;
 })(noteHistorique);
-/* Le compte des surveillances du tour est tenu par js/forgeExprJoueurs.js. */
+/* Le compte des surveillances du tour est tenu par js/forge/lecture/forgeExprJoueurs.js. */
 FORGE_MODES.Surveil = (j => (P, t, e, s, env) => j(P, t, e, s, env) && (t.FirstTime !== 'True' || ((histoire(P).surveils || {})[e.joueur] || 0) === 1))(FORGE_MODES.Surveil);
 
 /* Une régénération se compte sur le permanent, pour le tour. */

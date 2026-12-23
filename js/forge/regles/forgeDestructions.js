@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDestructions.js — « Si elle devait être détruite, à la place… »
+   js/forge/regles/forgeDestructions.js — « Si elle devait être détruite, à la place… »
 
    Lot F112. Crackling Emergence et Harmonious Emergence : « If enchanted land
    would be destroyed, instead sacrifice this Aura and that land gains

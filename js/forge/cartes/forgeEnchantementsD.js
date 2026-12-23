@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEnchantementsD.js — Les enchantements d'EDHREC : des filtres, des déclencheurs
+   js/forge/cartes/forgeEnchantementsD.js — Les enchantements d'EDHREC : des filtres, des déclencheurs
 
    Lot F109 :
    - Descendants' Path : un type de créature en commun avec une créature qu'on

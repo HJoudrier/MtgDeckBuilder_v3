@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsF.js — Les paramètres de plus des effets courants
+   js/forge/regles/forgeEffetsF.js — Les paramètres de plus des effets courants
 
    « Sacrifice it at the beginning of the next end step », « creates a
    token that's tapped and attacking », « choose flying or lifelink »,
@@ -25,7 +25,7 @@ function etendEffet(api, params, avant, apres) {
 }
 
 /* « At the beginning of the next end step, sacrifice / exile it » : le
-   départ que js/forgeCopies.js `copiesFin()` joue à l'étape de fin. */
+   départ que js/forge/regles/forgeCopies.js `copiesFin()` joue à l'étape de fin. */
 function finEtapeForge(objets, v, cond, j) {
   const e = echeanceForge(v, j);
   objets.filter(o => o && o.zone === 'champ' && !o.lki).forEach(o => {
@@ -93,7 +93,7 @@ etendEffet('CopyPermanent', ['NonLegendary'], null, function* (P, t, env, touche
 etendEffet('Charm', ['CanRepeatModes'], null, null);
 
 /* « If that creature would die this turn, exile it instead » : la marque
-   que js/forgeRemplacements.js `destinationRemplacee()` lit. */
+   que js/forge/regles/forgeRemplacements.js `destinationRemplacee()` lit. */
 etendEffet('DealDamage', ['ReplaceDyingDefined'], null, function* (P, t, env) {
   if (!t.ReplaceDyingDefined) return;
   forgeDefinis(P, t.ReplaceDyingDefined, env).filter(o => o && o.j == null && o.zone === 'champ').forEach(o => { o.exilSiMeurt = P.tour; });
@@ -113,7 +113,7 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
   const g2 = genreMarqueur(t.CounterType || 'P1P1'), n = () => forgeNombre(P, t.CounterNum || (/^\d+$/.test(t.Bolster || t.Adapt || '') ? t.Bolster || t.Adapt : 1), env);
   /* Monstruosité N (`Monstrosity$ 3`, `X`) : N marqueurs +1/+1, une fois
      seulement, et l'évènement que BecomeMonstrous écoute
-     (js/forgeRemplacementsB.js). */
+     (js/forge/regles/forgeRemplacementsB.js). */
   if (t.Monstrosity != null) {
     const o = forgeDefinis(P, t.Defined || 'Self', env)[0];
     if (!o || o.zone !== 'champ' || o.monstrueux) return;
@@ -168,7 +168,7 @@ forgeEffet('ExchangeControl', ['Defined'], function* (P, t, env) {
   a.ctrl = b.ctrl; b.ctrl = c; a.pret = false; b.pret = false; P.ver++;
 }, (t, op) => { op.op = 'forge'; op.hostile = true; });
 
-/* « Return it to the battlefield transformed » (js/jeuFaces.js
+/* « Return it to the battlefield transformed » (js/jeu/jeuFaces.js
    `transforme()`). */
 etendEffet('ChangeZone', ['Transformed'], null, function* (P, t, env, touches, nouveaux) {
   if (t.Transformed === 'True') nouveaux.forEach(o => transforme(P, o));

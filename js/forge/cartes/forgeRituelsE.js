@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeRituelsE.js — Les rituels d'EDHREC : les mots-clés qui changent le coût
+   js/forge/cartes/forgeRituelsE.js — Les rituels d'EDHREC : les mots-clés qui changent le coût
 
    Lot F107 :
    - `PutCounter | RememberPut` : retenir les créatures qui ont reçu un
      marqueur, pour que le sort suivant (doubler, rendre furieux) les trouve —
      seul ce qui manquait à Fangs of Kalonia et Spectacular Showdown, dont
-     l'Overload est déjà recompilé par js/forgeMotsClesE.js ;
+     l'Overload est déjà recompilé par js/forge/motsCles/forgeMotsClesE.js ;
    - `Escalate` et `Replicate` payés en engageant des créatures
      (`tapXType<1/Creature>`, `tapXType<1/Horror>`) ;
    - `Forecast` : une capacité qui s'active de la main, à son entretien,
@@ -19,7 +19,7 @@
 
 /* —— Overload : la pose de marqueurs qu'on retient ———————————————————————— */
 
-/* Le sort surchargé est recompilé par js/forgeMotsClesE.js ; il ne manquait que de quoi retenir les créatures touchées. */
+/* Le sort surchargé est recompilé par js/forge/motsCles/forgeMotsClesE.js ; il ne manquait que de quoi retenir les créatures touchées. */
 /* « Remember the creatures that had a counter put on them » : celles qui sont visées, ou toutes celles que l'effet de masse touche. */
 forgeSait('param', 'PutCounter.RememberPut', 'PutCounterAll.RememberPut');
 FORGE_API.PutCounter.gen = (g => function* (P, t, env) {

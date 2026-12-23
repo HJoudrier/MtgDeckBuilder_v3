@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeManaC.js — Le mana qui porte quelque chose
+   js/forge/regles/forgeManaC.js — Le mana qui porte quelque chose
 
    Un mana peut donner quelque chose au sort qu'il paie : Carnelian Orb
    (« if that mana is spent on a Dragon creature spell, it gains haste »),
@@ -7,18 +7,18 @@
    sorcery with mana value 3 or less, you may exile that spell instead of
    putting it into its owner's graveyard »). Le mana flottant déjà en
    réserve ne porte rien, comme `AddsNoCounter$` : on ne sait pas d'où il
-   vient (js/jeuMana.js `paieMana()`).
+   vient (js/jeu/jeuMana.js `paieMana()`).
 
    Deux façons de le porter, à la construction de la capacité de mana :
    - `AddsKeywords$` : un mot-clé que le permanent gagne en arrivant,
      jusqu'à la fin du tour (`k.porte`, lu par `manaPorte()`) ;
    - `TriggersWhenSpent$` : un déclencheur ordinaire de la source, que
-     seul un sort payé de son mana déclenche (`ec.viaMana`, js/forgeDeclencheurs.js).
+     seul un sort payé de son mana déclenche (`ec.viaMana`, js/forge/regles/forgeDeclencheurs.js).
    ===================================================================== */
 
 capaciteForge = (g => function (def, face, t, jetons) {
   const api = forgeApi(t);
-  /* Une capacité de loyauté n'est pas une capacité de mana : son mana porte ses faveurs dans la réserve (js/forgeManaRestreint.js). */
+  /* Une capacité de loyauté n'est pas une capacité de mana : son mana porte ses faveurs dans la réserve (js/forge/regles/forgeManaRestreint.js). */
   if (api !== 'Mana' || t.Planeswalker === 'True' || (!t.AddsKeywords && !t.AddsKeywordsValid && !t.AddsKeywordsUntil && !t.TriggersWhenSpent && !t.AddsCounters)) return g(def, face, t, jetons);
   const n = def.capacites.length;
   if (!g(def, face, t, jetons) || def.capacites.length !== n + 1 || def.capacites[n].genre !== 'mana') return false;
@@ -64,7 +64,7 @@ function manaPorte(P, j, s, option, pour) {
 
 /* « You may exile that spell instead » : un remplacement optionnel se
    demande à la résolution, avant que le sort ne parte ; refusé, il ne vaut
-   plus (`o.refuseRemp`, js/forgeRemplacements.js). */
+   plus (`o.refuseRemp`, js/forge/regles/forgeRemplacements.js). */
 function* remplacementsOptionnels(P, o) {
   if (!o || !(P.effets || []).length) return;
   const x = exilsApplicables(P, o, 'pile').find(y => y.r.t.Optional === 'True');

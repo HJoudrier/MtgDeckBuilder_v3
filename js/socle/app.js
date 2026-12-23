@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/app.js — L'aiguillage et le démarrage
+   js/socle/app.js — L'aiguillage et le démarrage
 
    Un seul écouteur par geste, posé ici et nulle part ailleurs : le clic passe
    par les maillons `gestes*`, dans l'ordre, jusqu'à ce que l'un dise
@@ -18,8 +18,8 @@ document.addEventListener('click', ev => {
 });
 
 /* L'appui long sur une carte de la table l'ouvre en grand, et le clic qui
-   le termine est avalé (js/tableLoupe.js) ; une carte de la main poussée
-   vers le haut est jouée (js/tableLever.js). Le défilement ne remonte pas :
+   le termine est avalé (js/table/tableLoupe.js) ; une carte de la main poussée
+   vers le haut est jouée (js/table/tableLever.js). Le défilement ne remonte pas :
    il s'écoute à la capture. */
 document.addEventListener('pointerdown', appuiDebut);
 document.addEventListener('pointermove', appuiBouge, {passive: true});
@@ -29,17 +29,17 @@ document.addEventListener('pointerdown', glisseDebut);
 document.addEventListener('pointermove', glisseBouge, {passive: true});
 document.addEventListener('pointerup', glisseFin);
 document.addEventListener('pointercancel', glisseFin);
-/* Et une créature glissée sur l'attaquant qu'elle bloque (js/tableBloque.js). */
+/* Et une créature glissée sur l'attaquant qu'elle bloque (js/table/tableBloque.js). */
 document.addEventListener('pointerdown', bloqueDebut);
 document.addEventListener('pointermove', bloqueBouge, {passive: true});
 document.addEventListener('pointerup', bloqueFin);
 document.addEventListener('pointercancel', bloqueFin);
-/* Et la pile qu'on fait défiler d'un glissé vertical (js/tablePile.js). */
+/* Et la pile qu'on fait défiler d'un glissé vertical (js/table/tablePile.js). */
 document.addEventListener('pointerdown', pileDebut);
 document.addEventListener('pointermove', pileBouge, {passive: true});
 document.addEventListener('pointerup', pileFin);
 document.addEventListener('pointercancel', pileFin);
-/* Et la ligne de front qu'on descend sur son champ (js/tableDecale.js). */
+/* Et la ligne de front qu'on descend sur son champ (js/table/tableDecale.js). */
 document.addEventListener('pointerdown', decaleDebut);
 document.addEventListener('pointermove', decaleBouge, {passive: true});
 document.addEventListener('pointerup', decaleFin);
@@ -169,12 +169,12 @@ document.addEventListener('change', ev => {
     basculeTheme(el.checked);
     return;
   }
-  /* La langue agit au clic, comme le thème : tout se repeint dans l'autre (js/langue.js). */
+  /* La langue agit au clic, comme le thème : tout se repeint dans l'autre (js/socle/langue.js). */
   if (el.dataset.act === 'langue') {
     changeLangue(el.value);
     return;
   }
-  /* La surcouche traduite des cartes : même chose, au clic (js/cartesFr.js). */
+  /* La surcouche traduite des cartes : même chose, au clic (js/cartes/cartesFr.js). */
   if (el.dataset.act === 'surcouche') {
     basculeSurcouche('atelier', !!el.checked);
     return;
@@ -345,7 +345,7 @@ function demarrer() {
   /* Le retour de connexion que l'adresse peut porter, puis un tirage de fond. */
   nuageDemarrer();
   demarreForge();
-  /* Les visuels de ses decks, gardés sur l'appareil, une fois l'atelier au calme (js/visuelsLocaux.js). */
+  /* Les visuels de ses decks, gardés sur l'appareil, une fois l'atelier au calme (js/interface/visuelsLocaux.js). */
   planifieVisuelsDecks(8000);
   if (!rejoindreDepuisAdresse()) chercheTableSauvee();
 }

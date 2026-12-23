@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeMeld.js — Fusionner deux cartes en un seul permanent
+   js/forge/motsCles/forgeMeld.js — Fusionner deux cartes en un seul permanent
 
    Lot F99. Hanweir Battlements et Hanweir Garrison, Gisela et Bruna, Urza et
    The Mightstone and Weakstone : « exile them, then meld them into … ».
    La face fusionnée est écrite dans le script de la carte primaire
    (`ALTERNATE`), que le moteur range dans `def.dos` comme celle d'une
-   carte transformable (js/forgeDefinition.js).
+   carte transformable (js/forge/forgeDefinition.js).
 
    Le permanent fusionné est la carte primaire, entrée sur le champ avec la
    face fusionnée ; la secondaire n'a plus d'objet : sa carte est notée sur le

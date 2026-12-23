@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/gestesVue.js — Les gestes qui règlent la vue
+   js/decks/gestesVue.js — Les gestes qui règlent la vue
 
    Fermer une fenêtre, cocher une couleur, changer d'onglet, ouvrir la fenêtre
    des filtres, cocher un archétype ou un set, feuilleter les éditions d'une
-   carte. Un maillon de l'aiguillage de `js/app.js` : il rend `true` s'il a
+   carte. Un maillon de l'aiguillage de `js/socle/app.js` : il rend `true` s'il a
    traité le geste, `false` pour laisser passer au suivant.
    ===================================================================== */
 
@@ -46,7 +46,7 @@ function gestesVue(act, b) {
     return true;
   }
 
-  /* Un espace ouvre sa dernière vue (js/espaces.js). */
+  /* Un espace ouvre sa dernière vue (js/socle/espaces.js). */
   if (act === 'espace') {
     activerEspace(b.dataset.espace);
     return true;

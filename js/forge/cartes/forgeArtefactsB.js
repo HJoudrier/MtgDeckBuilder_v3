@@ -1,7 +1,7 @@
 /* =====================================================================
-   js/forgeArtefactsB.js — Les artefacts d'EDHREC : coûts, joueurs, mots-clés
+   js/forge/cartes/forgeArtefactsB.js — Les artefacts d'EDHREC : coûts, joueurs, mots-clés
 
-   Lot F106, suite de js/forgeArtefacts.js :
+   Lot F106, suite de js/forge/cartes/forgeArtefacts.js :
    - Norn's Annex : « unless their controller pays {W/P} for each of those
      creatures » — une taxe d'attaque en mana blanc ou en deux points de vie ;
    - Trinisphere : un sort coûte au moins trois mana (`SetCost | RaiseTo`) ;

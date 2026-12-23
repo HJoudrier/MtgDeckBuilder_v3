@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/edhrecForme.js — Deviner la forme des pages de thèmes d'EDHREC
+   js/suggestions/edhrecForme.js — Deviner la forme des pages de thèmes d'EDHREC
 
    Les thèmes vivent sur le même hôte que les commandants, mais sous un préfixe
    qui a bougé au fil des refontes du site. Plutôt que de figer une adresse qui

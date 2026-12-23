@@ -1,14 +1,14 @@
 /* =====================================================================
-   js/grapheForgeTables.js — Le vocabulaire de Forge dans celui du graphe
+   js/graphe/grapheForgeTables.js — Le vocabulaire de Forge dans celui du graphe
 
-   Les mêmes nœuds que la lecture du texte (js/reglesEffets.js), atteints par
+   Les mêmes nœuds que la lecture du texte (js/graphe/reglesEffets.js), atteints par
    un autre chemin : un mode de déclencheur, un effet, un mot-clé, une
    statique, un remplacement de Forge rendent les nœuds qu'ils touchent. Une
    entrée est une liste, ou une fonction qui lit la table quand le nom seul ne
    suffit pas — `ChangeZone` vaut blink, réanimation, tuteur ou renvoi selon
    ses zones. Une liste vide dit « connu, sans nœud » ; un nom absent, « on
    ne sait pas » : la lecture relit alors la description de ce morceau-là
-   dans le texte (js/grapheForge.js).
+   dans le texte (js/graphe/grapheForge.js).
    ===================================================================== */
 
 function zonesForge(v) { return String(v || 'Any').split(',').map(x => x.trim()); }
@@ -100,7 +100,7 @@ const GF_DECLENCHEURS = {
 
 /* Un effet de changement de zone, lu d'après ses zones. `~EXIL_JEU` et
    `~RETOUR` sont des marques provisoires : un exil suivi d'un retour en jeu
-   est un blink, que la chaîne entière seule peut voir (js/grapheForge.js). */
+   est un blink, que la chaîne entière seule peut voir (js/graphe/grapheForge.js). */
 function noeudsDeplacement(t) {
   const o = zonesForge(t.Origin), d = zonesForge(t.Destination);
   const de = z => o.includes(z);
@@ -208,7 +208,7 @@ const GF_EFFETS = {
 
 /* Ce qui balaie et sur qui porte ce qui détruit, lu dans la structure plutôt
    que dans « all », « each » ou « you control » : `categories()`
-   (js/categories.js) s'y fie quand la lecture vient de Forge. Un effet
+   (js/cartes/categories.js) s'y fie quand la lecture vient de Forge. Un effet
    « de masse » restreint à ce qu'on cible, à ce qu'on a retenu ou à ce qui
    est attaché à une créature ne balaie rien. */
 const GF_DESTRUCTIFS = ['DESTRUCTION', 'EXIL', '~EXIL_JEU', 'BOUNCE', 'DEGATS', 'CONTRESORT', 'MIS_EN_BIBLIO'];

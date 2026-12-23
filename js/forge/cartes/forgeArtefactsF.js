@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeArtefactsF.js — Les artefacts d'EDHREC : des cartes qui changent de règle
+   js/forge/cartes/forgeArtefactsF.js — Les artefacts d'EDHREC : des cartes qui changent de règle
 
    Lot F108 :
    - `Animate | Replacements$` : un remplacement que la carte porte désormais —

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/anaPalier.js — Le palier du Commander qu'un deck peut revendiquer
+   js/analyse/anaPalier.js — Le palier du Commander qu'un deck peut revendiquer
 
    Wizards range les decks Commander en cinq paliers (« brackets »), et les dit
    par ce qu'un deck s'interdit : les Game Changers, la destruction massive de

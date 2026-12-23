@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableLiaison.js — Les invités de l'hôte
+   js/table/tableLiaison.js — Les invités de l'hôte
 
    Chaque siège d'invité a sa connexion, son jeton et son QR : l'hôte le
    montre, l'invité le lit, montre sa réponse, et la caméra de l'hôte la lit

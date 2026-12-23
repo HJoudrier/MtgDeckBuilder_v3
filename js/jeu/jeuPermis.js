@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuPermis.js — Jouer une carte depuis une autre zone
+   js/jeu/jeuPermis.js — Jouer une carte depuis une autre zone
 
    « Exile the top card of your library; until end of turn, you may play
    it », « you may cast cards exiled with ~ », jouer depuis son cimetière,
@@ -47,7 +47,7 @@ function permisDeJouer(P, j, o) {
   }
   /* La carte qui se permet elle-même, depuis là où elle est. */
   for (const s of o.def.statiques) {
-    /* `ValidSA` : une permission réservée à une façon de lancer (le warp, js/forgeWarp.js). */
+    /* `ValidSA` : une permission réservée à une façon de lancer (le warp, js/forge/motsCles/forgeWarp.js). */
     if (s.s !== 'forge' || s.t.MayPlay !== 'True' || s.t.ValidSA === 'Spell.Warp' || !s.t.EffectZone || !dansZonesForge(o, s.t.AffectedZone)) continue;
     if (o.prop === j && libre({src: o, s}) && viseForge(P, o, s, o)) return {src: o, s};
   }

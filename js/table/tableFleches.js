@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/tableFleches.js — Ce qui vise quoi : des liens d'or, des flèches
+   js/table/tableFleches.js — Ce qui vise quoi : des liens d'or, des flèches
 
    Un lien d'or part de chaque objet de la pile, rejoint ce qu'il vise et
-   s'enroule autour : l'arc électrique arrive (js/tableEclairs.js), puis
+   s'enroule autour : l'arc électrique arrive (js/table/tableEclairs.js), puis
    fait le tour de la carte ou du cartouche, et des étincelles y courent. Un autre relie la carte qui s'active
    à la capacité qu'elle a mise sur la pile, et s'enroule autour de la
    carte. Seuls brillent les liens de l'objet qu'on regarde dans le tunnel
-   (js/tablePile.js) : les autres pâlissent, et l'écran d'un téléphone ne
+   (js/table/tablePile.js) : les autres pâlissent, et l'écran d'un téléphone ne
    devient pas un écheveau. Au combat restent des flèches : de l'attaquant
    au joueur qu'il attaque, du bloqueur à l'attaquant — fines, et sur un
    calque à part, sous la ligne de front : quand la pile se remplit, son
@@ -134,7 +134,7 @@ const TRAITS = new Map();
 const cleRefTrait = r => r.j != null ? 'j' + r.j : String(r.id);
 
 /* Un trait neuf, sur son calque. Les chemins lisses reçoivent le tracé ;
-   les éclairs d'un lien d'or se tordent à part (js/tableEclairs.js). */
+   les éclairs d'un lien d'or se tordent à part (js/table/tableEclairs.js). */
 function creeTrait(calques, genre) {
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   const dore = genre === 'cible' || genre === 'active';

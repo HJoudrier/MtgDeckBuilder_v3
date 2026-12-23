@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeChoixPuissances.js — Choisir des créatures de forces toutes différentes
+   js/forge/lecture/forgeChoixPuissances.js — Choisir des créatures de forces toutes différentes
 
    Lot F120. `ChooseCard | WithDifferentPowers$ True | MinAmount$ 0 | Amount$ Max`
    (Sigarda's Vanguard : « choose any number of creatures with different

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesF.js — Lot F205 : bloquer, garder ses blessures, conjurer
+   js/forge/cartes/forgeUniquesF.js — Lot F205 : bloquer, garder ses blessures, conjurer
 
    - « Can't block unless its controller pays {3} » (Oppressive Rays,
      Qal Sisma Behemoth) : la taxe se paie une fois les bloqueurs posés ;
@@ -70,7 +70,7 @@ retireBloqueursSeuls = (g => function (P, cb) {
 /* —— L'ombre ignorée ——————————————————————————————————————————————————— */
 
 forgeStatique('CanBlockIfShadow', ['ValidAttacker', 'ValidBlocker'], () => {});
-/* Le bloqueur reçoit l'ombre le temps de juger, comme js/forgeMotsAccordes.js le fait des mots accordés. */
+/* Le bloqueur reçoit l'ombre le temps de juger, comme js/forge/motsCles/forgeMotsAccordes.js le fait des mots accordés. */
 peutBloquer = (g => function (P, b, a) {
   const ombre = o => !!(o.def.params.ombre || o.mods.some(m => m.ombre));
   if (!ombre(a) || ombre(b) || !statiqueQui(P, 'CanBlockIfShadow', (t, src, env) => objetOuRien(P, a, t.ValidAttacker, src, env) && objetOuRien(P, b, t.ValidBlocker, src, env))) return g(P, b, a);
@@ -92,7 +92,7 @@ nettoyage = (g => function* (P) {
 
 proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   if (p === 'isDamaged') return o.zone === 'champ' && (o.bless || 0) > 0;
-  /* La mue imprimée (`def.morph`, js/forgeMotsCles.js) : la mue majeure en est une, le déguisement non. */
+  /* La mue imprimée (`def.morph`, js/forge/motsCles/forgeMotsCles.js) : la mue majeure en est une, le déguisement non. */
   if (p === 'withMorph') return !!(o.def.morph && !o.def.morph.garde);
   if (p === 'withMegamorph') return !!(o.def.morph && o.def.morph.mega);
   if (p === 'withDisguise') return !!(o.def.morph && o.def.morph.garde);

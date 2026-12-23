@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeDeclencheursC.js — Les déclencheurs qui butaient encore
+   js/forge/regles/forgeDeclencheursC.js — Les déclencheurs qui butaient encore
 
    Des paramètres de déclencheurs de Forge que le moteur refusait :
    - des conditions : Revolt, Delirium, « if you're the monarch »
      (`CheckDefinedPlayer`), une présence comptée sur des objets désignés
      ou chez un joueur (`PresentDefined`, `PresentPlayer`, dans
-     js/forgeEffetsA.js `conditionForge()`) ;
+     js/forge/regles/forgeEffetsA.js `conditionForge()`) ;
    - qui contrôle le déclencheur (`TriggerController`) ;
    - un déclencheur d'effet qui ne sert qu'une fois (`OneOff`) ;
    - « your second main phase » (`PhaseCount`), « only once each turn »
@@ -39,7 +39,7 @@ declencheurForge = (g => function (def, face, t, jetons) {
     u = {...u, Phase: 'Main2'}; delete u.PhaseCount;
   }
   if (t.ResolvedLimit) { if (!/^\d+$/.test(t.ResolvedLimit)) return false; u = {...u, ActivationLimit: t.ResolvedLimit}; delete u.ResolvedLimit; }
-  /* Le défenseur qui a le plus de vie : jugé par l'écoute d'attaque (js/forgeDeclencheursD.js). */
+  /* Le défenseur qui a le plus de vie : jugé par l'écoute d'attaque (js/forge/regles/forgeDeclencheursD.js). */
   if (t.CheckDefinedPlayer && !/^((You|Opponent)\.(isMonarch|hasInitiative|withMostLife)|TriggeredDefender\.withMostLife)$/.test(t.CheckDefinedPlayer)) return false;
   if (t.ValidSA && t.Mode === 'SpellCast' && !saLisible(t.ValidSA)) return false;
   return g(def, face, u, jetons);
@@ -62,7 +62,7 @@ FORGE_MODES.SpellCast = (j => (P, t, e, s, env) => j(P, t, e, s, env) && saValid
 FORGE_MODES.Drawn = (j => (P, t, e, s, env) => j(P, t, e, s, env) && joueurOuRien(P, e.joueur, t.ValidPlayer, s, env))(FORGE_MODES.Drawn);
 
 /* Le sort lancé grâce à une permission garde la source qui l'a donnée
-   (js/jeuPermis.js). */
+   (js/jeu/jeuPermis.js). */
 permisUtilise = (g => function (P, j, o) {
   const x = permisDeJouer(P, j, o);
   if (x && P.cartes[o.cid]) P.cartes[o.cid].permisSrc = x.src.id;

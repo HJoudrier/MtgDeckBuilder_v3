@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/fenAffichage.js — Fenêtre « Affichage » d'une liste de cartes
+   js/fenetres/fenAffichage.js — Fenêtre « Affichage » d'une liste de cartes
 
    Vue, nombre de colonnes, groupement et tri : les réglages de mise en page
    tenaient dans la barre de chaque section, en quatre ou cinq contrôles posés
    entre les boutons d'action. Les barres débordaient, et chaque geste
    repeignait aussitôt des centaines de vignettes. Une même fenêtre les
    rassemble désormais, en colonne, pour les six listes de l'atelier
-   (`LISTES_AFFICHAGE`, js/etat.js) : le bouton « Affichage » de la barre l'ouvre sur
+   (`LISTES_AFFICHAGE`, js/socle/etat.js) : le bouton « Affichage » de la barre l'ouvre sur
    la liste qui le porte, et rien n'agit avant « Appliquer ».
 
    « Appliquer partout » verse le même réglage dans les six listes — on range
@@ -134,7 +134,7 @@ function glisseColonnes(el) {
 /* Le réglage choisi, recopié dans les six listes, le tri là où la liste
    l'offre — le taux d'inclusion d'EDHREC n'a pas de
    sens pour la collection, la quantité n'en a pas pour une proposition, et
-   `TRIS_SECTION` (js/groupes.js) le dit déjà. Une liste qui n'offre pas ce tri garde
+   `TRIS_SECTION` (js/decks/groupes.js) le dit déjà. Une liste qui n'offre pas ce tri garde
    le sien plutôt qu'un ordre qu'elle ne saurait pas nommer. */
 function verseAffichagePartout(conf) {
   CLES_AFFICHAGE.forEach(sec => {

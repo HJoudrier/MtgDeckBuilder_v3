@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeBloqueSur.js — « Whenever ~ blocks a creature »
+   js/forge/regles/forgeBloqueSur.js — « Whenever ~ blocks a creature »
 
    Lot F124. `Blocks | ValidCard$ Card.Self | ValidBlocked$ Creature` : le
    déclencheur ne part que si ce que le bloqueur bloque répond au filtre

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableLever.js — Lever une carte, puis la jouer
+   js/table/tableLever.js — Lever une carte, puis la jouer
 
    Un premier toucher lève la carte, et le bouton de tour dit ce qu'il en
    fera — « Lancer », « Jouer », « Activer » — ; un second toucher, ou le
@@ -9,7 +9,7 @@
    engage souvent plusieurs d'affilée — une Selvala ou un Signet de même.
 
    Le glisser s'écoute sur le document, à côté de l'appui long
-   (js/app.js) : la carte qu'on pousse n'est pas un élément qu'on peut
+   (js/socle/app.js) : la carte qu'on pousse n'est pas un élément qu'on peut
    munir d'un `data-act`.
    ===================================================================== */
 

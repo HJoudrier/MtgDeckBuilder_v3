@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuVue.js — Ce qu'un joueur voit de la partie
+   js/jeu/jeuVue.js — Ce qu'un joueur voit de la partie
 
    L'état d'une partie (`P`) sait tout : l'ordre des bibliothèques, la main
    de chacun. Un joueur humain n'en reçoit qu'une **vue** : le champ de
@@ -74,7 +74,7 @@ function vue(P, j) {
     cim: J.cimetiere.map(id => carteVue(P, id, cartes)), exil: J.exil.map(id => carteVue(P, id, cartes)),
     cmd: J.commandement.map(id => carteVue(P, id, cartes)), degatsCmd: {...J.degatsCmd},
     elimine: J.elimine, raison: J.raison, pool: {...J.pool}, manuel: !!J.manuel,
-    /* Le mana qui ne paie pas n'importe quoi, et ce qu'il paie (js/forgeManaRestreintB.js). */
+    /* Le mana qui ne paie pas n'importe quoi, et ce qu'il paie (js/forge/regles/forgeManaRestreintB.js). */
     poolR: (J.poolR || []).map(e => ({l: e.l, pour: libelleRestriction(e.valid)}))}));
   const pile = P.pile.map(it => { const d = descriptionPile(P, it); if (it.sort) d.dos = autreFaceDeJeu(P, obj(P, it.id), cartes); return d; });
   /* L'élément qu'on est en train de résoudre : plus sur la pile, mais ce dont parlent les questions. */
@@ -94,7 +94,7 @@ const NOMS_VARIANTES = tableTraduite(['kicker', 'rachat', 'evocation', 'folie', 
 /* Ce qu'ajoute au nom d'un sort la façon de le lancer : la zone d'où il
    part, puis la variante. Une variante sans nom connu se nomme d'après sa
    clé plutôt que de laisser deux boutons jumeaux. Le tout est un message
-   codé, que l'écran de chaque joueur traduit (js/langue.js). */
+   codé, que l'écran de chaque joueur traduit (js/socle/langue.js). */
 function suffixeLancer(P, o, a) {
   const v = a.variante || '', d = o && o.def, dos = d && d.dos ? d.dos.nom : '';
   const zone = a.depuis === 'commandement' ? msg('act.zone.commandant') : a.depuis === 'cimetiere' && !v ? msg('act.zone.flashback')
@@ -144,7 +144,7 @@ function questionPourUI(P, q) {
     sourceNom: q.source && obj(P, q.source) ? obj(P, q.source).def.nom : '',
     /* La carte et la capacité qui posent la question, même si elle a déjà quitté le champ. */
     contexte: contexteQuestion(P, q)};
-  /* Une capacité sur la pile se nomme par sa source ; `capacite` le dit à la table (js/forgeCiblesPile.js). */
+  /* Une capacité sur la pile se nomme par sa source ; `capacite` le dit à la table (js/forge/lecture/forgeCiblesPile.js). */
   const ref = c => (c && typeof c === 'object') ? {j: c.j, label: libelleRef(P, c)}
     : {id: c, label: libelleRef(P, c), ...(typeof capacitePile === 'function' && capacitePile(P, c) ? {capacite: true} : {})};
   switch (q.q) {
@@ -169,7 +169,7 @@ function questionPourUI(P, q) {
   }
   const cartes = {};
   const opts = q.options.map(id => { const o = obj(P, id); if (o && !cartes[o.def.nom]) cartes[o.def.nom] = ficheVue(o.def); return ref(id); });
-  /* Tout ce qui a été révélé, dont on ne peut prendre qu'une part (js/jeuRevelations.js). */
+  /* Tout ce qui a été révélé, dont on ne peut prendre qu'une part (js/jeu/jeuRevelations.js). */
   const revelees = q.extra && q.extra.revelees ? q.extra.revelees.map(id => { const o = obj(P, id); if (o && !cartes[o.def.nom]) cartes[o.def.nom] = ficheVue(o.def); return ref(id); }) : null;
   return {...base, options: opts, cartes, ...(revelees ? {revelees} : {})};
 }

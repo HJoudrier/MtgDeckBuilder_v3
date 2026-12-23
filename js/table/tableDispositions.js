@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableDispositions.js — Trois façons de disposer la table
+   js/table/tableDispositions.js — Trois façons de disposer la table
 
    Un téléphone n'a pas la place de montrer cinq champs de bataille. Trois
    réponses, au choix du joueur (menu de la table, `S.table.disposition`) :
@@ -89,7 +89,7 @@ function moiHTML(v) {
 
 /* La main, en éventail : chaque carte tourne de quelques degrés autour du
    centre — son corps tourne, pas elle, pour que sa mesure reste juste
-   quand elle voyage (js/tableMouvements.js). */
+   quand elle voyage (js/table/tableMouvements.js). */
 function mainHTML(v) {
   const n = v.main.length, pas = Math.min(4, 22 / Math.max(n, 1));
   return `<div class="mn${n > 5 ? ' serre' : ''}"><span class="tp-titre">Main ${n}</span>${rangee('main',

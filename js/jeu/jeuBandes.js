@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuBandes.js — Le regroupement (règle 702.22)
+   js/jeu/jeuBandes.js — Le regroupement (règle 702.22)
 
    Lot F342. Trente-cinq cartes anciennes portent ou accordent le
    regroupement, qui tient en trois règles :

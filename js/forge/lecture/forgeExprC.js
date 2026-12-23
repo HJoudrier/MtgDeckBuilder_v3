@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExprC.js — Des quantités de plus
+   js/forge/lecture/forgeExprC.js — Des quantités de plus
 
    Lot F68. Les expressions de Forge que les cartes demandaient encore :
    - sur la carte : `Count$wasCastFromExile.1.0`, `Count$AltCost.1.0`,

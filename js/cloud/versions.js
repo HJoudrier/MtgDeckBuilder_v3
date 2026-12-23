@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/versions.js — Les éditions d'une même carte
+   js/cloud/versions.js — Les éditions d'une même carte
 
    Une carte a souvent dix illustrations. La fenêtre des éditions
-   (js/fenEditions.js) les montre en grille et permet d'en retenir une, qui
+   (js/fenetres/fenEditions.js) les montre en grille et permet d'en retenir une, qui
    devient son visage partout dans l'atelier : celles qu'on possède, relevées
    à l'import, et toutes celles que Scryfall connaît.
    ===================================================================== */

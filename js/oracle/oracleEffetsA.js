@@ -1,13 +1,13 @@
 /* =====================================================================
-   js/oracleEffetsA.js — Les motifs d'effet : dégâts, vie, cartes, retraits
+   js/oracle/oracleEffetsA.js — Les motifs d'effet : dégâts, vie, cartes, retraits
 
    Chaque motif est ancré sur une proposition **entière** et rend une
    opération, ou `null` si une sous-lecture échoue : une proposition est
    comprise ou déclarée incomprise, jamais à moitié en silence. Chaque motif
    porte un exemple, qui sert de test et de liste des formules admises dans
-   la fenêtre des comportements (js/fenComportement.js).
+   la fenêtre des comportements (js/fenetres/fenComportement.js).
 
-   La suite des motifs est dans js/oracleEffetsB.js ; tous poussent dans
+   La suite des motifs est dans js/oracle/oracleEffetsB.js ; tous poussent dans
    `EFFETS_ORACLE`, que `compileProposition()` parcourt dans l'ordre.
    ===================================================================== */
 

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuEtatsDeJeu.js — Les actions d'état, et un joueur qui perd
+   js/jeu/jeuEtatsDeJeu.js — Les actions d'état, et un joueur qui perd
 
    Avant chaque passage de priorité, le moteur regarde la partie et tranche
    ce que personne n'a besoin de décider (règle 704) : un joueur à zéro point
@@ -34,7 +34,7 @@ function elimine(P, j, raison) {
     P.fin = restent.length ? {gagnant: restent[0].i, raison} : {nulle: true, raison};
 }
 
-/* Combien de blessures tuent une créature : son endurance, sauf Zilortha (js/forgeRaresI.js). */
+/* Combien de blessures tuent une créature : son endurance, sauf Zilortha (js/forge/cartes/forgeRaresI.js). */
 function enduranceLetale(P, o) { return car(P, o).endurance; }
 
 /* Les actions d'état, une passe. Rend vrai si quelque chose a changé. */

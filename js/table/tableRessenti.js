@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableRessenti.js — Ce qu'on entend et ce qu'on sent, d'une vue à la
+   js/table/tableRessenti.js — Ce qu'on entend et ce qu'on sent, d'une vue à la
    suivante
 
    Les sons, les vibrations et les points de vie qui jaillissent ne
@@ -10,7 +10,7 @@
    ===================================================================== */
 
 /* Comparer deux vues du même joueur, et dire ce qui a changé. Ce que les
-   coups montrent (js/tableCoups.js) — un joueur frappé, une créature
+   coups montrent (js/table/tableCoups.js) — un joueur frappé, une créature
    achevée — se fait entendre au choc, pas ici. */
 function ressens(avant, apres, coups) {
   if (!avant || !apres || avant === apres || avant.moi !== apres.moi || avant.joueurs.length !== apres.joueurs.length) return;

@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/gestesStats.js — Les gestes de la page Statistiques et du générateur
+   js/collection/gestesStats.js — Les gestes de la page Statistiques et du générateur
 
    Charger les thèmes EDHREC, déplier un bloc, ouvrir la fenêtre du
    générateur et la lancer ; les sélecteurs de cette fenêtre. Un maillon de la
-   cascade de `js/app.js`, comme les autres : il rend `true` s'il a traité
+   cascade de `js/socle/app.js`, comme les autres : il rend `true` s'il a traité
    le geste.
    ===================================================================== */
 

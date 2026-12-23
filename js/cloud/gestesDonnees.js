@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/gestesDonnees.js — Les gestes qui touchent aux données
+   js/cloud/gestesDonnees.js — Les gestes qui touchent aux données
 
    La sauvegarde locale, l'archive du catalogue, EDHREC, l'import et la
    complétion de la collection : tout ce qui écrit sur l'appareil ou va

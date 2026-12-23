@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeReductionVariante.js — « costs {2} less to cast if it's bargained »
+   js/forge/regles/forgeReductionVariante.js — « costs {2} less to cast if it's bargained »
 
    Lot F162. Une réduction de coût qui tient à la façon de lancer le sort :
    marchandée (Hamlet Glutton, Ice Out, Johann's Stopgap), ou face cachée
    (Dream Chisel, Obscuring Aether). Le coût de base ne connaît pas la variante
-   (js/jeuLancer.js `coutSort()`), qui se choisit après lui : on réécrit donc
+   (js/jeu/jeuLancer.js `coutSort()`), qui se choisit après lui : on réécrit donc
    la statique à la lecture du script en un mode à part, que `coutsForge()`
    ignore, et on applique la réduction quand la variante est proposée, avant
    de juger qu'on peut la payer.

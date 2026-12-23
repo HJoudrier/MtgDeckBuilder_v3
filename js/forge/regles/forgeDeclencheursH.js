@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDeclencheursH.js — Les déclencheurs, VIII
+   js/forge/regles/forgeDeclencheursH.js — Les déclencheurs, VIII
 
    Lot F116.
    - **`GiveGift`** (Jolly Gerbils) : un cadeau promis et donné émet

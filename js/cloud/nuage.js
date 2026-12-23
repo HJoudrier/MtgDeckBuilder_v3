@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/nuage.js — La synchronisation : sa configuration, et son calendrier
+   js/cloud/nuage.js — La synchronisation : sa configuration, et son calendrier
 
    Un tour de synchronisation se fait toujours dans le même ordre — **tirer,
    fusionner, verser, pousser** — et jamais autrement : pousser d'abord

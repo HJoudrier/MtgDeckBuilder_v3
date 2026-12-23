@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresJ.js — D'autres prix, d'autres entrées
+   js/forge/cartes/forgeRaresJ.js — D'autres prix, d'autres entrées
 
    Lot F333 :
    - le cyclage et la mise sous tension gratuits (Gavi, Nest Warden ; New

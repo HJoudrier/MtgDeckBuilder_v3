@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeUniquesO.js — D'autres tournures rares, suite de js/forgeUniquesN.js
+   js/forge/cartes/forgeUniquesO.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesN.js
 
    Lot F236 :
-   - la surcharge (`Overload`, js/forgeMotsClesE.js) ne se refuse plus pour
+   - la surcharge (`Overload`, js/forge/motsCles/forgeMotsClesE.js) ne se refuse plus pour
      un texte de pile : `{c:Targeted}` y nomme la cible pour l'affichage, et
      ne dit rien de l'effet. Le contre surchargé (Counterflux) vise chaque
      sort de la pile qui répond au filtre (`ValidStack`), et non le champ.
@@ -113,7 +113,7 @@ FORGE_API.Animate.prepare = (p => function (t, op) {
 
 /* —— F237 : retirer des marqueurs en exil, défausser au choix de qui regarde —— */
 
-/* Dust of Moments : les marqueurs de temps des cartes suspendues (js/forgeUniquesM.js) — le retrait se lit désormais. */
+/* Dust of Moments : les marqueurs de temps des cartes suspendues (js/forge/cartes/forgeUniquesM.js) — le retrait se lit désormais. */
 FORGE_API.RemoveCounterAll.prepare = (p => function (t, op) {
   return t.ValidZone && t.ValidZone !== 'Battlefield' ? !t.AllCounters && !t.AllCounterTypes && /^(Exile|Graveyard|Hand)(,(Exile|Graveyard|Hand))*$/.test(t.ValidZone)
     : p.call(this, t, op);
@@ -166,7 +166,7 @@ defenseurIncite = (g => function (P, o, defenseurs, def) {
 /* —— F238 : ne pas se dégager au prochain dégagement ——————————————————— */
 
 /* Exhaustion, Misstep, Mana Vapors : un effet accorde « doesn't untap during your next untap step » aux permanents d'un joueur,
-   et s'exile au début de son dégagement. Le moteur tient déjà ce drapeau (`o.exerce`, js/jeuTour.js) : il se pose à la
+   et s'exile au début de son dégagement. Le moteur tient déjà ce drapeau (`o.exerce`, js/jeu/jeuTour.js) : il se pose à la
    résolution sur chaque permanent visé. */
 const KW_PAS_DE_DEGAGEMENT = "This card doesn't untap during your next untap step.";
 function statiqueEngourdit(t, face) {

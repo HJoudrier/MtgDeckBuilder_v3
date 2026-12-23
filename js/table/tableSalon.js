@@ -1,14 +1,14 @@
 /* =====================================================================
-   js/tableSalon.js — Le salon : qui s'assoit à la table, avec quel deck
+   js/table/tableSalon.js — Le salon : qui s'assoit à la table, avec quel deck
 
-   Il se peint dans la page « Jouer » (js/jouerSection.js), et non plus en
+   Il se peint dans la page « Jouer » (js/table/jouerSection.js), et non plus en
    plein écran par-dessus l'atelier : on y voit en même temps ce que le
    moteur comprend de son deck.
 
    Avant la partie, l'hôte choisit son nom et son deck, puis les autres
    sièges : un joueur automatique avec n'importe quel deck de l'atelier, le sien ou
    un deck externe, ou un invité qui rejoindra par QR code avec un
-   deck de sa propre application (js/tableLiaison.js). Le salon se souvient
+   deck de sa propre application (js/table/tableLiaison.js). Le salon se souvient
    de la dernière table (`S.table`), qu'on rejoue souvent telle quelle.
    ===================================================================== */
 
@@ -109,7 +109,7 @@ function alertesInvitesHTML() {
 }
 
 /* Le salon n'est plus une fenêtre plein écran : c'est la page « Jouer »
-   (js/jouerSection.js). L'ouvrir, c'est y aller ; la table ne passe en plein
+   (js/table/jouerSection.js). L'ouvrir, c'est y aller ; la table ne passe en plein
    écran qu'une fois la partie commencée. */
 function preparerSalon() {
   if (!S.table.sieges.length) S.table.sieges = [{mode: 'ia', deck: (sourcesDeDecks().map(x => x[0]).find(k => k !== sourceDeMoi()) || sourceDeMoi())}];

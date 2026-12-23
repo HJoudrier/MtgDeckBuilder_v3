@@ -1,7 +1,7 @@
 /* =====================================================================
-   js/forgeRituelsB.js — Les rituels d'EDHREC : boucles, votes, saisons
+   js/forge/cartes/forgeRituelsB.js — Les rituels d'EDHREC : boucles, votes, saisons
 
-   Lot F105, suite de js/forgeRituels.js :
+   Lot F105, suite de js/forge/cartes/forgeRituels.js :
    - des marqueurs posés au choix du joueur (Promise of Loyalty), des cartes
      de la main remises (Dance of the Manse, From the Catacombs : l'animation
      donnée aux cartes revenues, l'exil si elles quittent) ;

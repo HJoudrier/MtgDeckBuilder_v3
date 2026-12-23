@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tablePhases.js — Où en est le tour, et qui a la main
+   js/table/tablePhases.js — Où en est le tour, et qui a la main
 
    Le tour découpé en ses phases, de l'entretien à la fin, en points sur la
    ligne de front : celui en cours s'allonge, et l'étape s'écrit en entier
@@ -25,7 +25,7 @@ const PHASES_TOUR = [
 const PHASE_DE = {};
 PHASES_TOUR.forEach(p => Object.keys(p.etapes).forEach(e => { if (e !== 'degagement' && e !== 'nettoyage') PHASE_DE[e] = p.k; }));
 
-/* Les phases en points, pour la ligne de front (js/tableFront.js) : celle
+/* Les phases en points, pour la ligne de front (js/table/tableFront.js) : celle
    en cours s'allonge, et l'étape exacte s'écrit en entier à côté. */
 function phasesPointsHTML(v) {
   const k = PHASES_TOUR.findIndex(p => p.etapes[v.etape]);

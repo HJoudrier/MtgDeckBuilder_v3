@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/etat.js — État global de l'application & utilitaires
+   js/socle/etat.js — État global de l'application & utilitaires
    ===================================================================== */
 
 /* `legal` : la lettre que `codeLegalite()` emploie pour ce format, et le nom
@@ -96,7 +96,7 @@ function ongletDeSection(id) {
 const COLONNES = [0, 1, 2, 3, 4, 5, 6, 8];
 
 /* Les six listes de cartes de l'atelier, et ce que chacune sait montrer. La
-   fenêtre « Affichage » (`js/fenAffichage.js`) s'ouvre sur celle de l'onglet
+   fenêtre « Affichage » (`js/fenetres/fenAffichage.js`) s'ouvre sur celle de l'onglet
    ouvert — `ONGLETS` ci-dessus dit laquelle —,
    et les quatre réglages — vue, colonnes, groupement, tri — valent pour les
    six. C'est cette table que « Appliquer partout » parcourt.
@@ -121,14 +121,14 @@ let apercuCardName = null;
 
 const S = {
   collection: new Map(),
-  /* Quand les exemplaires sont venus : nom -> [[date, n], …] (js/collectionDates.js). */
+  /* Quand les exemplaires sont venus : nom -> [[date, n], …] (js/collection/collectionDates.js). */
   collectionDates: new Map(),
   /* Les acquisitions en cours : nom de carte -> exemplaires commandés, pas
      encore reçus. Un entre-deux de la collection et de la liste d'achats. */
   enCours: new Map(),
   /* Les decks, par clé, et celui sur lequel on travaille. Les trois listes
      d'un deck, son commandant, son format, son budget, ses restrictions et
-     ses objectifs vivent dans son dossier ; `js/decks.js` pose sur `S` les
+     ses objectifs vivent dans son dossier ; `js/decks/decks.js` pose sur `S` les
      propriétés d'accès — `S.deck`, `S.commander`, `S.format`, `S.budget` —
      qui les y lisent et les y écrivent, si bien que le reste de l'atelier
      n'a pas à savoir qu'il y en a plusieurs. */
@@ -136,7 +136,7 @@ const S = {
   deckActif: '',
   deckPlie: new Set(),       // les parties repliées de la section Deck : 'liste', 'sideboard', 'considering'
   /* Les catégories repliées des cinq listes, par clé « section|mode|groupe »
-     (js/groupes.js) : le pli d'un groupement ne vaut que pour lui. */
+     (js/decks/groupes.js) : le pli d'un groupement ne vaut que pour lui. */
   groupesPlies: new Set(),
   colors: new Set(['W','U','B','R','G','C']),
   colorMode: 'identity',
@@ -167,12 +167,12 @@ const S = {
   colonnes: {collection:0, deck:0, graphe:0, edhrec:0, suggestions:0, achats:0},
   /* Le thème sombre — le dessin d'origine de l'atelier — ou le papier clair.
      `null` tant que rien n'a été choisi : le démarrage suit alors la
-     préférence du système (`js/theme.js`). */
+     préférence du système (`js/socle/theme.js`). */
   sombre: null,
-  /* La langue de l'affichage, 'fr' ou 'en' (js/langue.js). `null` tant que
+  /* La langue de l'affichage, 'fr' ou 'en' (js/socle/langue.js). `null` tant que
      rien n'est choisi : l'atelier suit alors le navigateur. */
   langue: null,
-  /* La surcouche traduite des cartes (js/cartesFr.js) : posée sur leur image
+  /* La surcouche traduite des cartes (js/cartes/cartesFr.js) : posée sur leur image
      originale, ou non. Le réglage de l'atelier ; une partie peut avoir le
      sien (`S.table.surcouche`). */
   surcouche: true,
@@ -183,7 +183,7 @@ const S = {
   /* Les préférences d'achat sur Cardmarket : elles disent comment on achète,
      non ce qu'on achète, et valent donc pour tous les decks à la fois. Le
      plafond et le prix maximum par carte, eux, sont une intention propre au
-     deck et vivent dans son dossier (`S.budget`, par `js/decks.js`). */
+     deck et vivent dans son dossier (`S.budget`, par `js/decks/decks.js`). */
   achats: {condition:'GD', lang:'any', sellerType:'any', country:'any'},
   limitB: 200,
   limiteType: {},

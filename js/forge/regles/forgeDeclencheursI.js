@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDeclencheursI.js — Lot F204 : des déclencheurs nouveaux
+   js/forge/regles/forgeDeclencheursI.js — Lot F204 : des déclencheurs nouveaux
 
    Chacun écoute un geste que le moteur faisait déjà sans le dire :
    - `Exerted` : une créature exercée, à l'attaque ou pour un coût
@@ -18,7 +18,7 @@
 /* —— Les évènements ——————————————————————————————————————————————————— */
 
 /* L'exertion se lit sur le drapeau `exerce` : posé à l'attaque
-   (js/forgeStatiquesB.js) ou par un coût (js/jeuCoutsB.js). */
+   (js/forge/regles/forgeStatiquesB.js) ou par un coût (js/jeu/jeuCoutsB.js). */
 const exercees = l => new Set(l.filter(o => o && o.exerce).map(o => o.id));
 exertsAttaque = (g => function* (P, j, choisis) {
   const l = [...choisis.keys()].map(id => obj(P, id)), avant = exercees(l);
@@ -31,7 +31,7 @@ paieAutreB = (g => function* (P, j, o, c) {
   return r;
 })(paieAutreB);
 
-/* La créature enrôlée est celle que l'enrôlement vient d'engager (js/forgeMotsClesJ.js). */
+/* La créature enrôlée est celle que l'enrôlement vient d'engager (js/forge/motsCles/forgeMotsClesJ.js). */
 FORGE_API.Enlist.gen = (g => function* (P, t, env) {
   const a = env.src && obj(P, env.src.id);
   const libres = a ? champDe(P, a.ctrl).filter(o => !o.engage).map(o => o.id) : [];

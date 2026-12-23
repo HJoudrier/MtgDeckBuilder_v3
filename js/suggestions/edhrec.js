@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/edhrec.js — Les statistiques d'EDHREC pour un commandant
+   js/suggestions/edhrec.js — Les statistiques d'EDHREC pour un commandant
 
    EDHREC recense les decks publiés : pour un commandant donné, il dit quelles
    cartes y figurent et dans quelle proportion. Les pages sont des fichiers

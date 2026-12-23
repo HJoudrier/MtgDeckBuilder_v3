@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExprH.js — Des expressions de plus
+   js/forge/lecture/forgeExprH.js — Des expressions de plus
 
    Lot F124.
    - `TriggeredAttacker$CardPower` (et `CardToughness`, `CardManaCost`) :

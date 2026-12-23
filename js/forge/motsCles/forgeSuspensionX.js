@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeSuspensionX.js — la suspension à X variable
+   js/forge/motsCles/forgeSuspensionX.js — la suspension à X variable
 
    Lot F154. « Suspend X—{X}{B}{B}{B}. X can't be 0 » (Roiling Horror, Aeon
    Chronicler…) : le joueur choisit X au moment d'exiler la carte, et X est le
-   nombre de marqueurs de temps. La suspension à nombre fixe (js/jeuVariantes.js)
+   nombre de marqueurs de temps. La suspension à nombre fixe (js/jeu/jeuVariantes.js)
    ne portait pas X ; ici on la prolonge sans la réécrire : même exil, même
    décompte à l'entretien, même lancement gratuit au dernier marqueur.
    ===================================================================== */

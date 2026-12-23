@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsI.js — Les effets nouveaux, II
+   js/forge/regles/forgeEffetsI.js — Les effets nouveaux, II
 
    Deux piles (Fact or Fiction), le clash, le vote, sauter une étape,
    l'initiative, earthbend et airbend, un sort de permanent à coût
@@ -11,7 +11,7 @@
 
 /* « As an additional cost to cast this spell, tap two untapped
    artifacts… » : la capacité de lancement d'un permanent, lue par
-   js/forgeDefinition.js `capaciteForge()` ; elle ne porte que ce qu'on
+   js/forge/forgeDefinition.js `capaciteForge()` ; elle ne porte que ce qu'on
    paie en plus. Une aura (`Attach`) y passe aussi. */
 function sortPermanentForge(def, t, c) {
   if (forgeApi(t) === 'Attach') { if (!t.ValidTgts) return false; def.aura = descForge(t.ValidTgts); return true; }
@@ -146,7 +146,7 @@ etapeSautee = (g => function (P, e) {
 /* —— L'initiative ——————————————————————————————————————————————————— */
 
 /* Prendre l'initiative, c'est s'aventurer dans l'Undercity — le donjon
-   simplifié de `Venture` (js/forgeEffetsG.js). On s'y aventure encore à
+   simplifié de `Venture` (js/forge/regles/forgeEffetsG.js). On s'y aventure encore à
    son entretien, et qui blesse au combat le joueur qui l'a la lui prend. */
 function* prendInitiative(P, j, env) {
   P.initiative = j;
@@ -161,7 +161,7 @@ rebondsEntretien = (g => function* (P) {
   yield* g(P);
   if (P.initiative === P.actif && !P.joueurs[P.actif].elimine) yield* FORGE_API.Venture.gen(P, {}, {ctrl: P.actif, src: null, ctx: {cibles: [], memo: [], memoJ: []}, op: {}});
 })(rebondsEntretien);
-/* Les blessures de combat au joueur qui a l'initiative (js/jeuHistorique.js). */
+/* Les blessures de combat au joueur qui a l'initiative (js/jeu/jeuHistorique.js). */
 function initiativeVolee(P, e) {
   const s = obj(P, e.source) || P.lkis.get(e.source);
   if (!s || s.ctrl == null || s.ctrl === e.joueur) return;
@@ -207,7 +207,7 @@ exilLancable = (g => function (P, o, rituel) { return (!!o.airbend && (rituel ||
 /* —— Les paramètres de plus ————————————————————————————————————————— */
 
 /* « Counter target spell that targets a creature » : seuls les sorts dont
-   une cible convient (`TargetValidTargeting`, js/forgeDescripteurs.js). */
+   une cible convient (`TargetValidTargeting`, js/forge/lecture/forgeDescripteurs.js). */
 candidatsDuControleur = (g => function (P, sl, cands, src, j, extra, choix) {
   const l = g(P, sl, cands, src, j, extra, choix);
   if (!sl.visant) return l;
@@ -227,7 +227,7 @@ FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
 })(FORGE_API.ChooseCard.gen);
 
 /* Lancer une copie de la carte (`CopyCard$`) : un jeton-sort, comme les
-   copies de js/jeuPrepare.js, gratuit si l'effet le dit. */
+   copies de js/jeu/jeuPrepare.js, gratuit si l'effet le dit. */
 FORGE_API.Play.prepare = (p => (t, op) => t.CopyCard === 'True' ? !t.PlayCost && !t.ReplaceGraveyard : p(t, op))(FORGE_API.Play.prepare);
 FORGE_API.Play.gen = (g => function* (P, t, env) {
   if (t.CopyCard !== 'True') return yield* g(P, t, env);

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeCoutsE.js — Les coûts de plot et de déverrouillage qui baissent
+   js/forge/regles/forgeCoutsE.js — Les coûts de plot et de déverrouillage qui baissent
 
    Lot F119. Une statique de réduction peut viser autre chose qu'un sort ou
    une capacité du champ : « Plotting cards from your hand costs {2} less »

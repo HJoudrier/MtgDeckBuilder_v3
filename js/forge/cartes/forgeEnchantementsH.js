@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeEnchantementsH.js — Les enchantements d'EDHREC : les types notés
+   js/forge/cartes/forgeEnchantementsH.js — Les enchantements d'EDHREC : les types notés
 
    Lot F109 : Long List of the Ents (`ChooseType | Note | ChooseNoted`).
    Chaque chapitre note un type de créature que la saga n'a pas encore
-   noté ; la mémoire des types notés suit la carte (js/forgeChoix.js
+   noté ; la mémoire des types notés suit la carte (js/forge/lecture/forgeChoix.js
    `choixDe()`), comme le type choisi lui-même.
    ===================================================================== */
 

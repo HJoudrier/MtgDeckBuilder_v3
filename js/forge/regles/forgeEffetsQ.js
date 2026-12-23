@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsQ.js — Des paramètres d'effet de plus
+   js/forge/regles/forgeEffetsQ.js — Des paramètres d'effet de plus
 
    Lot F120.
    - **`PumpAll | SharedKeywordsZone$ Battlefield | SharedRestrictions$ …`**
@@ -8,9 +8,9 @@
      restriction désigne le porte déjà, dans la zone nommée ;
    - **`Mana | CombatMana$ True`** (Avatar Roku, Firebender) : le mana rouge
      produit ne se perd pas aux changements d'étape du combat — le même
-     compte que celui du Firebending (`J.feu`, js/jeuMana.js `videReserves()`) ;
+     compte que celui du Firebending (`J.feu`, js/jeu/jeuMana.js `videReserves()`) ;
    - **`RollDice | ETB$ True`** (Neverwinter Hydra) : lancer des dés en entrant,
-     un effet d'entrée comme les autres (js/forgeEntrees.js).
+     un effet d'entrée comme les autres (js/forge/regles/forgeEntrees.js).
    ===================================================================== */
 
 forgeSait('param', 'PumpAll.SharedKeywordsZone', 'PumpAll.SharedRestrictions', 'Mana.CombatMana');

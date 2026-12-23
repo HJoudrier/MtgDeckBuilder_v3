@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeDeclencheursE.js — Des paramètres de déclencheurs de plus
+   js/forge/regles/forgeDeclencheursE.js — Des paramètres de déclencheurs de plus
 
    Lot F66, ce que demandaient quarante et une cartes :
-   - `ResolvedLimit$` sur les modes « once » : js/forgeDeclencheursC.js le
+   - `ResolvedLimit$` sur les modes « once » : js/forge/regles/forgeDeclencheursC.js le
      réécrit en limite d'activation pour tous les déclencheurs, il suffit
      donc de le dire connu des modes qui le portent ;
    - `FirstCombat$` (Genji Glove, Hexplate Wallbreaker, Karlach) : la
@@ -14,7 +14,7 @@
    - `ValidSAonCard$` d'un sort lancé : le sort lui-même répond à un filtre,
      ou a coûté moins de mana que sa valeur (`Spell.ManaSpent LTX`) ;
    - `ValidPlayer$` de `Discarded` et de `LandPlayed` ;
-   - `Panharmonicon` : `ValidActivator$` et `ValidPlayer$` (js/forgeInterdits.js).
+   - `Panharmonicon` : `ValidActivator$` et `ValidPlayer$` (js/forge/regles/forgeInterdits.js).
    ===================================================================== */
 
 forgeSait('param', ...[['CounterAddedOnce', 'DamageDoneOnce', 'MilledAll', 'Sacrificed', 'Phase', 'Scry', 'LifeGained'].map(m => m + '.ResolvedLimit'),

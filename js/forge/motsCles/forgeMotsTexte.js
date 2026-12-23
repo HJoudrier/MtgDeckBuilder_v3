@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMotsTexte.js — Changer les mots d'une carte
+   js/forge/motsCles/forgeMotsTexte.js — Changer les mots d'une carte
 
    Lot F334 :
    - « replacing all instances of one color word with another » (Mind Bend,

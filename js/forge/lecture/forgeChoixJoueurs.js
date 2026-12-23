@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeChoixJoueurs.js — Se souvenir des joueurs qu'on a choisis
+   js/forge/lecture/forgeChoixJoueurs.js — Se souvenir des joueurs qu'on a choisis
 
    Lot F120. `ChoosePlayer | RememberChosen$ True` (Gluntch, the Bestower :
    « choose a player… choose a second player… a third ») : le joueur choisi

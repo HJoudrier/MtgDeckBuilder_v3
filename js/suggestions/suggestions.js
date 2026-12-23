@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/suggestions.js — Les trois sections des propositions
+   js/suggestions/suggestions.js — Les trois sections des propositions
 
    Leurs lignes d'état — où en est le catalogue, où en est le budget —, leur
    enveloppe, et le repeint qui ne réécrit que leurs listes. `renderSuggestions()`
@@ -76,7 +76,7 @@ function ligneCatalogue() {
 
 /* Le budget et les préférences d'achat se règlent désormais dans la fenêtre
    « Achats sur Cardmarket », ouverte par la pastille « Budget » de l'en-tête
-   (js/fenBudget.js). Ces deux lignes en peignent le résumé, et la fenêtre les lit
+   (js/fenetres/fenBudget.js). Ces deux lignes en peignent le résumé, et la fenêtre les lit
    sous son brouillon : elles annoncent donc ce que « Appliquer » donnerait. */
 function ligneBudget() {
   const left = S.budget.total - spent();
@@ -178,7 +178,7 @@ function renderSuggestions() {
      Elle passe donc avant le renvoi à plus tard. */
   lanceEdhrecSiBesoin();
   /* Hors de vue, rien n'est noté : la page est reprise à son ouverture
-     (`rattraperSuggestions()`, js/differe.js). Le renvoi précède
+     (`rattraperSuggestions()`, js/socle/differe.js). Le renvoi précède
      `filetSuggestions()`, qui lancerait sans cela un recalcul de fond pour des
      listes que personne ne regarde. */
   if (!suggestionsVisibles()) { differerSuggestions(); return; }
@@ -190,7 +190,7 @@ function renderSuggestions() {
 }
 
 /* La section du graphe (onglet Graphe) : les pistes branchées sur les nœuds
-   isolés. Le graphe lui-même — `renderD()`, js/graphe.js — la précède sur la
+   isolés. Le graphe lui-même — `renderD()`, js/graphe/graphe.js — la précède sur la
    page et ne dépend pas de la notation. */
 function renderG(sel) {
   if (filetSuggestions()) return;

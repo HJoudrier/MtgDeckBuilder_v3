@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeFiltresC.js — Des propriétés de filtre de plus
+   js/forge/lecture/forgeFiltresC.js — Des propriétés de filtre de plus
 
    Ce que demandaient quelques cartes très jouées (lots F60 et F61) :
    - `hasABasicLandType` (Boseiju, Sprouting Goblin) : un terrain qui porte
@@ -13,9 +13,9 @@
      créature en commun avec un commandant de son contrôleur ;
    - `sharesCreatureTypeWith` seul : un type avec la source du filtre (Coat of
      Arms, Mana Echoes, Alpha Status), de même pour le nom et le type de carte ;
-   - `IsRingbearer` : le porteur de l'Anneau (js/forgeAnneau.js).
+   - `IsRingbearer` : le porteur de l'Anneau (js/forge/motsCles/forgeAnneau.js).
    Comme les autres : une propriété qu'on ne sait pas juger ne laisse rien
-   passer (js/forgeValide.js).
+   passer (js/forge/lecture/forgeValide.js).
    ===================================================================== */
 
 const TERRAINS_DE_BASE = ['plains', 'island', 'swamp', 'mountain', 'forest'];

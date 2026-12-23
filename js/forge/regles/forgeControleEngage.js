@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeControleEngage.js — « …for as long as ~ remains tapped »
+   js/forge/regles/forgeControleEngage.js — « …for as long as ~ remains tapped »
 
    Lot F146. `GainControl | LoseControl$ Untap,LeavesPlay,LoseControl`
    (Willow Satyr, Old Man of the Sea, Seasinger, Vedalken Shackles…) : le
    contrôle pris s'arrête quand la source se dégage, en plus de son
    départ. Le moteur suivait déjà l'hôte qui quitte le jeu
-   (js/forgeDurees.js) ; on y ajoute le dégagement, que `degageObjet()`
+   (js/forge/regles/forgeDurees.js) ; on y ajoute le dégagement, que `degageObjet()`
    juge. Les cartes qui y ajoutent un coût (Vedalken Shackles : « if ~
    is tapped… ») ne sont pas reprises.
    ===================================================================== */

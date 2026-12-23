@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/jeuManaAutre.js — Les capacités de mana qu'on paie autrement qu'en mana
+   js/jeu/jeuManaAutre.js — Les capacités de mana qu'on paie autrement qu'en mana
 
    Lion's Eye Diamond (« discard your hand, sacrifice »), Skirge Familiar
    (« discard a card »), Dreadship Reef (« remove X storage counters »), Wall
    of Roots (« put a -0/-1 counter »), Bog Witch, Overeager Apprentice : le
-   solveur de js/jeuMana.js n'engage que des sources dont le coût est un
+   solveur de js/jeu/jeuMana.js n'engage que des sources dont le coût est un
    {T}, du mana, de la vie ou le sacrifice de la source. Ces capacités-ci
    ne servent donc jamais d'elles-mêmes : à la table, elles se proposent
    comme une action — `{k: 'manaAutre'}` —, qui paie le coût, verse le mana

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/categories.js — Les rôles d'une carte
+   js/cartes/categories.js — Les rôles d'une carte
 
    Les rôles ne se lisent pas dans le texte brut : `categories()` croise le
    type avec ce que l'analyse a relevé — ce que chaque capacité produit, sur
@@ -41,7 +41,7 @@ function categories(card) {
      joueurs. « Inflige 2 blessures à chaque adversaire » frappe tout le monde
      sans rien retirer du champ de bataille — c'est du dégât de masse, et
      Purphoros n'est pas un board wipe. */
-  /* La lecture de Forge sait si l'effet balaie (`masse`, js/grapheForge.js) :
+  /* La lecture de Forge sait si l'effet balaie (`masse`, js/graphe/grapheForge.js) :
      on la croit plutôt que de chercher « all » ou « each » dans sa phrase. */
   const enMasse = x => {
     if (x.masse !== undefined) return x.masse;
@@ -123,7 +123,7 @@ function reanalyser(card) {
   return card;
 }
 
-/* Le nom de chaque rôle, dans la langue de l'affichage (js/langue.js) : lu
+/* Le nom de chaque rôle, dans la langue de l'affichage (js/socle/langue.js) : lu
    à chaque fois, il suit un changement de langue sans rien rebâtir. */
 const CATLABEL = {};
 ['creatures', 'terrains', 'ramp', 'pioche', 'tuteurs', 'interaction', 'wipe', 'protection', 'jetons', 'marqueurs', 'sacrifice', 'blink', 'stax']

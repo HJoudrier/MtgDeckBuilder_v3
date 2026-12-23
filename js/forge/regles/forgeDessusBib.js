@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDessusBib.js — La condition « la carte du dessus de sa bibliothèque »
+   js/forge/regles/forgeDessusBib.js — La condition « la carte du dessus de sa bibliothèque »
 
    Lot F119. `TopCardOfLibraryIs$ Card.Black` (Vampire Nocturnus) ou
    `TopCardOfLibraryIs$ Goblin` (Conspicuous Snoop) subordonne une statique à

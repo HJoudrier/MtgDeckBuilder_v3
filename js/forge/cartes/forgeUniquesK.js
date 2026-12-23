@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesK.js — Lot F212 : le X d'une couleur, qui pose les
+   js/forge/cartes/forgeUniquesK.js — Lot F212 : le X d'une couleur, qui pose les
    marqueurs, qui choisit, la source d'une capacité contrecarrée, la
    cible d'une capacité activée
 

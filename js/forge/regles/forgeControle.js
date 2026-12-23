@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeControle.js — Diriger le tour d'un autre joueur
+   js/forge/regles/forgeControle.js — Diriger le tour d'un autre joueur
 
    Lot F100. « You control target player during that player's next turn »
    (Sorin Markov, Mindslaver, Emrakul, the Promised End). Pendant ce tour,

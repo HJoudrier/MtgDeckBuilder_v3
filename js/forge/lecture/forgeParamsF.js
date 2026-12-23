@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeParamsF.js — Des paramètres d'effets de plus
+   js/forge/lecture/forgeParamsF.js — Des paramètres d'effets de plus
 
    Lot F134.
    - `Seek | ImprintFound$ True` : la carte trouvée entre dans l'empreinte ;
    - `ManifestDread | Amount$ 2` : manifester dans l'effroi autant de fois ;
    - `GenericChoice | AtRandom$ True` : le mode se tire au hasard, personne
      ne le choisit (Whack-a-Doodle) ;
-   - `Continuous | CantHaveKeyword$` : lu comme le retrait, js/forgeStatiques.js.
+   - `Continuous | CantHaveKeyword$` : lu comme le retrait, js/forge/regles/forgeStatiques.js.
    ===================================================================== */
 
 empreinteAuLieu('Seek', 'ImprintFound', 'RememberFound');

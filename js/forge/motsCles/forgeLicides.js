@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeLicides.js — Lot F215 : les Licids
+   js/forge/motsCles/forgeLicides.js — Lot F215 : les Licids
 
    « {W}, {T} : CARDNAME loses this ability and becomes an Aura enchantment
    with enchant creature. Attach it to target creature. You may pay {W} to
@@ -7,7 +7,7 @@
    RevertCost$ W | Types$ Enchantment,Aura | RemoveCardTypes$ True`, suivi
    d'un `Attach` vers la cible.
 
-   Comme le Bestow (js/forgeAuras.js), la Licid change de définition : une
+   Comme le Bestow (js/forge/regles/forgeAuras.js), la Licid change de définition : une
    aura « enchant creature », sans la capacité qui l'a transformée, qui garde
    la sienne d'avant (`licideDe`). Une aura orpheline va au cimetière : la
    Licid dont la créature meurt aussi, contrairement au Bestow.
@@ -16,7 +16,7 @@
    où son contrôleur a la priorité, sans passer par la pile. Elle se propose
    comme une action (`k: 'licide'`) et rend la créature d'avant, détachée.
    L'automate ne la prend jamais : elle ne vaut rien à ses yeux
-   (js/iaPriorite.js note -1 ce qu'il ne connaît pas).
+   (js/bots/iaPriorite.js note -1 ce qu'il ne connaît pas).
    ===================================================================== */
 
 /* Le coût qui met fin à l'effet, en mana seulement. */

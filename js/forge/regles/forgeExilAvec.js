@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExilAvec.js — Ce qu'une carte exile en creusant, elle l'a exilé
+   js/forge/regles/forgeExilAvec.js — Ce qu'une carte exile en creusant, elle l'a exilé
 
    « Exile the top three cards of your library. […] cards exiled with ~ » :
    la source garde la liste de ce qu'elle a mis en exil

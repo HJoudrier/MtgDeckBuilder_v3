@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenAjout.js — Ajouter une carte à la main
+   js/fenetres/fenAjout.js — Ajouter une carte à la main
 
    Une recherche qui interroge d'abord la base connue, puis Scryfall si rien ne
    vient. Le résultat se range où l'on veut : la collection, le deck, la

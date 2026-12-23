@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/liaison.js — Deux navigateurs reliés sans serveur
+   js/table/liaison.js — Deux navigateurs reliés sans serveur
 
    Une connexion WebRTC par invité, sans aucun serveur : ni signalisation,
    ni STUN, ni TURN (`iceServers: []`). Les descriptions passent par les
-   deux QR (js/liaisonCode.js), les appareils doivent donc être sur le même
+   deux QR (js/table/liaisonCode.js), les appareils doivent donc être sur le même
    réseau local. Le canal de données est négocié d'avance (`id: 0`) des deux
    côtés, si bien que la description n'a qu'une section à décrire.
 

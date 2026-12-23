@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesP.js — D'autres tournures rares, suite de js/forgeUniquesO.js
+   js/forge/cartes/forgeUniquesP.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesO.js
 
    Lot F240 :
    - la taxe d'attaque qui n'est pas du mana (`CantAttackUnless` avec
@@ -11,13 +11,13 @@
 
    Lot F241 :
    - « can't attack alone » et « doesn't untap » accordés par une statique
-     (Sightless Brawler, Pipsqueak, Stunning Strike), dans js/forgeStatiques.js ;
+     (Sightless Brawler, Pipsqueak, Stunning Strike), dans js/forge/regles/forgeStatiques.js ;
    - la créature non-jeton qui entre sans avoir été lancée part en exil
      (Containment Priest, Mistcaller).
 
    Lot F242 :
    - la réduction d'une famille de capacités (Exhaust, mise sous tension,
-     vantardise), et celle du dash (js/forgeReductionVariante.js) ;
+     vantardise), et celle du dash (js/forge/regles/forgeReductionVariante.js) ;
    - l'animation qui dure tant que la source reste engagée (Blackstaff of
      Waterdeep), ou jusqu'au prochain entretien.
 
@@ -163,7 +163,7 @@ flashPossible = (g => function (P, j) {
 })(flashPossible);
 
 /* « Whenever you cast a kicked spell » (Verazol), « when you cast a spell for its warp cost » (Cantor of the Refrain) :
-   la façon de lancer reste sur le sort (`varianteLance`, js/jeuActions.js). */
+   la façon de lancer reste sur le sort (`varianteLance`, js/jeu/jeuActions.js). */
 const SA_VARIANTES = {'Spell.Kicked': 'kicker', 'Spell.Warp': 'warp'};
 saLisible = (g => function (v) { return !!SA_VARIANTES[v] || g(v); })(saLisible);
 saValide = (g => function (P, v, e, s, env) {
@@ -175,7 +175,7 @@ saValide = (g => function (P, v, e, s, env) {
 /* —— F244 : après les bloqueurs, et les zones exclues ———————————————— */
 
 /* « Cast this spell only during the declare blockers step, after blockers are declared » : le moteur ne donne la priorité
-   dans cette étape qu'une fois les bloqueurs déclarés (js/jeuTour.js) ; la fenêtre `ActivationPhases$` suffit. */
+   dans cette étape qu'une fois les bloqueurs déclarés (js/jeu/jeuTour.js) ; la fenêtre `ActivationPhases$` suffit. */
 FORGE_COMMUNS.add('ActivationAfterBlockers');
 forgeSait('param', 'ActivationAfterBlockers');
 

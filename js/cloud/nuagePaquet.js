@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/nuagePaquet.js — Ce qui voyage d'un appareil à l'autre
+   js/cloud/nuagePaquet.js — Ce qui voyage d'un appareil à l'autre
 
    La synchronisation ne transporte pas la séance entière : elle la sépare en
    trois étages, qui ne se fusionnent pas de la même façon.
@@ -31,7 +31,7 @@ const NUAGE_PAQUET_V = 1;
    `snapshot()` les rend déjà en tableaux de paires. La collection y est seule
    depuis que les trois listes d'un deck vivent dans son dossier : les decks
    forment un étage à eux, fusionné dossier par dossier puis carte par carte
-   (`fusionneDecks()`, js/nuageFusion.js). Les acquisitions en cours — cartes
+   (`fusionneDecks()`, js/cloud/nuageFusion.js). Les acquisitions en cours — cartes
    commandées, pas encore reçues — s'y fusionnent comme la collection : on
    commande sur un PC, on reçoit devant l'autre. */
 const NUAGE_QTES = ['collection', 'enCours'];

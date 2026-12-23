@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/simulation.js — Un lot de parties, par tranches
+   js/simulation/simulation.js — Un lot de parties, par tranches
 
    Le lot se joue dans la page — un Worker ne se lance pas depuis
    `file://` —, par tranches de vingt-cinq millisecondes : le pilote rend la
    main au milieu d'une partie quand son budget est épuisé
-   (`avance()`, js/jeuPilote.js), et la page se repeint entre deux. La main
+   (`avance()`, js/jeu/jeuPilote.js), et la page se repeint entre deux. La main
    est rendue par un `MessageChannel` et non par `setTimeout` : un onglet en
    arrière-plan ralentit les minuteries enchaînées à une par seconde, pas
    les messages.

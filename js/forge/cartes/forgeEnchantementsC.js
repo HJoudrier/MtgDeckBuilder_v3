@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEnchantementsC.js — Les enchantements d'EDHREC : des effets au détail
+   js/forge/cartes/forgeEnchantementsC.js — Les enchantements d'EDHREC : des effets au détail
 
    Lot F109 :
    - All-Out Assault (`DelayedTrigger | AttackingPlayer`), Call the Spirit

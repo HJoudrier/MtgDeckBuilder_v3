@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuFacesB.js — Les faces, suite : jour et nuit, loups-garous,
+   js/jeu/jeuFacesB.js — Les faces, suite : jour et nuit, loups-garous,
    craft, omen, fuse, prototype
 
    Le jour et la nuit sont un état de la partie (`P.jourNuit`) : il
@@ -7,7 +7,7 @@
    la nuit tombe si le joueur actif du tour précédent n'a lancé aucun sort,
    le jour revient s'il en a lancé deux ou plus (règle 726). Les
    loups-garous d'avant jugent la même chose pour leurs déclencheurs
-   (`WerewolfTransformCondition`, js/forgeDeclencheurs.js).
+   (`WerewolfTransformCondition`, js/forge/regles/forgeDeclencheurs.js).
    ===================================================================== */
 
 /* Les sorts du tour qui s'achève, notés avant que `tour()` ne les efface. */

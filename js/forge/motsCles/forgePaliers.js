@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgePaliers.js — Les paliers : Station, classes, Rooms, vitesse
+   js/forge/motsCles/forgePaliers.js — Les paliers : Station, classes, Rooms, vitesse
 
    Quatre mécaniques où un permanent, ou un joueur, monte d'un cran :
    - Station : engager une autre créature pose autant de marqueurs charge
@@ -13,7 +13,7 @@
      par tour quand un adversaire perd des points de vie pendant le tien.
    ===================================================================== */
 
-/* Les mots-clés des paliers, lus par js/forgeMotsCles.js `motCleForge()`.
+/* Les mots-clés des paliers, lus par js/forge/motsCles/forgeMotsCles.js `motCleForge()`.
    Rend `null` si ce n'en est pas un. */
 function motClePalier(def, tete, reste, face, jetons) {
   switch (tete) {
@@ -35,7 +35,7 @@ function motClePalier(def, tete, reste, face, jetons) {
 /* —— Station ———————————————————————————————————————————————————— */
 
 /* Autant de marqueurs charge que la force des créatures engagées pour le
-   coût (`ctx.engages`, js/jeuActions.js `paieAutre()`). */
+   coût (`ctx.engages`, js/jeu/jeuActions.js `paieAutre()`). */
 OPS.station = function* (P, op, ctx) {
   const s = sourceCtx(P, ctx);
   if (!s || s.lki || s.zone !== 'champ') return;
@@ -57,7 +57,7 @@ function niveauForge(def, reste, face, jetons) {
     const m = /^(AddTrigger|AddStaticAbility|AddReplacementEffect)\$ (.+)$/.exec(part);
     if (!m) return false;
     for (const nom of m[2].split('&').map(x => x.trim())) {
-      /* Un remplacement porte son niveau (js/forgeRemplacements.js `remplacementsEnJeu()`). */
+      /* Un remplacement porte son niveau (js/forge/regles/forgeRemplacements.js `remplacementsEnJeu()`). */
       if (m[1] === 'AddReplacementEffect') {
         const r = face.svars[nom] && forgeTable(face.svars[nom]), k = (def.remplacements || []).length;
         if (!r || r.Event === 'Moved' || !remplacementForge(def, face, r) || (def.remplacements || []).length !== k + 1) return false;
@@ -80,7 +80,7 @@ conditionForge = (g => function (P, t, env) {
   return g(P, t, env);
 })(conditionForge);
 
-/* Une capacité de palier ne s'active qu'au niveau d'avant (js/forgeInterdits.js
+/* Une capacité de palier ne s'active qu'au niveau d'avant (js/forge/regles/forgeInterdits.js
    `activationInterdite()`). */
 const palierInterdit = (o, k) => k.palier != null && (o.niveau || 1) !== k.palier - 1;
 
@@ -144,7 +144,7 @@ OPS.demarre = function* (P, op, ctx) {
 };
 
 /* Une perte de vie d'un adversaire pendant ton tour : ta vitesse monte, une
-   fois par tour, jusqu'à 4 (js/jeuHistorique.js `noteHistorique()`). Forge en
+   fois par tour, jusqu'à 4 (js/jeu/jeuHistorique.js `noteHistorique()`). Forge en
    fait un déclencheur ; elle monte ici sur-le-champ. */
 function vitesseMonte(P, e) {
   const J = P.joueurs[P.actif];

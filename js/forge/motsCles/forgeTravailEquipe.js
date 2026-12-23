@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeTravailEquipe.js — Teamwork N
+   js/forge/motsCles/forgeTravailEquipe.js — Teamwork N
 
    Lot F165. « As an additional cost to cast this spell, you may tap any number
    of creatures you control with total power N or more » (Beast Mode, Heroic
    Teamwork, Team Tactics…). Un coût facultatif : une façon de plus de lancer
-   le sort, payée comme l'équipage d'un véhicule (js/jeuFaces.js), et que
+   le sort, payée comme l'équipage d'un véhicule (js/jeu/jeuFaces.js), et que
    l'effet reconnaît par `Card.Self+Teamwork` — la variante lancée.
    ===================================================================== */
 

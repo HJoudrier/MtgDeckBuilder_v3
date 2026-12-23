@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeParamsD.js — Quelques paramètres de plus
+   js/forge/lecture/forgeParamsD.js — Quelques paramètres de plus
 
    Lot F132.
    - `Pump | CanBlockAmount$ 1` : la créature peut bloquer un attaquant de
      plus ce tour (Act of Heroism) — le bonus du tour porte `blocsPlus`,
-     que le compte des blocs de plus (js/forgeBlocMultiple.js) additionne
+     que le compte des blocs de plus (js/forge/regles/forgeBlocMultiple.js) additionne
      à celui des statiques ;
    - `ChangesZone | ManaNotSpent$ W` : le déclencheur ne part que si aucun
      mana de cette couleur n'a payé le sort (Court Hussar : « sacrifice it

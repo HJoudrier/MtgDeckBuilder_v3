@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeUniquesG.js — Lot F206 : des mots à valeur hors du champ, des
+   js/forge/cartes/forgeUniquesG.js — Lot F206 : des mots à valeur hors du champ, des
    capacités moins chères, des cibles jugées à l'activation
 
    - `Pump | PumpZone$ Graveyard | KW$ Unearth:1 R`, `Escape:…`, `Storm`,
      `Ward:1`, `Casualty:2`, `Offspring:1`, `Encore:CardManaCost`, et depuis
      F313 `Jump-start`, `Warp:0`, `Flashback:2 R G` (le flashback gratuit
-     garde sa voie propre, js/forgeParamsS.js) : le mot
+     garde sa voie propre, js/forge/lecture/forgeParamsS.js) : le mot
      se compile comme sur une carte qui l'imprime (`motCleForge()`), sur une
      copie de la définition que l'objet porte jusqu'au nettoyage, ou que la
      carte garde pour toujours (`Duration$ Perpetual`) ;
@@ -187,13 +187,13 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
 })(proprieteDesignee);
 forgeSait('filtre', 'canProduceManaColor');
 
-/* La copie qui change de nom (The Eleventh Hour : « a legendary Alien named Prisoner Zero ») : js/forgeCopies.js le savait déjà. */
+/* La copie qui change de nom (The Eleventh Hour : « a legendary Alien named Prisoner Zero ») : js/forge/regles/forgeCopies.js le savait déjà. */
 forgeSait('param', 'CopyPermanent.NewName');
 
 /* —— Les dés : le combientième, et combien de faces ——————————————————— */
 
 /* « Whenever you roll your third die each turn » (Resolute Veggiesaur) : l'évènement porte le rang du dernier dé lancé ce tour
-   (`e.rang`, js/forgeExprJoueurs.js) et le nombre de dés lancés d'un coup (`e.nb`) ; « a six-sided die » (Chicken à la King) : `e.faces`. */
+   (`e.rang`, js/forge/lecture/forgeExprJoueurs.js) et le nombre de dés lancés d'un coup (`e.nb`) ; « a six-sided die » (Chicken à la King) : `e.faces`. */
 FORGE_MODES.RolledDie = (j => (P, t, e, s, env) => {
   if (!j(P, t, e, s, env)) return false;
   if (t.ValidSides && e.faces !== +t.ValidSides) return false;

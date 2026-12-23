@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeSansMarqueurs.js — Lot F227 : « players can't get counters »,
+   js/forge/regles/forgeSansMarqueurs.js — Lot F227 : « players can't get counters »,
    « you can't get poison counters », et les marqueurs d'entrée
 
    Les marqueurs d'un joueur s'ajoutent en bien des endroits — l'infection,
@@ -10,7 +10,7 @@
    n'a pas lieu. `J.marqueurs` passe par un mandataire pour la même raison.
 
    Un permanent qui entre avec des marqueurs (`etbCounter`) les reçoit sans
-   `poseMarqueurs()` (js/jeuOpsB.js) : ceux qu'une statique interdit lui
+   `poseMarqueurs()` (js/jeu/jeuOpsB.js) : ceux qu'une statique interdit lui
    sont ôtés dès son entrée, avant tout déclencheur (Solemnity).
    ===================================================================== */
 

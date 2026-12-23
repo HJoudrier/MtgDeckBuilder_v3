@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/decksResume.js — Ce qu'une vignette de deck montre par-dessus son image
+   js/decks/decksResume.js — Ce qu'une vignette de deck montre par-dessus son image
 
    Les couleurs du deck, sa valeur, et ce que l'analyse en dit : le score de
    synergie et le palier du Commander. Son visuel est dit par
-   `js/decksIllustration.js`.
+   `js/decks/decksIllustration.js`.
 
    L'analyse ne sait lire que le deck ouvert (`cartesDuDeck()` lit `S`). Les
    autres vignettes montrent donc le dernier résumé rangé dans leur dossier

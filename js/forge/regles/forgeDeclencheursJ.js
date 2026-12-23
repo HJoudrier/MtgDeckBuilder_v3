@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDeclencheursJ.js — Lot F207 : des gestes qui deviennent des
+   js/forge/regles/forgeDeclencheursJ.js — Lot F207 : des gestes qui deviennent des
    évènements
 
    Le moteur savait déjà faire ces gestes ; il ne le disait pas, et rien
@@ -87,7 +87,7 @@ forgeMode('BecomesPlotted', ['ValidCard'], (P, t, e, s, env) => e.t === 'complot
 
 /* —— Chercher ———————————————————————————————————————————————————————— */
 
-/* Une carte cherchée, un évènement ; le déclencheur les prend en lot (`TriggeredCards`, js/forgeFiltresE.js). */
+/* Une carte cherchée, un évènement ; le déclencheur les prend en lot (`TriggeredCards`, js/forge/lecture/forgeFiltresE.js). */
 FORGE_API.Seek.gen = (g => function* (P, t, env) {
   const avant = P.joueurs.map(J => new Set(J.main));
   yield* g(P, t, env);

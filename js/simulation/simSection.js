@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/simSection.js — La section « Simulation », sous « Construire »
+   js/simulation/simSection.js — La section « Simulation », sous « Construire »
 
    La table — le deck en cours, les adversaires qu'on lui ajoute un à un, le
    nombre de parties, de tours, le niveau des joueurs automatiques —, ce que
    le moteur comprend de chaque deck de la table, la progression d'un lot,
-   puis ses résultats (js/simResultats.js). La couverture de toute la
+   puis ses résultats (js/simulation/simResultats.js). La couverture de toute la
    collection vit dans les paramètres, section « Cartes Forge », et la partie
    qu'on joue soi-même dans l'espace « Jouer ». `renderK()` passe à chaque `renderAll()`, la page
    fût-elle cachée : il ne fait que peindre, et ne compile la couverture que

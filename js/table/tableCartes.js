@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableCartes.js — Une carte posée sur la table
+   js/table/tableCartes.js — Une carte posée sur la table
 
    Le visuel de la carte, et par-dessus ce que la partie lui a fait : la
    force du moment, les blessures, les marqueurs, l'engagement, le combat.
@@ -55,8 +55,8 @@ function etatsHTML(o) {
    `opts` : mode ('carte' ou 'vignette'), act et i (le geste du toucher),
    etat (forcé), n (une pile de cartes identiques), legende (sous la carte),
    style (l'angle de l'éventail de la main). Une carte levée pour être jouée
-   (js/tableLever.js) monte. `data-ctrl` dit d'où part une carte venue d'une
-   main cachée (js/tableMouvements.js). */
+   (js/table/tableLever.js) monte. `data-ctrl` dit d'où part une carte venue d'une
+   main cachée (js/table/tableMouvements.js). */
 function tuile(o, v, opts = {}) {
   const f = (v && v.cartes && v.cartes[o.nom]) || (opts.fiches && opts.fiches[o.nom]) || {};
   const etat = opts.etat != null ? opts.etat : etatChoix(o.id);

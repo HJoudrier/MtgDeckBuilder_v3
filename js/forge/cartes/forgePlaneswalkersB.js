@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgePlaneswalkersB.js — Des planeswalkers, un à un (suite)
+   js/forge/cartes/forgePlaneswalkersB.js — Des planeswalkers, un à un (suite)
 
    Lot F100. Des quantités, des paramètres et des évènements que
-   js/forgePlaneswalkers.js n'a pas rangés :
+   js/forge/cartes/forgePlaneswalkers.js n'a pas rangés :
    - `CounterRemovedOnce` (Chandra, Fire Artisan ; B.O.B.) et les marqueurs de
-     loyauté que le coût d'une capacité pose ou retire (js/jeuActions.js) ;
+     loyauté que le coût d'une capacité pose ou retire (js/jeu/jeuActions.js) ;
    - `SetLoyalty$` d'une copie (Jace, Mirror Mage) ;
    - « if it would leave the battlefield, exile it instead » (Personal Decoy) ;
    - les attaquants d'un déclenchement (`TriggerObjectsAttackers$Valid`, Basri
@@ -30,7 +30,7 @@ etendEffet('CopyPermanent', ['SetLoyalty'], null, function* (P, t, env, touches,
 
 /* —— Quitter le champ, c'est être exilé ————————————————————————————— */
 
-/* « If ~ would leave the battlefield, exile it instead of putting it anywhere else » (Personal Decoy). Le cimetière passe par js/forgeRemplacements.js ; les autres zones, ici. */
+/* « If ~ would leave the battlefield, exile it instead of putting it anywhere else » (Personal Decoy). Le cimetière passe par js/forge/regles/forgeRemplacements.js ; les autres zones, ici. */
 formeRemplacement = (g => function (face, r) {
   const b = g(face, r);
   if (b || r.Event !== 'Moved' || r.Origin !== 'Battlefield' || r.ExcludeDestination !== 'Exile' || r.ValidCard !== 'Card.Self' || !r.ReplaceWith) return b;

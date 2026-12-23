@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsL.js — Lot F183 : propriétaires désignés, et l'attaque
+   js/forge/lecture/forgeParamsL.js — Lot F183 : propriétaires désignés, et l'attaque
    du joueur choisi
 
    - `EnchantedOwner` : le propriétaire de l'enchanté, non son contrôleur

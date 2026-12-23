@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDeclencheursG.js — Les déclencheurs, VII
+   js/forge/regles/forgeDeclencheursG.js — Les déclencheurs, VII
 
    Lot F111.
    - **`Forage`** (Corpseberry Cultivator) : fourrager est un coût que le

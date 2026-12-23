@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExprE.js — Des quantités de choix et de seuils
+   js/forge/lecture/forgeExprE.js — Des quantités de choix et de seuils
 
    Lot F114.
    - **`Count$ChosenSize`**, **`ChosenCard$Amount`** : combien de cartes on

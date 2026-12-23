@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDesignes.js — Désigner, filtrer, choisir parmi
+   js/forge/lecture/forgeDesignes.js — Désigner, filtrer, choisir parmi
 
    Ce qui manquait à quelques cartes demandées :
    - « each other creature » (Chandra's Ignition) : `NotDefinedTargeted`,

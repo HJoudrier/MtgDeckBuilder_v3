@@ -1,15 +1,15 @@
 /* =====================================================================
-   js/forgeEffetsC.js — Les effets de Forge : pompes, engagements, mana,
+   js/forge/regles/forgeEffetsC.js — Les effets de Forge : pompes, engagements, mana,
    combats, attaches, contrôle, mémoire, déclencheurs réflexes
 
-   Suite de js/forgeEffetsB.js. Les modes (`Charm`) ne s'exécutent pas
+   Suite de js/forge/regles/forgeEffetsB.js. Les modes (`Charm`) ne s'exécutent pas
    ici : ils se choisissent au lancement, comme ceux du compilateur
-   d'oracle (js/forgeDefinition.js).
+   d'oracle (js/forge/forgeDefinition.js).
    ===================================================================== */
 
 /* Les mots-clés d'un `KW$ Flying & Trample`, en bits. Un mot-clé que le
    moteur ne connaît pas est laissé de côté — mais la couverture le compte
-   comme manquant (`kwval:`, js/forgeCouverture.js), pour qu'une carte ne
+   comme manquant (`kwval:`, js/forge/forgeCouverture.js), pour qu'une carte ne
    passe pas pour complète en perdant une partie de son texte. */
 function motsForge(kw) {
   return String(kw || '').split('&').reduce((m, k) => m | (MOTS_ANGLAIS[k.trim().toLowerCase()] || 0), 0);
@@ -18,7 +18,7 @@ function motsForge(kw) {
 /* « HIDDEN This card doesn't untap during your next untap step. » (Hands of
    Binding) : un mot-clé caché que Forge pose en `KW$`. Le moteur en fait le
    drapeau d'un permanent exercé, que l'étape de dégagement consomme
-   (js/jeuTour.js `degagement()`). */
+   (js/jeu/jeuTour.js `degagement()`). */
 const KW_SANS_DEGAGER = "hidden this card doesn't untap during your next untap step.";
 /* « HIDDEN CARDNAME must be blocked if able. » (Anzrag, the Quake-Mole) : la
    même règle que celle de la statique ou du mot-clé de la carte, mais posée
@@ -37,7 +37,7 @@ const CACHES_DU_TOUR = {
   "hidden cardname can't attack.": {nePeutAttaquer: true},
   "hidden cardname can't attack or block.": {nePeutAttaquer: true, nePeutBloquer: true},
   'hidden all creatures able to block cardname do so.': {leurre: true},
-  /* Les évasions et la prévention posées pour le tour (js/forgeMotsClesG.js). */
+  /* Les évasions et la prévention posées pour le tour (js/forge/motsCles/forgeMotsClesG.js). */
   'fear': {peur: true}, 'intimidate': {intimidation: true}, 'skulk': {furtif: true},
   "hidden cardname's power and toughness are switched": {echange: true},
   'prevent all damage that would be dealt by cardname.': {prevPar: true},
@@ -60,7 +60,7 @@ function pompeForge(P, objets, t, env) {
   /* « Creatures you control gain landwalk » : un filtre de terrain que le bloqueur ne doit pas contrôler. */
   const marche = String(t.KW || '').split('&').map(k => /^Landwalk:(Land)$/.exec(k.trim())).filter(Boolean).map(m => m[1]);
   if (marche.length) drapeaux.passage = marche;
-  /* La durée (js/forgeDurees.js) ; une durée qu'on ne sait pas tenir finit au nettoyage. */
+  /* La durée (js/forge/regles/forgeDurees.js) ; une durée qu'on ne sait pas tenir finit au nettoyage. */
   const fd = finForge(t, env) || {fin: 'tour'};
   if (fd.fin === 'hote') P.hotesSuivis = true;
   vivants.forEach(o => { o.mods.push({f, e, mots, ...drapeaux, ...fd}); P.ver++; });
@@ -71,7 +71,7 @@ function pompeForge(P, objets, t, env) {
 }
 
 forgeEffet('Pump', ['NumAtt', 'NumDef', 'KW', 'Duration', 'PumpZone'], function* (P, t, env) {
-  /* Le flashback accordé à une carte du cimetière (js/forgeRemplacementsB.js). */
+  /* Le flashback accordé à une carte du cimetière (js/forge/regles/forgeRemplacementsB.js). */
   if (t.PumpZone === 'Graveyard') { objetsForge(P, t, env).filter(o => o.zone === 'cimetiere').forEach(o => { o.flashbackTemp = P.tour; }); return; }
   pompeForge(P, objetsForge(P, t, env), t, env);
 },
@@ -132,7 +132,7 @@ function combinaisons(l, k) {
 /* « Whenever a land is tapped for mana, its controller adds one mana of
    any type that land produced » (Mana Flare) : le déclencheur monte sur
    la pile, simplification annoncée ; le mana produit vient de l'évènement
-   (js/jeuGestes.js `engageObjet()`). */
+   (js/jeu/jeuGestes.js `engageObjet()`). */
 forgeEffet('ManaReflected', [], function* (P, t, env) {
   const e = env.ctx.evt || {}, j = joueursForge(P, t, env)[0];
   if (j != null && typeof e.mana === 'string' && e.mana) ajouteMana(P, j, e.mana[0]);
@@ -170,7 +170,7 @@ forgeEffet('Attach', ['Object'], function* (P, t, env) {
 
 /* Prendre le contrôle — pour toujours, ou jusqu'à la fin du tour
    (« Threaten ») : le contrôleur d'avant revient au nettoyage
-   (js/jeuDurees.js `finDuTour()`). */
+   (js/jeu/jeuDurees.js `finDuTour()`). */
 forgeEffet('GainControl', ['NewController', 'LoseControl', 'Untap', 'AddKWs'], function* (P, t, env) {
   const j = t.NewController ? forgeDefinis(P, t.NewController, env).map(x => joueurDe(x))[0] : env.ctrl;
   if (j == null) return;
@@ -210,6 +210,6 @@ forgeEffet('ImmediateTrigger', ['Execute', 'RememberObjects', 'RememberSVarAmoun
     nombre: t.RememberSVarAmount ? (env.ctx.vars || {})[t.RememberSVarAmount] || 0 : undefined});
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
-/* Les modes : choisis au lancement (js/forgeDefinition.js), jamais
+/* Les modes : choisis au lancement (js/forge/forgeDefinition.js), jamais
    exécutés comme un effet. */
 forgeEffet('Charm', ['Choices', 'CharmNum', 'MinCharmNum', 'ChoiceRestriction'], function* () {}, (t, op) => { op.op = 'rien'; op.hostile = false; });

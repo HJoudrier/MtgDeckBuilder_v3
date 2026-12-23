@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeInstantsD.js — Les instants : mots accordés, vie, déclarations
+   js/forge/cartes/forgeInstantsD.js — Les instants : mots accordés, vie, déclarations
 
    Lot F101 :
    - `KW$ Afterlife:1` accordé jusqu'à la fin du tour (Afterlife Insurance) ;
@@ -31,7 +31,7 @@ forgeSait('kwval', ...[1, 2, 3, 4].map(n => 'afterlife:' + n));
 
 /* —— La suspension donnée par un sort ——————————————————————————————————— */
 
-/* Les marqueurs de temps d'une carte exilée sont le décompte de sa suspension (`o.temps`, js/jeuVariantes.js). */
+/* Les marqueurs de temps d'une carte exilée sont le décompte de sa suspension (`o.temps`, js/jeu/jeuVariantes.js). */
 FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
   if (String(t.CounterType).toUpperCase() !== 'TIME') return yield* g(P, t, env);
   const cibles = (env.op.slot != null ? ciblesForge(P, env, false) : forgeDefinis(P, t.Defined || 'Self', env)).filter(x => x && x.j == null);
@@ -135,5 +135,5 @@ FORGE_API.Vote.gen = (g => function* (P, t, env) {
 
 /* —— Ce qui ne change rien à la résolution ——————————————————————————————— */
 
-/* `OpponentTurn$` d'un sort ne se lit qu'à son lancement (js/forgeEffetsL.js) ; `ExileOnLost$` : l'effet part quand sa source part. */
+/* `OpponentTurn$` d'un sort ne se lit qu'à son lancement (js/forge/regles/forgeEffetsL.js) ; `ExileOnLost$` : l'effet part quand sa source part. */
 forgeSait('param', 'Effect.OpponentTurn', 'RemoveFromCombat.OpponentTurn', 'Effect.ExileOnLost', 'ChangeZone.TargetsWithSameCreatureType');

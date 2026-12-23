@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesS.js — D'autres tournures rares, suite de js/forgeUniquesR.js
+   js/forge/cartes/forgeUniquesS.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesR.js
 
    Lot F261 : « whenever a permanent entering causes a triggered ability to
    trigger » (Strict Proctor, Aboleth Spawn) — la capacité qui monte sur la

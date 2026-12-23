@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeEffetsD.js — Les effets de Forge qui durent : régénération,
+   js/forge/regles/forgeEffetsD.js — Les effets de Forge qui durent : régénération,
    effets (`Effect`), déclencheurs retardés, capacités accordées
 
-   Suite de js/forgeEffetsC.js. Ce qui dure vit dans les listes de la
-   partie (js/jeuDurees.js) : un effet de Forge y devient un objet sans
+   Suite de js/forge/regles/forgeEffetsC.js. Ce qui dure vit dans les listes de la
+   partie (js/jeu/jeuDurees.js) : un effet de Forge y devient un objet sans
    carte, avec ses statiques et ses déclencheurs ; un déclencheur retardé,
    une écoute qui ne part qu'une fois. Tout ce qu'un effet ou une statique
    porte se construit avec la carte, et la carte n'est jouée que si tout se
@@ -17,7 +17,7 @@ function statiqueForge(face, t, jetons) {
   if (!String(t.Mode || '').split(',').every(m => FORGE_STATIQUES[m.trim()]) || !statiqueTenable(t)) return null;
   const s = {s: 'forge', t, face, jetons};
   /* Exercer en attaquant : la capacité réflexe « when you do »
-     (js/forgeStatiquesB.js `exertsAttaque()`). */
+     (js/forge/regles/forgeStatiquesB.js `exertsAttaque()`). */
   if (t.Mode === 'OptionalAttackCost' && t.Trigger) {
     const r = forgeSousCapacite(face, t.Trigger), e = r && effetForge(face, r, jetons);
     if (!e) return null;
@@ -36,7 +36,7 @@ function statiqueForge(face, t, jetons) {
   }
   /* Une statique qui accorde une statique (« creatures you control have
      'this can't be blocked…' ») : compilée ici, posée sur chaque objet
-     visé par js/jeuCaracteristiques.js `statiquesEnJeu()`. */
+     visé par js/jeu/jeuCaracteristiques.js `statiquesEnJeu()`. */
   if (t.AddStaticAbility) {
     s.accordeStat = [];
     for (const n of String(t.AddStaticAbility).split('&').map(x => x.trim()).filter(Boolean)) {
@@ -59,7 +59,7 @@ function capacitesAccordees(P, o) {
 
 forgeSait('param', 'Continuous.AddAbility', 'Continuous.AddTrigger', 'Continuous.AddSVar');
 
-/* La régénération : un bouclier, jusqu'au nettoyage (js/jeuDurees.js
+/* La régénération : un bouclier, jusqu'au nettoyage (js/jeu/jeuDurees.js
    `detruitObjet()`). */
 function regenere(P, objets) {
   objets.filter(o => o && o.j == null && o.zone === 'champ' && !o.lki).forEach(o => { o.regen = (o.regen || 0) + 1; P.ver++; });
@@ -131,7 +131,7 @@ forgeEffet('DelayedTrigger', ['Mode', 'Phase', 'ValidPlayer', 'Execute', 'ThisTu
     durees(P).retardes.push({t: pose, face: env.op.face, effet: env.op.effetRetarde, src: src ? src.id : null, lki: src && src.lki ? src : null,
       ctrl: env.ctrl, memo, memoJ, ceTour: t.ThisTurn === 'True', apresTour: t.NextTurn === 'True' ? P.tour : null,
       nom: src ? src.def.nom : '?', texte: texteForge(env.op.face, t),
-      /* Ce que le déclencheur retardé lira du contexte de son créateur (`Spawner>…`, js/forgeFiltresE.js). */
+      /* Ce que le déclencheur retardé lira du contexte de son créateur (`Spawner>…`, js/forge/lecture/forgeFiltresE.js). */
       spawner: {evt: env.ctx.evt, sacrifies: (env.ctx.sacrifies || []).slice(), memo: (env.ctx.memo || []).slice()}});
   }, (t, op) => { op.op = 'forge'; op.hostile = false; }, {
     prepare(t, op) {
@@ -141,7 +141,7 @@ forgeEffet('DelayedTrigger', ['Mode', 'Phase', 'ValidPlayer', 'Execute', 'ThisTu
     }
   });
 
-/* Animer : la couche propre à l'objet (js/jeuCaracteristiques.js
+/* Animer : la couche propre à l'objet (js/jeu/jeuCaracteristiques.js
    `animation()`) — un terrain qui devient une créature 3/3 jusqu'à la fin
    du tour, un artefact qui devient une créature pour toujours. */
 /* La fin d'une animation : jamais, au prochain tour de son auteur, avec son hôte, sinon au nettoyage. */

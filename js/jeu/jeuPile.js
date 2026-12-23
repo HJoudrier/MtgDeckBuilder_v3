@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuPile.js — La priorité, la pile, la résolution
+   js/jeu/jeuPile.js — La priorité, la pile, la résolution
 
    Le cœur du moteur (règles 117, 405, 603.3, 608). À chaque passage de
    priorité : les actions d'état jusqu'à ce qu'il n'y en ait plus, puis les
@@ -96,7 +96,7 @@ function* resoudre(P, item) {
   const ctx = {source: item.sort ? item.id : item.source, lki: item.lki, ctrl: item.ctrl, x: item.x,
     evt: item.evt, cibles: [], trouves: [], fait: undefined, kicked: !!item.kicked, memo: item.memo, memoJ: item.memoJ, nombre: item.nombre || 0,
     optionnel: item.variante === 'optionnel', retires: item.retires || 0, engages: item.engages || null, coutPaye: item.coutPaye || null, manaDepense: item.manaDepense || null, manaDeSources: item.manaDeSources || null, manaTresors: item.manaTresors || 0, spawner: item.spawner || null, variante: item.variante || null};
-  /* Le cadeau promis se donne avant le reste du sort (js/forgeMotsClesE.js). */
+  /* Le cadeau promis se donne avant le reste du sort (js/forge/motsCles/forgeMotsClesE.js). */
   if (item.sort && item.variante === 'gift') yield* donneCadeau(P, item.def, item.id, ctx);
   for (const ef of item.effets) {
     ctx.cibles = ef.cibles;
@@ -110,7 +110,7 @@ function* resoudre(P, item) {
     const flashback = exileApresResolution(item) || !!(obj(P, item.id) && obj(P, item.id).exilApres);
     /* Omen : la carte se mélange dans la bibliothèque de son propriétaire. */
     if (item.variante === 'omen') { const n = deplace(P, item.id, 'dessus'); if (n != null) melangeHasard(P.rng, P.joueurs[obj(P, n).prop].bibliotheque); return; }
-    /* Résolu : les remplacements « à la résolution » valent, et l'optionnel se demande (js/forgeManaC.js). */
+    /* Résolu : les remplacements « à la résolution » valent, et l'optionnel se demande (js/forge/regles/forgeManaC.js). */
     obj(P, item.id).resolu = true;
     yield* remplacementsOptionnels(P, obj(P, item.id));
     const n = deplace(P, item.id, flashback || item.variante === 'aventure' ? 'exil' : item.rachat ? 'main' : 'cimetiere');

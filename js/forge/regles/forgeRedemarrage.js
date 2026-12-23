@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRedemarrage.js — Recommencer la partie
+   js/forge/regles/forgeRedemarrage.js — Recommencer la partie
 
    Lot F100. Karn Liberated : « restart the game, leaving in exile all
    non-Aura permanent cards exiled with Karn. Then put those cards onto the
@@ -33,7 +33,7 @@ forgeEffet('RestartGame', ['RestrictFromZone', 'RestrictFromValid'], function* (
   P.cartes.forEach((k, cid) => {
     if (k.jeton || k.conjuree) return;
     const zone = k.cmd ? 'commandement' : gardees.has(cid) ? 'exil' : 'bibliotheque';
-    /* La source garde son identité : l'effet qui se résout la cherche encore (js/jeuPile.js `resoudre()`). */
+    /* La source garde son identité : l'effet qui se résout la cherche encore (js/jeu/jeuPile.js `resoudre()`). */
     let o;
     if (src && !src.lki && src.cid === cid) { o = Object.assign(src, {zone, engage: false, pret: false, marq: {}, mods: [], att: null, bless: 0, anime: null, x: 0, _v: -1, _c: null}); P.objets.set(o.id, o); }
     else o = creeObjet(P, cid, k.prop, zone);

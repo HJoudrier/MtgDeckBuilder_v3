@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/scryfall.js — La file d'attente vers Scryfall
+   js/cartes/scryfall.js — La file d'attente vers Scryfall
 
    Ce qui manque à une carte — son visuel, son texte oracle complet, son
    impression — est demandé par paquets, à un rythme que Scryfall accepte.

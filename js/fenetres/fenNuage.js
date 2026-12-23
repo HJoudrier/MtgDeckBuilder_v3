@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenNuage.js — La section « Synchronisation » de la fenêtre des paramètres
+   js/fenetres/fenNuage.js — La section « Synchronisation » de la fenêtre des paramètres
 
    Elle agit au clic, comme le reste de cette fenêtre hormis les deux réglages
    du catalogue : se connecter, tirer, pousser, se déconnecter sont des actes,

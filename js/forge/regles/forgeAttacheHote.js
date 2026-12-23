@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeAttacheHote.js — « Equipped creature has "{T}, Unattach ~: …" »
+   js/forge/regles/forgeAttacheHote.js — « Equipped creature has "{T}, Unattach ~: …" »
 
    Lot F141. Le coût `Unattach<OriginalHost/…>` d'une capacité qu'un
    Équipement accorde à la créature équipée : c'est l'Équipement qui se

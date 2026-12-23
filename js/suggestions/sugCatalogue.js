@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/sugCatalogue.js — La section du catalogue : tout le classement
+   js/suggestions/sugCatalogue.js — La section du catalogue : tout le classement
 
    Tout ce que la notation a retenu, groupé et paginé selon sa fenêtre
    d'affichage. Les deux listes courtes des autres onglets en sont des

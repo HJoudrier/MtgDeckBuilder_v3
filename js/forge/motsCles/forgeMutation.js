@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMutation.js — Lot F216 : la mutation (Ikoria)
+   js/forge/motsCles/forgeMutation.js — Lot F216 : la mutation (Ikoria)
 
    « Mutate {2}{U} » : la créature se lance pour ce coût en visant une
    créature non-Humain qu'on possède. À la résolution, elle se fond avec
@@ -9,10 +9,10 @@
    marqueurs, ses attachements, son mal d'invocation, et rien n'« entre ».
    La cible devenue illégale, le sort se résout comme un sort de créature.
 
-   Comme le Bestow (js/forgeAuras.js), la variante prête au sort une
+   Comme le Bestow (js/forge/regles/forgeAuras.js), la variante prête au sort une
    définition d'aura le temps du lancement : le choix de la cible et sa
    légalité passent par le même chemin. La résolution est reprise ici avant
-   celle des permanents (js/jeuPile.js).
+   celle des permanents (js/jeu/jeuPile.js).
 
    Les cartes fusionnées se gardent sur l'objet (`o.mutation`), du dessus
    au dessous ; sa définition en est la somme. Quand il quitte le champ,

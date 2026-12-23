@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDefiniE.js — Ce qui était attaché, et des joueurs de plus
+   js/forge/lecture/forgeDefiniE.js — Ce qui était attaché, et des joueurs de plus
 
    Des désignations que la couverture tenait par leur premier mot et qui ne
    désignaient personne. Forge nomme les attaches à l'envers de l'usage :
@@ -60,7 +60,7 @@ definisEtendus = (g => function (P, v, env) {
      de joueur que personne n'a nommé en entier se juge joueur par joueur. */
   return vivants(P).filter(J => forgeValideJoueur(P, J.i, v, env.ctrl, env)).map(J => ({j: J.i}));
 })(definisEtendus);
-/* Un coût qui détache a déjà noté l'hôte (js/forgeAttacheHote.js) ; sans lui, c'est l'attache qui prête la capacité. */
+/* Un coût qui détache a déjà noté l'hôte (js/forge/regles/forgeAttacheHote.js) ; sans lui, c'est l'attache qui prête la capacité. */
 forgeDefinis = (g => function (P, val, env) {
   const l = g(P, val, env);
   return l.length || val !== 'OriginalHost' ? l : definisEtendus(P, 'OriginalHost', env);

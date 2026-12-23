@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMotsClesD.js — Les mots-clés des permanents, troisième partie
+   js/forge/motsCles/forgeMotsClesD.js — Les mots-clés des permanents, troisième partie
 
    Annihilator, renown, rampage, mobilize, myriad, mentor, graft : des
    capacités déclenchées écrites dans les évènements du moteur (`attaque`,
@@ -7,10 +7,10 @@
    elles. For Mirrodin! et job select : un jeton auquel l'équipement
    s'attache. Backup : un déclencheur de Forge synthétique. Scavenge et
    reinforce : des capacités activées depuis le cimetière ou la main.
-   Sunburst et devour : des effets « en entrant » (js/jeuOpsB.js
+   Sunburst et devour : des effets « en entrant » (js/jeu/jeuOpsB.js
    `metEnJeu()`). Ascend : la bénédiction de la cité. Strive : un coût qui
    grandit avec les cibles. Les Leylines : un effet depuis la main de
-   départ (js/jeuPartie.js).
+   départ (js/jeu/jeuPartie.js).
    ===================================================================== */
 
 /* Une capacité déclenchée sur un évènement du moteur. */
@@ -163,7 +163,7 @@ OPS.porteJeton = function* (P, op, ctx) {
 
 /* « Must be blocked if able » : un bloqueur libre qui le peut s'y met. La
    source peut être la carte, une statique, ou un bonus du tour
-   (`KW$ HIDDEN … must be blocked if able.`, js/forgeEffetsC.js). */
+   (`KW$ HIDDEN … must be blocked if able.`, js/forge/regles/forgeEffetsC.js). */
 function doitEtreBloque(P, id, fg) {
   const o = obj(P, id);
   return !!(o.def.params.doitEtreBloque || fg.get(id).doitEtreBloque || o.mods.some(m => m.doitEtreBloque));

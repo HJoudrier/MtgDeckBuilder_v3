@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/jeuOpsB.js — Exécuter les opérations : jetons, marqueurs, pompes,
+   js/jeu/jeuOpsB.js — Exécuter les opérations : jetons, marqueurs, pompes,
    mana, recherches, déplacements, et l'enchaînement
 
-   Suite de js/jeuOpsA.js. `executeOps()` est la porte : elle déroule une
+   Suite de js/jeu/jeuOpsA.js. `executeOps()` est la porte : elle déroule une
    liste d'opérations, applique « for each » et « unless … pays », et
    s'arrête net si la partie se termine en cours de route.
    ===================================================================== */
@@ -50,7 +50,7 @@ OPS.pompe = function* (P, op, ctx) {
     P.ver++;
   });
 };
-/* Plusieurs options : le joueur choisit (js/jeuManaManuel.js) ; un automate garde la première. */
+/* Plusieurs options : le joueur choisit (js/jeu/jeuManaManuel.js) ; un automate garde la première. */
 OPS.mana = function* (P, op, ctx) { ajouteMana(P, ctx.ctrl, yield* choisitManaOption(P, ctx.ctrl, op.options, ctx.source, 0)); };
 OPS.cherche = function* (P, op, ctx) {
   const j = op.qui ? joueursDe(P, op.qui, ctx)[0] : ctx.ctrl;
@@ -122,16 +122,16 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
   const o = obj(P, id);
   const d0 = opts.face || o.def;
   const ent = d0.entree || {};
-  /* Payer avant d'entrer, sinon le cimetière (js/forgeEntrees.js). */
+  /* Payer avant d'entrer, sinon le cimetière (js/forge/regles/forgeEntrees.js). */
   if (ent.payeAvant && !(yield* payeAvantEntree(P, id, ctrl, ent.payeAvant))) { deplace(P, id, 'cimetiere'); return null; }
   let engage = !!opts.engage || !!ent.engagee || (!!ent.siJouee && !!opts.terrainJoue);
   /* « Instead sacrifice each other permanent named… » (Sheltered Valley). */
   if (ent.sacMemeNom) champDe(P, ctrl).filter(x => x.id !== id && x.def.nom === d0.nom).forEach(x => sacrifie(P, x.id));
   const cond = opts.engage ? null : entreeConditionnee(P, ctrl, o, ent);
   if (cond != null) engage = cond;
-  /* « Creatures your opponents control enter tapped » (js/forgeRemplacements.js). */
+  /* « Creatures your opponents control enter tapped » (js/forge/regles/forgeRemplacements.js). */
   if (!engage && entreeEngageeParAutre(P, d0, ctrl, o)) engage = true;
-  /* « Lands you control enter untapped » (js/forgeDegagements.js). */
+  /* « Lands you control enter untapped » (js/forge/regles/forgeDegagements.js). */
   if (engage && entreeDegageeParAutre(P, d0, ctrl, o)) engage = false;
   /* « Unless you reveal a Giant card from your hand ». */
   if (ent.engagee && ent.saufRevele && !opts.engage && P.joueurs[ctrl].main.some(x => x !== id && correspond(P, obj(P, x), ent.saufRevele, o, ctrl))) engage = false;
@@ -154,7 +154,7 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
   if (no.def.loyaute != null) no.marq.loyaute = no.def.loyaute;
   if (no.def.defense != null) poseDefense(P, no);
   if (ent.marqueurs && (!ent.siKicke || opts.kicked)) no.marq[ent.genre === 'loyalty' ? 'loyaute' : ent.genre] = ent.marqueurs === 'X' ? x : ent.marqueurs;
-  /* Une aura de joueur (js/forgeAuras.js) tient au joueur, pas à un objet. */
+  /* Une aura de joueur (js/forge/regles/forgeAuras.js) tient au joueur, pas à un objet. */
   if (opts.attache != null) { if (typeof opts.attache === 'object') no.attJoueur = opts.attache.j; else no.att = opts.attache; }
   no.x = x;
   if (opts.kicked) no.kicked = true;
@@ -167,11 +167,11 @@ function* metEnJeu(P, id, ctrl, opts = {}) {
   if (opts.evoque) P.enAttente.push({src: n, ctrl, cap: CAP_EVOCATION, evt: {t: 'entre', id: n}});
   P.ver++;
   if (no.def.entree && no.def.entree.forge) yield* effetsEntree(P, no);
-  /* Ce que les autres permanents font à ce qui entre (js/forgeEntrees.js). */
+  /* Ce que les autres permanents font à ce qui entre (js/forge/regles/forgeEntrees.js). */
   yield* entreesAutres(P, no);
-  /* Tribut (js/forgeTribut.js) : un adversaire peut doter la créature de marqueurs, avant qu'elle ne soit là pour les déclencheurs. */
+  /* Tribut (js/forge/motsCles/forgeTribut.js) : un adversaire peut doter la créature de marqueurs, avant qu'elle ne soit là pour les déclencheurs. */
   if (no.def.tribut && obj(P, n)) yield* tribut(P, no);
-  /* Amplify (js/forgeMotsClesK.js) : des marqueurs pour chaque carte de la main qui partage un type de créature. */
+  /* Amplify (js/forge/motsCles/forgeMotsClesK.js) : des marqueurs pour chaque carte de la main qui partage un type de créature. */
   if (no.def.amplify && obj(P, n)) amplifieEntree(P, no);
   if (ent.marqueursForge && obj(P, n)) {
     const m = ent.marqueursForge, env = {face: m.face, ctx: {x, kicked: !!opts.kicked, cibles: [], memo: [], memoJ: []}, src: no, ctrl, op: {}};

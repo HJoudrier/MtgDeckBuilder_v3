@@ -1,7 +1,7 @@
 /* =====================================================================
-   js/simSeries.js — Les courbes d'un lot : chaque mesure, tour après tour
+   js/simulation/simSeries.js — Les courbes d'un lot : chaque mesure, tour après tour
 
-   Un graphique par mesure (js/jeuSeries.js), une courbe par deck de la
+   Un graphique par mesure (js/jeu/jeuSeries.js), une courbe par deck de la
    table : la moyenne sur les parties qui ont atteint ce tour, et autour
    d'elle la bande d'un écart-type. En abscisse, le tour du joueur — son
    premier, son deuxième… — et non le tour de la table, pour que deux

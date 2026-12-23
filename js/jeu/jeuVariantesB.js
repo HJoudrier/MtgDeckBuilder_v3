@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/jeuVariantesB.js — Les façons de lancer, suite
+   js/jeu/jeuVariantesB.js — Les façons de lancer, suite
 
    Le coût alternatif qu'une carte porte (Force of Will : « exile a blue
    card and pay 1 life rather than pay this spell's mana cost » ; Fierce
    Guardianship : gratuit si l'on contrôle son commandant), escape, retrace
    et jump-start depuis le cimetière, dash, spectacle, surge, split second,
    rebound. Chacune est une variante de plus pour `variantesSort()`
-   (js/jeuVariantes.js), qui l'appelle.
+   (js/jeu/jeuVariantes.js), qui l'appelle.
    ===================================================================== */
 
 function variantesEtendues(P, j, o, depuis, essaie) {

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresP.js — Les règles du jeu qu'un permanent change
+   js/forge/cartes/forgeRaresP.js — Les règles du jeu qu'un permanent change
 
    Lot F345. Des statiques qui ne touchent pas une carte mais une règle :
    - `CantBeSuspected` (Airtight Alibi), `CantBecomeMonarch` (Jared
@@ -25,7 +25,7 @@ FORGE_API.AlterAttribute.gen = (g => function* (P, t, env) {
 })(FORGE_API.AlterAttribute.gen);
 
 forgeStatique('CantBecomeMonarch', ['ValidPlayer'], () => {});
-/* Lue aussi quand la couronne se prend au combat (js/jeuHistorique.js). */
+/* Lue aussi quand la couronne se prend au combat (js/jeu/jeuHistorique.js). */
 function peutRegner(P, j) { return !statiqueQui(P, 'CantBecomeMonarch', (t, src, env) => joueurStatique(P, j, t.ValidPlayer, src, env)); }
 FORGE_API.BecomeMonarch.gen = (g => function* (P, t, env) {
   const j = joueursForge(P, t, env)[0];

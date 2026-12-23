@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeActivations.js — Lancer et activer autrement
+   js/forge/regles/forgeActivations.js — Lancer et activer autrement
 
    Ce que demandaient quelques cartes (lot F51) :
    - la mise sous tension (`PowerUp$`, Human Torch, Johnny Storm) : une
@@ -7,7 +7,7 @@
      la carte le tour où elle est entrée ;
    - lancer une copie pour un autre coût (`PlayCost$`, Blue Mage's Cane) ;
    - le mana venu de créatures (`Spell.ManaFromCreature_3`, Inga and
-     Esika), que js/jeuMana.js `paieMana()` retient sur le sort ;
+     Esika), que js/jeu/jeuMana.js `paieMana()` retient sur le sort ;
    - le nombre de tours qu'on a joués (`Count$YourTurns`, Spider-Man 2099) ;
    - une capacité moins chère (`ReduceCost$`, les terrains Channel comme
      Boseiju : « costs {1} less for each legendary creature you control »).
@@ -54,8 +54,8 @@ activeCapacite = (g => function* (P, j, a) {
 /* —— Lancer une copie pour un autre coût ——————————————————————————————— */
 
 /* « You may cast the copy by paying {3} rather than paying its mana
-   cost » : js/forgeEffetsI.js le passe à `lanceDepuisEffet()`, que la
-   variante « permis » lit (js/jeuVariantes.js). */
+   cost » : js/forge/regles/forgeEffetsI.js le passe à `lanceDepuisEffet()`, que la
+   variante « permis » lit (js/jeu/jeuVariantes.js). */
 function coutDeJeu(t) { const c = t.PlayCost ? manaSeul(t.PlayCost) : null; return c ? coutComplet(c).mana : undefined; }
 FORGE_API.Play.prepare = (p => (t, op) => t.CopyCard === 'True' && t.PlayCost ? !!coutDeJeu(t) && !t.ReplaceGraveyard && !t.WithoutManaCost : p(t, op))(FORGE_API.Play.prepare);
 

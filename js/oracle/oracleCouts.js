@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/oracleCouts.js — Lire un coût : celui d'un sort, celui d'une capacité
+   js/oracle/oracleCouts.js — Lire un coût : celui d'un sort, celui d'une capacité
 
    Le coût d'un sort ne contient que du mana ; celui d'une capacité activée
    peut y ajouter un engagement, un sacrifice, une défausse, des points de
@@ -11,7 +11,7 @@
 /* Un coût en mana : symboles, part générique, couleurs exigées, hybrides,
    nombre de X, et sa valeur de mana. Un hybride `{2/W}` et un phyrexian
    `{W/P}` se rangent sous leur couleur ; deux manas quelconques ou deux
-   points de vie les paient aussi (js/forgeVieOuMana.js). */
+   points de vie les paient aussi (js/forge/regles/forgeVieOuMana.js). */
 function coutMana(str) {
   const sym = String(str || '').toUpperCase().match(/\{[^}]+\}/g) || [];
   const c = {sym, generique: 0, couleurs: {W: 0, U: 0, B: 0, R: 0, G: 0, C: 0}, hybrides: [], x: 0, total: 0};

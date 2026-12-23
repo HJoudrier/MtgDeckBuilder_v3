@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/iaPriorite.js — Ce que le joueur automatique fait de sa priorité
+   js/bots/iaPriorite.js — Ce que le joueur automatique fait de sa priorité
 
    En phase principale, pile vide : un terrain d'abord, celui qui ouvre les
    couleurs qui manquent ; puis le sort ou la capacité qui a le plus
@@ -171,7 +171,7 @@ function iaPriorite(P, q, ag) {
 
 /* Les actions de la phase principale, notées : un terrain vaut cent et
    plus, pour passer avant tout ; une action qui ne vaut pas 1 ne se joue
-   pas. La recherche (js/iaRecherche.js) y prend ses candidats. */
+   pas. La recherche (js/bots/iaRecherche.js) y prend ses candidats. */
 function notesPriorite(P, j, actions, ag) {
   return actions.map((a, i) => {
     if (a.k === 'terrain') {

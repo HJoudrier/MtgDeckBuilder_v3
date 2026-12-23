@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeTypeAuHasard.js — « choose a random creature type from those in target opponent's deck »
+   js/forge/regles/forgeTypeAuHasard.js — « choose a random creature type from those in target opponent's deck »
 
    Lot F172. Aswan Jaguar, Camato Scout, Lydari Druid : le type se tire au
    hasard parmi les sous-types de créature des cartes que l'adversaire visé

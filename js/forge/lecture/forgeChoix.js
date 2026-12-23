@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeChoix.js — Les choix de Forge : une couleur, un type, une
+   js/forge/lecture/forgeChoix.js — Les choix de Forge : une couleur, un type, une
    carte, un joueur, un nombre, un mode ; et ce qui se fait « en entrant »
 
    Un choix appartient à la carte qui l'a fait (`P.cartes[cid].choix`),
    comme dans Forge : « creatures of the chosen type get +1/+1 » le relit
-   aussi longtemps que la carte reste (`ChosenType`, js/forgeValide.js).
+   aussi longtemps que la carte reste (`ChosenType`, js/forge/lecture/forgeValide.js).
    Le joueur répond par une question « modes » ; le joueur automatique y
    prend ce que le moteur lui a désigné (`extra.prefere`).
    ===================================================================== */
@@ -165,14 +165,14 @@ forgeEffet('GenericChoice', ['Choices', 'ShowChoice', 'TempRemember'], function*
 
 /* « As ~ enters, choose… », « you may have ~ enter as a copy… » : l'effet
    se joue au moment où l'objet arrive, avant que quiconque le voie
-   (js/jeuOpsB.js `metEnJeu()`). `K:ETBReplacement:Other:SVar[:Optional]`. */
+   (js/jeu/jeuOpsB.js `metEnJeu()`). `K:ETBReplacement:Other:SVar[:Optional]`. */
 function entreeForgeMotCle(def, face, jetons, reste) {
   const [genre, nom, mode, zone, valid] = reste;
   if ((genre !== 'Other' && genre !== 'Copy') || reste.length > 5 || (mode && !/^(Optional|Mandatory)$/.test(mode))) return false;
   const effet = effetForge(face, forgeSousCapacite(face, nom), jetons);
   if (!effet || effet.cibles.length || effet.modes) return false;
   /* `…:Battlefield:Creature.Other+YouCtrl` : pour les autres qui entrent
-     (js/forgeEntrees.js). Sans zone, une condition sur soi (`Card.Self+kicked`). */
+     (js/forge/regles/forgeEntrees.js). Sans zone, une condition sur soi (`Card.Self+kicked`). */
   if (zone) return zone === 'Battlefield' && !!valid && entreeAutres(def, effet, valid, mode === 'Optional');
   const ent = def.entree = def.entree || {};
   (ent.forge = ent.forge || []).push({effet, optionnel: mode === 'Optional', ...(valid ? {valid} : {})});
@@ -185,7 +185,7 @@ function* effetsEntree(P, no) {
   if (!l) return;
   for (const e of l) {
     if (e.valid && !forgeValideObjet(P, no, e.valid, no, no.ctrl, null, true)) continue;
-    /* « If you attacked this turn, you may have… » : la condition se juge à l'entrée (js/forgeRaresG.js). */
+    /* « If you attacked this turn, you may have… » : la condition se juge à l'entrée (js/forge/cartes/forgeRaresG.js). */
     if (e.si && !conditionForge(P, e.si.t, {face: e.si.face, src: no, ctrl: no.ctrl, op: {}, ctx: {cibles: [], memo: [], memoJ: []}})) continue;
     if (e.optionnel) {
       const r = yield question(P, no.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.carteLeFaire', {carte: no.def.nom}), source: no.id});

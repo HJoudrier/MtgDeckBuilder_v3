@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/nuageDiagnostic.js — Éprouver la connexion, étape par étape
+   js/cloud/nuageDiagnostic.js — Éprouver la connexion, étape par étape
 
    « La synchronisation a échoué » ne se répare pas : un tour touche le jeton,
    le compte, la lecture et l'écriture, et chacun échoue pour des raisons

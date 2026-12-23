@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/anaSynergie.js — À quel point les cartes du deck se parlent
+   js/analyse/anaSynergie.js — À quel point les cartes du deck se parlent
 
    La notation relie déjà chaque carte du deck aux autres (`noteCarte()`,
-   js/notation.js) : ce qu'elle produit contre ce qu'elles attendent, et le
-   tri entre lien précis et déclencheur large (js/liens.js). Le rendu de la
+   js/suggestions/notation.js) : ce qu'elle produit contre ce qu'elles attendent, et le
+   tri entre lien précis et déclencheur large (js/graphe/liens.js). Le rendu de la
    section Deck en tire `NOTES_DECK` à chaque repeint ; l'analyse s'en sert
    telle quelle, sans noter une seconde fois.
 

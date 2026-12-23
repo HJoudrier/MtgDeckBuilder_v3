@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeAlchemie.js — Des cartes qui n'existent que dans la partie
+   js/forge/motsCles/forgeAlchemie.js — Des cartes qui n'existent que dans la partie
 
    Lot F99 :
    - `MakeCard | Name$ X | Zone$ Hand|Battlefield` (« conjure a card named
      X », Phyrexian Scrapyard, Jace's Saga) : une carte neuve, que le
      joueur possède, arrive dans la zone dite. Sa définition vient du
-     script Forge de ce nom (js/forgeDepot.js) : un nom que l'appareil ne
+     script Forge de ce nom (js/forge/forgeDepot.js) : un nom que l'appareil ne
      connaît pas ne produit rien ;
    - `Empower | Type$ Jace | Num$ N` (Theorist's Sanctum, Jace's Saga) : N
      marqueurs de loyauté sur le jeton Jace qu'on contrôle — qu'on crée
@@ -114,7 +114,7 @@ forgeSait('param', 'Play.CopyFromChosenName');
 /* —— Nommer une carte au hasard parmi toutes celles qu'on connaît ———————————————— */
 
 /* « Conjure a random planeswalker card » (Oko, Lord of the Fae) : `NameCard | AtRandom$ True | ValidCards$ Planeswalker` nomme un planeswalker au hasard parmi les scripts de
-   l'appareil (js/forgeDepot.js) ; sans eux, rien n'est nommé. */
+   l'appareil (js/forge/forgeDepot.js) ; sans eux, rien n'est nommé. */
 let NOMS_PLANESWALKERS = null;
 function nomsPlaneswalkers() {
   if (NOMS_PLANESWALKERS && NOMS_PLANESWALKERS.taille === FORGE.textes.size) return NOMS_PLANESWALKERS.l;

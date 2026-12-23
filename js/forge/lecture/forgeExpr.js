@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExpr.js — Les quantités de Forge
+   js/forge/lecture/forgeExpr.js — Les quantités de Forge
 
    Une quantité de Forge est un nombre (`NumDmg$ 3`), ou le nom d'une SVar
    qui la calcule : `SVar:X:Count$Valid Creature.YouCtrl`, `Count$xPaid`,
@@ -64,7 +64,7 @@ function caracForge(P, o, quoi) {
   if (quoi === 'CardToughness') return c.endurance || 0;
   /* Sur la pile, la valeur de mana compte X pour ce qu'on a payé. */
   if (quoi === 'CardManaCost') return mvDe(o) + (o.zone === 'pile' ? (o.x || 0) * ((o.def.cout || {}).x || 0) : 0);
-  /* Le mana dépensé pour lancer ce sort, toutes couleurs (js/jeuMana.js `paieMana()`). */
+  /* Le mana dépensé pour lancer ce sort, toutes couleurs (js/jeu/jeuMana.js `paieMana()`). */
   if (quoi === 'CastTotalManaSpent') return Object.values(manaDepenseDe(o) || {}).reduce((s, n) => s + n, 0);
   return 0;
 }
@@ -134,7 +134,7 @@ function forgeExpression(P, expr, env, prof) {
   if (tete === 'PlayerCountOpponents') return adversaires(P, ctrl).length;
   if (tete !== 'Count') return 0;
   let k;
-  /* Le X payé d'un sort de permanent reste sur le permanent (`metEnJeu()`, js/jeuOpsB.js) : son déclencheur d'entrée le relit là,
+  /* Le X payé d'un sort de permanent reste sur le permanent (`metEnJeu()`, js/jeu/jeuOpsB.js) : son déclencheur d'entrée le relit là,
      comme Champions from Beyond (« create X 1/1 Hero tokens »). Seule une capacité déclenchée le fait — une capacité activée a payé son propre X. */
   if (q === 'xPaid') return ctx.x || (src && src.xAnnonce) || (ctx.evt && src && src.zone === 'champ' && src.x) || 0;
   if ((k = /^Valid(Graveyard|Hand|Exile|Library|All)? ([^$]+)(?:\$(\w+))?$/.exec(q))) {

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/gameChangers.js — La liste des « Game Changers »
+   js/cartes/gameChangers.js — La liste des « Game Changers »
 
    Celle que Wizards publie pour les paliers du Commander, telle que Scryfall
    la marque (`is:gamechanger`). Une quarantaine de cartes, une requête, gardée

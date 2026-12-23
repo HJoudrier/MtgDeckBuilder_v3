@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/tableRendu.js — La table, peinte depuis une vue
+   js/table/tableRendu.js — La table, peinte depuis une vue
 
    La même peinture sert l'hôte et l'invité : elle ne lit qu'une vue
-   (js/jeuVue.js) et une question, jamais l'état de la partie. De haut en
-   bas : l'étape, les adversaires (disposés selon js/tableDispositions.js),
-   la ligne de front — la pile et le bouton de tour (js/tableFront.js) —,
+   (js/jeu/jeuVue.js) et une question, jamais l'état de la partie. De haut en
+   bas : l'étape, les adversaires (disposés selon js/table/tableDispositions.js),
+   la ligne de front — la pile et le bouton de tour (js/table/tableFront.js) —,
    son propre champ, sa main, et les questions qui ne tiennent pas dans un
    bouton. Pensé d'abord pour un téléphone tenu en portrait.
 
@@ -77,7 +77,7 @@ function peinsRegions(el, regions, charpente) {
 /* Les dernières lignes du journal, qui disent ce que les autres ont fait. */
 function journalTableLignes() { return TABLE.role === 'hote' ? journalTable() : (TABLE.journal || []); }
 
-/* La dernière, lue au centre de la ligne de front (js/tableFront.js) : un
+/* La dernière, lue au centre de la ligne de front (js/table/tableFront.js) : un
    toucher ouvre le journal entier. */
 function filHTML() {
   const l = journalTableLignes().filter(x => !estLigneTour(x)).slice(-1)[0];
@@ -156,7 +156,7 @@ function renduTable() {
   const avant = releveTuiles(el), prec = TABLE.vuePeinte;
   const neuve = peinsRegions(el, regionsPartie(v), charpentePartie());
   /* Les coups se lisent d'une vue à l'autre, et se jouent sur la table
-     neuve (js/tableCoups.js). */
+     neuve (js/table/tableCoups.js). */
   const coups = neuve ? null : planCoups(prec, v);
   appliquePage();
   appliqueDecale(el);

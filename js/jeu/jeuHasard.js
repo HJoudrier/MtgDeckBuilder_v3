@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuHasard.js — Le hasard semé du moteur
+   js/jeu/jeuHasard.js — Le hasard semé du moteur
 
    Le moteur n'appelle jamais `Math.random` : chaque partie tire son hasard
    d'un générateur `sfc32` semé par la graine de la partie, et chaque joueur

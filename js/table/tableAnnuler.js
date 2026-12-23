@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/tableAnnuler.js — Revenir en arrière d'une réponse
+   js/table/tableAnnuler.js — Revenir en arrière d'une réponse
 
    Lot F102. Le moteur est déterministe : même graine, mêmes fiches, mêmes
-   réponses, même partie (js/tableReprise.js s'en sert pour reprendre après
+   réponses, même partie (js/table/tableReprise.js s'en sert pour reprendre après
    un rechargement). « Annuler » rejoue donc la partie depuis le début avec
    les réponses qui précèdent la dernière que ce siège a données — celles
    des automates comprises, puisqu'elles sont toutes dans la consigne. Ce

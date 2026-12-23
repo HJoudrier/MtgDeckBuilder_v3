@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesZ.js — D'autres tournures rares, suite de js/forgeUniquesY.js
+   js/forge/cartes/forgeUniquesZ.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesY.js
 
    Lot F293 : la couleur du dernier sort lancé (Mana Maze) ; le plus gros
    dégât d'une source ce tour (Impact Resonance) ; deux cartes défaussées
@@ -42,7 +42,7 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
 forgeSait('filtre', 'SharesColorWith LastCastThisTurn');
 
 /* `sortInterdit()` juge le filtre sans la partie ; celui-ci ne se lit
-   qu'avec elle, comme celui de Cornered Market (js/forgeUniquesV.js). */
+   qu'avec elle, comme celui de Cornered Market (js/forge/cartes/forgeUniquesV.js). */
 sortInterdit = (g => function (P, j, o, depuis, d) {
   return g(P, j, o, depuis, d) || !!statiqueQui(P, 'CantBeCast', (t, src, env) => /SharesColorWith LastCastThisTurn/.test(t.ValidCard || '') &&
     joueurStatique(P, j, t.Caster, src, env) && zoneOuRien(t.Origin, depuis) && forgeValideDef(d, t.ValidCard, src.ctrl, j, o.id, P, src, depuis));
@@ -91,7 +91,7 @@ forgeSait('param', 'Sacrifice.UnlessColor');
 
 /* Screeching Silcaw (métallurgie), Deadeye Brawler (bénédiction de la
    cité), Persistent Marshstalker (seuil) : la condition écrite en paramètre
-   du déclencheur, que js/forgeDeclencheursE.js juge déjà pour tout mode. */
+   du déclencheur, que js/forge/regles/forgeDeclencheursE.js juge déjà pour tout mode. */
 forgeSait('param', 'DamageDone.Metalcraft', 'DamageDone.Blessing', 'AttackersDeclared.Threshold');
 
 /* Wormfang Drake : « sacrifice it » écrit `Defined$ Card.Self`. */
@@ -146,7 +146,7 @@ forgeSait('filtre', 'dealtCombatDamageThisTurn Creature', 'attackedOrBlockedSinc
    creature ». Rampaging Raptor : « battle that player protects ». Stronghold
    Gambit : la créature retenue de plus petite valeur de mana. Sala : une
    créature qui porte une capacité d'épuisement (`epuisable()`,
-   js/forgeEffetsI.js). */
+   js/forge/regles/forgeEffetsI.js). */
 proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   switch (p) {
     case 'isBlockedByRemembered': {
@@ -178,7 +178,7 @@ forgeSait('defini', 'ValidAll');
 
 /* Volcano Hellion : « an amount of damage of your choice ». Les autres
    `ChooseAnyNumber$` sont une quantité de mana à payer, bornée par le mana
-   disponible (js/forgePlaneswalkersC.js) ; celui-ci est un nombre libre,
+   disponible (js/forge/cartes/forgePlaneswalkersC.js) ; celui-ci est un nombre libre,
    que l'automate prend au plus bas. */
 FORGE_API.ChooseNumber.gen = (g => function* (P, t, env) {
   if (t.ChooseAnyNumber !== 'True' || /mana/i.test(t.ListTitle || 'mana')) return yield* g(P, t, env);
@@ -189,7 +189,7 @@ FORGE_API.ChooseNumber.gen = (g => function* (P, t, env) {
 })(FORGE_API.ChooseNumber.gen);
 
 /* Volcano Hellion : les dégâts réunis par `DamageMap$` sont déjà infligés à
-   mesure, chacun avec son propre `NoPrevention$` (js/forgeRemplacementsC.js).
+   mesure, chacun avec son propre `NoPrevention$` (js/forge/regles/forgeRemplacementsC.js).
    Vicious Rumors : `Mode$ TgtChoose` sur une meule, que Forge ignore aussi —
    la meule ne choisit rien. */
 forgeSait('param', 'DamageResolve.NoPrevention', 'Mill.Mode');
@@ -199,7 +199,7 @@ forgeValeurs('Mill.Mode', ['TgtChoose']);
 
 /* Glyph of Reincarnation, Glyph of Delusion : « creatures that were blocked
    by target Wall this turn ». Les blocages du tour sont déjà notés
-   (`histoire(P).blocs`, js/forgeFiltresE.js). */
+   (`histoire(P).blocs`, js/forge/lecture/forgeFiltresE.js). */
 proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   if (p !== 'blockedByValidThisTurn ParentTarget') return g(P, o, p, c, src, ctrl, env);
   const murs = P && env ? forgeDefinis(P, 'ParentTarget', env).map(x => x && x.id).filter(x => x != null) : [];
@@ -226,7 +226,7 @@ sortInterdit = (g => function (P, j, o, depuis, d) {
 /* Barroom Brawl : « the opponent to your left » — le prochain adversaire
    encore en jeu dans l'ordre des sièges. Kharn the Betrayer : « when you
    lose control of ~, draw two cards » — le contrôleur d'avant le changement
-   (`de`, js/forgeArtefactsG.js) contrôle le déclencheur. */
+   (`de`, js/forge/cartes/forgeArtefactsG.js) contrôle le déclencheur. */
 forgeDefinis = (g => function (P, val, env) {
   if (val === 'NextOpponentToYourLeft') {
     const n = P.joueurs.length;
@@ -240,5 +240,5 @@ forgeSait('defini', 'NextOpponentToYourLeft', 'TriggeredOriginalController');
 
 /* Free-for-All : « that player chooses a card exiled with ~ » — le joueur
    de l'entretien contrôle le déclencheur, comme pour les autres modes
-   (js/forgeDeclencheursC.js). */
+   (js/forge/regles/forgeDeclencheursC.js). */
 forgeSait('param', 'Phase.TriggerController', 'ChangesController.TriggerController');

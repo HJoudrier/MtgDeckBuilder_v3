@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesV.js — D'autres tournures rares, suite de js/forgeUniquesU.js
+   js/forge/cartes/forgeUniquesV.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesU.js
 
    Lot F280 : la carte défaussée par un adversaire qui entre en jeu à la
    place (Loxodon Smiter, Dodecapod) ; payer avant l'étape pour échapper à
@@ -107,7 +107,7 @@ OPS.rachatEffet = function* (P, op, ctx) {
 
 /* Elkin Bottle, Grinning Totem : « until the beginning of your next upkeep,
    you may play that card ». Lu comme le prochain tour, ainsi que Xenic
-   Poltergeist (js/forgeUniquesP.js) : rien ne se joue pendant le dégagement
+   Poltergeist (js/forge/cartes/forgeUniquesP.js) : rien ne se joue pendant le dégagement
    qui les sépare. Seul un effet qui ne fait que permettre de jouer s'y
    prête ; un « doesn't untap » finirait trop tôt. */
 const jusquEntretien = (t, face) => t.Duration === 'UntilYourNextUpkeep' && !t.ReplacementEffects && !t.Triggers && !!t.StaticAbilities &&
@@ -138,7 +138,7 @@ destinationRemplacee = (g => function (P, o, depuis, vers) {
 /* Jester's Scepter : « counter target spell if it has the same name as that
    card » — la carte que le coût a renvoyée au cimetière
    (`sharesNameWith MovedToGrave`), notée sur la source au paiement
-   (js/jeuCoutsB.js). */
+   (js/jeu/jeuCoutsB.js). */
 proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   if (p !== 'sharesNameWith MovedToGrave') return g(P, o, p, c, src, ctrl, env);
   const s = src && (P && obj(P, src.id) || src);
@@ -149,7 +149,7 @@ forgeSait('filtre', 'sharesNameWith MovedToGrave');
 /* —— Des filtres à argument qu'une désignation lit ——————————————————————— */
 
 /* La mesure lit désormais le filtre entier d'un `Targeted$Valid …` ou d'un
-   `Remembered$Valid …`, argument compris (js/forgeCouverture.js) : ces
+   `Remembered$Valid …`, argument compris (js/forge/forgeCouverture.js) : ces
    propriétés passaient sans que le moteur les connaisse, et la condition
    qui les portait ne tenait jamais. Barrin's Unmaking (« the most common
    color among all permanents »), Bazaar of Wonders, Goblin Welder,

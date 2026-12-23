@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeCloneProchain.js — copier « jusqu'à votre prochain tour »
+   js/forge/regles/forgeCloneProchain.js — copier « jusqu'à votre prochain tour »
 
    Lot F157. `Clone | Duration$ UntilYourNextTurn` (Absorbing Man, Shapesharer,
-   Crystalline Resonance) : le clone d'un tour de js/forgeDurees.js redevenait
+   Crystalline Resonance) : le clone d'un tour de js/forge/regles/forgeDurees.js redevenait
    lui-même au nettoyage ; celui-ci attend le début du prochain tour de son
    contrôleur. On mémorise l'identité d'origine sur l'objet, avec le joueur
    dont le tour la rendra.

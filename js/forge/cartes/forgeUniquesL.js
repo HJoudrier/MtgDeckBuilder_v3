@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesL.js — Lot F213 : des dégâts d'effet tenus pour du
+   js/forge/cartes/forgeUniquesL.js — Lot F213 : des dégâts d'effet tenus pour du
    combat, la créature qui blesse son propriétaire, la bataille attaquée,
    le choix du joueur qui active
 

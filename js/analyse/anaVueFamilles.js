@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/anaVueFamilles.js — Les blocs des familles de capacités et des rôles
+   js/analyse/anaVueFamilles.js — Les blocs des familles de capacités et des rôles
 
    Ce que le deck produit et ce dont il se nourrit, famille par famille ; les
    rôles au regard des objectifs du format ; les mots-clés ; la façon dont il
-   répond à l'adversaire. Les chiffres viennent de js/anaFamilles.js.
+   répond à l'adversaire. Les chiffres viennent de js/analyse/anaFamilles.js.
    ===================================================================== */
 
 function anaFamillesVue() {

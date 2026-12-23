@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeExprB.js — Les expressions de Forge, suite : la mémoire, les
+   js/forge/lecture/forgeExprB.js — Les expressions de Forge, suite : la mémoire, les
    cibles, l'évènement déclencheur
 
    `Remembered$Valid Creature`, `Targeted$Valid Card.Black`,
    `TriggeredCard$CardCounters.P1P1`, `TriggeredPlayer$CardsInHand`… La
-   porte (js/forgeExpr.js `forgeExpression()`) les demande ici avant de
+   porte (js/forge/lecture/forgeExpr.js `forgeExpression()`) les demande ici avant de
    rendre zéro : une tête et une question inconnues valent `undefined`.
    ===================================================================== */
 

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeCiblesContexte.js — Choisir une cible en sachant pourquoi
+   js/forge/lecture/forgeCiblesContexte.js — Choisir une cible en sachant pourquoi
 
    Lot F343. Un filtre de cible peut dépendre d'un compte (« creature with
    power less than or equal to the number of creatures you control »,
@@ -41,7 +41,7 @@ prepareEffets = (g => function* (P, j, src, effet, couleurs, extra) {
   return yield* extra && extra.declencheur ? suite : avecContexteCible(P, null, suite);
 })(prepareEffets);
 
-/* Juger avec les variables du script : `correspondObjet()` et `joueurCorrespond()` (js/jeuCibles.js) lisent `P.envCibles`. */
+/* Juger avec les variables du script : `correspondObjet()` et `joueurCorrespond()` (js/jeu/jeuCibles.js) lisent `P.envCibles`. */
 function jugeEnContexte(P, slot, src, ctrl, juge) {
   if (!slot.faceFiltre) return juge();
   const avant = P.envCibles;

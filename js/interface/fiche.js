@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fiche.js — La fiche détaillée d'une carte
+   js/interface/fiche.js — La fiche détaillée d'une carte
 
    Tout ce qu'on sait d'une carte en une fenêtre : son visuel et ses éditions,
    ses rôles, ce qu'elle produit et ce qui la déclenche, ses branchements avec
@@ -100,7 +100,7 @@ function ficheHTML(card) {
   const noeuds = [...new Set(card.an.edges.flatMap(e => [e.from, e.to]))];
 
   /* Le visuel est celui que la carte porte : l'édition retenue, qu'on choisit
-     dans la fenêtre des éditions (js/fenEditions.js). */
+     dans la fenêtre des éditions (js/fenetres/fenEditions.js). */
   const vSrc = faceVisible(card, true);
   /* Trois états : le visuel est là, il se cherche encore, ou il n'y en a pas. */
   const faceSurcouche = aDeuxFaces(card) ? (RETOURNEES.has(card.name) ? 1 : 0) : null;

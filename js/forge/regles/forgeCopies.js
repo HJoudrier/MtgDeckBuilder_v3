@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeCopies.js — Les copies de Forge : un jeton copie d'un
+   js/forge/regles/forgeCopies.js — Les copies de Forge : un jeton copie d'un
    permanent, un objet qui entre comme copie, la copie d'un sort
 
    Les valeurs copiables d'un objet sont sa définition du moment (la face

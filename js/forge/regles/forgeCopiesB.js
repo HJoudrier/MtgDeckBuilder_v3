@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeCopiesB.js — Des copies de plus (lot F81)
+   js/forge/regles/forgeCopiesB.js — Des copies de plus (lot F81)
 
    Ce que l'effet de copie ajoute à la copie, en plus de ce que dit
-   js/forgeCopies.js `defCopie()` :
+   js/forge/regles/forgeCopies.js `defCopie()` :
    - `AddColors$ Black` : des couleurs de plus (Ratadrabik of Urborg,
      The Jolly Balloon Man) ;
    - `RemoveCardTypes$ True` : la copie ne garde que les types ajoutés

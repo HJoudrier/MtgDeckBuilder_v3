@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsU.js — Lot F192 : ce dont le tour se souvient, et des
+   js/forge/lecture/forgeParamsU.js — Lot F192 : ce dont le tour se souvient, et des
    propriétés de carte qui se lisent d'un coup d'œil
 
    - Le combat du tour : une créature qui a été bloquée (Fyndhorn Druid,

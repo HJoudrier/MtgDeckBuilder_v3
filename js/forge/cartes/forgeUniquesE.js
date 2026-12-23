@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesE.js — Lot F203 : ce qu'une seule carte demandait, V
+   js/forge/cartes/forgeUniquesE.js — Lot F203 : ce qu'une seule carte demandait, V
 
    - Un permanent mis au cimetière par un sort ou une capacité adverse
      (`ChangesZone | ValidCause$`, Sacred Ground) ; un permanent retourné
@@ -11,7 +11,7 @@
      (Magus of the Unseen).
    ===================================================================== */
 
-/* La cause est notée sur l'évènement de zone (js/forgeUniquesD.js). */
+/* La cause est notée sur l'évènement de zone (js/forge/cartes/forgeUniquesD.js). */
 FORGE_MODES.ChangesZone = (j => (P, t, e, s, env) => {
   if (!j(P, t, e, s, env)) return false;
   if (!t.ValidCause || e.t !== 'zone') return !t.ValidCause;
@@ -29,7 +29,7 @@ FORGE_MODES.TurnFaceUp = (j => (P, t, e, s, env) => {
 })(FORGE_MODES.TurnFaceUp);
 
 /* « Gains protection … » pour toujours : ce que l'effet ajoute à la
-   protection du tour passe à la protection durable (js/forgePompesAccords.js). */
+   protection du tour passe à la protection durable (js/forge/regles/forgePompesAccords.js). */
 FORGE_API.Protection.gen = (g => function* (P, t, env) {
   if (t.Duration !== 'Permanent') return yield* g(P, t, env);
   const avant = new Map(P.champ.map(id => { const o = obj(P, id); return [id, [(o.protTemp || []).length, (o.protFiltresTemp || []).length]]; }));
@@ -59,7 +59,7 @@ FORGE_MODES.AttackerBlocked = (j => (P, t, e, s, env) => {
 })(FORGE_MODES.AttackerBlocked);
 
 /* « Creatures entering or dying don't cause abilities to trigger » :
-   l'entrée est coupée par js/forgeDeclencheursF.js, la mort ici. */
+   l'entrée est coupée par js/forge/regles/forgeDeclencheursF.js, la mort ici. */
 forgeDeclenche = (g => function (P, ec, e, s) {
   if (e.t === 'zone' && e.de === 'champ' && e.vers === 'cimetiere' && /^ChangesZone(All)?$/.test(ec.t.Mode) &&
     statiqueQui(P, 'DisableTriggers', (t, src, env) => /ChangesZone/.test(t.ValidMode || '') && /Battlefield/.test(t.Origin || '') && /Graveyard/.test(t.Destination || '') &&
@@ -67,7 +67,7 @@ forgeDeclenche = (g => function (P, ec, e, s) {
   return g(P, ec, e, s);
 })(forgeDeclenche);
 
-/* Le contrôleur d'avant le changement (`de`, js/forgeArtefactsG.js). */
+/* Le contrôleur d'avant le changement (`de`, js/forge/cartes/forgeArtefactsG.js). */
 FORGE_MODES.ChangesController = (j => (P, t, e, s, env) => j(P, t, e, s, env) && (!t.ValidOriginalController || joueurOuRien(P, e.de, t.ValidOriginalController, s, env)))(FORGE_MODES.ChangesController);
 
 forgeSait('param', 'ChangesZone.ValidCause', 'TurnFaceUp.ValidCause', 'Protection.Duration', 'AttackerBlocked.ValidBlockerAmount', 'ChangesZone.Blessing',

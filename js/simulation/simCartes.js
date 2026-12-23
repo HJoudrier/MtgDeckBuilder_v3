@@ -1,7 +1,7 @@
 /* =====================================================================
-   js/simCartes.js — D'un nom de carte à sa fiche de jeu
+   js/simulation/simCartes.js — D'un nom de carte à sa fiche de jeu
 
-   Le moteur ne lit que des fiches (js/definitions.js). Une carte du deck
+   Le moteur ne lit que des fiches (js/oracle/definitions.js). Une carte du deck
    testé est dans l'atelier ; une carte adverse peut n'y être nulle part. On
    cherche donc, dans l'ordre : les cartes que l'atelier connaît (`DB`),
    l'archive Scryfall (indexée par nom à la demande), les fiches déjà
@@ -70,7 +70,7 @@ function ficheParNom(nom) {
 }
 
 /* La fiche, avec son script Forge et ceux des jetons qu'il crée, si
-   l'appareil les a (js/forgeDepot.js). Une copie : les fiches gardées pour
+   l'appareil les a (js/forge/forgeDepot.js). Une copie : les fiches gardées pour
    les adversaires ne s'alourdissent pas de scripts. */
 function avecForge(f) {
   const s = typeof scriptForgeDe === 'function' ? scriptForgeDe(f.nom) : null;

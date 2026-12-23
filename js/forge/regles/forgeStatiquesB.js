@@ -1,16 +1,16 @@
 /* =====================================================================
-   js/forgeStatiquesB.js — Les statiques hors du champ
+   js/forge/regles/forgeStatiquesB.js — Les statiques hors du champ
 
    « Spells you cast have cascade », « instant and sorcery cards in your
    graveyard have flashback », « each card in your hand has cycling » : une
    statique accorde un mot-clé à des cartes qui ne sont pas sur le champ.
-   Comme les couches du champ (js/jeuCouches.js), une passe des actions
+   Comme les couches du champ (js/jeu/jeuCouches.js), une passe des actions
    d'état donne à chaque carte visée une définition augmentée de ces
    mots-clés, lus par le même analyseur que ceux du script
-   (js/forgeMotsCles.js `motCleForge()`) ; la définition d'origine revient
+   (js/forge/motsCles/forgeMotsCles.js `motCleForge()`) ; la définition d'origine revient
    quand la statique cesse. Un sort lancé emporte sa définition augmentée
    sur la pile ; la carte qui change ensuite de zone repart de son
-   imprimé (js/jeuEtat.js `creeObjet()`).
+   imprimé (js/jeu/jeuEtat.js `creeObjet()`).
 
    Et, dans le même esprit, ce qu'une statique fait au lancement ou à
    l'attaque : un coût additionnel facultatif (`OptionalCost`), exercer en
@@ -149,7 +149,7 @@ function couleursStatique(P, src, v) {
 
 /* « As an additional cost to cast this spell, you may collect evidence 6 » :
    une façon de lancer de plus, et la condition `OptionalCost` que l'effet
-   lit (js/jeuPile.js pose `ctx.optionnel`). */
+   lit (js/jeu/jeuPile.js pose `ctx.optionnel`). */
 function variantesOptionnelles(P, j, o, depuis, essaie) {
   for (const s of o.def.statiques) {
     if (s.s !== 'forge' || s.t.Mode !== 'OptionalCost') continue;
@@ -185,7 +185,7 @@ function* exertsAttaque(P, j, choisis) {
 
 /* « As an additional cost to cast this spell, waterbend {5} / sacrifice a
    creature » : la statique de la carte devient une part de son coût, posée
-   à la construction (js/forgeDefinition.js). */
+   à la construction (js/forge/forgeDefinition.js). */
 const hausseTenable = t => t.ValidCard === 'Card.Self' && (!t.Type || t.Type === 'Spell') && /^(All|Hand)$/.test(t.EffectZone || 'All') && !!coutForge(t.Cost);
 function hausseDeCout(def) {
   for (const s of def.statiques) {

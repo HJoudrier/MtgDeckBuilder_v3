@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeProtections.js — Se protéger : de tout, de chaque couleur, d'une
+   js/forge/motsCles/forgeProtections.js — Se protéger : de tout, de chaque couleur, d'une
    couleur au ciblage ; et une vie qui ne change plus
 
    Ce que demandaient Teferi's Protection, The One Ring, The Stasis Coffin,
@@ -93,7 +93,7 @@ degatsApresPrevention = (g => function (P, src, cible, n, combat) {
 /* —— Les permanents ————————————————————————————————————————————————— */
 
 /* La protection de chaque couleur, et le linceul d'une couleur, jusqu'à la
-   fin du tour. Le nettoyage (js/jeuTour.js) les défait. */
+   fin du tour. Le nettoyage (js/jeu/jeuTour.js) les défait. */
 pompeForge = (g => function (P, objets, t, env) {
   const mots = motsCaches(t), lin = linceulsDe(t);
   if (mots.includes(KW_PROTEGE_COULEURS) || lin.length) {

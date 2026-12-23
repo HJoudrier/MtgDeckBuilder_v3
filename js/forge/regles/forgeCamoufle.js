@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeCamoufle.js — Cloak
+   js/forge/regles/forgeCamoufle.js — Cloak
 
    Lot F177. `Cloak | Defined$ TopOfLibrary` (Ransom Note, Cryptic Coat) et
    `Cloak | Defined$ Remembered` (Sleuth Instructor, qui camoufle la carte
-   qu'il vient de chercher) : comme Manifest (js/forgeEffetsG.js), la carte
+   qu'il vient de chercher) : comme Manifest (js/forge/regles/forgeEffetsG.js), la carte
    entre face cachée en 2/2, mais elle porte en plus la garde {2} (règle
    701.58). Le dessus de la bibliothèque est la source par défaut ; la carte
    qu'une désignation donne peut venir de la main ou de la bibliothèque.

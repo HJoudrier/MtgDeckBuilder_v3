@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEnchantementsB.js — Les enchantements d'EDHREC : les sagas
+   js/forge/cartes/forgeEnchantementsB.js — Les enchantements d'EDHREC : les sagas
 
    Lot F109 :
    - `Read ahead` : à l'entrée, on choisit le chapitre par lequel la saga

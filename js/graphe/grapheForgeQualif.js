@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/grapheForgeQualif.js — Ce que disent les filtres, les coûts et les jetons de Forge
+   js/graphe/grapheForgeQualif.js — Ce que disent les filtres, les coûts et les jetons de Forge
 
    Le graphe qualifie un déclencheur — sur qui il porte, quel objet, à quelles
    conditions — et une production — pour qui, jeton ou non, quelle force.
-   Dans le texte, `qualifieDeclencheur()` (js/effets.js) le devine ; Forge
+   Dans le texte, `qualifieDeclencheur()` (js/graphe/effets.js) le devine ; Forge
    l'écrit : `Creature.Other+YouCtrl`, `Card.Self`, `Land.OppCtrl`,
    `Instant,Sorcery`. Une virgule sépare des alternatives, un point ouvre les
    propriétés, un plus les enchaîne. Ce module traduit ces filtres dans la
@@ -168,7 +168,7 @@ function morceauxCoutForge(cout) {
   return out;
 }
 
-/* Les entrées de `COUTS` (js/effets.js) que le coût porte : la même table
+/* Les entrées de `COUTS` (js/graphe/effets.js) que le coût porte : la même table
    que la lecture du texte, si bien qu'un exutoire consomme les mêmes choses
    quelle que soit la lecture. */
 function coutsGrapheForge(cout) {

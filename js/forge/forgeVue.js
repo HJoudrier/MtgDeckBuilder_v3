@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeVue.js — Les cartes Forge sous les yeux
+   js/forge/forgeVue.js — Les cartes Forge sous les yeux
 
    Deux endroits : la section « Cartes Forge » de la fenêtre des
    paramètres — l'état du téléchargement, les gestes —, et le bloc « Ce
@@ -19,7 +19,7 @@ let MANQUES = {cle: null, val: null, base: null, mesure: false};
 const GENRES_FORGE = tableTraduite(['api', 'trig', 'stat', 'repl', 'kw', 'param', 'cout', 'expr', 'filtre', 'defini', 'construction'], 'forge.genre.');
 
 /* Les scripts ont changé : ce qu'on en avait tiré est périmé, le graphe
-   compris, qui les lit peut-être (js/lectureGraphe.js). */
+   compris, qui les lit peut-être (js/graphe/lectureGraphe.js). */
 function forgeChange() {
   MANQUES.cle = null; MANQUES.base = null;
   if (typeof COUV_TABLE !== 'undefined') COUV_TABLE.cle = null;

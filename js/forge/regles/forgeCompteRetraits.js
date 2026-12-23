@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeCompteRetraits.js — « counters removed this turn »
+   js/forge/regles/forgeCompteRetraits.js — « counters removed this turn »
 
    Lot F174. `Count$CountersRemovedThisTurn ENERGY You` (Blaster Hulk, Izzet
    Generatorium : l'énergie payée ou perdue ce tour) et `Count$CountersRemovedThisTurn
    OIL Card.YouCtrl+inRealZoneBattlefield` (Churning Reservoir : les marqueurs
    ôtés d'un permanent qu'on contrôle).
 
-   L'historique du tour (js/jeuHistorique.js) garde chaque retrait avec son
+   L'historique du tour (js/jeu/jeuHistorique.js) garde chaque retrait avec son
    genre, sa quantité et l'objet, pour que le filtre se juge à la lecture et non
    à l'écriture : le contrôleur d'un permanent peut changer entre-temps. L'énergie
    se paie par un coût, qui n'émet pas d'évènement de marqueur — un évènement

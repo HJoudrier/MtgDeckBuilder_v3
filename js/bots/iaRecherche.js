@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/iaRecherche.js — Essayer ses coups avant de les jouer
+   js/bots/iaRecherche.js — Essayer ses coups avant de les jouer
 
    Les niveaux moyen et fort, réservés aux parties entre joueurs
    automatiques. Aux points où la partie se copie et se reprend
-   (js/jeuCopie.js) — la priorité en phase principale, la déclaration des
+   (js/jeu/jeuCopie.js) — la priorité en phase principale, la déclaration des
    attaquants, celle des bloqueurs —, le joueur automatique prend
    quelques coups candidats, essaie chacun sur une copie de la partie,
    laisse tout le monde jouer au niveau rapide jusqu'à un horizon, et

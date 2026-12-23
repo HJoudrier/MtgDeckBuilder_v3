@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesJ.js — Lot F211 : l'exil au lieu du cimetière, le X
+   js/forge/cartes/forgeUniquesJ.js — Lot F211 : l'exil au lieu du cimetière, le X
    minimal d'un mana, la zone du clone, le Panharmonicon d'une cible
 
    - `Play | ReplaceGraveyardValid$` (Bilbo, Scholar of the Lost Trove) :
@@ -7,9 +7,9 @@
    - `Continuous | MayPlay$ True | ReplaceGraveyard$ Exile` (Kess, Maestros'
      Ascendancy) : le sort lancé grâce à la permission s'exile ;
    - `Mana | XMin$ 1` : déjà tenu, une capacité de mana dont le X vaut 0
-     ne s'active pas (js/jeuManaAutre.js) ;
+     ne s'active pas (js/jeu/jeuManaAutre.js) ;
    - `Clone | CloneZone$ Battlefield` : ce qui devient la copie est déjà
-     cherché au champ (js/forgeCopies.js) ;
+     cherché au champ (js/forge/regles/forgeCopies.js) ;
    - `Panharmonicon | ValidTarget$` (Valiant Emberkin, Wayta) : l'objet visé
      ou blessé par l'évènement passe le filtre.
    ===================================================================== */
@@ -31,7 +31,7 @@ lanceDepuisEffet = (g => function* (P, j, o, gratuit, mana) {
 })(lanceDepuisEffet);
 forgeSait('param', 'Play.ReplaceGraveyardValid');
 
-/* La permission est notée juste avant que le sort passe sur la pile (js/jeuActions.js), qui en recopie la marque. */
+/* La permission est notée juste avant que le sort passe sur la pile (js/jeu/jeuActions.js), qui en recopie la marque. */
 permisUtilise = (g => function (P, j, o) {
   const x = o && permisDeJouer(P, j, o);
   if (x && x.s.t.ReplaceGraveyard === 'Exile') o.exilApres = true;

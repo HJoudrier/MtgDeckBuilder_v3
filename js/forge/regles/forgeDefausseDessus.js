@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDefausseDessus.js — « Vous pouvez la remettre sur votre bibliothèque »
+   js/forge/regles/forgeDefausseDessus.js — « Vous pouvez la remettre sur votre bibliothèque »
 
    Lot F99. Nephalia Academy : « si un sort ou une capacité d'un adversaire
    vous fait défausser une carte, vous pouvez la révéler et la mettre sur

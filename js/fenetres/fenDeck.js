@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenDeck.js — Fenêtre « Configuration du deck »
+   js/fenetres/fenDeck.js — Fenêtre « Configuration du deck »
 
    Le nom, l'avancement, le format, le budget, et les restrictions — ce filtre
    que le deck porte et qu'on ne peut pas retirer depuis ses puces.
@@ -12,7 +12,7 @@
    Les sets et les archétypes n'y figurent pas : leurs menus cherchent dans des
    listes chargées à la demande, et les rapatrier ici doublerait la fenêtre des
    filtres pour un critère qu'on ne fige pas sur un deck. Le prédicat les
-   accepte pourtant (`js/restrictions.js`), afin qu'un dossier venu d'ailleurs
+   accepte pourtant (`js/decks/restrictions.js`), afin qu'un dossier venu d'ailleurs
    qui en porterait soit honoré.
    ===================================================================== */
 

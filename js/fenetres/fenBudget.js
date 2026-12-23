@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenBudget.js — Fenêtre « Budget »
+   js/fenetres/fenBudget.js — Fenêtre « Budget »
 
    Ouverte depuis la pastille de l'en-tête. Elle règle deux choses de nature
    différente, et le dit : le **budget du deck ouvert** — son plafond, son prix

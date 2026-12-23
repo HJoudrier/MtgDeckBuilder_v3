@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsP.js — Des effets et des filtres de plus, pour EDHREC
+   js/forge/regles/forgeEffetsP.js — Des effets et des filtres de plus, pour EDHREC
 
    Lot F118.
    - **Boast** (Fearless Liberator, Sigurd) : une capacité qui ne s'active

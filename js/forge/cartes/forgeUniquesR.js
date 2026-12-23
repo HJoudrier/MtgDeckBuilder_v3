@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesR.js — D'autres tournures rares, suite de js/forgeUniquesQ.js
+   js/forge/cartes/forgeUniquesR.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesQ.js
 
    Lot F254 :
    - les Defilers : « as an additional cost to cast green permanent spells,

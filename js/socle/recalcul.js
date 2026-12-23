@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/recalcul.js — Les recalculs annoncés
+   js/socle/recalcul.js — Les recalculs annoncés
 
    Noter les candidates est le temps long de l'atelier : des dizaines de milliers
    de cartes. Fait d'un bloc, il fige la fenêtre sans rien dire ; d'où le
@@ -25,7 +25,7 @@ function pause() {
 function recalculLong() {
   if (typeof CAT === 'undefined' || typeof CAND === 'undefined') return false;
   /* Hors de vue, il n'y a rien de long à faire : les trois listes ne sont pas
-     peintes, donc pas notées (js/differe.js). L'atelier se refait sur-le-champ
+     peintes, donc pas notées (js/socle/differe.js). L'atelier se refait sur-le-champ
      — la courbe de mana, les jauges, la collection — et la notation attend la
      page qui en a besoin. */
   if (typeof suggestionsVisibles === 'function' && !suggestionsVisibles()) return false;

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/qrEcrit.js — Écrire un QR code
+   js/table/qrEcrit.js — Écrire un QR code
 
    Un texte devient une grille : en mode alphanumérique s'il n'emploie que
    les quarante-cinq signes de ce mode (le code de réponse d'un invité, en

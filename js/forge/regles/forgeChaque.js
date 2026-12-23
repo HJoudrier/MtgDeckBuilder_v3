@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeChaque.js — « Search for a Forest card and a Plains card »
+   js/forge/regles/forgeChaque.js — « Search for a Forest card and a Plains card »
 
    Lot F96 : `ChangeType$ EACH Forest & Plains` (Krosan Verge) et
    `EACH Aura & Equipment` (Axgard Armory) cherchent, pour chacun des

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/champsJeu.js — Ce que le moteur de jeu demande à une carte
+   js/oracle/champsJeu.js — Ce que le moteur de jeu demande à une carte
 
    L'atelier n'avait besoin que de quoi classer une carte : son coût, son
    type, son texte. Le moteur de jeu a besoin de quoi la **jouer** — ses

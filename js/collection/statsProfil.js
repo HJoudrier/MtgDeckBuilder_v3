@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/statsProfil.js — Le profil de la collection
+   js/collection/statsProfil.js — Le profil de la collection
 
    Ce que la collection contient, rangé par thème : les archétypes que
    les thèmes EDHREC chargés y reconnaissent, les rôles, les tribus, les
    mots-clés. Un calcul pur, sans DOM — la page
-   `js/statsSection.js` le met en forme, le générateur de deck
-   (`js/genDeck.js`) y choisit l'archétype à viser.
+   `js/collection/statsSection.js` le met en forme, le générateur de deck
+   (`js/collection/genDeck.js`) y choisit l'archétype à viser.
 
    Rien n'est sauvegardé : le profil se recalcule depuis `S.collection`, et
    le dernier calcul est gardé tant que ni la collection ni les thèmes

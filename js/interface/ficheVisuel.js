@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/ficheVisuel.js — Le visuel de la fiche, et la porte de ses éditions
+   js/interface/ficheVisuel.js — Le visuel de la fiche, et la porte de ses éditions
 
    Trois états : le visuel est là, il se cherche encore — une carte vide à ses
    proportions et son icône de chargement —, ou il n'y en a pas, auquel cas le
@@ -50,7 +50,7 @@ function ficheImageKO(img) {
 }
 
 /* Sous le visuel : combien d'exemplaires on possède, et la porte de la fenêtre
-   des éditions (js/fenEditions.js). Vert quand la carte est en collection,
+   des éditions (js/fenetres/fenEditions.js). Vert quand la carte est en collection,
    rouge quand elle n'y est pas ; le texte le dit aussi, la couleur n'est pas
    seule à porter le sens. */
 function blocVersions(card) {

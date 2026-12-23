@@ -2,8 +2,8 @@
 /* =====================================================================
    outils/compareLectures.js — Les deux lectures du graphe, carte par carte
 
-   Le graphe lit une carte dans son texte (js/analyse.js) ou dans son script
-   de Forge (js/grapheForge.js). Ce script les confronte sur toutes les cartes
+   Le graphe lit une carte dans son texte (js/graphe/analyse.js) ou dans son script
+   de Forge (js/graphe/grapheForge.js). Ce script les confronte sur toutes les cartes
    d'un dépôt de Forge cloné : chaque carte est bâtie comme l'atelier la bâtit
    (`buildCard()`, avec l'oracle que porte son script), lue des deux façons,
    et l'on compte, nœud par nœud, ce que l'une voit et l'autre non — dans les
@@ -128,7 +128,7 @@ function main() {
       });
     }
     if (!diff) st.identiques++;
-    /* Les rôles (js/categories.js) se lisent sur l'analyse : ils suivent la lecture. */
+    /* Les rôles (js/cartes/categories.js) se lisent sur l'analyse : ils suivent la lecture. */
     card.an = lt; const ct = A.categories(card);
     card.an = lf; const cf = A.categories(card);
     new Set([...ct, ...cf]).forEach(r => {

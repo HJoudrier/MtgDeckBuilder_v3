@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeEnchantementsG.js — Les enchantements d'EDHREC : le déphasage
+   js/forge/cartes/forgeEnchantementsG.js — Les enchantements d'EDHREC : le déphasage
 
    Lot F109 : Out of Time (« phase them out until this leaves the
    battlefield ») et The Phasing of Zhalfir (« it can't phase in for as
    long as you control this »). Les permanents déphasés vivent dans
    `P.horsPhase` et reviennent à l'étape de dégagement de leur contrôleur
-   (js/forgeEffetsG.js) ; une entrée peut en plus :
+   (js/forge/regles/forgeEffetsG.js) ; une entrée peut en plus :
    - rester dehors (`fixe`) : le dégagement ne la rend plus ;
    - dépendre d'un hôte (`hote`) : quand il part du champ, elle revient tout
      de suite (`retour: immediat`, Out of Time) ou redevient ordinaire et

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/rendu.js — Le rendu d'ensemble
+   js/socle/rendu.js — Le rendu d'ensemble
 
    `renderAll()` : l'unique porte par laquelle l'atelier se repeint en entier, et
    le liseré qui signale un travail de fond là où on peut le voir.

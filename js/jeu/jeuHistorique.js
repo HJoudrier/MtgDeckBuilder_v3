@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/jeuHistorique.js — Ce qui s'est passé ce tour
+   js/jeu/jeuHistorique.js — Ce qui s'est passé ce tour
 
    « Creatures that entered this turn », « a creature dealt damage this
    turn », « the life your opponents lost this turn », « was cast from your
    hand », « for each color of mana spent to cast it »… Chaque évènement
-   émis (js/jeuEtat.js `emet()`) passe ici : l'historique du tour se tient
+   émis (js/jeu/jeuEtat.js `emet()`) passe ici : l'historique du tour se tient
    au même endroit, sans que chaque geste ait à s'en soucier. Il se refait
    tout seul quand le tour change (`P.hist.tour`).
 
@@ -40,13 +40,13 @@ function noteHistorique(P, e) {
     case 'sacrifie': plusUn(h.sacrifies, e.joueur); (h.sacrifiesQui = h.sacrifiesQui || []).push({j: e.joueur, lki: e.lki}); break;
     case 'defausse': plusUn(h.defausses, e.joueur); break;
     case 'marqueur': h.marqueurs += e.n || 0; break;
-    /* Les activations du tour, pour `Count$ThisTurnActivated` (js/forgeActivationsB.js). */
+    /* Les activations du tour, pour `Count$ThisTurnActivated` (js/forge/regles/forgeActivationsB.js). */
     case 'active': (h.activations = h.activations || []).push({joueur: e.joueur, id: e.id, loyaute: !!e.loyaute, equip: !!e.equip, cap: e.cap || null, lki: e.lki}); break;
     case 'entre': { const o = obj(P, e.id); if (o) { o.entreTour = P.tour; jourNuitEntree(P, o); } break; }
     case 'attaque': {
       const o = obj(P, e.id);
       if (o) o.attaqueTour = P.tour;
-      /* Les adversaires attaqués ce tour, par attaquant (js/forgeDesignations.js). */
+      /* Les adversaires attaqués ce tour, par attaquant (js/forge/lecture/forgeDesignations.js). */
       const d = e.defenseur, j = d && (d.j != null ? d.j : d.pw != null && obj(P, d.pw) ? obj(P, d.pw).ctrl : null);
       if (o && j != null) ((h.attaques = h.attaques || {})[o.ctrl] = h.attaques[o.ctrl] || []).push(j);
       /* Les joueurs que cette créature a attaqués ce tour (« can't attack a player it has already attacked »). */

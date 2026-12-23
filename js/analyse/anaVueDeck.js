@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/anaVueDeck.js — La synthèse, la courbe et les types, le prix
+   js/analyse/anaVueDeck.js — La synthèse, la courbe et les types, le prix
 
    Les trois blocs qui décrivent le deck tel qu'il est, sans hasard : ce qu'il
    contient, à quel coût, pour quelle valeur. Tous lisent le contexte que
-   `renderN()` bâtit une fois (js/anaSection.js) et ne recalculent rien.
+   `renderN()` bâtit une fois (js/analyse/anaSection.js) et ne recalculent rien.
    ===================================================================== */
 
 /* La synthèse : les chiffres qu'on vient chercher, chacun renvoyant au bloc

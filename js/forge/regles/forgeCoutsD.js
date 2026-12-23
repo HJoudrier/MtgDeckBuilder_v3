@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeCoutsD.js — Des coûts qui retiennent une carte
+   js/forge/regles/forgeCoutsD.js — Des coûts qui retiennent une carte
 
    Lot F113.
    - **`BeholdExile`** (Champion of the Clachan : « behold a Kithkin and
@@ -9,7 +9,7 @@
      propriétaire ;
    - **`ChooseCard`** (Close Encounter) : on choisit, dans une ou plusieurs
      zones, une créature ou une carte ; sa force se lit ensuite par
-     `RevealedCards$CardPower`, comme pour un coût « behold » (js/forgeInstantsC.js).
+     `RevealedCards$CardPower`, comme pour un coût « behold » (js/forge/cartes/forgeInstantsC.js).
    ===================================================================== */
 
 /* Les cartes qu'une zone nommée par Forge offre à un choix. */

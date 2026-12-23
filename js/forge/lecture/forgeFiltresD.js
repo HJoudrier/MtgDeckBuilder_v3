@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeFiltresD.js — Des propriétés de filtre de plus, II
+   js/forge/lecture/forgeFiltresD.js — Des propriétés de filtre de plus, II
 
    Lots F70 et F71 :
    - ce qu'un effet a choisi, retenu ou visé : `nonChosenCard` (Mount Doom),

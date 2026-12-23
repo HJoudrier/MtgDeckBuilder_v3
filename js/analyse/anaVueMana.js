@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/anaVueMana.js — Couleurs, mains de départ, mise en place
+   js/analyse/anaVueMana.js — Couleurs, mains de départ, mise en place
 
    Trois blocs qui parlent du hasard. Les couleurs : ce que le deck demande,
    ce qu'il sert, et la carte qui risque le plus de rester en main faute de sa

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEmpreinte.js — L'empreinte
+   js/forge/regles/forgeEmpreinte.js — L'empreinte
 
    Forge tient l'empreinte (`Imprint`) à part de la mémoire (`Remembered`) :
    Chrome Mox et Isochron Scepter gardent la carte exilée tant qu'ils sont
@@ -106,7 +106,7 @@ FORGE_API.Pump.gen = (g => function* (P, t, env) {
 })(FORGE_API.Pump.gen);
 
 /* Vider l'empreinte ; vider la mémoire vide aussi le nombre retenu
-   (js/forgeMemoire.js). */
+   (js/forge/forgeMemoire.js). */
 FORGE_API.Cleanup.gen = (g => function* (P, t, env) {
   yield* g(P, t, env);
   if (t.ClearImprinted === 'True') empreinteDe(P, env.ctx, env.src).length = 0;

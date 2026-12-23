@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExprI.js — Des expressions que le tour et le coût ont rempli
+   js/forge/lecture/forgeExprI.js — Des expressions que le tour et le coût ont rempli
 
    Lot F130.
    - `Count$TotalDamageDoneByThisTurn` : tous les dégâts que cette source

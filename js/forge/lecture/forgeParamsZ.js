@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsZ.js — Lot F197 : des paramètres isolés
+   js/forge/lecture/forgeParamsZ.js — Lot F197 : des paramètres isolés
 
    Une carte, un paramètre qui lui manquait :
    - le bloqué qui doit être une créature (Cave Tiger) ; Adamant posé sur le
@@ -81,7 +81,7 @@ definisEtendus = (g => function (P, v, env) {
     const l = lotDe(env), e = (env.ctx || {}).evt || {};
     return l && l.joueurs.length ? l.joueurs.map(j => ({j})) : e.joueur != null ? [{j: e.joueur}] : [];
   }
-  /* Un nom avec une espace, que la désignation générale des joueurs écarte (js/forgeDefiniC.js). */
+  /* Un nom avec une espace, que la désignation générale des joueurs écarte (js/forge/lecture/forgeDefiniC.js). */
   if (/^Player\.controlsPermanent\.named/.test(v)) return vivants(P).filter(J => forgeValideJoueur(P, J.i, v, env.ctrl, env)).map(J => ({j: J.i}));
   if ((m = /^(TriggeredCard(?:LKICopy)?)\.(\w+)$/.exec(v))) return forgeDefinis(P, m[1], env).filter(o => o && o.j == null && forgeValideObjet(P, o, m[2], env.src, env.ctrl, env));
   return g(P, v, env);

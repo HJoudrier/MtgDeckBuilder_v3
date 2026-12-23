@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresB.js — D'autres tournures rares, suite de js/forgeRaresA.js
+   js/forge/cartes/forgeRaresB.js — D'autres tournures rares, suite de js/forge/cartes/forgeRaresA.js
 
    Lot F300 : des cartes cherchées sous contrainte — valeurs de mana ou
    forces toutes différentes (Seasons Past, Threats Undetected, Rip-Spawn
@@ -93,7 +93,7 @@ exprEtendue = (g => function (P, tete, q, env) {
 })(exprEtendue);
 
 /* « Each creature it's blocking » (Sewers of Estark) : les attaquants que la
-   cible a bloqués ce tour, comme pour la cible du parent (js/forgeUniquesZ.js). */
+   cible a bloqués ce tour, comme pour la cible du parent (js/forge/cartes/forgeUniquesZ.js). */
 proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   if (p !== 'blockedByValidThisTurn Targeted') return g(P, o, p, c, src, ctrl, env);
   const murs = P && env ? forgeDefinis(P, 'Targeted', env).map(x => x && x.id).filter(x => x != null) : [];

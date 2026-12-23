@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeVitesseMax.js — « Max speed — … » : ce que la vitesse maximale accorde
+   js/forge/regles/forgeVitesseMax.js — « Max speed — … » : ce que la vitesse maximale accorde
 
    Lot F140. Forge écrit ces lignes comme une statique qui accorde,
    sous `Condition$ MaxSpeed`, une capacité, un remplacement ou une

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgePaieFois.js — Lot F224 : « you may pay {1}{G} any number of
+   js/forge/regles/forgePaieFois.js — Lot F224 : « you may pay {1}{G} any number of
    times. When you pay this cost one or more times… »
 
    Le cycle des Adversaires, Hawkeye, Tranquil Frillback : un coût interne

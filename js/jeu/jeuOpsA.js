@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuOpsA.js — Exécuter les opérations : références, dégâts, vie,
+   js/jeu/jeuOpsA.js — Exécuter les opérations : références, dégâts, vie,
    cartes, retraits
 
    Le compilateur a rendu des opérations dont les termes sont des
@@ -10,7 +10,7 @@
 
    Chaque opération est un générateur : la plupart ne posent aucune question,
    mais une défausse, un sacrifice, une recherche en posent, et toutes
-   s'enchaînent par `yield*` (js/jeuOpsB.js `executeOps()`).
+   s'enchaînent par `yield*` (js/jeu/jeuOpsB.js `executeOps()`).
    ===================================================================== */
 
 /* La source d'une capacité ou d'un sort, telle qu'elle est maintenant, ou
@@ -92,7 +92,7 @@ function gagneVie(P, j, n) {
 function infligeDegats(P, src, cible, n, combat) {
   if (n <= 0 || !src) return 0;
   n = quantiteRemplacee(P, 'DamageDone', n, {src, cible, combat});
-  /* Prévenus, détournés, partagés (js/forgeRemplacementsC.js). */
+  /* Prévenus, détournés, partagés (js/forge/regles/forgeRemplacementsC.js). */
   return degatsRemplaces(P, src, cible, n, combat).reduce((s, [c, k]) => s + infligeUnePart(P, src, c, k, combat), 0);
 }
 
@@ -104,13 +104,13 @@ function infligeUnePart(P, src, cible, n, combat) {
   if (cible.j != null) {
     const J = P.joueurs[cible.j];
     if (J.elimine) return 0;
-    /* La vie perdue passe par ses remplacements (js/forgeRemplacementsD.js). */
+    /* La vie perdue passe par ses remplacements (js/forge/regles/forgeRemplacementsD.js). */
     if (mots & MOT.INFECTION) J.poison += n; else J.vie -= vieReduite(P, cible.j, n, true);
     if (combat && src.cmd) J.degatsCmd[src.cid] = (J.degatsCmd[src.cid] || 0) + n;
     if (P.joueurs[ctrl]) P.joueurs[ctrl].stats.degats += n;
     J.stats.recus += n;
     emet(P, {t: 'degatsJoueur', source: src.id, joueur: cible.j, n, combat, ctrl});
-    /* Le toxique imprimé, et celui qu'une altération du tour accorde (Skrelv, js/forgeArtefactsG.js). */
+    /* Le toxique imprimé, et celui qu'une altération du tour accorde (Skrelv, js/forge/cartes/forgeArtefactsG.js). */
     const tox = ((src.def && src.def.params && src.def.params.toxique) || 0) + (src.mods || []).reduce((t, m) => t + (m.toxique || 0), 0);
     if (combat && tox) P.joueurs[cible.j].poison += tox;
   } else {

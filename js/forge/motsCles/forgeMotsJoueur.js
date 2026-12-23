@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMotsJoueur.js — Les mots-clés qu'une statique donne à un joueur
+   js/forge/motsCles/forgeMotsJoueur.js — Les mots-clés qu'une statique donne à un joueur
 
    Lot F331. `Mode$ Continuous | Affected$ Player | AddKeyword$ …` : Forge
    range sous des mots-clés de joueur des règles entières. Le moteur les
@@ -9,7 +9,7 @@
    - `CantSearchLibrary`, `LimitSearchLibrary`, et la phrase d'Ashiok ;
      `IgnoreEffectCost$ 2` (Leonin Arbiter) : payer pour chercher ce tour-ci ;
    - `Protection:…` sur un joueur (Runed Halo, Absolute Virtue) ;
-   - `PayLifeInsteadOf:B` (K'rrik), lu par js/forgeVieOuMana.js ;
+   - `PayLifeInsteadOf:B` (K'rrik), lu par js/forge/regles/forgeVieOuMana.js ;
    - `Piracy`, l'écho gratuit de Thick-Skinned Goblin, et la répartition des
      dégâts par le défenseur (Defensive Formation).
 

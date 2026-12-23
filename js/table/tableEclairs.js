@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/tableEclairs.js — Les liens d'or, en arcs électriques
+   js/table/tableEclairs.js — Les liens d'or, en arcs électriques
 
    Un lien de la pile n'est pas une corde mais un arc de magie : deux
-   éclairs dorés se tordent autour du trajet que js/tableFleches.js a
+   éclairs dorés se tordent autour du trajet que js/table/tableFleches.js a
    calculé, crachent de courtes ramifications, et se retordent sans cesse.
    Le trajet lisse reste dessous, en lueur, pour que l'œil suive où va
    l'arc même quand l'éclair zigzague.

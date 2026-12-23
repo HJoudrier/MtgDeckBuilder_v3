@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenParametres.js — Fenêtre « Paramètres »
+   js/fenetres/fenParametres.js — Fenêtre « Paramètres »
 
    Ouverte par l'engrenage de l'en-tête. Des réglages généraux vivaient dans
    deux fenêtres ouvertes par des étiquettes qu'on ne devinait pas cliquables :
@@ -36,7 +36,7 @@ function corpsApparence() {
 }
 
 /* La langue : deux boutons radio qui agissent au clic, comme le thème — une
-   langue se juge à l'œil (js/langue.js). */
+   langue se juge à l'œil (js/socle/langue.js). */
 function corpsLangue() {
   const l = langue();
   return `<div class="row" role="radiogroup" aria-label="${esc(t('parametres.langue'))}">

@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeMiracle.js — Miracle, tel que Forge l'écrit
+   js/forge/motsCles/forgeMiracle.js — Miracle, tel que Forge l'écrit
 
    Lot F125. La pioche sait déjà lancer une carte pour son coût de miracle
-   (`miracle()`, js/jeuPioche.js, qui lit `def.miracle`) ; seul le mot-clé
+   (`miracle()`, js/jeu/jeuPioche.js, qui lit `def.miracle`) ; seul le mot-clé
    de Forge n'y menait pas : `motClePioche()` le cherchait sous le nom d'un
    message codé, jamais sous « Miracle ». `K:Miracle:1 W` pose donc
    `def.miracle`, et rien d'autre ne change.

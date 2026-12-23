@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/ficheParcours.js — Ouvrir une fiche, et feuilleter la liste d'où elle vient
+   js/interface/ficheParcours.js — Ouvrir une fiche, et feuilleter la liste d'où elle vient
    ===================================================================== */
 
 /* ---------------------------------------------------------------------

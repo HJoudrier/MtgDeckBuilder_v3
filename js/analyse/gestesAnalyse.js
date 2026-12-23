@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/gestesAnalyse.js — Les gestes de l'onglet Analyse
+   js/analyse/gestesAnalyse.js — Les gestes de l'onglet Analyse
 
    Le sommaire qui mène à un bloc, et la main d'essai qu'on retire ou qu'on
    fait piocher. Aucun ne touche au deck : rien à sauvegarder, rien à

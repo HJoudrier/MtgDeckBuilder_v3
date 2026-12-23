@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsW.js — Lot F194 : partager avec un filtre, ce que le
+   js/forge/lecture/forgeParamsW.js — Lot F194 : partager avec un filtre, ce que le
    combat a vu, et quelques désignations
 
    - Partager un nom, un type de créature ou de terrain avec un objet qu'un

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRituelsF.js — Les rituels d'EDHREC : les derniers choix
+   js/forge/cartes/forgeRituelsF.js — Les rituels d'EDHREC : les derniers choix
 
    Lot F107, fin :
    - Secret of Bloodbending : `ControlPlayer | Combat$ True` — diriger un

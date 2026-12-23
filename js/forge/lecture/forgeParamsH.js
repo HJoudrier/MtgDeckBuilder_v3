@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsH.js — Radiance, « destroy instead of sacrifice », Seek à plusieurs types
+   js/forge/lecture/forgeParamsH.js — Radiance, « destroy instead of sacrifice », Seek à plusieurs types
 
    Lot F139.
    - **Radiance** (`DealDamage | Radiance$ True`, `Pump | Radiance$ True`) : l'effet

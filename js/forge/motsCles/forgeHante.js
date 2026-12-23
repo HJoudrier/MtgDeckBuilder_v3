@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeHante.js — Haunt
+   js/forge/motsCles/forgeHante.js — Haunt
 
    Lot F136. « Haunt » : quand la créature meurt (ou que le sort, résolu,
    va au cimetière), on l'exile en hantant une créature ciblée ; elle

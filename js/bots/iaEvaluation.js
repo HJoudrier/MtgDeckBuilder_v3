@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/iaEvaluation.js — Ce que vaut une position
+   js/bots/iaEvaluation.js — Ce que vaut une position
 
    Une seule note pour tout ce que le joueur automatique compare : le
-   combat calculé (js/iaCombatCalcul.js) et les coups essayés sur une copie
-   de la partie (js/iaRecherche.js) jugent l'état atteint avec elle. Elle
+   combat calculé (js/bots/iaCombatCalcul.js) et les coups essayés sur une copie
+   de la partie (js/bots/iaRecherche.js) jugent l'état atteint avec elle. Elle
    pèse la vie (plus lourde près de zéro), le poison et les blessures de
    commandant, les cartes en main, le plateau, le mana, et l'horloge : en
    combien de tours on tue, en combien on meurt.

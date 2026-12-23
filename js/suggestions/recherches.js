@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/recherches.js — Les recherches nommées chez Scryfall
+   js/suggestions/recherches.js — Les recherches nommées chez Scryfall
 
    Chercher une carte par son nom, ses impressions, toutes ses éditions, son
    verso, son texte : autant de requêtes ponctuelles, hors de la file, chacune

@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeTaxeExil.js — « Its owner may play it. A spell cast this way costs {2} more. »
+   js/forge/regles/forgeTaxeExil.js — « Its owner may play it. A spell cast this way costs {2} more. »
 
    Lot F142. Elite Spellbinder et Zero, Incorporeal Sensate exilent une
    carte de la main adverse et la laissent jouer, avec un surcoût. Forge
    écrit deux statiques dans l'effet, la permission (`MayPlay`) et la
    hausse (`RaiseCost | ValidCard$ Card.IsRemembered+CastSa
    Spell.MayPlaySource`). La permission du moteur sait déjà porter son
-   propre surcoût (`RaiseCost$`, js/jeuPermis.js) : on fond donc la hausse
+   propre surcoût (`RaiseCost$`, js/jeu/jeuPermis.js) : on fond donc la hausse
    dans la permission à la lecture du script, et l'effet n'en porte plus
    qu'une.
    ===================================================================== */

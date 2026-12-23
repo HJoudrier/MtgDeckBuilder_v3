@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeRituels.js — Les rituels d'EDHREC
+   js/forge/cartes/forgeRituels.js — Les rituels d'EDHREC
 
    Lot F105. Ce que les rituels qui n'étaient pas jouables entièrement
    demandaient :
    - des cibles dont le nombre ou les valeurs dépendent de X (Agadeem's
      Awakening : « mana value X or less », toutes de valeurs différentes ;
      Reunion of the House : une force totale ; Behold the Sinister Six : des
-     noms différents) — X est annoncé avant les cibles (js/forgeInstantsG.js) ;
+     noms différents) — X est annoncé avant les cibles (js/forge/cartes/forgeInstantsG.js) ;
    - ce que le coût a défaussé (`Discarded$Valid`, Grab the Prize) ;
    - un sort lancé depuis l'exil (`Count$Foretold`, Haunting Voyage,
      Starnheim Unleashed) ;
@@ -31,7 +31,7 @@ emplacementForge = (g => function (t, face) {
   if (t.TargetsWithDifferentCMC === 'True') r.restr = {...(r.restr || {}), cmcDiff: true};
   if (t.TargetsWithDifferentNames === 'True') r.restr = {...(r.restr || {}), noms: true};
   if (/^\d+$/.test(t.MaxTotalTargetPower || '')) r.puissanceMax = +t.MaxTotalTargetPower;
-  /* « Mana value X or less » : X s'annonce avant les cibles (js/forgeInstantsG.js). */
+  /* « Mana value X or less » : X s'annonce avant les cibles (js/forge/cartes/forgeInstantsG.js). */
   if (/cmc(LE|GE|EQ|LT|GT)X\b/.test(t.ValidTgts || '')) {
     r.xCibles = true;
     const expr = t.TargetMax != null && !/^\d+$/.test(t.TargetMax) ? String(face.svars[t.TargetMax] || t.TargetMax) : null;

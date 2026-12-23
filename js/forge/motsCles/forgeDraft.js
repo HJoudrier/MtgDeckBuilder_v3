@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeDraft.js — Lot F218 : « draft a card from CARDNAME's spellbook »
+   js/forge/motsCles/forgeDraft.js — Lot F218 : « draft a card from CARDNAME's spellbook »
    (Alchemy)
 
    Trois cartes tirées au hasard dans le grimoire, que le script énumère
    (`Spellbook$`) ; le joueur en garde une, conjurée dans sa main. Les noms
    que Forge écrit avec un point-virgule (« Boseiju; Who Endures ») prennent
-   leur virgule. Comme pour `MakeCard` (js/forgeAlchemie.js), une carte dont
+   leur virgule. Comme pour `MakeCard` (js/forge/motsCles/forgeAlchemie.js), une carte dont
    l'appareil n'a pas le script ne se tire pas ; s'il n'en a aucun, rien
    n'arrive, et le journal le dit.
    ===================================================================== */

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeHeist.js — Lot F219 : « heist target opponent's library »
+   js/forge/motsCles/forgeHeist.js — Lot F219 : « heist target opponent's library »
    (Alchemy)
 
    Trois cartes non-terrain tirées au hasard dans la bibliothèque visée ; on
@@ -9,7 +9,7 @@
    vols de suite.
 
    La permission est celle qu'une carte se donne à elle-même
-   (js/jeuPermis.js) : une statique ajoutée à la définition du double, qui
+   (js/jeu/jeuPermis.js) : une statique ajoutée à la définition du double, qui
    ne joue qu'en exil.
    ===================================================================== */
 

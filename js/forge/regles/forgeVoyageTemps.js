@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeVoyageTemps.js — « time travel »
+   js/forge/regles/forgeVoyageTemps.js — « time travel »
 
    Lot F169. Pour chaque carte suspendue qu'on possède et chaque permanent
    qu'on contrôle avec un marqueur de temps, on en ajoute un ou on en retire un

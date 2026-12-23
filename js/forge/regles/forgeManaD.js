@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeManaD.js — Dépenser du mana d'une autre couleur, et en compter la dépense
+   js/forge/regles/forgeManaD.js — Dépenser du mana d'une autre couleur, et en compter la dépense
 
    Lot F84 :
    - `ManaConvert | ManaConversion$ AnyType->AnyColor` (Chromatic Orrery,
      Mycosynth Lattice, Oath of Nissa) et `C->AnyColor` (Abstruse
      Appropriation) : « you may spend mana as though it were mana of any
-     color ». Le solveur de js/jeuMana.js apparie des sources à des couleurs :
+     color ». Le solveur de js/jeu/jeuMana.js apparie des sources à des couleurs :
      chaque source du joueur concerné offre alors toutes les couleurs, en
      gardant les siennes. Le mana versé dans la réserve est celui de la
      couleur payée. `ValidPlayer$`, `ValidSA$ Spell`, `ValidCard$` (le type du

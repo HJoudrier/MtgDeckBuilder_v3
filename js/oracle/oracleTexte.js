@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/oracleTexte.js — Préparer le texte oracle pour le compilateur
+   js/oracle/oracleTexte.js — Préparer le texte oracle pour le compilateur
 
    Le compilateur d'oracle ne lit pas le texte tel qu'il s'imprime : il lit
    une forme réduite, où la carte se nomme `~`, où le texte de rappel a
@@ -94,7 +94,7 @@ function propositionsOracle(phrase) {
 }
 
 /* La face que le moteur joue. Une carte à faces porte ses faces à part
-   (js/champsJeu.js) ; seule la première se joue au lot 1, le dos est
+   (js/oracle/champsJeu.js) ; seule la première se joue au lot 1, le dos est
    rapporté. Sans faces connues, le texte joint par ` // ` est ambigu : on
    n'en garde que la part de la première face si le nom en annonce deux. */
 function faceJouee(fiche) {

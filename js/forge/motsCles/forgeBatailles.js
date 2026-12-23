@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeBatailles.js — Les batailles (Siege) : points de défense,
+   js/forge/motsCles/forgeBatailles.js — Les batailles (Siege) : points de défense,
    protecteur, vaincre, lancer la face arrière
 
    Une bataille entre avec autant de marqueurs défense que son script en
@@ -39,7 +39,7 @@ defenseurDe = (g => function (P, def) {
 const bataillesAttaquables = (P, j) => P.champ.filter(id => { const o = obj(P, id); return o.ctrl === j && estType(o, 'battle') && o.protecteur != null; });
 
 /* Vaincue : exil, puis la face arrière se lance gratuitement. Rend vrai
-   si une bataille l'a été (js/jeuEtatsDeJeu.js). */
+   si une bataille l'a été (js/jeu/jeuEtatsDeJeu.js). */
 const CAP_DEFAITE = {genre: 'declenchee', texte: msg('cap.batailleVaincue'),
   effet: {ops: [{op: 'defaite'}], cibles: [], modes: null}};
 

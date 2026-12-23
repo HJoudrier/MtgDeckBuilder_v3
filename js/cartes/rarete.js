@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/rarete.js — La rareté d'une carte, et son filtre
+   js/cartes/rarete.js — La rareté d'une carte, et son filtre
 
    Scryfall dit la rareté en toutes lettres (`common`, `uncommon`, `rare`,
    `mythic`) ; l'atelier n'en garde que l'initiale, ce qui épargne trente mille

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExprD.js — Des quantités sur les joueurs
+   js/forge/lecture/forgeExprD.js — Des quantités sur les joueurs
 
    Lot F72. « The greatest life lost by a player this turn », « the number of
    opponents who drew two or more cards », « the dungeons you've completed » :

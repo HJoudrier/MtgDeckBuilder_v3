@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeManaB.js — Le mana, II
+   js/forge/regles/forgeManaB.js — Le mana, II
 
    Les sources et les règles de mana que les cartes les plus jouées en
    Commander portent :
    - une capacité de mana sous condition (Mox Opal : metalcraft) ;
    - depuis la main (Simian et Elvish Spirit Guide) : la source la plus
-     chère, prise en dernier par le planificateur (js/jeuMana.js) ;
+     chère, prise en dernier par le planificateur (js/jeu/jeuMana.js) ;
    - un mana qui rend le sort incontrecarrable (Delighted Halfling) ;
    - un montant calculé pour le mana reflété (Incubation Druid) ;
    - multikicker (Everflowing Chalice, Comet Storm), `Count$TimesKicked` ;
@@ -69,7 +69,7 @@ sourcesMana = (g => function (P, j, pour) {
 })(sourcesMana);
 
 /* Le sort payé avec le mana de Delighted Halfling ne peut être contrecarré
-   (js/jeuMana.js `paieMana()` pose la marque). */
+   (js/jeu/jeuMana.js `paieMana()` pose la marque). */
 incontrecarrable = (g => function (P, o) { return !!(o && o.nonContrable) || g(P, o); })(incontrecarrable);
 
 /* —— Multikicker ————————————————————————————————————————————————————— */

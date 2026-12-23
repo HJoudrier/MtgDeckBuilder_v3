@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMotsClesH.js — Des mots-clés de plus, pour EDHREC
+   js/forge/motsCles/forgeMotsClesH.js — Des mots-clés de plus, pour EDHREC
 
    Lot F117.
    - **Offering** (Blast-Furnace Hellkite) : sacrifier un permanent du type
@@ -28,7 +28,7 @@ motCleForge = (g => function (def, k, face, jetons) {
     const f = {...face, svars: {...face.svars, X: 'Sacrificed$CardManaCost'}};
     return capaciteForge(def, f, forgeTable(`AB$ ChangeZone | Cost$ ${m[1]} Sac<1/CARDNAME> | Origin$ Library | Destination$ Battlefield | ChangeType$ Creature.cmcEQX | ChangeNum$ 1 | SorcerySpeed$ True`), jetons);
   }
-  /* Reinforce:X:X G G — l'autre forme de js/forgeMotsClesD.js, où la quantité est celle de la variable. */
+  /* Reinforce:X:X G G — l'autre forme de js/forge/motsCles/forgeMotsClesD.js, où la quantité est celle de la variable. */
   if ((m = /^Reinforce:([A-Z]\w*):(.+)$/.exec(k)) && face.svars[m[1]] != null)
     return capaciteForge(def, face, forgeTable(`AB$ PutCounter | Cost$ ${m[2]} Discard<1/CARDNAME> | ActivationZone$ Hand | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ ${m[1]}`), jetons);
   if ((m = /^Mobilize:([A-Z]\w*)$/.exec(k)) && face.svars[m[1]] != null) {
@@ -40,7 +40,7 @@ motCleForge = (g => function (def, k, face, jetons) {
     return h && synthese(def, face, jetons, 'ChampionSort', {Mode: 'ChangesZone', Origin: 'Battlefield', Destination: 'Any', ValidCard: 'Card.Self'},
       'DB$ ChangeZone | Defined$ ChampionedCard | Origin$ Exile | Destination$ Battlefield');
   }
-  /* « Ward—Pay life equal to its power » : la vie se lit sur la créature gardée (js/jeuCoutsX.js `gardeAutre()`). */
+  /* « Ward—Pay life equal to its power » : la vie se lit sur la créature gardée (js/jeu/jeuCoutsX.js `gardeAutre()`). */
   if (/^Ward:PayLife<X\//.test(k)) { def.mots |= MOT.GARDE; def.params.garde = 0; def.params.gardeAutre = {vie: 0, vieForce: true}; return true; }
   return g(def, k, face, jetons);
 })(motCleForge);

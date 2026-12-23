@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRemplacementsD.js — Les remplacements, IV
+   js/forge/regles/forgeRemplacementsD.js — Les remplacements, IV
 
    Des remplacements de Forge que les cartes les plus jouées en Commander
    portent :
@@ -31,7 +31,7 @@ function infoRemp(face, nom, f) {
   return m.get(nom);
 }
 
-/* Les formes de ce fichier, après celles de js/forgeRemplacementsC.js. */
+/* Les formes de ce fichier, après celles de js/forge/regles/forgeRemplacementsC.js. */
 formeRemplacementC = (g => function (face, r) { return g(face, r) || formeRemplacementD(face, r); })(formeRemplacementC);
 
 function formeRemplacementD(face, r) {
@@ -104,7 +104,7 @@ quantiteRemplacee = (g => function (P, evenement, n, quoi) {
 })(quantiteRemplacee);
 
 /* « If you would put one or more counters » (`ValidSource$ You`) : le
-   contrôleur de la source, pas la source (js/forgeRemplacements.js
+   contrôleur de la source, pas la source (js/forge/regles/forgeRemplacements.js
    `quantiteRemplacee()`). */
 function sourceDeMarqueurs(P, v, s, h, env) {
   if (!v) return true;
@@ -115,7 +115,7 @@ function sourceDeMarqueurs(P, v, s, h, env) {
 
 /* —— La vie perdue ———————————————————————————————————————————————————— */
 
-/* Ce qu'un joueur perd vraiment (js/jeuOpsA.js, js/forgeEffetsB.js) :
+/* Ce qu'un joueur perd vraiment (js/jeu/jeuOpsA.js, js/forge/regles/forgeEffetsB.js) :
    doublé pendant le tour de Bloodletter of Aclazotz, arrêté à 1 par Angel's
    Grace (`Result$ LT1`, « LimitMax.Difference »). Payer de la vie n'est
    pas une perte qu'on remplace. */
@@ -137,7 +137,7 @@ function vieReduite(P, j, n, degats) {
 /* —— Le tour en plus, la meule, la prolifération ————————————————————— */
 
 /* « If an opponent would begin an extra turn, that player skips that turn
-   instead » (js/jeuPartie.js). */
+   instead » (js/jeu/jeuPartie.js). */
 function tourEnPlusSaute(P, j) {
   const ok = remplacementsPour(P, 'tourSaute', j).length > 0;
   if (ok) jn(P, 'jn.sauteTourEnPlus', {jo: P.joueurs[j].nom});
@@ -163,7 +163,7 @@ OPS.prolifere = (g => function* (P, op, ctx) {
 /* —— L'exil au lieu du cimetière, avec une suite ————————————————————— */
 
 /* « Instead exile it and you gain 2 life » : l'objet va en exil, la chaîne
-   qui suit attend son tour (js/forgeRemplacementsC.js `P.suitesRemp`). */
+   qui suit attend son tour (js/forge/regles/forgeRemplacementsC.js `P.suitesRemp`). */
 destinationRemplacee = (g => function (P, o, depuis, vers) {
   if (vers === 'cimetiere') {
     for (const x of remplacementsEnJeu(P)) {

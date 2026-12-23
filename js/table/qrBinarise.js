@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/qrBinarise.js — D'une image de caméra à du noir et du blanc
+   js/table/qrBinarise.js — D'une image de caméra à du noir et du blanc
 
    Un écran filmé n'est jamais noir sur blanc : reflets, dégradés,
    compression. Un seuil unique raterait la moitié de l'image. On découpe en

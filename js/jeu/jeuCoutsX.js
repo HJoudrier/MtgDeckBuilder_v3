@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/jeuCoutsX.js — Les coûts dont la quantité est X, et ceux qui
+   js/jeu/jeuCoutsX.js — Les coûts dont la quantité est X, et ceux qui
    touchent la carte elle-même
 
    « Remove X +1/+1 counters », « pay X life », « sacrifice X Spirits » :
-   le coût lu par js/forgeCout.js garde `'X'` à la place du nombre (ou
+   le coût lu par js/forge/regles/forgeCout.js garde `'X'` à la place du nombre (ou
    `'All'` : « remove all counters »). Avant de juger ou de payer, on le
    résout (`coutResolu()`) : X est celui du sort, ou celui qu'on choisit en
    activant, jamais plus que ce qu'on peut payer (`maxXAutre()`).
@@ -83,7 +83,7 @@ function* paieAutreX(P, j, o, c) {
 
 /* La part non-mana de la garde des permanents adverses ciblés
    (« Ward—Discard a card », « Ward—Pay 3 life »), réunie, ou `null`. Comme
-   la garde en mana (js/jeuLancer.js `coutDeGarde()`), elle s'ajoute au
+   la garde en mana (js/jeu/jeuLancer.js `coutDeGarde()`), elle s'ajoute au
    coût du sort — simplification annoncée. */
 function gardeAutre(P, j, effets) {
   let r = null;
@@ -126,7 +126,7 @@ function* cumulEffet(P, ctx, s) {
 }
 
 /* L'entretien cumulatif payé en vie ou en sacrifices, autant de fois
-   qu'il y a de marqueurs d'âge (js/jeuVariantes.js `OPS.cumul`). */
+   qu'il y a de marqueurs d'âge (js/jeu/jeuVariantes.js `OPS.cumul`). */
 function* cumulAutre(P, ctx, s) {
   const a = s.def.cumulAutre, k = s.marq.age;
   const c = {...(a.vie ? {vie: a.vie * k} : {}), ...(a.sac ? {sac: {...a.sac, n: a.sac.n * k}} : {})};

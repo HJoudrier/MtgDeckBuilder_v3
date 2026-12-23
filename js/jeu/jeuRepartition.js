@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuRepartition.js — Répartir des blessures : celui qui les inflige décide
+   js/jeu/jeuRepartition.js — Répartir des blessures : celui qui les inflige décide
 
    Un attaquant bloqué par plusieurs créatures, un bloqueur qui en arrête
    plusieurs, un sort qui divise ses blessures entre ses cibles : à chaque
@@ -7,7 +7,7 @@
    pose ce choix, une cible après l'autre ; la dernière reçoit ce qui reste.
    Un joueur automatique répond par `defaut` — la répartition la plus utile
    que le moteur calcule —, un humain voit les boutons de la question
-   `repartit` (js/tableQuestions.js).
+   `repartit` (js/table/tableQuestions.js).
    ===================================================================== */
 
 /* Les parts d'un total, une question par cible sauf la dernière. `parts` :

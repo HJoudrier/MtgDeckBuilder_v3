@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRemplacementsB.js — Les remplacements de Forge, suite, et
+   js/forge/regles/forgeRemplacementsB.js — Les remplacements de Forge, suite, et
    quelques déclencheurs de plus
 
    « You can't lose the game » (Platinum Angel), « skip your draw step »,
@@ -8,7 +8,7 @@
    Rector), et les déclencheurs de scry, surveil, dé lancé, monstruosité.
    ===================================================================== */
 
-/* Les formes de plus, lues par js/forgeRemplacements.js `formeRemplacement()`. */
+/* Les formes de plus, lues par js/forge/regles/forgeRemplacements.js `formeRemplacement()`. */
 function formeRemplacementB(r) {
   if (r.Event === 'GameLoss' && r.Layer === 'CantHappen') return 'nePerdPas';
   /* « Your opponents can't win the game » : sans effet propre — un joueur
@@ -38,7 +38,7 @@ function etapeSautee(P, e) {
 
 /* Le flashback accordé jusqu'à la fin du tour (« target instant card in
    your graveyard gains flashback ») : une marque sur la carte, que
-   js/jeuVariantesB.js `lancableDuCimetiere()` lit. */
+   js/jeu/jeuVariantesB.js `lancableDuCimetiere()` lit. */
 function flashbackAccorde(P, o) { return !!o && o.flashbackTemp === P.tour; }
 
 forgeMode('Scry', ['ValidPlayer'], (P, t, e, s, env) => e.t === 'scry' && joueurOuRien(P, e.joueur, t.ValidPlayer, s, env));

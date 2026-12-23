@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeAlias.js — Ce que Forge a tiré de « Pump »
+   js/forge/forgeAlias.js — Ce que Forge a tiré de « Pump »
 
    Le 15 novembre 2026 (commit 50b6a8f), Forge a renommé les « Pump » qui
    n'étaient pas des pompes, en quatre effets :
@@ -10,8 +10,8 @@
    - `Nothing` : un nom de mode, un `UnlessCost$`, une condition, l'effet
      vrai étant dans la suite.
    Ces scripts se jouaient hier sous le nom de Pump : on les rejoue par le
-   même chemin, enveloppes comprises (la tenue de compte, js/forgeEmpreinte.js ;
-   `AtEOT$`, js/forgeEffetsF.js). Ce fichier se charge après tous les autres
+   même chemin, enveloppes comprises (la tenue de compte, js/forge/regles/forgeEmpreinte.js ;
+   `AtEOT$`, js/forge/regles/forgeEffetsF.js). Ce fichier se charge après tous les autres
    `forge*.js`, pour que Pump soit complet quand on le recopie.
 
    Rien de ce qui pompe n'est gardé : Forge n'en lit rien dans ces effets.
@@ -38,7 +38,7 @@ API_TIREES_DE_PUMP.filter(n => n !== 'EndOfTurn').forEach(n => API_ENTREE.add(n)
 
 /* « Return all creature cards of the chosen type » (Patriarch's Bidding) :
    retenir chaque carte de la zone, le champ par défaut, qui répond au
-   filtre. Forge l'écrivait `PumpAll | RememberPumped$` (js/forgeMemoire.js). */
+   filtre. Forge l'écrivait `PumpAll | RememberPumped$` (js/forge/forgeMemoire.js). */
 FORGE_API.Bookkeeping.gen = (g => function* (P, t, env) {
   if (t.RememberAll) {
     String(t.RememberZone || 'Battlefield').split(',').map(z => ZONES_FORGE[z.trim()]).filter(Boolean).forEach(zone =>

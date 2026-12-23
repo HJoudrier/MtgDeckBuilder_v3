@@ -1,16 +1,16 @@
 /* =====================================================================
-   js/forgeWarp.js — Warp, depuis la main et depuis le cimetière
+   js/forge/motsCles/forgeWarp.js — Warp, depuis la main et depuis le cimetière
 
    Lot F113. Le coût de warp peut porter plus que du mana (Timeline Culler :
    « Warp—{B}, Pay 2 life »), et une statique peut permettre de lancer la
    carte depuis son cimetière, par son warp seulement (« You may cast this
    card from your graveyard using its warp ability »). Cette permission ne
    rend pas la carte lançable à son coût ordinaire : elle ne sert que la
-   variante, d'où sa mise à l'écart des permissions de jeu (js/jeuPermis.js).
+   variante, d'où sa mise à l'écart des permissions de jeu (js/jeu/jeuPermis.js).
 
    `MayPlayPlayer$ CardOwner` (Suspend // Aggression : « its owner may play it »)
    se lit aussi ici : le propriétaire de la carte, non le contrôleur de l'effet,
-   se sert de la permission (js/jeuPermis.js `joueurDuPermis()`).
+   se sert de la permission (js/jeu/jeuPermis.js `joueurDuPermis()`).
    ===================================================================== */
 
 /* La statique qui ouvre le cimetière à la variante warp. */

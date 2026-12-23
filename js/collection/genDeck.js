@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/genDeck.js — Le générateur de deck : les cartes à jouer
+   js/collection/genDeck.js — Le générateur de deck : les cartes à jouer
 
    Monter un deck avec ce qu'on possède, sans rien réécrire de la notation
    que l'atelier fait déjà pour ses suggestions : le deck neuf devient le deck
-   ouvert, et `noteCarte()` (js/notation.js) juge chaque carte de la
+   ouvert, et `noteCarte()` (js/suggestions/notation.js) juge chaque carte de la
    collection contre ce qu'il contient — liens de synergie, rôles manquants,
    courbe de mana. On ajoute les meilleures par petits lots et on recommence
    à noter : une carte posée change le prix de celles qui restent, et c'est
@@ -11,7 +11,7 @@
 
    L'archétype visé n'entre pas dans `noteCarte()` : il pèse ici, en bonus,
    sur les cartes que le thème EDHREC compte. Les terrains viennent après,
-   une fois les couleurs connues (js/genTerrains.js).
+   une fois les couleurs connues (js/collection/genTerrains.js).
 
    Le deck neuf est installé comme deck ouvert sans passer par
    `activerDeck()` : celui-ci lance un recalcul complet des suggestions, qu'il

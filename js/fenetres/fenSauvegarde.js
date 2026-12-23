@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenSauvegarde.js — Les sections « Sauvegarde » et « Catalogue » des paramètres
+   js/fenetres/fenSauvegarde.js — Les sections « Sauvegarde » et « Catalogue » des paramètres
 
    Ce que l'appareil garde, ce qu'il a coûté d'octets, et les gestes qui
    agissent au clic : enregistrer, exporter, restaurer un fichier, télécharger

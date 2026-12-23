@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeJourNuit.js — Lot F220 : le jour et la nuit, par effet
+   js/forge/regles/forgeJourNuit.js — Lot F220 : le jour et la nuit, par effet
 
    « It becomes day », « it becomes night », « if it's night, it becomes
    day ; otherwise, it becomes night » (`DayTime`, `Value$ Day|Night|Switch`),
@@ -9,7 +9,7 @@
    (`CantChangeDayTime`).
 
    Le passage de rien au jour n'est pas un changement (règle 726.2) : il ne
-   déclenche rien. Le changement du début de tour (js/jeuFacesB.js) passe par
+   déclenche rien. Le changement du début de tour (js/jeu/jeuFacesB.js) passe par
    la même porte, pour que la statique qui l'interdit et le déclencheur le
    voient aussi.
    ===================================================================== */

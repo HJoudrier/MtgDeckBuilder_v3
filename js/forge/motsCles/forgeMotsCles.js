@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMotsCles.js — Les mots-clés de Forge (`K:`)
+   js/forge/motsCles/forgeMotsCles.js — Les mots-clés de Forge (`K:`)
 
    `K:Flying`, `K:Protection from red`, `K:Ward:2`, `K:Equip:1 W`,
    `K:Flashback:3 R`, `K:etbCounter:P1P1:2`… Un mot-clé simple devient un
@@ -62,7 +62,7 @@ function motCleForge(def, k, face, jetons) {
   }
   /* La protection contre autre chose qu'une couleur : un filtre de Forge
      (`K:Protection:Artifact`, `Protection from creatures`), que
-     js/jeuCibles.js `protegeContre()` juge contre la source. */
+     js/jeu/jeuCibles.js `protegeContre()` juge contre la source. */
   const pf = protectionFiltre(tete, reste);
   if (pf) {
     def.mots |= MOT.PROTECTION;
@@ -72,7 +72,7 @@ function motCleForge(def, k, face, jetons) {
   }
   switch (tete) {
     /* La garde : du mana générique, et ce qu'on paie d'autre (« Ward—Discard a
-       card », « Ward—{2}, Pay 2 life ») — js/jeuCoutsX.js `gardeAutre()`. */
+       card », « Ward—{2}, Pay 2 life ») — js/jeu/jeuCoutsX.js `gardeAutre()`. */
     case 'Ward': {
       const c = reste.length === 1 ? coutForge(reste[0]) : null, autre = c && autresCout(c.cout);
       if (!c || c.cout.mana.total !== c.cout.mana.generique || c.cout.mana.x || aCoutX(c.cout) ||
@@ -85,13 +85,13 @@ function motCleForge(def, k, face, jetons) {
       const c = coutForge(reste[0]);
       if (!c) return false;
       def.equipe = c.cout.mana;
-      /* Le reste du coût (« Equip—Discard a card », « {2}, pay 2 life ») se paie avec le mana (js/jeuActions.js `equipe()`). */
+      /* Le reste du coût (« Equip—Discard a card », « {2}, pay 2 life ») se paie avec le mana (js/jeu/jeuActions.js `equipe()`). */
       const autre = autresCout(c.cout);
       if (autre) def.equipeAutre = autre;
       return true;
     }
     /* « Flashback—Sacrifice three creatures », « {1}{U}, Pay 3 life » : le
-       reste du coût se paie avec le mana (js/jeuVariantes.js). */
+       reste du coût se paie avec le mana (js/jeu/jeuVariantes.js). */
     case 'Flashback': {
       const c = coutForge(reste[0]), autre = c && autresCout(c.cout);
       if (!c || (autre && Object.keys(autre).some(k => !/^(sac|vie|defausse|engageAutres|contemple|exileCimetiere)$/.test(k)))) return false;
@@ -103,7 +103,7 @@ function motCleForge(def, k, face, jetons) {
       const g = genreMarqueur(reste[0]), n = reste[1] === 'X' ? 'X' : /^\d+$/.test(reste[1] || '') ? +reste[1] : null;
       if (n != null && reste.length <= 2) { def.entree = Object.assign(def.entree || {}, {marqueurs: n, genre: g}); return true; }
       /* Un nombre calculé (`Y`, une SVar), ou une condition (`CheckSVar$
-         WasKicked`) : lus à l'entrée par js/jeuOpsB.js `metEnJeu()`. */
+         WasKicked`) : lus à l'entrée par js/jeu/jeuOpsB.js `metEnJeu()`. */
       if (!reste[1] || reste.length > 4) return false;
       const cond = reste[2] ? forgeTable(reste[2]) : null;
       if (cond && Object.keys(cond).some(k => !/^(CheckSVar|SVarCompare|ValidCard|IsPresent|PresentCompare|Adamant|Revolt)$/.test(k))) return false;
@@ -141,9 +141,9 @@ function motCleForge(def, k, face, jetons) {
       def.suspension = {n: +reste[0], cout: c.mana}; return true;
     }
     case 'Convoke': def.params.convocation = true; return !reste.length;
-    /* « You may cast this spell as though it had flash if you pay {2} more » : un coût de plus pour la vitesse d'un éphémère (js/forgeRituels.js). */
+    /* « You may cast this spell as though it had flash if you pay {2} more » : un coût de plus pour la vitesse d'un éphémère (js/forge/cartes/forgeRituels.js). */
     case 'MayFlashCost': { const c = reste.length === 1 ? coutForge(reste[0]) : null; if (!c) return false; def.mayFlashCost = c.cout; return true; }
-    /* Des coûts additionnels, l'un ou l'autre (js/jeuVariantes.js) ; un seul, et c'est lui qui est dû (Dusk Rose Reliquary). */
+    /* Des coûts additionnels, l'un ou l'autre (js/jeu/jeuVariantes.js) ; un seul, et c'est lui qui est dû (Dusk Rose Reliquary). */
     case 'AlternateAdditionalCost': {
       const cs = reste.map(x => coutForge(x));
       if (reste.length > 3 || cs.some(c => !c || c.cout.sacSoi || c.cout.exileSoi)) return false;
@@ -167,7 +167,7 @@ function motCleForge(def, k, face, jetons) {
       if (autre) def.cumulAutre = autre; else def.cumul = c.cout.mana;
       def.capacites.push(CAP_CUMUL); return true;
     }
-    /* Une saga : un effet par chapitre (js/jeuFaces.js `ajouteLore()`). */
+    /* Une saga : un effet par chapitre (js/jeu/jeuFaces.js `ajouteLore()`). */
     case 'Chapter': {
       const ch = String(reste[1] || '').split(',').map(n => effetForge(face, forgeSousCapacite(face, n.trim()), jetons));
       if (!ch.length || ch.some(e => !e) || ch.length !== +reste[0]) return false;
@@ -188,7 +188,7 @@ function motCleForge(def, k, face, jetons) {
     case 'Affinity': if (!reste[0]) return false; def.params.affinite = reste[0]; return true;
   }
   /* La traversée (`Landwalk:Swamp`, `Landwalk:Land.Legendary`) : un filtre
-     de terrain, que js/jeuCombat.js juge chez le défenseur. */
+     de terrain, que js/jeu/jeuCombat.js juge chez le défenseur. */
   if (tete === 'Landwalk' && reste[0]) {
     def.params.passage = [...(def.params.passage || []), reste[0]];
     return true;
@@ -199,12 +199,12 @@ function motCleForge(def, k, face, jetons) {
     const v = m[1] ? m[1][0].toUpperCase() + m[1].slice(1) : reste[0];
     if (!v) return false;
     /* « Enchant creature card in a graveyard » (Animate Dead) : la cible
-       est dans un cimetière (js/forgeMemoire.js `auraOrpheline()`). */
+       est dans un cimetière (js/forge/forgeMemoire.js `auraOrpheline()`). */
     const cim = /\.inZoneGraveyard$/.test(v);
     def.aura = cim ? descForge(v.replace(/\.inZoneGraveyard$/, ''), 'Graveyard') : descForge(v);
     return true;
   }
-  /* La traîne (js/forgeTraine.js). */
+  /* La traîne (js/forge/regles/forgeTraine.js). */
   const t = motCleTraine(def, k, face, jetons, tete, reste);
   if (t != null) return t;
   const t2 = motCleTraineB(def, k, face, jetons, tete, reste);

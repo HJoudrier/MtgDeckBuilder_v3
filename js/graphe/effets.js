@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/effets.js — Qualifier un déclencheur, un effet, et les accorder
+   js/graphe/effets.js — Qualifier un déclencheur, un effet, et les accorder
 
    Un déclencheur restreint — « whenever you cast a turtle spell » — ne doit pas
    se relier à tous les sorts du deck. Le sous-type se lit à sa place, entre

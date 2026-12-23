@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/graphe.js — Visualisation circulaire interactive des capacités
+   js/graphe/graphe.js — Visualisation circulaire interactive des capacités
    ===================================================================== */
 
 function graphCards() {

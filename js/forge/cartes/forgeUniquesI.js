@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeUniquesI.js — Lot F210 : préparée, portes, permissions de
+   js/forge/cartes/forgeUniquesI.js — Lot F210 : préparée, portes, permissions de
    terrain, batailles, compagnons, copies attachées
 
-   - `IsPrepared` : la créature préparée (`o.prepare`, js/forgeDurees.js) ;
+   - `IsPrepared` : la créature préparée (`o.prepare`, js/forge/regles/forgeDurees.js) ;
    - `Count$UnlockedDoors` : les portes ouvertes des Rooms qu'on contrôle,
      deux pour une Room entièrement déverrouillée ;
    - `LandPlayed | ValidSA$ SpellAbility.MayPlaySource` (Serra Paragon) : le
@@ -18,7 +18,7 @@
 
 proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   if (p === 'IsPrepared') return !!o.prepare;
-  /* Le protecteur d'une bataille (js/forgeBatailles.js) : un adversaire de qui juge. */
+  /* Le protecteur d'une bataille (js/forge/motsCles/forgeBatailles.js) : un adversaire de qui juge. */
   if (p === 'OppProtect') return o.zone === 'champ' && o.protecteur != null && o.protecteur !== ctrl;
   return g(P, o, p, c, src, ctrl, env);
 })(proprieteDesignee);
@@ -42,7 +42,7 @@ forgeSait('expr', 'Count$UnlockedDoors');
 
 /* —— Le terrain joué par permission ———————————————————————————————————— */
 
-/* La source de la permission se note à la pose (`permisSrc`, js/forgeDeclencheursC.js) ; un terrain joué de la main l'efface. */
+/* La source de la permission se note à la pose (`permisSrc`, js/forge/regles/forgeDeclencheursC.js) ; un terrain joué de la main l'efface. */
 joueTerrain = (g => function* (P, j, a) {
   const k = obj(P, a.id) && P.cartes[obj(P, a.id).cid];
   if (k && !a.depuis) delete k.permisSrc;

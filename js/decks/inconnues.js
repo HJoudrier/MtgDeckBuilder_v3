@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/inconnues.js — Les cartes importées sans fiche, complétées par l'archive
+   js/decks/inconnues.js — Les cartes importées sans fiche, complétées par l'archive
 
    Une carte qu'un import n'a trouvée nulle part naît « inconnue » : type
    « Inconnu », ni coût, ni texte, ni visuel. Elle se range alors dans

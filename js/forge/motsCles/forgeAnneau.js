@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeAnneau.js — L'Anneau vous tente, aux quatre niveaux
+   js/forge/motsCles/forgeAnneau.js — L'Anneau vous tente, aux quatre niveaux
 
    « The Ring tempts you » (règle 701.52) : on choisit un porteur, et
    chaque tentation monte d'un niveau, au plus quatre. Le premier niveau
    (légendaire, pas bloquée par une créature de plus grande force) vit dans
-   js/jeuCaracteristiques.js et js/jeuCombat.js. Les trois autres sont des
+   js/jeu/jeuCaracteristiques.js et js/jeu/jeuCombat.js. Les trois autres sont des
    déclencheurs du joueur, que ce fichier écrit comme un script de Forge et
    pose en effet permanent à son premier passage :
    - 2 : quand le porteur attaque, piocher puis défausser ;

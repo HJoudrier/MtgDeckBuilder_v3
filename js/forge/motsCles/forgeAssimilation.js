@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeAssimilation.js — Lot F222 : assimiler (Star Trek)
+   js/forge/motsCles/forgeAssimilation.js — Lot F222 : assimiler (Star Trek)
 
    « Put it onto the battlefield under your control with a +1/+1 counter.
    It's a Borg artifact creature and loses all other creature types » ; un

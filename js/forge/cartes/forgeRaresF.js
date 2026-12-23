@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresF.js — Lots F322 et F323 : des filtres et des quantités
+   js/forge/cartes/forgeRaresF.js — Lots F322 et F323 : des filtres et des quantités
    que le moteur ne savait pas juger
 
    - F322 : une force paire ou impaire (Kianne, Zimone's Hypothesis) ; blessé
@@ -51,7 +51,7 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
     case 'powerOdd': return ((c.force || 0) & 1) === 1;
     case 'webSlinged': return o.varianteLance === 'toile';
     case 'FoughtThisTurn': return !!P && o.combatTour === P.tour;
-    /* Au choix des cibles, l'évènement attend dans `P.evtCible` (js/forgeArtefactsD.js). */
+    /* Au choix des cibles, l'évènement attend dans `P.evtCible` (js/forge/cartes/forgeArtefactsD.js). */
     case 'SharesCMCWith TriggeredCard': { const x = P ? objetEvt(P, {evt: (env && env.ctx && env.ctx.evt) || P.evtCible}) : null; return !!x && mvDe(x) === mvDe(o); }
     case 'CrewedBySourceThisTurn': return !!P && !!src && !!o.equipagePar && o.equipagePar.tour === P.tour && o.equipagePar.ids.includes(src.id);
     case 'CanEnchantRemembered': return !!P && !!o.def.aura && memoObjets(P, env).some(h => h.zone === 'champ' && correspondBase(P, h, o.def.aura, o, ctrl));
@@ -85,7 +85,7 @@ FORGE_MODES.AttackerBlockedByCreature = (j => (P, t, e, s, env) => {
 
 forgeSait('filtre', 'powerEven', 'powerOdd', 'webSlinged', 'FoughtThisTurn', 'SharesCMCWith TriggeredCard', 'CrewedBySourceThisTurn', 'CanEnchantRemembered',
   'OwnedBy TriggeredCardOwner', 'LessPowerThanAttacker', 'LessPowerThanBlocker',
-  /* Les blocages du tour savent déjà ces deux filtres pour n'importe quel genre (js/forgeInstantsE.js). */
+  /* Les blocages du tour savent déjà ces deux filtres pour n'importe quel genre (js/forge/cartes/forgeInstantsE.js). */
   ...['Creature.Blue', 'Zombie'].flatMap(f => ['blockedValidThisTurn ' + f, 'blockedByValidThisTurn ' + f]));
 
 /* —— F323 : par cible ————————————————————————————————————————————————— */

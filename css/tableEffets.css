@@ -1,7 +1,7 @@
 /* =====================================================================
    Ce qui vise et ce qui frappe : les liens d'or de la pile et les flèches
-   du combat (js/tableFleches.js), les coups, les éclats, la carte tranchée
-   (js/tableCoups.js).
+   du combat (js/table/tableFleches.js), les coups, les éclats, la carte tranchée
+   (js/table/tableCoups.js).
 
    Comme table.css : aucune couleur en dur, seulement les variables des deux
    thèmes. L'or se mêle de blanc pour sa lueur — le laiton sombre du thème
@@ -13,7 +13,7 @@
 .tf{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;overflow:visible}
 .tf.tf-combat{z-index:20}
 
-/* Les liens d'or, en arcs électriques (js/tableEclairs.js) : une lueur suit
+/* Les liens d'or, en arcs électriques (js/table/tableEclairs.js) : une lueur suit
    le trajet lisse, deux éclairs se tordent autour, des ramifications en
    jaillissent, des étincelles y courent. Ceux d'un objet qu'on ne regarde
    pas pâlissent. */
@@ -55,7 +55,7 @@
 @keyframes tc-ciblee{0%,100%{box-shadow:0 0 0 2px var(--brass),0 0 8px 2px color-mix(in srgb,var(--brass) 50%,transparent)}
   50%{box-shadow:0 0 0 2px var(--brass),0 0 18px 6px color-mix(in srgb,var(--brass) 60%,transparent)}}
 
-/* Les coups (js/tableEclats.js, js/tableCoups.js) : la carte qui frappe part
+/* Les coups (js/table/tableEclats.js, js/table/tableCoups.js) : la carte qui frappe part
    en doublure sur le calque, l'original se cache dessous. */
 .tc.en-coup{visibility:hidden}
 .tmv .doublure,.tmv .moitie{pointer-events:none}

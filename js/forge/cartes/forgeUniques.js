@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeUniques.js — Lot F198 : ce qu'une seule carte demandait
+   js/forge/cartes/forgeUniques.js — Lot F198 : ce qu'une seule carte demandait
 
    - Threshold sur un déclencheur d'étape (De-Evolve), que la condition
-     générale juge déjà (js/forgeDeclencheursE.js) : il manquait la déclaration ;
+     générale juge déjà (js/forge/regles/forgeDeclencheursE.js) : il manquait la déclaration ;
    - un bouclier qui n'arrête que les dégâts de combat (Decorated Griffin) ;
    - les adversaires attaqués par le contrôleur de la carte du déclencheur
      (Militant Angel) ; les joueurs qui contrôlent exactement X créatures

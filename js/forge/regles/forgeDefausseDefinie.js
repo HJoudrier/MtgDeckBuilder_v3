@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDefausseDefinie.js — Défausser des cartes désignées
+   js/forge/regles/forgeDefausseDefinie.js — Défausser des cartes désignées
 
    Lot F114. `Discard | Mode$ Defined | DefinedCards$ …` : l'effet ne
    demande rien à personne, il défausse ce que la désignation donne — la

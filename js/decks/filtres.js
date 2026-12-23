@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/filtres.js — Les critères de la fenêtre « Filtres »
+   js/decks/filtres.js — Les critères de la fenêtre « Filtres »
 
    Les rôles cochés dans la section Deck, les champs texte et les bornes
    chiffrées. Un filtre posé une fois vaut partout : `carteFiltree()` filtre la

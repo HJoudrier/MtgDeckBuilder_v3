@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeMotsClesC.js — Les mots-clés de lancement, suite
+   js/forge/motsCles/forgeMotsClesC.js — Les mots-clés de lancement, suite
 
    Entwine, replicate, casualty, squad, offspring, blitz, warp : des
    façons de lancer de plus, que `variantesLancement()` propose à
-   `variantesSort()` (js/jeuVariantes.js) comme le kicker. Embalm,
+   `variantesSort()` (js/jeu/jeuVariantes.js) comme le kicker. Embalm,
    eternalize, encore, transmute, ninjutsu : des capacités qui s'activent
    depuis le cimetière ou la main. Plot : une action spéciale, comme le
    présage, qui exile la carte pour la lancer gratuitement plus tard.

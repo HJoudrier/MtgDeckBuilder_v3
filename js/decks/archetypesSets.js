@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/archetypesSets.js — Deux vocabulaires venus du dehors
+   js/decks/archetypesSets.js — Deux vocabulaires venus du dehors
 
    Les archétypes sont les thèmes d'EDHREC, les sets ceux que Scryfall publie.
    Ni l'un ni l'autre n'est écrit ici : les listes se chargent, se gardent dans
@@ -22,7 +22,7 @@ const FILTRES_VIDE = {
 };
 
 /* Bornes numériques : [clé min, clé max, champ de la carte]. Le libellé se
-   lit sous « filtre.borne. » suivi du champ (js/filtres.js). */
+   lit sous « filtre.borne. » suivi du champ (js/decks/filtres.js). */
 const FILTRES_BORNES = [
   ['forceMin', 'forceMax', 'force'],
   ['enduranceMin', 'enduranceMax', 'endurance'],
@@ -32,7 +32,7 @@ const FILTRES_BORNES = [
 
 /* ---------------------------------------------------------------------
    Archétypes établis par une base extérieure (thèmes EDHREC). L'index
-   est rempli par `chargerArchetypesEdhrec()` (js/edhrecThemes.js) et
+   est rempli par `chargerArchetypesEdhrec()` (js/suggestions/edhrecThemes.js) et
    conservé dans IndexedDB ; il reste vide tant qu'il n'a pas été chargé.
    --------------------------------------------------------------------- */
 
@@ -43,13 +43,13 @@ const ARCH_BASE = {
   themes:{},          // thèmes dont la liste de cartes est chargée : slug -> {n}
   index:new Map(),    // nom normalisé -> Set(slug)
   enCours:new Set(),  // thèmes en cours de chargement
-  lot:false           // un chargement de tous les thèmes est en cours (js/statsThemes.js) : ni sauvegarde ni repeint à chaque thème
+  lot:false           // un chargement de tous les thèmes est en cours (js/collection/statsThemes.js) : ni sauvegarde ni repeint à chaque thème
 };
 
 /* ---------------------------------------------------------------------
    Sets, sur le même principe que les archétypes : la liste vient de
    Scryfall et les cartes d'un set ne sont cherchées qu'au moment où on le
-   coche. Le tout est conservé dans IndexedDB par js/sets.js et reste
+   coche. Le tout est conservé dans IndexedDB par js/cartes/sets.js et reste
    vide tant qu'il n'a pas été chargé.
    --------------------------------------------------------------------- */
 

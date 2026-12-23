@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableJoueurs.js — Ce qu'on sait d'un joueur, d'un coup d'œil
+   js/table/tableJoueurs.js — Ce qu'on sait d'un joueur, d'un coup d'œil
 
    Les points de vie en grand ; en nombres, ce qu'on ne voit pas — les
    cartes en main, la bibliothèque — et ce qu'on ne déplie qu'à la demande :

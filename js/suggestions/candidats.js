@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/candidats.js — Des enregistrements de l'archive aux cartes candidates
+   js/suggestions/candidats.js — Des enregistrements de l'archive aux cartes candidates
 
    L'archive ne porte que des tableaux de champs : `carteDuCatalogue()` en fait
    une carte analysée, `completeDepuisRec()` complète une carte déjà connue.
@@ -46,7 +46,7 @@ function noterLegalArchive(c, rec) {
 }
 
 /* Ce que l'archive sait des éditions d'une carte, gardé sur la carte pour que
-   le filtre par set réponde sans réseau. `setsCarte()` (js/archetypesSets.js) le réunit
+   le filtre par set réponde sans réseau. `setsCarte()` (js/decks/archetypesSets.js) le réunit
    à ce que Scryfall rapporte et aux éditions possédées. */
 function noterSetsArchive(c, rec) {
   const codes = String(rec[CH.SET] || '').split(',').filter(Boolean);

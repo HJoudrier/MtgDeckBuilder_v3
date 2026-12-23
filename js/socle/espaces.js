@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/espaces.js — Les cinq espaces de l'atelier
+   js/socle/espaces.js — Les cinq espaces de l'atelier
 
    Neuf onglets à plat ne tenaient pas dans une barre : sur un téléphone,
    quatre restaient cachés derrière un défilement que rien ne signalait. Ils
@@ -8,7 +8,7 @@
    sous-onglets sous l'entête.
 
    Les neuf vues restent la seule vérité : `S.onglet` en nomme une,
-   `activerOnglet()` (js/entete.js) l'ouvre, la sauvegarde la retient. Un
+   `activerOnglet()` (js/interface/entete.js) l'ouvre, la sauvegarde la retient. Un
    espace n'est qu'un regroupement de vues, déduit de celle qui est ouverte :
    rien de neuf ne se sauvegarde, et une sauvegarde d'hier s'ouvre telle
    quelle.
@@ -78,7 +78,7 @@ function renderEspaces() {
 
 /* Le point d'un espace : une de ses vues travaille ou a vieilli pendant qu'on
    regarde ailleurs. Il reprend les deux points que `signalerTravail()`
-   (js/rendu.js) et `marqueOngletsPerimes()` (js/differe.js) posent sur les
+   (js/socle/rendu.js) et `marqueOngletsPerimes()` (js/socle/differe.js) posent sur les
    sous-onglets — lesquels sont cachés quand on est dans un autre espace. */
 function majPointsEspaces() {
   const courant = espaceDe(S.onglet);

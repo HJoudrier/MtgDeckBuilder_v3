@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/achats.js — Ce qu'il reste à acheter
+   js/collection/achats.js — Ce qu'il reste à acheter
 
    Le panier d'un deck, et la liste d'achats de tous les decks à la fois.
-   Les deux vivaient dans `js/outils.js` — « échapper, formater un prix,
+   Les deux vivaient dans `js/socle/outils.js` — « échapper, formater un prix,
    souffler un mot » — où ils n'avaient jamais eu leur place.
 
    Deux comptes distincts, et il faut s'en tenir à la distinction : le panier

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/apercu.js — L'aperçu volant sous le curseur
+   js/interface/apercu.js — L'aperçu volant sous le curseur
 
    Le visuel d'une carte paraît près du curseur dès qu'un nom est survolé, sans
    ouvrir de fiche. Il se replace pour ne pas sortir de l'écran, et se hisse

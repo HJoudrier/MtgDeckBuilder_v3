@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresR.js — Ce qu'on aurait reçu, changé en autre chose
+   js/forge/cartes/forgeRaresR.js — Ce qu'on aurait reçu, changé en autre chose
 
    Lot F346.
    - la vie : Archon of Coronation (« as long as you're the monarch, damage

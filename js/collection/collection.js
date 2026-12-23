@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/collection.js — La section Collection
+   js/collection/collection.js — La section Collection
 
    Ce que la collection retient une fois les filtres passés, la phrase qui dit
    ce que chacun écarte, et la grille paginée qui la montre.
@@ -27,7 +27,7 @@ function colorOK(card) {
 }
 
 /* Un exemplaire de plus ou de moins dans la collection. Le deck a les siens
-   — `addToDeck`, `removeFromDeck` (js/deck.js) — et le champ de recherche d'une
+   — `addToDeck`, `removeFromDeck` (js/decks/deck.js) — et le champ de recherche d'une
    section a besoin des deux gestes de ce côté-ci : ajouter la carte qu'on
    vient de trouver, ou revenir sur un ajout de trop. Le dernier exemplaire
    retire la carte plutôt que de la laisser à zéro : une carte possédée à zéro
@@ -58,7 +58,7 @@ function filtered() {
   const list = collectionCards().filter(e => carteRetenue(e.card));
   const f = fmt();
   list.forEach(e => e.usable = Math.min(e.qty, f.maxCopies));
-  /* Les comparateurs vivent maintenant dans `TRIS` (js/groupes.js), partagés
+  /* Les comparateurs vivent maintenant dans `TRIS` (js/decks/groupes.js), partagés
      avec le deck et les suggestions. Le tri par score demande une notation de
      la collection : elle n'a lieu qu'ici, quand ce tri est choisi, et se
      mémorise sous l'empreinte des suggestions. */

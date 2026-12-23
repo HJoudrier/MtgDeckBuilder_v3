@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/jeuActions.js — Exécuter une action choisie à la priorité
+   js/jeu/jeuActions.js — Exécuter une action choisie à la priorité
 
    Jouer un terrain, lancer un sort (règle 601.2 : pile, modes, X, cibles,
    coût total, paiement), activer une capacité (602.2), équiper. Les
-   actions sont proposées par js/jeuLancer.js ; elles se jouent ici.
+   actions sont proposées par js/jeu/jeuLancer.js ; elles se jouent ici.
    ===================================================================== */
 
 /* Payer la part d'un coût qui n'est pas du mana : engager, sacrifier,
@@ -18,7 +18,7 @@ function* paieAutre(P, j, o, c) {
   if (c.retire) { o.marq[c.retire.genre] -= c.retire.n; P.ver++; emet(P, {t: 'marqueurRetire', id: o.id, genre: c.retire.genre, n: c.retire.n}); }
   if (c.engageAutres) {
     const ids = champDe(P, j).filter(x => !x.engage && x.id !== o.id && correspond(P, x, c.engageAutres.desc, o, j)).map(x => x.id);
-    /* Les créatures engagées : Station compte leur force (js/forgePaliers.js). */
+    /* Les créatures engagées : Station compte leur force (js/forge/motsCles/forgePaliers.js). */
     P.engagesCout = yield* choisitCartes(P, j, ids, c.engageAutres.n, msg('qv.engager'));
     P.engagesCout.forEach(id => engageObjet(P, obj(P, id)));
   }
@@ -29,7 +29,7 @@ function* paieAutre(P, j, o, c) {
   if (c.sac) {
     const ids = champDe(P, j).filter(x => correspond(P, x, c.sac.desc, o, j) && !sacrificeInterdit(P, x, true)).map(x => x.id);
     const choisis = c.sac.tout ? ids : yield* choisitCartes(P, j, ids, c.sac.n, msg('qv.sacrifier'), 'sacrifice');
-    /* « Equal to that creature's power » : ce que le coût a sacrifié, par son instantané (`Spawner>Sacrificed`, js/forgeFiltresE.js). */
+    /* « Equal to that creature's power » : ce que le coût a sacrifié, par son instantané (`Spawner>Sacrificed`, js/forge/lecture/forgeFiltresE.js). */
     P.coutPaye = {...(P.coutPaye || {}), sacrifies: choisis.map(id => instantane(P, obj(P, id)))};
     choisis.forEach(id => sacrifie(P, id));
   }
@@ -38,7 +38,7 @@ function* paieAutre(P, j, o, c) {
     /* « Discard a card at random » : le hasard du jeu choisit, non le joueur (Barbarian Bully). */
     const pris = c.defausse.aleatoire ? melangeHasard(P.rng, ids.slice()).slice(0, c.defausse.n)
       : yield* choisitCartes(P, j, ids, c.defausse.n, c.defausse.exil ? msg('qv.exilerMain') : msg('qv.defausser'), 'defausse');
-    /* « If the discarded card was a creature card » : ce que le coût a défaussé se lit à la résolution (`Discarded`, js/forgeFiltresE.js). */
+    /* « If the discarded card was a creature card » : ce que le coût a défaussé se lit à la résolution (`Discarded`, js/forge/lecture/forgeFiltresE.js). */
     const rendus = pris.map(id => { if (c.defausse.exil) return deplace(P, id, 'exil'); return defausseCarte(P, id, j); });
     P.coutPaye = {...(P.coutPaye || {}), defausses: rendus, ...(c.defausse.exil ? {exiles: [...((P.coutPaye || {}).exiles || []), ...rendus]} : {})};
   }
@@ -47,9 +47,9 @@ function* paieAutre(P, j, o, c) {
   if (c.exileCimetiere) {
     const ids = J.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.exileCimetiere.desc, o, j));
     const partis = (yield* choisitCartes(P, j, ids, c.exileCimetiere.n, msg('qv.exilerCimetiere'))).map(id => deplace(P, id, 'exil'));
-    /* Ce que le coût a exilé se lit à la résolution (`Exiled`, js/forgeDefiniD.js). */
+    /* Ce que le coût a exilé se lit à la résolution (`Exiled`, js/forge/lecture/forgeDefiniD.js). */
     P.coutPaye = {...(P.coutPaye || {}), exiles: [...((P.coutPaye || {}).exiles || []), ...partis]};
-    /* Fourrager (js/forgeDeclencheursG.js) : le coût payé est un évènement, que « whenever you forage » écoute. */
+    /* Fourrager (js/forge/regles/forgeDeclencheursG.js) : le coût payé est un évènement, que « whenever you forage » écoute. */
     if (c.exileCimetiere.forage) emet(P, {t: 'forage', joueur: j, source: o.id});
   }
   if (c.renvoie) {
@@ -84,14 +84,14 @@ function* lanceSort(P, j, a) {
   const v = varianteDe(P, j, o0, a.depuis, a.variante);
   if (!v) return false;
   /* La face jouée : l'arrière d'une carte modale, l'aventure, la face
-     cachée — l'objet sur la pile la porte (js/jeuFaces.js). */
+     cachée — l'objet sur la pile la porte (js/jeu/jeuFaces.js). */
   const d = v.def || o0.def;
   let cout0 = v.mana;
   const presageTour = o0.presageTour;
   if (a.variante === 'permis') permisUtilise(P, j, o0);
   const nid = deplace(P, a.id, 'pile');
   const s = obj(P, nid);
-  /* Lancée par un effet qui l'exile au lieu du cimetière (js/forgeEffetsE.js). */
+  /* Lancée par un effet qui l'exile au lieu du cimetière (js/forge/regles/forgeEffetsE.js). */
   if (o0.exilApres) s.exilApres = true;
   s.ctrl = j;
   if (d !== s.def) s.def = d;
@@ -105,7 +105,7 @@ function* lanceSort(P, j, a) {
     if (r != null && presageTour != null) obj(P, r).presageTour = presageTour;
     return false;
   };
-  /* Un sort dont les cibles se comptent en X : X se choisit avant elles (js/forgeInstantsG.js). */
+  /* Un sort dont les cibles se comptent en X : X se choisit avant elles (js/forge/cartes/forgeInstantsG.js). */
   let xAvant = null;
   if (d.sort && (d.cout.x || cout0.x) && sortXCibles(d.sort)) {
     xAvant = yield* choisitXAvant(P, j, s, d, cout0, nid);
@@ -114,7 +114,7 @@ function* lanceSort(P, j, a) {
   }
   let effets = [];
   if (d.sort) effets = yield* prepareEffets(P, j, s, d.sort, d.couleurs);
-  /* Splice : des cartes de la main greffent leurs effets (js/forgeMotsClesE.js). */
+  /* Splice : des cartes de la main greffent leurs effets (js/forge/motsCles/forgeMotsClesE.js). */
   if (d.sort && effets) cout0 = yield* epissures(P, j, s, d, cout0, effets);
   else if (d.aura) {
     const c = yield* choisitCibles(P, j, s, [{desc: d.aura, min: 1, max: 1}], d.couleurs, {aura: true});
@@ -140,15 +140,15 @@ function* lanceSort(P, j, a) {
   const garde = coutDeGarde(P, j, effets) - reductionParCibles(P, j, s, effets);
   const gen = Math.max(0, cout0.generique + garde);
   let cout = garde ? {...cout0, generique: gen, total: cout0.total + gen - cout0.generique} : cout0;
-  /* Strive : plus cher pour chaque cible de plus (js/forgeMotsClesD.js). */
+  /* Strive : plus cher pour chaque cible de plus (js/forge/motsCles/forgeMotsClesD.js). */
   if (d.strive) cout = coutStrive(P, j, s, d, effets, cout, x);
-  /* Escalate qui s'engage plutôt que de payer du mana (js/forgeRituelsE.js). */
+  /* Escalate qui s'engage plutôt que de payer du mana (js/forge/cartes/forgeRituelsE.js). */
   if (d.escaladeAutre) autre = coutEscaladeAutre(P, j, s, d, effets, autre);
-  /* Spree, Tiered, Escalate : le coût des modes choisis (js/forgeModes.js). */
+  /* Spree, Tiered, Escalate : le coût des modes choisis (js/forge/regles/forgeModes.js). */
   if (d.coutModes || d.escalade) cout = coutDesModes(P, j, s, d, effets, cout, x);
   if (!payableAvec(P, j, s, cout, x)) return annule();
   if (autre && !coutAutrePossible(P, j, s, autre)) return annule();
-  /* La garde payée autrement qu'en mana (js/jeuCoutsX.js). */
+  /* La garde payée autrement qu'en mana (js/jeu/jeuCoutsX.js). */
   const ga = gardeAutre(P, j, effets);
   if (ga && !coutAutrePossible(P, j, s, ga)) return annule();
   cout = yield* paieReductions(P, j, s, cout, x);
@@ -163,7 +163,7 @@ function* lanceSort(P, j, a) {
   P.coutPaye = null;
   if (autre) yield* paieAutre(P, j, s, autre);
   if (ga) yield* paieAutre(P, j, s, ga);
-  /* Une façon de lancer qui annonce X (Disrupting Shoal : la variante porte la valeur, js/forgeInstantsE.js). */
+  /* Une façon de lancer qui annonce X (Disrupting Shoal : la variante porte la valeur, js/forge/cartes/forgeInstantsE.js). */
   const annonce = /^altX(\d+)$/.exec(a.variante || '');
   if (annonce) x = +annonce[1];
   s.x = x;
@@ -214,7 +214,7 @@ function* activeCapacite(P, j, a) {
   } else {
     if (k.cout.mana.x) x = maxX(P, j, k.cout.mana);
     /* X dans le reste du coût : choisi, sans dépasser ce qu'on peut payer
-       (js/jeuCoutsX.js) ; « remove all counters » se compte ici. */
+       (js/jeu/jeuCoutsX.js) ; « remove all counters » se compte ici. */
     if (aCoutX(k.cout) && CHAMPS_X.some(([a, b]) => valeurX(k.cout, a, b) === 'X')) {
       const max = Math.min(k.cout.mana.x ? x : 30, maxXAutre(P, j, o, k.cout));
       x = yield* choisitXAutre(P, j, o, k.cout, max, o.id);
@@ -227,7 +227,7 @@ function* activeCapacite(P, j, a) {
     pourC = {capacite: o, sources: []};
     /* « Sacrifice all lands » : le mana d'abord, avec ces terrains-là — après, il n'y en a plus (Tomb of Urami). */
     yield* choisitManaPaye(P, j, k.cout.mana, x);
-    /* Les matériaux d'un artisanat aussi peuvent être ces terrains-là (js/forgeRaresH.js). */
+    /* Les matériaux d'un artisanat aussi peuvent être ces terrains-là (js/forge/cartes/forgeRaresH.js). */
     if ((cout.sac && cout.sac.tout) || cout.materiaux) {
       if (!paieMana(P, j, k.cout.mana, x, pourC)) return false;
       lki = yield* paieAutre(P, j, o, cout);

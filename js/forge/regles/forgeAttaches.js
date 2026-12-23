@@ -1,16 +1,16 @@
 /* =====================================================================
-   js/forgeAttaches.js — Quand un attachement se pose
+   js/forge/regles/forgeAttaches.js — Quand un attachement se pose
 
    Lot F111. « Whenever CARDNAME becomes attached to a creature » (Enormous
    Energy Blade, Blade of Shared Souls, et neuf autres) : l'évènement
-   `attache` naît du même constat que `detache` (js/forgeArtefactsG.js) —
+   `attache` naît du même constat que `detache` (js/forge/cartes/forgeArtefactsG.js) —
    l'hôte d'un objet, relevé à chaque collecte, a changé. Poser un équipement
    ou une aura passe par dix chemins ; les relever au même endroit les
    couvre tous.
 
    - **`Attached`** juge l'attachement (`ValidSource$`) et son hôte
      (`ValidTarget$`) ;
-   - **`TriggeredTarget`**, comme désignation (js/forgeDefini.js) et comme
+   - **`TriggeredTarget`**, comme désignation (js/forge/lecture/forgeDefini.js) et comme
      propriété de filtre (« another creature »), est cet hôte ;
    - **`Clone | Duration$ UntilUnattached`** : la copie dure autant que
      l'attachement. L'objet copié garde sa définition d'avant, que le

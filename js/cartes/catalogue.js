@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/catalogue.js — Tenir le catalogue à jour
+   js/cartes/catalogue.js — Tenir le catalogue à jour
 
    Au lancement, on regarde d'abord ce que l'appareil garde — archive
    IndexedDB, puis fichier posé à côté de la page. Sans rien, l'archive

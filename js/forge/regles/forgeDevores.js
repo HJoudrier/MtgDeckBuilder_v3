@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDevores.js — « for each creature it devoured »
+   js/forge/regles/forgeDevores.js — « for each creature it devoured »
 
    Lot F175. `Count$Devoured Card` (Skullmulcher, Tar Fiend, Marrow Chomper) :
    le nombre de créatures que Devour a sacrifiées à l'entrée de cette carte.

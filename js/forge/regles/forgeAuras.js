@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeAuras.js — Les auras de joueur, Bestow, Reconfigure
+   js/forge/regles/forgeAuras.js — Les auras de joueur, Bestow, Reconfigure
 
    Trois façons d'être attaché que le moteur ne connaissait pas :
    - une aura qui enchante un joueur (les Curses, `K:Enchant:Player`) :
@@ -12,7 +12,7 @@
      créature, et cesse d'être une créature tant qu'il l'est.
    ===================================================================== */
 
-/* Les mots-clés de ce fichier, lus par js/forgeMotsCles.js `motCleForge()`.
+/* Les mots-clés de ce fichier, lus par js/forge/motsCles/forgeMotsCles.js `motCleForge()`.
    Rend `null` si ce n'en est pas un. */
 function motCleAura(def, tete, reste) {
   const c = reste.length === 1 ? manaSeul(reste[0]) : null;
@@ -47,7 +47,7 @@ variantesMotsClesE = (g => function (P, j, o, depuis, essaie) {
 })(variantesMotsClesE);
 
 /* Une aura qui n'enchante plus rien de légal va au cimetière
-   (js/jeuEtatsDeJeu.js) — sauf celle de bestow, qui redevient une
+   (js/jeu/jeuEtatsDeJeu.js) — sauf celle de bestow, qui redevient une
    créature, et celle d'un joueur, qui tient tant qu'il joue. */
 function auraOrpheline(P, o) {
   if (o.attJoueur != null) return !P.joueurs[o.attJoueur] || P.joueurs[o.attJoueur].elimine;
@@ -65,7 +65,7 @@ function auraOrpheline(P, o) {
 
 /* Attacher à la créature ciblée, ou détacher. Attaché, il n'est plus une
    créature : une animation qui ôte le type tant que `o.att` tient
-   (js/jeuCaracteristiques.js `animation()`). */
+   (js/jeu/jeuCaracteristiques.js `animation()`). */
 OPS.reconfigure = function* (P, op, ctx) {
   const s = sourceCtx(P, ctx);
   if (!s || s.lki || s.zone !== 'champ' || s.ctrl !== ctx.ctrl) return;

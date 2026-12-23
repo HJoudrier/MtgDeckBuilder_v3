@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/liaisonCode.js — Ce que les deux QR codes transportent, au plus court
+   js/table/liaisonCode.js — Ce que les deux QR codes transportent, au plus court
 
    WebRTC a besoin que chaque appareil connaisse de l'autre quatre choses :
    son identifiant et son mot de passe ICE, l'empreinte de son certificat,

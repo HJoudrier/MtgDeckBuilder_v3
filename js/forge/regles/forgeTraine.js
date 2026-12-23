@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeTraine.js — La traîne : des mots-clés et des effets moins
+   js/forge/regles/forgeTraine.js — La traîne : des mots-clés et des effets moins
    fréquents, choisis par la mesure (« Ce qu'il manque au moteur »)
 
    Exaltation, terreur, intimidation, bushido, tempête, cascade ; les
@@ -50,7 +50,7 @@ OPS.tempete = function* (P, op, ctx) {
 /* La cascade : exiler du dessus jusqu'à une carte non-terrain de valeur
    moindre, la lancer sans payer si l'on veut, le reste dessous dans un
    ordre au hasard. */
-/* Ce qui se glisse entre le dernier exil et le choix de lancer (Averna, js/forgeCombatMots.js). */
+/* Ce qui se glisse entre le dernier exil et le choix de lancer (Averna, js/forge/regles/forgeCombatMots.js). */
 function* apresExilCascade() {}
 OPS.cascade = function* (P, op, ctx) {
   const s = sourceCtx(P, ctx), j = ctx.ctrl, B = P.joueurs[j].bibliotheque;
@@ -73,7 +73,7 @@ OPS.cascade = function* (P, op, ctx) {
   melangeHasard(P.rng, reste).forEach(id => deplace(P, id, 'dessous'));
 };
 
-/* Le brouillard : aucun dégât de combat ce tour (js/forgeRemplacements.js). */
+/* Le brouillard : aucun dégât de combat ce tour (js/forge/regles/forgeRemplacements.js). */
 forgeEffet('Fog', [], function* (P) { P.brouillard = P.tour; }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
 /* Comploter (« connive ») : piocher, défausser ; pour chaque carte non-terrain

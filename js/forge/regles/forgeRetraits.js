@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRetraits.js — « …is no longer an Equipment / a creature »
+   js/forge/regles/forgeRetraits.js — « …is no longer an Equipment / a creature »
 
    Lot F150. `Animate | RemoveTypes$ Equipment` (Dancing Sword, Haunted
    Plate Mail), `Artifact` (Neurok Transmuter), `Creature` (Weeping Angel) :

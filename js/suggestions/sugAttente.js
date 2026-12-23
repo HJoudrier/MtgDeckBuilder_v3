@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/sugAttente.js — Un ajout au deck ne renote pas sans qu'on le demande
+   js/suggestions/sugAttente.js — Un ajout au deck ne renote pas sans qu'on le demande
 
    Dans les onglets EDHREC et Catalogue, on parcourt une longue liste de
    vignettes et l'on en monte une dans le deck, puis une autre. Renoter à chaque
@@ -46,7 +46,7 @@ function suggestionsEnAttente() {
    des autres attendent encore. « Absorbée » veut dire au maximum de ses
    exemplaires — en Commander, une copie suffit ; ailleurs, la carte reste tant
    qu'on peut en monter une de plus, comme le vivier le décide
-   (`vivierSuggestions()`, js/vivier.js). La carte retirée du deck, elle, ne
+   (`vivierSuggestions()`, js/suggestions/vivier.js). La carte retirée du deck, elle, ne
    revient qu'au recalcul : rien ne dit qu'elle y serait encore proposée. */
 let SANS_DECK = {liste:null, cle:null, rendu:null};
 

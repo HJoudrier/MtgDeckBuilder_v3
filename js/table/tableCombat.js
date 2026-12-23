@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/tableCombat.js — Attaquer et bloquer, au doigt
+   js/table/tableCombat.js — Attaquer et bloquer, au doigt
 
    Attaquer : toucher ses créatures, chacune part vers l'adversaire choisi
-   dans les puces de la ligne de front (js/tableFront.js), puis le bouton de
+   dans les puces de la ligne de front (js/table/tableFront.js), puis le bouton de
    tour. Bloquer : glisser un de ses bloqueurs sur l'attaquant qu'il bloque
-   (js/tableBloque.js) — seuls les attaquants qu'il peut légalement bloquer
+   (js/table/tableBloque.js) — seuls les attaquants qu'il peut légalement bloquer
    s'allument (vol, portée, imblocable : `peutBloquer()`, calculé par l'hôte).
    Un toucher sur une créature ne sert plus qu'à la lire : sa loupe propose
    aussi de la faire bloquer, pour qui ne glisse pas ou dont l'attaquant est

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuPilote.js — Dérouler une partie, question après question
+   js/jeu/jeuPilote.js — Dérouler une partie, question après question
 
    Le moteur ne décide rien : il pose des questions (`yield`) et attend la
    réponse. Le pilote les porte à l'agent du joueur concerné — un joueur

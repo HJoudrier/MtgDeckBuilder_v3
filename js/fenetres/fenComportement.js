@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenComportement.js — Décrire à la main ce que fait une carte
+   js/fenetres/fenComportement.js — Décrire à la main ce que fait une carte
 
    Quand le compilateur ne comprend pas une carte, on la réécrit avec des
    formules qu'il comprend — « When ~ enters, draw two cards. » —, sans

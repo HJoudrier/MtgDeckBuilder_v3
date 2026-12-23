@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/groupes.js — Grouper et trier les listes de cartes
+   js/decks/groupes.js — Grouper et trier les listes de cartes
 
    Les sections qui montrent des cartes — la collection, le deck, le catalogue,
    les recommandations d'EDHREC — rangeaient chacune à sa façon, sans que rien
@@ -16,7 +16,7 @@
    Les sous-types, lus sur la ligne de type après le tiret cadratin, face
    par face : « Legendary Creature — Human Wizard » en rend deux, et une
    carte recto-verso rend ceux de ses deux faces. `card.sousTypes` existe
-   déjà (js/cartes.js) mais ne coupe qu'au premier tiret et ramasse le
+   déjà (js/cartes/cartes.js) mais ne coupe qu'au premier tiret et ramasse le
    « // » des cartes à deux faces : il sert à l'analyse, pas à l'affichage.
    --------------------------------------------------------------------- */
 function sousTypesCarte(card) {
@@ -170,7 +170,7 @@ const TRIS_SECTION = {
 
 /* ---------------------------------------------------------------------
    Le score d'une entrée, là où il se trouve : porté par la suggestion
-   elle-même, relevé par la notation du deck (`NOTES_DECK`, js/deckSection.js), ou
+   elle-même, relevé par la notation du deck (`NOTES_DECK`, js/decks/deckSection.js), ou
    calculé pour la collection par `notesCollection()` ci-dessous. Une carte
    sans note vaut zéro : elle se range en fin de groupe, non au milieu.
    --------------------------------------------------------------------- */

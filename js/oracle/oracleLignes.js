@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/oracleLignes.js — Ranger chaque ligne d'une carte
+   js/oracle/oracleLignes.js — Ranger chaque ligne d'une carte
 
    Une ligne d'oracle est une capacité, et une seule sorte de capacité : des
    mots-clés, une capacité de loyauté, une activée (« coût : effet »), une
@@ -9,7 +9,7 @@
    capacité accordée.
 
    Chaque ligne rend ce qu'elle a compris et ce qu'elle a laissé (`rates`) :
-   c'est ce qui fait la couverture de la carte (js/definitions.js).
+   c'est ce qui fait la couverture de la carte (js/oracle/definitions.js).
    ===================================================================== */
 
 /* L'indice du premier deux-points hors guillemets, ou -1. */

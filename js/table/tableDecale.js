@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableDecale.js — Descendre la ligne de front sur son propre champ
+   js/table/tableDecale.js — Descendre la ligne de front sur son propre champ
 
    Une pile haute, un bandeau de question : la zone du centre grandit, et le
    plateau des adversaires, qui prend la place qui reste, se réduit à une

@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/decksStockage.js — Les dossiers de deck, rangés et relus
+   js/decks/decksStockage.js — Les dossiers de deck, rangés et relus
 
    La forme sous laquelle un deck se sauvegarde, et la sauvegarde d'hier qui
-   n'en connaissait qu'un. Séparé de `js/stockage.js`, qui porte déjà la
+   n'en connaissait qu'un. Séparé de `js/socle/stockage.js`, qui porte déjà la
    sauvegarde locale, ses replis de quota et la restauration de la base de
    cartes : y verser les decks l'aurait poussé au-delà de ce qu'on lit d'une
    traite.

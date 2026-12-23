@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeInstantsG.js — Les instants : un nombre de cibles annoncé
+   js/forge/cartes/forgeInstantsG.js — Les instants : un nombre de cibles annoncé
 
    Lot F101. Certains sorts annoncent X avant de choisir leurs cibles, parce
    que X dit combien en choisir :
@@ -9,7 +9,7 @@
      coût facultatif d'exiler des cartes bleues de sa main, deux mana de moins
      chacune.
    Le moteur choisit X après les cibles ; ici, pour ces sorts, X est choisi
-   avant (`s.xAnnonce`, lu par `choisitCibles()`, js/jeuLancer.js). Seuls les
+   avant (`s.xAnnonce`, lu par `choisitCibles()`, js/jeu/jeuLancer.js). Seuls les
    sorts qui portent `Announce$` sont concernés : les capacités gardent leur
    ordre.
    ===================================================================== */

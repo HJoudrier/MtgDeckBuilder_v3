@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeMelange.js — Mélanger la bibliothèque après un déplacement désigné
+   js/forge/regles/forgeMelange.js — Mélanger la bibliothèque après un déplacement désigné
 
    Lot F120. `ChangeZone | Destination$ Library | Shuffle$ True | Defined$ …`
    (Kogla and Yidaro : « shuffle this card into your library from your
-   graveyard ») : la branche de recherche mélangeait déjà (js/forgeEffetsA.js,
+   graveyard ») : la branche de recherche mélangeait déjà (js/forge/regles/forgeEffetsA.js,
    `_melange`), celle qui déplace un objet désigné laissait la carte sur le
    dessus, d'où on la repiochait aussitôt.
    ===================================================================== */

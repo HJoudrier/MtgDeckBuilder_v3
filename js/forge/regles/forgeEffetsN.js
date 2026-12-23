@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsN.js — Des paramètres d'effets de plus
+   js/forge/regles/forgeEffetsN.js — Des paramètres d'effets de plus
 
    Lot F84 :
    - `PutCounterAll | ValidCards2$ / CounterType2$ / CounterNum2$` (Ajani
@@ -30,7 +30,7 @@ FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
 forgeSait('param', 'ChangeZone.DestinationAlternative', 'ChangeZone.DestAltSVar');
 
 /* Evolve : la créature qui entre est plus forte ou plus robuste, un marqueur +1/+1 — et la source « évolue »
-   (`Evolved`, js/forgeDeclencheursF.js). */
+   (`Evolved`, js/forge/regles/forgeDeclencheursF.js). */
 forgeEffet('EvolveCounter', [], function* (P, t, env) {
   const s = env.src;
   if (!s || s.zone !== 'champ' || forgeNombre(P, 'Count$EvolveTest', env) < 1) return;

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeModes.js — Les modes qu'on paie, le mode qu'on retient
+   js/forge/regles/forgeModes.js — Les modes qu'on paie, le mode qu'on retient
 
    - Spree (Return the Favor, Three Steps Ahead) : chaque mode choisi
      ajoute son coût (`ModeCost$`) ;
@@ -25,7 +25,7 @@ function coutDuMode(op) {
   return c && !Object.keys(c.cout).some(k => k !== 'mana') ? c.cout.mana : null;
 }
 
-/* Le coût total, modes compris (js/jeuActions.js, après Strive). Trop cher,
+/* Le coût total, modes compris (js/jeu/jeuActions.js, après Strive). Trop cher,
    on lâche les derniers modes tant qu'il en reste assez. */
 function coutDesModes(P, j, s, d, effets, cout, x) {
   if (!d.coutModes && !d.escalade) return cout;
@@ -41,7 +41,7 @@ function coutDesModes(P, j, s, d, effets, cout, x) {
 }
 
 /* L'IA prend les modes dans l'ordre de sa préférence (`ordre`), tant
-   qu'elle peut payer ce qu'ils ajoutent (js/iaChoix.js `iaModes()`). Rend
+   qu'elle peut payer ce qu'ils ajoutent (js/bots/iaChoix.js `iaModes()`). Rend
    `null` pour un sort dont les modes ne coûtent rien. */
 function modesPayables(P, q, ordre) {
   const s = q.source != null ? obj(P, q.source) : null, d = s && s.def, opts = (q.extra && q.extra.options) || [];

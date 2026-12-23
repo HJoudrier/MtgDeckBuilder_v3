@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeVieOuMana.js — Payer un symbole autrement que par sa couleur
+   js/forge/regles/forgeVieOuMana.js — Payer un symbole autrement que par sa couleur
 
    Lot F330. Un symbole phyrexian se paie de sa couleur ou de deux points de
    vie ({W/P}, {G/U/P}) ; un symbole {2/W}, de sa couleur ou de deux manas

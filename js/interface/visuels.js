@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/visuels.js — Le visuel de chaque face, par son nom
+   js/interface/visuels.js — Le visuel de chaque face, par son nom
 
    La table nomme une carte par la face qu'elle montre : « Insectile
    Aberration » pour un Delver of Secrets retourné, « Soldier » pour un
@@ -13,7 +13,7 @@
    seconde seraient refusées). Les jetons et les emblèmes, que la collection
    de Scryfall ne trouve pas par leur nom, se cherchent un par un, d'après
    leur couleur et leur force. L'index survit au rechargement
-   (js/visuelsLocaux.js), avec les images elles-mêmes.
+   (js/interface/visuelsLocaux.js), avec les images elles-mêmes.
    ===================================================================== */
 
 /* `index` : nom normalisé d'une face → {n: adresse « normal », fam: les

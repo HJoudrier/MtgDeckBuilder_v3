@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsX.js — Lot F195 : joueurs qui contrôlent le plus, dégâts
+   js/forge/lecture/forgeParamsX.js — Lot F195 : joueurs qui contrôlent le plus, dégâts
    d'une source, et des nombres de plus
 
    - Le joueur qui contrôle le plus de créatures, de Sorciers ou de terrains
@@ -52,7 +52,7 @@ noteHistorique = (g => function (P, e) {
 })(noteHistorique);
 
 /* `CheckDefinedPlayer$ Player.withMostTypeCreatureOnly` : un joueur au moins répond. La vérification
-   d'origine ne connaît que quelques formes (js/forgeDeclencheursC.js) ; celle-ci passe à côté. */
+   d'origine ne connaît que quelques formes (js/forge/regles/forgeDeclencheursC.js) ; celle-ci passe à côté. */
 declencheurForge = (g => function (def, face, t, jetons) {
   if (!t.CheckDefinedPlayer || !/^Player\./.test(t.CheckDefinedPlayer)) return g(def, face, t, jetons);
   const u = {...t, CheckJoueurForge: t.CheckDefinedPlayer};

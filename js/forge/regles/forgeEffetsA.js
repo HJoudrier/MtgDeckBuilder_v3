@@ -1,15 +1,15 @@
 /* =====================================================================
-   js/forgeEffetsA.js — Exécuter une capacité de Forge : le registre, et les
+   js/forge/regles/forgeEffetsA.js — Exécuter une capacité de Forge : le registre, et les
    effets de zones et de cartes
 
    Une capacité de Forge entre dans le moteur comme une opération `forge`
-   par table de sa chaîne (js/forgeDefinition.js) : le lancement, les
+   par table de sa chaîne (js/forge/forgeDefinition.js) : le lancement, les
    cibles, la pile, l'IA la traitent comme les autres. `executeForge()`
-   (js/forgeExecute.js) en est la porte : conditions, « you may », « unless …
+   (js/forge/forgeExecute.js) en est la porte : conditions, « you may », « unless …
    pays », objets retenus, puis l'effet du registre `FORGE_API`.
 
    Chaque effet s'inscrit avec les paramètres qu'il lit vraiment : une
-   table qui en porte un autre n'est pas jouée (js/forgeCouverture.js).
+   table qui en porte un autre n'est pas jouée (js/forge/forgeCouverture.js).
    Les objets retenus (`Remembered`) appartiennent à la carte, comme dans
    Forge : « exile target creature » puis, plus tard, « return the exiled
    card » parlent de la même liste.
@@ -19,8 +19,8 @@ const FORGE_API = {};
 
 /* Inscrire un effet : son générateur, les paramètres qu'il comprend, et
    ce que l'IA doit en penser (`ia(t, op)` pose `op.op`, `op.hostile`…). */
-/* Les paramètres communs (js/forgeCouverture.js), que la porte
-   ci-dessous et la construction (js/forgeDefinition.js) lisent tous. */
+/* Les paramètres communs (js/forge/forgeCouverture.js), que la porte
+   ci-dessous et la construction (js/forge/forgeDefinition.js) lisent tous. */
 forgeSait('param', ...FORGE_COMMUNS);
 
 function forgeEffet(api, params, gen, ia, opts = {}) {
@@ -51,7 +51,7 @@ function conditionForge(P, t, env) {
   if (t.Condition && !(FORGE_CONDITIONS[t.Condition] && FORGE_CONDITIONS[t.Condition](P, env))) return false;
   if (t.ConditionPlayerTurn && (P.actif === env.ctrl) !== (t.ConditionPlayerTurn === 'True')) return false;
   if (t.PlayerTurn === 'True' && P.actif !== env.ctrl) return false;
-  /* « STATION N+ » : la statique n'agit qu'avec N marqueurs charge ou plus sur sa source (js/forgePaliers.js). */
+  /* « STATION N+ » : la statique n'agit qu'avec N marqueurs charge ou plus sur sa source (js/forge/motsCles/forgePaliers.js). */
   if (t.Station && !(env.src && (env.src.marq || {}).charge >= +t.Station)) return false;
   if (t.ConditionCheckSVar && !seuilForge(P, forgeNombre(P, t.ConditionCheckSVar, env), t.ConditionSVarCompare, env)) return false;
   if (t.CheckSVar && !seuilForge(P, forgeNombre(P, t.CheckSVar, env), t.SVarCompare, env)) return false;
@@ -130,7 +130,7 @@ forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'S
       .filter(id => !t.ChangeType || chaqueFiltres(t.ChangeType) ? true : forgeValideObjet(P, obj(P, id), t.ChangeType, env.src, env.ctrl, env));
     const n = t.ChangeNum === 'All' ? ids.length : forgeNombre(P, t.ChangeNum || t.NumCards || 1, env);
     /* `Chooser$ Opponent` (Elemental Teachings : « an opponent chooses two of those cards ») : c'est un adversaire qui désigne les cartes,
-       celui que le lanceur nomme s'ils sont plusieurs — js/forgeChoisisseur.js. */
+       celui que le lanceur nomme s'ils sont plusieurs — js/forge/regles/forgeChoisisseur.js. */
     const choisit = /^(Player\.)?Opponent$/.test(t.Chooser || '');
     const qui = choisit ? yield* adversaireChoisisseur(P, env.ctrl, env.src) : t.Chooser ? env.ctrl : j;
     const texte = choisit ? msg('qv.choisirPourAdversaire') : msg('qv.chercher');

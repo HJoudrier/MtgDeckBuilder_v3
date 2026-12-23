@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMarqueursC.js — Marqueurs et dés : des paramètres de plus
+   js/forge/regles/forgeMarqueursC.js — Marqueurs et dés : des paramètres de plus
 
    Lot F77 :
    - `Amass | RememberAmass$` (Foray of Orcs, Grishnákh, Widespread Brutality) :

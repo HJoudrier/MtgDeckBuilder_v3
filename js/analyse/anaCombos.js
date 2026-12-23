@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/anaCombos.js — Les combos infinis à deux cartes les plus connus
+   js/analyse/anaCombos.js — Les combos infinis à deux cartes les plus connus
 
    Les paliers du Commander tiennent compte des combos à deux cartes : aucun aux
    paliers 1 et 2, aucun qui gagne tôt au palier 3. Les reconnaître dans le

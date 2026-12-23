@@ -1,17 +1,17 @@
 /* =====================================================================
-   js/camera.js — Lire un QR code avec la caméra
+   js/table/camera.js — Lire un QR code avec la caméra
 
    Le flux de la caméra passe dans une vidéo, une image toutes les cent
    cinquante millisecondes est recadrée au centre — sans réduction : à
    quarante centimètres un petit QR n'a que trois ou quatre pixels par
    module — et lue. Par le détecteur du navigateur quand il existe et
-   connaît le QR (Android, macOS, ChromeOS), par js/qrLit.js sinon (Windows,
+   connaît le QR (Android, macOS, ChromeOS), par js/table/qrLit.js sinon (Windows,
    Linux, Firefox, Safari).
 
    Ouvrir la caméra a un second effet, voulu : tant qu'elle tourne, le
    navigateur dévoile à WebRTC les vraies adresses du réseau local au lieu
    de noms masqués, ce qui rend la liaison sans serveur bien plus sûre
-   (js/liaison.js).
+   (js/table/liaison.js).
    ===================================================================== */
 
 const CAMERA = {flux: null, actif: false, detecteur: undefined, canvas: null, erreur: ''};

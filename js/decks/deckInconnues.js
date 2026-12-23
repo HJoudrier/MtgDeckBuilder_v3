@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/deckInconnues.js — Les cartes du deck que l'atelier ne connaît que de nom
+   js/decks/deckInconnues.js — Les cartes du deck que l'atelier ne connaît que de nom
 
    Un deck externe se colle, ou vient d'une ancienne bibliothèque d'adversaires
    (`migreAdversaires()`) : ses cartes entrent « inconnues », sans type, sans

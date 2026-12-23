@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/sugGraphe.js — La section du graphe : ce qui se branche sur les nœuds
+   js/suggestions/sugGraphe.js — La section du graphe : ce qui se branche sur les nœuds
 
    Elle suit le graphe sur la même page — on clique un effet, on voit aussitôt
    de quoi l'alimenter. Elle se range comme les autres listes : sa barre, son

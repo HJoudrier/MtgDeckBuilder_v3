@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/ancre.js — L'ancre de défilement
+   js/interface/ancre.js — L'ancre de défilement
 
    Repeindre l'atelier déplace ce qu'on était en train de lire. On relève donc,
    avant, la carte ou la section la plus proche du haut de l'écran, et on la

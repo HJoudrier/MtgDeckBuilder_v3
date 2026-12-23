@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEpique.js — Epic
+   js/forge/motsCles/forgeEpique.js — Epic
 
    Lot F166. « For the rest of the game, you can't cast spells. At the
    beginning of each of your upkeeps, copy this spell except for its epic

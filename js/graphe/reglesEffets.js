@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/reglesEffets.js — Le vocabulaire du graphe : nœuds, effets, déclencheurs
+   js/graphe/reglesEffets.js — Le vocabulaire du graphe : nœuds, effets, déclencheurs
 
    Les concepts que l'atelier sait reconnaître, groupés par famille, et les
    expressions qui les repèrent dans le texte d'une carte. Tout est table :
@@ -116,7 +116,7 @@ const NODES = [
 ];
 
 const NODE = {};
-/* Le libellé d'un nœud se lit dans la langue de l'affichage (js/langue.js),
+/* Le libellé d'un nœud se lit dans la langue de l'affichage (js/socle/langue.js),
    sous la clé « noeuds. » suivie de son identifiant : `NODES` ne porte plus
    que l'identifiant et le groupe. */
 NODES.forEach((n,i)=>NODE[n[0]]={id:n[0],get label() { return t('noeuds.' + n[0]); },group:n[1],idx:i});

@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/jeuDeclencheurs.js — Des évènements aux capacités déclenchées
+   js/jeu/jeuDeclencheurs.js — Des évènements aux capacités déclenchées
 
-   Le moteur émet des évènements (`emet()`, js/jeuEtat.js) ; à chaque point
+   Le moteur émet des évènements (`emet()`, js/jeu/jeuEtat.js) ; à chaque point
    de stabilisation, la collecte les confronte aux écoutes des permanents et
    range les capacités déclenchées en attente. Elles iront sur la pile dans
-   l'ordre APNAP au prochain passage de priorité (js/jeuPile.js
+   l'ordre APNAP au prochain passage de priorité (js/jeu/jeuPile.js
    `stabilise()`, règle 603.3).
 
    Un permanent qui vient de partir écoute encore les évènements de son
@@ -86,7 +86,7 @@ function collecteDeclencheurs(P) {
   const evts = P.evts, partis = P.partis;
   P.evts = []; P.partis = [];
   P._lot = new Set();
-  /* Tout le lot : « the cards that entered », « the sources that dealt damage » se lisent dans l'ensemble (js/forgeFiltresE.js). */
+  /* Tout le lot : « the cards that entered », « the sources that dealt damage » se lisent dans l'ensemble (js/forge/lecture/forgeFiltresE.js). */
   P._evtsLot = evts;
   const sources = [];
   for (const id of P.champ) { const o = obj(P, id); if (ecoute(o.def) || capacitesDe(P, o) !== o.def.capacites) sources.push(o); }

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/synergies.js — Ce qu'une carte apporte à une autre
+   js/graphe/synergies.js — Ce qu'une carte apporte à une autre
 
    Les équivalences entre concepts — le ramp et le terrain se valent —, puis le
    croisement : ce que l'une produit contre ce que l'autre attend, dans les deux

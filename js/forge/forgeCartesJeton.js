@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeCartesJeton.js — « create four Reassembling Skeleton token cards »
+   js/forge/forgeCartesJeton.js — « create four Reassembling Skeleton token cards »
 
    Lot F176. `MakeCard | TokenCard$ True | Amount$ N | Zone$ Graveyard` (Bone
    Rattler, Leech Medic) : des cartes neuves, possédées par le joueur et

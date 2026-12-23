@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeFiltresG.js — Des filtres de plus, pour EDHREC
+   js/forge/lecture/forgeFiltresG.js — Des filtres de plus, pour EDHREC
 
    Lot F115.
    - **`withDecayed`**, **`withProtection`**, **`withPartner`** (Jadar,

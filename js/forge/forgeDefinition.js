@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeDefinition.js — D'un script de Forge à une définition de jeu
+   js/forge/forgeDefinition.js — D'un script de Forge à une définition de jeu
 
-   La définition a la forme que le moteur connaît déjà (js/definitions.js) :
+   La définition a la forme que le moteur connaît déjà (js/oracle/definitions.js) :
    coût, types, force, mots-clés, sort, capacités, statiques, entrée. Seuls
    ses effets changent de nature : chaque table d'une chaîne de Forge
-   (`SubAbility$`) devient une opération `forge`, que js/forgeExecute.js
+   (`SubAbility$`) devient une opération `forge`, que js/forge/forgeExecute.js
    exécute ; ses emplacements de cible viennent des `ValidTgts$`. Le
    lancement, la pile, l'IA et les tests la traitent comme les autres.
 
@@ -71,7 +71,7 @@ function effetForge(face, t0, jetons, racine) {
     if (op.coutInterne && !coutForge(op.coutInterne)) return null;
     if (FORGE_API[op.api].prepare && !FORGE_API[op.api].prepare(t, op)) return null;
     FORGE_API[op.api].ia(t, op);
-    /* Ce que l'IA lit pour juger une cible (js/iaValeur.js `opsSurCible()`) :
+    /* Ce que l'IA lit pour juger une cible (js/bots/iaValeur.js `opsSurCible()`) :
        un effet qui cible vise sa cible, même s'il ne l'a pas dit. */
     if (slot != null && !op.a && !op.qui && !op.b) op.a = {cible: slot};
     ops.push(op);
@@ -111,39 +111,39 @@ function capaciteForge(def, face, t, jetons) {
     if (autre.length) def.coutSup = c.cout;
     return true;
   }
-  /* Depuis la main ou le cimetière : js/jeuLancer.js les propose aussi. */
+  /* Depuis la main ou le cimetière : js/jeu/jeuLancer.js les propose aussi. */
   const zone = {Hand: 'main', Graveyard: 'cimetiere', Command: 'commandement', Exile: 'exil'}[t.ActivationZone] || null;
   if (t.ActivationZone && t.ActivationZone !== 'Battlefield' && !zone) return false;
   if (zone && (api === 'Mana' || t.Planeswalker === 'True' || c.cout.engage)) return false;
-  /* Une condition d'activation inconnue écarte la capacité (js/forgeActivations.js). */
+  /* Une condition d'activation inconnue écarte la capacité (js/forge/regles/forgeActivations.js). */
   if (t.Activation && !FORGE_CONDITIONS[t.Activation]) return false;
   const cond = t.Activation ? {activation: t.Activation} : {};
   /* « Add one mana of any color a land you control could produce »
      (Reflecting Pool, Exotic Orchard) : les couleurs se lisent au moment
-     de payer (js/jeuMana.js `manaReflete()`). */
+     de payer (js/jeu/jeuMana.js `manaReflete()`). */
   if (api === 'ManaReflected' && !t.SubAbility && t.Valid && !/^Defined/.test(t.Valid)) {
     def.capacites.push({genre: 'mana', cout: c.cout, options: [], reflete: {valid: t.Valid, type: t.ColorOrType === 'Type'}, texte: texteForge(face, t), ...cond});
     return true;
   }
   /* « It doesn't untap during your next untap step » (Cinder Marsh) : un
-     drapeau de la source, que le paiement pose (js/jeuMana.js). */
+     drapeau de la source, que le paiement pose (js/jeu/jeuMana.js). */
   const resteEngage = api === 'Mana' && t.SubAbility && /^DB\$ Effect \| ReplacementEffects\$ DontUntap \| RememberObjects\$ Self\b/.test(face.svars[t.SubAbility] || '');
   /* Le planificateur de paiement ne sait ni choisir X ni payer ces morceaux. */
   /* Un coût que le solveur ne sait pas payer ne sert pas au paiement automatique : la capacité se joue à la main
-     (js/jeuManaAutre.js) — sauf si son mana est restreint : la réserve ne porte pas de restriction, la capacité vaudrait plus. */
+     (js/jeu/jeuManaAutre.js) — sauf si son mana est restreint : la réserve ne porte pas de restriction, la capacité vaudrait plus. */
   /* Passer par la pile le garde pourtant : le mana restreint de l'effet va à la réserve restreinte (Slobad, Iron Goblin), non au solveur. */
   const parLaPile = api === 'Mana' && t.RestrictValid && typeof manaSansSolveur === 'function' && manaSansSolveur(c.cout);
   if (parLaPile && !FORGE_API.Mana) return false;
   /* Une capacité de loyauté qui ajoute du mana n'est pas une capacité de mana : elle utilise la pile, et la loyauté se paie (Chandra, Jaya Ballard). */
   if (api === 'Mana' && !parLaPile && t.Planeswalker !== 'True' && (!t.SubAbility || resteEngage)) {
     /* Le mana de l'identité du commandant : calculé par le moteur, qui
-       sait qui commande (js/jeuMana.js). */
+       sait qui commande (js/jeu/jeuMana.js). */
     if (/^Combo ColorIdentity$/.test(t.Produced || '') && (t.Amount || '1') === '1' && tableJouable(t)) {
       def.capacites.push({genre: 'mana', cout: c.cout, options: [], identite: true, texte: texteForge(face, t), ...cond});
       return true;
     }
     /* La couleur choisie (« add one mana of the chosen color »), une
-       quantité calculée : js/jeuMana.js les lit au moment de payer. */
+       quantité calculée : js/jeu/jeuMana.js les lit au moment de payer. */
     const choisie = t.Produced === 'Chosen' || t.Produced === 'Combo Chosen';
     /* « For each color among permanents you control, add one mana of that color ». */
     const parmi = (/^Special EachColorAmong_(?:Valid )?(.+)$/.exec(t.Produced || '') || [])[1];
@@ -157,7 +157,7 @@ function capaciteForge(def, face, t, jetons) {
     return true;
   }
   /* `Activation$ Delirium` : « activate only if… », jugé par FORGE_CONDITIONS ; une
-     condition inconnue laisse la capacité écartée (js/forgeActivations.js). */
+     condition inconnue laisse la capacité écartée (js/forge/regles/forgeActivations.js). */
   if (t.Activation && !FORGE_CONDITIONS[t.Activation]) return false;
   const effet = effetForge(face, t, jetons, true);
   if (!effet) return false;
@@ -176,7 +176,7 @@ function declencheurForge(def, face, t, jetons) {
   if (!FORGE_MODES[t.Mode] || !phaseConnue(t)) return false;
   /* Hors du champ, la carte écoute depuis son cimetière, la zone de
      commandement (« eminence ») ou l'exil ; « when you cycle ~ » écoute à
-     travers l'instantané de la carte cyclée (js/jeuActions.js). */
+     travers l'instantané de la carte cyclée (js/jeu/jeuActions.js). */
   const cycle = t.Mode === 'Cycled' && /^(Hand|Graveyard)$/.test(t.TriggerZones || '');
   const zones = !t.TriggerZones || cycle ? null : t.TriggerZones.split(',').map(z => ZONES_FORGE[z.trim()]);
   if (zones && zones.some(z => !['champ', 'cimetiere', 'commandement', 'exil'].includes(z))) return false;
@@ -209,7 +209,7 @@ function entreeForge(def, face, r) {
   /* `Defined$ ReplacedCard` désigne ici le terrain lui-même : Loch Larent réutilise le nom de SVar `ETBTapped` pour son effet, que le dernier écrit l'emporte. */
   if (!w || (w.Defined !== 'Self' && w.Defined !== 'ReplacedCard') || w.ETB !== 'True') return false;
   const ent = def.entree = def.entree || {};
-  /* « Enters tapped if it was played from your hand » (Fetching Garden) : seul le terrain posé l'est (js/forgeEntreesC.js). */
+  /* « Enters tapped if it was played from your hand » (Fetching Garden) : seul le terrain posé l'est (js/forge/regles/forgeEntreesC.js). */
   if (r.ValidCause) {
     if (r.ValidCause !== 'LandAbility.YouCtrl' || r.Origin !== 'Hand' || w.DB !== 'Tap' || w.UnlessCost || w.SubAbility || w.ConditionCheckSVar || v[2]) return false;
     ent.siJouee = true;

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuCaracteristiques.js — Ce qu'un permanent est en ce moment
+   js/jeu/jeuCaracteristiques.js — Ce qu'un permanent est en ce moment
 
    Force, endurance, mots-clés, interdictions : la définition imprimée, plus
    les marqueurs, plus les statiques en vigueur sur le champ, plus les effets
@@ -19,7 +19,7 @@ function statiquesEnJeu(P) {
   for (const id of P.champ) {
     const o = obj(P, id);
     if (o.def.statiques.length && !(o.anime && sansCapacites(o))) o.def.statiques.forEach(s => r.push({src: o, s}));
-    /* Les statiques qu'une animation accorde (js/forgeEffetsD.js). */
+    /* Les statiques qu'une animation accorde (js/forge/regles/forgeEffetsD.js). */
     if (o.anime) o.anime.forEach(a => (a.statiques || []).forEach(s => r.push({src: o, s})));
   }
   if (P.effets) P.effets.forEach(e => e.def.statiques.forEach(s => r.push({src: e, s})));
@@ -136,8 +136,8 @@ function animation(o) {
   for (const a of o.anime) {
     if (a.retireTypes) r.types = [];
     /* « N'est pas une créature » tant que la dévotion manque (les dieux de Theros). */
-    /* Reconfigure : pas une créature tant qu'il est attaché (js/forgeAuras.js). */
-    /* Impending : pas une créature tant qu'il garde un marqueur temps (js/forgeMotsClesF.js). */
+    /* Reconfigure : pas une créature tant qu'il est attaché (js/forge/regles/forgeAuras.js). */
+    /* Impending : pas une créature tant qu'il garde un marqueur temps (js/forge/motsCles/forgeMotsClesF.js). */
     if (a.retireType && (!a.siAttache || o.att != null) && (!a.siTemps || ((o.marq || {}).time || 0) > 0)) r.types = r.types.filter(t => !a.retireType.includes(t));
     if (a.changelin) r.changelin = true;
     if (a.perdTout) r.mots = 0;

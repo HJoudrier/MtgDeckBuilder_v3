@@ -1,13 +1,13 @@
 /* =====================================================================
-   js/forgePompesB.js — Les mots-clés qu'une pompe pose pour le tour, II
+   js/forge/regles/forgePompesB.js — Les mots-clés qu'une pompe pose pour le tour, II
 
    Lot F110, trois mots que `KW$` accorde et que le moteur ne lisait pas :
    - **Wither** (Barbed Bloodletter) : les dégâts de la créature se marquent
      en −1/−1. Le drapeau `fletri` du bonus est lu à côté de celui que la
-     définition porte (js/jeuOpsA.js `infligeUnePart()`) ;
+     définition porte (js/jeu/jeuOpsA.js `infligeUnePart()`) ;
    - **« Prevent all combat damage that would be dealt to CARDNAME »**
      (Fleeting Flight) : la prévention du combat seulement, que les autres
-     dégâts ignorent (`degatsApresPrevention()`, js/forgeMotsClesG.js) ;
+     dégâts ignorent (`degatsApresPrevention()`, js/forge/motsCles/forgeMotsClesG.js) ;
    - **Harmonize** accordé à une carte du cimetière (Songcrafter Mage) : son
      coût est le coût de mana de la carte, sans la réduction par engagement
      d'une créature — la même voie que le flashback accordé pour le tour,

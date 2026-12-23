@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeFiltresI.js — Les filtres que la couverture tenait et que rien
+   js/forge/lecture/forgeFiltresI.js — Les filtres que la couverture tenait et que rien
    ne jugeait
 
    La couverture range un filtre sous sa famille : `counters_GEX_CHARGE`

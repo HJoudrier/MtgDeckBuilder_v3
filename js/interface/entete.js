@@ -1,15 +1,15 @@
 /* =====================================================================
-   js/entete.js — L'en-tête et les onglets
+   js/interface/entete.js — L'en-tête et les onglets
 
    Le bandeau du haut : la barre de mana et le nom de la combinaison, le format,
    le budget, les puces des filtres en vigueur ; au coin haut-droit, les boutons
    « Affichage » et « Filtres », puis l'engrenage des paramètres. Puis les onglets
-   — les neuf vues, rangées en cinq espaces par js/espaces.js —, qui ne
+   — les neuf vues, rangées en cinq espaces par js/socle/espaces.js —, qui ne
    redessinent rien en changeant : les sections sont déjà peintes, on masque
    et on démasque, chacune retrouvant son défilement.
    ===================================================================== */
 
-/* Les dessins de l'entête, tracés sur place (js/icones.js). */
+/* Les dessins de l'entête, tracés sur place (js/interface/icones.js). */
 const FILTRE_ICONE = icone('sliders-horizontal');
 const AFFICHAGE_ICONE = icone('layout-grid');
 const PARAM_ICONE = icone('settings');
@@ -21,7 +21,7 @@ const PARAM_ICONE = icone('settings');
    réglage, chacun poussant les actions de sa section vers la droite. Il n'y en
    a plus qu'un, voisin des filtres parce qu'ils font la paire : l'un choisit ce
    qu'on voit, l'autre comment on le voit. Il règle la liste de l'onglet ouvert,
-   que `ONGLETS` nomme (js/etat.js) ; sur un téléphone, son libellé s'efface et il ne
+   que `ONGLETS` nomme (js/socle/etat.js) ; sur un téléphone, son libellé s'efface et il ne
    reste que la grille dessinée, faute de place au coin.
    --------------------------------------------------------------------- */
 function listeDeLOngletCourant() {
@@ -164,7 +164,7 @@ function renderTop() {
   const lucarne = document.getElementById('headFiltre');
   if (lucarne) lucarne.innerHTML = filtreBtnHTML;
   /* Le bouton du résumé, sur un téléphone : il nomme le deck ouvert, les
-     décomptes repliés derrière lui (js/espaces.js). */
+     décomptes repliés derrière lui (js/socle/espaces.js). */
   const resume = document.getElementById('resumeDeck');
   if (resume) resume.innerHTML = `${t('entete.deck')} <b>${esc(deckCourant().nom)}</b>`;
   majBoutonAffichage();

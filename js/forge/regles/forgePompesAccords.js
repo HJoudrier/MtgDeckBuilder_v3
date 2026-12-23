@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgePompesAccords.js — Lot F200 : protection, équipement et
+   js/forge/regles/forgePompesAccords.js — Lot F200 : protection, équipement et
    mobilisation qu'une pompe accorde
 
    - `KW$ Protection from blue`, `Protection:Creature`,
      `Protection:Spell.Instant,Spell.Sorcery:…` : la protection se lit comme
-     sur une carte qui l'imprime (`protectionsDuMot()`, js/forgeParamsO.js).
+     sur une carte qui l'imprime (`protectionsDuMot()`, js/forge/lecture/forgeParamsO.js).
      Pour le tour, elle rejoint `protTemp` et `protFiltresTemp`, que le début
      du tour défait ; `Duration$ Permanent` la garde sur le permanent
      (`protDurable`) tant qu'il reste en jeu (Council Guardian, Devoted

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuDurees.js — Ce qui dure : effets, déclencheurs retardés, retours
+   js/jeu/jeuDurees.js — Ce qui dure : effets, déclencheurs retardés, retours
    d'exil, capacités accordées, régénération
 
    Trois listes vivent sur la partie, à côté des objets :
@@ -49,7 +49,7 @@ function finDuTour(P) {
 
 /* Au début d'un tour : ce qui durait « jusqu'à votre prochain tour ». */
 function debutDuTour(P) {
-  /* Les bonus et animations posés jusqu'à ce tour-ci (js/forgeDurees.js). */
+  /* Les bonus et animations posés jusqu'à ce tour-ci (js/forge/regles/forgeDurees.js). */
   leveDureesObjets(P, m => m.fin === 'prochainTour' && m.par === P.actif);
   if (!P.effets) return;
   const n = P.effets.length;

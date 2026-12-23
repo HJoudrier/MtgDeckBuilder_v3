@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenFormat.js — Fenêtre « Format »
+   js/fenetres/fenFormat.js — Fenêtre « Format »
 
    Ouverte depuis la pastille de l'en-tête : le format de jeu, les paliers
    Commander et la légalité. Les couleurs, elles, se règlent dans les filtres.

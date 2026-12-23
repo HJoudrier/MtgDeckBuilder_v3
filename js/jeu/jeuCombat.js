@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/jeuCombat.js — Attaquants, bloqueurs, dégâts de combat
+   js/jeu/jeuCombat.js — Attaquants, bloqueurs, dégâts de combat
 
    Chacun pour soi : le joueur actif choisit, pour chaque attaquant, quel
    adversaire ou quel planeswalker il attaque ; chaque défenseur bloque à son
    tour, dans l'ordre APNAP. Les dégâts suivent les règles d'après
    Foundations (2024) : plus d'ordre d'assignation, l'attaquant répartit
-   librement (js/jeuRepartition.js) ; un joueur automatique s'en tient au
+   librement (js/jeu/jeuRepartition.js) ; un joueur automatique s'en tient au
    plus utile : des blessures mortelles à chaque bloqueur, du plus fragile
    au plus solide, le reste au défenseur s'il piétine.
    ===================================================================== */
@@ -20,7 +20,7 @@ function peutBloquer(P, b, a) {
   const cb = car(P, b), ca = car(P, a);
   if (b.engage || cb.nePeutBloquer || !estCreature(b) || detenu(P, b)) return false;
   if (ca.mots & MOT.IMBLOCABLE) return false;
-  /* Terreur, intimidation (js/forgeTraine.js) : seuls un artefact ou une
+  /* Terreur, intimidation (js/forge/regles/forgeTraine.js) : seuls un artefact ou une
      créature noire — ou partageant une couleur — bloquent. */
   if ((a.def.params.peur || a.mods.some(m => m.peur)) && !estType(b, 'artifact') && !cb.couleurs.includes('B')) return false;
   if ((a.def.params.intimidation || a.mods.some(m => m.intimidation)) && !estType(b, 'artifact') && !cb.couleurs.some(k => ca.couleurs.includes(k))) return false;
@@ -29,13 +29,13 @@ function peutBloquer(P, b, a) {
   if (passe && champDe(P, b.ctrl).some(l => estType(l, 'land') && passe.some(f => forgeValideObjet(P, l, f, null, b.ctrl, null, true)))) return false;
   if (ca.pasPar && ca.pasPar.some(x => x.joueur ? forgeValideJoueur(P, b.ctrl, x.v, x.src.ctrl) : forgeValideObjet(P, b, x.v, x.src, x.src.ctrl, null, true))) return false;
   if ((ca.mots & MOT.VOL) && !(cb.mots & (MOT.VOL | MOT.PORTEE))) return false;
-  /* Ombre, cavalerie, furtivité (js/forgeMotsClesB.js). */
+  /* Ombre, cavalerie, furtivité (js/forge/motsCles/forgeMotsClesB.js). */
   if (!!a.def.params.ombre !== !!b.def.params.ombre) return false;
   if (a.def.params.cavalerie && !b.def.params.cavalerie) return false;
   if ((a.def.params.furtif || a.mods.some(m => m.furtif)) && cb.force > ca.force) return false;
   if ((ca.mots & MOT.PROTECTION) && protectionsDe(a).some(k => cb.couleurs.includes(k))) return false;
   if (protegeFiltre(P, a, b)) return false;
-  /* Le porteur de l'Anneau (js/forgeEffetsG.js). */
+  /* Le porteur de l'Anneau (js/forge/regles/forgeEffetsG.js). */
   if (a.porteAnneau && (P.joueurs[a.ctrl].anneau || 0) >= 1 && cb.force > ca.force) return false;
   return true;
 }
@@ -157,7 +157,7 @@ function* declareBloqueurs(P) {
     blqs.forEach(b => { if (!cb.bloqueurs.has(b)) pose(b, attaquantImpose(P, obj(P, b), atts)); });
     bloqueursImposes(P, atts, blqs, pose);
   }
-  /* « Can't block alone » (js/forgeSeuls.js) : le seul bloqueur du combat ne bloque pas. */
+  /* « Can't block alone » (js/forge/regles/forgeSeuls.js) : le seul bloqueur du combat ne bloque pas. */
   if (typeof retireBloqueursSeuls === 'function') retireBloqueursSeuls(P, cb);
   /* La menace, et « can't be blocked except by three or more » : un
      attaquant bloqué par trop peu de créatures ne l'est pas. */
@@ -240,7 +240,7 @@ function* degatsCombat(P, passe) {
   if (passe === 1) cb.passeInitiative = true;
   /* Quand personne ne peut répondre, les bloqueurs déclarés et les blessures
      tombent dans le même souffle : à la table, on laisse d'abord voir qui
-     frappe qui — la table en fait des coups (js/tableCoups.js). */
+     frappe qui — la table en fait des coups (js/table/tableCoups.js). */
   if (P.montreCombat && cb.attaquants.size) yield question(P, P.actif, 'voir', ['vu'], {extra: {combat: true}});
   const coups = [];
   for (const [aid, def] of cb.attaquants) {
@@ -250,7 +250,7 @@ function* degatsCombat(P, passe) {
     const force = forceDeCombat(P, a);
     if (force <= 0) continue;
     const cible = def.j != null ? (P.joueurs[def.j].elimine ? null : {j: def.j}) : obj(P, def.pw);
-    /* Butcher Orgg : ses dégâts vont où il veut, bloqué ou non (js/forgeCombatMots.js). */
+    /* Butcher Orgg : ses dégâts vont où il veut, bloqué ou non (js/forge/regles/forgeCombatMots.js). */
     if (a.def.params.partageLibre && cible) { coups.push(...yield* partageLibre(P, a, def, cible, force)); continue; }
     /* Thorn Elemental : ses dégâts vont au joueur comme s'il n'était pas bloqué. */
     if (!cb.bloque.has(aid) || commeNonBloque(P, a)) { if (cible) coups.push([a, cible, force]); continue; }

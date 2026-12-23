@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsL.js — Des effets et des conditions de plus (lot F82)
+   js/forge/regles/forgeEffetsL.js — Des effets et des conditions de plus (lot F82)
 
    - `ActivationGameTypes$ Commander,Brawl,…` (War Room) : la capacité ne
      s'active que dans une partie à commandants — un joueur qui en a ;

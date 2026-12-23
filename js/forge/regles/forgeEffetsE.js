@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsE.js — Les effets de Forge : la bibliothèque et ce qu'on
+   js/forge/regles/forgeEffetsE.js — Les effets de Forge : la bibliothèque et ce qu'on
    révèle, et lancer une carte depuis un effet
 
    Mélanger, révéler sa main ou des cartes, regarder le dessus de sa
@@ -65,7 +65,7 @@ forgeEffet('DigUntil', ['Valid', 'Amount', 'FoundDestination', 'RevealedDestinat
     }
     /* Remises au dessus le temps de les déplacer : `deplaceForge()` part de
        la bibliothèque comme d'une autre zone. */
-    /* Ce qu'on a révélé, que les choix qui suivent montrent tout entier (js/jeuRevelations.js). */
+    /* Ce qu'on a révélé, que les choix qui suivent montrent tout entier (js/jeu/jeuRevelations.js). */
     noteRevelation(P, [...reveles, ...trouves]);
     [...reveles, ...trouves].forEach(id => B.push(id));
     /* Sans `FoundDestination$`, la carte trouvée suit les révélées, et se

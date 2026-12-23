@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/gestesSimulation.js — Les gestes de la section « Simulation »
+   js/simulation/gestesSimulation.js — Les gestes de la section « Simulation »
 
    Lancer et arrêter un lot, décrire une carte à la main, voir un lot,
-   revoir une partie. Branché sur l'aiguillage unique de js/app.js,
+   revoir une partie. Branché sur l'aiguillage unique de js/socle/app.js,
    comme tous les gestes.
    ===================================================================== */
 
@@ -29,7 +29,7 @@ function gestesSimulation(act, b) {
    Un champ numérique ne repeint rien pendant qu'on tape : la section
    réécrite recréait le champ à chaque frappe, et l'on ne pouvait taper
    qu'un chiffre à la fois. Seul le libellé du bouton « Lancer » suit ; la
-   valeur bornée reparaît quand on quitte le champ (`change`, js/app.js). */
+   valeur bornée reparaît quand on quitte le champ (`change`, js/socle/app.js). */
 function reglageSimulation(t) {
   const c = S.simulation, cle = t.dataset.sim;
   if (cle === 'siege') {

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/icones.js — Les icônes de l'atelier, dessinées sur place
+   js/interface/icones.js — Les icônes de l'atelier, dessinées sur place
 
    Les tracés viennent de Lucide (lucide-static 0.546.0), recopiés ici plutôt
    que chargés : l'atelier s'ouvre sans réseau, et une bibliothèque attendue

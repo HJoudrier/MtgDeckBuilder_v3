@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/iaCombatCalcul.js — Le combat calculé
+   js/bots/iaCombatCalcul.js — Le combat calculé
 
    Un petit jeu à deux, presque à information complète : l'attaquant
    choisit qui attaque, le défenseur répond par ses blocages, et l'issue se
-   note avec la note commune (js/iaEvaluation.js). L'attaquant prend
+   note avec la note commune (js/bots/iaEvaluation.js). L'attaquant prend
    l'ensemble dont la pire réponse est la meilleure : un alpha-bêta à deux
    niveaux, qui abandonne une attaque dès qu'une réponse la rend pire que
    la meilleure déjà trouvée.
@@ -16,7 +16,7 @@
    moyen et fort les voient, sur une copie de la partie.
 
    Le calcul a un budget de positions ; au-delà, le joueur automatique
-   revient aux règles de js/iaCombat.js.
+   revient aux règles de js/bots/iaCombat.js.
    ===================================================================== */
 
 const BUDGET_COMBAT = 4000, MAX_BLOQUEURS_CALCUL = 6, MAX_ATTAQUANTS_CALCUL = 7;
@@ -174,7 +174,7 @@ function meilleureAttaque(P, j, d, cands, compte) {
 
 /* Les attaquants calculés, au format de la question : `null` si le calcul
    ne s'applique pas (trop de créatures, budget dépassé). En multijoueur,
-   seuls les deux défenseurs que la règle de js/iaCombat.js préfère sont
+   seuls les deux défenseurs que la règle de js/bots/iaCombat.js préfère sont
    calculés : les autres coûtaient un tiers du temps d'une partie à quatre
    pour presque rien. */
 function attaqueCalculee(P, q) {

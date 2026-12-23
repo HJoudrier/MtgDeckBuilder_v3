@@ -1,7 +1,7 @@
 /* =====================================================================
-   js/forgeChampionListe.js — « Champion a Goblin or Shaman »
+   js/forge/motsCles/forgeChampionListe.js — « Champion a Goblin or Shaman »
 
-   Lot F161. Le champion de js/forgeMotsClesH.js ne lisait qu'un seul type ;
+   Lot F161. Le champion de js/forge/motsCles/forgeMotsClesH.js ne lisait qu'un seul type ;
    `K:Champion:Goblin,Shaman` (Lightning Crafter) en donne deux, l'un ou
    l'autre, que le filtre Forge sait déjà dire avec la virgule. On réécrit la
    ligne en un type unique que le filtre développe.

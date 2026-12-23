@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuManaChoix.js — Choisir quel mana de la réserve paie le générique
+   js/jeu/jeuManaChoix.js — Choisir quel mana de la réserve paie le générique
 
    Lot F102. Un sort qui coûte {2}{R} se paie, sur la réserve, de la couleur
    exigée puis de n'importe quel mana : le solveur prend l'incolore d'abord,
@@ -8,7 +8,7 @@
    réserve offre un vrai choix — plus de mana qu'il n'en faut pour le
    générique, de plus d'une couleur —, le moteur le lui demande, et retient
    la réponse (`J.prefGen`) pour le paiement qui suit (`debite()`,
-   js/jeuMana.js). Un siège automatique ne se le voit jamais demander.
+   js/jeu/jeuMana.js). Un siège automatique ne se le voit jamais demander.
 
    Seul le mana de la réserve ordinaire compte : celui que paieraient des
    sources encore dégagées se choisit en les engageant soi-même (paiement à

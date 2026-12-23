@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresD.js — Lot F308 et suivants : des cartes rares, une à une
+   js/forge/cartes/forgeRaresD.js — Lot F308 et suivants : des cartes rares, une à une
 
    Chaque lot ajoute ce qui manquait à quelques cartes, vérifié en partie.
    ===================================================================== */
@@ -40,7 +40,7 @@ FORGE_API.DigUntil.gen = (g => function* (P, t, env) {
 forgeSait('param', 'DigUntil.MaxRevealed');
 
 /* « If a modular triggered ability would put one or more +1/+1 counters »
-   (Zabaz) : la pose du déclencheur modulaire synthétique (js/forgeMotsClesB.js,
+   (Zabaz) : la pose du déclencheur modulaire synthétique (js/forge/motsCles/forgeMotsClesB.js,
    `CounterNum$ ModX`) se signale, et le remplacement qui exige cette cause
    n'est en jeu que pendant elle. */
 FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
@@ -191,7 +191,7 @@ forgeValideDef = (g => function (def, valid, ctrl, lanceur, id, P = null, source
 
 /* —— F313 : des mots à valeur accordés de plus ———————————————————————— */
 
-/* Jump-start, warp et flashback payant passent par les mots accordables (js/forgeUniquesG.js) ; les protections contre un filtre, par la pompe qui les lit déjà. */
+/* Jump-start, warp et flashback payant passent par les mots accordables (js/forge/cartes/forgeUniquesG.js) ; les protections contre un filtre, par la pompe qui les lit déjà. */
 
 forgeSait('kwval', 'unearth:5', 'jump-start', 'warp:0', 'flashback:2 r g');
 /* La clé est coupée en deux : le « non » anglais passerait, sinon, pour un texte français écrit en dur (outils/verifLangues.js). */
@@ -200,7 +200,7 @@ forgeSait('kwval', 'protection:creature.oppctrl:creatures your opponents control
 /* —— F314 : payer pour ignorer l'effet (Lost in Thought, Volrath's Curse) ——————— */
 
 /* « Its controller may exile three cards from their graveyard for that player to ignore this effect until end of
-   turn » : une action spéciale, comme celle des Licids (js/forgeLicides.js). Le champ ne se lit ici que sur la
+   turn » : une action spéciale, comme celle des Licids (js/forge/motsCles/forgeLicides.js). Le champ ne se lit ici que sur la
    créature enchantée : l'ignorer pour son contrôleur revient à taire la statique entière, ce que fait le filtre
    de `statiquesEnJeu()`. L'automate ne la prend pas. */
 const ignorable = t => !!t.IgnoreEffectCost && t.AffectedDefined === 'Enchanted' && !!coutForge(t.IgnoreEffectCost);

@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeEntretiensEffets.js — L'écho et l'entretien cumulatif qui ne se paient pas en mana
+   js/forge/regles/forgeEntretiensEffets.js — L'écho et l'entretien cumulatif qui ne se paient pas en mana
 
    Lot F235 :
    - `Echo:Discard<1/Card>`, `Echo:Sac<2/Land>` : l'écho se paie comme un
      coût d'activation, avec ce que `paieAutre()` sait prendre ; un coût
      qu'on ne peut payer fait sacrifier, comme le mana qui manque ;
    - `Cumulative upkeep` dont le coût est un effet, joué une fois par
-     marqueur d'âge comme ceux de js/forgeEntretienCumulatif.js : un
+     marqueur d'âge comme ceux de js/forge/motsCles/forgeEntretienCumulatif.js : un
      marqueur -1/-1 sur soi (Aboroth), pile ou face (Karplusan Minotaur),
      un marqueur +1/+1 sur une créature adverse (Sheltering Ancient),
      prendre le contrôle d'un terrain qu'on ne contrôle pas (Herald of

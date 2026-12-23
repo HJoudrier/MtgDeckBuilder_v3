@@ -1,7 +1,7 @@
 /* =====================================================================
-   js/tableMouvements.js — Les cartes voyagent
+   js/table/tableMouvements.js — Les cartes voyagent
 
-   La table se repeint par régions (js/tableRendu.js). On mesure chaque
+   La table se repeint par régions (js/table/tableRendu.js). On mesure chaque
    carte avant le repeint, on la remesure après, et on la fait partir de
    son ancienne place : une carte glisse de la main à la pile, de la pile
    au champ, d'une rangée à l'autre, sans qu'aucune région n'écrive
@@ -44,7 +44,7 @@ function releveTuiles(el) {
 
 /* Rejouer le chemin de chaque carte. `prec` et `v` sont la vue d'avant et
    celle d'après : elles disent où est allée une carte qui a quitté la table.
-   Une créature qu'un coup va achever (`coups.retenus`, js/tableCoups.js)
+   Une créature qu'un coup va achever (`coups.retenus`, js/table/tableCoups.js)
    reste à sa place sur le calque : le coup la tranchera. */
 function rejoueTrajets(el, avant, prec, v, coups) {
   if (!avant.size || !mouvementsActifs()) return;
@@ -53,7 +53,7 @@ function rejoueTrajets(el, avant, prec, v, coups) {
   const partis = [...avant].filter(([id]) => !apres.has(id)).map(([, a]) => a);
   for (const [id, n] of apres) {
     let a = avant.get(id);
-    /* Une carte du tunnel qui était déjà là glisse d'elle-même (js/tablePile.js). */
+    /* Une carte du tunnel qui était déjà là glisse d'elle-même (js/table/tablePile.js). */
     if (a && n.el.closest('.tpi')) continue;
     if (!a) {
       a = partis.find(p => !p.pris && p.nom === n.nom);

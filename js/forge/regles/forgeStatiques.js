@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeStatiques.js — Les capacités statiques de Forge
+   js/forge/regles/forgeStatiques.js — Les capacités statiques de Forge
 
    `S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ 1 |
    AddToughness$ 1` : une statique est rangée telle quelle dans la
    définition (`{s: 'forge', t, face}`), et lue par le calcul des
-   caractéristiques (js/jeuCaracteristiques.js `car()`), par celui du coût
-   d'un sort (js/jeuLancer.js `coutSort()`) et par le blocage
-   (js/jeuCombat.js `peutBloquer()`).
+   caractéristiques (js/jeu/jeuCaracteristiques.js `car()`), par celui du coût
+   d'un sort (js/jeu/jeuLancer.js `coutSort()`) et par le blocage
+   (js/jeu/jeuCombat.js `peutBloquer()`).
 
    Les sujets se jugent sur les caractéristiques **imprimées** et les
    quantités sur une vue sans statiques : sans quoi « +1/+1 pour chaque
@@ -37,10 +37,10 @@ function couleursMots(txt) {
 
 /* Les valeurs qu'on sait tenir dans une statique. Le type ajouté, le
    contrôle et la perte des capacités passent par la couche des actions
-   d'état (js/jeuCouches.js), que le combat et `estType()` voient. */
+   d'état (js/jeu/jeuCouches.js), que le combat et `estType()` voient. */
 function statiqueTenable(t) {
   /* Jouer depuis une autre zone : la pioche d'impulsion, le cimetière, le
-     dessus de la bibliothèque (js/jeuPermis.js). */
+     dessus de la bibliothèque (js/jeu/jeuPermis.js). */
   if (t.MayPlay) {
     if (t.MayPlay !== 'True' || !/^(Exile|Graveyard|Library|Hand|Stack|Command)(,(Exile|Graveyard|Library|Hand|Stack|Command))*$/.test(t.AffectedZone || '')) return false;
     if ((t.MayPlayAltManaCost && !/^(0|PayLife<ConvertedManaCost>)$/.test(t.MayPlayAltManaCost)) || (t.MayPlayLimit && t.MayPlayLimit !== '1')) return false;
@@ -55,12 +55,12 @@ function statiqueTenable(t) {
   /* Regarder le dessus de sa bibliothèque : une information, sans effet sur
      le jeu du moteur. */
   if (t.MayLookAt && !t.AddKeyword && !t.AddPower && !t.AddAbility) return true;
-  /* Hors du champ : des mots-clés accordés (js/forgeStatiquesB.js). */
+  /* Hors du champ : des mots-clés accordés (js/forge/regles/forgeStatiquesB.js). */
   if (t.AffectedZone && !zoneChamp(t) && !(t.Mode === 'CastWithFlash' && t.AffectedZone === ZONES_LANCEMENT)) return horsChampTenable(t);
   if (t.Mode === 'OptionalCost') return optionnelTenable(t);
   if (t.Mode === 'OptionalAttackCost') return exertTenable(t);
   if (t.Mode === 'RaiseCost' && t.Cost) return hausseTenable(t) || hausseVieTenable(t) || hausseManaVieTenable(t) || exileFacultatif(t);
-  /* « The first activated ability of an artifact you activate each turn costs {2} less » (Tezzeret) : js/forgePlaneswalkers.js. */
+  /* « The first activated ability of an artifact you activate each turn costs {2} less » (Tezzeret) : js/forge/cartes/forgePlaneswalkers.js. */
   if (t.Mode === 'ReduceCost' && reduitCapaciteTenable(t)) return true;
   if (t.ValidSpell && !(t.Mode === 'ReduceCost' && t.ValidSpell === 'Activated.Equip') && !capacitesLisibles(t)) return false;
   if (t.Mode === 'MustAttack' && t.MustAttack && !/^(Player\.Other|Player|Opponent|EffectSource)$/.test(t.MustAttack)) return false;
@@ -87,7 +87,7 @@ function statiqueTenable(t) {
 const CACHES_TENUS = {"CARDNAME can't block.": {blocage: true}, "CARDNAME can't attack.": {attaque: true},
   "CARDNAME can't attack or block.": {attaque: true, blocage: true}, 'All creatures able to block CARDNAME do so.': {leurre: true},
   'CARDNAME must be blocked if able.': {doitEtreBloque: true}, 'CARDNAME can only attack alone.': {seule: true},
-  /* Accordés par une Aura (Sightless Brawler, Stunning Strike) : js/forgeSeuls.js, js/forgeRemplacements.js. */
+  /* Accordés par une Aura (Sightless Brawler, Stunning Strike) : js/forge/regles/forgeSeuls.js, js/forge/regles/forgeRemplacements.js. */
   "CARDNAME can't attack alone.": {pasSeule: true}, "This card doesn't untap during your next untap step.": {sansDegager: true}};
 
 function forgeStatique(mode, params, f) {
@@ -157,7 +157,7 @@ forgeStatique('Continuous', ['AddType', 'SetColor', 'AddColor', 'Affected', 'Aff
 });
 
 /* Une interdiction qui dépend du défenseur se juge à la déclaration
-   (js/forgeInterdits.js `attaquePermise()`). */
+   (js/forge/regles/forgeInterdits.js `attaquePermise()`). */
 forgeStatique('CantAttack', ['ValidCard'], (P, src, s, o, r) => { if (!s.t.Target && !s.t.UnlessDefender && !s.t.DefenderNotNearestToYouInChosenDirection && viseForge(P, src, s, o, 'ValidCard')) r.attaque = true; });
 forgeStatique('CantBlock', ['ValidCard'], (P, src, s, o, r) => { if (viseForge(P, src, s, o, 'ValidCard')) r.blocage = true; });
 /* « Can't attack or block », écrit en un seul mode. */
@@ -204,8 +204,8 @@ function coutsForge(P, j, o) {
   for (const {src, s} of [...statiquesEnJeu(P).filter(x => x.src.id !== o.id || !x.s.t || !x.s.t.EffectZone), ...siennes]) {
     if (s.s !== 'forge' || (s.t.Mode !== 'ReduceCost' && s.t.Mode !== 'RaiseCost')) continue;
     const t = s.t;
-    /* Une réduction de mana de couleur se juge à part (js/forgeInstantsC.js `coutSort()`). */
-    /* `Relative$ True` (Damping Sphere) : un coût qui dépend des sorts déjà lancés par celui qui lance (js/forgeArtefactsJ.js). */
+    /* Une réduction de mana de couleur se juge à part (js/forge/cartes/forgeInstantsC.js `coutSort()`). */
+    /* `Relative$ True` (Damping Sphere) : un coût qui dépend des sorts déjà lancés par celui qui lance (js/forge/cartes/forgeArtefactsJ.js). */
     if ((t.Type && t.Type !== 'Spell') || t.ValidTarget || t.Cost || t.Color || t.Relative === 'True' || (t.ValidSpell && !/^Spell/.test(t.ValidSpell))) continue;
     if (t.Activator === 'You' && j !== src.ctrl) continue;
     if (t.Activator === 'Opponent' && j === src.ctrl) continue;
@@ -222,7 +222,7 @@ function coutsForge(P, j, o) {
 
 /* « This spell costs {2} less to cast if it targets a creature you
    control » : la réduction se juge une fois les cibles prises
-   (js/jeuActions.js `lanceSort()`). */
+   (js/jeu/jeuActions.js `lanceSort()`). */
 function reductionParCibles(P, j, o, effets) {
   const cibles = [].concat(...effets.map(ef => [].concat(...ef.cibles))).map(c => typeof c === 'number' ? obj(P, c) : c).filter(Boolean);
   if (!cibles.length) return 0;

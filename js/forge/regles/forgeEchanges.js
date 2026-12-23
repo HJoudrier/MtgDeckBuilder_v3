@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeEchanges.js — L'échange de contrôle, ses suites et sa cible évanouie
+   js/forge/regles/forgeEchanges.js — L'échange de contrôle, ses suites et sa cible évanouie
 
    Lot F119.
    - **`CantFizzle$ True`** (Gilded Drake : « This ability still resolves if
      its target becomes illegal ») : la pile ne contrecarre pas l'effet
-     (js/jeuPile.js `resoudre()`), et l'échange qui n'a pas lieu laisse la
+     (js/jeu/jeuPile.js `resoudre()`), et l'échange qui n'a pas lieu laisse la
      suite — le sacrifice de la créature — se jouer ;
    - **`RememberExchanged$ True`** (Volatile Stormdrake) : la créature reprise
      est retenue, pour que la suite l'atteigne (« sacrifice that creature

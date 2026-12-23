@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeMelanges.js — Lot F221 : « whenever a player shuffles their
+   js/forge/regles/forgeMelanges.js — Lot F221 : « whenever a player shuffles their
    library »
 
    Le mélange se fait partout par `melangeHasard(P.rng, bibliothèque)`, sans
    la partie : l'état du hasard de chaque partie est relié à elle à sa
    création, et un mélange qui porte sur la bibliothèque d'un joueur, une
    fois la partie commencée, émet son évènement (`melange`). Ce qui se
-   résolvait alors (`P.causeRes`, js/forgeChoixD.js) en est la cause :
+   résolvait alors (`P.causeRes`, js/forge/lecture/forgeChoixD.js) en est la cause :
    `ShuffleFromEffect$` la demande, `ShuffleBySelfControlled$` la veut au
    joueur qui mélange.
    ===================================================================== */

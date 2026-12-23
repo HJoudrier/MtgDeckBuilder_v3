@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsN.js — Lot F185 : quelques désignations et quantités de plus
+   js/forge/lecture/forgeParamsN.js — Lot F185 : quelques désignations et quantités de plus
 
    - `ImprintedLKI` : ce que la carte a marqué de son empreinte, suivi dans
      sa nouvelle zone (Identity Thief, Niko : la créature exilée revient à
@@ -7,7 +7,7 @@
    - `TriggeredCardController$ValidGraveyard …` : le cimetière compté du
      point de vue du contrôleur de la carte qui déclenche (Herald of the
      Forgotten, Iname).
-   - `PlayerCountOpponents$LowestValid` : déjà lu par js/forgeExprB.js
+   - `PlayerCountOpponents$LowestValid` : déjà lu par js/forge/lecture/forgeExprB.js
      `compteJoueurs()`, à qui il ne manquait que d'être déclaré.
    ===================================================================== */
 

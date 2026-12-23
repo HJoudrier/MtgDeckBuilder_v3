@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRituelsD.js — Les rituels d'EDHREC : votes, groupes, choix secrets
+   js/forge/cartes/forgeRituelsD.js — Les rituels d'EDHREC : votes, groupes, choix secrets
 
    Lot F107. Les rituels où chaque joueur répond à son tour — la réponse de
    chacun ne dépend jamais de celle des autres, le secret n'est qu'un affichage :

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableInvite.js — Rejoindre la table d'un autre
+   js/table/tableInvite.js — Rejoindre la table d'un autre
 
    On arrive par l'adresse que l'appareil photo a ouverte (`#rejoindre=…`),
    ou par le bouton « Rejoindre une table », qui lit le QR de l'hôte avec la

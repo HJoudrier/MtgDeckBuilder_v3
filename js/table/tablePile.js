@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tablePile.js — La pile en profondeur
+   js/table/tablePile.js — La pile en profondeur
 
    La pile se lisait en tuiles alignées, de la taille d'un ongle, et son
    texte dans un bloc à part qui mangeait le quart de l'écran. Elle se
@@ -7,14 +7,14 @@
    devant en grand, ceux du dessous qui reculent et montent derrière lui,
    leur nom dépassant. On glisse la pile vers le bas pour amener devant ce
    qui est dessous ; à côté, le texte de l'objet qu'on regarde. Seuls ses
-   liens brillent (js/tableFleches.js).
+   liens brillent (js/table/tableFleches.js).
 
    Le tunnel est un nœud qui survit aux repeints. La région du front se
    réécrit dès qu'un libellé change, mais ses cartes doivent glisser d'un
    cran à l'autre — une transition ne joue que sur un élément qui demeure —
    et un doigt posé dessus ne doit pas perdre son geste. Le front ne porte
    qu'une place vide (`.tpi-place`) ; `posePile()` y remet le tunnel après
-   chaque peinture, et les trajets de js/tableMouvements.js laissent ses
+   chaque peinture, et les trajets de js/table/tableMouvements.js laissent ses
    cartes à leurs propres transitions.
    ===================================================================== */
 
@@ -47,7 +47,7 @@ function rangPile() {
    recule et monte ; devant — on l'a fait défiler —, il descend vers soi et
    s'efface. L'objet qu'on résout s'avance. `voile` assombrit ce qui est loin.
    Les cartes montent d'un quart de leur largeur `w` par cran : repliées
-   (js/tableFront.js), elles ne débordent pas sur le bandeau des questions. */
+   (js/table/tableFront.js), elles ne débordent pas sur le bandeau des questions. */
 function placeTunnel(d, enCours, w) {
   if (enCours && Math.abs(d) < .5) return {t: 'translate3d(-50%,-4px,34px)', o: 1, voile: 0};
   if (d >= 0) return {t: `translate3d(-50%,${(-d * w * .26).toFixed(1)}px,${(-d * 60).toFixed(1)}px)`, o: d > 3.5 ? 0 : Math.max(0, 1 - d * .2), voile: Math.min(.6, d * .18)};

@@ -1,14 +1,14 @@
 /* =====================================================================
-   js/oracleEffetsB.js — Les motifs d'effet : jetons, marqueurs, pompes,
+   js/oracle/oracleEffetsB.js — Les motifs d'effet : jetons, marqueurs, pompes,
    mana, recherches, et la lecture d'une proposition
 
-   Suite de js/oracleEffetsA.js. En fin de fichier, `compileProposition()`
+   Suite de js/oracle/oracleEffetsA.js. En fin de fichier, `compileProposition()`
    et `compileEffet()` : les deux portes par lesquelles le reste du
    compilateur lit un effet.
    ===================================================================== */
 
 /* Les jetons nommés, décrits dans le vocabulaire même du compilateur : ils
-   se compilent comme n'importe quelle carte (js/definitions.js). */
+   se compilent comme n'importe quelle carte (js/oracle/definitions.js). */
 const JETONS_NOMMES = {
   treasure: {nom: 'Treasure', type: 'Token Artifact — Treasure', texte: '{T}, Sacrifice ~: Add one mana of any color.'},
   food: {nom: 'Food', type: 'Token Artifact — Food', texte: '{2}, {T}, Sacrifice ~: You gain 3 life.'},

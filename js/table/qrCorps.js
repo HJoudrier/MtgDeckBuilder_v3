@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/qrCorps.js — Le corps fini du QR code, et Reed–Solomon
+   js/table/qrCorps.js — Le corps fini du QR code, et Reed–Solomon
 
    Un QR code se répare lui-même : ses mots de données sont suivis de mots
    de correction, calculés dans le corps à 256 éléments (polynôme 0x11D). On
-   les calcule pour l'écrire (js/qrEcrit.js), on s'en sert pour corriger ce
-   qu'une caméra a mal lu (js/qrLit.js). Écrit à la main : l'atelier n'a
+   les calcule pour l'écrire (js/table/qrEcrit.js), on s'en sert pour corriger ce
+   qu'une caméra a mal lu (js/table/qrLit.js). Écrit à la main : l'atelier n'a
    aucune dépendance.
 
    Les tables des blocs couvrent les versions 1 à 10 — un QR de jusqu'à 57

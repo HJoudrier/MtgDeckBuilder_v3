@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenJournal.js — Revoir une partie d'un lot
+   js/fenetres/fenJournal.js — Revoir une partie d'un lot
 
    Une partie d'un lot n'est pas gardée : elle se rejoue depuis sa graine,
    journal ouvert, et se lit tour par tour. C'est la façon de vérifier ce

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMainVisee.js — Une carte de la main d'un joueur visé
+   js/forge/regles/forgeMainVisee.js — Une carte de la main d'un joueur visé
 
    Lot F142. `ChangeZone | ValidTgts$ Opponent | Origin$ Hand | ChangeType$
    Card.nonLand | Chooser$ You` : on cible un joueur, on regarde sa main et

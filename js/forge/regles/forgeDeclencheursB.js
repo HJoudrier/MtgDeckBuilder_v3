@@ -1,16 +1,16 @@
 /* =====================================================================
-   js/forgeDeclencheursB.js — Les déclencheurs de Forge, suite : engager,
+   js/forge/regles/forgeDeclencheursB.js — Les déclencheurs de Forge, suite : engager,
    cibler, poser des marqueurs, déclarer l'attaque, commettre un crime,
    et les déclencheurs d'état
 
-   Les évènements qu'ils écoutent viennent des gestes (js/jeuGestes.js) et
-   du combat (js/jeuCombat.js). Les paramètres communs à tous les modes —
+   Les évènements qu'ils écoutent viennent des gestes (js/jeu/jeuGestes.js) et
+   du combat (js/jeu/jeuCombat.js). Les paramètres communs à tous les modes —
    « only during your turn », « this ability triggers only once each turn »
-   — se jugent dans `forgeDeclenche()` (js/forgeDeclencheurs.js).
+   — se jugent dans `forgeDeclenche()` (js/forge/regles/forgeDeclencheurs.js).
    ===================================================================== */
 
 /* Les modes « one or more » : une seule fois pour un lot d'évènements,
-   c'est-à-dire par collecte (js/jeuDeclencheurs.js). */
+   c'est-à-dire par collecte (js/jeu/jeuDeclencheurs.js). */
 const MODES_PAR_LOT = new Set(['ChangesZoneAll', 'DamageDealtOnce', 'DamageDoneOnce', 'DamageAll', 'CounterAddedOnce', 'DiscardedAll', 'CommitCrime',
   'AttackersDeclared']);
 

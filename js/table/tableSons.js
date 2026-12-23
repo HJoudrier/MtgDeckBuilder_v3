@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableSons.js — Les sons et les vibrations de la table
+   js/table/tableSons.js — Les sons et les vibrations de la table
 
    Aucun fichier son : tout est synthétisé par Web Audio, quelques
    oscillateurs et un souffle filtré. Rien à télécharger ni à mettre en
@@ -83,7 +83,7 @@ const SONS_TABLE = {
   tour: () => [196, 392, 588].forEach((f, i) => tonTable({f, dur: 1.6, vol: .13 / (i + 1)})),
   victoire: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tonTable({f, type: 'triangle', dur: .8, vol: .1, at: i * .12})),
   defaite: () => [392, 349.23, 311.13, 261.63].forEach((f, i) => tonTable({f, type: 'triangle', dur: .7, vol: .09, at: i * .16})),
-  /* Les coups (js/tableCoups.js). La hauteur varie d'un coup à l'autre pour
+  /* Les coups (js/table/tableCoups.js). La hauteur varie d'un coup à l'autre pour
      qu'une rafale ne sonne pas mécanique ; `i` dit la force du coup. */
   fendre: (i = 1) => souffleTable({dur: .17, vol: .34 * i, f: 500 * auHasard(), f2: 4200, q: 1.1}),
   tranche: (i = 1) => { const p = auHasard(); [2350, 3530, 4790, 6260].forEach((f, k) => tonTable({f: f * p, dur: .55 - k * .1, vol: .05 * i / (k * .6 + 1)}));

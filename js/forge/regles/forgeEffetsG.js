@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsG.js — Les mécaniques de partie de Forge
+   js/forge/regles/forgeEffetsG.js — Les mécaniques de partie de Forge
 
    Les boucles des scripts (`RepeatEach`, `Repeat`, `Branch`, `StoreSVar`),
    les dés et les pièces, le monarque, les tours supplémentaires, le
@@ -115,7 +115,7 @@ forgeEffet('RollDice', ['Sides', 'Amount', 'Modifier', 'ResultSVar', 'ResultSubA
 forgeEffet('FlipCoin', ['WinSubAbility', 'LoseSubAbility', 'HeadsSubAbility', 'TailsSubAbility', 'NoCall'], function* (P, t, env) {
   const gagne = pieceGagnee(P, env.ctrl);
   jn(P, 'jn.pileOuFace', {res: msg(gagne ? 'jn.gagneRes' : 'jn.perdu')});
-  /* « Whenever you win a coin flip » (js/forgeDeclencheursI.js) : sans appel, ni gagnant ni perdant. */
+  /* « Whenever you win a coin flip » (js/forge/regles/forgeDeclencheursI.js) : sans appel, ni gagnant ni perdant. */
   emet(P, {t: 'piece', joueur: env.ctrl, gagne: t.NoCall === 'True' ? null : gagne});
   yield* joueSous(P, env, gagne ? t.WinSubAbility || t.HeadsSubAbility : t.LoseSubAbility || t.TailsSubAbility);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; },
@@ -128,7 +128,7 @@ forgeEffet('BecomeMonarch', [], function* (P, t, env) {
   if (j != null) { const avant = P.monarque; P.monarque = j; jn(P, 'jn.monarque', {jo: P.joueurs[j].nom}); if (avant !== j) emet(P, {t: 'monarque', joueur: j, avant}); }
 }, (t, op) => { op.op = 'pioche'; op.n = 1; op.qui = {vous: 1}; op.hostile = false; });
 
-/* Le monarque pioche à son étape de fin (js/jeuTour.js). */
+/* Le monarque pioche à son étape de fin (js/jeu/jeuTour.js). */
 function* monarqueFin(P) { if (P.monarque === P.actif && !P.joueurs[P.actif].elimine) yield* pioche(P, P.actif, 1); }
 
 forgeEffet('AddTurn', ['NumTurns'], function* (P, t, env) {
@@ -253,7 +253,7 @@ forgeEffet('ManifestDread', ['RememberManifested'], function* (P, t, env) {
 
 /* L'Anneau vous tente : un porteur, et le niveau de la tentation. Au
    premier niveau, le porteur est légendaire et ne peut être bloqué par une
-   créature de plus grande force (js/jeuCombat.js). Les niveaux suivants ne
+   créature de plus grande force (js/jeu/jeuCombat.js). Les niveaux suivants ne
    sont pas joués : simplification annoncée. */
 forgeEffet('RingTemptsYou', [], function* (P, t, env) {
   const J = P.joueurs[env.ctrl];
@@ -283,7 +283,7 @@ forgeEffet('Venture', [], function* (P, t, env) {
   else { yield* pioche(P, env.ctrl, 1); J.donjon = 0; J.donjonsFinis = (J.donjonsFinis || 0) + 1; }
 }, (t, op) => { op.op = 'pioche'; op.n = 1; op.qui = {vous: 1}; op.hostile = false; });
 
-/* Suspect : la menace, et ne peut bloquer (js/jeuCaracteristiques.js). */
+/* Suspect : la menace, et ne peut bloquer (js/jeu/jeuCaracteristiques.js). */
 forgeEffet('AlterAttribute', ['Attributes', 'Activate'], function* (P, t, env) {
   const oui = t.Activate !== 'False';
   objetsForge(P, t, env).filter(o => o.zone === 'champ' && !o.lki).forEach(o => { o.suspect = oui; P.ver++; });

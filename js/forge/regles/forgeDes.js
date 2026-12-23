@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDes.js — Des dés de plus
+   js/forge/regles/forgeDes.js — Des dés de plus
 
    Lot F88, `RollDice` quand le lancer ne se résume pas à une somme :
    - `IgnoreLower$ N` (Berserker's Frenzy) : on garde les dés sauf les N plus

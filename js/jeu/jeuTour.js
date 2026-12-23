@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuTour.js — Les étapes d'un tour
+   js/jeu/jeuTour.js — Les étapes d'un tour
 
    Dégagement, entretien, pioche, première phase principale, combat (début,
    attaquants, bloqueurs, dégâts d'initiative, dégâts, fin), seconde phase
@@ -112,7 +112,7 @@ function* tour(P) {
   P.actionsTour = 0; P.finTour = false; P.sansCombat = false; P.combat = null; P.etape = '';
   debutDuTour(P);
   jn(P, 'journal.tour', {n: P.tour, jo: J.nom});
-  /* La file des étapes : une phase de plus (js/forgeEffetsH.js, `AddPhase`)
+  /* La file des étapes : une phase de plus (js/forge/regles/forgeEffetsH.js, `AddPhase`)
      s'y insère pendant le tour. */
   P.fileEtapes = ETAPES.slice(); P.combatsTour = 0; P.entretiensTour = 0; P.iEtape = 0;
   yield* suiteDuTour(P);
@@ -120,13 +120,13 @@ function* tour(P) {
 
 /* Les étapes du tour, de celle où l'on est jusqu'à la dernière : le tour
    les déroule toutes, la reprise d'une copie repart de la sienne
-   (js/jeuCopie.js). */
+   (js/jeu/jeuCopie.js). */
 function* suiteDuTour(P) {
   for (; P.iEtape < P.fileEtapes.length; P.iEtape++) {
     if (P.fin || P.finTour) break;
     const e = P.fileEtapes[P.iEtape];
     P.etape = e;
-    /* Une statique qui ne vaut que pendant certaines étapes (`Phases$`, js/forgeInterditsB.js) change avec elles : les listes gardées par version sont refaites. */
+    /* Une statique qui ne vaut que pendant certaines étapes (`Phases$`, js/forge/regles/forgeInterditsB.js) change avec elles : les listes gardées par version sont refaites. */
     P.ver++;
     yield* etape(P, e);
     videReserves(P);

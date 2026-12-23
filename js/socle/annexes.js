@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/annexes.js — La réserve et l'étude
+   js/socle/annexes.js — La réserve et l'étude
 
    Deux listes à côté du deck, aux mêmes gestes que lui : elles ne comptent ni
    dans la taille, ni dans la légalité, ni dans la courbe, ni dans les rôles,
-   ni dans les achats. `ANNEXES` (js/etat.js) dit ce que chacune est ; ce qui
+   ni dans les achats. `ANNEXES` (js/socle/etat.js) dit ce que chacune est ; ce qui
    suit ne connaît que leur clé.
    ===================================================================== */
 

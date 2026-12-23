@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeEffetsM.js — Des effets et des déclencheurs de plus
+   js/forge/regles/forgeEffetsM.js — Des effets et des déclencheurs de plus
 
    Lot F83 :
    - `Blight | Num$ N` (High Perfect Morcant, Shadow Urchin) : les joueurs
      désignés mettent N marqueurs -1/-1 sur une créature qu'ils contrôlent,
-     à leur choix — l'effet dont le coût `Blight<N>` (js/jeuCoutsB.js) est la
+     à leur choix — l'effet dont le coût `Blight<N>` (js/jeu/jeuCoutsB.js) est la
      moitié ;
    - `K:Exploit` et `Exploited` (Sidisi, Colonel Autumn) : à l'entrée, on peut
      sacrifier une créature ; l'évènement dit qui, et qui l'a fait ;

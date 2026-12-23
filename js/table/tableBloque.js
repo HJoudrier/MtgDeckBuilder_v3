@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/tableBloque.js — Bloquer en glissant une créature sur son attaquant
+   js/table/tableBloque.js — Bloquer en glissant une créature sur son attaquant
 
    À la déclaration des bloqueurs, on prend une de ses créatures et on la
    dépose sur la carte de l'attaquant qu'elle bloque. Le geste passe par les
    évènements de pointeur — souris et doigt de la même façon —, écoutés dans
-   js/app.js à côté de ceux de js/tableLever.js, qui pousse une carte de la
+   js/socle/app.js à côté de ceux de js/table/tableLever.js, qui pousse une carte de la
    main : celui-ci ne démarre que sur une créature du champ, pendant la
    question des bloqueurs.
 

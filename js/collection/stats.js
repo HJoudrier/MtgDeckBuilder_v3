@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/stats.js — Statistiques, répartitions & courbes de mana
+   js/collection/stats.js — Statistiques, répartitions & courbes de mana
    ===================================================================== */
 
 function statsOf(list) {

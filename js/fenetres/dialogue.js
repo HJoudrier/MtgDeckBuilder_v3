@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/dialogue.js — La fenêtre modale, une à la fois
+   js/fenetres/dialogue.js — La fenêtre modale, une à la fois
 
    Un seul <dialog> sert toutes les fenêtres de l'atelier : on y verse un titre,
    un corps et un pied, et l'ancienne s'efface. D'où la règle qui court partout
@@ -8,7 +8,7 @@
 
 /* `entete` : un entête tout fait, quand la fenêtre en veut un autre que le
    titre suivi de sa croix — c'est celui de la fiche d'une carte, où deux
-   boutons de parcours encadrent le nom (`enteteFiche`, js/ficheParcours.js). Toute
+   boutons de parcours encadrent le nom (`enteteFiche`, js/interface/ficheParcours.js). Toute
    fenêtre garde ses autres sorties : Échap, l'arrière-plan, le pied. */
 function openDialog(title, bodyHTML, actionsHTML, grande, entete) {
   const dlg = document.getElementById('dlg');

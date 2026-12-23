@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="css/utilitaires.css?v=20261223t">
   <script>
     /* Le thème, posé avant le premier pixel. Il vit dans `S.sombre` comme le
-       reste de l'état (js/theme.js), mais est aussi noté dans une clé à lui :
+       reste de l'état (js/socle/theme.js), mais est aussi noté dans une clé à lui :
        ouvrir ici la sauvegarde entière — des centaines de kilo-octets de
        cartes — pour une seule valeur coûterait ce qu'on cherche à éviter.
        Sans ces quatre lignes, un atelier réglé en sombre s'ouvrirait en clair
@@ -52,7 +52,7 @@
         <span class="sub" data-t="app.sousTitre">Constructeur &amp; Optimiseur</span>
       </div>
       <!-- Le résumé, sur un téléphone seulement : le deck ouvert, et derrière
-           lui les décomptes repliés (js/espaces.js). Déplié, l'entête prenait
+           lui les décomptes repliés (js/socle/espaces.js). Déplié, l'entête prenait
            un quart de l'écran avant la première carte. -->
       <button type="button" class="head-resume" id="btnResume" data-act="resumeEntete"
               aria-expanded="false" aria-controls="topStats" data-t-title="entete.resumeInfo" title="Afficher les décomptes du deck">
@@ -75,7 +75,7 @@
     <!-- Les sous-onglets : les vues de l'espace ouvert, sous la ligne de tête.
          Les neuf vues sont toujours là, celles des autres espaces masquées, et
          la rangée entière disparaît pour un espace d'une seule vue
-         (`renderEspaces()`, js/espaces.js). Leurs identifiants n'ont pas
+         (`renderEspaces()`, js/socle/espaces.js). Leurs identifiants n'ont pas
          changé : la sauvegarde et les rendus les connaissent. -->
     <div class="onglets" id="onglets" role="tablist" aria-label="Vues de l'espace" data-t-aria="onglets.vues">
       <button type="button" class="onglet" id="ongletCollection" role="tab" data-onglet="collection" data-espace="collection" aria-selected="true" aria-controls="pageCollection" tabindex="0" data-t="onglets.collection">Cartes</button>
@@ -147,7 +147,7 @@
     </div>
 
     <!-- Ce que la collection contient : son profil (archétypes, rôles, tribus), puis ses totaux et sa courbe.
-         Sous-onglet de « Collection » ; le profil ne se calcule que sous les yeux (js/statsSection.js). -->
+         Sous-onglet de « Collection » ; le profil ne se calcule que sous les yeux (js/collection/statsSection.js). -->
     <div class="page" id="pageStatistiques" data-page="statistiques"
          role="tabpanel" aria-labelledby="ongletStatistiques" tabindex="0" hidden>
       <section class="sec" id="secA">
@@ -192,7 +192,7 @@
 
     <!-- L'analyse du deck ouvert : synthèse, palier, courbe, couleurs, mains
          de départ, mise en place, familles de capacités, rôles, synergie, prix.
-         Elle ne se calcule que sous les yeux (js/anaSection.js). -->
+         Elle ne se calcule que sous les yeux (js/analyse/anaSection.js). -->
     <div class="page" id="pageAnalyse" data-page="analyse"
          role="tabpanel" aria-labelledby="ongletAnalyse" tabindex="0" hidden>
       <section class="sec" id="secN">
@@ -267,7 +267,7 @@
     <!-- Jouer : la nouvelle partie. Son nom, son deck et ce que le moteur en
          comprend, les autres sièges — automates ou invités —, puis commencer,
          rejoindre la table d'un autre ou reprendre une partie interrompue
-         (js/jouerSection.js). La partie elle-même s'ouvre en plein écran. -->
+         (js/table/jouerSection.js). La partie elle-même s'ouvre en plein écran. -->
     <div class="page" id="pageJouer" data-page="jouer"
          role="tabpanel" aria-labelledby="ongletJouer" tabindex="0" hidden>
       <section class="sec" id="secP">
@@ -282,7 +282,7 @@
 
   <!-- Les cinq espaces : une barre en bas sur un téléphone, un rail à gauche
        au-delà de 640 px, qui prend les libellés à côté des icônes au-delà de
-       1024 px. Un espace ouvre sa dernière vue (js/espaces.js). -->
+       1024 px. Un espace ouvre sa dernière vue (js/socle/espaces.js). -->
   <nav class="espaces" id="espaces" aria-label="Navigation principale" data-t-aria="onglets.navigation">
     <button type="button" class="espace" data-act="espace" data-espace="collection"><span class="espace-ico" data-icone="library"></span><span class="espace-t" data-t="espaces.collection">Collection</span></button>
     <button type="button" class="espace" data-act="espace" data-espace="decks"><span class="espace-ico" data-icone="layers"></span><span class="espace-t" data-t="espaces.decks">Decks</span></button>
@@ -292,7 +292,7 @@
   </nav>
 
   <!-- La table interactive, en plein écran par-dessus l'atelier : le salon,
-       la partie, et côté invité l'arrivée par QR code (js/table*.js). -->
+       la partie, et côté invité l'arrivée par QR code (js/table/*.js). -->
   <div id="table" class="table" hidden></div>
 
   <!-- Fenêtre modale commune -->
@@ -307,7 +307,7 @@
   <div id="cardPreview"></div>
 
   <!-- Modules chargés dans l'ordre strict défini par l'architecture -->
-  <!-- Les langues (js/langue.js) : la consultation, puis les deux dictionnaires, zone par zone. -->
+  <!-- Les langues (js/socle/langue.js) : la consultation, puis les deux dictionnaires, zone par zone. -->
   <script src="js/socle/langue.js?v=20261223t"></script>
   <script src="js/versions/fr/analyses.js?v=20261223t"></script>
   <script src="js/versions/fr/analyses2.js?v=20261223t"></script>

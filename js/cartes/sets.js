@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/sets.js — Les sets publiés par Scryfall
+   js/cartes/sets.js — Les sets publiés par Scryfall
 
    La liste des sets tient en une requête ; la composition d'un set n'est
    cherchée qu'au moment où on le coche. Les noms retenus alimentent
-   `SETS_BASE` (js/archetypesSets.js) et sont conservés dans IndexedDB, exactement comme
+   `SETS_BASE` (js/decks/archetypesSets.js) et sont conservés dans IndexedDB, exactement comme
    les thèmes EDHREC.
    ===================================================================== */
 

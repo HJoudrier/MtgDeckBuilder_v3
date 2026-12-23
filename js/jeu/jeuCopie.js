@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuCopie.js — Copier une partie, et la reprendre
+   js/jeu/jeuCopie.js — Copier une partie, et la reprendre
 
    Le moteur avance par générateurs, et un générateur ne se copie pas. Mais
    l'état de la partie (`P`) n'est fait que de données : on le copie, puis

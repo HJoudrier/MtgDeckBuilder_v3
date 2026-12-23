@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeFiltresF.js — Des propriétés de filtre, VI
+   js/forge/lecture/forgeFiltresF.js — Des propriétés de filtre, VI
 
    Lot F110.
    - **`dealtDamagetoAny`** (Karakyk Guardian : « hexproof if it hasn't dealt

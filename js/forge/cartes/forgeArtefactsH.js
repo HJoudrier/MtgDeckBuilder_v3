@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeArtefactsH.js — Les artefacts d'EDHREC : dés, jetons, début de tour
+   js/forge/cartes/forgeArtefactsH.js — Les artefacts d'EDHREC : dés, jetons, début de tour
 
    Lot F108 :
    - Celebr-8000 : `RollDice | SubsForEach | NoteDoubles` — deux dés, chaque
@@ -63,7 +63,7 @@ FORGE_API.Clone.gen = (g => function* (P, t, env) {
   }
   if (!m) return;
   const cibles = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, String(t.CloneTarget).replace(/^Valid /, ''), env.src, env.ctrl, env) && (t.ExcludeChosen !== 'True' || o.id !== m.id));
-  /* « Until end of turn » : chacune retrouve sa définition au nettoyage (js/forgeDurees.js). */
+  /* « Until end of turn » : chacune retrouve sa définition au nettoyage (js/forge/regles/forgeDurees.js). */
   for (const o of cibles) {
     if (t.Duration === 'UntilEndOfTurn' && !o.cloneTour) o.cloneTour = {def: o.def, copie: !!o.copie};
     o.def = defCopie(m.def, t, null); o.copie = true;

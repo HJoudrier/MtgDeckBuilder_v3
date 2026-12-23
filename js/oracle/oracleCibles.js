@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/oracleCibles.js — Une seule grammaire pour désigner des objets
+   js/oracle/oracleCibles.js — Une seule grammaire pour désigner des objets
 
    « up to two target nonland permanents an opponent controls with mana value
    3 or less », « each other creature you control », « a basic land card »,
    « creature card from your graveyard » : cibles, groupes, sacrifices,
    recherches, sujets de déclencheur et de statique désignent tous des
    objets de la même façon. Une seule grammaire les lit ici, et un seul
-   prédicat les juge pendant la partie (`correspond()`, js/jeuCibles.js) —
+   prédicat les juge pendant la partie (`correspond()`, js/jeu/jeuCibles.js) —
    deux grammaires auraient divergé au premier cas ajouté à l'une.
    ===================================================================== */
 
@@ -123,7 +123,7 @@ function lisDescripteur(txt, o = {}) {
 /* Lire ce sur quoi porte un effet : une cible (qu'on inscrit dans le
    contexte), un groupe (« each », « all », un pluriel), un joueur, la carte
    elle-même, un pronom. Rend une **référence** que le moteur résout à
-   l'exécution (js/jeuOpsA.js `resous()`), ou `null`. */
+   l'exécution (js/jeu/jeuOpsA.js `resous()`), ou `null`. */
 function lisReference(txt, c, o = {}) {
   let t = String(txt || '').trim(), m;
   if (t === '~') return c.note({soi: 1});

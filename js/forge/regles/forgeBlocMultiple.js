@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeBlocMultiple.js — Un bloqueur qui arrête plusieurs attaquants
+   js/forge/regles/forgeBlocMultiple.js — Un bloqueur qui arrête plusieurs attaquants
 
    Lot F109 : Brave the Sands (`Continuous | CanBlockAmount$ 1`, « can block
    an additional creature each combat »). Dans le moteur, `cb.bloqueurs`

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresG.js — Lots F324 et F325 : ce qui se décide en entrant
+   js/forge/cartes/forgeRaresG.js — Lots F324 et F325 : ce qui se décide en entrant
 
    - F324 : la carte qui prend une forme en entrant, au choix ou à pile ou
      face (Primal Clay, Molten Sentry), ou aux dés (Elvish Impersonators) ;

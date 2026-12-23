@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/decksIllustration.js — L'illustration d'un deck
+   js/decks/decksIllustration.js — L'illustration d'un deck
 
    Chaque deck a une image : l'illustration d'une de ses cartes (le cadrage
    `art_crop` de Scryfall, sans le cadre ni le texte). Ce qu'on choisit
@@ -12,7 +12,7 @@
 
    Un choix qui n'est plus dans le deck — la carte a été retirée — se tait :
    le défaut reprend, sans rien effacer, et la carte revenue retrouve son
-   rôle. L'image, elle, vient de l'index des visuels (js/tableImages.js) :
+   rôle. L'image, elle, vient de l'index des visuels (js/table/tableImages.js) :
    inconnue d'abord, elle se demande, et `majIllustrations()` la pose sur les
    éléments qui l'attendent quand elle arrive, sans repeindre la page.
    ===================================================================== */
@@ -52,7 +52,7 @@ function cartesIllustrables(d) {
 }
 
 /* Poser sur chaque élément qui attend une illustration (`data-illu`, le nom de la carte) l'image que l'on connaît. Appelée
-   après chaque rendu, et à l'arrivée d'une image (`chercheImagesTable()`, js/tableImages.js) : l'élément est mis à jour là
+   après chaque rendu, et à l'arrivée d'une image (`chercheImagesTable()`, js/table/tableImages.js) : l'élément est mis à jour là
    où il est, la page n'est pas réécrite. */
 function majIllustrations(racine) {
   (racine || document).querySelectorAll('[data-illu]').forEach(el => {

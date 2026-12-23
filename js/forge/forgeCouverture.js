@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeCouverture.js — Ce qu'une carte de Forge demande au moteur
+   js/forge/forgeCouverture.js — Ce qu'une carte de Forge demande au moteur
 
    Un script de Forge dit exactement ce qu'il emploie : des types d'effets
    (`api:DealDamage`), des déclencheurs (`trig:ChangesZone`), des statiques
@@ -20,8 +20,8 @@
 const FORGE_SAIT = {api: new Set(), trig: new Set(), stat: new Set(), repl: new Set(), kw: new Set(),
   param: new Set(), cout: new Set(), expr: new Set(), filtre: new Set(), defini: new Set(), construction: new Set(), kwval: new Set()};
 
-/* Les paramètres dont la valeur est un filtre (js/forgeValide.js), et ceux
-   qui désignent (js/forgeDefini.js) : leurs propriétés et leurs valeurs
+/* Les paramètres dont la valeur est un filtre (js/forge/lecture/forgeValide.js), et ceux
+   qui désignent (js/forge/lecture/forgeDefini.js) : leurs propriétés et leurs valeurs
    comptent dans la couverture comme des éléments à part entière. */
 const FORGE_CLES_FILTRE = /^(ValidTgts|ValidCards?|Affected|ChangeType|ChangeValid|SacValid|ValidTarget|ValidSource|ValidPlayers?|ValidActivatingPlayer|ValidAttacker|ValidBlocker|Attacked|IsPresent|IsPresent2|ValidDefender|Valid|ConditionPresent|ValidCause|RememberAll)$/;
 const FORGE_CLES_DEFINI = /^(Defined(Player|Cards)?|RememberObjects|ForgetDefined|AttachedTo|TokenOwner|NewController|DamageSource|Controller|AffectedDefined|ConditionDefined|ChooseFromDefined|Object|PresentDefined)$/;

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeInterditsB.js — Ce qu'on ne peut pas faire, II
+   js/forge/regles/forgeInterditsB.js — Ce qu'on ne peut pas faire, II
 
    Lot F112. Deux interdictions de plus, et la somme des modes.
    - **`CantTransform`** (Bound by Moonsilver) : la carte visée ne se
@@ -7,7 +7,7 @@
    - **`CantCrew`** (Intercessor's Arrest) : la créature visée n'engage pas
      pour l'équipage d'un véhicule ;
    - un `Mode$ CantAttack,CantBlock,CantTransform` n'est plus une chaîne à
-     inscrire une à une : la couverture (js/forgeCouverture.js) le lit comme
+     inscrire une à une : la couverture (js/forge/forgeCouverture.js) le lit comme
      la somme de ses modes, chacun jugeant ses propres paramètres.
    ===================================================================== */
 

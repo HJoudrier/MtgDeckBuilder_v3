@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsJ.js — Des effets durables : un nombre retenu
+   js/forge/regles/forgeEffetsJ.js — Des effets durables : un nombre retenu
 
    Lot F78. `Effect | SetChosenNumber$ X` (Communal Brewing, Mutated Cultist,
    Torgal, Nahiri's Lithoforming) : l'effet que la carte pose retient un

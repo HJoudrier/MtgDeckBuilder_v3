@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeManaSpecial.js — Du mana qui se lit ailleurs que sur la carte
+   js/forge/regles/forgeManaSpecial.js — Du mana qui se lit ailleurs que sur la carte
 
    Lot F329. Forge écrit `Produced$ Special …` quand la couleur du mana se
    lit au moment où il naît :
    - `EachColorAmong_Valid` : les couleurs de ses permanents (Bloom
      Tender, Faeburrow Elder) — une capacité de mana ordinaire, que le
-     paiement compte (js/jeuMana.js `couleursParmi()`) ;
+     paiement compte (js/jeu/jeuMana.js `couleursParmi()`) ;
    - `EachColorAmong_ExiledWith` : celles des cartes qui ont servi à
      fabriquer la source (Sunbird Standard) ;
    - `EnchantedManaCost` : le coût du permanent enchanté (Elemental

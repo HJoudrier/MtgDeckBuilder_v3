@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesX.js — D'autres tournures rares, suite de js/forgeUniquesW.js
+   js/forge/cartes/forgeUniquesX.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesW.js
 
    Lot F287 : les marqueurs de la créature retenue (Parting Thoughts) ;
    l'exhumation comme propriété (Meticulous Excavation) ; la vie gagnée par
@@ -43,7 +43,7 @@ forgeSait('expr', 'RememberedLKI$CardCounters');
    imprimée ou accordée. Pariah's Shield : « as long as it's attached to a
    creature » (`equipping`). Premature Burial : « that entered since your
    last turn ended » — après le dernier tour fini de ce joueur, que
-   l'histoire garde jusqu'au suivant (js/forgeParamsZ.js). */
+   l'histoire garde jusqu'au suivant (js/forge/lecture/forgeParamsZ.js). */
 proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   if (p === 'withUnearth') return !!P && o.j == null && (o.zone === 'champ' || o.zone === 'cimetiere') && capacitesDe(P, o).some(k => k.effet && k.effet.ops.some(x => x.op === 'exhume'));
   if (p === 'equipping') return !!P && o.zone === 'champ' && o.att != null && (o.def.sousTypes || []).includes('equipment') && !!obj(P, o.att);
@@ -62,7 +62,7 @@ forgeSait('filtre', 'withUnearth', 'equipping', 'EnteredSinceYourLastTurn', 'Col
 /* Needlebite Trap : « if an opponent gained life this turn » ; Reverse
    Polarity : « the damage dealt to you so far this turn by artifacts »
    (`Count$DamageThisTurn Artifact You`), d'après les dégâts reçus par
-   source (`degatsJoueurPar`, js/forgeParamsX.js), la source jugée telle
+   source (`degatsJoueurPar`, js/forge/lecture/forgeParamsX.js), la source jugée telle
    qu'elle est ou qu'elle était. */
 exprEtendue = (g => function (P, tete, q, env) {
   if (tete === 'PlayerCountOpponents' && q === 'LifeGainedThisTurn') return adversaires(P, env.ctrl).reduce((s, j) => s + (P.joueurs[j].vieTour || 0), 0);
@@ -84,7 +84,7 @@ forgeSait('expr', 'PlayerCountOpponents$LifeGainedThisTurn', 'Count$DamageThisTu
    son exil (l'instantané de l'évènement), non la carte dans l'exil. */
 /* Ugin's Nexus : « if this would be put into a graveyard from the
    battlefield, instead exile it and take an extra turn » — la carte se
-   remplace elle-même, cas que js/forgeRemplacementsD.js écarte pour les
+   remplace elle-même, cas que js/forge/regles/forgeRemplacementsD.js écarte pour les
    remplacements qui visent d'autres cartes. */
 destinationRemplacee = (g => function (P, o, depuis, vers) {
   if (vers !== 'cimetiere') return g(P, o, depuis, vers);
@@ -134,7 +134,7 @@ forgeSait('defini', 'ReplacedCardLKIController');
 
 /* Second Guess : « target spell that's the second spell cast this turn » —
    l'ordre des lancements du tour, tous joueurs confondus, que l'histoire
-   retient (js/forgeUniquesW.js). */
+   retient (js/forge/cartes/forgeUniquesW.js). */
 proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   if (p !== 'SecondSpellCastThisTurn') return g(P, o, p, c, src, ctrl, env);
   const l = (P && histoire(P).lances) || [];
@@ -162,7 +162,7 @@ remplacementsEnJeu = (g => function (P) {
 })(remplacementsEnJeu);
 forgeSait('param', 'Moved.Cycling');
 
-/* Allied Strategies : le domaine du joueur ciblé, que js/forgeUniquesM.js
+/* Allied Strategies : le domaine du joueur ciblé, que js/forge/cartes/forgeUniquesM.js
    calcule déjà comme celui du joueur de l'évènement. */
 forgeSait('expr', 'TargetedPlayer$DomainPlayer');
 
@@ -175,7 +175,7 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
 })(proprieteDesignee);
 forgeSait('filtre', 'cmcNotChosenEvenOdd');
 /* Ce « enters tapped » d'un autre permanent se juge sur la définition de
-   l'arrivant (js/forgeRemplacements.js), sans la partie ni la source : la
+   l'arrivant (js/forge/regles/forgeRemplacements.js), sans la partie ni la source : la
    parité choisie, que la source retient, restait introuvable. On les donne. */
 entreeEngageeParAutre = (g => function (P, d, ctrl, o) {
   return g(P, d, ctrl, o) || remplacementsEnJeu(P).some(({src, r}) => r.forme === 'engagee' && /ChosenEvenOdd/.test(r.t.ValidCard || '') && forgeValideDef(d, r.t.ValidCard, src.ctrl, ctrl, o.id, P, src));
@@ -197,7 +197,7 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
 forgeSait('filtre', 'withoutDecayed', 'attacking TriggeredDefender');
 
 /* Wake the Dead, Nettling Imp : « cast [activate] only during an opponent's
-   turn » — la restriction que js/forgeEffetsL.js `restrictionSort()` lit
+   turn » — la restriction que js/forge/regles/forgeEffetsL.js `restrictionSort()` lit
    déjà sur toute capacité ou tout sort. */
 forgeSait('param', 'ChangeZone.OpponentTurn', 'Animate.OpponentTurn');
 

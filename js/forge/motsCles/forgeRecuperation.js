@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRecuperation.js — Recover
+   js/forge/motsCles/forgeRecuperation.js — Recover
 
    Lot F129. « Recover {cost} » : quand une créature de son propriétaire va
    du champ au cimetière, la carte (qui attend dans ce cimetière) revient

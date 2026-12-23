@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeTribut.js — Tribute
+   js/forge/motsCles/forgeTribut.js — Tribute
 
    Lot F127. « Tribute N » : en entrant, la créature laisse un adversaire
    au choix y mettre N marqueurs +1/+1. Le texte « when it enters, if

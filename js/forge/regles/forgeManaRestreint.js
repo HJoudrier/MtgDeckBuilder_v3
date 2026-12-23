@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeManaRestreint.js — Du mana en réserve qui ne paie pas n'importe quoi
+   js/forge/regles/forgeManaRestreint.js — Du mana en réserve qui ne paie pas n'importe quoi
 
    Lot F100. « Add {R}{R}{R}. Spend this mana only to cast instant or sorcery
    spells » (Jaya Ballard), « Add {U}. Spend this mana only to cast a
    noncreature spell » (Chandra, Chill of Compliance) : un effet de mana,
    que la réserve ordinaire ne sait pas restreindre. Ce mana-là va dans
    `J.poolR`, une liste de `{l, valid}` ; il se mêle à la réserve le temps
-   d'un paiement qui le permet (`manaPermis()`, js/jeuMana.js), en y
+   d'un paiement qui le permet (`manaPermis()`, js/jeu/jeuMana.js), en y
    passant d'abord — il ne sert à rien d'autre —, et ce qui reste retourne
    à sa liste. Comme la réserve, la liste se vide à la fin de l'étape.
    ===================================================================== */
@@ -67,7 +67,7 @@ paieMana = (g => function (P, j, cout, x, pour) {
 videReserves = (g => function (P) { g(P); P.joueurs.forEach(J => { J.poolR = []; }); })(videReserves);
 
 /* Le déclencheur de « when you spend this mana » d'une capacité de loyauté (The Unluckiest Planeswalker) : écrit comme celui d'une capacité de mana ordinaire
-   (js/forgeManaC.js), il part quand un sort payé de ce mana-là est lancé. */
+   (js/forge/regles/forgeManaC.js), il part quand un sort payé de ce mana-là est lancé. */
 capaciteForge = (g => function (def, face, t, jetons) {
   if (forgeApi(t) !== 'Mana' || t.Planeswalker !== 'True' || !t.TriggersWhenSpent) return g(def, face, t, jetons);
   const tbl = face.svars[t.TriggersWhenSpent], n = def.capacites.length;

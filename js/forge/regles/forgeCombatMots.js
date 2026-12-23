@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeCombatMots.js — Attaquer, bloquer, tuer sous condition
+   js/forge/regles/forgeCombatMots.js — Attaquer, bloquer, tuer sous condition
 
    Lot F334 :
    - « can't attack unless a black or green creature also attacks » (Scarred

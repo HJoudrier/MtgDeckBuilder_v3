@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/jeuManaFiltres.js — Le mana qui coûte du mana : les filtres
+   js/jeu/jeuManaFiltres.js — Le mana qui coûte du mana : les filtres
 
    Un terrain-filtre (« {W/U}, {T} : ajoutez {W}{W}, {W}{U} ou {U}{U} »),
    Cabal Coffers (« {2}, {T} : ajoutez {B} par Marais »), Grinning Ignus
    (« {R}, renvoyez-le en main : ajoutez {C}{C}{R} », au rythme d'un rituel) :
    une capacité de mana dont le coût demande lui-même du mana. Le solveur de
-   js/jeuMana.js n'apparie que des sources sans coût de mana ; un filtre le
+   js/jeu/jeuMana.js n'apparie que des sources sans coût de mana ; un filtre le
    complète sans le réécrire :
 
    - le solveur d'abord, seul : un paiement qui réussissait réussit à

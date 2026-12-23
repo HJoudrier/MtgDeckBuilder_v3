@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDefini.js — Ce que `Defined$` désigne
+   js/forge/lecture/forgeDefini.js — Ce que `Defined$` désigne
 
    Une capacité de Forge qui ne cible pas dit sur quoi elle porte par
    `Defined$` (et ses voisins `DefinedPlayer$`, `DefinedCards$`) : `Self`,
@@ -16,7 +16,7 @@ const FORGE_DEFINIS = ['Self', 'You', 'Targeted', 'TargetedPlayer', 'TargetedCon
   'Equipped', 'EnchantedController', 'EquippedController', 'Player', 'Opponent', 'Player.Opponent', 'Player.Other',
   'ActivePlayer', 'Valid', 'ValidGraveyard', 'ValidHand', 'TriggeredActivator', 'OppNonTargeted', 'ExiledWith',
   'DelayTriggerRemembered', 'DelayTriggerRememberedLKI', 'TriggeredAttackerLKICopy', 'TriggeredBlocker',
-  /* L'objet qu'un remplacement détourne : lu par js/forgeRemplacements.js. */
+  /* L'objet qu'un remplacement détourne : lu par js/forge/regles/forgeRemplacements.js. */
   'ReplacedCard', 'TriggeredTargetLKICopy', 'TriggeredBlockerLKICopy', 'TriggeredAttackers', 'TriggeredAttackerController',
   'TriggeredBlockerController', 'TriggeredTargetController', 'TriggeredDefender', 'TriggeredSourceLKICopy', 'RememberedLKI', 'Parent',
   'TargetedAndYou', 'ThisTargetedCard', 'ThisTargetedPlayer', 'TriggeredSourceSA', 'ChosenCard', 'ChosenPlayer', 'CorrectedSelf', 'Player.Chosen', 'TriggeredSpellAbility', 'TriggeredSpellAbilityTargeted',
@@ -77,7 +77,7 @@ function forgeDefinis(P, val, env) {
     case 'TargetedController': return uniquesJ(ciblesForge(P, env, false).map(x => joueurDe(x)));
     case 'TargetedOwner': return uniquesJ(ciblesForge(P, env, false).map(x => joueurDe(x, true)));
     /* Ce qu'un déclencheur retardé a retenu en naissant : sa mémoire est
-       celle du contexte (js/jeuDurees.js). */
+       celle du contexte (js/jeu/jeuDurees.js). */
     case 'DelayTriggerRemembered': case 'DelayTriggerRememberedLKI': case 'RememberedCard': case 'RememberedLKI':
     case 'Remembered': return [...(ctx.memo || []).map(id => obj(P, suit(P, id)) || P.lkis.get(id)).filter(Boolean),
       ...(ctx.memoJ || []).map(j => ({j}))];
@@ -111,7 +111,7 @@ function forgeDefinis(P, val, env) {
     }
     case 'TriggeredCardOwner': { const o = objetEvt(P, ctx); return o ? [{j: o.prop}] : []; }
     case 'TriggeredTarget': case 'TriggeredTargetLKICopy': if (evt.t === 'cible' && evt.id != null) return [obj(P, evt.id)].filter(Boolean);
-      /* L'hôte auquel un attachement vient de se poser (js/forgeAttaches.js). */
+      /* L'hôte auquel un attachement vient de se poser (js/forge/regles/forgeAttaches.js). */
       if (evt.t === 'attache') { const h = passeOuPresent(P, evt.hote); return h ? [h] : []; }
       return evt.joueur != null ? [{j: evt.joueur}] : [];
     /* Le joueur d'une étape (« at the beginning of each player's upkeep ») est le joueur actif. */
@@ -153,7 +153,7 @@ function joueursForge(P, t, env, cle = 'Defined') {
     if (t[cle] === 'Targeted' && l.some(x => x && x.j != null)) l = l.filter(x => x && x.j != null);
   }
   else return [env.ctrl];
-  /* `env.seuls` : ceux qui ont accepté un effet facultatif (js/forgeExecute.js). */
+  /* `env.seuls` : ceux qui ont accepté un effet facultatif (js/forge/forgeExecute.js). */
   return [...new Set(l.map(x => joueurDe(x)))].filter(j => j != null && P.joueurs[j] && !P.joueurs[j].elimine && (!env.seuls || env.seuls.includes(j)));
 }
 

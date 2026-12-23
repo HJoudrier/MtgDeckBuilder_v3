@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuRevelations.js — Montrer toutes les cartes révélées
+   js/jeu/jeuRevelations.js — Montrer toutes les cartes révélées
 
    Lot F102. « Reveal cards from the top of your library until you reveal X
    nonland cards… » (Sanar), « exile the top card of each player's library,
@@ -8,7 +8,7 @@
    doit voir tout ce qui a été révélé, les cartes qu'il ne peut pas prendre
    grisées. `noteRevelation()` retient ce qu'un effet vient de révéler ; le
    choix de cartes qui touche l'une d'elles (`choisitCartes()`,
-   js/jeuOpsA.js) emporte la liste, que l'interface peint.
+   js/jeu/jeuOpsA.js) emporte la liste, que l'interface peint.
 
    Ce qui est retenu vaut pour la résolution en cours : la suivante l'oublie.
    Les cartes sont suivies à travers leurs déplacements (`suit()`) : exilées,

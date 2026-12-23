@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/catalogueEtat.js — L'archive en mémoire, et les nœuds qu'elle touche
+   js/cartes/catalogueEtat.js — L'archive en mémoire, et les nœuds qu'elle touche
 
    `CH` dit à quel indice chaque champ d'un enregistrement se trouve, `CAT` où
    en est l'archive. Par-dessus, de quoi juger un enregistrement sans le bâtir
@@ -9,10 +9,10 @@
 
 /* `MANA_PROD` est venue en dernier : une archive d'hier n'a que dix-sept
    colonnes, l'indice y rend `undefined`, et la carte retombe alors sur la
-   lecture de son texte (`manaProduitDe()`, js/mana.js). Aucune migration
+   lecture de son texte (`manaProduitDe()`, js/cartes/mana.js). Aucune migration
    n'est donc nécessaire — c'est le chemin qu'a déjà suivi `NUMERIQUE`. Les
    cinq dernières servent au moteur de jeu et suivent la même voie
-   (`colonnesJeu()`, js/champsJeu.js). */
+   (`colonnesJeu()`, js/oracle/champsJeu.js). */
 const CH = {NOM:0, COUT:1, TYPE:2, TEXTE:3, CMC:4, ID_COUL:5, FORCE:6, PRIX:7, ID:8, RANG:9, LEGAL:10, IMG:11, VERSO:12, ENDURANCE:13, ARTISTE:14, SET:15, NUMERIQUE:16, MANA_PROD:17,
             MOTS_CLES:18, LOYAUTE:19, LAYOUT:20, FACES:21, PT_BRUT:22, RARETE:23};
 

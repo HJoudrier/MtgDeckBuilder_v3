@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeFiltresE.js — Des filtres et des désignations qui n'étaient lus de personne
+   js/forge/lecture/forgeFiltresE.js — Des filtres et des désignations qui n'étaient lus de personne
 
    Lot F103. Un filtre ou une désignation que le moteur ne connaît pas ne
    laisse rien passer : la carte qui s'en sert paraît jouée, et ne fait rien
@@ -213,9 +213,9 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
 forgeSait('filtre', 'ManaSpent EQ0', 'CastSa Spell.OppCtrl', 'CastSa Spell.Warp', 'CastSa Spell.Mayhem', 'inRealZone Graveyard', 'sharesNameWith Battlefield', 'sharesNameWith ThisTurnCast',
   'doesNotShareNameWith Remembered', 'sharesCreatureTypeWith TriggeredCardLKICopy', 'SharesColorWith ChosenCard', 'SharesColorWith Imprinted', 'SharesColorWith Valid Creature.YouCtrl',
   'IsTargeting Remembered', 'IsTargeting Valid Permanent.YouCtrl~Other',
-  /* Lus ailleurs, dans les statiques de mana et de remplacement (js/forgeManaD.js, js/forgeTerrains.js, js/forgeEntreesC.js). */
+  /* Lus ailleurs, dans les statiques de mana et de remplacement (js/forge/regles/forgeManaD.js, js/forge/cartes/forgeTerrains.js, js/forge/regles/forgeEntreesC.js). */
   'Imprinted', 'ValidGraveyard Card.YouOwn', 'ValidGraveyard Creature.Legendary', 'ExiledWith', 'ThisTargetedPlayer', 'TriggeredCard',
-  /* La restriction `Moved.ValidCause` ne passe que ses valeurs connues (js/forgeEntreesC.js) ; `!ManaAbility` : js/forgeStatiquesD.js. */
+  /* La restriction `Moved.ValidCause` ne passe que ses valeurs connues (js/forge/regles/forgeEntreesC.js) ; `!ManaAbility` : js/forge/regles/forgeStatiquesD.js. */
   'LandAbility', 'ManaAbility');
 forgeSait('defini', 'Remembered.White', 'Remembered.Blue', 'Remembered.Black', 'Remembered.Red', 'Remembered.Green');
 

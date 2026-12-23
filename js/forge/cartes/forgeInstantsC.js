@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeInstantsC.js — Les instants : la pile, les coûts facultatifs
+   js/forge/cartes/forgeInstantsC.js — Les instants : la pile, les coûts facultatifs
 
    Lot F101 :
    - `ControlSpell` (Commandeer) : prendre le contrôle d'un sort ;
@@ -32,7 +32,7 @@ forgeSait('param', 'ControlSpell.Mode');
 /* —— Incontrecarrable contre certaines causes —————————————————————————— */
 
 forgeSait('param', 'Counter.ValidCause');
-/* Le sort qui contrecarre, le temps du `Counter` : `incontrecarrable()` (js/forgeRemplacements.js) le lit. */
+/* Le sort qui contrecarre, le temps du `Counter` : `incontrecarrable()` (js/forge/regles/forgeRemplacements.js) le lit. */
 FORGE_API.Counter.gen = (g => function* (P, t, env) {
   const avant = P.causeContre;
   P.causeContre = env.src || null;

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesD.js — Lot F202 : ce qu'une seule carte demandait, IV
+   js/forge/cartes/forgeUniquesD.js — Lot F202 : ce qu'une seule carte demandait, IV
 
    - Une capacité activée à deux coûts (`AlternateCost$`, les Shards de
      Mirage : « {3}, {T} or {R}, {T} ») : deux capacités au même effet ;
@@ -29,7 +29,7 @@ function tempsEnExil(P) {
   P.joueurs.forEach(J => J.exil.forEach(id => { const o = obj(P, id); if (o && o.suspendu) m.set(id, o.temps || 0); }));
   return m;
 }
-/* Celui qui retire est nommé (`par`) : le déclencheur « whenever you remove » le lit (js/forgeUniquesC.js). */
+/* Celui qui retire est nommé (`par`) : le déclencheur « whenever you remove » le lit (js/forge/cartes/forgeUniquesC.js). */
 function emetTempsRetires(P, avant, par) {
   avant.forEach((n, id) => {
     const o = obj(P, id), reste = o && o.zone === 'exil' ? o.temps || 0 : n;
@@ -51,7 +51,7 @@ FORGE_MODES.CounterRemoved = (j => (P, t, e, s, env) => {
 
 /* —— La cause d'un déplacement ———————————————————————————————————————— */
 
-/* Ce qui se résolvait au moment du déplacement (`P.causeRes`, js/forgeChoixD.js). */
+/* Ce qui se résolvait au moment du déplacement (`P.causeRes`, js/forge/lecture/forgeChoixD.js). */
 emet = (g => function (P, e) {
   if (e.t === 'zone' && e.causeCtrl === undefined) e.causeCtrl = P.causeRes ? P.causeRes.ctrl : null;
   return g(P, e);
@@ -66,7 +66,7 @@ FORGE_MODES.ChangesZoneAll = (j => (P, t, e, s, env) => {
 
 /* —— La prochaine capacité, copiée ——————————————————————————————————— */
 
-/* Une capacité d'épuisement (`Activated.Exhaust`) : l'évènement porte la capacité activée (js/jeuActions.js). */
+/* Une capacité d'épuisement (`Activated.Exhaust`) : l'évènement porte la capacité activée (js/jeu/jeuActions.js). */
 capaciteActivee = (g => function (v, e, s) {
   return String(v).split(',').some(x => !/[.+]Exhaust\b/.test(x) ? g(x, e, s) : !!(e.cap && epuisable(e.cap)) && g(x.replace(/[.+]Exhaust\b/, ''), e, s));
 })(capaciteActivee);

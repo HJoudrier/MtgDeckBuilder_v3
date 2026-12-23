@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/oracleDeclencheurs.js — Lire ce qui déclenche une capacité
+   js/oracle/oracleDeclencheurs.js — Lire ce qui déclenche une capacité
 
    « When ~ enters », « Whenever another creature you control dies », « At
    the beginning of your upkeep » : la condition se lit ici, en une ou
    plusieurs écoutes `{evt, sujet, qui, …}` que le moteur confronte à chaque
-   évènement (js/jeuDeclencheurs.js). Une condition double — « enters or
+   évènement (js/jeu/jeuDeclencheurs.js). Une condition double — « enters or
    attacks » — rend deux écoutes pour une seule capacité.
    ===================================================================== */
 

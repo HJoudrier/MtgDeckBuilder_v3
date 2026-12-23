@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/qrLit.js — Lire un QR code repéré
+   js/table/qrLit.js — Lire un QR code repéré
 
    Les trois carrés de repérage et le motif d'alignement donnent quatre
    points dont on connaît la place dans la grille : une homographie en
    déduit où tombe chaque module dans l'image, même filmée de biais. On
    échantillonne, on lit le format au plus proche des trente-deux valeurs
    possibles, on démasque, on ramasse les mots dans l'ordre où l'écriture les
-   a posés (js/qrMatrice.js), on désentrelace, et Reed–Solomon corrige ce que
+   a posés (js/table/qrMatrice.js), on désentrelace, et Reed–Solomon corrige ce que
    la caméra a mal vu.
    ===================================================================== */
 

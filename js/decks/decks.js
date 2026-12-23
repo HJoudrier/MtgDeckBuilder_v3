@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/decks.js — Les decks, et celui sur lequel on travaille
+   js/decks/decks.js — Les decks, et celui sur lequel on travaille
 
    Un deck n'est plus une liste posée dans `S` mais un dossier : son nom, son
    format, ses trois listes, son commandant, son budget, ses restrictions et
@@ -8,7 +8,7 @@
 
    Les champs que l'atelier lisait dans `S` — `S.deck`, `S.commander`,
    `S.format`, `S.budget` — y sont lus ou écrits dans cent cinquante endroits.
-   Aucun n'est repris : ces champs quittent le littéral de `js/etat.js` et
+   Aucun n'est repris : ces champs quittent le littéral de `js/socle/etat.js` et
    deviennent des propriétés d'accès qui lisent et écrivent dans le dossier
    ouvert. `S.deck` reste `S.deck` partout, et ce fichier est le seul à savoir
    qu'il y en a plusieurs.
@@ -60,7 +60,7 @@ function deckNeuf(nom, modele) {
     sideboard:   new Map(m.sideboard || []),
     considering: new Map(m.considering || []),
     commander:   m.commander || null,
-    /* La carte dont l'illustration représente le deck ; `null` : le défaut (js/decksIllustration.js). */
+    /* La carte dont l'illustration représente le deck ; `null` : le défaut (js/decks/decksIllustration.js). */
     illustration: typeof m.illustration === 'string' && m.illustration ? m.illustration : null,
     secondairesOff: new Set(m.secondairesOff || []),
     budget: {total:0, perCard:5, ...(m.budget || {})},
@@ -71,7 +71,7 @@ function deckNeuf(nom, modele) {
     restrictions: {...FILTRES_VIDE, couleurs:'', modeCouleurs:'identity',
                    suitCommandant:false, ...(m.restrictions || {})},
     ciblesRoles: JSON.parse(JSON.stringify(m.ciblesRoles || {})),
-    /* Le dernier résumé de l'analyse (js/decksResume.js) : absent d'une sauvegarde d'hier. */
+    /* Le dernier résumé de l'analyse (js/decks/decksResume.js) : absent d'une sauvegarde d'hier. */
     resume: m.resume && typeof m.resume === 'object' ? {...m.resume} : null,
     cree: m.cree || Date.now(),
     maj: Date.now()
@@ -130,7 +130,7 @@ function creerDeck(nom, modele) {
 
 /* Changer de deck, c'est changer tout ce que l'atelier propose : les
    candidates du catalogue, la notation, les listes. Le même enchaînement que
-   `apresReglage()` (js/brouillon.js), pour la même raison. */
+   `apresReglage()` (js/fenetres/brouillon.js), pour la même raison. */
 function activerDeck(cle) {
   if (!S.decks[cle] || cle === S.deckActif) return false;
   S.deckActif = cle;

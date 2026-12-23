@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/liaisonSdp.js — Lire une description WebRTC, en rebâtir une
+   js/table/liaisonSdp.js — Lire une description WebRTC, en rebâtir une
 
    De la description locale, on ne lit que les champs utiles ; la
    description distante, on la rebâtit d'un gabarit fixe — une session à un

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresC.js — D'autres tournures rares, suite de js/forgeRaresB.js
+   js/forge/cartes/forgeRaresC.js — D'autres tournures rares, suite de js/forge/cartes/forgeRaresB.js
 
    Lot F304 : les cartes laissées sur le dessus par la surveillance
    (Starving Revenant) ; la couleur choisie comme condition (Sarpadian

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsI.js — Des paramètres d'effet de plus, et le leurre choisi
+   js/forge/lecture/forgeParamsI.js — Des paramètres d'effet de plus, et le leurre choisi
 
    Lot F180.
    - `Pump | ValidCard$ Card.Self` sans cible ni `Defined$` : la carte se

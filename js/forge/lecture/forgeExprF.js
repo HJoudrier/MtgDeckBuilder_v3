@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExprF.js — Des expressions et des joueurs désignés, pour EDHREC
+   js/forge/lecture/forgeExprF.js — Des expressions et des joueurs désignés, pour EDHREC
 
    Lot F116.
    - **`TriggeredTarget$Valid`** (Battle Angels of Tyr) : ce que le joueur

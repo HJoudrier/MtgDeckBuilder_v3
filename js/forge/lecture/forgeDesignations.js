@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeDesignations.js — Ce que Forge désigne encore : des joueurs
+   js/forge/lecture/forgeDesignations.js — Ce que Forge désigne encore : des joueurs
    retenus, le dessus de la bibliothèque, l'objet imprimé ; des comptes
    (le monarque, le premier joueur, les marqueurs d'un joueur) ; des
    propriétés (monstrueux, incité, ombre)
 
-   La suite de js/forgeDefini.js et js/forgeExprB.js : chacun la consulte
+   La suite de js/forge/lecture/forgeDefini.js et js/forge/lecture/forgeExprB.js : chacun la consulte
    en dernier, quand il ne connaît pas ce qu'on lui demande.
    ===================================================================== */
 
@@ -12,10 +12,10 @@
 function definisEtendus(P, v, env) {
   const ctx = env.ctx || {}, evt = ctx.evt || {}, ctrl = env.ctrl;
   switch (v) {
-    /* L'objet qu'un remplacement d'entrée touche (js/forgeEntrees.js). */
+    /* L'objet qu'un remplacement d'entrée touche (js/forge/regles/forgeEntrees.js). */
     case 'ReplacedCard': { const o = objetEvt(P, ctx); return o ? [o] : []; }
     /* L'évènement qu'un remplacement de dégâts ou de pioche a changé
-       (js/forgeRemplacementsC.js, js/jeuPioche.js). */
+       (js/forge/regles/forgeRemplacementsC.js, js/jeu/jeuPioche.js). */
     case 'ReplacedTarget': { const c = evt.remCible; return !c ? [] : c.j != null ? [{j: c.j}] : [obj(P, c.id) || c]; }
     case 'ReplacedSource': { const s = evt.remSource; return s ? [obj(P, s.id) || s] : []; }
     case 'ReplacedSourceController': { const s = evt.remSource; return s ? [{j: (obj(P, s.id) || s).ctrl}] : []; }
@@ -42,17 +42,17 @@ function definisEtendus(P, v, env) {
 forgeSait('defini', 'Player.IsRemembered', 'TopOfLibrary', 'EffectSource', 'TriggeredAttackingPlayer', 'ChosenCardController', 'TargetedOrController');
 
 /* Les cartes choisies : celles qu'un effet a gardées en naissant
-   (js/forgeRemplacementsC.js), sinon celles de la source. */
+   (js/forge/regles/forgeRemplacementsC.js), sinon celles de la source. */
 function cartesChoisies(P, env) {
   const ef = env.ctx && env.ctx.effet;
   return (ef && ef.choisies) || (env.src && env.src.choisies) || choixDe(P, env.src).cartes || [];
 }
 
 /* Les marqueurs d'un joueur autres que l'énergie et le poison :
-   expérience, rad, ticket… (js/forgeEffetsB.js, `PutCounter`). */
+   expérience, rad, ticket… (js/forge/regles/forgeEffetsB.js, `PutCounter`). */
 function marqueursJoueur(J, g) { return g === 'energy' ? J.energie || 0 : g === 'poison' ? J.poison : (J.marqueurs || {})[g] || 0; }
 
-/* Les comptes de plus, après ceux de js/forgeExprB.js. */
+/* Les comptes de plus, après ceux de js/forge/lecture/forgeExprB.js. */
 function exprDesignations(P, tete, q, env) {
   const j = env.ctrl, src = env.src, evt = (env.ctx || {}).evt || {};
   let k;
@@ -72,7 +72,7 @@ function exprDesignations(P, tete, q, env) {
     /* Les sorts de commandant lancés depuis la zone de commandement : la
        taxe en compte un par lancer. */
     if (q === 'YourSpeed') return P.joueurs[j].vitesse || 0;
-    /* Multikicker et la réserve de mana (js/forgeManaB.js). */
+    /* Multikicker et la réserve de mana (js/forge/regles/forgeManaB.js). */
     if (q === 'TimesKicked') return foisKicke(env);
     if (q === 'ManaPool:All' || q === 'ManaPool') return LETTRES_MANA.reduce((s, l) => s + P.joueurs[j].pool[l], 0);
     if ((k = /^Bargained\./.exec(q))) return siAlors(P, q, (env.ctx || {}).variante === 'bargain' || !!(src && (src.marchande || src.varianteLance === 'bargain')), env);
@@ -87,7 +87,7 @@ function exprDesignations(P, tete, q, env) {
   /* Combien de fois le commandant qui vient d'être lancé l'a été de la zone de commandement (Study Hall). */
   if (tete === 'TriggeredCard' && q === 'CommanderCastFromCommandZone') { const o = evt.id != null ? obj(P, evt.id) : null; return o ? (P.joueurs[o.ctrl != null ? o.ctrl : j].taxe[o.cid] || 0) : 0; }
   if (tete === 'TriggeredTarget' && q === 'LifeTotal') return evt.joueur != null ? P.joueurs[evt.joueur].vie : 0;
-  /* Les marqueurs que le coût a retirés (js/jeuActions.js `activeCapacite()`). */
+  /* Les marqueurs que le coût a retirés (js/jeu/jeuActions.js `activeCapacite()`). */
   if (tete === 'SVar' && q === 'CostCountersRemoved') return (env.ctx || {}).retires || 0;
   return undefined;
 }
@@ -97,11 +97,11 @@ forgeSait('expr', 'SVar$CostCountersRemoved', 'Count$Presence', 'Count$Blessing'
   'PlayerCountPropertyYou$HasPropertyBeenAttackedThisCombat', 'PlayerCountPropertyYou$OpponentsAttackedThisTurn',
   'TriggeredTarget$LifeTotal', 'TriggeredCard$CommanderCastFromCommandZone', 'TargetedPlayer$CardsInLibrary', 'TriggeredPlayer$CardsInLibrary');
 
-/* Les propriétés de plus des filtres (js/forgeValide.js). */
+/* Les propriétés de plus des filtres (js/forge/lecture/forgeValide.js). */
 function proprieteDesignee(P, o, p) {
-  /* Le niveau d'une classe, gardé par js/forgePaliers.js. */
+  /* Le niveau d'une classe, gardé par js/forge/motsCles/forgePaliers.js. */
   if (p.startsWith('ClassLevelGE')) return (o.niveau || 1) >= +p.slice(12);
-  /* Le cadeau promis, le marchandage (js/forgeMotsClesE.js). */
+  /* Le cadeau promis, le marchandage (js/forge/motsCles/forgeMotsClesE.js). */
   if (p === 'PromisedGift') return !!o.cadeauPromis;
   if (p === 'Bargain') return !!o.marchande || o.varianteLance === 'bargain';
   switch (p) {

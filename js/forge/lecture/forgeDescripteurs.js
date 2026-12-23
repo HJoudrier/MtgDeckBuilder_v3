@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeDescripteurs.js — Ce que les filtres de Forge deviennent pour
+   js/forge/lecture/forgeDescripteurs.js — Ce que les filtres de Forge deviennent pour
    le moteur : un emplacement de cible, un genre de marqueur, une zone
 
-   La grammaire des filtres se juge dans js/forgeValide.js ; ici, ses
-   textes se traduisent dans le vocabulaire que js/jeuCibles.js et les
+   La grammaire des filtres se juge dans js/forge/lecture/forgeValide.js ; ici, ses
+   textes se traduisent dans le vocabulaire que js/jeu/jeuCibles.js et les
    marqueurs du moteur parlent déjà, et les propriétés connues
    s'inscrivent au registre de la couverture.
    ===================================================================== */
@@ -28,7 +28,7 @@ function genreMarqueur(t) {
 
 /* Un descripteur d'emplacement de cible, lu dans `ValidTgts$` et
    `TgtZone$`. Il porte le filtre Forge (`forge`) et le genre que
-   js/jeuCibles.js sait parcourir : joueurs, objets du champ, sorts, cartes
+   js/jeu/jeuCibles.js sait parcourir : joueurs, objets du champ, sorts, cartes
    d'une autre zone. */
 function descForge(valid, zone, sort) {
   /* `;` sépare les choix dans un coût (`tapXType<2/Artifact;Creature;Land>`), `,` ailleurs. */
@@ -59,7 +59,7 @@ function emplacementForge(t, face) {
   const min = t.TargetMin != null ? (/^\d+$/.test(t.TargetMin) ? +t.TargetMin : 0) : 1;
   const max = t.TargetMax != null ? (/^\d+$/.test(t.TargetMax) ? +t.TargetMax : 1) : Math.max(1, min);
   /* « Any number of target … » : un maximum calculé au choix des cibles
-     (js/jeuLancer.js), sauf X payé en mana, choisi ici après elles. */
+     (js/jeu/jeuLancer.js), sauf X payé en mana, choisi ici après elles. */
   const maxExpr = t.TargetMax != null && !/^\d+$/.test(t.TargetMax) ? String(face.svars[t.TargetMax] || t.TargetMax) : null;
   /* Sans `TgtZone$`, un déplacement cible dans sa zone d'origine :
      « return target creature card from your graveyard ». */
@@ -69,10 +69,10 @@ function emplacementForge(t, face) {
   if (/singleTarget|numTargets EQ1/.test(t.TargetType || '')) desc.uneCible = true;
   const restrB = {...(t.TargetsWithDefinedController ? {ctrlDefini: t.TargetsWithDefinedController} : {}),
     ...(/^\d+$/.test(t.MaxTotalTargetCMC || '') ? {cmcMax: +t.MaxTotalTargetCMC} : {}), ...(t.TargetValidTargeting ? {visant: t.TargetValidTargeting} : {})};
-  /* Un autre joueur choisit la cible (js/forgeChoisisseur.js) : un adversaire au choix de qui active, ou le joueur que le déclencheur désigne (js/forgeParamsS.js). */
+  /* Un autre joueur choisit la cible (js/forge/regles/forgeChoisisseur.js) : un adversaire au choix de qui active, ou le joueur que le déclencheur désigne (js/forge/lecture/forgeParamsS.js). */
   const choisisseur = t.TargetingPlayer ? {choisisseur: /^(Player\.)?Opponent$/.test(t.TargetingPlayer) ? 'adversaire' : t.TargetingPlayer, controle: t.TargetingPlayerControls === 'True'} : {};
   return {desc, min, max, ...choisisseur, ...(maxExpr && !/xPaid|^X$/.test(maxExpr) ? {maxExpr, maxFace: face} : {}), ...restrB,
-    /* Les restrictions entre cibles, jugées après le choix (js/jeuLancer.js). */
+    /* Les restrictions entre cibles, jugées après le choix (js/jeu/jeuLancer.js). */
     ...(t.TargetsWithSameController === 'True' || t.DifferentNames === 'True' || t.TargetsForEachPlayer === 'True' || t.TargetsWithDifferentControllers === 'True' || t.TargetsWithSameCreatureType === 'True' || t.TargetsWithSameCardType === 'True'
       ? {restr: {meme: t.TargetsWithSameController === 'True', noms: t.DifferentNames === 'True', type: t.TargetsWithSameCreatureType === 'True', typeCarte: t.TargetsWithSameCardType === 'True',
         parJoueur: t.TargetsForEachPlayer === 'True' || t.TargetsWithDifferentControllers === 'True'}} : {})};

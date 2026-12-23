@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsT.js — Lot F191 : traversées ignorées, pair ou impair,
+   js/forge/lecture/forgeParamsT.js — Lot F191 : traversées ignorées, pair ou impair,
    choix au hasard
 
    - « Creatures with swampwalk can be blocked as though they didn't have
@@ -24,7 +24,7 @@ function traverseesIgnorees(P, b) {
 
 /* La traversée se juge sans celles qu'on ignore : on rejoue le blocage sans
    aucune traversée, puis on rejuge celles qui restent comme le fait
-   `peutBloquer()` (js/jeuCombat.js). */
+   `peutBloquer()` (js/jeu/jeuCombat.js). */
 peutBloquer = (g => function (P, b, a) {
   const ign = traverseesIgnorees(P, b);
   if (!ign.length || a.mods.some(m => m.sansPassage)) return g(P, b, a);

@@ -1,18 +1,18 @@
 /* =====================================================================
-   js/tableFront.js — La ligne de front et le bouton de tour
+   js/table/tableFront.js — La ligne de front et le bouton de tour
 
    Entre les adversaires et son propre champ court une ligne : l'étape à
    gauche, ce qui vient de se passer dessous (la dernière ligne du journal),
-   la pile au centre (en tunnel, js/tablePile.js), et à droite,
+   la pile au centre (en tunnel, js/table/tablePile.js), et à droite,
    sous le pouce, un bouton rond
    dont le libellé dit ce qui va se passer — « Combat », « Attaquer (2) »,
    « Laisser résoudre », « Fin du tour ». Une phrase dessous le précise.
    On décide là où la partie se joue, plus au pied de l'écran.
 
-   Le bandeau des questions (js/tableQuestions.js), juste au-dessus de la ligne, ne garde que les questions qui
+   Le bandeau des questions (js/table/tableQuestions.js), juste au-dessus de la ligne, ne garde que les questions qui
    ne tiennent pas dans un bouton : une cible à prendre dans une liste, X,
    les modes, oui ou non, le mulligan. Une poignée en haut de la ligne la
-   descend sur son propre champ (js/tableDecale.js).
+   descend sur son propre champ (js/table/tableDecale.js).
    ===================================================================== */
 
 /* Le libellé de « passer », pile vide, pendant son propre tour : l'étape
@@ -115,7 +115,7 @@ function boutonTourHTML(a) {
 }
 
 /* La ligne de front. Au centre, la place du tunnel de la pile : il n'est
-   pas écrit ici, mais remis après chaque peinture (js/tablePile.js), pour
+   pas écrit ici, mais remis après chaque peinture (js/table/tablePile.js), pour
    que ses cartes glissent d'un cran à l'autre au lieu d'être recréées. */
 function frontHTML(v) {
   const a = actionTour(v), err = TABLE.erreur && TABLE.question && /^(priorite|attaquants|bloqueurs)$/.test(TABLE.question.q) ? t(TABLE.erreur) : '';

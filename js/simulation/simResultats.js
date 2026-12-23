@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/simResultats.js — Les résultats d'un lot, l'historique, le classement
+   js/simulation/simResultats.js — Les résultats d'un lot, l'historique, le classement
 
    Un taux de victoire seul ne dit rien : il se lit à côté de son intervalle
    de confiance, de l'attendu d'une table de N joueurs, et de la fiabilité

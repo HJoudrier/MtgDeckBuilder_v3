@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/jeuCibles.js — Juger un objet contre un descripteur
+   js/jeu/jeuCibles.js — Juger un objet contre un descripteur
 
    Le compilateur décrit « target nonland permanent an opponent controls with
-   mana value 3 or less » une fois (js/oracleCibles.js) ; ce fichier le juge
+   mana value 3 or less » une fois (js/oracle/oracleCibles.js) ; ce fichier le juge
    pendant la partie, et c'est le seul à le faire : cibles, « each », « all »,
    sacrifices, recherches, sujets de déclencheur et de statique passent tous
    par `correspond()`.
@@ -98,7 +98,7 @@ function defCorrespond(def, d) {
 
 /* Linceul, défense talismanique, protection : un objet peut-il être ciblé
    par ce joueur, avec une source de ces couleurs ? La garde se paie au
-   lancement (js/jeuLancer.js), elle n'interdit rien. */
+   lancement (js/jeu/jeuLancer.js), elle n'interdit rien. */
 function ciblable(P, o, ctrl, couleurs, src) {
   /* Hors du champ, seule une statique qui nomme la zone protège (Ground Seal). */
   if (o.zone !== 'champ') return !(src && cibleInterdite(P, o, src, ctrl));
@@ -112,7 +112,7 @@ function ciblable(P, o, ctrl, couleurs, src) {
 }
 
 /* Les couleurs dont un objet est protégé : imprimées, ou gagnées jusqu'à
-   la fin du tour (`o.protTemp`, js/forgeEffetsG.js). */
+   la fin du tour (`o.protTemp`, js/forge/regles/forgeEffetsG.js). */
 function protectionsDe(o) { return o.protTemp && o.protTemp.length ? [...(o.def.params.protection || []), ...o.protTemp] : (o.def.params.protection || []); }
 
 /* La protection par filtre (« protection from artifacts ») : la source

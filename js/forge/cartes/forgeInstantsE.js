@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeInstantsE.js — Les instants : filtres, marqueurs, piles, coûts
+   js/forge/cartes/forgeInstantsE.js — Les instants : filtres, marqueurs, piles, coûts
 
    Lot F101 :
    - `TargetsWithEqualToughness` (V.A.T.S.) : les cibles d'une même
@@ -214,7 +214,7 @@ variantesEtendues = (g => function (P, j, o, depuis, essaie) {
 /* —— Une façon de lancer qui annonce X ———————————————————————————————— */
 
 /* « Exile a blue card with mana value X from your hand rather than pay… » : une variante par valeur de mana que la main offre ;
-   le nom de la variante porte X, que `lanceSort()` reprend (js/jeuActions.js). */
+   le nom de la variante porte X, que `lanceSort()` reprend (js/jeu/jeuActions.js). */
 variantesEtendues = (g => function (P, j, o, depuis, essaie) {
   g(P, j, o, depuis, essaie);
   if (depuis !== 'main') return;

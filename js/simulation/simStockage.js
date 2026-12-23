@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/simStockage.js — Les résultats des lots, gardés et comparés
+   js/simulation/simStockage.js — Les résultats des lots, gardés et comparés
 
    Un lot laisse un résumé — ses agrégats, sa configuration, ses
    signatures — et la liste de ses parties en quelques nombres, de quoi en

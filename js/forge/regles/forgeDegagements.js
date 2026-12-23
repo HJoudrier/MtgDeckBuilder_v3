@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDegagements.js — Dégager et piocher « jusqu'à »
+   js/forge/regles/forgeDegagements.js — Dégager et piocher « jusqu'à »
 
    Frantic Search, Snap, Peregrine Drake : « untap up to N lands », N
    permanents engagés choisis parmi ceux d'un type. Arcane Denial : « may
@@ -10,7 +10,7 @@
    ===================================================================== */
 
 /* « Untap up to N lands » : à choisir parmi les permanents engagés du type
-   dit ; l'IA dégage d'abord les siens (js/iaChoix.js). */
+   dit ; l'IA dégage d'abord les siens (js/bots/iaChoix.js). */
 FORGE_API.Untap.gen = (g => function* (P, t, env) {
   if (t.UntapUpTo !== 'True') return yield* g(P, t, env);
   const n = forgeNombre(P, t.Amount || 1, env);
@@ -46,7 +46,7 @@ formeRemplacementC = (g => function (face, r) {
 })(formeRemplacementC);
 
 /* Un permanent qui entrerait engagé et qu'un autre fait entrer dégagé :
-   le dégagé l'emporte (js/jeuOpsB.js `metEnJeu()`) — le contrôleur choisit
+   le dégagé l'emporte (js/jeu/jeuOpsB.js `metEnJeu()`) — le contrôleur choisit
    l'ordre des remplacements, simplification annoncée. */
 function entreeDegageeParAutre(P, d, ctrl, o) {
   return remplacementsEnJeu(P).some(({src, r}) => r.forme === 'degagee' && forgeValideDef(d, r.t.ValidCard, src.ctrl, ctrl, o.id));

@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeExprJoueurs.js — Ce que les joueurs ont subi, et le mana payé
+   js/forge/lecture/forgeExprJoueurs.js — Ce que les joueurs ont subi, et le mana payé
 
    Lot F179.
    - les propriétés de joueur `withMoreLandsThanYou`, `wasDealtDamageThisTurn`,
      `wasDealtNonCombatDamageThisTurn`, `controlsArtifact`, `IsCorrupted`
      (trois marqueurs poison ou plus) et `hasInitiative` ;
    - `PlayerCount…$LifeLostLastTurn` (la vie perdue au tour d'avant, que
-     l'historique garde, js/jeuHistorique.js), `$DamageThisTurn` (les
+     l'historique garde, js/jeu/jeuHistorique.js), `$DamageThisTurn` (les
      blessures reçues) et `$HighestCardsInGraveyard` ;
    - `Count$NumInAllHands`, `Count$YouCastThisGame`, `Count$YouSurveilThisTurn`,
      `Count$YouRolledThisTurn` : trois compteurs de plus, tenus à l'émission
@@ -15,7 +15,7 @@
      sort), `Count$EachSpentToCast.U` (combien de ce mana), `Count$TotalManaSpent`
      et `Count$TotalManaSpent Treasure` : les Trésors parmi les sources du
      paiement se comptent quand on paie (`manaTresors`, porté jusqu'à la
-     résolution, js/jeuActions.js et js/jeuPile.js).
+     résolution, js/jeu/jeuActions.js et js/jeu/jeuPile.js).
    ===================================================================== */
 
 noteHistorique = (g => function (P, e) {

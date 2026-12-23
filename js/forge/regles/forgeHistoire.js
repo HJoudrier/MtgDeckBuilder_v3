@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeHistoire.js — Storied et l'histoire durable
+   js/forge/regles/forgeHistoire.js — Storied et l'histoire durable
 
    Lot F153. `K:Storied` (les Nains de la Terre du Milieu) : un joueur qui
    contrôle trois artefacts, légendaires ou Sagas, dont un permanent à

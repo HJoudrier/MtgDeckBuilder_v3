@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDeclencheursF.js — Des déclencheurs de plus, III
+   js/forge/regles/forgeDeclencheursF.js — Des déclencheurs de plus, III
 
    Lot F84 :
    - `CounterPlayerAddedAll` (All Will Be One, The Great Goblin, Rikku) :

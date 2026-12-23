@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/lectureGraphe.js — Quelle lecture pour le graphe : le script ou le texte
+   js/graphe/lectureGraphe.js — Quelle lecture pour le graphe : le script ou le texte
 
    Le graphe, les rôles et la notation lisent une carte dans son script de
-   Forge (js/grapheForge.js) quand les scripts sont sur l'appareil et que le
-   réglage le veut, dans son texte (js/analyse.js) sinon. Les deux ne se
+   Forge (js/graphe/grapheForge.js) quand les scripts sont sur l'appareil et que le
+   réglage le veut, dans son texte (js/graphe/analyse.js) sinon. Les deux ne se
    mêlent pas pendant un premier téléchargement : le catalogue note des
    milliers de cartes avec une même notation, et une carte lue dans Forge —
    moins de faux liens — n'y serait pas jugée comme sa voisine lue dans le
@@ -42,7 +42,7 @@ function lectureForgeActive() {
   return lectureForgeVoulue() && scriptsGraphePrets();
 }
 
-/* La lecture de Forge d'une carte, ou `null` : `analyze()` (js/analyse.js)
+/* La lecture de Forge d'une carte, ou `null` : `analyze()` (js/graphe/analyse.js)
    prend alors celle du texte. Un script illisible ne casse rien : on lit le
    texte. Le script lu est gardé, une carte étant relue à chaque complément
    que Scryfall lui apporte. */
@@ -80,7 +80,7 @@ function cartesAnalysees() {
 }
 
 /* Relire toutes les cartes si le choix de la lecture a changé. Appelé quand
-   les scripts changent (`forgeChange()`, js/forgeVue.js) et quand on bascule
+   les scripts changent (`forgeChange()`, js/forge/forgeVue.js) et quand on bascule
    le réglage. Au premier appel, si Forge n'est pas de mise, il n'y a rien à
    relire : la base a été lue dans le texte. */
 function relisGraphe() {

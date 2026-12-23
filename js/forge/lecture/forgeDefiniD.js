@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeDefiniD.js — Ce que le coût vient de défausser ou d'exiler
+   js/forge/lecture/forgeDefiniD.js — Ce que le coût vient de défausser ou d'exiler
 
    Lot F120. Le coût d'une capacité garde ce qu'il a pris (`P.coutPaye`,
-   js/jeuActions.js `paieCout()`), et la suite de la chaîne le désigne :
+   js/jeu/jeuActions.js `paieCout()`), et la suite de la chaîne le désigne :
    - `DiscardedCards` : les cartes défaussées, la carte même quand le coût
      est « Discard CARDNAME » (Kogla and Yidaro la remet dans la
      bibliothèque depuis le cimetière) ;

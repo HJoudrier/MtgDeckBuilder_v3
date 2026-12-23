@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMotsClesB.js — Les mots-clés des permanents, suite
+   js/forge/motsCles/forgeMotsClesB.js — Les mots-clés des permanents, suite
 
    Soulshift, undying, persist, modular, bloodthirst, evolve, extort,
    wither, toxic, shadow, horsemanship, skulk, flanking, level up,
@@ -95,7 +95,7 @@ function motCleTraineB(def, k, face, jetons, tete, reste) {
       def.capacites.push({genre: 'declenchee', ecoutes: [{evt: 'meurt', sujet: 'soi'}], texte: 'Afterlife ' + n,
         effet: {ops: [{op: 'esprits', n, hostile: false}], cibles: [], modes: null}});
       return true;
-    /* Les façons de lancer (js/jeuVariantesB.js). */
+    /* Les façons de lancer (js/jeu/jeuVariantesB.js). */
     case 'Escape': case 'Dash': case 'Spectacle': case 'Surge': {
       const c = reste.length === 1 ? coutForge(reste[0]) : null;
       if (!c || c.cout.engage || c.cout.sacSoi) return false;
@@ -103,7 +103,7 @@ function motCleTraineB(def, k, face, jetons, tete, reste) {
       return true;
     }
     case 'Retrace': def.retrace = true; return !reste.length;
-    /* Les faces (js/jeuFacesB.js, js/jeuVariantesB.js). */
+    /* Les faces (js/jeu/jeuFacesB.js, js/jeu/jeuVariantesB.js). */
     case 'Daybound': def.params.jour = true; return true;
     case 'Nightbound': def.params.nuit = true; return true;
     case 'Aftermath': def.params.aftermath = true; return !reste.length;

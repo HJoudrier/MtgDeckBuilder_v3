@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeFiltresH.js — Des propriétés de filtre de plus
+   js/forge/lecture/forgeFiltresH.js — Des propriétés de filtre de plus
 
    Lot F131.
    - `CrewedThisTurn` : la créature a, ce tour, payé l'équipage du véhicule
      qui pose le filtre (Getaway Car : « target creature that crewed it ») ;
-   - `IsSuspected` : suspectée (js/forgeEffetsG.js `AlterAttribute`) ;
+   - `IsSuspected` : suspectée (js/forge/regles/forgeEffetsG.js `AlterAttribute`) ;
    - `dealtDamageToYouThisTurn` : la source a blessé ce joueur ce tour
      (Reciprocate, Otherworldly Escort), au combat ou non — l'historique
      du tour le tient par joueur blessé ;

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeStatiquesC.js — Des statiques que la construction refusait
+   js/forge/regles/forgeStatiquesC.js — Des statiques que la construction refusait
 
    Lot F74 :
    - `K:Hexproof:Card.nonColorless:each color` (Breaker of Creation, General

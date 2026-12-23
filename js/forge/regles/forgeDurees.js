@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeDurees.js — Ce qui dure sur un objet, et les attributs
+   js/forge/regles/forgeDurees.js — Ce qui dure sur un objet, et les attributs
 
    Un bonus, une animation posés sur un objet (`o.mods`, `o.anime`) ne
    savaient finir qu'au nettoyage ou jamais. `finForge()` leur donne les
    durées de Forge que les effets (`P.effets`) savaient déjà : jusqu'à ton
    prochain tour, jusqu'à la fin du combat, tant que la source reste. Elles
-   se lèvent au début du tour (js/jeuDurees.js `debutDuTour()`), à la fin
+   se lèvent au début du tour (js/jeu/jeuDurees.js `debutDuTour()`), à la fin
    du combat, au départ de l'hôte (`hotePart()`), par `leveDureesObjets()`.
 
    Et les attributs : préparée (Prepare, la créature qui porte un sort),
@@ -100,7 +100,7 @@ FORGE_API.Clone.prepare = (p => (t, op) => (!t.Duration || t.Duration === 'Until
 
 /* « CARDNAME doesn't untap during your next untap step » écrit comme un
    effet à remplacement `DontUntap` : l'objet est exercé
-   (js/jeuTour.js `degagement()`). */
+   (js/jeu/jeuTour.js `degagement()`). */
 FORGE_API.Effect.prepare = (p => (t, op) => (estPasDeDegagement(t, op) || p(t, op)))(FORGE_API.Effect.prepare);
 FORGE_API.Effect.gen = (g => function* (P, t, env) {
   if (estPasDeDegagement(t, env.op)) { forgeDefinis(P, t.RememberObjects || 'Self', env).filter(x => x && x.j == null && x.zone === 'champ').forEach(o => { o.exerce = true; P.ver++; }); return; }

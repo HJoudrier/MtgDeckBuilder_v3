@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeActivationsB.js — Compter les activations du tour
+   js/forge/regles/forgeActivationsB.js — Compter les activations du tour
 
    Lot F86 :
    - `Count$ThisTurnActivated_Activated.<filtre>` (Bruenor Battlehammer, Kíli,
      The Chain Veil, Forge Anew) : les capacités activées ce tour. Chaque
      activation — et chaque équipement — se note dans l'historique du tour
-     (js/jeuHistorique.js) ; le filtre lit le genre (`Equip`, `Loyalty`), le
+     (js/jeu/jeuHistorique.js) ; le filtre lit le genre (`Equip`, `Loyalty`), le
      type de la source (`Planeswalker`, `Artifact`, `Creature`) et qui l'a
      activée (`YouCtrl`, `OppCtrl`). Un filtre plus fin (`IsTargeting…`) n'est
      pas jugé : le compte vaut alors zéro, jamais plus ;

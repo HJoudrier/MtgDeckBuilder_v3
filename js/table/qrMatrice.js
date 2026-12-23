@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/qrMatrice.js — La grille d'un QR code
+   js/table/qrMatrice.js — La grille d'un QR code
 
    Ce que l'écriture et la lecture partagent : où sont les motifs fixes
    (repérage, synchronisation, alignement), où vont les bits de format et de

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeReflexeChaque.js — un déclencheur réflexe par objet retenu
+   js/forge/regles/forgeReflexeChaque.js — un déclencheur réflexe par objet retenu
 
    Lot F174. `ImmediateTrigger | RememberObjects$ Remembered | RememberEach$ True`
    (Dain Iron Foot, Forum Filibuster, Ratonhnhaké:ton) : « create a token. When
@@ -7,7 +7,7 @@
    `DelayTriggerRememberedLKI` le désigne à sa résolution. Sans `RememberEach`, un
    seul déclencheur retient tous les objets.
 
-   La mémoire est posée sur chaque entrée d'attente neuve : js/jeuPile.js la
+   La mémoire est posée sur chaque entrée d'attente neuve : js/jeu/jeuPile.js la
    recopie dans le contexte de la capacité quand elle monte sur la pile.
    ===================================================================== */
 

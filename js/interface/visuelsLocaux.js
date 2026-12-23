@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/visuelsLocaux.js — Les visuels gardés sur l'appareil, et chargés d'avance
+   js/interface/visuelsLocaux.js — Les visuels gardés sur l'appareil, et chargés d'avance
 
    Chaque face des cartes de ses decks — les siens comme les decks externes —
    est téléchargée une fois, en grand et en illustration seule, et rangée
@@ -7,7 +7,7 @@
    sans lui. Une partie charge, dès son début, les visuels de tous les decks
    assis à la table, ceux des adversaires venus d'ailleurs compris, avec
    leurs jetons et leurs emblèmes ; l'hôte en envoie la liste à ses invités
-   (js/tableLiaison.js).
+   (js/table/tableLiaison.js).
 
    L'index (`visuels-index`) dit pour chaque face son adresse, si ses deux
    images sont là (`sn`, `sa`) et quand une partie s'en est servie (`vu`).

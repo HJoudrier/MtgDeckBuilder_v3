@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/definitions.js — D'une carte à sa définition de jeu
+   js/oracle/definitions.js — D'une carte à sa définition de jeu
 
    La définition est ce que le moteur joue : coût, types, force, mots-clés,
    l'effet d'un sort, les capacités d'un permanent, et la **couverture** — ce
@@ -9,7 +9,7 @@
 
    Le moteur ne lit jamais une carte de l'atelier, seulement une **fiche**
    `{nom, cout, type, texte, force, endurance, loyaute, motsCles, faces,
-   ptBrut, manaProduit}` : la préparation la fabrique (js/simPreparation.js),
+   ptBrut, manaProduit}` : la préparation la fabrique (js/simulation/simPreparation.js),
    et le moteur reste ainsi chargeable sans `DB` ni DOM.
    ===================================================================== */
 
@@ -88,7 +88,7 @@ function capacitesImplicites(def, fiche) {
 }
 
 /* Le cycle que l'oracle a lu (« Cycling {2} ») devient une capacité de
-   main : défausser la carte, piocher (js/jeuLancer.js la propose). */
+   main : défausser la carte, piocher (js/jeu/jeuLancer.js la propose). */
 function cycleImplicite(def) {
   if (!def.cycling || def.capacites.some(k => k.cycle)) return;
   def.capacites.push({genre: 'activee', zone: 'main', cout: {mana: def.cycling, defausseSoi: true}, cycle: true, vitesse: null,
@@ -96,7 +96,7 @@ function cycleImplicite(def) {
 }
 
 /* Compiler une fiche. `comportement` remplace le texte oracle quand
-   l'utilisateur a décrit la carte à la main (js/fenComportement.js). */
+   l'utilisateur a décrit la carte à la main (js/fenetres/fenComportement.js). */
 function compileDefinition(fiche, comportement) {
   const face = faceJouee(fiche);
   const ti = lisTypeLigne(face.type);

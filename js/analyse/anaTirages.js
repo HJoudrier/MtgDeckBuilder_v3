@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/anaTirages.js — Ce que le hasard réserve au deck : mains, pioches, mana
+   js/analyse/anaTirages.js — Ce que le hasard réserve au deck : mains, pioches, mana
 
    Deux outils, et la question décide lequel. La loi hypergéométrique répond
    exactement à « combien de terrains dans sept cartes » : une seule sorte de

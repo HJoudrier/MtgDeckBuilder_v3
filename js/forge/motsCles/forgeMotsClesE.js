@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMotsClesE.js — Les mots-clés de lancement, II
+   js/forge/motsCles/forgeMotsClesE.js — Les mots-clés de lancement, II
 
    Des façons de lancer qui changent le sort ou ce qu'on paie :
    - Overload : « target » devient « each » — le sort est recompilé avec
@@ -19,7 +19,7 @@
 /* Un tableau de Forge réécrit en texte, pour une face recompilée. */
 const texteTable = t => Object.entries(t).map(([k, v]) => k + '$ ' + v).join(' | ');
 
-/* Les mots-clés de ce fichier, lus par js/forgeMotsCles.js `motCleForge()`.
+/* Les mots-clés de ce fichier, lus par js/forge/motsCles/forgeMotsCles.js `motCleForge()`.
    Rend `null` si ce n'en est pas un. */
 function motCleLancementB(def, face, jetons, tete, reste) {
   const mana = () => { const c = reste.length === 1 ? manaSeul(reste[0]) : null; return c ? coutComplet(c).mana : null; };
@@ -111,7 +111,7 @@ function eveilForge(def, face, jetons, n, c) {
 
 /* —— Les variantes ———————————————————————————————————————————————— */
 
-/* Les façons de lancer de ce fichier, ajoutées par js/jeuVariantesB.js
+/* Les façons de lancer de ce fichier, ajoutées par js/jeu/jeuVariantesB.js
    `variantesEtendues()`. */
 function variantesMotsClesE(P, j, o, depuis, essaie) {
   const d = o.def, base = () => coutSort(P, j, o, depuis);
@@ -133,7 +133,7 @@ function variantesMotsClesE(P, j, o, depuis, essaie) {
 }
 
 /* Sneak se lance à l'étape des bloqueurs, quelle que soit la vitesse du
-   sort (js/jeuLancer.js). */
+   sort (js/jeu/jeuLancer.js). */
 const sneakPossible = (P, j) => P.etape === 'bloqueurs' && !!P.combat && P.actif === j && P.joueurs[j].main.some(id => obj(P, id).def.sneak);
 
 /* Une carte défaussée garde le tour où elle l'a été (Mayhem). */
@@ -188,7 +188,7 @@ apresVariante = (g => function (P, o, v) {
 /* Au lancement d'un sort Arcane (ou d'un type que dit le mot-clé), les
    cartes de la main qui s'y greffent : on les révèle, on paie leur coût en
    plus, et leurs effets s'ajoutent au sort, avec leurs cibles. Elles restent
-   en main (js/jeuActions.js `lanceSort()`). Rend le coût en mana total. */
+   en main (js/jeu/jeuActions.js `lanceSort()`). Rend le coût en mana total. */
 function* epissures(P, j, s, d, cout, effets) {
   const types = [...d.types, ...d.sousTypes];
   const ok = P.joueurs[j].main.map(id => obj(P, id)).filter(o => o && o.def.epissure && o.def.epissure.sur.some(t => types.includes(t)) &&
@@ -209,7 +209,7 @@ function* epissures(P, j, s, d, cout, effets) {
 /* —— Gift ————————————————————————————————————————————————————————— */
 
 /* Donner le cadeau : l'adversaire choisi (`Promised`) le reçoit. Pour un
-   éphémère ou un rituel, avant le reste du sort (js/jeuPile.js). */
+   éphémère ou un rituel, avant le reste du sort (js/jeu/jeuPile.js). */
 function* donneCadeau(P, d, id, ctx) {
   const opp = adversaires(P, ctx.ctrl);
   if (!d.cadeau || !opp.length) return;
@@ -227,7 +227,7 @@ OPS.cadeau = function* (P, op, ctx) {
 /* —— Firebending ———————————————————————————————————————————————————— */
 
 /* Du mana rouge qui dure jusqu'à la fin du combat : la réserve le garde
-   d'une étape à l'autre tant que le combat dure (js/jeuMana.js
+   d'une étape à l'autre tant que le combat dure (js/jeu/jeuMana.js
    `videReserves()`). */
 OPS.feu = function* (P, op, ctx) {
   const J = P.joueurs[ctx.ctrl], s = sourceCtx(P, ctx);
@@ -238,7 +238,7 @@ OPS.feu = function* (P, op, ctx) {
 /* —— Cipher ———————————————————————————————————————————————————————— */
 
 /* Après la résolution, exiler la carte encodée sur une créature qu'on
-   contrôle (js/jeuPile.js). Rend vrai si elle l'a été. */
+   contrôle (js/jeu/jeuPile.js). Rend vrai si elle l'a été. */
 function* encodeChiffre(P, item) {
   const o = obj(P, item.id), j = item.ctrl;
   if (!o || P.cartes[o.cid].copieSort) return false;

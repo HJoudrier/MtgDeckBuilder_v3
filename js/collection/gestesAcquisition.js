@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/gestesAcquisition.js — Les gestes de l'acquisition en cours
+   js/collection/gestesAcquisition.js — Les gestes de l'acquisition en cours
 
    Commander (une carte ou toute la liste), recevoir, annuler. Aucune ne
    touche aux decks : seuls la collection et `S.enCours` bougent, et
    `recalculerAvecProgression()` reprend ce que le budget et la possession
    changent aux suggestions.
 
-   Un maillon de la cascade de `js/app.js`, comme les autres : il rend `true`
+   Un maillon de la cascade de `js/socle/app.js`, comme les autres : il rend `true`
    s'il a traité le geste.
    ===================================================================== */
 

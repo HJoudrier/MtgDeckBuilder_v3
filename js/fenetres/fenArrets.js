@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenArrets.js — Les arrêts de la table
+   js/fenetres/fenArrets.js — Les arrêts de la table
 
    Où la table doit-elle s'arrêter pour vous demander si vous voulez agir ?
    Une case par étape, à votre tour et à celui des autres, plus « toujours

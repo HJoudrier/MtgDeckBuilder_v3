@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenVersions.js — La fenêtre des versions synchronisées
+   js/fenetres/fenVersions.js — La fenêtre des versions synchronisées
 
    Deux écrans dans la même fenêtre : la **liste** des révisions que Dropbox
    garde du fichier, avec leur date et leur poids, puis l'**aperçu** de l'une

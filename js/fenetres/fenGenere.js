@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/fenGenere.js — Fenêtre « Générer un deck »
+   js/fenetres/fenGenere.js — Fenêtre « Générer un deck »
 
    Le format, l'archétype à viser, le commandant : trois choix, et rien
    n'agit avant « Générer ». La fenêtre n'a donc pas besoin du brouillon de
-   `js/brouillon.js` — elle ne règle aucun champ de `S` : ses choix vivent
+   `js/fenetres/brouillon.js` — elle ne règle aucun champ de `S` : ses choix vivent
    dans `GEN_CHOIX`, le temps de la fenêtre, et ne sont lus que par le
    bouton. Les listes qu'elle propose sont calculées sur le format voulu, non
-   sur celui du deck ouvert (js/genVivier.js).
+   sur celui du deck ouvert (js/collection/genVivier.js).
    ===================================================================== */
 
 const GEN_CHOIX = {format: 'edh', archetype: '', commandant: ''};

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/langue.js — L'atelier en français ou en anglais
+   js/socle/langue.js — L'atelier en français ou en anglais
 
    Aucun texte visible n'est écrit dans le code : il est rangé dans un
    dictionnaire par langue — `VERSION_FR` et `VERSION_EN`, remplis par les
@@ -19,7 +19,7 @@
 
    La langue vit dans `S.langue`. Tant que rien n'est choisi, elle suit le
    navigateur ; une sauvegarde d'avant ce réglage reste en français
-   (js/stockage.js).
+   (js/socle/stockage.js).
    ===================================================================== */
 
 const VERSION_FR = {}, VERSION_EN = {};

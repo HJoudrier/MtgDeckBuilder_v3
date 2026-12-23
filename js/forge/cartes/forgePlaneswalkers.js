@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgePlaneswalkers.js — Des planeswalkers, un à un
+   js/forge/cartes/forgePlaneswalkers.js — Des planeswalkers, un à un
 
    Lot F100. Chaque planeswalker qui n'était pas lu entièrement portait sa
    propre phrase ; ce fichier les range par ce qu'elles demandent.

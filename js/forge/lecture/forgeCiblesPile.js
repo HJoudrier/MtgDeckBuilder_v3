@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeCiblesPile.js — Viser une capacité sur la pile
+   js/forge/lecture/forgeCiblesPile.js — Viser une capacité sur la pile
 
    « Target spell or ability » (Deflecting Swat, Bolt Bend, Misdirection
    des cartes récentes), « counter target activated or triggered ability »
    (Stifle, Tale's End, Disallow) : Forge le dit par `TargetType$
    Spell,Activated,Triggered`. Le moteur ne savait viser sur la pile que des
    sorts — une capacité n'y a pas d'objet, seulement un élément de pile
-   (`{capacite: true}`, js/jeuPile.js). Un Deflecting Swat en main face à
+   (`{capacite: true}`, js/jeu/jeuPile.js). Un Deflecting Swat en main face à
    la capacité déclenchée de Hawkeye, Trick Shot n'avait donc aucune cible
    légale, et ne se proposait pas.
 
@@ -89,7 +89,7 @@ function elementsVises(P, t, env) {
 /* « Change the target of target spell or ability » : chaque emplacement à
    une cible en reçoit une autre, légale pour celui qui contrôle l'élément.
    `DefinedMagnet$` impose la nouvelle (Spellskite) ; sinon qui résout
-   choisit (js/forgeEffetsH.js l'enregistre). */
+   choisit (js/forge/regles/forgeEffetsH.js l'enregistre). */
 function* changeCibles(P, t, env) {
   const aimant = t.DefinedMagnet ? forgeDefinis(P, t.DefinedMagnet, env)[0] : null;
   for (const item of elementsVises(P, t, env)) {

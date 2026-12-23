@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeAvecMots.js — Les mots-clés imprimés comme filtre, et des
+   js/forge/motsCles/forgeAvecMots.js — Les mots-clés imprimés comme filtre, et des
    restrictions d'activation déjà jugées
 
    Lot F178.
@@ -10,7 +10,7 @@
      script (`def.motsForge`), et le filtre la lit. Un mot-clé accordé en
      cours de partie n'y est pas : seuls ceux qu'imprime la carte comptent ;
    - `Boast`, `ActivationFirstCombat` et `Forecast` sont lus au niveau de la
-     capacité (js/forgeEffetsP.js, js/forgeEffetsL.js, js/forgeRituelsE.js) :
+     capacité (js/forge/regles/forgeEffetsP.js, js/forge/regles/forgeEffetsL.js, js/forge/cartes/forgeRituelsE.js) :
      seuls leurs emplois sur ces effets-ci manquaient au registre ;
    - les filtres `surged`, `copiedSpell`, `blockingEquipped`,
      `blockingEnchanted`, `DamagedBy Equipped`, `hasKeywordEnchant:Creature`,

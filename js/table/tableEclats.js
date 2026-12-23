@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/tableEclats.js — Ce que l'œil voit d'un coup
+   js/table/tableEclats.js — Ce que l'œil voit d'un coup
 
    Une carte qui prend son élan et frappe, une entaille, des étincelles, un
    nombre en étoile, une cible qui tremble, la table entière qui tremble et
    ses bords qui rougissent, une carte tranchée en deux ou écrasée. Rien ici
-   ne sait rien de la partie : js/tableCoups.js décide qui frappe qui, ceci
+   ne sait rien de la partie : js/table/tableCoups.js décide qui frappe qui, ceci
    le montre.
 
    Tout se pose dans le calque des mouvements (`.tmv`), en coordonnées
@@ -189,7 +189,7 @@ function ebranle(fort) {
 
 /* Une créature achevée d'un coup de lame : sa carte se fend en deux le long
    de l'entaille, d'angle `theta`, et les deux moitiés s'écartent, tournent
-   et tombent. `el` est déjà sur le calque (js/tableMouvements.js l'y a
+   et tombent. `el` est déjà sur le calque (js/table/tableMouvements.js l'y a
    retenue) ; un angle trop raide se coupe à quarante degrés, pour que la
    fente traverse la carte d'un bord à l'autre. */
 function tranche(el, theta) {

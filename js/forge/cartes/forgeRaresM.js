@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresM.js — Des échéances et des échanges que peu de cartes demandent
+   js/forge/cartes/forgeRaresM.js — Des échéances et des échanges que peu de cartes demandent
 
    Lot F337 :
    - « the next spell you cast… » (`ForgetOnCast$`) ne vaut que pour un
@@ -191,7 +191,7 @@ noteHistorique = (g => function (P, e) {
   g(P, e);
   if ((e.t === 'lance' && e.joueur === P.actif) || (e.t === 'entre' && !e.jeton && e.ctrl === P.actif)) histoire(P).agi = true;
 })(noteHistorique);
-/* Arboria retient les joueurs qui ont agi ; le moteur garde déjà le dernier tour de chacun (js/forgeParamsZ.js). */
+/* Arboria retient les joueurs qui ont agi ; le moteur garde déjà le dernier tour de chacun (js/forge/lecture/forgeParamsZ.js). */
 const PLEINE_PAIX = 'Player.!IsRemembered';
 statiqueTenable = (g => function (t) { return t.Mode === 'CantAttack' && t.Target === PLEINE_PAIX ? g({...t, Target: 'Player'}) : g(t); })(statiqueTenable);
 defenseurVise = (g => function (P, def, v, src, env) {

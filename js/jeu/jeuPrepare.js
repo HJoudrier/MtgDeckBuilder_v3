@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/jeuPrepare.js — Lancer le sort d'une créature préparée
+   js/jeu/jeuPrepare.js — Lancer le sort d'une créature préparée
 
    Une carte Prepare est une créature qui porte un sort (sa face `dos`).
-   Tant qu'elle est préparée (`o.prepare`, posé par js/forgeDurees.js), son
+   Tant qu'elle est préparée (`o.prepare`, posé par js/forge/regles/forgeDurees.js), son
    contrôleur peut lancer une copie de ce sort ; cela la déprépare. La
    copie est une carte-jeton glissée dans sa main le temps de la lancer :
    elle passe par le lancement ordinaire (coût, cibles, déclencheurs de

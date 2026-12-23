@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeMorphAutre.js — retourner en payant autre chose que du mana
+   js/forge/motsCles/forgeMorphAutre.js — retourner en payant autre chose que du mana
 
    Lot F158. « Morph—Reveal a blue card in your hand », « Morph—Return two
    Islands you control to their owner's hand », « Morph—Sacrifice two Mountains » :
    la carte face cachée se retourne contre un coût qui n'est pas du mana
    (Dragon's Eye Savants, Fathom Seer, Horde Ambusher, Skirk Volcanist, Temur
    Charger…). Le mana, s'il y en a, se paie comme avant ; le reste passe par
-   les coûts d'activation ordinaires (js/jeuCoutsB.js), qui savent révéler,
+   les coûts d'activation ordinaires (js/jeu/jeuCoutsB.js), qui savent révéler,
    renvoyer et sacrifier.
    ===================================================================== */
 

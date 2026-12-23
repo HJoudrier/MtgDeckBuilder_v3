@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeSeek.js — Chercher au hasard, et ne le faire qu'une fois la partie
+   js/forge/motsCles/forgeSeek.js — Chercher au hasard, et ne le faire qu'une fois la partie
 
    Lot F97 :
    - `Seek | Type$ <filtre> | Num$ N` (les portes de Alchemy : Gate to Manorborn,

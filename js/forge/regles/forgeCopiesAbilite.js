@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeCopiesAbilite.js — Copier un sort ou une capacité qu'on vient de payer
+   js/forge/regles/forgeCopiesAbilite.js — Copier un sort ou une capacité qu'on vient de payer
 
    Lot F99. Sunken Palace : « when you spend this mana to cast a spell or
    activate an ability, copy that spell or ability ». Le déclencheur
    `SpellAbilityCast` écoute les deux : un sort lancé, une capacité activée
    (jamais une capacité de mana, qui n'utilise pas la pile). La copie d'un
-   sort existe déjà (js/forgeCopies.js) ; celle d'une capacité reprend son
+   sort existe déjà (js/forge/regles/forgeCopies.js) ; celle d'une capacité reprend son
    élément de pile, avec de nouvelles cibles si le texte le permet.
    ===================================================================== */
 

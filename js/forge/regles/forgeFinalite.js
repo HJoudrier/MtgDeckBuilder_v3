@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeFinalite.js — Entrer avec un marqueur parce qu'on a été lancé d'ailleurs
+   js/forge/regles/forgeFinalite.js — Entrer avec un marqueur parce qu'on a été lancé d'ailleurs
 
    Lot F114. « You may cast this card from your graveyard. If you do, it
    enters with a finality counter on it » (Hundred-Battle Veteran, Storied
@@ -13,7 +13,7 @@
      Revenge) : le sort écoute depuis la pile, ce que le lancement fait déjà
      pour lui ; la zone se tait ;
    - **marqueur de finalité** : un permanent qui en porte un part en exil au
-     lieu de mourir (js/jeuEtat.js `deplace()`, comme l'exhumation).
+     lieu de mourir (js/jeu/jeuEtat.js `deplace()`, comme l'exhumation).
    ===================================================================== */
 
 /* Le marqueur que cet effet de remplacement ajoute à l'entrée, ou `null`. */

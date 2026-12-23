@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeChoixC.js — Choisir, défausser, répéter, sacrifier : ce que les
+   js/forge/lecture/forgeChoixC.js — Choisir, défausser, répéter, sacrifier : ce que les
    scripts demandaient encore
 
    Lot F67 :

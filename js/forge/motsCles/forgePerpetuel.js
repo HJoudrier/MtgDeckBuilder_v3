@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgePerpetuel.js — « Perpetually » : ce que la carte garde
+   js/forge/motsCles/forgePerpetuel.js — « Perpetually » : ce que la carte garde
 
    Lot F123. Alchemy accorde à une carte, pour toujours et où qu'elle
    soit, des mots-clés, des types, des capacités (`Duration$ Perpetual`).
    Le bonus de force et d'endurance se gardait déjà sur la carte du jeu
-   (js/forgePlaneswalkersB.js) ; les autres dons se rangent ici, sur la
+   (js/forge/cartes/forgePlaneswalkersB.js) ; les autres dons se rangent ici, sur la
    même carte, sous forme d'animations sans fin (`k.perpAnime`) que chaque
    objet neuf de la carte reprend à sa naissance : l'objet est recréé à
    chaque changement de zone, la carte, non.

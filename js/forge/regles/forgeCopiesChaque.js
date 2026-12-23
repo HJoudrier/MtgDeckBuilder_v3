@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeCopiesChaque.js — Lot F223 : « copy the spell for each other
+   js/forge/regles/forgeCopiesChaque.js — Lot F223 : « copy the spell for each other
    creature that spell could target »
 
    Zada, Ink-Treader Nephilim, Mirrorwing Dragon, Precursor Golem,

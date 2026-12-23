@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRituelsC.js — Les rituels d'EDHREC : les derniers, premier lot
+   js/forge/cartes/forgeRituelsC.js — Les rituels d'EDHREC : les derniers, premier lot
 
    Lot F107. Ce qui manquait aux rituels que F105 laissait de côté :
    - `Beam me up {cost}` (Federation Resupply) : se lance du cimetière pour ce

@@ -1,7 +1,7 @@
 /* =====================================================================
-   js/forgeDegatsTour.js — Ce que les dégâts de ce tour ont laissé derrière eux
+   js/forge/regles/forgeDegatsTour.js — Ce que les dégâts de ce tour ont laissé derrière eux
 
-   Lot F120. L'historique du tour (js/jeuHistorique.js) garde, pour qui le
+   Lot F120. L'historique du tour (js/jeu/jeuHistorique.js) garde, pour qui le
    demande, les créatures et planeswalkers qui ont reçu plus de dégâts qu'il
    n'en fallait (« excess damage ») :
    - `Count$NumDamageThisTurn Card Creature.OppCtrl+wasDealtExcessDamageThisTurn,

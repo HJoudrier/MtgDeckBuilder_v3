@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/cartesBrutes.js — La base livrée avec l'atelier
+   js/cartes/cartesBrutes.js — La base livrée avec l'atelier
 
    Une poignée de cartes, une par ligne, champs séparés par des barres : nom,
    coût, ligne de type, prix indicatif, texte, et pour une créature sa force

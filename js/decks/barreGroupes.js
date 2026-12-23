@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/barreGroupes.js — L'enveloppe d'un groupe, et la mise en page d'une liste
+   js/decks/barreGroupes.js — L'enveloppe d'un groupe, et la mise en page d'une liste
 
    Le pli d'une catégorie, son en-tête et son badge, puis ce qu'une liste de
    cartes lit de son réglage d'affichage : le nombre de colonnes de sa grille et
    la vue qu'elle suit. Chacun porte sa liste en argument — c'est elle qui dit
    quel réglage s'applique, chacune gardant le sien. Le bouton qui ouvre la
-   fenêtre, lui, a quitté les barres pour l'entête (`js/entete.js`) : cinq
+   fenêtre, lui, a quitté les barres pour l'entête (`js/interface/entete.js`) : cinq
    boutons identiques, un par page, pour un réglage qu'on ne change qu'en
    regardant la liste.
    ===================================================================== */
@@ -30,7 +30,7 @@ function groupePlie(section, modeId, id) {
 let COMPTEUR_GROUPE = 0;
 
 /* Une catégorie, repliable, sur le patron des parties de la section Deck
-   (`partieDeck`, js/deckSection.js) : mêmes classes, même chevron, même geste. Le
+   (`partieDeck`, js/decks/deckSection.js) : mêmes classes, même chevron, même geste. Le
    corps est rendu par la section, qui seule sait ce qu'elle y met. */
 function enveloppeGroupe(section, modeId, g, titre, badge, corps) {
   const cle = clePli(section, modeId, g.id);

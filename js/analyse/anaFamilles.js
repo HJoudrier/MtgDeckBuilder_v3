@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/anaFamilles.js — Ce que le deck fait : familles, mots-clés, interaction, terrains
+   js/analyse/anaFamilles.js — Ce que le deck fait : familles, mots-clés, interaction, terrains
 
    L'analyse des cartes range déjà chaque capacité sous un nœud du graphe, et
-   chaque nœud sous une des onze familles (`GROUPS`, js/reglesEffets.js). On ne
+   chaque nœud sous une des onze familles (`GROUPS`, js/graphe/reglesEffets.js). On ne
    relit donc aucun texte pour dire ce que fait le deck : on compte, famille par
    famille, les cartes qui en **produisent** un effet et celles qui s'en
    **nourrissent** — un deck qui fait des jetons sans rien qui les exploite se

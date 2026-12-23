@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExprG.js — Des expressions de plus, pour les dernières cartes d'EDHREC
+   js/forge/lecture/forgeExprG.js — Des expressions de plus, pour les dernières cartes d'EDHREC
 
    Lot F120.
    - **`PlayerCountHasLost$Amount`** (Rampant Frogantua : +10/+10 par joueur

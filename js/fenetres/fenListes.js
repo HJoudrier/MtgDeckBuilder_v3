@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenListes.js — Les deux listes déroulantes des filtres
+   js/fenetres/fenListes.js — Les deux listes déroulantes des filtres
 
    Archétypes et éditions : deux longues listes qu'on cherche en tapant. La
    frappe ne réécrit pas la fenêtre — le curseur y serait perdu —, elle ne

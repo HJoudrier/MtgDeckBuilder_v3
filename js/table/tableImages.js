@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/tableImages.js — Le visuel d'une carte, à la table
+   js/table/tableImages.js — Le visuel d'une carte, à la table
 
    Une table montre des dizaines de cartes à la fois, et celles d'un
    adversaire ne sont souvent nulle part dans l'atelier. On cherche le
-   visuel dans l'ordre : l'image gardée sur l'appareil (js/visuelsLocaux.js),
-   l'adresse que l'index des faces connaît (js/visuels.js) — qui sait le
+   visuel dans l'ordre : l'image gardée sur l'appareil (js/interface/visuelsLocaux.js),
+   l'adresse que l'index des faces connaît (js/interface/visuels.js) — qui sait le
    verso d'une carte double face et les jetons —, puis on la demande, par
    lots, pour la prochaine peinture. Une carte sans visuel garde son cadre
    de texte : la table se lit sans réseau.

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEnchantementsF.js — Les enchantements d'EDHREC : le hasard et la pile
+   js/forge/cartes/forgeEnchantementsF.js — Les enchantements d'EDHREC : le hasard et la pile
 
    Lot F109 :
    - Unbound Flourishing : `ChangeX` double le X d'un sort sur la pile,

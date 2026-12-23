@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenCibles.js — Fenêtre « Objectifs par rôle »
+   js/fenetres/fenCibles.js — Fenêtre « Objectifs par rôle »
 
    Ouverte par le pinceau du titre « Équilibre des rôles » (section Deck). Le
    format propose des repères — trente-six terrains pour cent cartes, dix de

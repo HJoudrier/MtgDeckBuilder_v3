@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/outils.js — Menue monnaie de l'atelier
+   js/socle/outils.js — Menue monnaie de l'atelier
 
    Échapper un texte, formater un prix, dire ce que la collection a coûté et ce
    qu'il reste à acheter, souffler un mot à l'écran. Rien ici ne connaît l'état

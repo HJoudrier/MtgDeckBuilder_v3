@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRemplacementsC.js — Les dégâts remplacés
+   js/forge/regles/forgeRemplacementsC.js — Les dégâts remplacés
 
    « Prevent the next 3 damage », « prevent all but 1 of that damage »
    (Temple Altisaur), « all damage that would be dealt to you is dealt to
@@ -39,7 +39,7 @@ function chaineDegats(face, nom) {
   return k;
 }
 
-/* La forme d'un remplacement de dégâts, lue par js/forgeRemplacements.js
+/* La forme d'un remplacement de dégâts, lue par js/forge/regles/forgeRemplacements.js
    `formeRemplacement()`. Le doublement (`ReplaceEffect` de
    `DamageAmount`) reste une quantité. */
 function formeRemplacementC(face, r) {

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeScript.js — Lire un script de carte de Forge
+   js/forge/forgeScript.js — Lire un script de carte de Forge
 
    Forge décrit chaque carte dans un petit fichier texte : une ligne par
    propriété (`Name:`, `ManaCost:`, `Types:`, `PT:`), une par mot-clé
@@ -12,7 +12,7 @@
    Ce fichier ne fait que lire : il rend une structure, sans rien
    interpréter. Il est pur, et se charge tel quel dans Node pour les tests.
    Les scripts sont ceux du projet Forge (GPL-3.0), téléchargés sur
-   l'appareil de l'utilisateur (js/forgeDepot.js) ; aucun ne vit dans ce
+   l'appareil de l'utilisateur (js/forge/forgeDepot.js) ; aucun ne vit dans ce
    dépôt.
    ===================================================================== */
 

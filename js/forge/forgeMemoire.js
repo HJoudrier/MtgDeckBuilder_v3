@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMemoire.js — La mémoire, II
+   js/forge/forgeMemoire.js — La mémoire, II
 
    Ce que les cartes les plus jouées en Commander retiennent encore :
    - un nombre (Mana Drain : la valeur de mana du sort contrecarré, que le
@@ -34,8 +34,8 @@ FORGE_API.DealDamage.gen = (g => function* (P, t, env) {
 })(FORGE_API.DealDamage.gen);
 
 /* Le déclencheur retardé emporte le nombre (`RememberNumber$`), et peut
-   être statique. Son contexte le rend à la résolution (js/jeuDurees.js,
-   js/jeuPile.js). */
+   être statique. Son contexte le rend à la résolution (js/jeu/jeuDurees.js,
+   js/jeu/jeuPile.js). */
 FORGE_API.DelayedTrigger.gen = (g => function* (P, t, env) {
   const R = durees(P).retardes, n = R.length;
   yield* g(P, t, env);
@@ -164,7 +164,7 @@ auraOrpheline = (g => function (P, o) {
 
 /* `Static$ True` : sans cible ni mode, ni « you may », la chaîne se joue
    dès que l'évènement est relevé, sans monter sur la pile. Les
-   déclencheurs de mana gardent leur forme (js/forgeCout.js). */
+   déclencheurs de mana gardent leur forme (js/forge/regles/forgeCout.js). */
 declencheurForge = (g => function (def, face, t, jetons) {
   if (t.Static !== 'True' || t.Mode === 'TapsForMana' || t.Mode === 'ManaAdded') return g(def, face, t, jetons);
   if (t.OptionalDecider) return false;
@@ -178,7 +178,7 @@ declencheurForge = (g => function (def, face, t, jetons) {
 })(declencheurForge);
 
 /* Après la collecte : les statiques quittent l'attente pour la suite
-   immédiate (js/forgeRemplacementsC.js `suiteRemplacement()`). */
+   immédiate (js/forge/regles/forgeRemplacementsC.js `suiteRemplacement()`). */
 collecteDeclencheurs = (g => function (P) {
   const n = P.enAttente.length;
   g(P);

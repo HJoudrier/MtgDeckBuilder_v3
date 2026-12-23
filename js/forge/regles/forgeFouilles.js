@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeFouilles.js — Fouiller, chercher : ce que le moteur en dit
+   js/forge/regles/forgeFouilles.js — Fouiller, chercher : ce que le moteur en dit
 
    Lot F91 :
    - `Dig | RememberRevealed$ True` (Dihada, Doors of Durin) : les cartes révélées

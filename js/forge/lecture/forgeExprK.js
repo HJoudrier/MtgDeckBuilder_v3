@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExprK.js — Les comptes qui valaient toujours zéro
+   js/forge/lecture/forgeExprK.js — Les comptes qui valaient toujours zéro
 
    Lot F338. Un audit a évalué toutes les expressions des cartes dites
    complètes : une centaine tombait dans le « sinon 0 » de

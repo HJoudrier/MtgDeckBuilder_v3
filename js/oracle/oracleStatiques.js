@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/oracleStatiques.js — Lire une capacité statique, et la façon d'entrer
+   js/oracle/oracleStatiques.js — Lire une capacité statique, et la façon d'entrer
 
    Une statique agit tant que sa carte est sur le champ, sans pile ni
    déclencheur : un bonus d'ensemble, ce qu'une aura ou un équipement donne,
    une interdiction, une taxe ou une réduction de coût. Le moteur les relit
-   toutes à chaque calcul de caractéristiques (js/jeuCaracteristiques.js).
+   toutes à chaque calcul de caractéristiques (js/jeu/jeuCaracteristiques.js).
 
    La façon d'entrer — engagé, avec des marqueurs, engagé sauf si — est un
    remplacement, que le moteur applique au moment où le permanent arrive.

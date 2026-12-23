@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/symboles.js — Les symboles de mana
+   js/interface/symboles.js — Les symboles de mana
 
    Scryfall publie la table des symboles et leur image ; on la charge une fois,
    et tout ce qui affiche un coût s'y réfère. Sans elle, une pastille de

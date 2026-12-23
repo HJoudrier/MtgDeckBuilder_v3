@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeConjure.js — Conjurer une carte qu'on désigne, ou une parmi plusieurs
+   js/forge/motsCles/forgeConjure.js — Conjurer une carte qu'on désigne, ou une parmi plusieurs
 
    Lot F122. `MakeCard` ne lisait que `Name$` ; les cartes d'Alchemy en
    disent bien plus :

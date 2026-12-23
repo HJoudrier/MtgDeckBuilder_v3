@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/impressions.js — Les éditions d'une carte, et celle qu'on possède
+   js/cartes/impressions.js — Les éditions d'une carte, et celle qu'on possède
 
    Une liste exportée par MTGO, Moxfield, Archidekt ou Deckstats donne le code
    d'édition entre parenthèses puis le numéro de collection : « 1 Sol Ring

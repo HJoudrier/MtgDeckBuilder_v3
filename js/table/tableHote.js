@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/tableHote.js — La partie que ce navigateur héberge
+   js/table/tableHote.js — La partie que ce navigateur héberge
 
    Pour le pilote, **tous** les sièges sont humains : `avance()` s'arrête à
    chaque question, et c'est ici qu'on l'aiguille — un siège automatique
    répond sur-le-champ, une priorité qu'aucun arrêt n'appelle est passée,
    le reste va à l'interface du siège, sur cet appareil ou sur celui d'un
-   invité (js/tableLiaison.js). Une seule boucle décide donc de tout, et
+   invité (js/table/tableLiaison.js). Une seule boucle décide donc de tout, et
    rythme le jeu : sans une courte pause après chaque geste visible d'un
    joueur automatique, la partie se jouerait sous les yeux sans qu'on la
    voie.
@@ -25,7 +25,7 @@ const TABLE = {ouverte: false, phase: '', role: '', h: null, sieges: [], agents:
   /* La pause d'une résolution en cours (son début, sa durée), que l'anneau
      du bouton de tour montre ; la carte levée, prête à jouer ; la dernière
      vue peinte, dont la suivante se compare pour les sons et les mouvements ;
-     le tunnel de la pile et l'objet qu'on y regarde (js/tablePile.js). */
+     le tunnel de la pile et l'objet qu'on y regarde (js/table/tablePile.js). */
   pause: null, leve: null, vuePeinte: null, tunnel: null};
 
 /* Les vitesses de la table, réglées au menu (`S.table.vitesse`). */
@@ -61,7 +61,7 @@ async function montrePile(q) {
 
 /* Les blessures de combat vont tomber : on montre d'abord qui frappe qui,
    un instant, puis on laisse aux coups le temps de porter avant que la
-   partie reprenne (js/tableCoups.js). */
+   partie reprenne (js/table/tableCoups.js). */
 async function montreCombat(q) {
   const k = (VITESSES[S.table.vitesse] || VITESSES.normale).k, P = TABLE.h.P, n = P.combat ? P.combat.attaquants.size : 0;
   diffuseVues(true);
@@ -119,7 +119,7 @@ async function commenceTable() {
   const manquent = sources.filter(s => !s.fiches).map(siegeDeSource).filter(Boolean).flatMap(x => x.manquantes);
   if (manquent.length) { toast(t('simu.scryfall', {n: manquent.length})); await chercheFichesScryfall([...new Set(manquent)]); }
   sources.forEach(s => { s.fiches = fichesDeSource(s); });
-  /* Les visuels de toute la table, jetons et emblèmes compris, dès le début (js/visuelsLocaux.js). */
+  /* Les visuels de toute la table, jetons et emblèmes compris, dès le début (js/interface/visuelsLocaux.js). */
   prechargeVisuelsTable(sources);
   const sieges = sources.map(siegeDeSource);
   if (sieges.some(x => !x || !x.cartes.length)) { toast(t('hote.siegeVide')); return; }
@@ -208,7 +208,7 @@ function recoitReponse(j, n, r) {
   }
   if (s.mode === 'moi') {
     TABLE.question = null; TABLE.erreur = '';
-    /* Où la partie en était avant ma réponse : le point où « Annuler » la remet (js/tableAnnuler.js). */
+    /* Où la partie en était avant ma réponse : le point où « Annuler » la remet (js/table/tableAnnuler.js). */
     (TABLE.points = TABLE.points || []).push(TABLE.h.P.reponses.length);
   }
   repondre(TABLE.h, TABLE.agents, r, Infinity, null);
@@ -219,7 +219,7 @@ function recoitReponse(j, n, r) {
 /* Des attaquants ou des bloqueurs déclarés : peints sur-le-champ, sans
    attendre le repeint groupé. Sans cela, la vue suivante — les blessures —
    arriverait seule, et les coups ne sauraient pas qui frappait qui
-   (js/tableCoups.js). */
+   (js/table/tableCoups.js). */
 const declareCombat = q => q.q === 'attaquants' || q.q === 'bloqueurs';
 
 /* Repeindre la table de cet appareil et envoyer leur vue aux invités, au

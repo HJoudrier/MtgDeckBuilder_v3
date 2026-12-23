@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesH.js — Lots F208 et F209 : la vie, la pioche par le bas,
+   js/forge/cartes/forgeUniquesH.js — Lots F208 et F209 : la vie, la pioche par le bas,
    la célérité prêtée, la force négative, les mots-clés partagés
 
    - « Exchange your life total with this creature's power »
@@ -50,7 +50,7 @@ function plusRiche(P) {
   const l = vivants(P), max = Math.max(...l.map(J => J.vie)), tete = l.filter(J => J.vie === max);
   return tete.length === 1 ? tete[0].i : null;
 }
-/* Désigné, c'est lui seul ; en filtre (« the player with the most life or tied »), un ex æquo convient (js/forgeFiltresE.js). */
+/* Désigné, c'est lui seul ; en filtre (« the player with the most life or tied »), un ex æquo convient (js/forge/lecture/forgeFiltresE.js). */
 definisEtendus = (g => function (P, v, env) {
   if (v !== 'Player.withMostLife') return g(P, v, env);
   const j = plusRiche(P);

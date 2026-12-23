@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsK.js — Des effets de plus (lot F80)
+   js/forge/regles/forgeEffetsK.js — Des effets de plus (lot F80)
 
    - `ProtectionAll | Gains$ TargetedCardColor` (Éowyn, Fearless Knight) :
      la protection porte les couleurs de la carte visée plus haut dans la

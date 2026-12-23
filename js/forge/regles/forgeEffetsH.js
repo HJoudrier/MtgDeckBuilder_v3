@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEffetsH.js — Les marqueurs qu'on double ou déplace, le nom
+   js/forge/regles/forgeEffetsH.js — Les marqueurs qu'on double ou déplace, le nom
    qu'on désigne, la détention, les blocages imposés, les dégâts de chacun
 
    Des effets que Forge écrit chacun sous son nom et que les lots
@@ -220,7 +220,7 @@ forgeEffet('Learn', [], function* (P, t, env) {
 const memeCible = (a, b) => (a && typeof a === 'object' ? 'j' + a.j : a) === (b && typeof b === 'object' ? 'j' + b.j : b);
 
 /* « Change the target of target spell or ability » : l'effet vit dans
-   js/forgeCiblesPile.js, qui sait aussi viser une capacité sur la pile. */
+   js/forge/lecture/forgeCiblesPile.js, qui sait aussi viser une capacité sur la pile. */
 forgeEffet('ChangeTargets', ['Optional', 'DefinedMagnet', 'ChangeSingleTarget'], function* (P, t, env) {
   yield* changeCibles(P, t, env);
 }, (t, op) => { op.op = 'forge'; op.hostile = true; });
@@ -235,7 +235,7 @@ const FINS_DE_PHASE = new Set(['pioche', 'principale1', 'finCombat', 'principale
 
 /* « After this main phase, there is an additional combat phase followed by
    an additional main phase » : les étapes s'insèrent dans la file du tour
-   (js/jeuTour.js `tour()`), après la phase en cours, ou après celle que
+   (js/jeu/jeuTour.js `tour()`), après la phase en cours, ou après celle que
    nomme `AfterPhase$`. Une étape d'entretien de plus suit l'étape en cours. */
 function ajoutePhase(P, t, n) {
   const file = P.fileEtapes, ajout = PHASES_FORGE[t.ExtraPhase];

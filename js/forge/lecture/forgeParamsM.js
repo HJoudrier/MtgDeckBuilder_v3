@@ -1,16 +1,16 @@
 /* =====================================================================
-   js/forgeParamsM.js — Lot F184 : la source retenue par ses jetons, la
+   js/forge/lecture/forgeParamsM.js — Lot F184 : la source retenue par ses jetons, la
    prévention répartie
 
    - `Token | RememberSource$ True` (Gutter Grime, Saproling Burst) : le
      jeton retient la carte qui l'a créé, et sa force se lit sur elle
      (`Remembered$CardCounters.SLIME`). La mémoire d'une statique est celle
-     de sa source (js/forgeStatiques.js `envStatique()`) : le jeton la porte.
+     de sa source (js/forge/regles/forgeStatiques.js `envStatique()`) : le jeton la porte.
    - `PreventDamage | DividedAsYouChoose$ 5` (Angel of Salvation, Serra's
      Hymn) : la prévention se partage entre les cibles comme des blessures
-     (js/jeuRepartition.js), au moins 1 chacune.
+     (js/jeu/jeuRepartition.js), au moins 1 chacune.
    - `Remembered$CardCounters.X` : les marqueurs de la carte retenue.
-   - `Dig | WithTotalCMC$` se tient dans js/forgeEffetsB.js `fouilleForge()`.
+   - `Dig | WithTotalCMC$` se tient dans js/forge/regles/forgeEffetsB.js `fouilleForge()`.
    ===================================================================== */
 
 etendEffet('Token', ['RememberSource'], null, function* (P, t, env, touches, nouveaux) {

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresA.js — D'autres tournures rares, suite de js/forgeUniquesZ.js
+   js/forge/cartes/forgeRaresA.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesZ.js
 
    Lot F297 : le Radiance qui détruit, dégage ou protège (Leave No Trace,
    Rally the Righteous, Bathe in Light) ; chaque enchantement qui blesse son
@@ -193,7 +193,7 @@ FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
 
 /* « If you've committed a crime this turn » sur un déclencheur (Servant of
    the Stinger) : la condition passe sous une clé propre, que la lecture des
-   joueurs cochés de js/forgeDeclencheursC.js ne refuse pas. */
+   joueurs cochés de js/forge/regles/forgeDeclencheursC.js ne refuse pas. */
 declencheurForge = (g => function (def, face, t, jetons) {
   const m = /^(You|Opponent)\.committedCrimeThisTurn$/.exec(t.CheckDefinedPlayer || '');
   return g(def, face, m ? {...t, CheckDefinedPlayer: undefined, CrimeDe: m[1]} : t, jetons);

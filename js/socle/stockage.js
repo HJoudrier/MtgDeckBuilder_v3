@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/stockage.js — La sauvegarde locale
+   js/socle/stockage.js — La sauvegarde locale
 
    Tout tient dans `localStorage`, sauf l'archive du catalogue qui dort dans
    IndexedDB. `snapshot()` dit ce qui est conservé, `restore()` le relit — et
@@ -300,7 +300,7 @@ function restore(d) {
   }
   if (d.table && typeof d.table === 'object') S.table = {...S.table, ...d.table, sieges: (d.table.sieges || []).filter(s => s.mode === 'ia')};
   if (d.arrets && typeof d.arrets === 'object') S.arrets = d.arrets;
-  /* La bibliothèque d'adversaires d'hier devient des decks externes (js/decksStockage.js). */
+  /* La bibliothèque d'adversaires d'hier devient des decks externes (js/decks/decksStockage.js). */
   if (d.adversaires && typeof d.adversaires === 'object') migreAdversaires(d.adversaires);
   return true;
 }

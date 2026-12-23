@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresO.js — Conditions de joueur, modes d'en face, vieux jetons
+   js/forge/cartes/forgeRaresO.js — Conditions de joueur, modes d'en face, vieux jetons
 
    Lot F343 :
    - des conditions qui comparent des points de vie (le cycle des Pulse,

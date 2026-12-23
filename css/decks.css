@@ -26,7 +26,7 @@ section.sec-plate{border:0;border-radius:0;background:transparent;box-shadow:non
 
 /* Le visuel : ce qui est écrit dessus l'est en blanc sur du noir, jamais sur
    l'image nue — le contraste ne dépend pas de la carte choisie. L'espace est
-   réservé par le rapport, l'image, posée d'après coup en fond (`data-illu`, js/decksIllustration.js),
+   réservé par le rapport, l'image, posée d'après coup en fond (`data-illu`, js/decks/decksIllustration.js),
    ne décale rien en arrivant. */
 .deck-visuel{position:relative;aspect-ratio:4/3;overflow:hidden}
 .deck-sur{position:absolute;left:0;right:0;display:flex;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);align-items:flex-start;justify-content:space-between;z-index:1}
@@ -81,7 +81,7 @@ section.sec-plate{border:0;border-radius:0;background:transparent;box-shadow:non
 /* Le bloc « Mana coloré » de la section Deck : une ligne par couleur, deux
    pistes — ce que le deck demande, ce qu'il produit — et le verdict de
    l'écart. Le liseré de gauche est posé en style en ligne par `ligneMana()`
-   (js/mana.js), avec les mêmes variables que les jauges de rôle. */
+   (js/cartes/mana.js), avec les mêmes variables que les jauges de rôle. */
 .mana-lignes{display:flex;flex-direction:column;gap:6px}
 .mana-ligne{
   display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;

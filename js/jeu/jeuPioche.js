@@ -1,7 +1,7 @@
 /* =====================================================================
-   js/jeuPioche.js — La pioche remplacée, Dredge, Miracle
+   js/jeu/jeuPioche.js — La pioche remplacée, Dredge, Miracle
 
-   `piocheN()` (js/jeuEtat.js) pioche sans rien demander : la main de
+   `piocheN()` (js/jeu/jeuEtat.js) pioche sans rien demander : la main de
    départ, un coût qui fait piocher. `pioche()` est la pioche d'une partie
    en cours, carte par carte, avec ce qui peut la changer :
    - « if you would draw a card, … instead » porté par un permanent ou un
@@ -28,7 +28,7 @@ function chainePioche(face, nom) {
   return m.get(nom);
 }
 
-/* La forme d'un remplacement de pioche, lue par js/forgeRemplacements.js
+/* La forme d'un remplacement de pioche, lue par js/forge/regles/forgeRemplacements.js
    `formeRemplacement()`. La cause d'une pioche (`ValidCause`) n'est pas
    suivie : refusée. */
 function formePioche(face, r) {
@@ -100,7 +100,7 @@ function* dragage(P, j) {
 }
 
 /* Miracle : la carte se lance pour son coût de miracle, par la voie des
-   lancements depuis un effet (`o.lanceEffet`, js/jeuVariantes.js). */
+   lancements depuis un effet (`o.lanceEffet`, js/jeu/jeuVariantes.js). */
 function* miracle(P, j, id) {
   const o = obj(P, id);
   if (!o || !o.def.miracle || o.zone !== 'main') return;
@@ -113,7 +113,7 @@ function* miracle(P, j, id) {
   if (obj(P, id)) delete obj(P, id).lanceEffet;
 }
 
-/* Les mots-clés de la pioche, lus par js/forgeMotsCles.js `motCleForge()`.
+/* Les mots-clés de la pioche, lus par js/forge/motsCles/forgeMotsCles.js `motCleForge()`.
    Rend `null` si ce n'en est pas un. */
 function motClePioche(def, tete, reste) {
   if (tete === 'Dredge') { if (reste.length !== 1 || !/^\d+$/.test(reste[0])) return false; def.params.dragage = +reste[0]; return true; }

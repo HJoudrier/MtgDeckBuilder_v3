@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeUniquesM.js — Lot F225 et suivants : des pièces isolées
+   js/forge/cartes/forgeUniquesM.js — Lot F225 et suivants : des pièces isolées
 
    - « Destroy all creatures that were blocked by that creature this turn »
      (Glyph of Doom, Ride Down, Triton Tactics), « that blocked or were
      blocked by it » (Venomous Breath, Gaze of the Gorgon) : les filtres
      `blockedByRemembered` et `blockedRemembered` lisent les blocages du
-     tour (`histoire(P).blocs`, js/forgeInstantsE.js) contre les créatures
+     tour (`histoire(P).blocs`, js/forge/cartes/forgeInstantsE.js) contre les créatures
      retenues.
    - Sauter une étape « this turn » (`Duration$ EndOfTurn`, `NextThisTurn` :
      Elfhame Sanctuary, Moment of Silence), ou tous les combats du prochain
@@ -16,7 +16,7 @@
      « Cleric spells you cast cost {W}{B} less », qui ne réduit que le mana de
      couleur (`IgnoreGeneric$`, Edgewalker, Morophon).
    - Lot F229 : un effet juge ses déclencheurs avec ce qu'il a retenu
-     (js/forgeDeclencheurs.js `forgeDeclenche()`) : le joueur qui contrôle la
+     (js/forge/regles/forgeDeclencheurs.js `forgeDeclenche()`) : le joueur qui contrôle la
      créature retenue (`controlsCreature.IsRemembered_GE1`, Trench Behemoth)
      se reconnaît au début de son combat.
    - Lot F231 : des expressions — le sort lancé par la folie
@@ -74,7 +74,7 @@ etapeSautee = (g => function (P, e) {
 /* —— Devenir bloqué ———————————————————————————————————————————————————— */
 
 /* Un attaquant bloqué sans bloqueur : il ne frappe personne, sauf
-   piétinement (js/jeuCombat.js). L'évènement est celui d'un vrai blocage. */
+   piétinement (js/jeu/jeuCombat.js). L'évènement est celui d'un vrai blocage. */
 forgeEffet('BecomesBlocked', [], function* (P, t, env) {
   const cb = P.combat;
   if (!cb) return;
@@ -170,7 +170,7 @@ FORGE_API.RemoveCounterAll.gen = (g => function* (P, t, env) {
   const genre = genreMarqueur(t.CounterType), n = forgeNombre(P, t.CounterNum || 1, env);
   const avant = tempsEnExil(P);
   objetsDeZoneForge(P, t, env).forEach(o => {
-    /* Le dernier marqueur de temps ôté d'une carte suspendue : on la lance, comme à l'entretien (js/jeuVariantes.js). */
+    /* Le dernier marqueur de temps ôté d'une carte suspendue : on la lance, comme à l'entretien (js/jeu/jeuVariantes.js). */
     if (genre === 'time' && o.suspendu) {
       if (!o.temps) return;
       o.temps = Math.max(0, o.temps - n); P.ver++;

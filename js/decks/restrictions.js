@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/restrictions.js — La restriction d'un deck
+   js/decks/restrictions.js — La restriction d'un deck
 
    Un filtre que le deck porte lui-même : « dans celui-ci, du mono-rouge sous
    trois euros ». Il a la forme des filtres de l'en-tête — `FILTRES_VIDE` —

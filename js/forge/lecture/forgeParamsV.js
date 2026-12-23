@@ -1,16 +1,16 @@
 /* =====================================================================
-   js/forgeParamsV.js — Lot F193 : des mots-clés qu'un effet accorde
+   js/forge/lecture/forgeParamsV.js — Lot F193 : des mots-clés qu'un effet accorde
 
    Un mot-clé qui n'est qu'un déclencheur — mêlée, flanquement,
    évanescence, entretien cumulatif — se compile comme sur une carte qui
-   l'imprime (`motCleForge()`, js/forgeMotsCles.js), sur une fiche vide ;
+   l'imprime (`motCleForge()`, js/forge/motsCles/forgeMotsCles.js), sur une fiche vide ;
    ses capacités s'ajoutent au permanent pour la durée de l'effet, comme
-   l'exaltation de Rammas Echor (js/forgeArtefactsB.js). Fang of the Pack,
+   l'exaltation de Rammas Echor (js/forge/cartes/forgeArtefactsB.js). Fang of the Pack,
    Jabari's Banner, Maelstrom Djinn, Balduvian Shaman, Dreams of the Dead.
    Lot F196 : le cri de guerre et la double équipe, accordés pour le tour ou
    pour toujours (Reckless Pyrosurfer, Ulder Ravengard, Sworn to the Legion).
 
-   Undying se lit à la mort, comme Persist (js/forgeArtefactsF.js) : la
+   Undying se lit à la mort, comme Persist (js/forge/cartes/forgeArtefactsF.js) : la
    créature retenue revient avec un marqueur +1/+1 si elle n'en portait pas
    (Endling).
    ===================================================================== */

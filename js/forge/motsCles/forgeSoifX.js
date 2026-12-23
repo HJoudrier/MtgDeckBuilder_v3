@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeSoifX.js — « Bloodthirst X »
+   js/forge/motsCles/forgeSoifX.js — « Bloodthirst X »
 
    Lot F159. `K:Bloodthirst:X` (Indoraptor, Petrified Wood-Kin) : la créature
    entre avec autant de marqueurs +1/+1 que de dégâts infligés aux adversaires

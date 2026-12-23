@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuCouches.js — Ce qu'une statique fait devenir un permanent : son
+   js/jeu/jeuCouches.js — Ce qu'une statique fait devenir un permanent : son
    contrôleur, ses types, ses capacités
 
    « You control enchanted creature » (Control Magic), « each noncreature
@@ -9,7 +9,7 @@
    qui ne connaît que l'imprimé et la couche `o.anime`.
 
    Elles s'appliquent donc à chaque passe des actions d'état
-   (js/jeuEtatsDeJeu.js `appliqueSBA()`), comme Forge les applique à chaque
+   (js/jeu/jeuEtatsDeJeu.js `appliqueSBA()`), comme Forge les applique à chaque
    vérification de l'état : une entrée de `o.anime` marquée `stat`, et un
    contrôleur prêté (`o.ctrlAvant`) qui revient quand la statique cesse.
    La force et l'endurance restent à `car()`, qui les lit déjà.

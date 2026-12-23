@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeManaChaque.js — « X de l'une ou X de l'autre »
+   js/forge/regles/forgeManaChaque.js — « X de l'une ou X de l'autre »
 
    Lot F114. `Each$` répète chaque mana du choix : « Add X {G} or X {W} »
    (Brigid, Doun's Mind : `Produced$ Combo G W | Each$ X`) vaut X mana de la
@@ -8,7 +8,7 @@
    Combo AnyDifferent`) vaut deux couleurs différentes, deux fois chacune.
 
    - une capacité de mana dont `Each$` est un nombre calculé se lit comme le
-     `Amount$` calculé qu'elle sait déjà (js/jeuMana.js `montant`) ;
+     `Amount$` calculé qu'elle sait déjà (js/jeu/jeuMana.js `montant`) ;
    - un effet de mana répète chaque lettre de l'option choisie.
    ===================================================================== */
 
@@ -35,7 +35,7 @@ FORGE_API.Mana.gen = (g => function* (P, t, env) {
 forgeSait('param', 'Mana.Each');
 
 /* —— Le paiement : une source qui verse N mana d'une seule couleur, au choix ——————————
-   Le solveur (js/jeuMana.js `planPaiement()`) ne lit qu'une part par source quand elle a
+   Le solveur (js/jeu/jeuMana.js `planPaiement()`) ne lit qu'une part par source quand elle a
    plusieurs options. Brigid verse « GG » ou « WW » : on essaie chaque option à son tour,
    la source figée sur elle, et le premier plan qui tient est le bon. */
 

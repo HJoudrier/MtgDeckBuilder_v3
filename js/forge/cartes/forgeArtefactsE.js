@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeArtefactsE.js — Les artefacts d'EDHREC : le mana et les sorts lancés
+   js/forge/cartes/forgeArtefactsE.js — Les artefacts d'EDHREC : le mana et les sorts lancés
 
    Lot F108 :
    - le mana d'une source qui change le sort qu'il paie : Jade Orb of

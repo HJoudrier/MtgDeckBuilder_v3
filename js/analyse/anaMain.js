@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/anaMain.js — La main d'essai
+   js/analyse/anaMain.js — La main d'essai
 
    Sept cartes tirées au hasard de la bibliothèque, puis une de plus à chaque
    pioche : ce que les probabilités disent en moyenne, une main le montre en

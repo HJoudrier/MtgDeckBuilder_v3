@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDepot.js — Les scripts de cartes de Forge, téléchargés et gardés
+   js/forge/forgeDepot.js — Les scripts de cartes de Forge, téléchargés et gardés
 
    Le projet Forge (GPL-3.0) publie sur GitHub un script par carte, environ
    trente-quatre mille. L'atelier les télécharge sur l'appareil de

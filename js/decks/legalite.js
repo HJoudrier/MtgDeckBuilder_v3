@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/legalite.js — Ce que le format exige, et l'équilibre des rôles
+   js/decks/legalite.js — Ce que le format exige, et l'équilibre des rôles
 
    La taille du deck, le nombre d'exemplaires, le commandant et son identité
    couleur, le palier que les « Game Changers » autorisent : `legality()` rend
    la liste de ce qui cloche, phrase par phrase. À côté, les cibles par rôle et
    les jauges qui les montrent — des filtres à part entière, que cocher agit
    partout, et dont un pinceau ouvre les objectifs pour les régler à la main
-   (`js/fenCibles.js`).
+   (`js/fenetres/fenCibles.js`).
    ===================================================================== */
 
 /* Les Game Changers de la liste principale. Leur nombre décide du palier
@@ -90,7 +90,7 @@ const PINCEAU_ICONE = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidd
   <path fill="currentColor" d="M5.6 8.2c-1 0-1.8.5-2.2 1.3-.4.8-.5 2.2-1.3 2.9 1 .9 2.4 1.1 3.6.6 1.2-.5 1.9-1.7 1.8-2.9a2 2 0 0 0-1.9-1.9z"/>
 </svg>`;
 
-/* Le bouton du titre : il ouvre la fenêtre des objectifs (`js/fenCibles.js`). Les
+/* Le bouton du titre : il ouvre la fenêtre des objectifs (`js/fenetres/fenCibles.js`). Les
    champs vivaient ici même, dans les jauges, le temps d'un mode — mais une
    jauge est un filtre, et lui faire porter tantôt un bouton tantôt un champ
    donnait un geste pour deux intentions. La fenêtre les règle à part, et rien

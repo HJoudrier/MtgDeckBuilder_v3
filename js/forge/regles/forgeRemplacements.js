@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRemplacements.js — Les remplacements de Forge (`R:`)
+   js/forge/regles/forgeRemplacements.js — Les remplacements de Forge (`R:`)
 
    Un remplacement ne monte pas sur la pile : il change un évènement au
    moment où il arrive (règle 614). Le moteur l'interroge à quatre endroits,
@@ -10,7 +10,7 @@
    - `infligeDegats()` : la prévention (`DamageDone`, `Prevent$ True`).
 
    L'entrée engagée ou avec des marqueurs reste lue à part
-   (js/forgeDefinition.js `remplacementForge()`), parce que le moteur la
+   (js/forge/forgeDefinition.js `remplacementForge()`), parce que le moteur la
    joue déjà dans `metEnJeu()`. Une forme que ce fichier ne connaît pas
    n'est pas construite, et la carte le dit dans sa couverture.
    ===================================================================== */
@@ -60,7 +60,7 @@ forgeSait('param', 'Untap.ValidCard', 'Untap.ValidStepTurnToController', 'Untap.
 function remplacementsEnJeu(P) {
   if (P._remV === P.ver) return P._rem;
   const r = [];
-  /* Un remplacement de classe ne vaut qu'à son niveau (js/forgePaliers.js). */
+  /* Un remplacement de classe ne vaut qu'à son niveau (js/forge/motsCles/forgePaliers.js). */
   for (const id of P.champ) { const o = obj(P, id); if (!sansCapacites(o)) (o.def.remplacements || []).forEach(x => { if (!x.palier || (o.niveau || 1) >= x.palier) r.push({src: o, r: x}); }); }
   (P.effets || []).forEach(e => (e.remplacements || []).forEach(x => r.push({src: e, r: x})));
   P._remV = P.ver; P._rem = r;
@@ -86,7 +86,7 @@ function destinationRemplacee(P, o, depuis, vers) {
 /* Les remplacements « au lieu du cimetière » qui valent pour cet objet, d'où il part. Un
    `Fizzle$ False` ne vaut qu'à la résolution (`o.resolu`), non quand le sort est contrecarré. */
 function exilsApplicables(P, o, depuis) {
-  /* Ceux de la définition se comptent à part ; ceux qu'une statique accorde à l'objet (js/forgeUniquesN.js) restent dans la liste. */
+  /* Ceux de la définition se comptent à part ; ceux qu'une statique accorde à l'objet (js/forge/cartes/forgeUniquesN.js) restent dans la liste. */
   const tous = [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P).filter(x => x.src.id !== o.id || !(o.def.remplacements || []).includes(x.r))];
   const res = [];
   for (const {src, r} of tous) {
@@ -122,7 +122,7 @@ function degagementEmpeche(P, o) {
 function incontrecarrable(P, o) {
   return [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P)].some(({src, r}) => {
     if (r.forme !== 'contre') return false;
-    /* « … by blue or black spells » : la protection ne vaut que contre ces sorts-là (`P.causeContre`, js/forgeInstantsC.js). */
+    /* « … by blue or black spells » : la protection ne vaut que contre ces sorts-là (`P.causeContre`, js/forge/cartes/forgeInstantsC.js). */
     if (r.t.ValidCause && !(P.causeContre && forgeValideObjet(P, P.causeContre, r.t.ValidCause.replace(/Spell\.?/g, m => m === 'Spell' ? 'Card' : 'Card.'), src, src.ctrl))) return false;
     if (r.t.ValidCard) return src === o && /Self/.test(r.t.ValidCard);
     const reste = r.t.ValidSA.replace(/^Spell\.?/, '');

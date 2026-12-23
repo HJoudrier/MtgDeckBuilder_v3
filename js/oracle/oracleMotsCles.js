@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/oracleMotsCles.js — Les mots-clés que le moteur sait jouer
+   js/oracle/oracleMotsCles.js — Les mots-clés que le moteur sait jouer
 
    Un mot-clé est un bit : le moteur en combine des dizaines de milliers par
    partie (bonus d'ensemble, effets jusqu'à la fin du tour), et un masque se

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesT.js — D'autres tournures rares, suite de js/forgeUniquesS.js
+   js/forge/cartes/forgeUniquesT.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesS.js
 
    Lot F270 : des propriétés de joueur que le moteur jugeait déjà, mais que
    la couverture ne connaissait que nommément (`lifeGE7`,
@@ -26,7 +26,7 @@
 
 /* —— Ce qui se lisait déjà ———————————————————————————————————————————————— */
 
-/* js/forgeDefiniC.js lit `life<cmp>N` et `controls<Type>.<filtre>_<cmp>N` par
+/* js/forge/lecture/forgeDefiniC.js lit `life<cmp>N` et `controls<Type>.<filtre>_<cmp>N` par
    motif ; la couverture inscrit chaque forme écrite par un script. */
 forgeSait('filtre', 'lifeGE7', 'controlsCreature.White_GE1');
 forgeSait('defini', 'Player.controlsCreature.MultiColor');
@@ -218,7 +218,7 @@ tableJouable = (g => function (t) {
 })(tableJouable);
 
 /* Les « March of … » annoncent `Exiled`, le nombre de cartes exilées de la
-   main en coût facultatif : js/forgeInstantsG.js en fait déjà une façon de
+   main en coût facultatif : js/forge/cartes/forgeInstantsG.js en fait déjà une façon de
    lancer le sort par nombre possible. Une autre annonce (le X d'un coût à
    détacher ou à sacrifier) reste inconnue. */
 ['Dig', 'DealDamage', 'TargetOnly'].forEach(api => { forgeValeurs(api + '.Announce', ['Exiled']); forgeSait('param', api + '.Announce'); });
@@ -261,7 +261,7 @@ exprEtendue = (g => function (P, tete, q, env) {
 /* —— Une cible jugée sur X —————————————————————————————————————————————— */
 
 /* March of Burgeoning Life : « target creature with mana value less than X ».
-   Le sort annonce, X se choisit donc avant la cible (js/forgeInstantsG.js) ;
+   Le sort annonce, X se choisit donc avant la cible (js/forge/cartes/forgeInstantsG.js) ;
    et pour savoir s'il se lance, on juge la cible au plus grand X que le mana
    et les cartes à exiler permettraient. */
 emplacementForge = (g => function (t, face) {

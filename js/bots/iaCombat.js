@@ -1,7 +1,7 @@
 /* =====================================================================
-   js/iaCombat.js — Attaquer et bloquer, pour le joueur automatique
+   js/bots/iaCombat.js — Attaquer et bloquer, pour le joueur automatique
 
-   Le joueur automatique calcule d'abord son combat (js/iaCombatCalcul.js).
+   Le joueur automatique calcule d'abord son combat (js/bots/iaCombatCalcul.js).
    Les règles qui suivent servent quand le plateau dépasse le calcul :
    attaquer quand l'attaque ne se fait pas punir — aucun bloqueur adverse ne
    tue l'attaquant sans mourir — ou quand la course est gagnée ; garder à la
@@ -30,7 +30,7 @@ function choisitDefenseur(P, j, defenseurs) {
   return best;
 }
 
-/* Les attaquants : calculés (js/iaCombatCalcul.js), sinon par les règles
+/* Les attaquants : calculés (js/bots/iaCombatCalcul.js), sinon par les règles
    ci-dessous quand le plateau est trop grand pour le calcul. */
 function iaAttaquants(P, q) {
   return attaqueCalculee(P, q) || attaqueParRegles(P, q);

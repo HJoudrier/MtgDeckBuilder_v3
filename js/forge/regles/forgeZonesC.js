@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeZonesC.js — Chercher, creuser, déplacer : des paramètres de plus
+   js/forge/regles/forgeZonesC.js — Chercher, creuser, déplacer : des paramètres de plus
 
    Lot F69, ce que demandaient cinquante et une cartes :
    - `DigUntil | Tapped$` (The Ring Goes South, Clifftop Lookout) : la carte
@@ -14,7 +14,7 @@
    - `Manifest | DefinedPlayer$` (Reality Shift) : c'est ce joueur qui
      manifeste, de sa bibliothèque ;
    - `ConditionNotPresent$` pour tout effet : la condition contraire de
-     `ConditionPresent$` (js/forgeChoixC.js la juge).
+     `ConditionPresent$` (js/forge/lecture/forgeChoixC.js la juge).
    ===================================================================== */
 
 /* —— Creuser ————————————————————————————————————————————————————————— */

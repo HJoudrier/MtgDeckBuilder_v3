@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesU.js — D'autres tournures rares, suite de js/forgeUniquesT.js
+   js/forge/cartes/forgeUniquesU.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesT.js
 
    Lot F275 : « this turn and next turn » et le joueur qu'on ne peut cibler
    (Peace Talks) ; entrer sous le contrôle d'un adversaire choisi.
@@ -138,7 +138,7 @@ coutsForge = (g => function (P, j, o, ...r) {
 /* —— Jusqu'à la fin de votre prochain entretien ————————————————————————— */
 
 /* Halfdane : « until the end of your next upkeep ». Lu comme le prochain
-   tour, ainsi que « until your next upkeep » (js/forgeUniquesP.js) : la
+   tour, ainsi que « until your next upkeep » (js/forge/cartes/forgeUniquesP.js) : la
    valeur tombe au début du tour plutôt qu'à la fin de l'entretien, et le
    nouveau déclencheur d'entretien de Halfdane la repose aussitôt. */
 finAnimation = (g => function (t) { return t.Duration === 'UntilTheEndOfYourNextUpkeep' ? 'prochainTour' : g(t); })(finAnimation);

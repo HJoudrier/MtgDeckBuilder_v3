@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeFinEtape.js — Partir plus tard : quand, et comment
+   js/forge/regles/forgeFinEtape.js — Partir plus tard : quand, et comment
 
    `AtEOT$` dit deux choses à la fois : le sort (Sacrifice, Exile, Destroy,
    Hand, Library) et l'heure (`…Combat`, `…Upkeep`, `Your…`). On ne lisait

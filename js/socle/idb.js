@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/idb.js — Le magasin IndexedDB
+   js/socle/idb.js — Le magasin IndexedDB
 
    Un seul magasin pour tout ce qui est trop gros pour `localStorage` :
    l'archive du catalogue, l'index des thèmes EDHREC, celui des sets, la liste
@@ -9,7 +9,7 @@
 
 const IDB_NOM = 'mtg-atelier', IDB_MAG = 'catalogue';
 
-/* La base de fusion de la synchronisation (js/nuage.js) dort ici, faute de
+/* La base de fusion de la synchronisation (js/cloud/nuage.js) dort ici, faute de
    place dans `localStorage`. Elle est nommée à cet étage parce que `idbVider()`
    doit l'épargner : ce geste vide le magasin quand on décoche l'archivage du
    catalogue, et emporterait sinon la mémoire du dernier accord entre les deux
@@ -18,10 +18,10 @@ const IDB_NOM = 'mtg-atelier', IDB_MAG = 'catalogue';
 const IDB_NUAGE_BASE = 'nuage-base';
 /* Ce que `idbVider()` épargne : la base de la synchronisation, les fiches
    des cartes adverses et les résultats des simulations
-   (js/simCartes.js, js/simStockage.js), et les scripts de Forge — toutes
-   les clés en `forge-` (js/forgeDepot.js), et les visuels gardés des cartes
-   (js/visuelsLocaux.js), et les traductions françaises des cartes
-   (js/cartesFr.js) : rien de cela n'est le catalogue. */
+   (js/simulation/simCartes.js, js/simulation/simStockage.js), et les scripts de Forge — toutes
+   les clés en `forge-` (js/forge/forgeDepot.js), et les visuels gardés des cartes
+   (js/interface/visuelsLocaux.js), et les traductions françaises des cartes
+   (js/cartes/cartesFr.js) : rien de cela n'est le catalogue. */
 const IDB_GARDES = [IDB_NUAGE_BASE, 'sim-cartes', 'sim-resultats', 'table-partie', 'traductions-fr'];
 function idbGardee(cle) { return IDB_GARDES.includes(cle) || /^(forge-|visuel)/.test(String(cle)); }
 

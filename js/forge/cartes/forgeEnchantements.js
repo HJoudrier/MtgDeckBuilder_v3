@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeEnchantements.js — Les enchantements d'EDHREC : de petites pièces
+   js/forge/cartes/forgeEnchantements.js — Les enchantements d'EDHREC : de petites pièces
 
    Lot F109. Un mécanisme chacun, les plus simples d'abord :
    - Dracogenesis, As Foretold : jouer depuis plusieurs zones, dont le
-     commandement (js/forgeStatiques.js) ;
+     commandement (js/forge/regles/forgeStatiques.js) ;
    - Everlasting Torment : `WitherDamage`, tous les dégâts se marquent en
      marqueurs −1/−1 ;
    - Les Cas (Case of …) : `AlterAttribute | Solved` et le filtre `IsSolved` ;

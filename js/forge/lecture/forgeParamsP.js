@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsP.js — Lot F187 : auras, dessus et dessous, joueurs désignés
+   js/forge/lecture/forgeParamsP.js — Lot F187 : auras, dessus et dessous, joueurs désignés
 
    - `EnchantedBy Aura.Other` : une autre aura est attachée à la créature
      (Face of Divinity).

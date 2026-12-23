@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/genVivier.js — Le vivier du générateur de deck
+   js/collection/genVivier.js — Le vivier du générateur de deck
 
    Les cartes que la collection met à la disposition d'un deck : légales dans
    le format voulu, dans l'identité de couleur du deck, sans jeton ni terrain
@@ -8,7 +8,7 @@
    quoi que ce soit.
 
    La légalité se lit sur le format *voulu*, non sur celui du deck ouvert :
-   `carteLegale()` (js/retenue.js) regarde le second, et le générateur monte
+   `carteLegale()` (js/decks/retenue.js) regarde le second, et le générateur monte
    souvent un deck d'un autre format que celui qu'on quitte. Comme là-bas, une
    carte dont on ignore la légalité n'est jamais écartée.
    ===================================================================== */

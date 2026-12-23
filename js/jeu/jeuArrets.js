@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuArrets.js — Quand demander à un joueur humain
+   js/jeu/jeuArrets.js — Quand demander à un joueur humain
 
    Les règles donnent la priorité à chaque étape : un humain cliquerait
    « Passer » des dizaines de fois par tour. Comme sur Arena, la table ne

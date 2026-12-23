@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeXMin.js — « X can't be 0 »
+   js/forge/regles/forgeXMin.js — « X can't be 0 »
 
    Lot F120. `XMin$ 1` (Katara, Water Tribe's Hope : « base power and
    toughness X/X … X can't be 0 ») interdit d'activer la capacité en payant

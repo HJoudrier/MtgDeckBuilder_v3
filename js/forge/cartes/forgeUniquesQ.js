@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeUniquesQ.js — D'autres tournures rares, suite de js/forgeUniquesP.js
+   js/forge/cartes/forgeUniquesQ.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesP.js
 
    Lot F248 :
    - le cleave des autres sorts (Fierce Retribution, Wash Away, Path of
      Peril…) : la seconde capacité de sort porte `NonBasicSpell$`, que
-     js/forgeInstantsE.js lit déjà pour la pioche ;
+     js/forge/cartes/forgeInstantsE.js lit déjà pour la pioche ;
    - « if it wasn't the first land you played this turn » (Fastbond).
 
    Lot F249 : les remises à zéro de Forge au nettoyage (`Phase$ Cleanup |
@@ -30,7 +30,7 @@ forgeSait('param', ...['AddTurn', 'Discard', 'Destroy', 'DealDamage', 'DestroyAl
 
 /* —— Le terrain qui n'est pas le premier ——————————————————————————————— */
 
-/* Le compte des terrains joués monte avant l'évènement (js/jeuActions.js) : le premier terrain du tour le porte à un. */
+/* Le compte des terrains joués monte avant l'évènement (js/jeu/jeuActions.js) : le premier terrain du tour le porte à un. */
 FORGE_MODES.LandPlayed = (j => (P, t, e, s, env) => j(P, t, e, s, env) &&
   (t.NotFirstLand !== 'True' || (P.joueurs[e.joueur] || {}).terrainsJoues > 1))(FORGE_MODES.LandPlayed);
 forgeSait('param', 'LandPlayed.NotFirstLand');
@@ -41,7 +41,7 @@ forgeSait('param', 'LandPlayed.NotFirstLand');
    pendant le tour (Suffocation, Summoning Trap, Herald of Vengeance). Le
    nettoyage n'ouvre pas de priorité ; un tel déclencheur se joue sans pile,
    il lui suffit d'un évènement. Le déclencheur ordinaire au nettoyage reste
-   refusé (js/forgeTerrains.js) : il ne serait pas au bon moment. */
+   refusé (js/forge/cartes/forgeTerrains.js) : il ne serait pas au bon moment. */
 FORGE_PHASES.NettoyageStatique = 'nettoyage';
 declencheurForge = (g => function (def, face, t, jetons) {
   const u = t.Mode === 'Phase' && t.Static === 'True' && t.Phase === 'Cleanup' ? {...t, Phase: 'NettoyageStatique'} : t;
@@ -78,7 +78,7 @@ nettoyage = (g => function* (P) {
 /* —— Faire gagner des points de vie, en guise de coût ——————————————————— */
 
 /* `GainLife<6/Player.Other/*>` (Reverent Silence) : chaque autre joueur en
-   gagne. La forme d'un seul adversaire est lue par js/forgeInstantsC.js. */
+   gagne. La forme d'un seul adversaire est lue par js/forge/cartes/forgeInstantsC.js. */
 COUTS_B.GainLife = (g => (c, n, p) => p[1] === 'Player.Other' ? !!(c.autresGagnent = n) : g(c, n, p))(COUTS_B.GainLife);
 CHAMPS_COUTS_B.push('autresGagnent');
 paieAutreB = (g => function* (P, j, o, c) {
@@ -214,7 +214,7 @@ const COMPARE_DECLENCHEUR = {
 proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
   const f = COMPARE_DECLENCHEUR[p];
   if (!f) return g(P, j, p, ctrl, env);
-  /* Au choix des cibles, l'évènement n'est pas encore dans le contexte : il attend dans `P.evtCible` (js/forgeArtefactsD.js). */
+  /* Au choix des cibles, l'évènement n'est pas encore dans le contexte : il attend dans `P.evtCible` (js/forge/cartes/forgeArtefactsD.js). */
   const e = (env && env.ctx && env.ctx.evt) || P.evtCible || {};
   const d = e.joueur != null ? e.joueur : e.t === 'etape' ? e.actif : null;
   return d != null && f(P, j, d);

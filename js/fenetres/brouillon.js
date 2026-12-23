@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/brouillon.js — Le brouillon des fenêtres à « Appliquer »
+   js/fenetres/brouillon.js — Le brouillon des fenêtres à « Appliquer »
 
    Certaines fenêtres ne doivent rien changer avant qu'on le demande : filtrer
    coûte près d'une seconde sur un grand catalogue, et « Annuler » n'aurait

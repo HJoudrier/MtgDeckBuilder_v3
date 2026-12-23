@@ -1,7 +1,7 @@
 /* =====================================================================
-   js/grapheForgeMotsCles.js — Les mots-clés, statiques et remplacements de Forge dans le graphe
+   js/graphe/grapheForgeMotsCles.js — Les mots-clés, statiques et remplacements de Forge dans le graphe
 
-   La suite de js/grapheForgeTables.js, pour ce qui ne passe pas par une
+   La suite de js/graphe/grapheForgeTables.js, pour ce qui ne passe pas par une
    chaîne d'effets : un mot-clé dit à lui seul ce qu'il donne ou ce qu'il
    déclenche ; une statique, ce qu'elle permet ou interdit ; un remplacement,
    ce dont il se nourrit et ce qu'il produit à la place.
@@ -37,7 +37,7 @@ const GF_MOTS_CLES = {
   Equip: {to: ['ATTACHEMENT']}, Reconfigure: {to: ['ATTACHEMENT']}, Bestow: {to: ['ATTACHEMENT']},
   Morph: {to: ['FACE_VISIBLE']}, Megamorph: {to: ['FACE_VISIBLE']}, Disguise: {to: ['FACE_VISIBLE']},
   /* Donné par un effet à une autre créature, « ne peut pas bloquer » est une
-     contrainte ; porté par la carte elle-même, rien (js/grapheForge.js). */
+     contrainte ; porté par la carte elle-même, rien (js/graphe/grapheForge.js). */
   Contrainte: {to: ['STAX']},
   Daybound: {to: ['TRANSFORMATION', 'JOUR_NUIT']}, Nightbound: {to: ['TRANSFORMATION', 'JOUR_NUIT']},
   Riot: {to: ['MARQUEUR', 'CELERITE']}, etbCounter: {to: ['MARQUEUR']}, Storm: {to: ['COPIE']},
@@ -61,7 +61,7 @@ const GF_MOTS_CLES = {
   Offspring: {to: ['JETON']}, Squad: {to: ['JETON', 'COPIE']}, For: {to: ['JETON']},
   /* Les mots-clés qui sont des coûts : sacrifier, engager ses créatures,
      exiler son cimetière. Ils font de la carte un exutoire, comme le même coût
-     écrit en toutes lettres (les entrées de `COUTS`, js/effets.js). */
+     écrit en toutes lettres (les entrées de `COUTS`, js/graphe/effets.js). */
   Exploit: {couts: ['SAC_CREATURE'], sujet: 'creature', to: ['SACRIFICE']},
   Devour: {couts: ['SAC_CREATURE'], sujet: 'creature', to: ['SACRIFICE', 'MARQUEUR']},
   Casualty: {couts: ['SAC_CREATURE'], sujet: 'creature', to: ['SACRIFICE', 'COPIE']},

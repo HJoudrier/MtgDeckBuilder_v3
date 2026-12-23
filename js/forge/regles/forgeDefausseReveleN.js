@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDefausseReveleN.js — Révéler N cartes, en faire défausser une
+   js/forge/regles/forgeDefausseReveleN.js — Révéler N cartes, en faire défausser une
 
    Lot F124. `Discard | Mode$ RevealYouChoose | RevealNumber$ 3` (Blackmail,
    Bala Ged Thief) : le joueur ciblé choisit N cartes de sa main et les

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/collectionDates.js — Les dates d'ajout des cartes de la collection
+   js/collection/collectionDates.js — Les dates d'ajout des cartes de la collection
 
    `S.collection` dit combien d'exemplaires on possède ; `S.collectionDates`
    dit quand ils sont venus : nom de carte -> `[[date, n], …]`, du plus
@@ -133,7 +133,7 @@ function derniereDate(nom) {
   return l && l.length ? l[l.length - 1][0] : '';
 }
 
-/* Fusionner les dates de deux appareils (js/nuageFusion.js) : pour chaque
+/* Fusionner les dates de deux appareils (js/cloud/nuageFusion.js) : pour chaque
    date, le plus grand nombre vu d'un côté ou de l'autre — une même date
    n'est pas additionnée, puisque c'est le plus souvent le même ajout, déjà
    synchronisé —, puis rien au-delà de la quantité retenue. */

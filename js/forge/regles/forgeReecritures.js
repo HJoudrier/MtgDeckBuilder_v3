@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeReecritures.js — Deux façons d'écrire la même chose
+   js/forge/regles/forgeReecritures.js — Deux façons d'écrire la même chose
 
    Lots F322 et suivants. Forge dit parfois d'une façon à lui ce que le
    moteur sait déjà faire sous une autre forme : « tap all lands its
@@ -24,7 +24,7 @@ const FORGE_REECRITURES = [
   [/sharesOwnerWith TriggeredCard\b/g, 'OwnedBy TriggeredCardOwner'],
   /* Thought Prison : la carte empreinte est la seule que la source ait exilée. */
   [/(SharesCMCWith|SharesColorWith) Imprinted\.ExiledWithSource/g, '$1 Imprinted'],
-  /* Firestorm : X est le nombre de cibles prises, au plus une par carte à défausser (js/forgeRaresF.js). */
+  /* Firestorm : X est le nombre de cibles prises, au plus une par carte à défausser (js/forge/cartes/forgeRaresF.js). */
   [/^(A:SP\$ DealDamage \| Cost\$ R Discard<X\/Card> \|.*)TargetMax\$ MaxTargets/m, '$1TargetMax$$ Count$$InYourHand | XParCible$$ True'],
   [/^SVar:X:TargetedObjects\$Amount$(?=[^]*SVar:MaxTargets:)/m, 'SVar:X:Count$$xPaid'],
   /* Fireball, Officious Interrogation : « for each target beyond the first » est la règle de Strive. */
@@ -45,7 +45,7 @@ const FORGE_REECRITURES = [
   [/^(SVar:Event(?:Win|Loss)DamageDone:.*ValidSource\$ Card\.)IsImprinted/gm, '$1IsRemembered'],
   /* Fallaji Wayfarer : « is all colors », dans toutes les zones, est la couleur de la carte. */
   [/^S:Mode\$ Continuous \| EffectZone\$ All \| Affected\$ Card\.Self \| CharacteristicDefining\$ False \| SetColor\$ All \|.*$/m, 'Colors:white,blue,black,red,green'],
-  /* Clay Golem : X, dans la capacité, est le résultat du dé lancé en payant (js/forgeRaresH.js). */
+  /* Clay Golem : X, dans la capacité, est le résultat du dé lancé en payant (js/forge/cartes/forgeRaresH.js). */
   [/^(A:.*\bRollDice<1\/\d+\/X>.*)$/m, '$1\nSVar:X:Count$$JetPaye']
 ];
 

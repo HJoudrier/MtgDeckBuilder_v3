@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/mana.js — Ce qu'une carte demande en mana, et ce qu'elle en produit
+   js/cartes/mana.js — Ce qu'une carte demande en mana, et ce qu'elle en produit
 
    La courbe de mana dit combien de cartes à chaque coût ; elle ne dit rien des
    couleurs. C'est pourtant la question qui décide qu'un deck fonctionne :
@@ -7,7 +7,7 @@
    sorts restent en main.
 
    Deux mesures, et il faut s'en tenir à la distinction. Ce que le deck
-   **demande** se lit dans les coûts, que `parseCost()` (js/analyse.js) a déjà
+   **demande** se lit dans les coûts, que `parseCost()` (js/graphe/analyse.js) a déjà
    découpés en `card.symbols` — tout était là, rien ne le comptait. Ce qu'il
    **produit** n'était connu nulle part : le nœud `MANA` du graphe le réduit à
    un booléen, son motif consommant l'accolade sans capturer la lettre, et

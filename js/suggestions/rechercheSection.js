@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/rechercheSection.js — Le champ de recherche d'une section
+   js/suggestions/rechercheSection.js — Le champ de recherche d'une section
 
    Un bouton « Ajouter » ouvrait une fenêtre pour chercher une carte, puis la
    posait dans la liste : trois gestes et un aller-retour modal pour ajouter un
@@ -13,7 +13,7 @@
    des propositions. C'est ce qui remplace le champ « Exemplaires » de la
    fenêtre d'avant : on voit ce qu'on a pendant qu'on l'ajuste.
 
-   La fenêtre demeure pour les deux listes annexes (`js/fenAjout.js`), qui n'ont
+   La fenêtre demeure pour les deux listes annexes (`js/fenetres/fenAjout.js`), qui n'ont
    pas de barre à elles.
    ===================================================================== */
 

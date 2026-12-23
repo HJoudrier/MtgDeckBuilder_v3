@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/cartesFr.js — Les cartes en français : nom, type et texte imprimés
+   js/cartes/cartesFr.js — Les cartes en français : nom, type et texte imprimés
 
    Les visuels restent anglais : c'est l'édition que l'atelier connaît, et
    celle que Scryfall sert partout. En français, le texte de l'impression
@@ -8,9 +8,9 @@
 
    Les traductions se demandent à Scryfall une carte à la fois (la recherche
    `lang:fr` ne se fait pas par lot), à moins de dix par seconde, pendant la
-   tournée des visuels (js/visuelsLocaux.js) : les decks au calme, et toute
+   tournée des visuels (js/interface/visuelsLocaux.js) : les decks au calme, et toute
    la table au début d'une partie. Elles se gardent en mémoire et dans
-   IndexedDB, que `idbVider()` épargne (js/idb.js). Une carte sans
+   IndexedDB, que `idbVider()` épargne (js/socle/idb.js). Une carte sans
    impression française garde son texte anglais, sans surcouche.
 
    Ce n'est que de l'affichage : le moteur, les recherches et les clés de

@@ -1,14 +1,14 @@
 /* =====================================================================
-   js/forgeDeclencheursD.js — Des déclencheurs de plus
+   js/forge/regles/forgeDeclencheursD.js — Des déclencheurs de plus
 
    Ce que demandaient les cartes les plus jouées (lot F62) :
    - `TokenCreated` (Mirkwood Bats, Rosie Cotton) : un jeton vient d'être
      créé ; `Sacrificed` y répond déjà pour la seconde moitié de Bats ;
    - `Drawn | FirstCardInDrawStep$` (Orcish Bowmasters, Xyris) : la première
      carte d'une étape de pioche, ou toute autre. Le rang vient de
-     `piocheN()` (js/jeuEtat.js) ;
+     `piocheN()` (js/jeu/jeuEtat.js) ;
    - `SacrificedOnce`, `LifeLostAll`, `MilledAll` : « one or more… », un
-     seul déclenchement par lot d'évènements (`P._lot`, js/jeuDeclencheurs.js) ;
+     seul déclenchement par lot d'évènements (`P._lot`, js/jeu/jeuDeclencheurs.js) ;
    - `Milled` : une carte meulée, que `deplace()` marque ;
    - `RingTemptsYou` (Call of the Ring, Sauron) : le porteur vient d'être choisi ;
    - `Proliferate` : un joueur vient de proliférer (Ezuri) ;
@@ -42,7 +42,7 @@ FORGE_MODES.SacrificedOnce = (P, t, e, s, env) => FORGE_MODES.Sacrificed(P, t, e
 forgeSait('trig', 'SacrificedOnce');
 forgeSait('param', 'SacrificedOnce.ValidCard', 'SacrificedOnce.ValidPlayer');
 
-/* `ResolvedLimit$` : js/forgeDeclencheursC.js le réécrit en limite d'activation. */
+/* `ResolvedLimit$` : js/forge/regles/forgeDeclencheursC.js le réécrit en limite d'activation. */
 forgeMode('LifeLostAll', ['ValidPlayer', 'ResolvedLimit', 'ValidAmountEach'], (P, t, e, s, env) => FORGE_MODES.LifeLost(P, t, e, s, env) &&
   (!t.ValidAmountEach || seuilForge(P, e.n || 0, t.ValidAmountEach, env)) && unSeulParLot(P, s, t, 'LL'));
 

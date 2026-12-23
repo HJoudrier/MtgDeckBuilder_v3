@@ -1,13 +1,13 @@
 /* =====================================================================
-   js/forgeExprL.js — Des quantités et des joueurs qu'on lisait à zéro
+   js/forge/lecture/forgeExprL.js — Des quantités et des joueurs qu'on lisait à zéro
 
    Lot F344. Une revue de chaque formule des cartes dites complètes a relevé
    celles que le moteur ne savait pas lire : il rendait zéro, ou personne, et
    la carte se jouait sans effet. Un tiers arrondi au-dessus (Pox), les sorts
    d'un joueur ce tour (Angelic Arbiter), l'autre joueur que celui du
    déclencheur (Rivalry), le nombre de types d'une créature (Embiggen)…
-   Les opérations de plus sont dans js/forgeExpr.js, les groupes de joueurs
-   dans js/forgeExprD.js.
+   Les opérations de plus sont dans js/forge/lecture/forgeExpr.js, les groupes de joueurs
+   dans js/forge/lecture/forgeExprD.js.
    ===================================================================== */
 
 /* Les joueurs que l'attaque du moment vise. */

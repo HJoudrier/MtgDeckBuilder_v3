@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExtensions.js — Les cartes jugées sur leur première extension
+   js/forge/regles/forgeExtensions.js — Les cartes jugées sur leur première extension
 
    Lot F334 : « a name originally printed in the Arabian Nights expansion »
    (City in a Bottle), Antiquities (Golgothian Sylex), Homelands (Apocalypse

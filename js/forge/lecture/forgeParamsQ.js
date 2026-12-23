@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsQ.js — Lot F188 : jouer avec un autre coût que le sien
+   js/forge/lecture/forgeParamsQ.js — Lot F188 : jouer avec un autre coût que le sien
 
    Une permission `MayPlay$` peut remplacer le coût de mana de la carte
    (`MayPlayAltManaCost$`). Le moteur savait « 0 » et « autant de vie que sa
@@ -10,10 +10,10 @@
    - un coût écrit, de mana et d'autre chose (Glimpse the Cosmos : {U} ;
      Demilich : {U}{U}{U}{U} et quatre éphémères ou rituels exilés ; Ral's
      Reinforcements, Pyre of Heroes… : `PayEnergy<n>`, `CollectEvidence<n>`)
-     — ce que js/forgeCout.js `coutForge()` sait lire.
+     — ce que js/forge/regles/forgeCout.js `coutForge()` sait lire.
    ===================================================================== */
 
-/* Le coût de remplacement, s'il en est un qu'on sait payer ; `null` pour « 0 » et la vie, que js/forgeCoutsC.js tient déjà. */
+/* Le coût de remplacement, s'il en est un qu'on sait payer ; `null` pour « 0 » et la vie, que js/forge/regles/forgeCoutsC.js tient déjà. */
 function coutRemplacePermis(t) {
   const v = t && t.MayPlayAltManaCost;
   if (!v || v === '0' || v === 'PayLife<ConvertedManaCost>' || /ConvertedManaCost/.test(v)) return null;

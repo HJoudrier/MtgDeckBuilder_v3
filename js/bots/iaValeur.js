@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/iaValeur.js — Ce que vaut une carte, un permanent, un adversaire
+   js/bots/iaValeur.js — Ce que vaut une carte, un permanent, un adversaire
 
    Le joueur automatique ne cherche pas dans l'arbre des coups : il compare
    des valeurs. Celles-ci sont grossières et le disent — une créature vaut

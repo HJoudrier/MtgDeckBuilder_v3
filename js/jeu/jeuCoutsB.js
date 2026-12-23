@@ -1,18 +1,18 @@
 /* =====================================================================
-   js/jeuCoutsB.js — Les morceaux de coût de plus
+   js/jeu/jeuCoutsB.js — Les morceaux de coût de plus
 
    Meuler, exiler le dessus de sa bibliothèque ou une carte d'un
    cimetière quelconque, retirer un marqueur de n'importe quel type,
    exert, blight, collecter des indices, rendre des cartes exilées au
    cimetière, « behold », remettre des cartes du cimetière sous la
-   bibliothèque. Lus par js/forgeCout.js (`COUTS_B`), jugés et payés ici,
+   bibliothèque. Lus par js/forge/regles/forgeCout.js (`COUTS_B`), jugés et payés ici,
    à la suite de `coutAutrePossible()` et de `paieAutre()`.
    ===================================================================== */
 
 const CHAMPS_COUTS_B = ['meule', 'exileDessus', 'exileTousCim', 'retireAny', 'exerce', 'fletrit', 'indices', 'exilVersCim', 'contemple', 'versBib'];
 
 /* Un coût porte-t-il l'un de ces morceaux ? Une capacité de mana qui en
-   porte n'est pas une source gratuite (js/jeuMana.js). */
+   porte n'est pas une source gratuite (js/jeu/jeuMana.js). */
 function coutSpecial(c) { return CHAMPS_COUTS_B.some(k => c[k]); }
 
 function marqueursRetirables(P, j, o, c) {
@@ -58,7 +58,7 @@ function* paieAutreB(P, j, o, c) {
       while (reste > 0 && x.marq[g] > 0 && g !== 'loyaute' && (!c.retireAny.genre || g === c.retireAny.genre)) { x.marq[g]--; reste--; P.ver++; }
     }
   }
-  /* Exert : il ne se dégagera pas au prochain dégagement (js/jeuTour.js). */
+  /* Exert : il ne se dégagera pas au prochain dégagement (js/jeu/jeuTour.js). */
   if (c.exerce) { o.exerce = true; P.ver++; }
   if (c.fletrit) {
     const l = champDe(P, j).filter(estCreature).map(x => x.id);

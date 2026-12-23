@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeFinCombat.js — « Exile the token at end of combat »
+   js/forge/regles/forgeFinCombat.js — « Exile the token at end of combat »
 
    Lot F147. `CopyPermanent | TokenTapped$ True | TokenAttacking$ True |
    AtEOT$ ExileCombat` (Altair Ibn-La'Ahad, Flamerush Rider, Feldon, les
    Soulbonds…) : le jeton copié part à la fin du combat, non à l'étape de
    fin. Il porte `finEtape = 'exilCombat'`, que l'étape de fin de combat
-   (js/jeuTour.js `finCombat()`) lui fait payer.
+   (js/jeu/jeuTour.js `finCombat()`) lui fait payer.
    ===================================================================== */
 
 const sansExileCombat = t => (t.AtEOT === 'ExileCombat' ? {...t, AtEOT: undefined} : t);

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMotsClesF.js — Les mots-clés, III
+   js/forge/motsCles/forgeMotsClesF.js — Les mots-clés, III
 
    Des mots-clés que les cartes les plus jouées en Commander portent :
    - Afflict (Neheb, the Eternal), Dethrone (Treasonous Ogre), Ravenous
@@ -7,7 +7,7 @@
    - Web-slinging (Spider-Sense), Freerunning (Overpowering Attack),
      Harmonize (Nature's Rhythm) : des façons de lancer ;
    - Compleated (Vraska, Betrayal's Sting) : le mana phyrexian payé en vie
-     coûte des marqueurs de loyauté (js/forgeVieOuMana.js) ;
+     coûte des marqueurs de loyauté (js/forge/regles/forgeVieOuMana.js) ;
    - les jetons qui gagnent des capacités en naissant (`PumpKeywords$`).
    ===================================================================== */
 
@@ -78,7 +78,7 @@ variantesMotsClesE = (g => function (P, j, o, depuis, essaie) {
   if (depuis === 'main' && d.courseLibre && (histoire(P).courseLibre || {})[j]) essaie('courseLibre', coutSort(P, j, o, depuis, d.courseLibre), d.coutSup || null);
   /* Harmonize sans la réduction (engager une créature) : une façon légale
      de le payer, la plus chère. Le sort part ensuite en exil
-     (js/jeuVariantesB.js `exileApresResolution()`). */
+     (js/jeu/jeuVariantesB.js `exileApresResolution()`). */
   if (depuis === 'cimetiere' && d.harmonie) essaie('harmonie', coutSort(P, j, o, depuis, d.harmonie), d.coutSup || null);
   if (depuis === 'main' && d.imminence) essaie('imminence', coutSort(P, j, o, depuis, d.imminence.mana), d.coutSup || null);
 })(variantesMotsClesE);

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresK.js — Boucliers, portes et pioches en plus
+   js/forge/cartes/forgeRaresK.js — Boucliers, portes et pioches en plus
 
    Lot F335 :
    - un bouclier de N dégâts partagé entre soi et ses permanents (Harm's

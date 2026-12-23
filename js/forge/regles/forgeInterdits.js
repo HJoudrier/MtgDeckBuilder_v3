@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeInterdits.js — Ce que les statiques de Forge interdisent,
+   js/forge/regles/forgeInterdits.js — Ce que les statiques de Forge interdisent,
    imposent ou permettent aux joueurs
 
    « Players can't cast more than one spell each turn », « you may cast
@@ -50,7 +50,7 @@ function zoneOuRien(v, zone) { return !v || v.split(',').some(z => ZONES_FORGE[z
   ['Panharmonicon', ['ValidCard', 'ValidMode', 'ValidCause', 'Destination', 'Origin']], ['CantAttackUnless', ['ValidCard', 'Target', 'Cost']],
   ['AssignNoCombatDamage', ['ValidCard']], ['AssignCombatDamageAsUnblocked', ['ValidCard', 'Optional']], ['CantRegenerate', ['ValidCard']],
   ['CantPlayLand', ['Player', 'ValidCard', 'Origin']], ['UntapOtherPlayer', ['ValidCard', 'ValidPlayer']],
-  /* Le coût alternatif d'une carte se lit dans js/jeuVariantesB.js. */
+  /* Le coût alternatif d'une carte se lit dans js/jeu/jeuVariantesB.js. */
   ['AlternativeCost', ['ValidSA', 'ValidCard', 'ValidPlayer', 'Cost', 'EffectZone']]]
   .forEach(([mode, params]) => forgeStatique(mode, params, () => {}));
 forgeSait('stat', 'CantAttack,CantBlock,CantBeActivated');
@@ -84,7 +84,7 @@ function flashAccorde(P, j, o, d) {
 
 /* Quelqu'un peut-il recevoir le flash d'une statique, d'un permanent ou
    d'une carte de sa main ? Le raccourci de la passe rapide
-   (js/jeuLancer.js `actionsPossibles()`) le demande. */
+   (js/jeu/jeuLancer.js `actionsPossibles()`) le demande. */
 function flashPossible(P, j) {
   return statiquesMode(P, 'CastWithFlash').some(x => joueurStatique(P, j, x.s.t.Caster, x.src, envStatique(x.src, x.s))) ||
     P.joueurs[j].main.some(id => obj(P, id).def.statiques.some(s => s.s === 'forge' && s.t.Mode === 'CastWithFlash'));
@@ -170,7 +170,7 @@ function taxeAttaque(P, o, def) {
   let n = 0;
   for (const x of statiquesMode(P, 'CantAttackUnless')) {
     const t = x.s.t, env = envStatique(x.src, x.s);
-    /* Sacrifier, renvoyer : un coût en permanents, payé à part (js/forgeUniquesP.js). */
+    /* Sacrifier, renvoyer : un coût en permanents, payé à part (js/forge/cartes/forgeUniquesP.js). */
     if (/^PayLife/.test(t.Cost || '') || t.Cost === 'WP' || TAXE_ATTAQUE_PERMANENTS.test(t.Cost || '')) continue;
     if (!objetOuRien(P, o, t.ValidCard, x.src, env) || !defenseurVise(P, def, t.Target, x.src, env) || !conditionForge(P, t, env)) continue;
     n += forgeNombre(P, t.Cost, env);

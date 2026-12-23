@@ -1,7 +1,7 @@
 /* =====================================================================
    css/navigation.css — Les cinq espaces et leurs sous-onglets
 
-   Trois formes d'une même barre (js/espaces.js) :
+   Trois formes d'une même barre (js/socle/espaces.js) :
    - jusqu'à 640 px, une barre fixe en bas, cinq destinations, icône sur
      libellé : les cinq tiennent sans défilement ;
    - de 641 à 1023 px, un rail à gauche, toujours icône sur libellé ;
@@ -60,7 +60,7 @@ body{padding-bottom:calc(var(--h-barre) + env(safe-area-inset-bottom))}
 .onglet[aria-selected=true]{color:var(--brass);background:var(--brass-a2);border-color:var(--brass-d)}
 
 /* Le point d'attente : un travail de fond bat sur une vue qu'on ne regarde
-   pas, ou sa page a vieilli et sera reprise à son ouverture (js/differe.js).
+   pas, ou sa page a vieilli et sera reprise à son ouverture (js/socle/differe.js).
    Il est dessiné par le bouton lui-même et non par un élément enfant : le
    libellé d'un onglet est réécrit en entier à chaque changement de langue,
    et l'enfant partait avec. L'infobulle du bouton dit ce qui l'occupe. */

@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/edhrecThemes.js — L'index des thèmes EDHREC
+   js/suggestions/edhrecThemes.js — L'index des thèmes EDHREC
 
    La liste des thèmes tient en une requête ; les cartes d'un thème ne sont
    cherchées qu'à sa première utilisation. Le tout alimente `ARCH_BASE`
-   (js/archetypesSets.js) et dort dans IndexedDB. EDHREC ne publiant aucun manifeste
+   (js/decks/archetypesSets.js) et dort dans IndexedDB. EDHREC ne publiant aucun manifeste
    daté, la liste est relue une fois par semaine et n'est remplacée que si
    elle diffère vraiment.
    ===================================================================== */

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenExport.js — Fenêtres d'export et d'effacement
+   js/fenetres/fenExport.js — Fenêtres d'export et d'effacement
 
    Sortir une liste — le deck ou la collection — en texte, en tableur ou en
    JSON, sortir ce qu'il reste à acheter, et la confirmation avant d'effacer

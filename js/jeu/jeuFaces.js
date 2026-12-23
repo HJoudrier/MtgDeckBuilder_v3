@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuFaces.js — Les faces d'une carte, et les objets qui changent de
+   js/jeu/jeuFaces.js — Les faces d'une carte, et les objets qui changent de
    nature : sagas, véhicules, face cachée, cartes à deux faces
 
    Une carte porte une définition par face (`def.dos`, et `def.modeFaces` :
@@ -10,7 +10,7 @@
    face avant : c'est `creeObjet()` qui le veut, et la règle aussi.
 
    Une saga compte ses marqueurs de lore ; un véhicule devient créature
-   le temps d'un tour (la couche `o.anime`, js/jeuCaracteristiques.js).
+   le temps d'un tour (la couche `o.anime`, js/jeu/jeuCaracteristiques.js).
    ===================================================================== */
 
 const MANA_TROIS = {sym: ['{3}'], generique: 3, couleurs: {W: 0, U: 0, B: 0, R: 0, G: 0, C: 0}, hybrides: [], x: 0, total: 3};
@@ -42,7 +42,7 @@ function defVariante(o, variante) {
 function variantesFaces(P, j, o, depuis, essaie) {
   const d = o.def;
   if (depuis !== 'main') return;
-  /* La moitié aftermath ne se lance que du cimetière (js/jeuVariantesB.js). */
+  /* La moitié aftermath ne se lance que du cimetière (js/jeu/jeuVariantesB.js). */
   if (d.dos && /^(Modal|Split|Adventure|Omen)$/.test(d.modeFaces || '') && !d.dos.types.includes('land') && !d.dos.params.aftermath)
     essaie({Adventure: 'aventure', Omen: 'omen'}[d.modeFaces] || 'dos', coutSort(P, j, o, depuis, d.dos.cout), d.dos.coutSup || null, d.dos);
   if (d.morph) essaie('morph', coutSort(P, j, o, depuis, MANA_TROIS), null, defFaceCachee(d));
@@ -92,7 +92,7 @@ function ajouteLore(P, o, n) {
     const i = o.marq.lore - 1;
     if (ch[i]) P.enAttente.push({src: o.id, ctrl: o.ctrl, evt: {t: 'chapitre', n: i + 1},
       cap: {genre: 'declenchee', effet: ch[i], texte: msg('cap.chapitre', {n: i + 1})}});
-    /* Le dernier chapitre se déclenche : Historian's Boon l'écoute (js/forgeEnchantementsB.js). */
+    /* Le dernier chapitre se déclenche : Historian's Boon l'écoute (js/forge/cartes/forgeEnchantementsB.js). */
     if (ch[i]) emet(P, {t: 'chapitreDeclenche', id: o.id, n: i + 1, dernier: i === ch.length - 1});
   }
   P.ver++;
@@ -129,7 +129,7 @@ function* paieEquipage(P, j, o, n) {
     if (total < n) { pris.push(x); total += Math.max(0, car(P, x).force); }
   });
   pris.forEach(x => engageObjet(P, x));
-  /* Ceux qui ont payé l'équipage ou l'enfourchement (`SaddledThisTurn`, js/forgeFiltresE.js). */
+  /* Ceux qui ont payé l'équipage ou l'enfourchement (`SaddledThisTurn`, js/forge/lecture/forgeFiltresE.js). */
   P.engagesCout = pris.map(x => x.id);
   P.ver++;
   emet(P, {t: 'equipe', id: o.id, joueur: j});

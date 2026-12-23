@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeHausseCouleur.js — « Black spells you cast cost {B} more to cast »
+   js/forge/regles/forgeHausseCouleur.js — « Black spells you cast cost {B} more to cast »
 
    Lot F145. Les Leeches (Alabaster, Andradite…) et Derelor imposent à
    leur contrôleur un coût de mana coloré en plus pour une couleur de
    sorts : `RaiseCost | ValidCard$ Card.White | Activator$ You | Type$
    Spell | Cost$ W`. Le coût en plus est du mana, non un nombre de
    génériques : on l'ajoute au coût total du sort après les taxes
-   ordinaires (js/jeuLancer.js `coutSort()`).
+   ordinaires (js/jeu/jeuLancer.js `coutSort()`).
    ===================================================================== */
 
 /* Un coût de mana pur, qui frappe les sorts selon un filtre. */

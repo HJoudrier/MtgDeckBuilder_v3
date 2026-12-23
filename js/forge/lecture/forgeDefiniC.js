@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDefiniC.js — Ce que `Defined$` désigne encore
+   js/forge/lecture/forgeDefiniC.js — Ce que `Defined$` désigne encore
 
    Lot F73 :
    - le défenseur d'une attaque qui doit être un adversaire
@@ -42,7 +42,7 @@ definisEtendus = (g => function (P, v, env) {
   return g(P, v, env);
 })(definisEtendus);
 
-/* Les propriétés d'un joueur de plus (js/forgeValide.js `forgeValideJoueur()`). */
+/* Les propriétés d'un joueur de plus (js/forge/lecture/forgeValide.js `forgeValideJoueur()`). */
 proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
   let m;
   if (p === 'EnchantedBy') return !!env && !!env.src && env.src.attJoueur === j;

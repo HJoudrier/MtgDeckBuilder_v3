@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/gestesDeck.js — Les gestes du deck, de ses annexes et de la fiche
+   js/decks/gestesDeck.js — Les gestes du deck, de ses annexes et de la fiche
 
    Monter et démonter une carte, la garer en réserve ou à l'étude, l'acheter,
    désigner un commandant, replier une partie, ouvrir une fiche et la

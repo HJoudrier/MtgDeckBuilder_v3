@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/theme.js — Le thème clair et le thème sombre
+   js/socle/theme.js — Le thème clair et le thème sombre
 
    L'atelier était sombre, et lui seul. Le dessin d'origine est conservé
    entier, en option : un papier clair par défaut, le sombre pour qui le

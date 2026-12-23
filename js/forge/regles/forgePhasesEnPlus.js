@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgePhasesEnPlus.js — Une phase de plus, et ce qui s'y passe
+   js/forge/regles/forgePhasesEnPlus.js — Une phase de plus, et ce qui s'y passe
 
    Lot F120.
    - **`AddPhase | ExtraPhaseDelayedTrigger$ … | ExtraPhaseDelayedTriggerExecute$ …`**
@@ -8,7 +8,7 @@
      la phase de plus porte son déclencheur retardé. Comme le combat de plus
      s'insère juste après la phase en cours, le prochain début de combat est
      le sien : le déclencheur se range parmi les retardés ordinaires du tour
-     (js/forgeEffetsD.js `DelayedTrigger`), et ne se pose que si la phase a
+     (js/forge/regles/forgeEffetsD.js `DelayedTrigger`), et ne se pose que si la phase a
      bien été ajoutée (`ConditionPhases$`) ;
    - **`Count$CardNumAttacksThisTurn`** : combien de fois cette créature a
      attaqué ce tour (Moraug : +1/+0 par attaque).

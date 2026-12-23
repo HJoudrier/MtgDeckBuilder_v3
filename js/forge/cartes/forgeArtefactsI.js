@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeArtefactsI.js — Les artefacts d'EDHREC : le combat
+   js/forge/cartes/forgeArtefactsI.js — Les artefacts d'EDHREC : le combat
 
    Lot F108 :
    - Coveted Jewel : `AttackerUnblockedOnce`, une fois par défenseur dont une
@@ -8,7 +8,7 @@
      qu'une créature attaque, changé en cours de déclaration ; et
      `VillainousChoice` (le défenseur choisit ce qui le blessera le moins) ;
      `GainControl | Choices` (une créature au choix parmi celles du joueur) ;
-   - Gustha's Scepter : `ChangesController` (js/forgeArtefactsG.js).
+   - Gustha's Scepter : `ChangesController` (js/forge/cartes/forgeArtefactsG.js).
    ===================================================================== */
 
 /* —— Plusieurs attaquants que personne ne bloque ————————————————————————— */

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMotsAccordes.js — Des évasions accordées pour le tour
+   js/forge/motsCles/forgeMotsAccordes.js — Des évasions accordées pour le tour
 
    Lot F122. Une pompe qui donne la traversée d'un type de terrain
    (`KW$ Landwalk:Forest`, Elvish Pathcutter), l'ombre (`KW$ Shadow`,

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeChoixMultiples.js — Choisir à plusieurs, en plusieurs fois
+   js/forge/lecture/forgeChoixMultiples.js — Choisir à plusieurs, en plusieurs fois
 
    Ce que demandaient quelques cartes (lot F51) :
    - chaque joueur choisit l'un de ses permanents (`ControlledByPlayer$
@@ -117,7 +117,7 @@ forgeSait('param', ...['Choices', 'ChoiceOptional', 'CounterNumShared', 'UpTo', 
 /* « Tap target creature defending player controls » : `ControlledBy
    TriggeredDefendingPlayer` dans `ValidTgts$` ne se juge qu'avec
    l'évènement, que le choix des cibles n'a pas sous la main. On le
-   réécrit en `TargetsWithDefinedController$`, que js/forgeEntrees.js
+   réécrit en `TargetsWithDefinedController$`, que js/forge/regles/forgeEntrees.js
    `candidatsDuControleur()` juge avec lui. */
 const CTRL_DECLENCHEUR = /(?:\.ControlledBy (TriggeredDefendingPlayer|TriggeredPlayer|ParentTarget)\+|[.+]ControlledBy (TriggeredDefendingPlayer|TriggeredPlayer|ParentTarget)\b)/;
 emplacementForge = (g => function (t, face) {
@@ -133,7 +133,7 @@ emplacementForge = (g => function (t, face) {
 /* —— Une copie qui n'est pas légendaire ———————————————————————————————— */
 
 /* « Except it isn't legendary » : la copie perd le surtype, comme celle
-   de `CopyPermanent` (js/forgeEffetsF.js). */
+   de `CopyPermanent` (js/forge/regles/forgeEffetsF.js). */
 FORGE_API.Clone.gen = (g => function* (P, t, env) {
   yield* g(P, t, env);
   if (t.NonLegendary !== 'True') return;
@@ -142,7 +142,7 @@ FORGE_API.Clone.gen = (g => function* (P, t, env) {
 })(FORGE_API.Clone.gen);
 /* « Target artifact becomes a copy of a second target artifact » : le
    modèle est ciblé, `CloneTarget$` dit ce qui devient sa copie
-   (js/forgeEntrees.js). */
+   (js/forge/regles/forgeEntrees.js). */
 FORGE_API.Clone.prepare = (p => (t, op) => p(t, op) || (!!t.CloneTarget && !/^Valid /.test(t.CloneTarget) && op.slot != null && p(t, {...op, slot: null})))(FORGE_API.Clone.prepare);
 forgeSait('param', 'Clone.NonLegendary', 'ChooseCard.ControlledByPlayer');
 forgeSait('expr', 'PlayerCountOpponents$HasPropertyHasCardsInHand', 'PlayerCountOpponents$HasPropertyHasCardsInGraveyard',

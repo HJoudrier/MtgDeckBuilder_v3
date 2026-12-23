@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsR.js — Lot F189 : des lots qui se mesurent, des dégâts
+   js/forge/lecture/forgeParamsR.js — Lot F189 : des lots qui se mesurent, des dégâts
    qui se souviennent
 
    - Ce qu'un lot pèse au plus, ou en valeurs distinctes : les attaquants du
@@ -23,7 +23,7 @@
 
 /* Les objets qu'une tête d'expression rassemble, ou rien si elle n'est pas
    de ce lot. Les attaquants se lisent comme `TriggerObjectsAttackers$CardPower`
-   (js/forgeExprC.js) ; les retenus, dans leur dernier état connu. */
+   (js/forge/lecture/forgeExprC.js) ; les retenus, dans leur dernier état connu. */
 function lotDeTete(P, tete, env) {
   const src = env.src, ctx = env.ctx || {};
   if (tete === 'TriggerObjectsAttackers') {

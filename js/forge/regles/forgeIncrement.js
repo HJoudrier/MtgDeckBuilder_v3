@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeIncrement.js — Increment : le mana dépensé contre la plus petite mesure
+   js/forge/regles/forgeIncrement.js — Increment : le mana dépensé contre la plus petite mesure
 
    Lot F110. « Whenever you cast a spell, if the amount of mana you spent is
    greater than this creature's power or toughness, put a +1/+1 counter on

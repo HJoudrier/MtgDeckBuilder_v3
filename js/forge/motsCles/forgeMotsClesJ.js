@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMotsClesJ.js — Ingest, Provoke, Enlist, Double team
+   js/forge/motsCles/forgeMotsClesJ.js — Ingest, Provoke, Enlist, Double team
 
    Lot F125. Des mots-clés qui sont, chacun, un déclencheur d'attaque ou de
    dégâts que le moteur sait jouer ; Forge les écrit en une ligne `K:`.

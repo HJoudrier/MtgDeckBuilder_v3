@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresN.js — Ce qu'une carte devient pour un temps
+   js/forge/cartes/forgeRaresN.js — Ce qu'une carte devient pour un temps
 
    Lot F337, suite :
    - un même mode choisi plusieurs fois (les Confluences), et autant de

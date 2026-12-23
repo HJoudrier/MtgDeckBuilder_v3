@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/wishlistSection.js — La section « Liste d'achats »
+   js/collection/wishlistSection.js — La section « Liste d'achats »
 
    Ce qu'il reste à acheter pour l'ensemble des decks, une ligne par carte.
    Chaque ligne dit quels decks la réclament : c'est ce qui rend la règle de
@@ -9,7 +9,7 @@
    Elle se lit en lignes ou en vignettes, groupée et triée comme le règle la
    fenêtre « Affichage » de l'entête, au même titre que les autres listes.
 
-   Le calcul vit dans `js/achats.js` et se mémorise : seule cette section le
+   Le calcul vit dans `js/collection/achats.js` et se mémorise : seule cette section le
    demande, si bien que l'en-tête ne paie rien de plus qu'avant.
    ===================================================================== */
 
@@ -41,7 +41,7 @@ function ligneWishlist(l) {
    ne tient que quelques boutons — « Acquise » et Cardmarket y deviennent des
    pictogrammes, leur titre dit le reste.
 
-   Le lien Cardmarket porte un `data-act` qui arrête le clic (js/gestesDeck.js) : sans lui,
+   Le lien Cardmarket porte un `data-act` qui arrête le clic (js/decks/gestesDeck.js) : sans lui,
    le clic remonterait jusqu'à la vignette et ouvrirait la fiche en plus de la
    page du marchand. */
 function tuileWishlist(e) {

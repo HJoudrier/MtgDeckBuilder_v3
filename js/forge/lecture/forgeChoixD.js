@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeChoixD.js — Choisir un type ou des couleurs, avec ses exclusions
+   js/forge/lecture/forgeChoixD.js — Choisir un type ou des couleurs, avec ses exclusions
 
    Lot F124.
    - `ChooseType | Type$ Creature | InvalidTypes$ Wall` : un type de créature

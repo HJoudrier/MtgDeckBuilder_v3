@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/boiteCatalogue.js — Boîte de chargement de l'archive Scryfall
+   js/cartes/boiteCatalogue.js — Boîte de chargement de l'archive Scryfall
 
    L'archive pèse plus de cent mégaoctets : sans cette boîte, l'atelier semblait
    figé une longue minute au premier lancement. Deux barres — ce qui arrive du

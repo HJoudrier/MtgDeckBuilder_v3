@@ -1,13 +1,13 @@
 /* =====================================================================
-   js/forgeManaRestreintB.js — Engager à la main une source de mana restreint
+   js/forge/regles/forgeManaRestreintB.js — Engager à la main une source de mana restreint
 
    Lot F102. Herd Heirloom : « {T} : add one mana of any color. Spend this
    mana only to cast a creature spell. » Au paiement manuel, une source
    n'est proposée que si elle paie quelque chose de précis : or le mana
-   restreint ne se juge qu'au sort qu'il paie (`manaPermis()`, js/jeuMana.js),
+   restreint ne se juge qu'au sort qu'il paie (`manaPermis()`, js/jeu/jeuMana.js),
    qu'on ne connaît pas encore quand on engage. Ces sources sont donc
    proposées à part : l'action engage le permanent et verse son mana dans
-   `J.poolR` (js/forgeManaRestreint.js), d'où seul un sort permis le tire.
+   `J.poolR` (js/forge/regles/forgeManaRestreint.js), d'où seul un sort permis le tire.
    La réserve le montre, avec ce qu'il paie.
    ===================================================================== */
 

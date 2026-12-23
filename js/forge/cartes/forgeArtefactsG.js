@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeArtefactsG.js — Les artefacts d'EDHREC : l'équipement
+   js/forge/cartes/forgeArtefactsG.js — Les artefacts d'EDHREC : l'équipement
 
    Lot F108 :
    - Sting : `blockingValid <filtre>` — la créature bloque (ou est bloquée

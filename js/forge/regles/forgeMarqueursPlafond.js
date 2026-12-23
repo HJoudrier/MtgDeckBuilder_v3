@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMarqueursPlafond.js — « This ability can't cause the total number of counters to be greater than N »
+   js/forge/regles/forgeMarqueursPlafond.js — « This ability can't cause the total number of counters to be greater than N »
 
    Lot F152. `PutCounter | MaxFromEffect$ 4` (les Clockwork) : la capacité
    ne pose que ce qui reste jusqu'au plafond, le total de marqueurs de ce

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableLoupe.js — Voir une carte en grand
+   js/table/tableLoupe.js — Voir une carte en grand
 
    Sur un téléphone, une carte de la table est trop petite pour être lue.
    On la garde sous le doigt un instant, et elle s'ouvre en grand : visuel,
@@ -8,7 +8,7 @@
    droit l'ouvre à la souris.
 
    Le clic qui termine un appui long est avalé : on voulait voir la carte,
-   pas la jouer. Les écouteurs sont dans js/app.js, ici les gestes.
+   pas la jouer. Les écouteurs sont dans js/socle/app.js, ici les gestes.
    ===================================================================== */
 
 /* L'identifiant de la carte du contexte d'une question : jamais celui d'un objet de la partie. */

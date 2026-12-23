@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/marche.js — Marché Cardmarket, estimations & panier d'achat
+   js/collection/marche.js — Marché Cardmarket, estimations & panier d'achat
    ===================================================================== */
 
 const CONDITIONS = [

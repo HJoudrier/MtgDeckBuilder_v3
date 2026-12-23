@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeGardeCouts.js — la garde qui se paie en autre chose que du mana
+   js/forge/motsCles/forgeGardeCouts.js — la garde qui se paie en autre chose que du mana
 
    Lot F175. `Ward:Blight<2>` (Auntie Ool), `Ward:CollectEvidence<4>` (Axebane
    Ferox), `Ward:AddCounterYou<5/POISON>` (The Serpent Society) : comme pour
    « Ward—Pay 3 life », le moteur lit la garde au lancement d'un sort qui vise
-   le permanent et en fait un coût de plus (js/jeuCoutsX.js `gardeAutre()`), payé
+   le permanent et en fait un coût de plus (js/jeu/jeuCoutsX.js `gardeAutre()`), payé
    avec les autres coûts. Les deux premiers coûts existent déjà
-   (js/jeuCoutsB.js) ; les marqueurs de poison qu'on se donne s'ajoutent ici.
+   (js/jeu/jeuCoutsB.js) ; les marqueurs de poison qu'on se donne s'ajoutent ici.
    ===================================================================== */
 
 motCleForge = (g => function (def, k, face, jetons) {

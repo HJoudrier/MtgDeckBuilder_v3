@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeReduitTypes.js — « the first instant or sorcery spell you cast each turn costs {3} less »
+   js/forge/regles/forgeReduitTypes.js — « the first instant or sorcery spell you cast each turn costs {3} less »
 
    Lot F163. Melek, Reforged Researcher écrit la réduction par `ValidSpell$
    Spell.Instant,Spell.Sorcery` plutôt que par `ValidCard$`. Le moteur juge
-   le type du sort sur `ValidCard$` (js/forgeStatiques.js `coutsForge()`),
+   le type du sort sur `ValidCard$` (js/forge/regles/forgeStatiques.js `coutsForge()`),
    qu'il lit déjà pour « the first creature spell you cast each turn » : on
    déplace la liste de types de l'un vers l'autre à la lecture du script.
    ===================================================================== */

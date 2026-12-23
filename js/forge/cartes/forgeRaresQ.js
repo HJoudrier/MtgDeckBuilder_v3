@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresQ.js — Ce qui vient d'arriver, et quelques gestes rares
+   js/forge/cartes/forgeRaresQ.js — Ce qui vient d'arriver, et quelques gestes rares
 
    Lot F345.
    - des évènements que le moteur ne disait pas : la manifestation d'effroi

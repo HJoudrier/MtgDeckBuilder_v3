@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/gestesNuage.js — Les gestes de la synchronisation
+   js/cloud/gestesNuage.js — Les gestes de la synchronisation
 
    Sixième maillon de l'aiguillage pour les clics, et une branche pour les
    champs de la section — la fenêtre des paramètres n'a pas de « Appliquer »

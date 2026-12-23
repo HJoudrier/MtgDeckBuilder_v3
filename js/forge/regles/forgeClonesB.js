@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeClonesB.js — Devenir la copie d'un modèle désigné
+   js/forge/regles/forgeClonesB.js — Devenir la copie d'un modèle désigné
 
    `Clone | Defined$ TriggeredCardLKICopy` (Lazav), `Remembered` (Scion of
    the Ur-Dragon), `ChosenCard` (The Mimeoplasm), `Sacrificed`, `Exiled`… :
@@ -22,7 +22,7 @@ FORGE_API.Clone.gen = (g => function* (P, t, env) {
   const o = env.src && !env.src.lki ? obj(P, env.src.id) : null;
   if (!o || o.zone !== 'champ') return;
   const avant = o.def, moi = t.GainThisAbility === 'True' ? avant.capacites.find(k => k.effet && k.effet.ops.includes(env.op)) : null;
-  /* Le script suit : `defCopie()` y lit les capacités ajoutées (js/forgeCopiesC.js). */
+  /* Le script suit : `defCopie()` y lit les capacités ajoutées (js/forge/regles/forgeCopiesC.js). */
   yield* g(P, {...t, CloneTarget: 'Self', _face: env.face}, env);
   /* « Except it has this ability » : celle qui vient de se résoudre, que la copie garde. */
   if (moi && o.def !== avant && !o.def.capacites.includes(moi)) { o.def = {...o.def, capacites: [...o.def.capacites, moi]}; delete o.def._eph; delete o.def._ecoute; P.ver++; }

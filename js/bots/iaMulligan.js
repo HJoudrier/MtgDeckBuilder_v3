@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/iaMulligan.js — Garder sa main, ou non, par tirages
+   js/bots/iaMulligan.js — Garder sa main, ou non, par tirages
 
    Le joueur automatique connaît sa main et le contenu de sa bibliothèque,
    pas son ordre. Il tire trente ordres de la bibliothèque et joue chacun

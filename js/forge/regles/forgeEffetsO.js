@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeEffetsO.js — Poser des marqueurs de plusieurs sortes, ou les répartir
+   js/forge/regles/forgeEffetsO.js — Poser des marqueurs de plusieurs sortes, ou les répartir
 
    Lot F87 :
    - `PutCounter | CounterTypes$ Flying,Deathtouch,Lifelink` (Qarsi Revenant,
      Gift of the Viper, Arwen) : un marqueur de chaque sorte. Les marqueurs de
-     mot-clé donnent le mot-clé (js/jeuCaracteristiques.js `car()`) ;
+     mot-clé donnent le mot-clé (js/jeu/jeuCaracteristiques.js `car()`) ;
    - `DividedAsYouChoose$ N` (Vastwood Hydra, Lathiel, Invoke Justice) : N
      marqueurs répartis entre des créatures. Avec `Choices$`, le joueur choisit
      jusqu'à `ChoiceAmount$` créatures ; avec des cibles, ce sont elles. La

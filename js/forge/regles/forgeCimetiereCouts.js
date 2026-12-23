@@ -1,16 +1,16 @@
 /* =====================================================================
-   js/forgeCimetiereCouts.js — Se lancer depuis le cimetière, par un coût propre
+   js/forge/regles/forgeCimetiereCouts.js — Se lancer depuis le cimetière, par un coût propre
 
    Lot F120. Deux statiques ouvrent le cimetière à la carte elle-même :
    - `MayPlay | ValidSA$ Spell.Blitz | AffectedZone$ Graveyard` (Sabin,
      Master Monk : « you may cast this from your graveyard using its blitz
      ability ») : la variante blitz seule, comme le warp du cimetière
-     (js/forgeWarp.js). La permission n'est pas une permission de jouer
+     (js/forge/motsCles/forgeWarp.js). La permission n'est pas une permission de jouer
      ordinaire, elle ne rend pas la carte lançable à son coût ordinaire ;
    - `AlternativeCost | ValidSA$ Spell.Self | EffectZone$ Graveyard | Cost$ 3 R
      ExileFromGrave<4/Card.Other>` (Squee, Dubious Monarch) : un coût
      alternatif qui ne vaut que depuis le cimetière — la variante n'est donc
-     pas offerte depuis la main (js/jeuVariantesB.js la proposerait sinon).
+     pas offerte depuis la main (js/jeu/jeuVariantesB.js la proposerait sinon).
    ===================================================================== */
 
 const estPermisBlitz = t => !!t && t.MayPlay === 'True' && t.ValidSA === 'Spell.Blitz' && t.AffectedZone === 'Graveyard' && t.Affected === 'Card.Self';

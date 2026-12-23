@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeChoisisseur.js — La cible que choisit quelqu'un d'autre
+   js/forge/regles/forgeChoisisseur.js — La cible que choisit quelqu'un d'autre
 
    Lot F99. Arena : « tap target creature you control and target creature of
    an opponent's choice they control » — la seconde cible, un adversaire la
    choisit parmi ses propres créatures (`TargetingPlayer$ Player.Opponent`,
    `TargetingPlayerControls$ True`). Le descripteur de l'emplacement porte
-   `choisisseur` ; `choisitCibles()` (js/jeuLancer.js) pose la question à
+   `choisisseur` ; `choisitCibles()` (js/jeu/jeuLancer.js) pose la question à
    cet adversaire, et à lui seul. Avec plusieurs adversaires, qui active en
    désigne un.
    ===================================================================== */

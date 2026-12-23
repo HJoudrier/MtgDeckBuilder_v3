@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/simPreparation.js — D'un deck à un siège de table
+   js/simulation/simPreparation.js — D'un deck à un siège de table
 
    Un siège, c'est ce que le moteur reçoit : des définitions de jeu et leurs
    quantités, un commandant, des points de vie de départ. On y joint la

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenFiltres.js — Fenêtre « Filtres »
+   js/fenetres/fenFiltres.js — Fenêtre « Filtres »
 
    Nom, force, endurance, coût de mana, prix. Le décompte des cartes retenues se
    rafraîchit à chaque frappe ; le filtrage lui-même passe par tranches, avec sa

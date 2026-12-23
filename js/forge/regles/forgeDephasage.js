@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeDephasage.js — Le phasing : hors du champ sans le quitter
+   js/forge/regles/forgeDephasage.js — Le phasing : hors du champ sans le quitter
 
    Un permanent déphasé ne quitte pas le champ (ni départ ni entrée) ; il
-   attend dans `P.horsPhase`. js/forgeEnchantementsG.js y ajoute les
+   attend dans `P.horsPhase`. js/forge/cartes/forgeEnchantementsG.js y ajoute les
    entrées qui restent dehors ou dépendent d'un hôte.
    ===================================================================== */
 

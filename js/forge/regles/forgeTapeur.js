@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeTapeur.js — « whenever you tap an untapped creature an opponent controls »
+   js/forge/regles/forgeTapeur.js — « whenever you tap an untapped creature an opponent controls »
 
    Lot F176. `Taps | ValidPlayer$ You` (Icewrought Sentry, Sharae of Numbing
    Depths, Solitary Sanctuary) : le déclencheur juge le joueur qui engage, non
    celui qui contrôle la créature engagée. L'évènement d'engagement
-   (js/jeuGestes.js) ne porte que le contrôleur de l'objet ; les effets
+   (js/jeu/jeuGestes.js) ne porte que le contrôleur de l'objet ; les effets
    Tap, TapAll et TapOrUntap notent donc qui les joue pendant leur exécution, et
    l'évènement reçoit ce joueur à sa naissance. Hors de ces effets (un coût,
    l'engagement d'un attaquant), celui qui engage est le contrôleur.

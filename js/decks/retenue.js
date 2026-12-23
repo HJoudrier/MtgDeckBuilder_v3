@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/retenue.js — Ce qui reste après les filtres
+   js/decks/retenue.js — Ce qui reste après les filtres
 
    La légalité au format, les « Game Changers », les couleurs, et le verdict
    final : `carteRetenue()` pour une carte de la collection, `filtreOKRec()`

@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeParamsY.js — Lot F196 : prévention accordée, contexte du
+   js/forge/lecture/forgeParamsY.js — Lot F196 : prévention accordée, contexte du
    créateur, protection choisie par le contrôleur, équipement attaché
 
    - « Prevent all combat damage that would be dealt to and dealt by
      CARDNAME » et « … dealt by CARDNAME », accordés pour le tour (Urborg
      Phantom, Goblin Snowman, Zealot il-Vec) : des drapeaux du bonus, lus
-     comme ceux que la carte imprime (js/forgeMotsClesG.js) ;
+     comme ceux que la carte imprime (js/forge/motsCles/forgeMotsClesG.js) ;
    - `Spawner>…` lu dans le contexte de la capacité qui a créé le
      déclencheur retardé ou réflexe : à la fin du combat, l'attaquant est
      celui de l'attaque qui l'a fait naître (Contempt), le défenseur celui

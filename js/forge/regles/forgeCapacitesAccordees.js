@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeCapacitesAccordees.js — Avoir les capacités des autres
+   js/forge/regles/forgeCapacitesAccordees.js — Avoir les capacités des autres
 
    Lot F95 :
    - `Continuous | GainsAbilitiesOf$ <filtre>` (Marvin, Murderous Mimic ; Necrotic

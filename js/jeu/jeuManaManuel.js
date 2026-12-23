@@ -1,7 +1,7 @@
 /* =====================================================================
-   js/jeuManaManuel.js — Engager son mana soi-même, et choisir sa couleur
+   js/jeu/jeuManaManuel.js — Engager son mana soi-même, et choisir sa couleur
 
-   Le solveur de js/jeuMana.js paie à la place du joueur : il engage les
+   Le solveur de js/jeu/jeuMana.js paie à la place du joueur : il engage les
    terrains qu'il juge les moins précieux, sans demander. Un joueur qui veut
    garder un terrain dégagé pour plus tard, ou régler lui-même ce qu'il
    dépense, passe au **paiement manuel** (`J.manuel`) :
@@ -62,7 +62,7 @@ function basculeReglage(P, j, a) {
 }
 
 /* Les capacités de mana payantes qu'on peut jouer maintenant. Le paiement
-   automatique, lui, s'en sert tout seul (js/jeuManaFiltres.js) ; ici, au
+   automatique, lui, s'en sert tout seul (js/jeu/jeuManaFiltres.js) ; ici, au
    paiement manuel, rien ne les proposait. Leur coût est jugé sans le
    permanent lui-même : une Selvala ne se paie pas de son propre mana. */
 function actionsManaFiltre(P, j) {

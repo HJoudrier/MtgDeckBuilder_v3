@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/anaGraphiques.js — Les pièces dont l'onglet Analyse est fait
+   js/analyse/anaGraphiques.js — Les pièces dont l'onglet Analyse est fait
 
    Une tuile pour un chiffre qui se lit seul, une barre pour une part, une
    rangée de colonnes pour une distribution, un nom de carte qui ouvre sa

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgePietinePW.js — « Trample over planeswalkers »
+   js/forge/regles/forgePietinePW.js — « Trample over planeswalkers »
 
    Lot F160. `K:Trample:Planeswalker` (Kevin, Questing Dragon ; Thrasta,
    Tempest's Roar) : bloquée pendant qu'elle attaque un planeswalker, la

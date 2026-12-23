@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/statsThemes.js — Charger un lot de thèmes EDHREC, pour les statistiques
+   js/collection/statsThemes.js — Charger un lot de thèmes EDHREC, pour les statistiques
 
    Les archétypes d'une collection ne se lisent que si les cartes de chaque
    thème sont connues. Les filtres ne les chargent qu'un à un, à la demande ;

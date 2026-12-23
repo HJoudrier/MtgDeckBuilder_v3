@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeTerrains.js — Ce que les terrains font de plus
+   js/forge/cartes/forgeTerrains.js — Ce que les terrains font de plus
 
    Lot F96 :
    - `TargetsWithSameCreatureType` (Secret Tunnel) : les cibles d'une même
@@ -55,7 +55,7 @@ forgeEffet('SkipTurn', ['NumTurns'], function* (P, t, env) {
   joueursForge(P, t, env).forEach(j => { const s = P.sautes = P.sautes || {}; s[j] = (s[j] || 0) + n; });
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
-/* Le joueur qui suit, en passant ceux dont c'est le tour sauté (js/jeuPartie.js `suiteDesTours()`). */
+/* Le joueur qui suit, en passant ceux dont c'est le tour sauté (js/jeu/jeuPartie.js `suiteDesTours()`). */
 function suivantNonSaute(P, j) {
   let a = suivantVivant(P, j);
   for (let k = 0; k < 20 && ((P.sautes || {})[a] || 0) > 0; k++) { P.sautes[a]--; jn(P, 'jn.sauteTour', {jo: P.joueurs[a].nom}); a = suivantVivant(P, a); }
@@ -101,7 +101,7 @@ function defWastes() {
 }
 
 /* Une copie d'une carte qu'on nomme (« a Lord of the Pit token », Thomil ; « a Black Lotus token », Arzakon) : la définition vient du script Forge de ce nom
-   (js/forgeAlchemie.js `defNommee()`) ; Wastes, qui n'a pas de script, se construit ici. Un `DefinedName` qui n'est pas un nom (`Targeted`,
+   (js/forge/motsCles/forgeAlchemie.js `defNommee()`) ; Wastes, qui n'a pas de script, se construit ici. Un `DefinedName` qui n'est pas un nom (`Targeted`,
    `Remembered`…) est une désignation, que le moteur lit autrement. */
 const DESIGNATIONS_NOM = /^(Targeted|Remembered|RememberedLKI|ChosenCard|Triggered\w*|ValidLibrary.*|Self|Imprinted)$/;
 aCopier = (g => function* (P, t, env) {
@@ -200,7 +200,7 @@ degageObjet = (g => function (P, o) {
   g(P, o);
 })(degageObjet);
 
-/* `Effect | Boon$ True` : un effet à usage unique, que son premier déclenchement défait (js/jeuDeclencheurs.js). */
+/* `Effect | Boon$ True` : un effet à usage unique, que son premier déclenchement défait (js/jeu/jeuDeclencheurs.js). */
 FORGE_API.Effect.gen = (g => function* (P, t, env) {
   const n = (P.effets || []).length;
   yield* g(P, t, env);

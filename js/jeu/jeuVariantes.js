@@ -1,17 +1,17 @@
 /* =====================================================================
-   js/jeuVariantes.js — Les autres façons de lancer et de payer
+   js/jeu/jeuVariantes.js — Les autres façons de lancer et de payer
 
    Kicker, rachat (buyback), évocation, présage (foretell) : une carte se
    lance de plusieurs façons, et chacune devient une action de priorité
    distincte (`{k: 'lancer', variante}`), avec son coût. La convocation
    (convoke) et l'exploration (delve) paient une part générique en
    engageant des créatures ou en exilant des cartes du cimetière ;
-   l'affinité la réduit (js/jeuLancer.js `coutSort()`). L'écho se paie au
+   l'affinité la réduit (js/jeu/jeuLancer.js `coutSort()`). L'écho se paie au
    premier entretien.
 
    Ces champs vivent sur la définition, quelle que soit sa source :
    l'oracle range déjà `kicker` et `cycling`, Forge les remplit tous
-   (js/forgeMotsCles.js).
+   (js/forge/motsCles/forgeMotsCles.js).
    ===================================================================== */
 
 const MANA_DEUX = {sym: ['{2}'], generique: 2, couleurs: {W: 0, U: 0, B: 0, R: 0, G: 0, C: 0}, hybrides: [], x: 0, total: 2};
@@ -87,7 +87,7 @@ function reduit(o, c, creatures, m) {
 function payableAvec(P, j, o, mana, x) {
   if (planPaiement(P, j, mana, x, {sort: o})) return true;
   /* Une réduction selon la cible : proposée si une cible la donne, jugée
-     au lancement (js/jeuActions.js `lanceSort()`). */
+     au lancement (js/jeu/jeuActions.js `lanceSort()`). */
   const rc = reductionPossible(P, j, o);
   if (rc && planPaiement(P, j, {...mana, generique: Math.max(0, mana.generique - rc), total: mana.total - Math.min(rc, mana.generique)}, x, {sort: o})) return true;
   const d = o.def;
@@ -105,18 +105,18 @@ function variantesSort(P, j, o, depuis) {
     if (autre && !coutAutrePossible(P, j, o, autre)) return;
     r.push({variante, mana, autre, def: def || null});
   };
-  /* Lancée par un effet (js/forgeEffetsE.js) : gratuitement, ou à son coût. */
+  /* Lancée par un effet (js/forge/regles/forgeEffetsE.js) : gratuitement, ou à son coût. */
   if (o.lanceEffet) { essaie(o.lanceEffet.gratuit ? 'gratuit' : 'permis', o.lanceEffet.gratuit ? coutManaVide() : coutSort(P, j, o, depuis, o.lanceEffet.mana), d.coutSup || null, o.lanceEffet.dos ? d.dos : null); return r; }
   /* Défaussée avec la folie, ou au bout de sa suspension : une seule façon. */
-  /* Comploté, ou exilé par warp (js/forgeMotsClesC.js). */
+  /* Comploté, ou exilé par warp (js/forge/motsCles/forgeMotsClesC.js). */
   if (depuis === 'exil' && variantesExilLancement(P, j, o, essaie)) return r;
   if (depuis === 'exil' && o.folie) { essaie('folie', coutSort(P, j, o, depuis, coutComplet(d.folie).mana), autresCout(coutComplet(d.folie))); return r; }
   if (depuis === 'exil' && o.suspendu) { if (!o.temps) essaie('suspension', coutManaVide(), null); return r; }
   if (depuis === 'exil' && o.gratuit) { essaie('gratuit', coutManaVide(), null); return r; }
   /* Une permission de jouer d'ailleurs, ou de lancer gratuitement depuis
-     la main (js/jeuPermis.js). */
+     la main (js/jeu/jeuPermis.js). */
   const px = depuis !== 'commandement' && (depuis !== 'main' || statiquesPermis(P).length) ? permisDeJouer(P, j, o) : null;
-  /* Depuis la main, la permission ne vaut que si elle change le coût : gratuit, ou un autre coût (js/forgeParamsQ.js). */
+  /* Depuis la main, la permission ne vaut que si elle change le coût : gratuit, ou un autre coût (js/forge/lecture/forgeParamsQ.js). */
   if (px && (depuis !== 'main' || px.s.t.MayPlayWithoutManaCost === 'True' || px.s.t.MayPlayAltManaCost != null)) essaie('permis', coutPermis(P, j, o, depuis, px), autrePermis(d, px));
   const base = coutSort(P, j, o, depuis);
   /* Des coûts additionnels au choix : l'un d'eux est dû, jamais aucun. */
@@ -170,7 +170,7 @@ function* paieReductions(P, j, o, mana, x) {
   const final = moinsGenerique(reste, exiles.length);
   if (!planPaiement(P, j, final, x, pour)) return null;
   pris.forEach(c => engageObjet(P, c));
-  /* Ce que « each creature that convoked » désigne ensuite (js/forgeInstantsB.js). */
+  /* Ce que « each creature that convoked » désigne ensuite (js/forge/cartes/forgeInstantsB.js). */
   o.convoquees = pris.map(c => c.id);
   exiles.forEach(id => deplace(P, id, 'exil'));
   P.ver++;

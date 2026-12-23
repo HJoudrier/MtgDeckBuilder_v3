@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeInstantsF.js — Les instants : la pile, la réserve, les dés
+   js/forge/cartes/forgeInstantsF.js — Les instants : la pile, la réserve, les dés
 
    Lot F101 :
    - Dromoka's Command : les dégâts d'un sort visé sur la pile sont

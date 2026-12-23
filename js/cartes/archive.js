@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/archive.js — Lire l'archive Scryfall
+   js/cartes/archive.js — Lire l'archive Scryfall
 
    L'archive pèse plus de cent mégaoctets de JSON. On ne la garde pas telle
    quelle : chaque carte est réduite à un tableau de champs (`compacte()`,
-   les indices sont dans `CH`, js/catalogueEtat.js), et le fichier est lu en flux pour
+   les indices sont dans `CH`, js/cartes/catalogueEtat.js), et le fichier est lu en flux pour
    que la progression se voie et que la mémoire ne double pas.
    ===================================================================== */
 
@@ -41,9 +41,9 @@ function compacte(sc) {
        Vide quand Scryfall ne dit rien — le texte prend alors le relais. */
     (sc.produced_mana || []).join(''),
     /* Ce que le moteur de jeu lit en plus : mots-clés, loyauté, layout,
-       faces, force non numérique (js/champsJeu.js). */
+       faces, force non numérique (js/oracle/champsJeu.js). */
     ...colonnesJeu(sc),
-    /* La rareté, en une lettre (js/rarete.js) : le filtre de la fenêtre
+    /* La rareté, en une lettre (js/cartes/rarete.js) : le filtre de la fenêtre
        « Filtres » la lit, et seul Scryfall la connaît. */
     codeRarete(sc.rarity)
   ];

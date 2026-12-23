@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeEntreesC.js — Deux façons d'entrer que le moteur ne lisait pas
+   js/forge/regles/forgeEntreesC.js — Deux façons d'entrer que le moteur ne lisait pas
 
    Lot F96, terrains (« enters tapped if it was played from your hand », de
-   Fetching Garden, est lu par js/forgeDefinition.js `entreeForge()`) :
+   Fetching Garden, est lu par js/forge/forgeDefinition.js `entreeForge()`) :
    - « As ~ enters, you may reveal a Dragon card from your hand. ~ enters
      tapped unless you revealed a Dragon card this way or you control a
      Dragon » (Temple of the Dragon Queen, Fortified Beachhead) : un terrain

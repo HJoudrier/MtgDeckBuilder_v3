@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesC.js — Lot F201 : ce qu'une seule carte demandait, III
+   js/forge/cartes/forgeUniquesC.js — Lot F201 : ce qu'une seule carte demandait, III
 
    - Les cibles « chosen at random » : le hasard choisit à la place du
      joueur (Goblin Test Pilot, Power Pack, Scab-Clan Giant, Witch Hunt) ;
@@ -14,7 +14,7 @@
      (Takeno, Samurai General).
    ===================================================================== */
 
-/* Le hasard se joue au choix des cibles (js/jeuLancer.js `choisitCibles`). */
+/* Le hasard se joue au choix des cibles (js/jeu/jeuLancer.js `choisitCibles`). */
 emplacementForge = (g => function (t, face) {
   const sl = g(t, face);
   if (sl && t.TargetsAtRandom === 'True') sl.auHasard = true;
@@ -68,7 +68,7 @@ etendEffet('ChangeZone', ['Foretold'], null, function* (P, t, env, touches) {
 
 /* « Remove a -1/-1 counter from that creature at the beginning of the next
    end step » : autant de marqueurs que l'effet en a posé, retirés à l'étape
-   de fin (`copiesFin`, js/forgeCopies.js), ou au nettoyage (Bounty of the
+   de fin (`copiesFin`, js/forge/regles/forgeCopies.js), ou au nettoyage (Bounty of the
    Hunt). */
 FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
   if (!t.RemovePhase) return yield* g(P, t, env);

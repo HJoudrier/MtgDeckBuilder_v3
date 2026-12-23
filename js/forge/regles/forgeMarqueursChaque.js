@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMarqueursChaque.js — « for each kind of counter on target, give another counter of that kind »
+   js/forge/regles/forgeMarqueursChaque.js — « for each kind of counter on target, give another counter of that kind »
 
    Lot F156. `PutCounter | CounterType$ ExistingCounter | EachExistingCounter$ True`
    (Maulfist Revolutionary, Powerful Broker, Skyship Plunderer) : un marqueur de

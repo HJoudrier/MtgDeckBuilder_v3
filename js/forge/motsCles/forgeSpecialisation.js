@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeSpecialisation.js — Lot F217 : la spécialisation (Alchemy)
+   js/forge/motsCles/forgeSpecialisation.js — Lot F217 : la spécialisation (Alchemy)
 
    « Specialize {5} » : « {5}, discard a card : this creature perpetually
    specializes based on the color of the discarded card. Activate only as a
@@ -7,7 +7,7 @@
    terrain de base ; une carte de plusieurs couleurs laisse choisir.
 
    Le script range les faces spécialisées après la première, chacune sous
-   un en-tête `SPECIALIZE:WHITE`… que la lecture (js/forgeScript.js) ne
+   un en-tête `SPECIALIZE:WHITE`… que la lecture (js/forge/forgeScript.js) ne
    garde pas : on le relit ici pour étiqueter chaque face d'une lettre de
    couleur. La définition de base porte les cinq (`def.specialisations`) ;
    la carte n'est complète que si chacune l'est.

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/iaChoix.js — Les choix du joueur automatique hors de la priorité
+   js/bots/iaChoix.js — Les choix du joueur automatique hors de la priorité
 
    Garder sa main, la remettre dessous, choisir des cibles, chercher,
    défausser, sacrifier, accepter un « you may », choisir des modes. Chaque
@@ -64,9 +64,9 @@ function iaCartes(P, q) {
   /* Le texte de la question est un message codé : sa clé dit ce qu'on fait des
      cartes, quelle que soit la langue de l'écran. */
   const j = q.joueur, quoi = cleDe(q.texte);
-  /* Dévorer (js/forgeMotsClesD.js) : les jetons et ce qui vaut moins qu'un
+  /* Dévorer (js/forge/motsCles/forgeMotsClesD.js) : les jetons et ce qui vaut moins qu'un
      marqueur ou deux. */
-  /* Dégager : autant qu'on peut, les siens d'abord (js/forgeDegagements.js les range ainsi). */
+  /* Dégager : autant qu'on peut, les siens d'abord (js/forge/regles/forgeDegagements.js les range ainsi). */
   if (quoi === 'qv.bande' || quoi === 'qv.bandeAvec') return [];
   if (quoi === 'qv.degager') return q.options.slice(0, q.max).map((_, i) => i);
   /* Deux piles : la meilleure carte seule d'un côté. */
@@ -122,10 +122,10 @@ function iaModes(P, q) {
   const opts = (q.extra && q.extra.options) || [];
   const score = op => op.ops.reduce((s, o) => s + (opHostile(o) ? 3 : o.op === 'pioche' ? 2 : 1), 0);
   const ordre = opts.map((o, i) => [i, score(o)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
-  /* Un mode à la fois, répétable (js/forgeRaresN.js) : dans l'ordre de ce qu'ils valent, sans s'acharner sur le meilleur. */
+  /* Un mode à la fois, répétable (js/forge/cartes/forgeRaresN.js) : dans l'ordre de ce qu'ils valent, sans s'acharner sur le meilleur. */
   if (q.extra && q.extra.rang != null && ordre.length) return [ordre[q.extra.rang % ordre.length]];
   /* Le mode d'un sort adverse : le moins bon pour celui qui l'a lancé. */
   if (q.extra && q.extra.adverse) return ordre.slice().reverse().slice(0, q.min);
-  /* Les modes qui coûtent (Spree, Tiered, Escalate) : js/forgeModes.js. */
+  /* Les modes qui coûtent (Spree, Tiered, Escalate) : js/forge/regles/forgeModes.js. */
   return modesPayables(P, q, ordre) || ordre.slice(0, q.max);
 }

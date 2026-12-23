@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeStatiquesD.js — Des statiques que le moteur ne connaissait pas
+   js/forge/regles/forgeStatiquesD.js — Des statiques que le moteur ne connaissait pas
 
    Lot F83 :
    - `ActivateAbilityAsIfHaste` (Thousand-Year Elixir, Tyvar) : les capacités
@@ -29,7 +29,7 @@ peutEngagerSoi = (g => function (P, o) {
 
 forgeStatique('IgnoreLegendRule', ['ValidCard'], () => {});
 
-/* La règle des légendes laisse-t-elle ce permanent tranquille ? (js/jeuEtatsDeJeu.js) */
+/* La règle des légendes laisse-t-elle ce permanent tranquille ? (js/jeu/jeuEtatsDeJeu.js) */
 function legendeIgnoree(P, o) {
   return !!statiqueQui(P, 'IgnoreLegendRule', (t, src, env) => objetOuRien(P, o, t.ValidCard, src, env));
 }
@@ -114,7 +114,7 @@ function payerVieInterdit(P, j, capaciteDeMana) {
 
 /* `RaiseCost | ValidTarget$ Card.Self | Activator$ Player.Opponent | Cost$ PayLife<3>` (Terror of the Peaks) : un
    sort qui vise ce permanent coûte de la vie de plus à son lanceur. Lu avec la garde non-mana des permanents ciblés
-   (js/jeuCoutsX.js `gardeAutre()`), à qui elle s'ajoute. */
+   (js/jeu/jeuCoutsX.js `gardeAutre()`), à qui elle s'ajoute. */
 const hausseVieTenable = t => !!t.ValidTarget && /^PayLife<\d+>$/.test(t.Cost || '') && (!t.Type || t.Type === 'Spell');
 
 gardeAutre = (g => function (P, j, effets) {
@@ -137,7 +137,7 @@ gardeAutre = (g => function (P, j, effets) {
 const hausseManaVieTenable = t => t.Type === 'Ability' && t.ValidSpell === 'Activated.ManaAbility' && t.ValidCard === 'Card.Self' && /^PayLife<\d+>$/.test(t.Cost || '') &&
   (!t.EffectZone || t.EffectZone === 'All' || t.EffectZone === 'Battlefield');
 
-/* Le coût d'une capacité de mana de cet objet, vie en plus s'il y a lieu (js/jeuMana.js `sourcesMana()`). */
+/* Le coût d'une capacité de mana de cet objet, vie en plus s'il y a lieu (js/jeu/jeuMana.js `sourcesMana()`). */
 function coutManaSup(P, o, c) {
   let n = 0;
   for (const x of statiquesMode(P, 'RaiseCost')) {
@@ -156,7 +156,7 @@ forgeSait('param', 'Continuous.MayPlayText');
 forgeStatique('IgnoreHexproof', ['Activator', 'ValidEntity'], () => {});
 
 /* Qui cible (`ctrl`) peut-il ignorer la défense talismanique de cet objet ? Seuls les objets sont jugés : le linceul d'un joueur
-   ne vient que d'effets d'un tour (js/forgeProtections.js), que cette statique ne touche pas. */
+   ne vient que d'effets d'un tour (js/forge/motsCles/forgeProtections.js), que cette statique ne touche pas. */
 function hexproofIgnore(P, o, ctrl) {
   return !!statiqueQui(P, 'IgnoreHexproof', (t, src, env) => (!t.Activator || joueurStatique(P, ctrl, t.Activator, src, env)) &&
     objetOuRien(P, o, t.ValidEntity, src, env));

@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeEntrees.js — Ce qui se passe en entrant, et qui le décide
+   js/forge/regles/forgeEntrees.js — Ce qui se passe en entrant, et qui le décide
 
    « Each other creature you control enters with an additional +1/+1
    counter » (Arlinn) : un remplacement porté par un permanent, joué sur
-   l'objet qui entre (`entreesAutres()`, appelé par js/jeuOpsB.js
+   l'objet qui entre (`entreesAutres()`, appelé par js/jeu/jeuOpsB.js
    `metEnJeu()`). « If CARDNAME was kicked, it enters with two +1/+1
    counters », « as CARDNAME enters, choose… » écrit comme un remplacement
    `Moved` : un effet d'entrée de la carte elle-même (`entreeSoiForge()`).
@@ -24,7 +24,7 @@ function entreeAutres(def, effet, valid, optionnel) {
 }
 
 /* Jouer, sur l'objet qui vient d'entrer, les remplacements que portent les
-   autres permanents. `ReplacedCard` le désigne (js/forgeDesignations.js). */
+   autres permanents. `ReplacedCard` le désigne (js/forge/lecture/forgeDesignations.js). */
 function* entreesAutres(P, no) {
   for (const id of P.champ.slice()) {
     const p = obj(P, id);
@@ -94,7 +94,7 @@ function payeAvantForge(def, face, w) {
 }
 
 /* Payer avant d'entrer : rend faux si l'on ne peut, ou ne veut, pas — la
-   carte va alors au cimetière (js/jeuOpsB.js `metEnJeu()`). Qui le peut
+   carte va alors au cimetière (js/jeu/jeuOpsB.js `metEnJeu()`). Qui le peut
    paie — simplification annoncée pour Mox Diamond, où c'est facultatif. */
 function* payeAvantEntree(P, id, j, pa) {
   const o = obj(P, id);
@@ -159,7 +159,7 @@ function restreintValeurTotale(P, max, l) {
 }
 
 /* « This creature and the targets » : `ThisDefinedAndTgts$ Self` ajoute la
-   désignée aux cibles (js/forgeDefini.js `objetsForge()`). */
+   désignée aux cibles (js/forge/lecture/forgeDefini.js `objetsForge()`). */
 function avecDefinisEnPlus(P, t, env, l) {
   if (!t.ThisDefinedAndTgts) return l;
   const plus = forgeDefinis(P, t.ThisDefinedAndTgts, env).filter(x => x && !l.includes(x));

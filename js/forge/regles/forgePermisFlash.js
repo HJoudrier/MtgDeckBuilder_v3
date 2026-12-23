@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgePermisFlash.js — « you may cast them as though they had flash »
+   js/forge/regles/forgePermisFlash.js — « you may cast them as though they had flash »
 
    Lot F168. `MayPlay$ True | MayPlayWithFlash$ True` (Aluren, Azula, Elsha of
    the Infinite, Primal Prayers) : la permission de jouer d'ailleurs, ou sans

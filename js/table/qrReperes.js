@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/qrReperes.js — Trouver un QR code dans une image
+   js/table/qrReperes.js — Trouver un QR code dans une image
 
    Les trois carrés de repérage se reconnaissent à leur coupe : noir,
    blanc, noir triple, blanc, noir — 1:1:3:1:1 — quel que soit l'angle sous

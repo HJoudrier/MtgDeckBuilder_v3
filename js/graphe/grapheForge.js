@@ -1,17 +1,17 @@
 /* =====================================================================
-   js/grapheForge.js — Lire le graphe d'une carte dans son script de Forge
+   js/graphe/grapheForge.js — Lire le graphe d'une carte dans son script de Forge
 
    Forge ne relie pas les cartes entre elles : chaque script décrit une carte
    seule. Ce qu'il donne, ce sont des extrémités de lien déjà rangées — ce
    qu'une capacité écoute, ce qu'elle produit, à quelles conditions. On les
-   lit ici dans la forme de `capacitesTexte()` (js/analyse.js), si bien que
-   `assembleAnalyse()`, le croisement (js/synergies.js), la notation et le
+   lit ici dans la forme de `capacitesTexte()` (js/graphe/analyse.js), si bien que
+   `assembleAnalyse()`, le croisement (js/graphe/synergies.js), la notation et le
    graphe ne savent pas d'où vient une capacité.
 
    On lit les tables brutes, non les définitions du moteur : le moteur écarte
    une unité entière dès qu'un élément lui manque, le graphe n'exécute rien et
    peut tout lire. Une unité — capacité, déclencheur, statique, remplacement —
-   dont un élément est inconnu des tables (js/grapheForgeTables.js) est relue
+   dont un élément est inconnu des tables (js/graphe/grapheForgeTables.js) est relue
    dans sa description, par la lecture du texte : la carte ne perd rien.
    ===================================================================== */
 

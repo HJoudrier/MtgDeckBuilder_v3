@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeMotsClesG.js — Les mots-clés, IV
+   js/forge/motsCles/forgeMotsClesG.js — Les mots-clés, IV
 
    Lot F75, ce que demandaient une quarantaine de scripts :
    - **évasions et prévention posées pour le tour** (`KW$ Fear`, `Intimidate`,
      `Skulk` ; `Prevent all damage that would be dealt by CARDNAME` ;
      « power and toughness are switched », Twisted Image, Inversion Behemoth) :
-     des drapeaux du bonus (js/forgeEffetsC.js `CACHES_DU_TOUR`) que
+     des drapeaux du bonus (js/forge/regles/forgeEffetsC.js `CACHES_DU_TOUR`) que
      `peutBloquer()`, `car()` et `degatsApresPrevention()` lisent ;
    - **la prévention imprimée** (`K:Prevent all combat damage that would be dealt
      to CARDNAME` : Guard Gomazoa, Fog Bank — « and dealt by ») ;
@@ -46,7 +46,7 @@ OPS.tempeteTombe = function* (P, op, ctx) {
   for (let k = 0; k < n; k++) yield* copieSort(P, ctx.ctrl, obj(P, it.id), it, true);
 };
 
-/* Undaunted : {1} de moins pour chaque adversaire (js/forgeStatiques.js `coutsForge()`). */
+/* Undaunted : {1} de moins pour chaque adversaire (js/forge/regles/forgeStatiques.js `coutsForge()`). */
 coutsForge = (g => function (P, j, o) {
   const [plus, moins] = g(P, j, o);
   return [plus, moins + (o.def.params && o.def.params.intrepide ? adversaires(P, j).length : 0)];

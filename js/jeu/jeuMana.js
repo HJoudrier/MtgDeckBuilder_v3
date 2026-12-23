@@ -1,16 +1,16 @@
 /* =====================================================================
-   js/jeuMana.js — La réserve de mana, et le paiement automatique
+   js/jeu/jeuMana.js — La réserve de mana, et le paiement automatique
 
    Par défaut, personne ne choisit à la main quels terrains engager : un
    solveur le fait. (Le joueur qui préfère engager ses sources lui-même, et ne
-   payer que sur sa réserve, passe au paiement manuel : js/jeuManaManuel.js.) Les symboles colorés passent d'abord, appariés aux
+   payer que sur sa réserve, passe au paiement manuel : js/jeu/jeuManaManuel.js.) Les symboles colorés passent d'abord, appariés aux
    sources par chemins augmentants — un Forêt-Île ne doit pas payer le vert
    que seule une Forêt pouvait payer, laissant le bleu sans source —, puis le
    générique, payé par les sources les moins précieuses : les terrains avant
    les accélérateurs, un Trésor qu'il faut sacrifier en dernier.
 
    Les capacités de mana qui coûtent elles-mêmes du mana (filtres, Signets)
-   ne servent pas à ce solveur : js/jeuManaFiltres.js le complète quand il
+   ne servent pas à ce solveur : js/jeu/jeuManaFiltres.js le complète quand il
    échoue.
    ===================================================================== */
 
@@ -33,7 +33,7 @@ function manaPermis(P, j, filtre, pour) {
   if (!pour) return false;
   return forgeFiltre(filtre).some(a => {
     const reste = a.props.length ? '.' + a.props.join('+') : '';
-    /* « Spend this mana only to cast kicked spells » : le sort dit à l'avance s'il l'est (js/jeuActions.js). */
+    /* « Spend this mana only to cast kicked spells » : le sort dit à l'avance s'il l'est (js/jeu/jeuActions.js). */
     if (a.tete === 'Spell' && pour.sort && a.props.includes('Kicked')) {
       const sans = a.props.filter(p => p !== 'Kicked');
       return !!pour.sort.kickePaiement && forgeValideDef(pour.sort.def, 'Card' + (sans.length ? '.' + sans.join('+') : ''), j, j, pour.sort.id);
@@ -57,7 +57,7 @@ function sourcesMana(P, j, pour) {
       if (k.restreint && !manaPermis(P, j, k.restreint, pour)) continue;
       if (activationInterdite(P, j, o, k)) continue;
       let c = coutManaSup(P, o, k.cout);
-      /* Une capacité qui retire des marqueurs de son porteur (Crucible of the Spirit Dragon) : js/forgeManaCompteurs.js. */
+      /* Une capacité qui retire des marqueurs de son porteur (Crucible of the Spirit Dragon) : js/forge/regles/forgeManaCompteurs.js. */
       if (k.compteurs) c = {...c, retire: null};
       if (c.mana && c.mana.total > 0) continue;
       /* Exiler N cartes de son cimetière, sans choix : n'importe lesquelles (Sunken Palace). */
@@ -124,7 +124,7 @@ function planPaiement(P, j, cout, x, pour) {
      pour chacun d'eux : une part par lettre, activée une seule fois. */
   const src = [];
   /* Au paiement manuel, seule la réserve paie : les sources, c'est au joueur de les engager
-     (js/jeuManaManuel.js). */
+     (js/jeu/jeuManaManuel.js). */
   if (!paiementManuel(P, j)) sourcesMana(P, j, pour).forEach(s => {
     if (s.options.length === 1 && s.options[0].length > 1) s.options[0].split('').forEach(l => src.push({...s, options: [l], couleurs: [l], cap: 1, base: s}));
     else src.push(s);
@@ -194,7 +194,7 @@ function debite(pool, cout, x) {
   LETTRES_MANA.forEach(k => { pool[k] -= cout.couleurs[k] || 0; });
   cout.hybrides.forEach(h => { const k = h.reduce((a, b) => pool[b] > pool[a] ? b : a); pool[k]--; });
   let g = (cout.generique || 0) + (cout.x || 0) * (x || 0);
-  /* Le mana que le joueur a choisi de dépenser pour le générique passe d'abord (js/jeuManaChoix.js). */
+  /* Le mana que le joueur a choisi de dépenser pour le générique passe d'abord (js/jeu/jeuManaChoix.js). */
   if (PREF_GEN) LETTRES_MANA.forEach(k => { const n = Math.min(PREF_GEN[k] || 0, pool[k], g); pool[k] -= n; g -= n; });
   while (g > 0) {
     const k = pool.C > 0 ? 'C' : LETTRES_MANA.reduce((a, b) => pool[b] > pool[a] ? b : a);
@@ -215,7 +215,7 @@ function paieMana(P, j, cout, x, pour) {
      l'engagement ou le sacrifice (« three or more mana from creatures »). */
   const de = {creature: 0, artifact: 0, treasure: 0, cave: 0, desert: 0, snow: 0};
   for (const {s, option} of plan) {
-    /* Les filtres s'activent après les sources simples (js/jeuManaFiltres.js). */
+    /* Les filtres s'activent après les sources simples (js/jeu/jeuManaFiltres.js). */
     if (s.filtre) continue;
     const o = obj(P, s.id);
     if (!o) continue;
@@ -228,7 +228,7 @@ function paieMana(P, j, cout, x, pour) {
   let sup = null;
   for (const {s, option} of plan) if (s.filtre) {
     sup = activeFiltre(P, j, s, option, sup);
-    /* Le mana d'un filtre compte aussi comme celui de sa source (« when you spend this mana », js/forgeManaC.js). */
+    /* Le mana d'un filtre compte aussi comme celui de sa source (« when you spend this mana », js/forge/regles/forgeManaC.js). */
     if (pour && pour.sort) { manaPorte(P, j, s, option, pour); }
     if (pour && pour.capacite && pour.sources) pour.sources.push(s.id);
   }
@@ -239,7 +239,7 @@ function paieMana(P, j, cout, x, pour) {
   if (!paye) return false;
   J.stats.manaDepense += avant - LETTRES_MANA.reduce((s, k) => s + J.pool[k], 0);
   /* Le mana dépensé pour un sort, couleur par couleur (convergence). */
-  /* Le mana dépensé pour une capacité, couleur par couleur (« note the type of mana spent », js/forgeArtefactsE.js). */
+  /* Le mana dépensé pour une capacité, couleur par couleur (« note the type of mana spent », js/forge/cartes/forgeArtefactsE.js). */
   if (pour && !pour.sort) pour.depense = Object.fromEntries(LETTRES_MANA.map(k => [k, reserve[k] - J.pool[k]]));
   if (pour && pour.sort) { pour.sort.manaSort = manaSortSansFiltres(Object.fromEntries(LETTRES_MANA.map(k => [k, reserve[k] - J.pool[k]])), sup); pour.sort.manaDe = de; }
   return true;
@@ -251,9 +251,9 @@ function paieMana(P, j, cout, x, pour) {
 function activeSource(P, j, s, option, pour) {
   const o = obj(P, s.id), J = P.joueurs[j];
   if (!o) return;
-  /* Une source de la main s'exile (js/forgeManaB.js). */
+  /* Une source de la main s'exile (js/forge/regles/forgeManaB.js). */
   if (s.main) { deplace(P, s.id, 'exil'); ajouteMana(P, j, option); return; }
-  /* Ce que ce mana donne au sort (js/forgeManaC.js) : d'où il vient, et ce qu'il accorde. */
+  /* Ce que ce mana donne au sort (js/forge/regles/forgeManaC.js) : d'où il vient, et ce qu'il accorde. */
   if (pour && pour.sort) { manaPorte(P, j, s, option, pour); }
   engageObjet(P, o, option || true);
   if (s.nonContre && s.nonContre.includes(option) && pour && pour.sort) pour.sort.nonContrable = true;
@@ -268,7 +268,7 @@ function activeSource(P, j, s, option, pour) {
 
 /* Les réserves se vident à la fin de chaque étape (règle 500.4). */
 function videReserves(P) {
-  /* Le mana de Firebending dure jusqu'à la fin du combat (js/forgeMotsClesE.js). */
+  /* Le mana de Firebending dure jusqu'à la fin du combat (js/forge/motsCles/forgeMotsClesE.js). */
   P.joueurs.forEach(J => { const f = P.combat && J.feu ? Math.min(J.feu, J.pool.R) : 0; LETTRES_MANA.forEach(k => { J.pool[k] = 0; }); J.pool.R = f; J.feu = f; });
 }
 

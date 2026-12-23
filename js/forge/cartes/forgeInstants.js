@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeInstants.js — Les instants : conditions, cibles, quantités
+   js/forge/cartes/forgeInstants.js — Les instants : conditions, cibles, quantités
 
    Lot F101. Les petites pièces que réclament les instants d'EDHREC :
    - `ConditionPhases$ Main1,Main2` : une sous-capacité qui n'agit que dans

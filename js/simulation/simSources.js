@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/simSources.js — Ce qui peut s'asseoir à un siège de la simulation
+   js/simulation/simSources.js — Ce qui peut s'asseoir à un siège de la simulation
 
    Un siège se remplit d'un deck de l'atelier, le sien comme un deck externe,
-   sans distinction (js/decks.js). Une source est la clé d'un deck, écrite
+   sans distinction (js/decks/decks.js). Une source est la clé d'un deck, écrite
    `d:<clé>`. La clé nue, ou `a:<clé>`, se lit encore : l'ancienne
    bibliothèque d'adversaires est devenue des decks externes sous les mêmes
-   clés (`migreAdversaires()`, js/decksStockage.js), et les lots d'hier qui
+   clés (`migreAdversaires()`, js/decks/decksStockage.js), et les lots d'hier qui
    les nommaient retrouvent leurs sièges.
    ===================================================================== */
 

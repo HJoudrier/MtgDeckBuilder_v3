@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tuiles.js — Les rendus d'une carte dans une liste
+   js/interface/tuiles.js — Les rendus d'une carte dans une liste
 
    Vignette et ligne : les deux façons dont une carte paraît dans une liste, avec
    ses étiquettes — illégale au format, Game Changer — et les gestes des listes
@@ -57,7 +57,7 @@ function actesAnnexe(c, cle, avecBascule) {
 
 /* Les deux rendus d'une carte — vignette et ligne — n'offrent pas de bouton
    vers la fiche : un clic sur la vignette, ou n'importe où sur la ligne,
-   l'ouvre déjà (js/app.js, la branche des éléments porteurs de `data-card`).
+   l'ouvre déjà (js/socle/app.js, la branche des éléments porteurs de `data-card`).
    Le bouton « i » doublait ce geste et prenait la place des actions qui, elles,
    n'ont pas d'équivalent ailleurs. */
 function cardTile(e, ctx) {

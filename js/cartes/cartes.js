@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/cartes.js — La base de cartes et ses index
+   js/cartes/cartes.js — La base de cartes et ses index
 
    Une carte est un objet enrichi à mesure : bâtie par `buildCard()`, analysée,
    rangée dans `DB` et dans trois index — le nom normalisé, le nom réduit aux

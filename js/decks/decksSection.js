@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/decksSection.js — Les sections « Mes decks » et « Decks externes »
+   js/decks/decksSection.js — Les sections « Mes decks » et « Decks externes »
 
    Une vignette par deck : son illustration, avec par-dessus son statut, sa
    synergie, son palier et sa valeur, son nom en bandeau ; dessous ses
@@ -10,9 +10,9 @@
    Un deck est à soi ou externe (`d.externe`) : les externes — de tournoi,
    d'un ami, trouvés en ligne — ont leur section, et chaque vignette porte la
    bascule de l'une à l'autre. Les deux sections s'utilisent de la même façon ;
-   seule la liste d'achats les distingue (js/achats.js).
+   seule la liste d'achats les distingue (js/collection/achats.js).
 
-   Les chiffres sont lus sur chaque dossier (`bilanDeck()`, js/decks.js) et non
+   Les chiffres sont lus sur chaque dossier (`bilanDeck()`, js/decks/decks.js) et non
    sur `S` : la page montre huit decks sans avoir à basculer sur chacun, ce
    qu'un recalcul complet suivrait à chaque ligne.
    ===================================================================== */

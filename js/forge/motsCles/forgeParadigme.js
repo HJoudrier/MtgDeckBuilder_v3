@@ -1,18 +1,18 @@
 /* =====================================================================
-   js/forgeParadigme.js — Paradigm
+   js/forge/motsCles/forgeParadigme.js — Paradigm
 
    « After you first resolve this spell, exile it. At the beginning of your
    first main phase each turn, you may cast a copy of this card without
    paying its mana cost. » Une sorte de rebound qui ne s'épuise pas : la
    carte reste en exil, marquée (`o.paradigme`), et chaque tour de son
    propriétaire en offre une copie gratuite. La copie est un jeton de sort
-   (`copieSort`), comme celle de Cipher (js/forgeMotsClesE.js) : à la
+   (`copieSort`), comme celle de Cipher (js/forge/motsCles/forgeMotsClesE.js) : à la
    résolution elle disparaît, la carte, elle, ne bouge plus.
    ===================================================================== */
 
 /* Le mot-clé : un sort, sans paramètre. Le départ en exil à la résolution
-   est lu par `exileApresResolution()` (js/jeuVariantesB.js) et posé par
-   `resoudre()` (js/jeuPile.js). */
+   est lu par `exileApresResolution()` (js/jeu/jeuVariantesB.js) et posé par
+   `resoudre()` (js/jeu/jeuPile.js). */
 motCleLancementB = (g => function (def, face, jetons, tete, reste) {
   if (tete !== 'Paradigm') return g(def, face, jetons, tete, reste);
   return !reste.length && !!def.sort && (def.paradigme = true);

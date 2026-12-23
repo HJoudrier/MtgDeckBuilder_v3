@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMotsClesK.js — Amplify, Ripple
+   js/forge/motsCles/forgeMotsClesK.js — Amplify, Ripple
 
    Lot F135.
    - **Amplify N** : en entrant, la créature prend N marqueurs +1/+1 par
@@ -9,7 +9,7 @@
      `metEnJeu()`, avant l'entrée, comme le tribut ;
    - **Ripple N** : quand on lance ce sort, on peut révéler les N cartes du
      dessus et lancer gratuitement celles de même nom — le mécanisme déjà
-     joué pour Thrumming Stone (js/forgeArtefactsE.js `OPS.ripple`), posé
+     joué pour Thrumming Stone (js/forge/cartes/forgeArtefactsE.js `OPS.ripple`), posé
      ici sur le sort même.
    ===================================================================== */
 

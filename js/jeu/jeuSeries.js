@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuSeries.js — Chaque joueur, à la fin de son tour
+   js/jeu/jeuSeries.js — Chaque joueur, à la fin de son tour
 
    Une simulation veut savoir comment une partie se déroule, pas seulement
    qui la gagne : combien de créatures, de mana, de dégâts, tour après tour.

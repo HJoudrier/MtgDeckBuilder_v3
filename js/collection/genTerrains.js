@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/genTerrains.js — Le générateur de deck : les terrains
+   js/collection/genTerrains.js — Le générateur de deck : les terrains
 
    Les terrains se choisissent après les sorts, quand on sait quelles
    couleurs le deck demande. D'abord ceux de la collection qui produisent

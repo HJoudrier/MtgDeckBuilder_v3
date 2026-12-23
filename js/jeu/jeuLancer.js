@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuLancer.js — Ce qu'un joueur peut faire de sa priorité, et le faire
+   js/jeu/jeuLancer.js — Ce qu'un joueur peut faire de sa priorité, et le faire
 
    Jouer un terrain, lancer un sort, activer une capacité, équiper. La liste
    des actions légales est ce qu'on propose au joueur à chaque priorité ;
@@ -25,7 +25,7 @@ function estEphemere(def) {
 function coutSort(P, j, o, depuis, imprime) {
   let cout = imprime || (depuis === 'cimetiere' && o.def.flashback ? o.def.flashback
     : depuis === 'exil' && o.def.presage ? o.def.presage : o.def.cout);
-  /* Un coût additionnel en mana qu'une statique impose (js/forgeStatiquesB.js). */
+  /* Un coût additionnel en mana qu'une statique impose (js/forge/regles/forgeStatiquesB.js). */
   if (o.def.hausseMana) cout = sommeMana(cout, o.def.hausseMana);
   let plus = 0, moins = 0;
   if (o.def.params.affinite) moins += champDe(P, j).filter(x => correspond(P, x, {forge: o.def.params.affinite}, o, j)).length;
@@ -69,7 +69,7 @@ function enTournante(P, sl, l) {
 
 /* Le coût d'activation, hors mana, peut-il être payé ? */
 function coutAutrePossible(P, j, o, c) {
-  /* X le plus petit, « tous » ce que porte la carte (js/jeuCoutsX.js). */
+  /* X le plus petit, « tous » ce que porte la carte (js/jeu/jeuCoutsX.js). */
   if (aCoutX(c)) c = coutResolu(c, 0, o);
   if (c.engage && !peutEngagerSoi(P, o)) return false;
   if (c.degage && !o.engage) return false;
@@ -121,7 +121,7 @@ function actionsLegales(P, j) {
   /* Un emblème y loge aussi : ce n'est pas une carte, on ne le lance pas. */
   J.commandement.filter(id => !obj(P, id).jeton).forEach(id => essaie(id, 'commandement'));
   J.cimetiere.forEach(id => { if (lancableDuCimetiere(obj(P, id).def, obj(P, id), P)) essaie(id, 'cimetiere'); });
-  /* Ce qu'une permission laisse jouer d'ailleurs (js/jeuPermis.js). */
+  /* Ce qu'une permission laisse jouer d'ailleurs (js/jeu/jeuPermis.js). */
   cartesPermises(P, j).forEach(({o, depuis}) => {
     if (estType(o, 'land')) { if (terrains && !terrainInterdit(P, j, o, depuis)) r.push({k: 'terrain', id: o.id, depuis}); }
     else essaie(o.id, depuis, 'permis');
@@ -144,7 +144,7 @@ function actionsLegales(P, j) {
   }));
   for (const id of P.champ) {
     const o = obj(P, id);
-    /* « Any player may activate » : la capacité d'un permanent qu'on ne contrôle pas (js/forgeActiveurs.js). */
+    /* « Any player may activate » : la capacité d'un permanent qu'on ne contrôle pas (js/forge/regles/forgeActiveurs.js). */
     const autrui = o.ctrl !== j;
     if (autrui && !capacitesDe(P, o).some(k => activeParAutrui(k, j, o))) continue;
     capacitesDe(P, o).forEach((k, i) => {
@@ -195,8 +195,8 @@ function* choisitCibles(P, j, src, slots, couleurs, extra) {
   const choix = [];
   for (let si = 0; si < slots.length; si++) {
     const sl = slots[si];
-    /* Un contrôleur imposé par le déclencheur (js/forgeEntrees.js). */
-    /* Les cibles qu'un adversaire choisit (« target creature of an opponent's choice they control », Arena) : js/forgeChoisisseur.js. */
+    /* Un contrôleur imposé par le déclencheur (js/forge/regles/forgeEntrees.js). */
+    /* Les cibles qu'un adversaire choisit (« target creature of an opponent's choice they control », Arena) : js/forge/regles/forgeChoisisseur.js. */
     const qui = sl.choisisseur ? yield* adversaireChoisisseur(P, j, src, sl, extra) : j;
     const cands = enTournante(P, sl, candidatsDuControleur(P, sl, ciblesLegales(P, sl, src, j, couleurs), src, j, extra, choix))
       .filter(c => !sl.choisisseur || !sl.controle || (typeof c === 'number' ? (obj(P, c) || {}).ctrl : c.j) === qui);
@@ -204,9 +204,9 @@ function* choisitCibles(P, j, src, slots, couleurs, extra) {
     if (!cands.length) { choix.push([]); continue; }
     const plafond = sl.maxExpr ? Math.max(sl.min, forgeNombre(P, sl.maxExpr, {face: sl.maxFace || {svars: {}}, ctx: {memo: [], memoJ: [], x: (src && src.xAnnonce) || 0, ...(P.ctxCibles || {}), cibles: choix}, src, ctrl: j, op: {}})) : sl.max;
     const max = Math.min(plafond, cands.length);
-    /* « Exactly X targets » : X est annoncé avant les cibles (js/forgeInstantsG.js). */
+    /* « Exactly X targets » : X est annoncé avant les cibles (js/forge/cartes/forgeInstantsG.js). */
     if (sl.minX && cands.length < plafond) return null;
-    /* « Chosen at random » : le hasard choisit, pas le joueur (js/forgeUniquesC.js). */
+    /* « Chosen at random » : le hasard choisit, pas le joueur (js/forge/cartes/forgeUniquesC.js). */
     if (sl.auHasard) { choix.push(restreintCibles(P, sl, melangeHasard(P.rng, cands.slice()).slice(0, max))); continue; }
     const r = yield question(P, qui, 'cibles', cands, {min: sl.minX ? plafond : sl.min, max, multi: true, source: src && src.id, extra: {slot: sl, indice: si, ...extra}});
     const pris = restreintCibles(P, sl, (Array.isArray(r) ? r : [r]).map(i => cands[i]).filter(x => x != null));
@@ -222,7 +222,7 @@ function* prepareEffets(P, j, src, effet, couleurs, extra) {
   if (!effet) return [];
   let options = [{ops: effet.ops, cibles: effet.cibles}];
   if (effet.modes) {
-    /* « An opponent chooses one » (Misfortune, js/forgeRaresO.js). */
+    /* « An opponent chooses one » (Misfortune, js/forge/cartes/forgeRaresO.js). */
     const qui = effet.modes.adverse ? yield* adversaireChoisisseur(P, j, src) : j;
     if (effet.modes.adverse && src && P.cartes[src.cid]) P.cartes[src.cid].choisisseurModes = qui;
     /* « Choose one that hasn't been chosen this game / this turn » : les

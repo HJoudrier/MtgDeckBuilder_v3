@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuEtat.js — Une partie : ses joueurs, ses objets, ses zones
+   js/jeu/jeuEtat.js — Une partie : ses joueurs, ses objets, ses zones
 
    Tout l'état d'une partie vit dans un objet `P`, et nulle part ailleurs :
    les générateurs du moteur ne gardent que des identifiants, et relisent
@@ -23,19 +23,19 @@ function nouvellePartie(cfg) {
     reponses: cfg.consigne ? [] : null, nq: 0, plafondTours: cfg.plafondTours || 25, actionsTour: 0,
     nb: cfg.sieges.length, combat: null, sansCombat: false, finTour: false,
     /* À la table interactive, un temps pour voir chaque objet de la pile
-       avant qu'il se résolve (question « voir », js/jeuPile.js), et les
+       avant qu'il se résolve (question « voir », js/jeu/jeuPile.js), et les
        attaquants et leurs bloqueurs avant que les blessures tombent
-       (js/jeuCombat.js) — une option à part, qu'une partie rangée avant
+       (js/jeu/jeuCombat.js) — une option à part, qu'une partie rangée avant
        elle n'a pas. */
     montre: !!cfg.montre, montreCombat: !!cfg.montreCombat,
-    /* Une partie de simulation relève chaque joueur à la fin de son tour (js/jeuSeries.js). */
+    /* Une partie de simulation relève chaque joueur à la fin de son tour (js/jeu/jeuSeries.js). */
     serie: cfg.series ? {pts: cfg.sieges.map(() => []), base: cfg.sieges.map(() => ({}))} : null
   };
   cfg.sieges.forEach((s, i) => {
     const J = {i, nom: s.nom || ('Joueur ' + (i + 1)), format: s.format || 'perso', vie: s.vie || 20, vieDepart: s.vie || 20, poison: 0, energie: 0,
       pool: {W: 0, U: 0, B: 0, R: 0, G: 0, C: 0}, degatsCmd: {}, taxe: {}, commandants: [], terrainsJoues: 0,
       /* Le paiement manuel, et le droit d'en changer en cours de partie : des sièges humains
-         seulement (js/jeuManaManuel.js). */
+         seulement (js/jeu/jeuManaManuel.js). */
       manuel: !!s.manuel, reglable: !!s.reglable,
       sortsTour: [], elimine: false, raison: null, piocheVide: false, mulligans: 0, tours: 0,
       stats: {terrainsT4: null, cmdTour: null, manaDepense: 0, manaDispo: 0, sorts: 0, degats: 0, degatsCreat: 0, recus: 0}};
@@ -112,9 +112,9 @@ function deplace(P, id, vers, opts = {}) {
   const depuis = o.zone;
   /* Exhumée, elle part en exil où qu'elle aille (règle 702.84a). */
   if (o.exhume && depuis === 'champ' && vers !== 'exil') vers = 'exil';
-  /* Un marqueur de finalité fait de même (Hundred-Battle Veteran, js/forgeFinalite.js). */
+  /* Un marqueur de finalité fait de même (Hundred-Battle Veteran, js/forge/regles/forgeFinalite.js). */
   if (o.marq && o.marq.finality > 0 && depuis === 'champ' && vers === 'cimetiere') vers = 'exil';
-  /* Les remplacements (« exile it instead », js/forgeRemplacements.js). */
+  /* Les remplacements (« exile it instead », js/forge/regles/forgeRemplacements.js). */
   if (vers === 'cimetiere' && typeof destinationRemplacee === 'function') vers = destinationRemplacee(P, o, depuis, vers);
   const lki = depuis === 'champ' ? instantane(P, o) : null;
   retireDe(tableauZone(P, o), id);
@@ -132,7 +132,7 @@ function deplace(P, id, vers, opts = {}) {
   if (depuis === 'champ' && zone === 'cimetiere' && lki.types.includes('creature'))
     emet(P, {t: 'meurt', ancien: id, lki, ctrl: lki.ctrl});
   /* Un jeton hors du champ cesse d'exister — sauf la copie de sort qu'on
-     lance (js/jeuPrepare.js), qui vit sur la pile. */
+     lance (js/jeu/jeuPrepare.js), qui vit sur la pile. */
   if (o.jeton && zone !== 'champ' && !(zone === 'pile' && P.cartes[o.cid].copieSort)) {
     emet(P, {t: 'zone', de: depuis, vers: zone, ancien: id, lki});
     if (depuis === 'champ' && P.effets) hotePart(P, id);
@@ -149,7 +149,7 @@ function deplace(P, id, vers, opts = {}) {
     P.champ.push(n.id);
   } else if (zone === 'pile') {
     /* Un sort sur la pile : l'élément de pile qui le porte est posé par
-       l'appelant (js/jeuLancer.js). */
+       l'appelant (js/jeu/jeuLancer.js). */
   } else if (vers === 'dessous') P.joueurs[o.prop].bibliotheque.unshift(n.id);
   else P.joueurs[o.prop][zone].push(n.id);
   emet(P, {t: 'zone', de: depuis, vers: zone, ancien: id, id: n.id, lki, ...(opts.meule ? {meule: true} : {})});
@@ -157,7 +157,7 @@ function deplace(P, id, vers, opts = {}) {
   if (zone === 'champ') emet(P, {t: 'entre', id: n.id, ctrl: n.ctrl});
   if (depuis === 'champ' && P.effets) hotePart(P, id);
   else if (P.effets && P.effets.length) suiviPart(P, id, depuis);
-  /* Ce qui durait avec lui sur d'autres objets (js/forgeDurees.js). */
+  /* Ce qui durait avec lui sur d'autres objets (js/forge/regles/forgeDurees.js). */
   if (depuis === 'champ' && P.hotesSuivis) hotePartObjets(P, id);
   return n.id;
 }
@@ -169,13 +169,13 @@ function noteEntree(P, de, vers, o) {
   (P.entresTour || (P.entresTour = [])).push({de, vers, o});
 }
 
-/* Un évènement, que la collecte des déclencheurs lira (js/jeuDeclencheurs.js). */
+/* Un évènement, que la collecte des déclencheurs lira (js/jeu/jeuDeclencheurs.js). */
 function emet(P, e) { P.evts.push(e); if (typeof noteHistorique === 'function') noteHistorique(P, e); }
 
 /* Une ligne de journal — rien du tout quand la partie ne se journalise pas,
    ce qui est le cas de toutes celles d'un lot. Le moteur n'écrit pas de
    phrase : il range un message codé, une clé et ses paramètres, que chaque
-   écran traduit dans sa langue (js/langue.js). Un invité anglophone lit
+   écran traduit dans sa langue (js/socle/langue.js). Un invité anglophone lit
    ainsi son anglais face à un hôte francophone. */
 function jn(P, cle, p) { if (P.journal) P.journal.push({t: P.tour, e: P.etape, txt: msg(cle, p)}); }
 
@@ -215,7 +215,7 @@ function champDe(P, j) { return P.champ.map(id => obj(P, id)).filter(o => o.ctrl
 function piocheN(P, j, n) {
   const J = P.joueurs[j];
   for (let k = 0; k < n; k++) {
-    /* « Your opponents can't draw more than one card each turn » (js/forgeStatiquesC.js). */
+    /* « Your opponents can't draw more than one card each turn » (js/forge/regles/forgeStatiquesC.js). */
     if (typeof piocheInterdite === 'function' && piocheInterdite(P, j)) return;
     if (!J.bibliotheque.length) { J.piocheVide = true; return; }
     const id = J.bibliotheque.pop();
@@ -235,7 +235,7 @@ function piocheN(P, j, n) {
 }
 
 /* Une question posée à un joueur : le moteur la rend par `yield`, le pilote
-   la porte à l'agent du joueur et renvoie sa réponse (js/jeuPilote.js). La
+   la porte à l'agent du joueur et renvoie sa réponse (js/jeu/jeuPilote.js). La
    réponse est un indice d'option, ou une liste d'indices quand `max` passe
    un ; `defaut` est ce qu'on retient d'une réponse invalide. */
 function question(P, j, q, options, x = {}) {

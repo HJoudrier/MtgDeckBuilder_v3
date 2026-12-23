@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeInstantsB.js — Les instants : mémoires, tours en plus, combats
+   js/forge/cartes/forgeInstantsB.js — Les instants : mémoires, tours en plus, combats
 
    Lot F101. Ce que les instants d'EDHREC retiennent ou déplacent en route :
    - `Counter | RememberForCounter / RememberCounteredSA` : le sort
@@ -105,7 +105,7 @@ FORGE_API.Proliferate.gen = (g => function* (P, t, env) {
 })(FORGE_API.Proliferate.gen);
 forgeSait('param', 'Proliferate.RememberPut');
 
-/* Hors du champ sans le quitter, avec ce qui leur est attaché (js/forgeEffetsG.js `Phases`). */
+/* Hors du champ sans le quitter, avec ce qui leur est attaché (js/forge/regles/forgeEffetsG.js `Phases`). */
 function metsHorsPhase(P, l) {
   for (const o of l.filter(x => x.zone === 'champ' && !x.lki)) {
     [o, ...P.champ.map(id => obj(P, id)).filter(a => a.att === o.id)].forEach(a => {
@@ -148,7 +148,7 @@ FORGE_API.ImmediateTrigger.gen = (g => function* (P, t, env) {
   const n0 = P.enAttente.length;
   if (t.TriggerAmount == null) yield* g(P, t, env);
   else for (let k = forgeNombre(P, t.TriggerAmount, env); k > 0; k--) yield* g(P, t, env);
-  /* Le déclencheur réflexe garde le contexte de qui l'a créé : « that creature's power » (`Spawner>…`, js/forgeFiltresE.js). */
+  /* Le déclencheur réflexe garde le contexte de qui l'a créé : « that creature's power » (`Spawner>…`, js/forge/lecture/forgeFiltresE.js). */
   P.enAttente.slice(n0).forEach(x => { x.spawner = {evt: env.ctx.evt, sacrifies: (env.ctx.sacrifies || []).slice(), memo: (env.ctx.memo || []).slice(), coutPaye: env.ctx.coutPaye || null}; });
 })(FORGE_API.ImmediateTrigger.gen);
 forgeSait('param', 'ImmediateTrigger.TriggerAmount');
@@ -204,7 +204,7 @@ forgeSait('param', 'Fight.ExcessSVar', 'Fight.ExcessSVarCondition');
 /* —— Un tour en plus, et ce qui s'y passe ————————————————————————————— */
 
 /* Le tour en plus porte son déclencheur retardé : la file garde un objet à la place du numéro du joueur, et
-   `demarreTourEnPlus` le pose quand le tour commence (js/jeuPartie.js). */
+   `demarreTourEnPlus` le pose quand le tour commence (js/jeu/jeuPartie.js). */
 FORGE_API.AddTurn.prepare = (t, op) => {
   if (!t.ExtraTurnDelayedTrigger) return true;
   if (t.SkipUntap) return false;

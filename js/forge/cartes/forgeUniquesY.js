@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesY.js — D'autres tournures rares, suite de js/forgeUniquesX.js
+   js/forge/cartes/forgeUniquesY.js — D'autres tournures rares, suite de js/forge/cartes/forgeUniquesX.js
 
    Lot F291 : le sort qui vous vise, exilé de la pile (Shell of the Last
    Kappa) ; le propriétaire de l'attaquant (Nihiloor) ; le contrôleur de la
@@ -24,14 +24,14 @@
 
 /* Shell of the Last Kappa : « exile target instant or sorcery spell that
    targets you ». Le filtre du sort visé est déjà lu sur tout emplacement
-   (`visant`, js/forgeEffetsI.js) ; seul l'emploi sur ChangeZone manquait. */
+   (`visant`, js/forge/regles/forgeEffetsI.js) ; seul l'emploi sur ChangeZone manquait. */
 forgeSait('param', 'ChangeZone.TargetValidTargeting');
 
 /* —— Des joueurs de l'évènement ——————————————————————————————————————————— */
 
 /* Nihiloor : « that player loses 2 life » — le propriétaire de la créature
    qui attaque. Psychic Purge : le contrôleur du sort ou de la capacité qui
-   a fait défausser, que js/forgeChoixD.js note sur l'évènement. */
+   a fait défausser, que js/forge/lecture/forgeChoixD.js note sur l'évènement. */
 forgeDefinis = (g => function (P, val, env) {
   if (val === 'TriggeredAttackerOwner') {
     const o = objetEvt(P, env.ctx || {});
@@ -105,7 +105,7 @@ forgeSait('filtre', 'NameNotEnchantingEnchantedPlayer');
 /* —— Le lien d'âme imprimé ——————————————————————————————————————————————— */
 
 /* Flowering Lumberknot : « paired with a creature with soulbond » — le
-   mot-clé imprimé, lu comme les autres (js/forgeAvecMots.js). */
+   mot-clé imprimé, lu comme les autres (js/forge/motsCles/forgeAvecMots.js). */
 MOTS_FILTRE.Soulbond = 'Soulbond';
 forgeSait('filtre', 'withSoulbond');
 
@@ -152,7 +152,7 @@ forgeSait('param', 'DestroyAll.NoRegenValid');
 /* —— La cible du parent ——————————————————————————————————————————————————— */
 
 /* Compel Brutality : « deals damage equal to its loyalty » — les marqueurs
-   de la cible du parent, comme ceux de la cible (js/forgeUniquesX.js). */
+   de la cible du parent, comme ceux de la cible (js/forge/cartes/forgeUniquesX.js). */
 exprEtendue = (g => function (P, tete, q, env) {
   const m = tete === 'ParentTargeted' && /^CardCounters\.(\w+)$/.exec(q);
   if (!m) return g(P, tete, q, env);
@@ -194,7 +194,7 @@ FORGE_API.Attach.gen = (g => function* (P, t, env) {
 
 /* Canal Courier : « whenever ~ and another creature attack different
    players ». Le joueur défenseur d'une attaque contre un planeswalker ou
-   une bataille est son contrôleur (`joueurAttaque()`, js/forgeMotsClesD.js). */
+   une bataille est son contrôleur (`joueurAttaque()`, js/forge/motsCles/forgeMotsClesD.js). */
 FORGE_MODES.Attacks = (juge => function (P, t, e, s, env) {
   if (!juge(P, t, e, s, env)) return false;
   if (t.AttackDifferentPlayers !== 'True') return true;
@@ -207,7 +207,7 @@ forgeSait('param', 'Attacks.AttackDifferentPlayers');
 
 /* Disciple of Caelus Nin : « permanents can't phase in » — une statique du
    champ, que le retour au dégagement consulte. Celle d'un effet (The
-   Phasing of Zhalfir) marque déjà ses entrées (js/forgeEnchantementsG.js). */
+   Phasing of Zhalfir) marque déjà ses entrées (js/forge/cartes/forgeEnchantementsG.js). */
 FORGE_STATIQUES.CantPhaseIn = () => {};
 const estDephase = (P, o) => (P.horsPhase || []).some(x => x.id === o.id);
 phasesEntrent = (g => function (P) {

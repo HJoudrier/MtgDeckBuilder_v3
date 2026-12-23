@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEnchantementsE.js — Les enchantements d'EDHREC : des effets au détail (suite)
+   js/forge/cartes/forgeEnchantementsE.js — Les enchantements d'EDHREC : des effets au détail (suite)
 
    Lot F109 :
    - Furious Rise : l'effet qui permet de jouer la carte exilée disparaît
@@ -113,7 +113,7 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
 
 /* —— Chaque sort non-créature a la conspiration ——————————————————————— */
 
-/* Raiding Schemes : une statique qui accorde Conspire aux sorts sur la pile ; les variantes de lancement la lisent (js/forgeMotsClesE.js). */
+/* Raiding Schemes : une statique qui accorde Conspire aux sorts sur la pile ; les variantes de lancement la lisent (js/forge/motsCles/forgeMotsClesE.js). */
 horsChampTenable = (g => function (t) {
   return (t.Mode === 'Continuous' && t.AffectedZone === 'Stack' && t.AddKeyword === 'Conspire' && (!t.EffectZone || t.EffectZone === 'Battlefield')) || g(t);
 })(horsChampTenable);

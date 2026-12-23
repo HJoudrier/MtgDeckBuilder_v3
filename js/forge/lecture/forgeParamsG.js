@@ -1,13 +1,13 @@
 /* =====================================================================
-   js/forgeParamsG.js — Paramètres que le moteur jugeait déjà, filtres de combat
+   js/forge/lecture/forgeParamsG.js — Paramètres que le moteur jugeait déjà, filtres de combat
 
    Lot F138.
    - `Boast`, `ActivationFirstCombat`, `NoResolvingCheck`, `ResolvingCheck`
-     sont lus au niveau de la capacité (js/forgeEffetsP.js, la restriction
+     sont lus au niveau de la capacité (js/forge/regles/forgeEffetsP.js, la restriction
      de phase, l'absence de revérification à la résolution) : seuls leurs
      emplois sur d'autres effets manquaient au registre ;
    - `Pump | CanBlockAny$ True` : la créature peut bloquer tout attaquant
-     qu'elle veut ce tour (un bloc de plus par attaquant, js/forgeParamsD.js) ;
+     qu'elle veut ce tour (un bloc de plus par attaquant, js/forge/lecture/forgeParamsD.js) ;
    - les filtres `attackingAlone` et `blockingAlone` (seul à attaquer, à bloquer),
      `blockedThisCombat` (a bloqué ce combat), `DefendingPlayerCtrl` (contrôlé
      par un joueur que le combat attaque) et `withoutHorsemanship`.

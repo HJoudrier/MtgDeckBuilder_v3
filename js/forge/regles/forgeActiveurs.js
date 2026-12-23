@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeActiveurs.js — « Any player may activate this ability »
+   js/forge/regles/forgeActiveurs.js — « Any player may activate this ability »
 
    Lot F148. `Activator$ Player` (Aether Storm, Excavation, les Glittering,
    Casey Jones…) : la capacité d'un permanent s'active par n'importe quel
@@ -8,11 +8,11 @@
    moteur y met déjà `j`, non le contrôleur du permanent, si bien que
    « you » désigne l'activateur et que le coût se paie de ses ressources.
    - la capacité compilée porte `activateur`, que `actionsLegales()`
-     (js/jeuLancer.js) lit pour proposer l'action au joueur qui n'est pas
+     (js/jeu/jeuLancer.js) lit pour proposer l'action au joueur qui n'est pas
      le contrôleur ;
    - un coût qui engage ou dégage le permanent reste à son contrôleur :
      la règle 602.2 ne laisse payer {T} qu'à qui le contrôle ;
-   - l'IA ne s'en sert jamais sur le permanent d'un autre (js/iaActiveurs.js).
+   - l'IA ne s'en sert jamais sur le permanent d'un autre (js/bots/iaActiveurs.js).
    ===================================================================== */
 
 const ACTIVEURS_FORGE = ['Player', 'Player.Opponent'];

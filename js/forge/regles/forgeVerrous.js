@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeVerrous.js — Ce qu'une statique a choisi, exilé ou empreint
+   js/forge/regles/forgeVerrous.js — Ce qu'une statique a choisi, exilé ou empreint
 
    Lot F344. « Your opponents can't cast spells of the chosen color »
    (Iona), « with mana value equal to the chosen number » (Sanctum Prelate),
    « with the same name as the exiled card » (Ashiok's Erasure) : le filtre
-   d'une statique renvoie à ce que sa source retient. js/forgeInterdits.js et
-   js/forgeStatiques.js lui passent désormais cette source et la zone d'où
+   d'une statique renvoie à ce que sa source retient. js/forge/regles/forgeInterdits.js et
+   js/forge/regles/forgeStatiques.js lui passent désormais cette source et la zone d'où
    part le sort ; ici se lisent les renvois eux-mêmes.
    ===================================================================== */
 

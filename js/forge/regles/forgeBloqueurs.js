@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeBloqueurs.js — Échanger deux bloqueurs
+   js/forge/regles/forgeBloqueurs.js — Échanger deux bloqueurs
 
    Lot F99. Sorrow's Path : « choose two target blocking creatures an
    opponent controls. If each of those creatures could block all creatures

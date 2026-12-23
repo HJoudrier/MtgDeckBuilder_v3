@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeExprJ.js — Chroma, le dessus de la bibliothèque, les scrys, et
+   js/forge/lecture/forgeExprJ.js — Chroma, le dessus de la bibliothèque, les scrys, et
    des conditions de déclencheur sur le mana
 
    Lot F137.

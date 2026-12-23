@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeEntreesB.js — « Ce sort entre avec des marqueurs de plus »
+   js/forge/regles/forgeEntreesB.js — « Ce sort entre avec des marqueurs de plus »
 
    Lot F80. Torgal, Communal Brewing, Summon: Fenrir : un déclencheur de
    lancement pose un effet qui retient le sort (`RememberObjects$
@@ -8,7 +8,7 @@
    ReplaceWith$ … PutCounter | Defined$ ReplacedCard | ETB$ True`). Forge le
    range dans la zone de commandement et l'exile quand le sort quitte la
    pile ; l'effet d'ici disparaît au même moment (`ExileOnMoved$ Stack`),
-   alors le nombre se relève avant le déplacement (js/jeuOpsB.js `metEnJeu`).
+   alors le nombre se relève avant le déplacement (js/jeu/jeuOpsB.js `metEnJeu`).
    Simplification : le nombre retenu (`SetChosenNumber`) se range avec la
    carte hôte ; deux sorts lancés de suite se partagent le dernier.
    ===================================================================== */

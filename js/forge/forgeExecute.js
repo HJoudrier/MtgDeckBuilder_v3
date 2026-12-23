@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeExecute.js — La porte des effets de Forge : `executeForge()`
+   js/forge/forgeExecute.js — La porte des effets de Forge : `executeForge()`
 
    Une table de Forge, résolue : les conditions, le coût payé en route, le
    « may », le « unless pays » et la suite qu'il conditionne, la mémoire de la
    carte source (`Remembered`), puis l'effet lui-même. Séparée de
-   js/forgeEffetsA.js, qui porte le registre des effets et les zones.
+   js/forge/regles/forgeEffetsA.js, qui porte le registre des effets et les zones.
    ===================================================================== */
 
 /* La question d'un coût qu'on offre de payer. Un coût qui n'est qu'un sacrifice se dit par ce qu'on
@@ -94,7 +94,7 @@ function* executeForge(P, op, ctx) {
     P.coutPaye = null;
     if (decl) deplace(P, decl.id, 'exil');
   }
-  /* Le joueur choisi décide lui-même, par sa propre question (js/forgeChoisisseur.js). */
+  /* Le joueur choisi décide lui-même, par sa propre question (js/forge/regles/forgeChoisisseur.js). */
   if ((t.Optional === 'True' || t.OptionalDecider) && !api.optionnel && t.Chooser !== 'ChosenPlayer') {
     /* Celui qui décide est nommé, jamais déduit des cibles. `OptionalDecider$ True` :
        chaque joueur que l'effet touche décide pour lui-même (« each player may draw a card »). */
@@ -103,7 +103,7 @@ function* executeForge(P, op, ctx) {
        lancerait (`Controller$` d'un `Play`) décide, comme Forge le lui demande. */
     const decideur = t.OptionalDecider || (forgeApi(t) === 'Play' && t.Controller) || null;
     const qui = chacun ? joueursForge(P, t, env) : [decideur ? forgeDefinis(P, decideur, env).map(x => joueurDe(x)).find(x => x != null) : ctx.ctrl];
-    /* Ce qu'on a révélé juste avant (Etali : les cartes exilées) se montre avec la question (js/jeuRevelations.js). */
+    /* Ce qu'on a révélé juste avant (Etali : les cartes exilées) se montre avec la question (js/jeu/jeuRevelations.js). */
     const rev = revelationPour(P, null), oui = [];
     for (const j of qui.filter(x => x != null)) {
       const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: op.texte || msg('q.leFaire'), source: ctx.source, extra: {ops: [op], ...(rev ? {revelees: rev} : {})}});
@@ -121,7 +121,7 @@ function* executeForge(P, op, ctx) {
     if (paye === (t.UnlessSwitched !== 'True')) return;
   }
   /* Oublier avant de retenir : « forget all other remembered ». */
-  /* Un effet de masse qui filtre sur la mémoire (`Card.IsRemembered`) l'oublie lui-même, une fois ses objets trouvés (js/forgeInstantsE.js). */
+  /* Un effet de masse qui filtre sur la mémoire (`Card.IsRemembered`) l'oublie lui-même, une fois ses objets trouvés (js/forge/cartes/forgeInstantsE.js). */
   /* Un effet qui déplace la mémoire elle-même (`Defined$ Remembered`, Revival Experiment) la lit d'abord : vidée avant, il ne
      trouverait plus rien. Il ne garde ensuite que ce qu'il a retenu en route (`RememberChanged`). */
   const oublie = t.ForgetOtherRemembered === 'True' || t.ForgetOtherTargets === 'True';

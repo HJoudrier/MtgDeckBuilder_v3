@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeArtefactsC.js — Les artefacts d'EDHREC : de petites pièces
+   js/forge/cartes/forgeArtefactsC.js — Les artefacts d'EDHREC : de petites pièces
 
    Lot F108. Un mécanisme chacun, les plus simples d'abord :
    - Crystalline Giant : un marqueur d'un genre tiré au hasard, parmi ceux
      que la créature n'a pas (`PutCounter | RandomType | UniqueType`) ;
    - Draco : « sacrifice unless you pay {10} » réduit de {2} par type de
      terrain de base — le coût de `UnlessCost` est le nom d'une SVar, que
-     `coutUnless()` lit pour tout nom (js/jeuCoutsX.js) ;
+     `coutUnless()` lit pour tout nom (js/jeu/jeuCoutsX.js) ;
    - Altar of the Pantheon : `Mode$ Devotion`, un point de dévotion de plus
      à chaque couleur ;
    - The Millennium Calendar : `UntapAll`, combien de permanents se sont

@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/statsSection.js — La page « Statistiques » de la collection
+   js/collection/statsSection.js — La page « Statistiques » de la collection
 
-   Le profil de la collection (js/statsProfil.js) mis en page : les
+   Le profil de la collection (js/collection/statsProfil.js) mis en page : les
    archétypes que les thèmes EDHREC y reconnaissent, les rôles, les
    tribus, les mots-clés — puis le bouton du générateur de deck. Sous elle,
-   la section des totaux et de la courbe (`renderC()`, js/stats.js).
+   la section des totaux et de la courbe (`renderC()`, js/collection/stats.js).
 
    Comme l'analyse, la page ne se calcule que sous les yeux : un repeint
    d'ensemble qui la trouve cachée la marque périmée, et `activerOnglet()`

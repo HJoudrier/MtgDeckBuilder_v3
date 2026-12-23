@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/simCollection.js — Ce que le moteur comprend de la collection
+   js/simulation/simCollection.js — Ce que le moteur comprend de la collection
 
    La couverture d'un deck dit si l'on peut le tester ; celle de la
    collection dit ce que le moteur saura jouer **si l'on s'en sert** : la part

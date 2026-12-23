@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeValide.js — Le langage de filtres de Forge
+   js/forge/lecture/forgeValide.js — Le langage de filtres de Forge
 
    Forge désigne les objets et les joueurs par une petite grammaire :
    `Creature.nonToken+YouCtrl,Planeswalker.OppCtrl` — des alternatives
@@ -58,7 +58,7 @@ function forgeFiltre(txt) {
    sous leur famille. */
 function famillesFiltre(txt) {
   const r = [];
-  /* « EACH Aura & Equipment » : chaque morceau est un filtre (js/forgeChaque.js). */
+  /* « EACH Aura & Equipment » : chaque morceau est un filtre (js/forge/regles/forgeChaque.js). */
   if (/^EACH /.test(txt || '')) return [].concat(...txt.slice(5).split(/\s*&\s*/).map(famillesFiltre));
   forgeFiltre(txt).forEach(a => {
     if (!teteConnue(a.tete)) r.push('filtre:' + a.tete);
@@ -165,7 +165,7 @@ function propObjet(P, o, c, p, src, ctrl, env) {
     case 'escaped': return !!o.escaped;
     case 'IsSaddled': return !!P && o.enfourche === P.tour;
     case 'NamedCard': { const k = P && src && choixDe(P, src).nom; return !!k && o.def.nom === k; }
-    /* Un effet garde la carte choisie à sa naissance (js/forgeRemplacementsC.js). */
+    /* Un effet garde la carte choisie à sa naissance (js/forge/regles/forgeRemplacementsC.js). */
     case 'ChosenCard': case 'ChosenCardStrict': return !!(P && src && (src.choisies || choixDe(P, src).cartes || []).includes(o.id));
     case 'ChosenCtrl': return !!(P && src && choixDe(P, src).joueur === tient);
     case 'EnchantedPlayerCtrl': return !!src && src.attJoueur != null && tient === src.attJoueur;
@@ -197,7 +197,7 @@ function propObjet(P, o, c, p, src, ctrl, env) {
     case 'faceUp': return !o.faceCachee;
     case 'YouDontOwn': return o.prop !== ctrl;
     case 'RememberedPlayerCtrl': return !!(env && env.ctx && (env.ctx.memoJ || []).includes(tient));
-    /* L'historique du tour (js/jeuHistorique.js). */
+    /* L'historique du tour (js/jeu/jeuHistorique.js). */
     case 'ThisTurnEntered': return !!P && o.entreTour === P.tour;
     case 'wasDealtDamageThisTurn': return !!P && o.blesseTour === P.tour;
     case 'DamagedBy': return !!P && !!src && o.blesseTour === P.tour && (o.blessePar || []).includes(src.id);
@@ -227,7 +227,7 @@ function propObjet(P, o, c, p, src, ctrl, env) {
       return c.couleurs.includes(FORGE_COULEURS[p.replace('Source', '')]);
     case 'EnchantedControllerCtrl': { const h = P && src && src.att != null ? obj(P, src.att) : null; return !!h && h.ctrl === tient; }
   }
-  /* Monstrueux, incité, ombre (js/forgeDesignations.js). */
+  /* Monstrueux, incité, ombre (js/forge/lecture/forgeDesignations.js). */
   const pd = proprieteDesignee(P, o, p, c, src, ctrl, env);
   if (pd !== undefined) return pd;
   let m;
@@ -238,7 +238,7 @@ function propObjet(P, o, c, p, src, ctrl, env) {
   }
   if ((m = /^(power|toughness|cmc)(GE|LE|GT|LT|EQ|NE)(.+)$/.exec(p))) {
     const v = m[1] === 'cmc' ? mvDe(o) : m[1] === 'power' ? c.force : c.endurance;
-    /* Au choix des cibles, X vient d'être annoncé sur le sort (`xAnnonce`, js/forgeInstantsG.js) : « creature cards with mana value X or less » (Agadeem's Awakening). */
+    /* Au choix des cibles, X vient d'être annoncé sur le sort (`xAnnonce`, js/forge/cartes/forgeInstantsG.js) : « creature cards with mana value X or less » (Agadeem's Awakening). */
     const xAnnonce = src && src.xAnnonce != null ? src.xAnnonce : 0;
     const n = /^-?\d+$/.test(m[3]) ? +m[3] : env ? (m[3] === 'X' && !(env.ctx && env.ctx.x) && !(env.face && env.face.svars.X) ? xAnnonce : forgeNombre(P, m[3], env)) : m[3] === 'X' ? xAnnonce : 0;
     return compareForge(v, m[2], n);
@@ -303,7 +303,7 @@ function forgeValideJoueur(P, j, valid, ctrl, env) {
         case 'EnchantedBy': return !!(env && env.src && env.src.attJoueur === j);
         case 'EnchantedController': { const h = env && env.src && env.src.att != null ? obj(P, env.src.att) : null; return !!h && h.ctrl === j; }
       }
-      /* Les propriétés de joueur de plus (js/forgeFiltresD.js). */
+      /* Les propriétés de joueur de plus (js/forge/lecture/forgeFiltresD.js). */
       return typeof proprieteJoueurEtendue === 'function' && proprieteJoueurEtendue(P, j, p, ctrl, env);
     });
   });

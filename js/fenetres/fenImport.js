@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/fenImport.js — Importer une liste de cartes
+   js/fenetres/fenImport.js — Importer une liste de cartes
 
    Une liste collée depuis n'importe où : MTGO, Moxfield, Archidekt, un export
    de collection. Les formes varient — « 4 Lightning Bolt (M10) 146 », « SB: »,

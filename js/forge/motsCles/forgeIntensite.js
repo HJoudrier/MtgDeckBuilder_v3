@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeIntensite.js — Lot F214 : l'intensité (Alchemy)
+   js/forge/motsCles/forgeIntensite.js — Lot F214 : l'intensité (Alchemy)
 
    « Starting intensity N », puis « intensify by N » : un nombre porté par
    la carte elle-même, et perpétuel — il la suit d'une zone à l'autre, comme

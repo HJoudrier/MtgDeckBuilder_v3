@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/anaVuePalier.js — Le bloc du palier : l'échelle, les critères, les combos
+   js/analyse/anaVuePalier.js — Le bloc du palier : l'échelle, les critères, les combos
 
    L'échelle des cinq paliers d'abord, le palier estimé allumé ; puis chaque
    critère avec ce qu'il compte et le plancher qu'il impose, pour que le

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeManaCompteurs.js — Du mana contre des marqueurs de la source
+   js/forge/regles/forgeManaCompteurs.js — Du mana contre des marqueurs de la source
 
    Lot F99. Crucible of the Spirit Dragon : « {T}, remove X storage counters
    from ~ : add X mana in any combination of colors. Spend this mana only to
@@ -7,7 +7,7 @@
    « {T}, remove a charge counter : add two mana of any one color. Spend this
    mana only to cast kicked spells ».
 
-   Le solveur de js/jeuMana.js sait payer une source pour une option : ces
+   Le solveur de js/jeu/jeuMana.js sait payer une source pour une option : ces
    capacités lui offrent une option par quantité de mana qu'elles peuvent
    verser (`optionsCompteurs()`), la quantité ne dépassant ni les marqueurs
    présents ni cinq — au-delà, les combinaisons de couleurs se compteraient

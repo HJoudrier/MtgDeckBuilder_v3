@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/jouerSection.js — La page « Jouer » : une nouvelle partie
+   js/table/jouerSection.js — La page « Jouer » : une nouvelle partie
 
    On s'y assoit soi-même à la table : son nom, son deck et ce que le moteur
    en comprend, puis les autres sièges — des joueurs automatiques avec un
    deck de l'atelier, ou des invités à distance qui rejoignent par QR code.
    De là, on commence la partie, on rejoint la table qu'un autre héberge, ou
    l'on reprend une partie interrompue. La partie elle-même s'ouvre en plein
-   écran (js/tableRendu.js).
+   écran (js/table/tableRendu.js).
 
    Le salon d'hier était une fenêtre plein écran qui cachait l'atelier ; on
    choisissait son deck sans savoir ce que le moteur en jouerait. La

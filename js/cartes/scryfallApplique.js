@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/scryfallApplique.js — Verser une réponse de Scryfall dans une carte
+   js/cartes/scryfallApplique.js — Verser une réponse de Scryfall dans une carte
 
    La réponse est plus riche que ce que l'atelier garde : on n'en retient que
    ce qui sert, et l'on respecte ce que l'utilisateur a choisi — une

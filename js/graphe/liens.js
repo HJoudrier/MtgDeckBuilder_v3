@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/liens.js — Le tri des liens : interaction précise ou déclencheur large
+   js/graphe/liens.js — Le tri des liens : interaction précise ou déclencheur large
 
    Deux cartes se relient par des liens portés par un concept et un sens — elle
    lui fournit, elle en reçoit. Mais tous ne se valent pas : certains déclencheurs
    prennent le deck entier. Toute carte non-terrain produit « lancement de sort »
    du seul fait d'être lançable, toute permanente produit « arrivée en jeu » du
-   seul fait d'arriver (js/cartes.js, les deux productions posées en fin
+   seul fait d'arriver (js/cartes/cartes.js, les deux productions posées en fin
    d'analyse). Une carte qui se déclenche « quand vous lancez un sort » se relie
    donc à chacun des soixante sorts du deck — et affichait soixante interactions
    pour une seule et même propriété.

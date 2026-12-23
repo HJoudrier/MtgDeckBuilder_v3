@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/analyse.js — Lire une carte : coût, capacités, déclencheurs, effets
+   js/graphe/analyse.js — Lire une carte : coût, capacités, déclencheurs, effets
 
    Deux lectures donnent les capacités d'une carte : celle du texte, ici —
    découper l'anglais en capacités et y reconnaître ce qui déclenche et ce qui
-   est produit (les règles sont dans js/effets.js) —, et celle du script de
-   Forge (js/grapheForge.js), qui lit les mêmes choses déjà rangées.
+   est produit (les règles sont dans js/graphe/effets.js) —, et celle du script de
+   Forge (js/graphe/grapheForge.js), qui lit les mêmes choses déjà rangées.
    `analyze()` choisit, puis `assembleAnalyse()` tire des capacités, quelle
    que soit leur lecture, les arcs, les déclencheurs et les productions, et
    pose en fin de course les deux productions larges que toute carte porte du
@@ -50,7 +50,7 @@ function natureCarte(card) {
 }
 
 /* La lecture que le graphe retient pour une carte : celle du script de Forge
-   quand `lectureForgeDe()` en rend une (js/lectureGraphe.js décide si les
+   quand `lectureForgeDe()` en rend une (js/graphe/lectureGraphe.js décide si les
    scripts sont là et si on les veut), celle du texte sinon. La base livrée
    s'analyse avant que ce module soit chargé : elle est lue dans le texte, puis
    relue quand les scripts arrivent. */
@@ -179,7 +179,7 @@ function assembleAnalyse(card, abilities) {
   /* `intrinseque` : cette production n'est pas un effet, c'est la carte elle-même
      qui est lançable. Ses sous-types sont donc connus et complets — un déclencheur
      restreint à un sous-type peut l'écarter sans hésiter, là où une production
-     d'effet laisse ignorer ce qui sera lancé (`compat()`, js/effets.js). */
+     d'effet laisse ignorer ce qui sera lancé (`compat()`, js/graphe/effets.js). */
   if (!card.isLand && !card.isToken)
     ajouteP('LANCEMENT', 'self', {jeton:false, cmc:card.cmc, sorts:card.typesSort||[],
       types:card.sousTypes||[], sujets:card.typesSort||[], force:card.force,

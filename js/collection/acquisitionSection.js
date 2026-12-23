@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/acquisitionSection.js — La section « Acquisition en cours »
+   js/collection/acquisitionSection.js — La section « Acquisition en cours »
 
    Les cartes commandées et pas encore reçues. Elles ne sont plus dans la
    liste d'achats — on les a achetées — mais pas non plus dans la collection
@@ -8,7 +8,7 @@
    d'achats.
 
    Tant qu'elles sont en route, elles ne pèsent plus sur le budget : les
-   paniers des decks (`js/achats.js`) les comptent comme couvertes.
+   paniers des decks (`js/collection/achats.js`) les comptent comme couvertes.
    ===================================================================== */
 
 function ligneAcquisition(l) {

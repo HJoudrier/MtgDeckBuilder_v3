@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/tableCoups.js — Les coups qui portent
+   js/table/tableCoups.js — Les coups qui portent
 
    Quand les blessures de combat tombent, chaque attaquant prend son élan
    et frappe ce qu'il attaque ou ce qui le bloque, et le bloqueur riposte.
@@ -8,14 +8,14 @@
    touché voit son cartouche trembler, et si c'est soi, toute la table
    tremble et ses bords rougissent.
 
-   Rien de cela ne vient du moteur : comme les sons (js/tableRessenti.js),
+   Rien de cela ne vient du moteur : comme les sons (js/table/tableRessenti.js),
    tout se lit dans la différence entre la vue peinte et la nouvelle — qui
    attaquait qui, qui bloquait qui, qui a pris des blessures, qui a quitté
    le champ, qui a perdu des points de vie. L'invité voit donc les mêmes
    coups que l'hôte. La nouvelle vue est déjà peinte quand les coups
    partent : les points de vie qui baissent gardent leur valeur d'avant
    jusqu'au choc, et une créature qui meurt reste à sa place, sur le
-   calque, jusqu'à ce que le coup l'achève (js/tableMouvements.js la
+   calque, jusqu'à ce que le coup l'achève (js/table/tableMouvements.js la
    retient au lieu de l'envoyer au cimetière).
    ===================================================================== */
 
@@ -240,7 +240,7 @@ function recacheCoups(el) {
 }
 
 /* Le temps que l'hôte laisse aux coups de `n` attaquants avant d'avancer
-   (js/tableHote.js) : les blessures de combat ne doivent pas être
+   (js/table/tableHote.js) : les blessures de combat ne doivent pas être
    repeintes en plein élan. */
 const pauseCoups = n => n ? 900 + 260 * Math.min(n, 6) : 0;
 

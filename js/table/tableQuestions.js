@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/tableQuestions.js — Répondre à une question du moteur, à la main
+   js/table/tableQuestions.js — Répondre à une question du moteur, à la main
 
    La priorité et le combat se règlent sur la ligne de front, au bouton de
-   tour (js/tableFront.js). Le bandeau des questions — au milieu de la table,
+   tour (js/table/tableFront.js). Le bandeau des questions — au milieu de la table,
    entre les adversaires et son propre champ — garde ce qui ne tient pas dans
    un bouton — une cible à prendre dans une liste, X, les modes, oui ou non,
    le mulligan, le mana qu'on engage à la main — et propose ses réponses en
@@ -56,7 +56,7 @@ function basculeChoix(q, s, i) {
 }
 
 /* Un toucher sur une carte de la table : la lever s'il n'y a qu'une façon
-   de la jouer (js/tableLever.js), la choisir si la question l'attend ;
+   de la jouer (js/table/tableLever.js), la choisir si la question l'attend ;
    sinon la voir en grand, avec ce qu'on peut en faire. */
 function clicCarte(id) {
   const q = TABLE.question;
@@ -111,7 +111,7 @@ const TITRES_Q = tableTraduite(['cibles', 'cartes', 'defausse', 'dessous', 'sacr
 /* À quoi se rapporte une question de choix : la carte, en image, et ce qu'elle fait. Sans cela la
    carte a déjà quitté la pile quand on répond, et le joueur répond à une question qu'il ne connaît
    pas. Un toucher sur l'image l'ouvre en grand ; elle reste lisible même si la carte a quitté la table.
-   L'objet qu'on résout est déjà devant, dans le tunnel de la pile, avec son texte (js/tablePile.js) :
+   L'objet qu'on résout est déjà devant, dans le tunnel de la pile, avec son texte (js/table/tablePile.js) :
    le redire ici prenait au bandeau la place de ses choix. Une ligne le nomme, et l'ouvre en grand. */
 function contexteQuestionHTML(q, v) {
   const c = q.contexte;
@@ -127,7 +127,7 @@ function contexteQuestionHTML(q, v) {
 }
 
 /* Une question « oui / non » trop vague (« Le faire ? ») se précise par la carte dont il s'agit.
-   Le texte arrive déjà traduit (js/langue.js, lisMessages) : on le compare à ses traductions. */
+   Le texte arrive déjà traduit (js/socle/langue.js, lisMessages) : on le compare à ses traductions. */
 function titreOui(q) {
   const txt = q.texte || t('q.leFaire');
   const vague = [t('q.leFaire'), t('q.defausser')].includes(txt);

@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeMainVide.js — Hellbent, hors des conditions de capacité
+   js/forge/regles/forgeMainVide.js — Hellbent, hors des conditions de capacité
 
    Lot F177. `Count$Hellbent.3.1` (Captain Kirk : trois modes sans carte en main,
    un seul sinon) et `Phase | Hellbent$ True` (Case of the Crimson Pulse : la
    condition « you have no cards in hand » d'un déclencheur de phase).
-   `conditionForge()` juge déjà le paramètre (js/forgeDeclencheursE.js) ; il ne
+   `conditionForge()` juge déjà le paramètre (js/forge/regles/forgeDeclencheursE.js) ; il ne
    manquait que sa déclaration pour Phase, et la forme chiffrée.
    ===================================================================== */
 

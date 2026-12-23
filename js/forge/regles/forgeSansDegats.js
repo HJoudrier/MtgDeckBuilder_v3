@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeSansDegats.js — « Prevent all damage that would be dealt to ~ »
+   js/forge/regles/forgeSansDegats.js — « Prevent all damage that would be dealt to ~ »
 
    Lot F149. Un mot-clé en toutes lettres (Dawn Elemental, Glittering Lion,
    Cho-Manno…) : la créature ne reçoit jamais de dégâts. La prévention passe
-   par `degatsApresPrevention()` (js/forgeRemplacements.js), qui lit
+   par `degatsApresPrevention()` (js/forge/regles/forgeRemplacements.js), qui lit
    `def.params.sansDegats`. Glittering Lion le perd jusqu'à la fin du tour
    par un `Debuff` dont le « mot-clé » est ce texte même : la perte se
    marque sur l'objet, au tour courant.

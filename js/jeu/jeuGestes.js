@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/jeuGestes.js — Les gestes qui font un évènement : engager, dégager,
+   js/jeu/jeuGestes.js — Les gestes qui font un évènement : engager, dégager,
    poser des marqueurs, cibler
 
    « Whenever ~ becomes tapped », « whenever one or more +1/+1 counters are

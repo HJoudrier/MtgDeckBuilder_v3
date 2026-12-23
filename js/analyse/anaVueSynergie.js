@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/anaVueSynergie.js — Le bloc de la synergie
+   js/analyse/anaVueSynergie.js — Le bloc de la synergie
 
    Le score et ses trois mesures, les axes par où passent les liens, les cartes
    qui tiennent le deck ensemble et celles qui ne parlent à personne — les

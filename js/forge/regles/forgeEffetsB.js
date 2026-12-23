@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeEffetsB.js — Les effets de Forge : regarder la bibliothèque,
+   js/forge/regles/forgeEffetsB.js — Les effets de Forge : regarder la bibliothèque,
    dégâts et vie, retraits, jetons et marqueurs
 
-   Suite de js/forgeEffetsA.js. Chaque effet lit ses paramètres dans la
+   Suite de js/forge/regles/forgeEffetsA.js. Chaque effet lit ses paramètres dans la
    table, ses objets par `objetsForge()` (ce qu'il cible, sinon ce que
    `Defined$` désigne) et ses quantités par `forgeNombre()`, au moment de
    la résolution.

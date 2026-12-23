@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsE.js — Retenir ce qu'un effet de masse a touché
+   js/forge/lecture/forgeParamsE.js — Retenir ce qu'un effet de masse a touché
 
    Lot F133.
    - `TapAll | RememberTapped$ True` : les créatures que l'effet vient
@@ -47,7 +47,7 @@ exprEtendue = (g => function (P, tete, q, env) {
 })(exprEtendue);
 
 /* « If a creature dealt damage this way would die this turn, exile it instead » : la même marque que DealDamage
-   (js/forgeEffetsF.js), posée sur ce que l'effet de masse a blessé, ou sur la cible d'une pompe. */
+   (js/forge/regles/forgeEffetsF.js), posée sur ce que l'effet de masse a blessé, ou sur la cible d'une pompe. */
 for (const api of ['DamageAll', 'Pump']) {
   etendEffet(api, ['ReplaceDyingDefined'], null, function* (P, t, env) {
     if (!t.ReplaceDyingDefined) return;

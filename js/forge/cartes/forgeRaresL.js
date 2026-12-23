@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresL.js — À l'abri d'un joueur, X annoncé avec un sacrifice
+   js/forge/cartes/forgeRaresL.js — À l'abri d'un joueur, X annoncé avec un sacrifice
 
    Lot F336 :
    - la protection contre un joueur (Eon Frolicker, Courageous Resolve,
@@ -63,7 +63,7 @@ forgeSait('kwval', 'protection:player.playeruid_chosenplayeruid:chosenplayername
 /* —— Un X que le coût fixe ————————————————————————————————————————————————————— */
 
 /* « Sacrifice an artifact or creature with mana value X », « return X Swamps » : X n'est pas du mana, et les cibles en dépendent. Une façon de
-   lancer par valeur payable, comme pour un coût alternatif qui annonce X (js/forgeInstantsE.js) ; la façon ordinaire disparaît. */
+   lancer par valeur payable, comme pour un coût alternatif qui annonce X (js/forge/cartes/forgeInstantsE.js) ; la façon ordinaire disparaît. */
 capaciteForge = (g => function (def, face, t, jetons) {
   const m = t.SP && t.DividedAsYouChoose === 'X' && /xPaid/.test(face.svars.X || '') && /^([^<]*?)\s*((?:Sac|Return)<(?:1\/[^>]*cmcEQX[^>]*|X\/[^>]*)>)$/.exec(t.Cost || '');
   if (!m) return !(t.AB && t.Announce === 'X' && /cmcEQX/.test(t.Cost || '')) && g(def, face, t, jetons);

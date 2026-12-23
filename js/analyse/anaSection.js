@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/anaSection.js — L'onglet Analyse
+   js/analyse/anaSection.js — L'onglet Analyse
 
    Tout ce qu'on peut dire du deck ouvert, sur une seule page : la synthèse,
    le palier, la courbe et les types, les couleurs, les mains de départ, la
@@ -11,7 +11,7 @@
    Comme la page des simulations, celle-ci ne se calcule que sous les yeux :
    hors de vue, `renderN()` note seulement qu'elle a vieilli, et
    `activerOnglet()` la repeint en y arrivant. Les parties d'essai, le plus
-   long, sont gardées tant que le deck ne change pas (js/anaTirages.js).
+   long, sont gardées tant que le deck ne change pas (js/analyse/anaTirages.js).
    ===================================================================== */
 
 let ANA_PERIME = true;

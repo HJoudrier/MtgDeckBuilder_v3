@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/sugEdhrec.js — La section EDHREC : ce que les decks recensés recommandent
+   js/suggestions/sugEdhrec.js — La section EDHREC : ce que les decks recensés recommandent
 
    Le panneau du commandant est rendu à part (il ne dépend pas de la
    sélection) ; voici les cartes que les decks recensés recommandent parmi

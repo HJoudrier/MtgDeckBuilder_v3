@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresI.js — Des règles du jeu qu'une carte change seule
+   js/forge/cartes/forgeRaresI.js — Des règles du jeu qu'une carte change seule
 
    Lot F332 :
    - `TapOrUntapAll` (Turnabout, Faces of the Past), `GameDrawn` (Divine

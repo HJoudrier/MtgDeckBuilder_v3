@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeArtefactsD.js — Les artefacts d'EDHREC : l'équipage
+   js/forge/cartes/forgeArtefactsD.js — Les artefacts d'EDHREC : l'équipage
 
    Lot F108. Un véhicule qui s'équipe (crew) :
    - Interface Ace et Hotshot Mechanic : `TapPowerValue`, la valeur d'une
@@ -35,7 +35,7 @@ paieEquipage = function* (P, j, o, n) {
     if (total < n) { pris.push(x); total += valeurEquipage(P, x); }
   });
   pris.forEach(x => engageObjet(P, x));
-  /* Ceux qui ont payé l'équipage ou l'enfourchement (`SaddledThisTurn`, js/forgeFiltresE.js). */
+  /* Ceux qui ont payé l'équipage ou l'enfourchement (`SaddledThisTurn`, js/forge/lecture/forgeFiltresE.js). */
   P.engagesCout = pris.map(x => x.id);
   /* Ce tour-ci : combien de fois, et par qui (les triggers `BecomesCrewed`, `Count$CrewSize`). */
   const dejaCe = o.equipeTour && o.equipeTour.tour === P.tour ? o.equipeTour : {tour: P.tour, n: 0, ids: []};

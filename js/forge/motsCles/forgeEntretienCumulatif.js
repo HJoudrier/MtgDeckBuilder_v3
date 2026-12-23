@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeEntretienCumulatif.js — Cumulative upkeep : les coûts qui sont
+   js/forge/motsCles/forgeEntretienCumulatif.js — Cumulative upkeep : les coûts qui sont
    des effets, et le déclencheur « PayCumulativeUpkeep »
 
    Lot F128. Le moteur sait payer l'entretien cumulatif en mana, en vie, en
-   sacrifices (js/jeuVariantes.js `OPS.cumul`). Reste :
+   sacrifices (js/jeu/jeuVariantes.js `OPS.cumul`). Reste :
    - le mana et la vie ensemble (Infernal Darkness : B et 1 vie) ;
    - le coût qui est un effet : piocher (Psychic Vortex), défausser
      (Vexing Sphinx), exiler le dessus de la bibliothèque (Thought Lash).

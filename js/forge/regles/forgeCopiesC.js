@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/forgeCopiesC.js — Des copies de plus, III (lot F89)
+   js/forge/regles/forgeCopiesC.js — Des copies de plus, III (lot F89)
 
-   Ce que l'effet de copie fait de la copie, en plus de js/forgeCopies.js et
-   js/forgeCopiesB.js :
+   Ce que l'effet de copie fait de la copie, en plus de js/forge/regles/forgeCopies.js et
+   js/forge/regles/forgeCopiesB.js :
    - `RemoveSubTypes$ True` (Imposter Mech, Dino DNA, Taskmaster) : la copie ne
      garde que les sous-types qu'on lui ajoute ;
    - `ChoiceZone$ Graveyard` (Echoing Deeps, Invasion of Amonkhet, Voq) : ce qu'on
@@ -60,6 +60,6 @@ aCopier = (g => function* (P, t, env) {
   return (yield* choisitCartes(P, env.ctrl, ids, 1, msg('qv.copier'), 'cartes', 1)).map(id => obj(P, id));
 })(aCopier);
 
-/* `Clone` lit déjà ce que `defCopie()` fait de ces paramètres (js/forgeCopiesB.js) ; `AddSVars$` ne dit rien de plus
+/* `Clone` lit déjà ce que `defCopie()` fait de ces paramètres (js/forge/regles/forgeCopiesB.js) ; `AddSVars$` ne dit rien de plus
    que les SVars qu'on garde avec le script. */
 forgeSait('param', 'Clone.RemoveCardTypes', 'Clone.AddColors', 'CopyPermanent.AddSVars');

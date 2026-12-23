@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeChoixE.js — « Choose a card type »
+   js/forge/lecture/forgeChoixE.js — « Choose a card type »
 
    Lot F144. `ChooseType | Type$ Card` sans liste : n'importe quel type de
    carte. Le moteur savait déjà proposer la liste des types de carte quand
-   un type était exclu (`InvalidTypes$`, js/forgeChoixD.js) ; une liste
+   un type était exclu (`InvalidTypes$`, js/forge/lecture/forgeChoixD.js) ; une liste
    d'exclusions vide est la même question, et c'est elle qu'on lui passe.
    ===================================================================== */
 

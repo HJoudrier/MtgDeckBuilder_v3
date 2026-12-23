@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeDefausseModes.js — Trois façons de défausser qui ne faisaient rien
+   js/forge/regles/forgeDefausseModes.js — Trois façons de défausser qui ne faisaient rien
 
    `Discard | Mode$ …` se tait devant un mode qu'il ignore, et la
    couverture ne regarde pas la valeur de `Mode$` : Cabal Therapy, Void ou

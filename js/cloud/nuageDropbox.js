@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/nuageDropbox.js — L'adaptateur Dropbox
+   js/cloud/nuageDropbox.js — L'adaptateur Dropbox
 
    Trois raisons l'ont fait préférer aux autres nuages, toutes tenant à ce
    qu'un atelier sans serveur peut faire :

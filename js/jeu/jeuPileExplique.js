@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/jeuPileExplique.js — Dire ce qui est sur la pile, et ce qui se résout
+   js/jeu/jeuPileExplique.js — Dire ce qui est sur la pile, et ce qui se résout
 
    Un joueur qui a la priorité, ou à qui l'on pose une question en pleine
    résolution, doit savoir de quoi il s'agit : quel sort, quelle capacité, de
    qui, avec quelles cibles, et ce qu'elle fait. `descriptionPile()` donne
    cette description d'un élément de pile — c'est ce que la vue du joueur
-   (js/jeuVue.js) emporte, et ce que la table lit pour l'expliquer.
+   (js/jeu/jeuVue.js) emporte, et ce que la table lit pour l'expliquer.
 
    L'élément qu'on résout n'est plus sur la pile : `resoudre()` le retire avant
    de le dérouler. On le garde donc dans `RESOLVANTS` le temps de sa

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeAttaqueVers.js — « target creature attacks target opponent this turn if able »
+   js/forge/regles/forgeAttaqueVers.js — « target creature attacks target opponent this turn if able »
 
    Lot F164. Dulcet Sirens et Ravener posent un effet dont l'unique statique
    est `MustAttack | ValidCreature$ Creature.IsRemembered | MustAttack$

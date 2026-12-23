@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeParamsK.js — Lot F182 : la condition jugée sur la carte qui
+   js/forge/lecture/forgeParamsK.js — Lot F182 : la condition jugée sur la carte qui
    déclenche, et les dégâts qu'elle a reçus ce tour
 
    `CheckOnTriggeredCard$ X GE4` (les Zubera) : la SVar se compte avec
    pour source la carte de l'évènement, non celle qui écoute — c'est la
    même pour « when this dies », pas pour Tunnel Ignus qui écoute les
    terrains d'un autre. `Count$TotalDamageReceivedThisTurn` lit le relevé
-   des dégâts du tour (js/forgeDegatsTour.js), que l'instantané garde
+   des dégâts du tour (js/forge/regles/forgeDegatsTour.js), que l'instantané garde
    désormais : la créature morte de ses blessures les porte encore.
    ===================================================================== */
 

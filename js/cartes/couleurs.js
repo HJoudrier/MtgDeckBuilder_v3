@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/couleurs.js — Le vocabulaire des couleurs
+   js/cartes/couleurs.js — Le vocabulaire des couleurs
 
    Les cent-vingt-quatre combinaisons de mana ont chacune un nom que les joueurs
    emploient — Azorius, Jeskai, Abzan. Cette table les rend, et l'en-tête comme

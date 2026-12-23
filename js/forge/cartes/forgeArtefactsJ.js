@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeArtefactsJ.js — Les artefacts d'EDHREC : les remplacements
+   js/forge/cartes/forgeArtefactsJ.js — Les artefacts d'EDHREC : les remplacements
 
    Lot F108 :
    - Grafdigger's Cage : `Moved | Prevent` — aucune créature n'entre depuis un

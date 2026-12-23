@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/sugListes.js — Le fond commun des trois listes de propositions
+   js/suggestions/sugListes.js — Le fond commun des trois listes de propositions
 
    La partition de la sélection notée, puis ce que les trois sections partagent
    pour la montrer : la clé de pagination d'une catégorie, le corps d'un

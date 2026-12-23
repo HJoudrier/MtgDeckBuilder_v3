@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeCoutsC.js — Ce que les statiques font au coût de jouer et au
+   js/forge/regles/forgeCoutsC.js — Ce que les statiques font au coût de jouer et au
    moment de jouer
 
    Lot F65, ce que demandaient Bolas's Citadel, Valgavoth, Nashi, Gwenom,

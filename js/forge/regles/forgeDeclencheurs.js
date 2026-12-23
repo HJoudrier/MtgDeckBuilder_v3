@@ -1,11 +1,11 @@
 /* =====================================================================
-   js/forgeDeclencheurs.js — Quand une capacité déclenchée de Forge se
+   js/forge/regles/forgeDeclencheurs.js — Quand une capacité déclenchée de Forge se
    déclenche
 
    Un déclencheur de Forge (`T:Mode$ ChangesZone | Origin$ Battlefield |
    Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDraw`) devient
    une écoute `{evt: 'forge', t, face}` ; la collecte du moteur
-   (js/jeuDeclencheurs.js) la confronte ici à chaque évènement émis.
+   (js/jeu/jeuDeclencheurs.js) la confronte ici à chaque évènement émis.
    Chaque mode s'inscrit avec les paramètres qu'il lit.
    ===================================================================== */
 
@@ -130,14 +130,14 @@ function forgeDeclenche(P, ec, e, s) {
   if (!juge) return false;
   if (t.PlayerTurn === 'True' && P.actif !== s.ctrl) return false;
   /* Les loups-garous : aucun sort au tour précédent, ou deux d'un même
-     joueur (js/jeuFacesB.js). */
+     joueur (js/jeu/jeuFacesB.js). */
   const d = P.sortsDernierTour;
   if (t.WerewolfTransformCondition === 'True' && (!d || d.total !== 0)) return false;
   if (t.WerewolfUntransformCondition === 'True' && (!d || d.max < 2)) return false;
   /* « One or more » : une fois par collecte ; « only once each turn » :
      un compte par tour, par source et par déclencheur. */
   /* « When you spend this mana to cast … » : le sort doit avoir été payé, en partie,
-     du mana de cette source (js/forgeManaC.js). */
+     du mana de cette source (js/forge/regles/forgeManaC.js). */
   if (ec.viaMana && e.t === 'lance' && !(((obj(P, e.id) || {}).manaDeSources || []).includes(s.id))) return false;
   if (ec.viaMana && e.t === 'active' && !(([...P.pile].reverse().find(x => x.capacite && x.source === e.id) || {}).manaDeSources || []).includes(s.id)) return false;
   const cle = s.id + '|' + (ec.uid || t.Mode);

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeHideaway.js — Hideaway : cacher une carte, la jouer plus tard
+   js/forge/motsCles/forgeHideaway.js — Hideaway : cacher une carte, la jouer plus tard
 
    « Hideaway 4 — When this enters, look at the top four cards of your
    library, exile one face down, then put the rest on the bottom in a random

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeRaresE.js — Lots F315 et suivants : ce qui manque encore à des
+   js/forge/cartes/forgeRaresE.js — Lots F315 et suivants : ce qui manque encore à des
    cartes isolées
 
    - F315 : retirer des marqueurs d'une carte choisie hors du champ
@@ -19,7 +19,7 @@
 
 /* —— F315 : un marqueur ôté d'une carte en exil ———————————————————————— */
 
-/* Les marqueurs de temps d'une carte suspendue vivent à part (`o.temps`, js/forgeUniquesM.js) : le dernier ôté
+/* Les marqueurs de temps d'une carte suspendue vivent à part (`o.temps`, js/forge/cartes/forgeUniquesM.js) : le dernier ôté
    la fait lancer, comme à l'entretien. Le retrait retenu (`RememberRemoved$`) retient la carte, que
    `Count$RememberedSize` compte : le prolongement général, qui ne lit que la source, n'est pas appelé. */
 const marqueursEnZone = (o, genre) => genre === 'time' && o.suspendu ? (o.temps || 0) : ((o.marq || {})[genre] || 0);
@@ -88,7 +88,7 @@ conditionForge = (g => function (P, t, env) {
 /* « If a permanent with a wind counter on it would untap during its controller's untap step, remove all wind
    counters from it instead » (Freyalise's Winds), ou le remplacement qu'une aura accorde (Bewitching Leechcraft,
    qui dégage elle-même la créature si un marqueur a été ôté). Le dégagement ne se fait pas ; la chaîne se joue
-   juste après, comme les suites de dégâts (`suiteRemplacement()`, js/forgeRemplacementsC.js). Seul le joueur
+   juste après, comme les suites de dégâts (`suiteRemplacement()`, js/forge/regles/forgeRemplacementsC.js). Seul le joueur
    actif dégage : « during its controller's untap step » est toujours vrai ici. */
 const CHAINES_DEGAGEMENT = new WeakMap();
 function chaineDegagement(x) {
@@ -132,7 +132,7 @@ forgeSait('param', 'Untap.ReplaceWith');
 /* « When you cast a creature spell, it gains your choice of prowess or haste » (Swiftspear's Teachings) :
    `Pump | PumpZone$ Stack | Duration$ Permanent`. Le mot attend sur la carte (`auChampMots`, `auChamp` pour un
    mot qui est une capacité), et le permanent qui naît du sort le reçoit par une animation sans fin, comme la
-   mobilisation de Waystone's Guidance (js/forgePompesAccords.js). */
+   mobilisation de Waystone's Guidance (js/forge/regles/forgePompesAccords.js). */
 const motsDeLaPompe = t => String(t.KWChoice || t.KW || '').split(t.KWChoice ? ',' : '&').map(k => k.trim()).filter(Boolean);
 const pompePilePermanente = t => t.PumpZone === 'Stack' && t.Duration === 'Permanent' && !t.NumAtt && !t.NumDef && !(t.KW && t.KWChoice);
 const motPourPermanent = (k, env) => (motsForge(k) || 0) !== 0 || !!capacitesDuMot(k, env || {face: {svars: {}}});
@@ -192,7 +192,7 @@ creeObjet = (g => function (P, cid, prop, zone, ctrl) {
 
 /* « Faeries you control enter with an additional +1/+1 counter on them for each creature type among non-Borg
    creatures you control » (Jean-Luc, Mon Capitaine) : comme le marqueur de plus pour tous
-   (js/forgePlaneswalkersB.js), mais le nombre se calcule quand la créature entre. */
+   (js/forge/cartes/forgePlaneswalkersB.js), mais le nombre se calcule quand la créature entre. */
 formeRemplacement = (g => function (face, r) {
   const b = g(face, r);
   if (b || r.Event !== 'Moved' || r.Destination !== 'Battlefield' || !r.ValidCard || r.ValidCard === 'Card.IsRemembered' || /Self/.test(r.ValidCard) || r.Origin || !r.ReplaceWith) return b;

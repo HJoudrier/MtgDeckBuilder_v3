@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/nuageVersions.js — Revenir à une version d'hier
+   js/cloud/nuageVersions.js — Revenir à une version d'hier
 
    Dropbox garde chaque écriture du fichier comme une révision. L'atelier n'en
    tient aucune copie : l'historique est celui de Dropbox, lu à la demande, et

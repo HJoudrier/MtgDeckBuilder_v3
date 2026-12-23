@@ -1,9 +1,9 @@
 /* =====================================================================
-   js/forgeMarqueursJoueur.js — « Whenever you get one or more {E} »
+   js/forge/regles/forgeMarqueursJoueur.js — « Whenever you get one or more {E} »
 
    Lot F151. Les marqueurs d'un joueur (énergie, poison) ne portent pas sur
    un permanent : `PutCounter` émet pour eux `marqueurJoueur`
-   (js/forgeEffetsB.js), que `CounterAdded` et `CounterAddedOnce | ValidPlayer$`
+   (js/forge/regles/forgeEffetsB.js), que `CounterAdded` et `CounterAddedOnce | ValidPlayer$`
    écoutent (Aether Revolt, Brotherhood Scribe, Fabrication Module…).
    La quantité gagnée se lit comme celle d'un marqueur ordinaire.
    ===================================================================== */

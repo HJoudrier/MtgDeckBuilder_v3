@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeArtefacts.js — Les artefacts d'EDHREC
+   js/forge/cartes/forgeArtefacts.js — Les artefacts d'EDHREC
 
    Lot F106. Ce que les artefacts qui n'étaient pas jouables entièrement
    demandaient, un mécanisme chacun :
    - Whip of Erebos : la créature revenue s'exile si elle quitte le champ
      (`Animate | LeaveBattlefield`) ; Vorpal Sword : `sVars` n'est qu'un
      indice pour l'IA ;
-   - Teferi's Puzzle Box : `ChangeZoneAll | DefinedPlayer` (js/forgeRituelsB.js) ;
+   - Teferi's Puzzle Box : `ChangeZoneAll | DefinedPlayer` (js/forge/cartes/forgeRituelsB.js) ;
    - The Skullspore Nexus : la force totale du lot de créatures mortes ;
    - Aligned Hedron Network : un exil de toutes les créatures « jusqu'à ce que
      la source parte » (`ChangeZoneAll | Duration`) ;

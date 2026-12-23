@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeSoiCimetiere.js — « when ~ is put into your graveyard, exile it »
+   js/forge/regles/forgeSoiCimetiere.js — « when ~ is put into your graveyard, exile it »
 
    Lot F176. `ChangeZone | Origin$ Graveyard | Destination$ Exile` sans
    `Defined$`, joué par le déclencheur d'une carte qui vient de quitter le
    champ (Bone Rattler) : la source du déclencheur est son dernier état connu,
    resté au champ, et non la carte qui l'a remplacée au cimetière. Sans ce
    pas, l'origine ne correspond jamais et rien ne bouge. La carte suivante
-   se retrouve par `suit()` (js/jeuEtat.js), sinon par son identifiant de carte
+   se retrouve par `suit()` (js/jeu/jeuEtat.js), sinon par son identifiant de carte
    dans la zone d'origine du propriétaire.
    ===================================================================== */
 

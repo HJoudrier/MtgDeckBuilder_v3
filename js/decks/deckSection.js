@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/deckSection.js — La section Deck
+   js/decks/deckSection.js — La section Deck
 
    Le commandant en tête, les achats, les jauges de rôle, puis la liste
    principale et les deux annexes, chacune repliable. `evalueDeck()` note les

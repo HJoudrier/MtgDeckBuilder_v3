@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeMarqueursD.js — Déplacer des marqueurs vers une créature qu'on choisit
+   js/forge/regles/forgeMarqueursD.js — Déplacer des marqueurs vers une créature qu'on choisit
 
    Lot F120. `MoveCounter | Source$ Self | ValidDefined$ Creature.Other |
    CounterNum$ Any` (Forgotten Ancient : « move any number of +1/+1 counters

@@ -1,12 +1,12 @@
 /* =====================================================================
-   js/forgeParamsJ.js — Lot F181 : supertypes retirés, attaque seule
+   js/forge/lecture/forgeParamsJ.js — Lot F181 : supertypes retirés, attaque seule
    accordée, « compte comme » depuis le cimetière, le monarque qui contrôle
 
    Les morceaux de statiques que la construction refusait encore. Retirer
    un supertype (`RemoveType$ Legendary`, `Snow`) et donner le contrôle au
-   monarque se jouent dans la couche (js/jeuCouches.js) ; « can only
+   monarque se jouent dans la couche (js/jeu/jeuCouches.js) ; « can only
    attack alone » accordé par une Aura rejoint la limite des attaquants
-   (js/forgeExprF.js). Restent ici les cartes qui comptent pour une autre
+   (js/forge/lecture/forgeExprF.js). Restent ici les cartes qui comptent pour une autre
    au cimetière (Diligent Farmhand pour Muscle Burst, Pardic Firecat pour
    Flame Burst) : la statique ne fait rien d'elle-même, c'est le sort
    compté qui la lit (`hasKeywordCARDNAME count as …`).

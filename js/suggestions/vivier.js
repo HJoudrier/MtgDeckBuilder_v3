@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/vivier.js — Le vivier des candidates, et son empreinte
+   js/suggestions/vivier.js — Le vivier des candidates, et son empreinte
 
    Bâtir le vivier — toutes les cartes qu'on pourrait proposer — puis le noter :
    les séparer permet de noter par tranches, ce dont la barre de progression
@@ -157,13 +157,13 @@ let SUG_MEMO = {sig:null, liste:null};
 function suggestionsAJour() {
   if (!SUG_MEMO.liste) return false;
   /* Un ajout au deck dont on demande encore s'il faut renoter : la sélection
-     vaut pour ce qu'elle est, et le bandeau de js/sugAttente.js pose la question. */
+     vaut pour ce qu'elle est, et le bandeau de js/suggestions/sugAttente.js pose la question. */
   return SUG_MEMO.sig === signatureSuggestions() || suggestionsEnAttente();
 }
 
 function currentSuggestions() {
   if (suggestionsAJour()) return sansCartesDuDeck(SUG_MEMO.liste);
-  /* Le filet du chemin oblique : `graphCards()` (js/graphe.js) demande la
+  /* Le filet du chemin oblique : `graphCards()` (js/graphe/graphe.js) demande la
      sélection depuis n'importe quel onglet quand le graphe est bâti sur les
      propositions. Hors de vue, on rend la dernière connue — périmée, mais
      gratuite — et la page sera reprise à son ouverture. */

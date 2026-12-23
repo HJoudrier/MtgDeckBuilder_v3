@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/nuageFusion.js — Fusionner deux appareils sans rien perdre
+   js/cloud/nuageFusion.js — Fusionner deux appareils sans rien perdre
 
    Deux PC modifient la même collection hors ligne l'un de l'autre. Écraser
    l'un par l'autre — « le dernier qui écrit gagne » — perd du travail sans le

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/simStats.js — Ce qu'on retient d'une partie, et d'un lot
+   js/simulation/simStats.js — Ce qu'on retient d'une partie, et d'un lot
 
    D'une partie, on ne garde que des compteurs : qui a gagné, en combien de
    tours, comment le deck testé a perdu, ses mulligans, son mana, et pour
@@ -98,7 +98,7 @@ function statsCartes(jouees, terrains) {
 
 /* —— Tour après tour ————————————————————————————————————————————————— */
 
-/* Ce que chaque deck de la table a relevé, tour après tour (js/jeuSeries.js) : pour chaque mesure et chaque tour de
+/* Ce que chaque deck de la table a relevé, tour après tour (js/jeu/jeuSeries.js) : pour chaque mesure et chaque tour de
    ce joueur, le nombre de parties qui l'ont atteint, la somme et la somme des carrés — de quoi donner la moyenne et
    l'écart-type sans garder une ligne par partie, qu'un lot de cent mille parties ne pourrait pas ranger. */
 function nouvelleSerie(N) { return Array.from({length: N}, () => MESURES_SERIE.map(() => [])); }

@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeUniquesN.js — Des tournures qui ne reviennent que sur deux ou trois cartes
+   js/forge/cartes/forgeUniquesN.js — Des tournures qui ne reviennent que sur deux ou trois cartes
 
    Lot F233 :
    - `ChooseCard | EachBasicType$ True` (Global Ruin, Planar Overlay,
@@ -11,7 +11,7 @@
    - `Play | ManaConversion$ AnyType->AnyType` (Tinybones, Quistis Trepe) :
      le sort lancé ainsi se paie avec du mana de n'importe quel type ;
    - `CopySpellAbility | TargetValidTargeting$` : le sort visé doit viser ce
-     qu'on dit, comme pour Counter (js/forgeEffetsI.js) ;
+     qu'on dit, comme pour Counter (js/forge/regles/forgeEffetsI.js) ;
    - `LookAt` : regarder une créature face cachée. Le journal est commun à la
      table : ce que l'on y lit, l'adversaire le lit aussi ;
    - `ChangeZoneAll | Imprint$ True` (Glimpse of Tomorrow, Warp World,
@@ -133,7 +133,7 @@ forgeSait('param', 'ChangeZoneAll.Imprint');
 /* —— F234 : incorporer un coût, pour toujours ————————————————————————— */
 
 /* « That card perpetually incorporates {1}{G} » : le coût s'allonge et les couleurs suivent. Comme la
-   spécialisation (js/forgeSpecialisation.js), la carte change de définition, et l'objet avec elle. */
+   spécialisation (js/forge/motsCles/forgeSpecialisation.js), la carte change de définition, et l'objet avec elle. */
 function incorporeCout(P, o, texte) {
   const k = P.cartes[o.cid], ajout = coutMana(String(texte).split(/\s+/).filter(Boolean).map(s => '{' + s + '}').join(''));
   if (!k || !ajout) return;

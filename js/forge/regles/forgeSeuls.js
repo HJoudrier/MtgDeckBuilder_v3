@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeSeuls.js — « Can't attack alone », « can't block alone »
+   js/forge/regles/forgeSeuls.js — « Can't attack alone », « can't block alone »
 
    Lot F126. Trois mots-clés en toutes lettres (Bonded Construct, Ember Beast,
    Craven Hulk) : la créature n'attaque pas si elle est la seule à attaquer,

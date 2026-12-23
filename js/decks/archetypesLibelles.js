@@ -1,8 +1,8 @@
 /* =====================================================================
-   js/archetypesLibelles.js — Le nom français des thèmes EDHREC
+   js/decks/archetypesLibelles.js — Le nom français des thèmes EDHREC
 
    La liste des thèmes et l'appartenance des cartes viennent d'EDHREC
-   (js/edhrecThemes.js) ; les deux tables ci-dessous ne servent qu'à
+   (js/suggestions/edhrecThemes.js) ; les deux tables ci-dessous ne servent qu'à
    l'affichage : un libellé pour les thèmes les plus courants, et une phrase
    disant ce que l'archétype fait. Leurs textes vivent dans les dictionnaires
    (`arch.label.*`, `arch.resume.*`, js/versions) ; ces tables n'en gardent

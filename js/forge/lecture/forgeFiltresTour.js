@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeFiltresTour.js — des filtres qui se lisent sur le tour ou la pile
+   js/forge/lecture/forgeFiltresTour.js — des filtres qui se lisent sur le tour ou la pile
 
    Lot F176. Cinq propriétés de filtre Forge :
    - `TopGraveyard` : la carte du dessus d'un cimetière (Bosium Strip, Soldevi

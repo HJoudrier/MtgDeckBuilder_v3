@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeBoucliersSuite.js — « If damage is prevented this way… »
+   js/forge/regles/forgeBoucliersSuite.js — « If damage is prevented this way… »
 
    Lot F343. `PreventDamage | PreventionSubAbility$ X` : le bouclier fait
    quelque chose de ce qu'il arrête — autant de marqueurs (Temper, Test of

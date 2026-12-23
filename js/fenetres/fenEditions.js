@@ -1,14 +1,14 @@
 /* =====================================================================
-   js/fenEditions.js — La fenêtre des éditions d'une carte
+   js/fenetres/fenEditions.js — La fenêtre des éditions d'une carte
 
    La fiche ne montre qu'un visuel, celui que la carte porte. Sous lui, un
    bouton dit combien d'exemplaires on possède, et mène ici : une grille de
    toutes les éditions que Scryfall publie ; sous chacune, « 2x ECL n°241 »
    dit combien on en possède. Les cartes y ont la taille de celles de la grille
-   d'où l'on vient (`largeurCarteGrille()`, js/ficheVisuel.js), et leur prix
+   d'où l'on vient (`largeurCarteGrille()`, js/interface/ficheVisuel.js), et leur prix
    d'achat estimé sous la légende, selon les préférences du budget.
    Toucher une édition la retient : son illustration devient celle de la carte
-   (`choisirVersion()`, js/versions.js), et son halo doré passe de l'une à
+   (`choisirVersion()`, js/cloud/versions.js), et son halo doré passe de l'une à
    l'autre sans que la grille soit réécrite, pour que le lecteur ne perde pas
    sa place au milieu de quarante vignettes.
 

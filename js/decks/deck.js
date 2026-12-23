@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/deck.js — Ce qu'il y a dans le deck, et les gestes qui l'y mettent
+   js/decks/deck.js — Ce qu'il y a dans le deck, et les gestes qui l'y mettent
 
    `S.deck` associe un nom à un nombre d'exemplaires ; tout ce qui raisonne par
    carte passe par `deckEntries()`, car deux clés peuvent viser la même carte —

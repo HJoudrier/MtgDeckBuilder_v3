@@ -1,5 +1,5 @@
 /* =====================================================================
-   La table interactive (js/table*.js).
+   La table interactive (js/table/*.js).
 
    Une feuille à part : la table est un écran à elle, plein, qui n'emprunte
    à l'atelier que ses couleurs, ses boutons et ses pastilles de mana. Comme
@@ -98,7 +98,7 @@ body.table-ouverte{overflow:hidden}
 .tc.attaque .tc-corps{box-shadow:0 0 0 2px var(--bad),0 0 10px var(--bad-a)}
 .tc.attaque.choisi .tc-corps,.tc.attaque.choix .tc-corps{box-shadow:0 0 0 3px var(--bad),0 0 12px var(--bad)}
 
-/* Bloquer en glissant (js/tableBloque.js) : la créature tenue s'efface à sa
+/* Bloquer en glissant (js/table/tableBloque.js) : la créature tenue s'efface à sa
    place, sa copie suit le pointeur, les attaquants qu'elle peut bloquer
    brillent. Sous le doigt, la carte ne défile plus : sans cela le navigateur
    prendrait le geste pour le défilement de sa rangée. */
@@ -278,7 +278,7 @@ button.tj-zone{border:1px solid var(--line);border-radius:var(--r-sm);background
   .tl-carte{--w:300px}
 }
 
-/* La carte dont parle une question (js/tableQuestions.js). */
+/* La carte dont parle une question (js/table/tableQuestions.js). */
 .tq-ctx{display:flex;gap:10px;align-items:flex-start;padding:4px 8px;margin-bottom:5px;border-left:3px solid var(--brass);background:var(--panel2)}
 .tq-ctx .tc{margin-bottom:2px}
 .tq-ctx-corps{min-width:0;flex:1}
@@ -293,7 +293,7 @@ button.tj-zone{border:1px solid var(--line);border-radius:var(--r-sm);background
 .tr-annule{white-space:nowrap}
 
 /* Le texte français d'une carte, posé sur la zone de texte de son visuel
-   anglais (js/cartesFr.js). Ses mesures suivent la largeur de la carte
+   anglais (js/cartes/cartesFr.js). Ses mesures suivent la largeur de la carte
    (unités cqw) ; trop petite pour qu'on la lise, la carte ne le montre pas. */
 .tc-corps,.fr-carte{container-type:inline-size}
 .fr-carte{position:relative;display:block;width:100%}

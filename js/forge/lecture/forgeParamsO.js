@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeParamsO.js — Lot F186 : couleurs comptées, combat et marqueurs
+   js/forge/lecture/forgeParamsO.js — Lot F186 : couleurs comptées, combat et marqueurs
 
    - `numColorsEQ2`, `numColorsEQX` : exactement tant de couleurs (Niv-Mizzet
      Supreme, Invasion of Ravnica, Evolving Door).
@@ -107,7 +107,7 @@ forgeSait('expr', 'Equipped$CardCounters', 'Count$CardBasePower', 'Count$wasCast
 
 /* —— La protection qu'accorde une statique —————————————————————————————— */
 
-/* Les couleurs et les filtres d'une protection, lus comme le fait la carte qui l'imprime (js/forgeMotsCles.js `motCleForge()`). */
+/* Les couleurs et les filtres d'une protection, lus comme le fait la carte qui l'imprime (js/forge/motsCles/forgeMotsCles.js `motCleForge()`). */
 function protectionsDuMot(kw) {
   const d = {mots: 0, params: {}};
   return motCleForge(d, kw, null, null) && (d.mots & MOT.PROTECTION) ? d.params : null;

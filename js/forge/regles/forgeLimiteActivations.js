@@ -1,5 +1,5 @@
 /* =====================================================================
-   js/forgeLimiteActivations.js — « si cette capacité a été activée quatre fois ce tour »
+   js/forge/regles/forgeLimiteActivations.js — « si cette capacité a été activée quatre fois ce tour »
 
    Lot F155. `ConditionActivationLimit$ GE4` (Dragon Whelp, Farrelite Priest,
    Initiates of the Ebon Hand) garde un effet joint à la capacité : il n'agit

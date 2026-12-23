@@ -1,10 +1,10 @@
 /* =====================================================================
-   js/forgeCout.js — Lire un coût de Forge
+   js/forge/regles/forgeCout.js — Lire un coût de Forge
 
    `Cost$ 2 R T Sac<1/Creature.Other/another creature> PayLife<2>` : du
    mana, `T` pour s'engager, `Q` pour se dégager, puis des morceaux
    `Nom<n/type>`. On rend le coût dans la forme que le moteur paie déjà
-   (js/jeuActions.js `paieAutre()`), et `null` si un seul morceau est
+   (js/jeu/jeuActions.js `paieAutre()`), et `null` si un seul morceau est
    inconnu : une capacité dont on ignore une part du prix serait gratuite
    pour le moteur, donc plus forte qu'elle n'est.
    ===================================================================== */
@@ -39,7 +39,7 @@ function coutForge(txt) {
     if (m === 'Forage') { cout.exileCimetiere = {n: 3, desc: descForge('Card'), forage: true}; continue; }
     const tout = /^(\w+)<([^>]*)>$/.exec(m), parts = tout ? tout[2].split('/') : [];
     /* Une quantité X (« remove X storage counters », « pay X life ») : X se
-       choisit à l'activation, ou c'est celui du sort (js/jeuCoutsX.js). */
+       choisit à l'activation, ou c'est celui du sort (js/jeu/jeuCoutsX.js). */
     const nb = /^\d+$/.test(parts[0] || '') ? +parts[0] : parts[0] === 'X' && X_COUTS_B.includes((tout || [])[1]) ? 'X' : null;
     if (tout && COUTS_B[tout[1]]) { if (nb == null && !/^(Exert|RevealChosen)$/.test(tout[1])) return null; if (!COUTS_B[tout[1]](cout, nb, parts, mana)) return null; continue; }
     const k = /^(\w+)<([^/>]+)(?:\/([^/>]+))?(?:\/[^>]*)?>$/.exec(m);
@@ -88,7 +88,7 @@ function coutForge(txt) {
         if (g === 'loyaute') { loyaute = n === 'X' ? 'X' : typeof n === 'number' ? (k[1] === 'AddCounter' ? n : -n) : null; if (loyaute == null) return null; break; }
         /* Poser un marqueur sur la carte elle-même (« put a -1/-1 counter on
            CARDNAME »). Retirer X marqueurs, ou tous. */
-        /* « Put a -1/-1 counter on a creature you control » : sur un autre permanent que la source (js/forgeRaresH.js). */
+        /* « Put a -1/-1 counter on a creature you control » : sur un autre permanent que la source (js/forge/cartes/forgeRaresH.js). */
         if (k[1] === 'AddCounter' && parts.length >= 3) { if (nb == null) return null; cout.marqueSur = {genre: g, n: nb, desc: descForge(parts[2])}; break; }
         if (k[1] === 'AddCounter') { if (typeof n !== 'number' || m.split('/').length !== 2) return null; cout.ajoute = {genre: g, n}; break; }
         if (!nx && n !== 'All') return null;
@@ -117,14 +117,14 @@ function coutForge(txt) {
   return {cout, loyaute};
 }
 
-/* Les morceaux de coût de plus (js/jeuCoutsB.js les paie). Rendent faux
+/* Les morceaux de coût de plus (js/jeu/jeuCoutsB.js les paie). Rendent faux
    pour une forme qu'on ne sait pas payer. */
 const COUTS_B = {
   DamageYou: (c, n) => { c.vie = (c.vie || 0) + n; return true; },
   Mill: (c, n) => { c.meule = n; return true; },
   ExileFromTop: (c, n) => { c.exileDessus = n; return true; },
   /* « You may exile it » : la carte déclenchante, dans son cimetière
-     (js/forgeExecute.js `executeForge()` la juge et l'exile). */
+     (js/forge/forgeExecute.js `executeForge()` la juge et l'exile). */
   ExileAnyGrave: (c, n, p) => /^Card\.Triggered(New)?Card$/.test(p[1] || '') ? (c.exileDeclencheur = true) : !/Triggered/.test(p[1] || '') && (c.exileTousCim = {n, desc: descForge(p[1] || 'Card')}),
   RemoveAnyCounter: (c, n, p) => (c.retireAny = {n, genre: p[1] && p[1] !== 'Any' ? genreMarqueur(p[1]) : null,
     soi: /^(CARDNAME|NICKNAME|Self)$/.test(p[2] || ''), desc: /^(CARDNAME|NICKNAME|Self)$/.test(p[2] || '') ? null : descForge(p[2] || 'Permanent')}),
@@ -132,7 +132,7 @@ const COUTS_B = {
   Blight: (c, n) => { c.fletrit = n; return true; },
   CollectEvidence: (c, n) => { c.indices = n; return true; },
   Waterbend: (c, n, p, mana) => { mana.push(String(n)); return true; },
-  /* « A card exiled with ~ » : cherchée dans l'exil de chaque joueur (js/jeuCoutsB.js). */
+  /* « A card exiled with ~ » : cherchée dans l'exil de chaque joueur (js/jeu/jeuCoutsB.js). */
   ExiledMoveToGrave: (c, n, p) => !/Triggered/.test(p[1] || '') && (c.exilVersCim = {n, desc: descForge(p[1] || 'Card'), avecSource: /ExiledWithSource/.test(p[1] || '')}),
   Behold: (c, n, p) => !/Chosen/.test(p[1] || '') && (c.contemple = {n, desc: descForge(p[1] || 'Card')}),
   PutCardToLibFromGrave: (c, n, p) => (c.versBib = {n, desc: descForge(String(p[2] || 'Card').split(';')[0])}),
@@ -142,12 +142,12 @@ const COUTS_B = {
 /* Les morceaux de COUTS_B qui savent une quantité X. */
 const X_COUTS_B = ['RemoveAnyCounter', 'Blight', 'CollectEvidence', 'Waterbend', 'ExileFromTop', 'Mill'];
 
-/* `Y`, `Z`, `N` : un « unless … pays » calculé (js/jeuCoutsX.js `coutUnless()`). */
+/* `Y`, `Z`, `N` : un « unless … pays » calculé (js/jeu/jeuCoutsX.js `coutUnless()`). */
 forgeSait('cout', 'Y', 'Z', 'N');
 forgeSait('cout', 'T', 'Q', 'Sac', 'PayLife', 'Discard', 'ExileFromHand', 'Mandatory', 'XMin1', 'Forage', ...Object.keys(COUTS_B), 'SubCounter', 'AddCounter', 'tapXType', 'untapYType', 'Exile', 'ExileFromGrave',
   'Return', 'Reveal', 'PayEnergy', 'Draw');
 
-/* Le mana reflété (js/jeuMana.js `manaReflete()`), et le déclencheur de
+/* Le mana reflété (js/jeu/jeuMana.js `manaReflete()`), et le déclencheur de
    mana qui monte sur la pile au lieu de se résoudre tout de suite :
    simplification annoncée. */
 forgeSait('api', 'ManaReflected');
