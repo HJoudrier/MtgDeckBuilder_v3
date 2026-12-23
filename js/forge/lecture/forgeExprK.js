@@ -43,8 +43,8 @@ function coupsDuTour(P, deQui, aQui, env) {
 
 /* Le mana d'un entretien cumulatif se compte par couleur (Balduvian Fallen). */
 paieMana = (g => function (P, j, cout, x, pour) {
-  if (!P.cumulEn || pour) return g(P, j, cout, x, pour);
-  const q = {}, r = g(P, j, cout, x, q);
+  if (!P.cumulEn || (pour && !pour.cumul)) return g(P, j, cout, x, pour);
+  const q = {cumul: true}, r = g(P, j, cout, x, q);
   if (r) P.cumulMana = q.depense || {};
   return r;
 })(paieMana);

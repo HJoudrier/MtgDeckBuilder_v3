@@ -20,5 +20,5 @@ activationInterdite = (g => function (P, j, o, k) {
   if (g(P, j, o, k)) return true;
   const mini = xMinDe(k);
   if (!mini || k.genre !== 'activee' || !k.cout || !k.cout.mana || !k.cout.mana.x) return false;
-  return maxX(P, j, capaciteReduite(P, j, o, k).cout.mana) < mini;
+  return maxX(P, j, capaciteReduite(P, j, o, k).cout.mana, {capacite: o, cap: k}) < mini;
 })(activationInterdite);

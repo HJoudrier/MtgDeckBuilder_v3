@@ -28,7 +28,7 @@ retournable = (g => function (P, j, o) {
 retourne = (g => function* (P, j, a) {
   const o = obj(P, a.id), m = o && o.vraieDef && o.vraieDef.morph;
   if (!m || !m.autre) return yield* g(P, j, a);
-  if (!retournable(P, j, o) || !paieMana(P, j, m.cout, 0, {capacite: o})) return false;
+  if (!retournable(P, j, o) || !paieMana(P, j, m.cout, 0, {retourne: o})) return false;
   yield* paieAutre(P, j, o, m.autre);
   retourneFace(P, o);
   return true;

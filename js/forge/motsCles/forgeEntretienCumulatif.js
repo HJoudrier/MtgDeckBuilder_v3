@@ -74,9 +74,9 @@ function* cumulMixte(P, ctx, s, m) {
   const k = s.marq.age;
   let c = coutManaVide();
   for (let i = 0; i < k; i++) c = sommeMana(c, m.mana);
-  if (planPaiement(P, ctx.ctrl, c, 0) && P.joueurs[ctx.ctrl].vie > m.vie * k) {
+  if (planPaiement(P, ctx.ctrl, c, 0, {cumul: true}) && P.joueurs[ctx.ctrl].vie > m.vie * k) {
     const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.entretien', {carte: s.def.nom, k}), source: s.id, extra: {saufForge: {contre: false}}});
-    if (r === 1 && paieMana(P, ctx.ctrl, c, 0)) { yield* paieAutre(P, ctx.ctrl, s, {vie: m.vie * k}); return; }
+    if (r === 1 && paieMana(P, ctx.ctrl, c, 0, {cumul: true})) { yield* paieAutre(P, ctx.ctrl, s, {vie: m.vie * k}); return; }
   }
   sacrifie(P, s.id);
 }

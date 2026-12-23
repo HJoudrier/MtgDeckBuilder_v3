@@ -83,6 +83,9 @@ function reduit(o, c, creatures, m) {
   return o.def.params.delve ? moinsGenerique(r, m) : r;
 }
 
+/* La façon de lancer dont on juge le coût : un mana peut ne payer que celle-là (js/forge/regles/forgeManaUsages.js). */
+let VARIANTE_ESSAYEE = null;
+
 /* Un coût en mana est-il payable, réductions comprises ? */
 function payableAvec(P, j, o, mana, x) {
   if (planPaiement(P, j, mana, x, {sort: o})) return true;
@@ -101,7 +104,11 @@ function payableAvec(P, j, o, mana, x) {
 function variantesSort(P, j, o, depuis) {
   const d = o.def, r = [];
   const essaie = (variante, mana, autre, def) => {
-    if (autre === undefined || !payableAvec(P, j, o, mana, 0)) return;
+    if (autre === undefined) return;
+    VARIANTE_ESSAYEE = variante;
+    let ok;
+    try { ok = payableAvec(P, j, o, mana, 0); } finally { VARIANTE_ESSAYEE = null; }
+    if (!ok) return;
     if (autre && !coutAutrePossible(P, j, o, autre)) return;
     r.push({variante, mana, autre, def: def || null});
   };
@@ -182,7 +189,7 @@ function* paieReductions(P, j, o, mana, x) {
    suivant. */
 function* presage(P, j, a) {
   const o = obj(P, a.id);
-  if (!o || o.zone !== 'main' || !paieMana(P, j, coutPresager(P, j), 0)) return false;
+  if (!o || o.zone !== 'main' || !paieMana(P, j, coutPresager(P, j), 0, {presage: true})) return false;
   const n = deplace(P, a.id, 'exil');
   obj(P, n).presageTour = P.tour;
   jn(P, 'jn.presage', {jo: P.joueurs[j].nom});
@@ -294,10 +301,10 @@ OPS.cumul = function* (P, op, ctx) {
   if (s.def.cumulAutre) return yield* cumulAutre(P, ctx, s);
   let c = coutManaVide();
   for (let k = 0; k < s.marq.age; k++) c = sommeMana(c, s.def.cumul);
-  if (planPaiement(P, ctx.ctrl, c, 0)) {
+  if (planPaiement(P, ctx.ctrl, c, 0, {cumul: true})) {
     const r = yield question(P, ctx.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.entretien', {carte: s.def.nom, k: s.marq.age}), source: s.id,
       extra: {saufForge: {contre: false}}});
-    if (r === 1 && paieMana(P, ctx.ctrl, c, 0)) return;
+    if (r === 1 && paieMana(P, ctx.ctrl, c, 0, {cumul: true})) return;
   }
   sacrifie(P, s.id);
 };

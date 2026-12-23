@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2728 fonctions**, 646 modules, 4244 Ko de JavaScript.
+**2735 fonctions**, 648 modules, 4255 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -25,7 +25,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres3.js`](#jsversionsfrfenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversionsfrmagicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
 | [`versions/fr/moteur.js`](#jsversionsfrmoteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 328 |
-| [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 121 |
+| [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 127 |
 | [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -41,7 +41,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres3.js`](#jsversionsenfenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversionsenmagicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
 | [`versions/en/moteur.js`](#jsversionsenmoteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 328 |
-| [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 121 |
+| [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 127 |
 | [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
@@ -97,8 +97,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuDeclencheurs.js`](#jsjeujeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeu/jeuEtatsDeJeu.js`](#jsjeujeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 3 | 102 |
 | [`jeu/jeuLancer.js`](#jsjeujeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 286 |
-| [`jeu/jeuActions.js`](#jsjeujeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 300 |
-| [`jeu/jeuVariantes.js`](#jsjeujeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 304 |
+| [`jeu/jeuActions.js`](#jsjeujeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 303 |
+| [`jeu/jeuVariantes.js`](#jsjeujeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 311 |
 | [`jeu/jeuVariantesB.js`](#jsjeujeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
 | [`jeu/jeuCoutsB.js`](#jsjeujeucoutsbjs) | Les morceaux de coût de plus | 5 | 87 |
 | [`jeu/jeuCoutsX.js`](#jsjeujeucoutsxjs) | Les coûts dont la quantité est X, et ceux qui | 11 | 140 |
@@ -476,6 +476,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeCopiesFormes.js`](#jsforgereglesforgecopiesformesjs) | Des copies de sorts retouchées | 1 | 133 |
 | [`forge/regles/forgeViesEchangees.js`](#jsforgereglesforgeviesechangeesjs) | Un total de vie qu'on fixe | 1 | 34 |
 | [`forge/regles/forgeCommandantsRares.js`](#jsforgereglesforgecommandantsraresjs) | Une ligne manquante, une carte | 2 | 181 |
+| [`forge/regles/forgeManaUsages.js`](#jsforgereglesforgemanausagesjs) | Ce qu'un mana restreint paie, au-delà d'un type de sort | 6 | 117 |
+| [`forge/regles/forgePourQui.js`](#jsforgereglesforgepourquijs) | L'effet va au joueur que la carte nomme | 1 | 56 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -741,7 +743,7 @@ Le dictionnaire français : les messages du moteur : journal, libellés, questio
 
 ## js/versions/fr/moteur2.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 121 lignes, 5.1 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 127 lignes, 5.4 Ko.*
 
 ## js/versions/fr/table.js
 
@@ -805,7 +807,7 @@ Le dictionnaire anglais : les messages du moteur : journal, libellés, questions
 
 ## js/versions/en/moteur2.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 121 lignes, 4.8 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 127 lignes, 5.1 Ko.*
 
 ## js/versions/en/table.js
 
@@ -1844,12 +1846,12 @@ Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 286 lign
 
 ## js/jeu/jeuActions.js
 
-Exécuter une action choisie à la priorité. *7 fonctions, 300 lignes, 17 Ko.*
+Exécuter une action choisie à la priorité. *7 fonctions, 303 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `paieAutre(P, j, o, c)` | Payer la part d'un coût qui n'est pas du mana : engager, sacrifier, défausser, payer de la vie, retirer des marqueurs. |
-| `maxX(P, j, cout)` | Le plus grand X qu'un joueur peut payer en plus d'un coût. |
+| `maxX(P, j, cout, pour)` | Le plus grand X qu'un joueur peut payer en plus d'un coût ; `pour` dit ce qu'on paie, sans quoi un mana restreint n'y compterait pas. |
 | `lanceSort(P, j, a)` | Lancer un sort. Rend vrai s'il est allé sur la pile. |
 | `activeCapacite(P, j, a)` | Activer une capacité, ou une capacité de loyauté. |
 | `equipe(P, j, a)` | Équiper : une capacité à vitesse de rituel qui attache l'équipement. |
@@ -1858,7 +1860,7 @@ Exécuter une action choisie à la priorité. *7 fonctions, 300 lignes, 17 Ko.*
 
 ## js/jeu/jeuVariantes.js
 
-Les autres façons de lancer et de payer. *18 fonctions, 304 lignes, 15 Ko.*
+Les autres façons de lancer et de payer. *18 fonctions, 311 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1884,6 +1886,7 @@ Les autres façons de lancer et de payer. *18 fonctions, 304 lignes, 15 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `MANA_DEUX` | — |
+| `VARIANTE_ESSAYEE` | La façon de lancer dont on juge le coût : un mana peut ne payer que celle-là (js/forge/regles/forgeManaUsages.js). |
 | `CAP_EVOCATION` | Un permanent évoqué est sacrifié en entrant : une capacité déclenchée, comme le dit la règle 702.74a. |
 | `CAP_ECHO` | L'écho : au premier entretien de son contrôleur, payer ou sacrifier. |
 | `CAP_FOLIE` | La folie : la carte défaussée attend en exil ; sa capacité propose de la lancer pour son coût de folie, sinon elle va au cimetière. |
@@ -3615,7 +3618,7 @@ Choisir des créatures de forces toutes différentes. *0 fonctions, 28 lignes, 1
 
 ## js/forge/regles/forgeXMin.js
 
-« X can't be 0 ». *1 fonctions, 25 lignes, 1 Ko.*
+« X can't be 0 ». *1 fonctions, 25 lignes, 1.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5857,6 +5860,33 @@ Une ligne manquante, une carte. *2 fonctions, 181 lignes, 12 Ko.*
 |---|---|
 | `sousAura(t)` | Le contrôle dure autant que l'aura qui l'a donné : l'évènement qui la détache le rend. |
 | `choixCruelsEnPlus(P, j)` | The Valeyard : combien de fois de plus ce joueur fait face au même choix cruel (js/forge/cartes/forgeArtefactsI.js). |
+
+## js/forge/regles/forgeManaUsages.js
+
+Ce qu'un mana restreint paie, au-delà d'un type de sort. *6 fonctions, 117 lignes, 6.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `avecCoutPaye(f)` | — |
+| `opCapacite(pour)` | — |
+| `lanceDe(s)` | — |
+| `coutAvecX(pour)` | — |
+| `retourneAdmis(P, pour, quoi)` | Retourner une créature, qu'elle porte ou non son type face visible. |
+| `lettresColorees(cout)` | Les lettres qu'un coût réclame, une par symbole coloré : un hybride en réclame une, n'importe laquelle des siennes. |
+
+| Donnée | Rôle |
+|---|---|
+| `COUT_PAYE` | Le coût en train de se payer : une restriction peut porter sur lui, et non sur ce qu'il achète. |
+| `USAGES_MANA` | Chaque restriction que Forge écrit d'un seul tenant, et ce qu'elle laisse payer. |
+| `VERSES_RESTREINTS` | Une source de deux manas engagée pour un coût d'un seul laisse l'autre en réserve : il garde sa restriction, au lieu de payer ensuite n'importe quoi. |
+
+## js/forge/regles/forgePourQui.js
+
+L'effet va au joueur que la carte nomme. *1 fonctions, 56 lignes, 3.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `pourLeNomme(api, quantites)` | L'effet se joue pour chaque joueur nommé, comme s'il l'avait lancé ; ses quantités se comptent avant, chez le contrôleur. |
 
 ## js/bots/iaValeur.js
 
