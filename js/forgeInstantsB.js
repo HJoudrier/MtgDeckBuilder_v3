@@ -197,6 +197,7 @@ FORGE_API.Fight.gen = (g => function* (P, t, env) {
   const v = varsDe(env.ctx);
   if (b.ctrl !== env.ctrl) v[t.ExcessSVar] += Math.max(0, fa - lb);
   if (a.ctrl !== env.ctrl) v[t.ExcessSVar] += Math.max(0, fb - la);
+  emet(P, {t: 'duel', ids: [a.id, b.id]});
 })(FORGE_API.Fight.gen);
 forgeSait('param', 'Fight.ExcessSVar', 'Fight.ExcessSVarCondition');
 

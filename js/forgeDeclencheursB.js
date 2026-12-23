@@ -12,7 +12,7 @@
 /* Les modes « one or more » : une seule fois pour un lot d'évènements,
    c'est-à-dire par collecte (js/jeuDeclencheurs.js). */
 const MODES_PAR_LOT = new Set(['ChangesZoneAll', 'DamageDealtOnce', 'DamageDoneOnce', 'DamageAll', 'CounterAddedOnce', 'DiscardedAll', 'CommitCrime',
-  'AttackersDeclared', 'AttackersDeclaredOneTarget']);
+  'AttackersDeclared']);
 
 /* Le défenseur d'une attaque répond-il à `AttackedTarget$` ? */
 function defenseurDeclare(P, d, v, s, env) {
@@ -31,7 +31,9 @@ function attaquantsDeclares(P, t, e, s, env) {
   return l.length > 0 && (!t.ValidAttackersAmount || seuilForge(P, l.length, t.ValidAttackersAmount, env));
 }
 forgeMode('AttackersDeclared', ['AttackingPlayer', 'ValidAttackers', 'ValidAttackersAmount', 'AttackedTarget', 'NoResolvingCheck'], attaquantsDeclares);
-forgeMode('AttackersDeclaredOneTarget', ['AttackingPlayer', 'ValidAttackers', 'ValidAttackersAmount', 'AttackedTarget'], attaquantsDeclares);
+/* « Whenever you attack a player » : une fois par joueur (ou planeswalker) attaqué, et non par déclaration. */
+forgeMode('AttackersDeclaredOneTarget', ['AttackingPlayer', 'ValidAttackers', 'ValidAttackersAmount', 'AttackedTarget'], (P, t, e, s, env) =>
+  e.t === 'attaquantsContre' && attaquantsDeclares(P, t, {...e, t: 'attaquants'}, s, env));
 
 forgeMode('Taps', ['ValidCard', 'Attacker'], (P, t, e, s, env) => e.t === 'engage' && valideOuRien(P, obj(P, e.id), t.ValidCard, s, env) &&
   (t.Attacker !== 'True' || e.attaque));

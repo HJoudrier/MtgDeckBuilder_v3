@@ -113,7 +113,7 @@ forgeEffet('RollDice', ['Sides', 'Amount', 'Modifier', 'ResultSVar', 'ResultSubA
 }, (t, op) => { op.op = 'forge'; op.hostile = false; }, {prepare: (t, op) => sousEffets(op, tranchesDe(t.ResultSubAbilities).map(x => x.nom))});
 
 forgeEffet('FlipCoin', ['WinSubAbility', 'LoseSubAbility', 'HeadsSubAbility', 'TailsSubAbility', 'NoCall'], function* (P, t, env) {
-  const gagne = entierHasard(P.rng, 2) === 0;
+  const gagne = pieceGagnee(P, env.ctrl);
   jn(P, 'jn.pileOuFace', {res: msg(gagne ? 'jn.gagneRes' : 'jn.perdu')});
   /* « Whenever you win a coin flip » (js/forgeDeclencheursI.js) : sans appel, ni gagnant ni perdant. */
   emet(P, {t: 'piece', joueur: env.ctrl, gagne: t.NoCall === 'True' ? null : gagne});
@@ -246,7 +246,8 @@ forgeEffet('ManifestDread', ['RememberManifested'], function* (P, t, env) {
   if (!deux.length) return;
   const pris = yield* choisitCartes(P, env.ctrl, deux, 1, msg('qv.manifester'), 'cartes', 1);
   const n = yield* manifeste(P, env.ctrl, pris[0] != null ? pris[0] : deux[0]);
-  deux.filter(id => id !== pris[0] && obj(P, id) && obj(P, id).zone === 'bibliotheque').forEach(id => deplace(P, id, 'cimetiere'));
+  const jetees = deux.filter(id => id !== pris[0] && obj(P, id) && obj(P, id).zone === 'bibliotheque').map(id => deplace(P, id, 'cimetiere'));
+  emet(P, {t: 'effroi', joueur: env.ctrl, id: n, ids: jetees.filter(id => id != null)});
   if (n != null && t.RememberManifested === 'True') retiensForge(env.ctx, n);
 }, (t, op) => { op.op = 'jetons'; op.n = 1; op.hostile = false; op._def = {types: ['creature'], force: 2, endurance: 2, mots: 0, capacites: [], statiques: [], mv: 0}; });
 

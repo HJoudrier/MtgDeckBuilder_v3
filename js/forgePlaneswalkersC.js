@@ -27,7 +27,7 @@ FORGE_API.FlipCoin.gen = (g => function* (P, t, env) {
   const n = forgeNombre(P, t.Amount, env);
   let faces = 0;
   for (let k = 0; k < n; k++) {
-    const pile = entierHasard(P.rng, 2) === 0;
+    const pile = pieceGagnee(P, env.ctrl);
     if (pile) faces++;
     const nom = pile ? t.HeadsSubAbility || t.WinSubAbility : t.TailsSubAbility || t.LoseSubAbility;
     varsDe(env.ctx).X = 1;

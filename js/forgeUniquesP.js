@@ -240,7 +240,7 @@ FORGE_API.FlipCoin.gen = (g => function* (P, t, env) {
   const n = forgeNombre(P, t.Amount, env);
   let gagnees = 0;
   for (let k = 0; k < n; k++) {
-    const gagne = entierHasard(P.rng, 2) === 0;
+    const gagne = pieceGagnee(P, env.ctrl);
     if (gagne) gagnees++;
     emet(P, {t: 'piece', joueur: env.ctrl, gagne});
   }

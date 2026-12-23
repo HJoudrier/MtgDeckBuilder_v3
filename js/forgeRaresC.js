@@ -76,7 +76,7 @@ forgeSait('param', 'Token.XMax');
 FORGE_API.FlipCoin.gen = (g => function* (P, t, env) {
   if (!t.ForEachPlayer) return yield* g(P, t, env);
   for (const j of [...new Set(forgeDefinis(P, t.ForEachPlayer, env).map(joueurDe))].filter(j => j != null && !P.joueurs[j].elimine)) {
-    const gagne = entierHasard(P.rng, 2) === 0;
+    const gagne = pieceGagnee(P, env.ctrl);
     jn(P, 'jn.pileOuFace', {res: msg(gagne ? 'jn.gagneRes' : 'jn.perdu')});
     emet(P, {t: 'piece', joueur: env.ctrl, gagne});
     Object.assign(varsDe(env.ctx), {Wins: gagne ? 1 : 0, Losses: gagne ? 0 : 1});

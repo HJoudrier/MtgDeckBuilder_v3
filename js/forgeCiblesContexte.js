@@ -18,6 +18,7 @@ const FILTRE_LIE = /(?:ControlledBy|OwnedBy|OpponentOf|ProtectedBy|attacking|[sS
 /* Ce filtre a-t-il besoin du contexte ? X payé se lit déjà sur le sort (`xAnnonce`). */
 function filtreLie(valid, face) {
   if (FILTRE_LIE.test(valid)) return true;
+  if (/(?:LE|GE|EQ|LT|GT|NE)Count\$/.test(valid)) return true;
   return [...valid.matchAll(/(?:power|toughness|cmc)(?:LE|GE|EQ|LT|GT|NE)([A-Za-z]\w*)/g)].some(m => { const v = ((face || {}).svars || {})[m[1]]; return v != null && !/xPaid/.test(v); });
 }
 emplacementForge = (g => function (t, face) {

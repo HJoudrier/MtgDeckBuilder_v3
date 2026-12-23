@@ -71,6 +71,7 @@ function* paieAutreB(P, j, o, c) {
     J.cimetiere.filter(id => id !== o.id).sort((a, b) => mvDe(obj(P, a)) - mvDe(obj(P, b))).forEach(id => {
       if (total < c.indices) { total += mvDe(obj(P, id)); (o.collectees = o.collectees || []).push(deplace(P, id, 'exil')); }
     });
+    emet(P, {t: 'indices', joueur: j, id: o.id});
   }
   if (c.exilVersCim) {
     const ids = exilesPourCout(P, j, o, c);

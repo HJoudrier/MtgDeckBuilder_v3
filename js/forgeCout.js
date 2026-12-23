@@ -41,7 +41,7 @@ function coutForge(txt) {
     /* Une quantité X (« remove X storage counters », « pay X life ») : X se
        choisit à l'activation, ou c'est celui du sort (js/jeuCoutsX.js). */
     const nb = /^\d+$/.test(parts[0] || '') ? +parts[0] : parts[0] === 'X' && X_COUTS_B.includes((tout || [])[1]) ? 'X' : null;
-    if (tout && COUTS_B[tout[1]]) { if (nb == null && tout[1] !== 'Exert') return null; if (!COUTS_B[tout[1]](cout, nb, parts, mana)) return null; continue; }
+    if (tout && COUTS_B[tout[1]]) { if (nb == null && !/^(Exert|RevealChosen)$/.test(tout[1])) return null; if (!COUTS_B[tout[1]](cout, nb, parts, mana)) return null; continue; }
     const k = /^(\w+)<([^/>]+)(?:\/([^/>]+))?(?:\/[^>]*)?>$/.exec(m);
     if (!k) return null;
     const n = /^\d+$/.test(k[2]) ? +k[2] : k[2];
