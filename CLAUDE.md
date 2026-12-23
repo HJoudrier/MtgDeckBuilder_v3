@@ -29,8 +29,12 @@ qu'un fichier entier.
 mécanisme. Au-delà de **300 lignes**, couper : on lit moins pour comprendre une pièce, et on réécrit
 moins pour la changer. Un fourre-tout nommé d'après une couche — l'ancien `ui.js` et ses 1 971
 lignes — est à découper, pas à nourrir. Convention : `fen*.js` pour une fenêtre modale, un nom de
-chose pour le reste (`apercu.js`, `ancre.js`, `tuiles.js`). Un fichier neuf s'ajoute à la liste des
-`<script>` de `index.html` et au plan du README.
+chose pour le reste (`apercu.js`, `ancre.js`, `tuiles.js`). Un fichier neuf va dans le sous-répertoire
+de `js/` qui lui convient (table des répertoires : README, « Modules »), sous un nom **unique dans
+tout `js/`**, puis s'ajoute à la liste des `<script>` de `index.html` et au plan du README.
+
+**L'ordre de chargement** est celui d'`index.html`, non celui des répertoires : ne jamais regrouper ni
+trier les `<script>` par répertoire, bien des fichiers en enveloppent un autre chargé avant eux.
 
 **Le marqueur de version.** Chaque `<script>` et la feuille de style portent `?v=AAAAMMJJx` dans
 leur adresse. Dès qu'un changement touche `index.html` **et** ce qu'il charge, rehausser le marqueur
@@ -41,24 +45,24 @@ retard donne des boutons nus et des gestes sans effet.
 un écouteur `change` pour les sélecteurs et les cases. Ne jamais poser d'écouteur en ligne ni
 d'écouteur propre à un élément : ajouter un `data-act` et une branche.
 
-**Un seul état.** L'objet mutable `S` (`js/etat.js`). Tout champ ajouté à `S` qui doit survivre au
-rechargement s'ajoute **aussi** à `snapshot()` et à `restore()` (`js/stockage.js`) — et prévoir la
+**Un seul état.** L'objet mutable `S` (`js/socle/etat.js`). Tout champ ajouté à `S` qui doit survivre au
+rechargement s'ajoute **aussi** à `snapshot()` et à `restore()` (`js/socle/stockage.js`) — et prévoir la
 migration d'une sauvegarde d'hier qui ne le porte pas. La sauvegarde est différée de 700 ms : un
 test qui recharge trop vite lit l'état d'avant.
 
 **Les fenêtres à « Appliquer ».** Rien ne doit agir avant le bouton : `ouvreBrouillon`,
-`modifieBrouillon`, `avecBrouillon`, `verseBrouillon` (`js/brouillon.js`).
+`modifieBrouillon`, `avecBrouillon`, `verseBrouillon` (`js/fenetres/brouillon.js`).
 
-**Le repeint.** `renderAll()` (`js/rendu.js`) est l'unique porte. Encadrer par `releveAncre()` et
-`restaureAncre()` (`js/ancre.js`) tout ce qui peut déplacer la lecture. Une liste ne se réécrit
-qu'en place (`poseCorps()`, `js/suggestions.js`) : le lecteur au milieu de trois cents vignettes ne
+**Le repeint.** `renderAll()` (`js/socle/rendu.js`) est l'unique porte. Encadrer par `releveAncre()` et
+`restaureAncre()` (`js/interface/ancre.js`) tout ce qui peut déplacer la lecture. Une liste ne se réécrit
+qu'en place (`poseCorps()`, `js/suggestions/suggestions.js`) : le lecteur au milieu de trois cents vignettes ne
 doit pas être renvoyé au début.
 
 **Les langues.** Aucun texte visible n'est écrit en dur : il passe par `t('zone.cle', params)`
-(`js/langue.js`) et entre dans les **deux** dictionnaires, `js/versions/fr/` et `js/versions/en/`,
+(`js/socle/langue.js`) et entre dans les **deux** dictionnaires, `js/versions/fr/` et `js/versions/en/`,
 sous la même clé. Le moteur range des messages codés (`msg(cle, p)`, `jn(P, cle, p)`), traduits à
 l'affichage ; il ne compare jamais un texte montré, seulement sa clé (`cleDe()`). Un nom de carte
-affiché passe par `nomAffiche()` (`js/cartesFr.js`) ; le moteur et les clés gardent le nom anglais.
+affiché passe par `nomAffiche()` (`js/cartes/cartesFr.js`) ; le moteur et les clés gardent le nom anglais.
 `node outils/verifLangues.js` doit passer après chaque changement.
 
 **Les commentaires** sont de la prose française qui dit *pourquoi*, jamais *quoi* — le code dit

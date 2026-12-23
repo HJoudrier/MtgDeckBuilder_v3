@@ -412,7 +412,9 @@ const TEINTES = ['#6d8ca8', '#8a7fa8', '#a8846d', '#6da88c', '#a86d8a', '#96a86d
 const teinte = f => TEINTES[fichiers.indexOf(f) % TEINTES.length];
 const id = s => '"' + String(s).replace(/"/g, '\\"') + '"';
 
-const cible = (process.argv.find(a => a.startsWith('--module=')) || '').slice(9);
+const demande = (process.argv.find(a => a.startsWith('--module=')) || '').slice(9);
+/* Le nom seul suffit : deux fichiers n'en partagent jamais un, d'un répertoire à l'autre. */
+const cible = fichiers.find(f => f === demande || path.basename(f) === demande) || demande;
 if (cible && !fichiers.includes(cible)) {
   console.error(`Module inconnu : ${cible}. Ils sont listés dans index.html.`);
   process.exit(1);
@@ -482,7 +484,7 @@ function couches() {
     if (l.startsWith('```')) break;
     const titre = l.match(/^\s+—\s+(.+?)\s+—\s*$/);
     if (titre) { courante = titre[1]; continue; }
-    const fic = l.match(/^\s{2}([A-Za-z]+\.js)\s/);
+    const fic = l.match(/^\s{2}([\w/]+\.js)\s/);
     if (fic && fichiers.includes(fic[1])) par.set(fic[1], courante || 'le démarrage');
   }
   return par;

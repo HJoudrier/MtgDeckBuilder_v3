@@ -1,21 +1,21 @@
 /* =====================================================================
-   La ligne de front et le bouton de tour (js/tableFront.js), la pile en
-   profondeur (js/tablePile.js), la carte levée et poussée
-   (js/tableLever.js), le calque des cartes qui s'en vont et des points de
-   vie qui jaillissent (js/tableMouvements.js, js/tableRessenti.js).
+   La ligne de front et le bouton de tour (js/table/tableFront.js), la pile en
+   profondeur (js/table/tablePile.js), la carte levée et poussée
+   (js/table/tableLever.js), le calque des cartes qui s'en vont et des points de
+   vie qui jaillissent (js/table/tableMouvements.js, js/table/tableRessenti.js).
 
    Comme table.css : aucune couleur en dur, seulement les variables des
    deux thèmes. Le reflet du bouton se mêle de blanc, qui éclaire aussi
    bien le laiton sombre du thème clair que le laiton clair du sombre.
    ===================================================================== */
 
-/* La ligne de front (js/tableFront.js) : l'étape à gauche, la pile au
+/* La ligne de front (js/table/tableFront.js) : l'étape à gauche, la pile au
    centre, le bouton de tour à droite, sous le pouce. */
 .en-partie [data-region="front"]{--tw:44px;border-top:1px dashed var(--line2);
   background:linear-gradient(90deg,transparent,var(--brass-a1) 25%,var(--brass-a1) 75%,transparent)}
 /* Une pile pleine passe devant les flèches du combat, qui courent sous la
    ligne : son texte reste lisible. Les liens d'or, eux, passent devant.
-   Descendue sur son champ (js/tableDecale.js), la ligne le recouvre. */
+   Descendue sur son champ (js/table/tableDecale.js), la ligne le recouvre. */
 .en-partie [data-region="front"]:has(.tfr.avec-pile),.table.decalee [data-region="front"]{position:relative;z-index:25;
   background:linear-gradient(90deg,transparent,var(--brass-a1) 25%,var(--brass-a1) 75%,transparent),var(--bg)}
 .table.decalee [data-region="front"]{margin-bottom:calc(-1 * var(--decale,0px));box-shadow:0 8px 14px -6px var(--ombre)}
@@ -60,7 +60,7 @@
 
 /* L'éventail : le corps de chaque carte tourne, la carte descend un peu
    vers les bords. Ce qui se joue monte ; la carte levée monte plus haut
-   (js/tableLever.js). Un glissé vertical est à la page, l'horizontal fait
+   (js/table/tableLever.js). Un glissé vertical est à la page, l'horizontal fait
    défiler la main. */
 .mn .tc{touch-action:pan-x;top:var(--lev,0px)}
 .mn .tc-corps{transform:rotate(var(--rot,0deg))}
@@ -72,7 +72,7 @@
 .tc.glisse .tc-corps{transform:scale(1.08);box-shadow:0 18px 30px var(--ombre),0 0 0 2px var(--brass)}
 .en-partie [data-region="moi"].depot{background:var(--brass-a2);box-shadow:inset 0 0 0 2px var(--brass)}
 
-/* La pile en profondeur (js/tablePile.js) : l'objet de devant en grand, ceux
+/* La pile en profondeur (js/table/tablePile.js) : l'objet de devant en grand, ceux
    du dessous qui reculent et montent, leur nom dépassant. Le tunnel prend
    au bouton un peu de sa largeur, pour que le texte de l'objet tienne. */
 .en-partie [data-region="front"]{--pw:clamp(64px,19vw,84px)}
@@ -107,7 +107,7 @@
 .tpi-geste{align-self:flex-start;border:0;background:none;padding:0;font:inherit;font-size:var(--fs-1);color:var(--dim)}
 button.tpi-geste{color:var(--brass);font-weight:600;cursor:pointer}
 
-/* Une question de choix occupe le bandeau (js/tableFront.js) : sur un téléphone, le tunnel se replie
+/* Une question de choix occupe le bandeau (js/table/tableFront.js) : sur un téléphone, le tunnel se replie
    — petites cartes, le nom, deux lignes de texte —, et le bandeau garde la place de ses choix. */
 @media (max-width:1023px),(max-height:599px){
   .tfr.pile-repliee{--pw:44px}
@@ -125,7 +125,7 @@ button.tpi-geste{color:var(--brass);font-weight:600;cursor:pointer}
 .table.en-resolution :is(.tj-nom,.ar-onglet)[data-ancre-j]:not(.implique){filter:brightness(.62) saturate(.6)}
 
 /* Le calque des cartes qui quittent la table et des points de vie qui
-   jaillissent (js/tableMouvements.js, js/tableRessenti.js). */
+   jaillissent (js/table/tableMouvements.js, js/table/tableRessenti.js). */
 .tmv{position:fixed;inset:0;z-index:940;pointer-events:none}
 .tmv .tc{position:fixed}
 .tmv-vie{position:fixed;font:800 20px/1 var(--mono);color:var(--bad-txt);text-shadow:0 0 3px var(--bg),0 0 8px var(--bg);white-space:nowrap}

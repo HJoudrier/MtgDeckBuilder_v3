@@ -52,7 +52,7 @@ tr.sim-maigre td{color:var(--dim2)}
 .sim-champ-large{display:flex;margin-right:0}
 .sim-champ-large input{width:100%;min-width:0;box-sizing:border-box}
 
-/* Les courbes d'un lot, tour après tour (js/simSeries.js). Six teintes qui se distinguent entre elles et du fond, dans chaque thème ;
+/* Les courbes d'un lot, tour après tour (js/simulation/simSeries.js). Six teintes qui se distinguent entre elles et du fond, dans chaque thème ;
    le tracé (plein, pointillé…) les double, pour qu'un deck ne se reconnaisse jamais à la couleur seule. */
 .ss-grille-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--sp-3);margin-bottom:var(--sp-3)}
 .ss-fig{margin:0}

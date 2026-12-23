@@ -27,7 +27,7 @@ Les diagrammes qui suivent nomment `interface` l'ensemble des modules communs �
 `brouillon.js`, `recalcul.js`, `rendu.js`, `entete.js`, `outils.js` et les `fen*.js` : un seul
 participant, parce qu'un parcours en traverse plusieurs sans que la couture importe.
 
-`js/app.js` ne déclare qu'une fonction — `demarrer()`. Tout le reste y est écouteurs : le module
+`js/socle/app.js` ne déclare qu'une fonction — `demarrer()`. Tout le reste y est écouteurs : le module
 est un aiguillage, non une bibliothèque. C'est le point d'entrée de presque tous les parcours qui
 suivent.
 
@@ -38,30 +38,30 @@ suivent.
 Cinq pièces reviennent dans presque tous les diagrammes. Les connaître dispense de les réexpliquer
 treize fois.
 
-**La délégation.** Un seul `click` posé sur `document`, en tête de `js/app.js`. Il remonte au premier
+**La délégation.** Un seul `click` posé sur `document`, en tête de `js/socle/app.js`. Il remonte au premier
 ancêtre porteur d'un `data-act`, lit cet attribut, et aiguille. Aucun bouton n'a de gestionnaire
 propre : le HTML est réécrit sans cesse, des gestionnaires attachés ne survivraient pas.
 
-**L'état.** Un objet global `S`, déclaré en tête de `js/etat.js`, muté sur place. La collection, le deck, les
+**L'état.** Un objet global `S`, déclaré en tête de `js/socle/etat.js`, muté sur place. La collection, le deck, les
 listes annexes sont des `Map` ; les couleurs et les plis, des `Set`. Rien n'est immuable, rien
 n'est copié — sauf le brouillon d'une fenêtre de réglage, qui met de côté ce qu'il modifie.
 
 **Le deck ouvert.** `S.deck`, `S.commander`, `S.format`, `S.budget`, `S.ciblesRoles`,
 `S.secondairesOff` et les deux annexes ne sont plus des champs de `S` mais des **propriétés d'accès**
-posées par `js/decks.js` : elles lisent et écrivent dans `S.decks[S.deckActif]`. Les diagrammes qui
+posées par `js/decks/decks.js` : elles lisent et écrivent dans `S.decks[S.deckActif]`. Les diagrammes qui
 suivent nomment donc `S.deck` comme avant — le chemin est le même —, mais toute écriture atterrit
 dans le dossier ouvert, et changer de deck change ce que lisent les cent cinquante appelants d'un
 coup, sans qu'aucun recopiage n'ait lieu.
 
-**Le recalcul.** `recalculerAvecProgression(raison)` (`js/recalcul.js`) est le passage obligé de
+**Le recalcul.** `recalculerAvecProgression(raison)` (`js/socle/recalcul.js`) est le passage obligé de
 tout geste qui change le deck ou les filtres. Il relève l'ancre de défilement, demande à
-`recalculLong()` (`js/recalcul.js`) si le travail vaut une barre de progression, puis :
+`recalculLong()` (`js/socle/recalcul.js`) si le travail vaut une barre de progression, puis :
 
 - **court** — `renderAll()` sur-le-champ ;
 - **long** — `prechauffeCandidats()` puis `prepareSuggestions()` par tranches, la main rendue au
   navigateur entre chacune, une boîte ouverte seulement si le travail dure plus que `DELAI_BOITE`.
 
-**Le rendu.** `renderAll()` (`js/rendu.js`) pose d'abord l'onglet ouvert — `renderOnglets` —, puis
+**Le rendu.** `renderAll()` (`js/socle/rendu.js`) pose d'abord l'onglet ouvert — `renderOnglets` —, puis
 repeint l'en-tête et les neuf sections — `renderTop`, `renderB` (collection), `renderC`
 (statistiques), `renderD` (graphe), `renderE` (deck), puis `renderSuggestions`, qui peint d'un
 coup les trois sections nées d'une même notation : `renderG` (les pistes du graphe), `renderH`
@@ -71,7 +71,7 @@ l'`innerHTML` de ses conteneurs nommés, jamais celui de son corps entier : c'es
 place au lecteur. Les sections des onglets qu'on ne regarde pas sont rendues elles aussi : leur
 page est masquée, donc jamais mise en page, et changer d'onglet ne demande alors aucun rendu.
 
-**La sauvegarde.** `scheduleSave()` (`js/stockage.js`) attend 700 ms, puis `save()` sérialise
+**La sauvegarde.** `scheduleSave()` (`js/socle/stockage.js`) attend 700 ms, puis `save()` sérialise
 tout l'état par `snapshot()` dans `localStorage`. Différée, elle absorbe une rafale de gestes en
 une seule écriture.
 
@@ -154,7 +154,7 @@ sequenceDiagram
 
     alt hors d'une page de propositions
         UI->>UI: renderAll()
-        Note over SUG: renderSuggestions() renonce et pose le drapeau :<br/>rien n'est noté, l'onglet porte un point (js/differe.js)
+        Note over SUG: renderSuggestions() renonce et pose le drapeau :<br/>rien n'est noté, l'onglet porte un point (js/socle/differe.js)
     else travail court
         UI->>UI: renderAll()
     else travail long
@@ -306,7 +306,7 @@ sequenceDiagram
 ```
 
 Un filtre appliqué hors fenêtre — une couleur cliquée dans l'en-tête, un rôle basculé — passe par
-`apresReglage(raison)` (`js/brouillon.js`), qui dégèle les suggestions, invalide les candidates et
+`apresReglage(raison)` (`js/fenetres/brouillon.js`), qui dégèle les suggestions, invalide les candidates et
 appelle le même recalcul. C'est le point commun de tous les réglages : **un filtre change le
 vivier, donc tout le classement** — mais le classement n'est repris que sous les yeux. Depuis
 l'onglet Deck ou la Collection, le filtre s'applique sur-le-champ à ce qu'on y voit, et les trois
@@ -327,7 +327,7 @@ sequenceDiagram
 
     UI->>SUG: prepareSuggestions(onProgress)
     SUG->>SUG: suggestionsAJour() ?
-    Note over UI,SUG: on n'en est là que si une page de propositions est ouverte :<br/>recalculLong() rend false hors de vue (js/differe.js)
+    Note over UI,SUG: on n'en est là que si une page de propositions est ouverte :<br/>recalculLong() rend false hors de vue (js/socle/differe.js)
     alt l'empreinte n'a pas bougé
         SUG-->>UI: SUG_MEMO.liste, telle quelle
     else il faut renoter
@@ -370,7 +370,7 @@ sequenceDiagram
     Note over APP: le bouton vise la liste de l'onglet ouvert,<br/>et en change avec la page (majBoutonAffichage)
     APP->>AFF: openAffichageModal(liste)
     AFF->>BR: ouvreBrouillon(['vues','colonnes','groupes','tris'], majFenetreAffichage)
-    Note over AFF: les quatre mêmes réglages pour les cinq listes<br/>(LISTES_AFFICHAGE, js/etat.js)
+    Note over AFF: les quatre mêmes réglages pour les cinq listes<br/>(LISTES_AFFICHAGE, js/socle/etat.js)
     loop chaque réglage
         U->>APP: radio, case « Auto », curseur ou menu
         APP->>AFF: reglageAffichage(...) ou glisseColonnes(...)
@@ -673,7 +673,7 @@ sequenceDiagram
     UI->>UI: renderAll()
 ```
 
-Le même enchaînement que `apresReglage()` (`js/brouillon.js`), pour la même raison : changer de deck,
+Le même enchaînement que `apresReglage()` (`js/fenetres/brouillon.js`), pour la même raison : changer de deck,
 c'est demander une autre liste. Ce que le geste **ne** fait pas : toucher à la collection, aux
 filtres de l'en-tête, au rangement des listes ni à l'onglet ouvert — tout cela est commun ou relève
 de la vue.
@@ -745,7 +745,7 @@ sequenceDiagram
     end
     ENT->>ENT: renderOnglets()
     Note over ENT: les pages changent d'attribut `hidden` ;<br/>l'onglet ouvert perd ses points « travaille » et « perime »
-    ENT->>ENT: renderEspaces() (js/espaces.js)
+    ENT->>ENT: renderEspaces() (js/socle/espaces.js)
     Note over ENT: l'espace de la vue devient courant, ses sous-onglets paraissent,<br/>les autres se masquent ; son point reprend ceux de ses vues
     ENT->>ENT: window.scrollTo(POS_ONGLETS[cle])
     ENT->>DIF: rattraperSuggestions()
@@ -1310,15 +1310,15 @@ chacun gardé sous une empreinte : tant que l'empreinte est la même, le travail
 
 | Mémo | Ce qu'il garde | Son empreinte | Ce qui la change |
 |---|---|---|---|
-| `CAND` (`js/candidats.js`) | Le vivier tiré du catalogue | `signatureCandidats()` | **Le deck ouvert**, format, couleurs, filtres, **restrictions du deck**, prix maximum, plafond des candidates, légalité, effets isolés |
-| `SUG_MEMO` (`js/vivier.js`) | La sélection notée et ordonnée | `signatureSuggestions()` | L'empreinte des candidates, **le deck et son commandant**, la collection, le budget du deck, les préférences d'achat, `MAJ_CARTES`, les données EDHREC |
-| `NOTES_COLLECTION` (`js/groupes.js`) | Les notes de la collection, pour le tri par score | `signatureSuggestions()` | Les mêmes |
-| `ACHATS` (`js/achats.js`) | La liste d'achats de tous les decks | `signatureAchats()` | Les listes de chaque deck et leur drapeau « exemplaires propres », la collection, les préférences d'achat |
-| `DEFS` (`js/definitions.js`) | La définition de jeu de chaque carte | nom, empreinte du texte, comportement manuel, script Forge et jetons, `COMPILO_V` | Le texte oracle, un comportement écrit à la main, un script Forge téléchargé ou mis à jour, le compilateur |
-| `MANQUES` (`js/forgeVue.js`) | Ce qu'il manque au moteur pour vos cartes, et pour toute la base | les scripts, le commit, la taille de `FORGE_SAIT`, les decks et les adversaires | Un téléchargement, un deck ou un adversaire modifié, un élément ajouté au moteur |
-| `BASES_EVAL` (`js/iaEvaluation.js`) | Le plateau de chaque joueur, pour la note d'une position | la partie et `P.ver` | Tout changement de l'état ; une copie a le sien |
-| `LECTURE` (`js/lectureGraphe.js`) | La lecture que le graphe retient, et les scripts déjà lus | `lectureForgeActive()`, le commit, le nombre de scripts | Un téléchargement achevé, des scripts effacés, le réglage « Lire le graphe… » — qui relit toutes les cartes et augmente `MAJ_CARTES` |
-| `COUV_TABLE` (`js/simSection.js`) | La couverture des decks de la table | `couvertureTable()` | Le deck testé, un autre deck de la table, un comportement, l'archive, les fiches venues de Scryfall, les scripts Forge |
+| `CAND` (`js/suggestions/candidats.js`) | Le vivier tiré du catalogue | `signatureCandidats()` | **Le deck ouvert**, format, couleurs, filtres, **restrictions du deck**, prix maximum, plafond des candidates, légalité, effets isolés |
+| `SUG_MEMO` (`js/suggestions/vivier.js`) | La sélection notée et ordonnée | `signatureSuggestions()` | L'empreinte des candidates, **le deck et son commandant**, la collection, le budget du deck, les préférences d'achat, `MAJ_CARTES`, les données EDHREC |
+| `NOTES_COLLECTION` (`js/decks/groupes.js`) | Les notes de la collection, pour le tri par score | `signatureSuggestions()` | Les mêmes |
+| `ACHATS` (`js/collection/achats.js`) | La liste d'achats de tous les decks | `signatureAchats()` | Les listes de chaque deck et leur drapeau « exemplaires propres », la collection, les préférences d'achat |
+| `DEFS` (`js/oracle/definitions.js`) | La définition de jeu de chaque carte | nom, empreinte du texte, comportement manuel, script Forge et jetons, `COMPILO_V` | Le texte oracle, un comportement écrit à la main, un script Forge téléchargé ou mis à jour, le compilateur |
+| `MANQUES` (`js/forge/forgeVue.js`) | Ce qu'il manque au moteur pour vos cartes, et pour toute la base | les scripts, le commit, la taille de `FORGE_SAIT`, les decks et les adversaires | Un téléchargement, un deck ou un adversaire modifié, un élément ajouté au moteur |
+| `BASES_EVAL` (`js/bots/iaEvaluation.js`) | Le plateau de chaque joueur, pour la note d'une position | la partie et `P.ver` | Tout changement de l'état ; une copie a le sien |
+| `LECTURE` (`js/graphe/lectureGraphe.js`) | La lecture que le graphe retient, et les scripts déjà lus | `lectureForgeActive()`, le commit, le nombre de scripts | Un téléchargement achevé, des scripts effacés, le réglage « Lire le graphe… » — qui relit toutes les cartes et augmente `MAJ_CARTES` |
+| `COUV_TABLE` (`js/simulation/simSection.js`) | La couverture des decks de la table | `couvertureTable()` | Le deck testé, un autre deck de la table, un comportement, l'archive, les fiches venues de Scryfall, les scripts Forge |
 
 Deux conséquences pratiques :
 
@@ -1336,7 +1336,7 @@ Deux conséquences pratiques :
   redessinent, et rien de plus. Seul le premier tri par score de la collection paie une notation,
   une fois.
 
-`invaliderCandidats()` (`js/candidats.js`) vide le premier mémo à la main, quand un réglage
+`invaliderCandidats()` (`js/suggestions/candidats.js`) vide le premier mémo à la main, quand un réglage
 change le vivier sans que l'empreinte suffise à le dire. `apresReglage()` l'appelle pour tout
 réglage venu d'une fenêtre, et `degeleSuggestions()` lève au passage l'ordre gelé : un nouveau
 filtre demande une autre liste, pas l'ancienne dans son ancien ordre.
