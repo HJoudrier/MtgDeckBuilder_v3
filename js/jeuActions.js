@@ -99,7 +99,7 @@ function* lanceSort(P, j, a) {
   s.varianteLance = a.variante || null;
   s.kicked = a.variante === 'kicker';
   /* Quand elle a été lancée : « if you cast it during your main phase » (Return to Dust). */
-  s.lanceeEn = {etape: P.etape, actif: P.actif, forces: forcesAuLancement(P, j)};
+  s.lanceeEn = {etape: P.etape, actif: P.actif, forces: forcesAuLancement(P, j), comptes: comptesAuLancement(P, s)};
   const annule = () => {
     const r = deplace(P, nid, a.depuis === 'commandement' ? 'commandement' : a.depuis);
     if (r != null && presageTour != null) obj(P, r).presageTour = presageTour;
@@ -238,8 +238,9 @@ function* activeCapacite(P, j, a) {
     if (k.unefois) P.unefois.add(a.id + '|a' + a.i);
     noteLimitePartie(P, o, k);
     /* Un cycle s'entend : « when you cycle ~ » écoute à travers
-       l'instantané de la carte, partie au cimetière. */
-    if (k.cycle) { if (lki) P.partis.push(lki); emet(P, {t: 'cycle', joueur: j, lki}); }
+       l'instantané de la carte, partie au cimetière ; « shuffle it into your
+       library » l'y retrouve, sous l'identité qu'elle vient d'y prendre. */
+    if (k.cycle) { if (lki) P.partis.push(lki); emet(P, {t: 'cycle', joueur: j, lki, ancien: lki ? suit(P, lki.id) : null}); }
   }
   P.pile.push({id: P.prochainId++, capacite: true, source: o.id, lki, ctrl: j, effets, x, nom: o.def.nom, texte: k.texte || '', retires, engages: P.engagesCout || null, coutPaye: P.coutPaye || null, manaDeSources: pourC ? pourC.sources : null, manaTresors: pourC && typeof tresorsDe === 'function' ? tresorsDe(P, pourC.sources) : 0, manaDepense: pourC ? pourC.depense || null : null});
   jn(P, 'jn.active', {jo: P.joueurs[j].nom, carte: o.def.nom});

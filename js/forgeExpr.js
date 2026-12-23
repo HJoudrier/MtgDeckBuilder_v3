@@ -29,7 +29,7 @@ function forgeNombre(P, v, env) {
 }
 
 /* L'opérande est un nombre, ou le nom d'une SVar (`SVar$X/Times.Y`). */
-const FORGE_MATHS = /\/(Plus|Minus|Times|Twice|Thrice|HalfUp|HalfDown|Negative|LimitMax|LimitMin|Double|DivideEvenlyDown|NMinus|Abs)(?:\.(\w+))?$/;
+const FORGE_MATHS = /\/(Plus|Minus|Times|Twice|Thrice|HalfUp|HalfDown|Negative|LimitMax|LimitMin|Double|DivideEvenlyDown|NMinus|Abs|Mod)(?:\.(\w+))?$/;
 
 /* Appliquer l'opération qui suit une expression. */
 function mathForge(n, op, k) {
@@ -38,6 +38,7 @@ function mathForge(n, op, k) {
     case 'Twice': case 'Double': return n * 2; case 'Thrice': return n * 3; case 'HalfUp': return Math.ceil(n / 2); case 'HalfDown': return Math.floor(n / 2);
     case 'DivideEvenlyDown': return k ? Math.floor(n / k) : 0;
     case 'NMinus': return k - n;
+    case 'Mod': return k ? n % k : 0;
     case 'Abs': return Math.abs(n);
     case 'Negative': return -n; case 'LimitMax': return Math.min(n, k); case 'LimitMin': return Math.max(n, k);
   }

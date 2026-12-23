@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2638 fonctions**, 619 modules, 4032 Ko de JavaScript.
+**2644 fonctions**, 620 modules, 4044 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -90,14 +90,14 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuHistorique.js`](#jsjeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 79 |
 | [`jeuCaracteristiques.js`](#jsjeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 9 | 178 |
 | [`jeuCibles.js`](#jsjeuciblesjs) | Juger un objet contre un descripteur | 12 | 165 |
-| [`jeuMana.js`](#jsjeumanajs) | La réserve de mana, et le paiement automatique | 13 | 285 |
+| [`jeuMana.js`](#jsjeumanajs) | La réserve de mana, et le paiement automatique | 13 | 286 |
 | [`jeuManaChoix.js`](#jsjeumanachoixjs) | Choisir quel mana de la réserve paie le générique | 2 | 48 |
 | [`jeuOpsA.js`](#jsjeuopsajs) | Exécuter les opérations : références, dégâts, vie, | 10 | 230 |
 | [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 207 |
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 3 | 102 |
 | [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 275 |
-| [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 299 |
+| [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 300 |
 | [`jeuVariantes.js`](#jsjeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 304 |
 | [`jeuVariantesB.js`](#jsjeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
 | [`jeuCoutsB.js`](#jsjeucoutsbjs) | Les morceaux de coût de plus | 5 | 86 |
@@ -123,7 +123,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuArrets.js`](#jsjeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
 | [`forgeValide.js`](#jsforgevalidejs) | Le langage de filtres de Forge | 13 | 311 |
 | [`forgeDescripteurs.js`](#jsforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
-| [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 181 |
+| [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 182 |
 | [`forgeExprB.js`](#jsforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
 | [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 7 | 172 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
@@ -243,7 +243,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDefausseDefinie.js`](#jsforgedefaussedefiniejs) | Défausser des cartes désignées | 0 | 22 |
 | [`forgeExprE.js`](#jsforgeexprejs) | Des quantités de choix et de seuils | 0 | 30 |
 | [`forgeManaChaque.js`](#jsforgemanachaquejs) | « X de l'une ou X de l'autre » | 1 | 66 |
-| [`forgeMarqueursC.js`](#jsforgemarqueurscjs) | Marqueurs et dés : des paramètres de plus | 0 | 56 |
+| [`forgeMarqueursC.js`](#jsforgemarqueurscjs) | Marqueurs et dés : des paramètres de plus | 0 | 63 |
 | [`forgeFouilles.js`](#jsforgefouillesjs) | Fouiller, chercher : ce que le moteur en dit | 0 | 46 |
 | [`jeuRevelations.js`](#jsjeurevelationsjs) | Montrer toutes les cartes révélées | 2 | 42 |
 | [`forgeDes.js`](#jsforgedesjs) | Des dés de plus | 0 | 46 |
@@ -262,7 +262,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeMotsClesJ.js`](#jsforgemotsclesjjs) | Ingest, Provoke, Enlist, Double team | 0 | 62 |
 | [`forgeSeuls.js`](#jsforgeseulsjs) | « Can't attack alone », « can't block alone » | 1 | 34 |
 | [`forgeTribut.js`](#jsforgetributjs) | Tribute | 1 | 38 |
-| [`forgeEntretienCumulatif.js`](#jsforgeentretiencumulatifjs) | Cumulative upkeep : les coûts qui sont | 2 | 93 |
+| [`forgeEntretienCumulatif.js`](#jsforgeentretiencumulatifjs) | Cumulative upkeep : les coûts qui sont | 2 | 94 |
 | [`forgeRecuperation.js`](#jsforgerecuperationjs) | Recover | 0 | 22 |
 | [`forgeExprI.js`](#jsforgeexprijs) | Des expressions que le tour et le coût ont rempli | 0 | 41 |
 | [`forgeFiltresH.js`](#jsforgefiltreshjs) | Des propriétés de filtre de plus | 0 | 42 |
@@ -443,6 +443,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresL.js`](#jsforgeraresljs) | À l'abri d'un joueur, X annoncé avec un sacrifice | 4 | 202 |
 | [`forgeRaresM.js`](#jsforgeraresmjs) | Des échéances et des échanges que peu de cartes demandent | 3 | 213 |
 | [`forgeRaresN.js`](#jsforgeraresnjs) | Ce qu'une carte devient pour un temps | 6 | 264 |
+| [`forgeExprK.js`](#jsforgeexprkjs) | Les comptes qui valaient toujours zéro | 6 | 163 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1684,7 +1685,7 @@ Juger un objet contre un descripteur. *12 fonctions, 165 lignes, 8 Ko.*
 
 ## js/jeuMana.js
 
-La réserve de mana, et le paiement automatique. *13 fonctions, 285 lignes, 15 Ko.*
+La réserve de mana, et le paiement automatique. *13 fonctions, 286 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1811,7 +1812,7 @@ Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 275 lign
 
 ## js/jeuActions.js
 
-Exécuter une action choisie à la priorité. *7 fonctions, 299 lignes, 17 Ko.*
+Exécuter une action choisie à la priorité. *7 fonctions, 300 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2243,7 +2244,7 @@ Le langage de filtres de Forge. *13 fonctions, 311 lignes, 19 Ko.*
 
 ## js/forgeDescripteurs.js
 
-Ce que les filtres de Forge deviennent pour. *4 fonctions, 80 lignes, 5.9 Ko.*
+Ce que les filtres de Forge deviennent pour. *4 fonctions, 80 lignes, 6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2258,7 +2259,7 @@ Ce que les filtres de Forge deviennent pour. *4 fonctions, 80 lignes, 5.9 Ko.*
 
 ## js/forgeExpr.js
 
-Les quantités de Forge. *8 fonctions, 181 lignes, 11 Ko.*
+Les quantités de Forge. *8 fonctions, 182 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3673,7 +3674,7 @@ Des quantités de choix et de seuils. *0 fonctions, 30 lignes, 1.6 Ko.*
 
 ## js/forgeMarqueursC.js
 
-Marqueurs et dés : des paramètres de plus. *0 fonctions, 56 lignes, 2.9 Ko.*
+Marqueurs et dés : des paramètres de plus. *0 fonctions, 63 lignes, 3.4 Ko.*
 
 ## js/forgeFouilles.js
 
@@ -3810,7 +3811,7 @@ Tribute. *1 fonctions, 38 lignes, 1.7 Ko.*
 
 ## js/forgeEntretienCumulatif.js
 
-Cumulative upkeep : les coûts qui sont. *2 fonctions, 93 lignes, 4.6 Ko.*
+Cumulative upkeep : les coûts qui sont. *2 fonctions, 94 lignes, 4.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5448,6 +5449,25 @@ Ce qu'une carte devient pour un temps. *6 fonctions, 264 lignes, 19 Ko.*
 | `DEFS_CIMETIERE` | — |
 | `CAP_CASCADE` | Bloodbraid Marauder : la cascade ne se lit qu'au lancement, sous sa condition. |
 | `PAR_LA_CIBLE` | « Target creature that target Wall blocked this turn » (Glyph of Delusion), « target creature that player controls » (Chandra, Pyromaster), « any other target » : la seconde cible se… |
+
+## js/forgeExprK.js
+
+Les comptes qui valaient toujours zéro. *6 fonctions, 163 lignes, 11 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `presentOuParti(P, id)` | — |
+| `coupsDuTour(P, deQui, aQui, env)` | Les coups du tour dont la source et la victime répondent aux filtres. |
+| `comptesAuLancement(P, s)` | — |
+| `compteChamp(P, f, env)` | — |
+| `compteK(P, q, env)` | `undefined` : ce n'est pas d'ici. |
+| `effetsNommes(P, j, nom)` | `Coolness Badge` (Rainbow Dash), `Wandering Effect` (Yidaro) : l'effet ne fait rien, son nombre seul importe. |
+
+| Donnée | Rôle |
+|---|---|
+| `AU_LANCEMENT` | Ce qu'un sort devra savoir de l'instant où il a été lancé, compté avant que rien ne change. |
+| `PLUSIEURS_ZONES` | —— Les comptes ———————————————————————————————————————————————————————————————— |
+| `VRAI_OU_FAUX` | — |
 
 ## js/forgeCiblesPile.js
 
