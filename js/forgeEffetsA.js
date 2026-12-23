@@ -121,7 +121,10 @@ forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'S
     const j = t.DefinedPlayer ? forgeDefinis(P, t.DefinedPlayer, env).map(x => joueurDe(x))[0] : env.ctrl;
     if (j == null) return;
     const zones = String((t.Origin || 'Library') + (t.OriginAlternative ? ',' + t.OriginAlternative : '')).split(',').map(z => ZONES_FORGE[z.trim()]).filter(Boolean);
-    const ids = [].concat(...zones.map(z => z === 'champ' ? P.champ.filter(id => obj(P, id).ctrl === j) : P.joueurs[j][z].slice()))
+    /* « A creature card from a graveyard », « a card exiled with ~ » : sans joueur nommé, ces zones publiques se fouillent chez tout le monde ;
+       quand la carte dit « your », c'est le filtre qui le porte (`YouOwn`). */
+    const partout = !t.DefinedPlayer && !!t.ChangeType && zones.length > 0 && zones.every(z => z === 'cimetiere' || z === 'exil');
+    const ids = [].concat(...zones.map(z => z === 'champ' ? P.champ.filter(id => obj(P, id).ctrl === j) : partout ? [].concat(...P.joueurs.map(J => J[z])) : P.joueurs[j][z].slice()))
       .filter(id => !t.ChangeType || chaqueFiltres(t.ChangeType) ? true : forgeValideObjet(P, obj(P, id), t.ChangeType, env.src, env.ctrl, env));
     const n = t.ChangeNum === 'All' ? ids.length : forgeNombre(P, t.ChangeNum || t.NumCards || 1, env);
     /* `Chooser$ Opponent` (Elemental Teachings : « an opponent chooses two of those cards ») : c'est un adversaire qui désigne les cartes,

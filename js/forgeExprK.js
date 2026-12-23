@@ -160,3 +160,15 @@ capaciteReduite = (g => function (P, j, o, k) {
   if (!v || !/^(Count|PlayerCount\w*)\$/.test(v) || /xPaid|ChosenNumber/.test(v)) return r;
   return {...r, cout: coutResolu(r.cout, Math.max(0, forgeNombre(P, 'X', {face: op.face, src: o, ctrl: j, ctx: {cibles: [], memo: [], memoJ: []}, op})), o)};
 })(capaciteReduite);
+
+/* —— Le total de plusieurs cartes ————————————————————————————————————————————— */
+
+/* « X is the total power of the exiled cards » (Stitcher Geralf), « the total mana value of the targets » : Forge additionne sur toutes
+   les cartes désignées ; on ne lisait que la première. */
+exprEtendue = (g => function (P, tete, q, env) {
+  if (/^(Remembered|Targeted|ParentTargeted)$/.test(tete) && /^Card(Power|Toughness|ManaCost)$/.test(q) && env.ctx) {
+    const l = (tete === 'Remembered' ? (env.ctx.memo || []).map(id => passeOuPresent(P, id)) : ciblesForge(P, env, tete === 'ParentTargeted')).filter(o => o && o.j == null);
+    if (l.length > 1) return l.reduce((s, o) => s + (caracForge(P, o, q) || 0), 0);
+  }
+  return g(P, tete, q, env);
+})(exprEtendue);

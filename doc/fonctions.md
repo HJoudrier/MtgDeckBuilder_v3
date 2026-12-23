@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2651 fonctions**, 626 modules, 4070 Ko de JavaScript.
+**2652 fonctions**, 627 modules, 4076 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -128,9 +128,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 7 | 174 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
 | [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 155 |
-| [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 239 |
+| [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 242 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
-| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 155 |
+| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 163 |
 | [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 267 |
 | [`forgeEffetsC.js`](#jsforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 215 |
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 213 |
@@ -443,13 +443,14 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresL.js`](#jsforgeraresljs) | À l'abri d'un joueur, X annoncé avec un sacrifice | 4 | 202 |
 | [`forgeRaresM.js`](#jsforgeraresmjs) | Des échéances et des échanges que peu de cartes demandent | 3 | 213 |
 | [`forgeRaresN.js`](#jsforgeraresnjs) | Ce qu'une carte devient pour un temps | 6 | 264 |
-| [`forgeExprK.js`](#jsforgeexprkjs) | Les comptes qui valaient toujours zéro | 6 | 163 |
+| [`forgeExprK.js`](#jsforgeexprkjs) | Les comptes qui valaient toujours zéro | 6 | 175 |
 | [`forgeFiltresI.js`](#jsforgefiltresijs) | Les filtres que la couverture tenait et que rien | 2 | 130 |
 | [`forgeDefausseModes.js`](#jsforgedefaussemodesjs) | Trois façons de défausser qui ne faisaient rien | 0 | 37 |
 | [`forgeExilAvec.js`](#jsforgeexilavecjs) | Ce qu'une carte exile en creusant, elle l'a exilé | 0 | 24 |
 | [`forgeFinEtape.js`](#jsforgefinetapejs) | Partir plus tard : quand, et comment | 2 | 45 |
-| [`forgeDefiniE.js`](#jsforgedefiniejs) | Ce qui était attaché, et des joueurs de plus | 1 | 125 |
+| [`forgeDefiniE.js`](#jsforgedefiniejs) | Ce qui était attaché, et des joueurs de plus | 1 | 130 |
 | [`forgeEntreContre.js`](#jsforgeentrecontrejs) | Entrer « attaquant ce joueur » | 2 | 34 |
+| [`forgeClonesB.js`](#jsforgeclonesbjs) | Devenir la copie d'un modèle désigné | 1 | 63 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -2348,7 +2349,7 @@ Lire un coût de Forge. *3 fonctions, 155 lignes, 9.2 Ko.*
 
 ## js/forgeEffetsA.js
 
-Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 239 lignes, 16 Ko.*
+Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 242 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2377,7 +2378,7 @@ Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 239 lignes
 
 ## js/forgeExecute.js
 
-La porte des effets de Forge : `executeForge()`. *6 fonctions, 155 lignes, 10 Ko.*
+La porte des effets de Forge : `executeForge()`. *6 fonctions, 163 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5459,7 +5460,7 @@ Ce qu'une carte devient pour un temps. *6 fonctions, 264 lignes, 19 Ko.*
 
 ## js/forgeExprK.js
 
-Les comptes qui valaient toujours zéro. *6 fonctions, 163 lignes, 11 Ko.*
+Les comptes qui valaient toujours zéro. *6 fonctions, 175 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5514,7 +5515,7 @@ Partir plus tard : quand, et comment. *2 fonctions, 45 lignes, 2.6 Ko.*
 
 ## js/forgeDefiniE.js
 
-Ce qui était attaché, et des joueurs de plus. *1 fonctions, 125 lignes, 8.5 Ko.*
+Ce qui était attaché, et des joueurs de plus. *1 fonctions, 130 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5528,6 +5529,14 @@ Entrer « attaquant ce joueur ». *2 fonctions, 34 lignes, 1.7 Ko.*
 |---|---|
 | `entreContre(P, o, v, env)` | — |
 | `attachesDe(P, o)` | Ce qui est attaché à un objet ; pour un état connu, ce qui l'était quand il est parti. |
+
+## js/forgeClonesB.js
+
+Devenir la copie d'un modèle désigné. *1 fonctions, 63 lignes, 3.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `modeleDesigne(t)` | — |
 
 ## js/forgeCiblesPile.js
 

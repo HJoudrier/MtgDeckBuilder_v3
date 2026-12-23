@@ -54,9 +54,11 @@ definisEtendus = (g => function (P, v, env) {
     case 'TriggeredCardLKIController': return forgeDefinis(P, 'TriggeredCardController', env);
     case 'OppNonTriggeredDefender': { const d = forgeDefinis(P, 'TriggeredDefender', env).map(joueurDe); return adversaires(P, env.ctrl).filter(j => !d.includes(j)).map(j => ({j})); }
   }
-  /* « Each player who controls the fewest creatures » (Gor Muldrak). */
-  if (/^Player\.controls\w+_(EQ|NE|GE|GT|LE|LT)\w+$/.test(v)) return vivants(P).filter(J => forgeValideJoueur(P, J.i, v, env.ctrl, env)).map(J => ({j: J.i}));
-  return g(P, v, env);
+  const r = g(P, v, env);
+  if (r.length || !/^(Player|Opponent)\./.test(v)) return r;
+  /* « Each player who controls the fewest creatures » (Gor Muldrak), « each opponent attacking that player » (Curse of Opulence) : un filtre
+     de joueur que personne n'a nommé en entier se juge joueur par joueur. */
+  return vivants(P).filter(J => forgeValideJoueur(P, J.i, v, env.ctrl, env)).map(J => ({j: J.i}));
 })(definisEtendus);
 /* Un coût qui détache a déjà noté l'hôte (js/forgeAttacheHote.js) ; sans lui, c'est l'attache qui prête la capacité. */
 forgeDefinis = (g => function (P, val, env) {
@@ -65,6 +67,9 @@ forgeDefinis = (g => function (P, val, env) {
 })(forgeDefinis);
 
 proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
+  /* « If that player has another opponent who isn't being attacked » (Suppressor Skyguard). */
+  const adv = env && /^OpponentOf (Triggered\w+)$/.exec(p);
+  if (adv) { const d = forgeDefinis(P, adv[1], env).map(joueurDe); return d.length > 0 && !d.includes(j); }
   const m = /^controls([A-Z]\w*?)_(EQ|NE|GE|GT|LE|LT)(\w+)$/.exec(p);
   if (!m || !env) return g(P, j, p, ctrl, env);
   return compareForge(champDe(P, j).filter(o => forgeValideObjet(P, o, m[1], env.src, ctrl, env)).length, m[2], forgeNombre(P, m[3], env));
