@@ -68,16 +68,27 @@ function statiqueVise(P, src, s, o) {
 /* Les caractéristiques calculées d'un objet du champ (ou d'une carte, pour
    laquelle seule la définition compte). */
 function car(P, o) {
-  if (o._v !== P.ver || !o._c) jugeSurImprime(P, () => calculeCar(P, o));
+  if (o._v !== P.ver || !o._c) jugeSurImprime(P, () => { o._c = calculeCar(P, o); o._v = P.ver; o._interdits = false; });
   if (!o._interdits && !surImprime(P)) poseInterdits(P, o);
   return o._c;
+}
+
+/* Les couleurs et les mots-clés s'établissent avant la force (règle 613, couches 5, 6 et 7) : « creatures
+   you control with flying get +1/+1 » vaut aussi pour qui tient le vol d'une aura ou d'un marqueur. Un
+   filtre lu pendant le calcul les demande ici ; celui qu'on lit pour les établir s'en tient à l'imprimé. */
+function avantForce(P, o) {
+  if (o._avantV === P.ver) return o._avant;
+  if (P._avantForce) return animation(o);
+  P._avantForce = true;
+  try { o._avant = calculeCar(P, o); o._avantV = P.ver; } finally { P._avantForce = false; }
+  return o._avant;
 }
 
 function calculeCar(P, o) {
   const d = o.def, a = animation(o);
   let force = a.force, endurance = a.endurance, mots = a.mots;
   let types = a.types, sousTypes = a.sousTypes, couleurs = a.couleurs;
-  let nePeutAttaquer = false, nePeutBloquer = false, pasPar = null, supersAnneau = false;
+  let nePeutAttaquer = false, nePeutBloquer = false, supersAnneau = false;
   if (o.zone === 'champ') {
     /* Les statiques de Forge d'abord : une force fixée (« base power and
        toughness ») remplace l'imprimée avant marqueurs et bonus. */
@@ -87,7 +98,6 @@ function calculeCar(P, o) {
       if (fg.setE != null) endurance = fg.setE;
       force += fg.f; endurance += fg.e; mots |= fg.mots;
       if (fg.retire) mots &= ~fg.retire;
-      nePeutAttaquer = fg.attaque; nePeutBloquer = fg.blocage; pasPar = fg.pasPar;
       if (fg.types.length) types = [...new Set([...types, ...fg.types])];
       if (fg.sousTypes.length) sousTypes = [...new Set([...sousTypes, ...fg.sousTypes])];
       if (fg.couleurs) couleurs = fg.couleurs;
@@ -131,10 +141,8 @@ function calculeCar(P, o) {
   /* « Isn't legendary », « no longer snow » : un supertype qu'une statique retire (Melting). */
   const sansSupers = o.anime ? o.anime.flatMap(x => x.retireSuper || []) : [];
   if (sansSupers.length) supers = supers.filter(x => !sansSupers.includes(x));
-  o._c = {force, endurance, mots, types, sousTypes, couleurs, changelin: a.changelin,
-    supers, nePeutAttaquer, nePeutBloquer, pasPar, loyaute: o.marq.loyaute || 0};
-  o._v = P.ver;
-  o._interdits = false;
+  return {force, endurance, mots, types, sousTypes, couleurs, changelin: a.changelin,
+    supers, nePeutAttaquer, nePeutBloquer, pasPar: null, loyaute: o.marq.loyaute || 0};
 }
 
 /* Les interdictions d'attaquer, de bloquer et d'être bloqué viennent après la force, dont elles peuvent
@@ -146,8 +154,8 @@ function poseInterdits(P, o) {
   const c = o._c, r = interditsForgeSur(P, o);
   if (r.attaque) c.nePeutAttaquer = true;
   if (r.blocage) c.nePeutBloquer = true;
-  if (r.pasPar) c.pasPar = [...(c.pasPar || []), ...r.pasPar];
-  c.mots |= r.mots;
+  c.pasPar = r.pasPar;
+  c.mots |= r.mots & MOT.IMBLOCABLE;
 }
 
 /* La couche propre à l'objet : ce qu'un effet l'a fait devenir — un terrain

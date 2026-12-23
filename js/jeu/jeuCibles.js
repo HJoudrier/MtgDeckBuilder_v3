@@ -14,8 +14,10 @@ function caracsJugees(P, o, base) {
   if (o.lki) return o;
   if (base || o.zone !== 'champ') {
     const a = animation(o);
-    return {force: a.force, endurance: a.endurance, mots: a.mots, types: a.types,
-      sousTypes: a.sousTypes, couleurs: a.couleurs, supers: o.def.supers, changelin: a.changelin};
+    const champ = P && o.zone === 'champ';
+    return {force: a.force, endurance: a.endurance, types: a.types,
+      get mots() { return champ ? avantForce(P, o).mots : a.mots; }, get couleurs() { return champ ? avantForce(P, o).couleurs : a.couleurs; },
+      sousTypes: a.sousTypes, supers: o.def.supers, changelin: a.changelin};
   }
   return car(P, o);
 }
