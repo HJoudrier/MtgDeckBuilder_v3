@@ -183,19 +183,22 @@ function parcourtStatiques(P, o, r, interdits) {
     if (s.s !== 'forge') continue;
     String(s.t.Mode).split(',').forEach(m => {
       const mode = m.trim(), f = FORGE_STATIQUES[mode];
-      if (f && MODES_INTERDITS.has(mode) === interdits) f(P, src, s, o, r);
+      /* « Creatures with power 2 or less can't block » s'écrit en mot-clé caché : lue aux deux passages. */
+      if (f && (MODES_INTERDITS.has(mode) === interdits || (interdits && s.t.AddHiddenKeyword))) f(P, src, s, o, r);
     });
   }
   return r;
 }
 
+const releveVide = () => ({f: 0, e: 0, mots: 0, setF: null, setE: null, attaque: false, blocage: false, pasPar: null, types: [], sousTypes: [], couleurs: null});
+
 /* Ce que les statiques interdisent à un objet : attaquer, bloquer, être bloqué. */
-function interditsForgeSur(P, o) { return parcourtStatiques(P, o, {mots: 0, attaque: false, blocage: false, pasPar: null}, true); }
+function interditsForgeSur(P, o) { return parcourtStatiques(P, o, releveVide(), true); }
 
 /* Ce que les statiques de Forge font à un objet : bonus, mots-clés,
    force fixée. Appelé par `car()` une fois par version de l'état. */
 function statiquesForgeSur(P, o) {
-  const r = {f: 0, e: 0, mots: 0, setF: null, setE: null, attaque: false, blocage: false, pasPar: null, types: [], sousTypes: [], couleurs: null};
+  const r = releveVide();
   if (P._forgeProfondeur > 2) return r;
   P._forgeProfondeur = (P._forgeProfondeur || 0) + 1;
   try {

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2697 fonctions**, 636 modules, 4174 Ko de JavaScript.
+**2699 fonctions**, 636 modules, 4175 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -88,8 +88,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuEtat.js`](#jsjeujeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 247 |
 | [`jeu/jeuGestes.js`](#jsjeujeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeu/jeuHistorique.js`](#jsjeujeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 79 |
-| [`jeu/jeuCaracteristiques.js`](#jsjeujeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 13 | 207 |
-| [`jeu/jeuCibles.js`](#jsjeujeuciblesjs) | Juger un objet contre un descripteur | 12 | 165 |
+| [`jeu/jeuCaracteristiques.js`](#jsjeujeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 14 | 215 |
+| [`jeu/jeuCibles.js`](#jsjeujeuciblesjs) | Juger un objet contre un descripteur | 12 | 167 |
 | [`jeu/jeuMana.js`](#jsjeujeumanajs) | La réserve de mana, et le paiement automatique | 13 | 286 |
 | [`jeu/jeuManaChoix.js`](#jsjeujeumanachoixjs) | Choisir quel mana de la réserve paie le générique | 2 | 48 |
 | [`jeu/jeuOpsA.js`](#jsjeujeuopsajs) | Exécuter les opérations : références, dégâts, vie, | 10 | 230 |
@@ -151,7 +151,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuPioche.js`](#jsjeujeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 128 |
 | [`forge/regles/forgeDeclencheurs.js`](#jsforgereglesforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 11 | 159 |
 | [`forge/regles/forgeDeclencheursB.js`](#jsforgereglesforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 132 |
-| [`forge/regles/forgeStatiques.js`](#jsforgereglesforgestatiquesjs) | Les capacités statiques de Forge | 15 | 272 |
+| [`forge/regles/forgeStatiques.js`](#jsforgereglesforgestatiquesjs) | Les capacités statiques de Forge | 16 | 275 |
 | [`forge/regles/forgeInterdits.js`](#jsforgereglesforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 35 | 316 |
 | [`jeu/jeuCouches.js`](#jsjeujeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 120 |
 | [`forge/regles/forgeStatiquesB.js`](#jsforgereglesforgestatiquesbjs) | Les statiques hors du champ | 18 | 222 |
@@ -1666,7 +1666,7 @@ Ce qui s'est passé ce tour. *5 fonctions, 79 lignes, 4.6 Ko.*
 
 ## js/jeu/jeuCaracteristiques.js
 
-Ce qu'un permanent est en ce moment. *13 fonctions, 207 lignes, 11 Ko.*
+Ce qu'un permanent est en ce moment. *14 fonctions, 215 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1675,6 +1675,7 @@ Ce qu'un permanent est en ce moment. *13 fonctions, 207 lignes, 11 Ko.*
 | `statiquesEnJeu(P)` | Les statiques en vigueur, relevées une fois par version de l'état. |
 | `statiqueVise(P, src, s, o)` | Une statique s'applique-t-elle à cet objet ? Le sujet se juge sur les caractéristiques **imprimées** de l'objet : les juger sur ses caractéristiques calculées ferait dépendre le calcul… |
 | `car(P, o)` | Les caractéristiques calculées d'un objet du champ (ou d'une carte, pour laquelle seule la définition compte). |
+| `avantForce(P, o)` | Les couleurs et les mots-clés s'établissent avant la force (règle 613, couches 5, 6 et 7) : « creatures you control with flying get +1/+1 » vaut aussi pour qui tient le vol d'une aura ou… |
 | `calculeCar(P, o)` | — |
 | `poseInterdits(P, o)` | Les interdictions d'attaquer, de bloquer et d'être bloqué viennent après la force, dont elles peuvent dépendre : « ~ can't attack unless you control another creature with power 4 or… |
 | `animation(o)` | La couche propre à l'objet : ce qu'un effet l'a fait devenir — un terrain qui devient créature, un véhicule piloté (`o.anime`, une liste, la dernière force fixée l'emportant : règle 613,… |
@@ -1686,7 +1687,7 @@ Ce qu'un permanent est en ce moment. *13 fonctions, 207 lignes, 11 Ko.*
 
 ## js/jeu/jeuCibles.js
 
-Juger un objet contre un descripteur. *12 fonctions, 165 lignes, 8.1 Ko.*
+Juger un objet contre un descripteur. *12 fonctions, 167 lignes, 8.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2717,7 +2718,7 @@ Les déclencheurs de Forge, suite : engager,. *6 fonctions, 132 lignes, 8.7 Ko.*
 
 ## js/forge/regles/forgeStatiques.js
 
-Les capacités statiques de Forge. *15 fonctions, 272 lignes, 17 Ko.*
+Les capacités statiques de Forge. *16 fonctions, 275 lignes, 18 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2730,6 +2731,7 @@ Les capacités statiques de Forge. *15 fonctions, 272 lignes, 17 Ko.*
 | `envCout(src, s)` | Le contexte d'une statique qui fixe un coût : le coût se calcule hors des couches, si bien que rien n'oblige à juger sur les caractéristiques imprimées. |
 | `viseForge(P, src, s, o, cle)` | La statique vise-t-elle cet objet, et ses conditions tiennent-elles ? |
 | `parcourtStatiques(P, o, r, interdits)` | Parcourir les statiques de Forge pour un objet : les interdictions, ou tout le reste. |
+| `releveVide()` | — |
 | `interditsForgeSur(P, o)` | Ce que les statiques interdisent à un objet : attaquer, bloquer, être bloqué. |
 | `statiquesForgeSur(P, o)` | Ce que les statiques de Forge font à un objet : bonus, mots-clés, force fixée. |
 | `zoneDeLancement(o)` | D'où l'on lance ce sort : la zone où il est, ou celle d'où il est venu sur la pile (« spells you cast from exile cost {1} less »). |
