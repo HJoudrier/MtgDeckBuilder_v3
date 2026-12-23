@@ -102,7 +102,7 @@ function suffixeLancer(P, o, a) {
     : a.depuis === 'exil' && !(v in NOMS_VARIANTES) ? msg(o && o.warpTour != null ? 'variante.warp' : 'act.zone.presage') : '';
   if (!v || v === 'permis') return zone ? msg('act.suffixe', {z: zone}) : '';
   const n = /\d+$/.exec(v), base = n ? v.slice(0, n.index) : v;
-  const nomV = (v === 'choixA' || v === 'choixB') && d && d.coutsAuChoix ? d.coutsAuChoix[v === 'choixA' ? 0 : 1].texte
+  const nomV = /^choix[ABC]$/.test(v) && d && d.coutsAuChoix ? d.coutsAuChoix['ABC'.indexOf(v[5])].texte
     : v === 'omen' || v === 'dos' || v === 'aventure' ? dos
     : v === 'prepare' ? (dos ? msg('act.prepareNom', {nom: dos}) : msg('act.prepare'))
     : /^(replicate|squad|multikicker)$/.test(base) && n ? `${base} ×${n[0]}`

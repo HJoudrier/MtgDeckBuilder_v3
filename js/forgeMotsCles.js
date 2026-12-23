@@ -18,7 +18,7 @@ const FORGE_MOTS_PARAMETRES = ['Protection', 'Ward', 'Equip', 'Enchant', 'Flashb
 function cycleForge(def, face, jetons, cout, type) {
   const c = coutForge(cout);
   if (!c || c.cout.engage || c.cout.sacSoi) return false;
-  const filtre = type == null ? null : type === 'Basic' ? 'Land.Basic' : 'Card.' + type;
+  const filtre = type == null ? null : type === 'Basic' ? 'Land.Basic' : type.includes('.') ? type : 'Card.' + type;
   const table = filtre ? {DB: 'ChangeZone', Origin: 'Library', Destination: 'Hand', ChangeType: filtre, ChangeNum: '1'}
     : {DB: 'Draw', NumCards: '1'};
   const effet = effetForge(face, table, jetons);
@@ -111,7 +111,7 @@ function motCleForge(def, k, face, jetons) {
     }
     case 'Devoid': def.couleurs = []; return true;
     case 'Cycling': return reste.length === 1 && cycleForge(def, face, jetons, reste[0], null);
-    case 'TypeCycling': return reste.length === 2 && /^[A-Z][a-z]+$/.test(reste[0]) && cycleForge(def, face, jetons, reste[1], reste[0]);
+    case 'TypeCycling': return reste.length >= 2 && /^[A-Z][a-z]+(\.[A-Z][a-z]+)?$/.test(reste[0]) && cycleForge(def, face, jetons, reste[1], reste[0]);
     case 'Kicker': case 'Buyback': {
       const c = reste.length === 1 ? coutForge(reste[0]) : null;
       if (!c || c.cout.sacSoi || c.cout.exileSoi) return false;
@@ -120,7 +120,7 @@ function motCleForge(def, k, face, jetons) {
     case 'Evoke': case 'Echo': case 'Foretell': {
       /* « Evoke—Exile a green card from your hand » (Endurance). */
       const ce = tete === 'Evoke' && reste.length === 1 ? coutForge(reste[0]) : null;
-      const c = ce && !Object.keys(ce.cout).some(k => k !== 'mana' && k !== 'defausse') ? ce.cout : reste.length === 1 ? manaSeul(reste[0]) : null;
+      const c = ce && !Object.keys(ce.cout).some(k => k !== 'mana' && k !== 'defausse' && k !== 'vie') ? ce.cout : reste.length === 1 ? manaSeul(reste[0]) : null;
       if (!c) return false;
       if (tete === 'Evoke') def.evocation = c;
       else if (tete === 'Foretell') def.presage = c.mana;
@@ -134,7 +134,7 @@ function motCleForge(def, k, face, jetons) {
         effet: {ops: [{op: 'exhume', hostile: false}], cibles: [], modes: null}});
       return true;
     }
-    case 'Madness': { const c = reste.length === 1 ? manaSeul(reste[0]) : null; if (!c) return false; def.folie = c; return true; }
+    case 'Madness': { const cf = reste.length === 1 ? coutForge(reste[0]) : null, c = cf && !Object.keys(cf.cout).some(k => k !== 'mana' && k !== 'vie') ? cf.cout : null; if (!c) return false; def.folie = c; return true; }
     case 'Suspend': {
       const c = reste.length === 2 && /^\d+$/.test(reste[0]) ? manaSeul(reste[1]) : null;
       if (!c) return false;
@@ -143,10 +143,10 @@ function motCleForge(def, k, face, jetons) {
     case 'Convoke': def.params.convocation = true; return !reste.length;
     /* « You may cast this spell as though it had flash if you pay {2} more » : un coût de plus pour la vitesse d'un éphémère (js/forgeRituels.js). */
     case 'MayFlashCost': { const c = reste.length === 1 ? coutForge(reste[0]) : null; if (!c) return false; def.mayFlashCost = c.cout; return true; }
-    /* Deux coûts additionnels, l'un ou l'autre (js/jeuVariantes.js). */
+    /* Des coûts additionnels, l'un ou l'autre (js/jeuVariantes.js) ; un seul, et c'est lui qui est dû (Dusk Rose Reliquary). */
     case 'AlternateAdditionalCost': {
-      const cs = reste.slice(0, 2).map(x => coutForge(x));
-      if (reste.length !== 2 || cs.some(c => !c || c.cout.sacSoi || c.cout.exileSoi)) return false;
+      const cs = reste.map(x => coutForge(x));
+      if (reste.length > 3 || cs.some(c => !c || c.cout.sacSoi || c.cout.exileSoi)) return false;
       def.coutsAuChoix = cs.map((c, i) => ({cout: c.cout, texte: reste[i]})); return true;
     }
     /* Le partenaire ne joue qu'à la construction du deck. */

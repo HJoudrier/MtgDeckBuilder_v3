@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2561 fonctions**, 606 modules, 3882 Ko de JavaScript.
+**2573 fonctions**, 608 modules, 3900 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -97,7 +97,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 2 | 99 |
 | [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 275 |
-| [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 298 |
+| [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 299 |
 | [`jeuVariantes.js`](#jsjeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 304 |
 | [`jeuVariantesB.js`](#jsjeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
 | [`jeuCoutsB.js`](#jsjeucoutsbjs) | Les morceaux de coût de plus | 5 | 86 |
@@ -127,7 +127,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeExprB.js`](#jsforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
 | [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 6 | 157 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
-| [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 152 |
+| [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 155 |
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 237 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 155 |
@@ -167,7 +167,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeMotsClesE.js`](#jsforgemotsclesejs) | Les mots-clés de lancement, II | 10 | 281 |
 | [`forgeEffetsI.js`](#jsforgeeffetsijs) | Les effets nouveaux, II | 4 | 287 |
 | [`forgeAuras.js`](#jsforgeaurasjs) | Les auras de joueur, Bestow, Reconfigure | 3 | 103 |
-| [`forgeDefinition.js`](#jsforgedefinitionjs) | D'un script de Forge à une définition de jeu | 13 | 332 |
+| [`forgeDefinition.js`](#jsforgedefinitionjs) | D'un script de Forge à une définition de jeu | 13 | 333 |
 | [`forgeDeclencheursC.js`](#jsforgedeclencheurscjs) | Les déclencheurs qui butaient encore | 2 | 94 |
 | [`forgeDegagements.js`](#jsforgedegagementsjs) | Dégager et piocher « jusqu'à » | 2 | 79 |
 | [`forgeRemplacementsD.js`](#jsforgeremplacementsdjs) | Les remplacements, IV | 7 | 188 |
@@ -289,7 +289,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeArtefactsB.js`](#jsforgeartefactsbjs) | Les artefacts d'EDHREC : coûts, joueurs, mots-clés | 1 | 138 |
 | [`forgeRituelsC.js`](#jsforgerituelscjs) | Les rituels d'EDHREC : les derniers, premier lot | 1 | 64 |
 | [`forgeRituelsD.js`](#jsforgerituelsdjs) | Les rituels d'EDHREC : votes, groupes, choix secrets | 0 | 179 |
-| [`forgeRituelsE.js`](#jsforgerituelsejs) | Les rituels d'EDHREC : les mots-clés qui changent le coût | 4 | 156 |
+| [`forgeRituelsE.js`](#jsforgerituelsejs) | Les rituels d'EDHREC : les mots-clés qui changent le coût | 5 | 165 |
 | [`forgeRituelsF.js`](#jsforgerituelsfjs) | Les rituels d'EDHREC : les derniers choix | 2 | 169 |
 | [`forgeArtefactsC.js`](#jsforgeartefactscjs) | Les artefacts d'EDHREC : de petites pièces | 0 | 102 |
 | [`forgeArtefactsD.js`](#jsforgeartefactsdjs) | Les artefacts d'EDHREC : l'équipage | 1 | 80 |
@@ -427,9 +427,11 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 5 | 225 |
 | [`forgeRaresD.js`](#jsforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 3 | 266 |
 | [`forgeRaresE.js`](#jsforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 6 | 213 |
-| [`forgeReecritures.js`](#jsforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 43 |
+| [`forgeReecritures.js`](#jsforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 45 |
 | [`forgeRaresF.js`](#jsforgeraresfjs) | Lots F322 et F323 : des filtres et des quantités | 3 | 156 |
 | [`forgeRaresG.js`](#jsforgeraresgjs) | Lots F324 et F325 : ce qui se décide en entrant | 1 | 159 |
+| [`forgeRaresH.js`](#jsforgerareshjs) | Lots F326 à F328 : des coûts qu'on ne voit qu'une fois | 9 | 223 |
+| [`forgeManaSpecial.js`](#jsforgemanaspecialjs) | Du mana qui se lit ailleurs que sur la carte | 2 | 62 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1795,7 +1797,7 @@ Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 275 lign
 
 ## js/jeuActions.js
 
-Exécuter une action choisie à la priorité. *7 fonctions, 298 lignes, 16 Ko.*
+Exécuter une action choisie à la priorité. *7 fonctions, 299 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1809,7 +1811,7 @@ Exécuter une action choisie à la priorité. *7 fonctions, 298 lignes, 16 Ko.*
 
 ## js/jeuVariantes.js
 
-Les autres façons de lancer et de payer. *18 fonctions, 304 lignes, 14 Ko.*
+Les autres façons de lancer et de payer. *18 fonctions, 304 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2308,7 +2310,7 @@ Ce que Forge désigne encore : des joueurs. *5 fonctions, 117 lignes, 7.6 Ko.*
 
 ## js/forgeCout.js
 
-Lire un coût de Forge. *3 fonctions, 152 lignes, 8.8 Ko.*
+Lire un coût de Forge. *3 fonctions, 155 lignes, 9.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2927,7 +2929,7 @@ Les mots-clés des permanents, troisième partie. *8 fonctions, 247 lignes, 14 K
 
 ## js/forgeMotsClesE.js
 
-Les mots-clés de lancement, II. *10 fonctions, 281 lignes, 16 Ko.*
+Les mots-clés de lancement, II. *10 fonctions, 281 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2977,7 +2979,7 @@ Les auras de joueur, Bestow, Reconfigure. *3 fonctions, 103 lignes, 5.6 Ko.*
 
 ## js/forgeDefinition.js
 
-D'un script de Forge à une définition de jeu. *13 fonctions, 332 lignes, 20 Ko.*
+D'un script de Forge à une définition de jeu. *13 fonctions, 333 lignes, 20 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3993,14 +3995,20 @@ Les rituels d'EDHREC : votes, groupes, choix secrets. *0 fonctions, 179 lignes, 
 
 ## js/forgeRituelsE.js
 
-Les rituels d'EDHREC : les mots-clés qui changent le coût. *4 fonctions, 156 lignes, 9 Ko.*
+Les rituels d'EDHREC : les mots-clés qui changent le coût. *5 fonctions, 165 lignes, 9.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `coutEngage(c)` | —— Escalate et Replicate en engageant des créatures ———————————————————— |
-| `coutEscaladeAutre(P, j, s, d, effets, autre)` | Autant de créatures de plus à engager que de modes au-delà du premier ; on lâche les derniers modes tant qu'on ne peut pas. |
+| `coutRepetable(c)` | — |
+| `foisAutre(autre, k)` | — |
+| `coutEscaladeAutre(P, j, s, d, effets, autre)` | Autant de fois la part de plus que de modes au-delà du premier ; on lâche les derniers modes tant qu'on ne peut pas. |
 | `prowlPossible(P, j, d)` | Un joueur a-t-il blessé en combat un adversaire, ce tour, avec une créature du même type que le sort ? |
 | `aDecay(o)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `PARTS_REPETABLES` | Une part de coût non-mana qui sait se payer plusieurs fois : des créatures engagées, une défausse, de l'énergie, de la vie, des cartes exilées du cimetière. |
+| `REPETES` | — |
 
 ## js/forgeRituelsF.js
 
@@ -5171,7 +5179,7 @@ Lots F315 et suivants : ce qui manque encore à des. *6 fonctions, 213 lignes, 1
 
 ## js/forgeReecritures.js
 
-Deux façons d'écrire la même chose. *0 fonctions, 43 lignes, 3.8 Ko.*
+Deux façons d'écrire la même chose. *0 fonctions, 45 lignes, 3.9 Ko.*
 
 | Donnée | Rôle |
 |---|---|
@@ -5206,6 +5214,35 @@ Lots F324 et F325 : ce qui se décide en entrant. *1 fonctions, 159 lignes, 9.6 
 | `FORME_ENTREE` | Une force écrite `*` et décidée en entrant n'est pas une force que le moteur ignore. |
 | `PAIE_VIE_ENTREE` | « As it enters, pay any amount of life » : le montant reste sur la carte, que ses autres lignes liront plus tard par le nom de la variable. |
 | `TERRAINS_CHOISIS` | « Choose Island or Swamp » : le type de terrain de base, moins ceux que la carte écarte. |
+
+## js/forgeRaresH.js
+
+Lots F326 à F328 : des coûts qu'on ne voit qu'une fois. *9 fonctions, 223 lignes, 13 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `cimetieresQuiSuffisent(P, j, o, m)` | Les cimetières qui ont à eux seuls de quoi payer. |
+| `effetDe(face, jetons, svars, texte)` | L'effet d'une capacité que le mot-clé ne détaille pas, écrite comme Forge l'aurait écrite. |
+| `morphReduit(P, j, o)` | Le coût réduit se calcule au moment de retourner la carte. |
+| `avecMorphReduit(P, j, o, f)` | — |
+| `artisanatForge(def, txt, face)` | `3 W ExileCtrlOrGrave<1/Artifact.Other>`, `5 XMin1 ExileCtrlOrGrave<X/Creature.Other>` : chaque morceau, le nombre qu'il faut — au moins, pour X — et d'où il vient. |
+| `candidatsMateriau(P, j, o, m)` | Les cartes qui peuvent servir à un morceau : ses permanents, et son cimetière. |
+| `memeTypeDeCarte(P, a, b)` | — |
+| `materiauxPossibles(P, j, o, l, pris = [])` | Une même carte ne sert qu'à un morceau : on cherche une répartition, morceau par morceau. |
+| `paieMateriaux(P, j, o, l)` | — |
+
+## js/forgeManaSpecial.js
+
+Du mana qui se lit ailleurs que sur la carte. *2 fonctions, 62 lignes, 3.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `manaDuCout(P, env, cout, couleur)` | Le mana d'un coût, symbole par symbole ; un symbole à deux couleurs se choisit. |
+| `manaSpecial(P, t, env)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `MANA_PARMI` | Les deux premières sortes sont des capacités de mana comme les autres : le détour par la pile les rendait muettes. |
 
 ## js/forgeCiblesPile.js
 

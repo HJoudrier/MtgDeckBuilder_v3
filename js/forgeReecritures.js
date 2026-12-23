@@ -32,7 +32,9 @@ const FORGE_REECRITURES = [
   [/^R:Event\$ Moved \| ValidCard\$ Card\.Self\+escaped \|.*ReplaceWith\$ ETBCounters \|(?=[^]*^SVar:DBTrigger:DB\$ ImmediateTrigger \| Execute\$ DBSac).*$/m,
     'K:etbCounter:P1P1:2:ValidCard$$ Card.Self+escaped\nT:Mode$$ ChangesZone | Origin$$ Any | Destination$$ Battlefield | ValidCard$$ Card.Self+escaped | Execute$$ DBSac | TriggerDescription$$ When it enters this way, each opponent sacrifices a non-Gorgon creature.'],
   /* Spark Double : le marqueur en plus n'attend pas un effet du commandement, il se pose sur la copie qui vient d'entrer. */
-  [/^SVar:DBConditionEffect:DB\$ Effect \| RememberObjects\$ Self \| ReplacementEffects\$ ETBCreatPlans$/m, 'SVar:DBConditionEffect:DB$$ PutCounter | Defined$$ Self | ConditionDefined$$ Self | ConditionPresent$$ Creature | CounterType$$ P1P1 | CounterNum$$ 1 | SubAbility$$ DBLoyaute\nSVar:DBLoyaute:DB$$ PutCounter | Defined$$ Self | ConditionDefined$$ Self | ConditionPresent$$ Planeswalker | CounterType$$ LOYALTY | CounterNum$$ 1']
+  [/^SVar:DBConditionEffect:DB\$ Effect \| RememberObjects\$ Self \| ReplacementEffects\$ ETBCreatPlans$/m, 'SVar:DBConditionEffect:DB$$ PutCounter | Defined$$ Self | ConditionDefined$$ Self | ConditionPresent$$ Creature | CounterType$$ P1P1 | CounterNum$$ 1 | SubAbility$$ DBLoyaute\nSVar:DBLoyaute:DB$$ PutCounter | Defined$$ Self | ConditionDefined$$ Self | ConditionPresent$$ Planeswalker | CounterType$$ LOYALTY | CounterNum$$ 1'],
+  /* Clay Golem : X, dans la capacité, est le résultat du dé lancé en payant (js/forgeRaresH.js). */
+  [/^(A:.*\bRollDice<1\/\d+\/X>.*)$/m, '$1\nSVar:X:Count$$JetPaye']
 ];
 
 lisScriptForge = (g => function (texte) {

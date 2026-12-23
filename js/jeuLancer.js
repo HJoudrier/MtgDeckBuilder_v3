@@ -130,7 +130,7 @@ function actionsLegales(P, j) {
   if (P.actif === j) J.main.forEach(id => { if (obj(P, id).def.presage && planPaiement(P, j, MANA_DEUX, 0)) r.push({k: 'presager', id}); });
   J.main.forEach(id => { if (suspendable(P, j, obj(P, id), rituel)) r.push({k: 'suspendre', id}); });
   /* Les capacités qui s'activent depuis la main (cycle) ou le cimetière. */
-  [['main', J.main], ['cimetiere', J.cimetiere], ['commandement', J.commandement]].forEach(([zone, ids]) => ids.forEach(id => {
+  [['main', J.main], ['cimetiere', J.cimetiere], ['commandement', J.commandement], ['exil', J.exil]].forEach(([zone, ids]) => ids.forEach(id => {
     const o = obj(P, id);
     o.def.capacites.forEach((k, i) => {
       if (k.zone !== zone || k.genre !== 'activee') return;
@@ -179,7 +179,7 @@ function actionsPossibles(P, j) {
   const J = P.joueurs[j];
   const horsChamp = (ids, zone) => ids.some(id => obj(P, id).def.capacites.some(k => k.zone === zone && k.vitesse !== 'rituel'));
   const peut = J.main.some(id => estEphemere(obj(P, id).def)) ||
-    J.commandement.some(id => estEphemere(obj(P, id).def)) || horsChamp(J.main, 'main') || horsChamp(J.cimetiere, 'cimetiere') || horsChamp(J.commandement, 'commandement') ||
+    J.commandement.some(id => estEphemere(obj(P, id).def)) || horsChamp(J.main, 'main') || horsChamp(J.cimetiere, 'cimetiere') || horsChamp(J.commandement, 'commandement') || horsChamp(J.exil, 'exil') ||
     J.cimetiere.some(id => { const d = obj(P, id).def; return lancableDuCimetiere(d, obj(P, id), P) && estEphemere(d); }) ||
     J.exil.some(id => { const o = obj(P, id); return ((o.presageTour != null && o.presageTour < P.tour) || o.aventure || exilLancable(P, o, false)) && estEphemere(o.def); }) ||
     cartesPermises(P, j).some(x => estEphemere(x.o.def)) || flashPossible(P, j) || actionsPrepare(P, j, false).length || sneakPossible(P, j) || J.main.some(id => obj(P, id).def.offrande) ||

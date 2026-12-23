@@ -110,7 +110,7 @@ function variantesSort(P, j, o, depuis) {
   /* Défaussée avec la folie, ou au bout de sa suspension : une seule façon. */
   /* Comploté, ou exilé par warp (js/forgeMotsClesC.js). */
   if (depuis === 'exil' && variantesExilLancement(P, j, o, essaie)) return r;
-  if (depuis === 'exil' && o.folie) { essaie('folie', coutSort(P, j, o, depuis, coutComplet(d.folie).mana), null); return r; }
+  if (depuis === 'exil' && o.folie) { essaie('folie', coutSort(P, j, o, depuis, coutComplet(d.folie).mana), autresCout(coutComplet(d.folie))); return r; }
   if (depuis === 'exil' && o.suspendu) { if (!o.temps) essaie('suspension', coutManaVide(), null); return r; }
   if (depuis === 'exil' && o.gratuit) { essaie('gratuit', coutManaVide(), null); return r; }
   /* Une permission de jouer d'ailleurs, ou de lancer gratuitement depuis
@@ -119,8 +119,8 @@ function variantesSort(P, j, o, depuis) {
   /* Depuis la main, la permission ne vaut que si elle change le coût : gratuit, ou un autre coût (js/forgeParamsQ.js). */
   if (px && (depuis !== 'main' || px.s.t.MayPlayWithoutManaCost === 'True' || px.s.t.MayPlayAltManaCost != null)) essaie('permis', coutPermis(P, j, o, depuis, px), autrePermis(d, px));
   const base = coutSort(P, j, o, depuis);
-  /* Deux coûts additionnels au choix : l'un des deux est dû, jamais aucun. */
-  if (d.coutsAuChoix) d.coutsAuChoix.forEach((c, i) => essaie(i ? 'choixB' : 'choixA', sommeMana(base, c.cout.mana), fusionAutres(d.coutSup, autresCout(c.cout))));
+  /* Des coûts additionnels au choix : l'un d'eux est dû, jamais aucun. */
+  if (d.coutsAuChoix) d.coutsAuChoix.forEach((c, i) => essaie(['choixA', 'choixB', 'choixC'][i], sommeMana(base, c.cout.mana), fusionAutres(d.coutSup, autresCout(c.cout))));
   else if (depuis !== 'cimetiere' || d.flashback || flashbackAccorde(P, o))
     essaie(null, base, depuis === 'cimetiere' && d.flashbackAutre && !flashbackAccorde(P, o) ? fusionAutres(d.coutSup, d.flashbackAutre) : d.coutSup || null);
   const k = coutComplet(d.kicker);
