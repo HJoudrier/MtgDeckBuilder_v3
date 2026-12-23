@@ -106,6 +106,12 @@ function agregeForge(P, l, agg) {
   return 0;
 }
 
+/* Combien de cartes sont retenues : une créature sacrifiée l'est parfois deux fois, telle qu'on l'a vue sur le champ et telle
+   qu'elle repose au cimetière (Gluttonous Hellkite). Une même carte ne compte qu'une fois. */
+function cartesRetenues(P, memo) {
+  return memo.length < 2 ? memo.length : new Set(memo.map(id => { const o = passeOuPresent(P, id); return o && o.cid != null ? 'c' + o.cid : id; })).size;
+}
+
 /* Une expression de SVar. */
 function forgeExpression(P, expr, env, prof) {
   let s = String(expr).trim();
@@ -127,7 +133,7 @@ function forgeExpression(P, expr, env, prof) {
   if (tete === 'TriggerCount') return q === 'DamageAmount' || q === 'Amount' || q === 'Result' ? (ctx.evt && ctx.evt.n) || 0 : 0;
   if (tete === 'TriggeredCard') return caracForge(P, objetEvt(P, ctx), q);
   if (tete === 'Targeted' || tete === 'ParentTargeted') return caracForge(P, cibleForge(P, env, tete === 'ParentTargeted'), q);
-  if (tete === 'Remembered') return q === 'Amount' ? (ctx.memo || []).length : caracForge(P, passeOuPresent(P, (ctx.memo || [])[0]), q);
+  if (tete === 'Remembered') return q === 'Amount' ? cartesRetenues(P, ctx.memo || []) : caracForge(P, passeOuPresent(P, (ctx.memo || [])[0]), q);
   /* Une capacité sur la pile n'a plus que `coutPaye` : le sacrifice du coût s'y lit (Slobad). */
   /* Sacrifier la carte elle-même (Transfigure) : rien dans la liste, la dernière image de la source en tient lieu. */
   if (tete === 'Sacrificed') return caracForge(P, (ctx.sacrifies || (ctx.coutPaye && ctx.coutPaye.sacrifies) || [])[0] || ctx.lki || (env.src && env.src.lki ? env.src : null), q);

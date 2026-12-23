@@ -45,6 +45,10 @@ const FORGE_REECRITURES = [
   [/^(SVar:Event(?:Win|Loss)DamageDone:.*ValidSource\$ Card\.)IsImprinted/gm, '$1IsRemembered'],
   /* Fallaji Wayfarer : « is all colors », dans toutes les zones, est la couleur de la carte. */
   [/^S:Mode\$ Continuous \| EffectZone\$ All \| Affected\$ Card\.Self \| CharacteristicDefining\$ False \| SetColor\$ All \|.*$/m, 'Colors:white,blue,black,red,green'],
+  /* God-Eternal Kefnet, Inquisitor Eisenhorn : révéler la carte qu'on pioche, sur la pile plutôt qu'en piochant — la question est la même. */
+  [/^(T:Mode\$ Drawn \|.*OptionalDecider\$ You \| )Static\$ True \| (ForReveal\$ True)/m, '$1$2'],
+  /* Urianger Augurelt : les sorts lancés grâce à l'effet sont les cartes que la source a exilées. */
+  [/^(SVar:SReduceCost:Mode\$ ReduceCost \| ValidCard\$ )Card \| ValidSpell\$ Spell\.MayPlaySource/m, '$1Card.ExiledWithEffectSource'],
   /* Clay Golem : X, dans la capacité, est le résultat du dé lancé en payant (js/forge/cartes/forgeRaresH.js). */
   [/^(A:.*\bRollDice<1\/\d+\/X>.*)$/m, '$1\nSVar:X:Count$$JetPaye']
 ];

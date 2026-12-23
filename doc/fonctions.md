@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2735 fonctions**, 648 modules, 4255 Ko de JavaScript.
+**2745 fonctions**, 650 modules, 4273 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -100,7 +100,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuActions.js`](#jsjeujeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 303 |
 | [`jeu/jeuVariantes.js`](#jsjeujeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 311 |
 | [`jeu/jeuVariantesB.js`](#jsjeujeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
-| [`jeu/jeuCoutsB.js`](#jsjeujeucoutsbjs) | Les morceaux de coût de plus | 5 | 87 |
+| [`jeu/jeuCoutsB.js`](#jsjeujeucoutsbjs) | Les morceaux de coût de plus | 6 | 93 |
 | [`jeu/jeuCoutsX.js`](#jsjeujeucoutsxjs) | Les coûts dont la quantité est X, et ceux qui | 11 | 140 |
 | [`jeu/jeuManaFiltres.js`](#jsjeujeumanafiltresjs) | Le mana qui coûte du mana : les filtres | 6 | 142 |
 | [`jeu/jeuManaManuel.js`](#jsjeujeumanamanueljs) | Engager son mana soi-même, et choisir sa couleur | 9 | 113 |
@@ -123,7 +123,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuArrets.js`](#jsjeujeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
 | [`forge/lecture/forgeValide.js`](#jsforgelectureforgevalidejs) | Le langage de filtres de Forge | 13 | 311 |
 | [`forge/lecture/forgeDescripteurs.js`](#jsforgelectureforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
-| [`forge/lecture/forgeExpr.js`](#jsforgelectureforgeexprjs) | Les quantités de Forge | 8 | 184 |
+| [`forge/lecture/forgeExpr.js`](#jsforgelectureforgeexprjs) | Les quantités de Forge | 9 | 190 |
 | [`forge/lecture/forgeExprB.js`](#jsforgelectureforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 166 |
 | [`forge/lecture/forgeDefini.js`](#jsforgelectureforgedefinijs) | Ce que `Defined$` désigne | 7 | 174 |
 | [`forge/lecture/forgeDesignations.js`](#jsforgelectureforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
@@ -166,8 +166,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/motsCles/forgeMotsClesD.js`](#jsforgemotsclesforgemotsclesdjs) | Les mots-clés des permanents, troisième partie | 8 | 247 |
 | [`forge/motsCles/forgeMotsClesE.js`](#jsforgemotsclesforgemotsclesejs) | Les mots-clés de lancement, II | 10 | 281 |
 | [`forge/regles/forgeEffetsI.js`](#jsforgereglesforgeeffetsijs) | Les effets nouveaux, II | 4 | 287 |
-| [`forge/regles/forgeAuras.js`](#jsforgereglesforgeaurasjs) | Les auras de joueur, Bestow, Reconfigure | 3 | 103 |
-| [`forge/forgeDefinition.js`](#jsforgeforgedefinitionjs) | D'un script de Forge à une définition de jeu | 13 | 335 |
+| [`forge/regles/forgeAuras.js`](#jsforgereglesforgeaurasjs) | Les auras de joueur, Bestow, Reconfigure | 3 | 104 |
+| [`forge/forgeDefinition.js`](#jsforgeforgedefinitionjs) | D'un script de Forge à une définition de jeu | 13 | 337 |
 | [`forge/regles/forgeDeclencheursC.js`](#jsforgereglesforgedeclencheurscjs) | Les déclencheurs qui butaient encore | 2 | 95 |
 | [`forge/regles/forgeDegagements.js`](#jsforgereglesforgedegagementsjs) | Dégager et piocher « jusqu'à » | 2 | 79 |
 | [`forge/regles/forgeRemplacementsD.js`](#jsforgereglesforgeremplacementsdjs) | Les remplacements, IV | 7 | 188 |
@@ -340,7 +340,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/motsCles/forgeSoifX.js`](#jsforgemotsclesforgesoifxjs) | « Bloodthirst X » | 0 | 25 |
 | [`forge/regles/forgePietinePW.js`](#jsforgereglesforgepietinepwjs) | « Trample over planeswalkers » | 1 | 24 |
 | [`forge/motsCles/forgeChampionListe.js`](#jsforgemotsclesforgechampionlistejs) | « Champion a Goblin or Shaman » | 0 | 17 |
-| [`forge/regles/forgeReductionVariante.js`](#jsforgereglesforgereductionvariantejs) | « costs {2} less to cast if it's bargained » | 2 | 60 |
+| [`forge/regles/forgeReductionVariante.js`](#jsforgereglesforgereductionvariantejs) | « costs {2} less to cast if it's bargained » | 3 | 63 |
 | [`forge/regles/forgeReduitTypes.js`](#jsforgereglesforgereduittypesjs) | « the first instant or sorcery spell you cast each turn costs {3} less » | 0 | 26 |
 | [`forge/regles/forgeAttaqueVers.js`](#jsforgereglesforgeattaqueversjs) | « target creature attacks target opponent this turn if able » | 2 | 40 |
 | [`forge/motsCles/forgeTravailEquipe.js`](#jsforgemotsclesforgetravailequipejs) | Teamwork N | 0 | 43 |
@@ -427,7 +427,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/cartes/forgeRaresC.js`](#jsforgecartesforgerarescjs) | D'autres tournures rares, suite de js/forge/cartes/forgeRaresB.js | 5 | 225 |
 | [`forge/cartes/forgeRaresD.js`](#jsforgecartesforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 3 | 266 |
 | [`forge/cartes/forgeRaresE.js`](#jsforgecartesforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 6 | 215 |
-| [`forge/regles/forgeReecritures.js`](#jsforgereglesforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 57 |
+| [`forge/regles/forgeReecritures.js`](#jsforgereglesforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 61 |
 | [`forge/cartes/forgeRaresF.js`](#jsforgecartesforgeraresfjs) | Lots F322 et F323 : des filtres et des quantités | 3 | 156 |
 | [`forge/cartes/forgeRaresG.js`](#jsforgecartesforgeraresgjs) | Lots F324 et F325 : ce qui se décide en entrant | 1 | 159 |
 | [`forge/cartes/forgeRaresH.js`](#jsforgecartesforgerareshjs) | Lots F326 à F328 : des coûts qu'on ne voit qu'une fois | 9 | 223 |
@@ -478,6 +478,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeCommandantsRares.js`](#jsforgereglesforgecommandantsraresjs) | Une ligne manquante, une carte | 2 | 181 |
 | [`forge/regles/forgeManaUsages.js`](#jsforgereglesforgemanausagesjs) | Ce qu'un mana restreint paie, au-delà d'un type de sort | 6 | 117 |
 | [`forge/regles/forgePourQui.js`](#jsforgereglesforgepourquijs) | L'effet va au joueur que la carte nomme | 1 | 56 |
+| [`forge/regles/forgeCoutsAccordes.js`](#jsforgereglesforgecoutsaccordesjs) | Une façon de lancer qu'une autre carte accorde | 3 | 75 |
+| [`forge/regles/forgeSeuilsPayes.js`](#jsforgereglesforgeseuilspayesjs) | Des coûts jugés au total, et des statiques d'une carte | 4 | 157 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -1908,11 +1910,12 @@ Les façons de lancer, suite. *6 fonctions, 74 lignes, 4.2 Ko.*
 
 ## js/jeu/jeuCoutsB.js
 
-Les morceaux de coût de plus. *5 fonctions, 87 lignes, 5.2 Ko.*
+Les morceaux de coût de plus. *6 fonctions, 93 lignes, 5.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `coutSpecial(c)` | Un coût porte-t-il l'un de ces morceaux ? Une capacité de mana qui en porte n'est pas une source gratuite (js/jeu/jeuMana.js). |
+| `indicesPossibles(P, j, o, c)` | Les cartes du cimetière dont la valeur totale paie : toutes, ou celles que le coût nomme (The Capitoline Triad). |
 | `marqueursRetirables(P, j, o, c)` | — |
 | `coutAutrePossibleB(P, j, o, c)` | — |
 | `exilesPourCout(P, j, o, c)` | Les cartes exilées que le coût peut renvoyer au cimetière : de son propre exil, ou, pour « a card exiled with ~ », de l'exil de chacun. |
@@ -2295,7 +2298,7 @@ Ce que les filtres de Forge deviennent pour. *4 fonctions, 80 lignes, 6.1 Ko.*
 
 ## js/forge/lecture/forgeExpr.js
 
-Les quantités de Forge. *8 fonctions, 184 lignes, 12 Ko.*
+Les quantités de Forge. *9 fonctions, 190 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2306,6 +2309,7 @@ Les quantités de Forge. *8 fonctions, 184 lignes, 12 Ko.*
 | `cibleForge(P, env, parent)` | Le premier objet ciblé par la capacité en cours, ou par celle qu'elle suit. |
 | `objetEvt(P, ctx)` | L'objet de l'évènement déclencheur. |
 | `agregeForge(P, l, agg)` | Le total d'une liste d'objets : leur nombre, ou la somme d'une caractéristique (`$CardPower`), ou le nombre de types de carte qu'ils réunissent (`$CardTypes`, Tarmogoyf). |
+| `cartesRetenues(P, memo)` | Combien de cartes sont retenues : une créature sacrifiée l'est parfois deux fois, telle qu'on l'a vue sur le champ et telle qu'elle repose au cimetière (Gluttonous Hellkite). |
 | `forgeExpression(P, expr, env, prof)` | Une expression de SVar. |
 
 | Donnée | Rôle |
@@ -3032,7 +3036,7 @@ Les effets nouveaux, II. *4 fonctions, 287 lignes, 18 Ko.*
 
 ## js/forge/regles/forgeAuras.js
 
-Les auras de joueur, Bestow, Reconfigure. *3 fonctions, 103 lignes, 5.6 Ko.*
+Les auras de joueur, Bestow, Reconfigure. *3 fonctions, 104 lignes, 5.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3042,7 +3046,7 @@ Les auras de joueur, Bestow, Reconfigure. *3 fonctions, 103 lignes, 5.6 Ko.*
 
 ## js/forge/forgeDefinition.js
 
-D'un script de Forge à une définition de jeu. *13 fonctions, 335 lignes, 21 Ko.*
+D'un script de Forge à une définition de jeu. *13 fonctions, 337 lignes, 21 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4439,10 +4443,11 @@ retourner en payant autre chose que du mana. *0 fonctions, 36 lignes, 1.7 Ko.*
 
 ## js/forge/regles/forgeReductionVariante.js
 
-« costs {2} less to cast if it's bargained ». *2 fonctions, 60 lignes, 3.3 Ko.*
+« costs {2} less to cast if it's bargained ». *3 fonctions, 63 lignes, 3.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
+| `montantVariante(v)` | Un nombre, ou une SVar qu'on évalue au lancement (Henzie : les fois où le commandant a été lancé). |
 | `reductionVariante(P, j, o, variante)` | Ce que la variante retire au coût générique, en additionnant les statiques en jeu et celles du sort lui-même. |
 | `essaieReduit(P, j, o, essaie)` | — |
 
@@ -5252,7 +5257,7 @@ Lots F315 et suivants : ce qui manque encore à des. *6 fonctions, 215 lignes, 1
 
 ## js/forge/regles/forgeReecritures.js
 
-Deux façons d'écrire la même chose. *0 fonctions, 57 lignes, 5.5 Ko.*
+Deux façons d'écrire la même chose. *0 fonctions, 61 lignes, 6 Ko.*
 
 | Donnée | Rôle |
 |---|---|
@@ -5887,6 +5892,37 @@ L'effet va au joueur que la carte nomme. *1 fonctions, 56 lignes, 3.2 Ko.*
 | Fonction | Rôle |
 |---|---|
 | `pourLeNomme(api, quantites)` | L'effet se joue pour chaque joueur nommé, comme s'il l'avait lancé ; ses quantités se comptent avant, chez le contrôleur. |
+
+## js/forge/regles/forgeCoutsAccordes.js
+
+Une façon de lancer qu'une autre carte accorde. *3 fonctions, 75 lignes, 5.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `lancerAccorde(t)` | — |
+| `mutationDuCimetiere(t)` | —— Mutate du cimetière ——————————————————————————————————————————————— |
+| `muteDuCimetiere(d)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `ACCORDE_LANCER` | —— Blitz et web-slinging accordés ————————————————————————————————————— |
+
+## js/forge/regles/forgeSeuilsPayes.js
+
+Des coûts jugés au total, et des statiques d'une carte. *4 fonctions, 157 lignes, 9.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `typesUneCible(v)` | — |
+| `entreeDeChef(face, t)` | Deux remplacements accordés d'un coup aux commandants : le leur, et celui des autres créatures de leur contrôleur. |
+| `promesseEntree(t, face)` | L'effet que le lancement pose sur le sort lui-même : le nombre se compte à ce moment-là, et le sort le porte jusqu'à son arrivée. |
+| `suiteDeCopie(t, face)` | « If you do, those spells gain wither » (Spinerock Tyrant) : l'original flétrit, et la copie, qui a la même source, avec lui. |
+
+| Donnée | Rôle |
+|---|---|
+| `ATTAQUE_PLUS_VIVANT` | — |
+| `CIBLE_UNIQUE_TYPE` | — |
+| `DEFENSE_RETENUE` | « Player.IsRemembered,Planeswalker.ControlledBy Remembered » : le joueur que l'effet retient, et ses planeswalkers. |
 
 ## js/bots/iaValeur.js
 
