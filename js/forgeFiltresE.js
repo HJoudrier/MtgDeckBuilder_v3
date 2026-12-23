@@ -108,7 +108,7 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
     const x = refObjetFiltre(P, m[1], env);
     return !!x && !!c.types && TYPES_PARTAGES.some(t => c.types.includes(t) && (x.types || (x.def && x.def.types) || []).includes(t));
   }
-  if (p === 'SharesCMCWith Imprinted') { const l = empreinteDe(P, env.ctx, src).map(id => passeOuPresent(P, id)).filter(Boolean); return l.some(x => mvDe(x) === mvDe(o)); }
+  if (p === 'SharesCMCWith Imprinted') { const l = empreinteDe(P, env && env.ctx, src).map(id => passeOuPresent(P, id)).filter(Boolean); return l.some(x => mvDe(x) === mvDe(o)); }
   return g(P, o, p, c, src, ctrl, env);
 })(proprieteDesignee);
 
@@ -198,7 +198,7 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
     const mes = c.couleurs || [];
     const partage = x => !!x && (car(P, x).couleurs || x.def.couleurs || []).some(k => mes.includes(k));
     if (m[1] === 'ChosenCard') return partage(obj(P, ((choixDe(P, src).cartes) || [])[0]));
-    if (m[1] === 'Imprinted') return empreinteDe(P, env.ctx, src).some(id => partage(passeOuPresent(P, id)));
+    if (m[1] === 'Imprinted') return empreinteDe(P, env && env.ctx, src).some(id => partage(passeOuPresent(P, id)));
     return P.champ.some(id => { const x = obj(P, id); return forgeValideObjet(P, x, m[1].slice(6), src, joueur, env) && partage(x); });
   }
   /* Un sort qui vise : « Spell.IsTargeting Remembered », « …IsTargeting Valid Permanent.YouCtrl~Other ». */

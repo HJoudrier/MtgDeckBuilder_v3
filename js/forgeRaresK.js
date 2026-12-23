@@ -36,7 +36,7 @@ function defRoomFermee(k) {
   }
   return k.roomFermee;
 }
-function portesOuvertes(s, k) {
+function cotesOuverts(s, k) {
   return s.def === k.roomOuverte ? ['avant', 'dos'] : s.def === k.roomFermee ? [] : s.def === k.def.dos ? ['dos'] : ['avant'];
 }
 function poseEtatRoom(P, s, k, cotes) {
@@ -45,7 +45,7 @@ function poseEtatRoom(P, s, k, cotes) {
 }
 const estRoom = (P, s) => !!s && !s.lki && s.zone === 'champ' && !!P.cartes[s.cid] && !!P.cartes[s.cid].def.dos && (P.cartes[s.cid].def.sousTypes || []).includes('room');
 function ouvrePorte(P, s, cote) {
-  const k = P.cartes[s.cid], l = portesOuvertes(s, k), demi = cote === 'dos' ? k.def.dos : k.def;
+  const k = P.cartes[s.cid], l = cotesOuverts(s, k), demi = cote === 'dos' ? k.def.dos : k.def;
   if (l.includes(cote)) return;
   poseEtatRoom(P, s, k, [...l, cote]);
   jn(P, 'jn.porte', {carte: s.def.nom, porte: demi.nom});
@@ -58,7 +58,7 @@ OPS.deverrouille = (g => function* (P, op, ctx) {
 })(OPS.deverrouille);
 forgeEffet('UnlockDoor', ['Mode'], function* (P, t, env) {
   for (const s of objetsForge(P, t, env, 'Targeted').filter(o => estRoom(P, o))) {
-    const k = P.cartes[s.cid], l = portesOuvertes(s, k), nom = c => (c === 'dos' ? k.def.dos : k.def).nom.split(' // ')[0];
+    const k = P.cartes[s.cid], l = cotesOuverts(s, k), nom = c => (c === 'dos' ? k.def.dos : k.def).nom.split(' // ')[0];
     const choix = [...['avant', 'dos'].filter(c => !l.includes(c)), ...(t.Mode === 'LockOrUnlock' ? l : [])];
     if (!choix.length) continue;
     const c = choix[yield* choisitUn(P, env.ctrl, choix.map(x => msg(l.includes(x) ? 'cap.verrouiller' : 'cap.deverrouiller', {porte: nom(x)})), msg('q.porte'), 0, env.ctx.source)];

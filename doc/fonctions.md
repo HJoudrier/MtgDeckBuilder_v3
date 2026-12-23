@@ -5383,7 +5383,7 @@ Boucliers, portes et pioches en plus. *8 fonctions, 206 lignes, 14 Ko.*
 | Fonction | Rôle |
 |---|---|
 | `defRoomFermee(k)` | Une Room aux deux portes fermées : ni nom, ni texte, seulement de quoi les rouvrir. |
-| `portesOuvertes(s, k)` | — |
+| `cotesOuverts(s, k)` | — |
 | `poseEtatRoom(P, s, k, cotes)` | — |
 | `estRoom(P, s)` | — |
 | `ouvrePorte(P, s, cote)` | — |
