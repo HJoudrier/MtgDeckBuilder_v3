@@ -17,7 +17,7 @@
 function forgeValideDef(def, valid, ctrl, lanceur, id, P = null, source = null, depuis = null) {
   const pseudo = {id, def, lki: true, zone: 'pile', ctrl: lanceur, prop: lanceur, types: def.types, sousTypes: def.sousTypes,
     supers: def.supers, couleurs: def.couleurs, mots: def.mots, force: def.force || 0, endurance: def.endurance || 0, marq: {},
-    ...(depuis ? {lance: {par: lanceur, depuis}} : {})};
+    cmd: !!P && id != null && !!(obj(P, id) || {}).cmd, ...(depuis ? {lance: {par: lanceur, depuis}} : {})};
   return forgeValideObjet(P, pseudo, valid, source || {id}, ctrl, null);
 }
 

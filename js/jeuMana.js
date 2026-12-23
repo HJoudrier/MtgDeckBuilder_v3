@@ -213,7 +213,7 @@ function paieMana(P, j, cout, x, pour) {
   const J = P.joueurs[j];
   /* Le mana que chaque genre de source a donné au sort, lu avant
      l'engagement ou le sacrifice (« three or more mana from creatures »). */
-  const de = {creature: 0, artifact: 0, treasure: 0};
+  const de = {creature: 0, artifact: 0, treasure: 0, cave: 0, desert: 0, snow: 0};
   for (const {s, option} of plan) {
     /* Les filtres s'activent après les sources simples (js/jeuManaFiltres.js). */
     if (s.filtre) continue;
@@ -221,7 +221,8 @@ function paieMana(P, j, cout, x, pour) {
     if (!o) continue;
     const n = typeof option === 'string' ? option.length : 1, c = o.zone === 'champ' ? car(P, o) : o.def;
     ['creature', 'artifact'].forEach(t => { if ((c.types || []).includes(t)) de[t] += n; });
-    if ((c.sousTypes || []).includes('treasure')) de.treasure += n;
+    ['treasure', 'cave', 'desert'].forEach(t => { if ((c.sousTypes || []).includes(t)) de[t] += n; });
+    if ((o.def.supers || []).includes('snow')) de.snow += n;
     activeSource(P, j, s, option, pour);
   }
   let sup = null;

@@ -185,7 +185,7 @@ forgeValideDef = (g => function (def, valid, ctrl, lanceur, id, P = null, source
   if (!P || !source || source.def == null || !/(cmc|power|toughness)(EQ|NE|LT|LE|GT|GE)[A-Za-z]+\$/.test(String(valid || ''))) return g(def, valid, ctrl, lanceur, id, P, source, depuis);
   const pseudo = {id, def, lki: true, zone: 'pile', ctrl: lanceur, prop: lanceur, types: def.types, sousTypes: def.sousTypes,
     supers: def.supers, couleurs: def.couleurs, mots: def.mots, force: def.force || 0, endurance: def.endurance || 0, marq: {},
-    ...(depuis ? {lance: {par: lanceur, depuis}} : {})};
+    cmd: !!P && id != null && !!(obj(P, id) || {}).cmd, ...(depuis ? {lance: {par: lanceur, depuis}} : {})};
   return forgeValideObjet(P, pseudo, valid, source, ctrl, {src: source, ctrl, ctx: {memo: [], memoJ: [], cibles: []}, op: {}, face: {svars: {}}});
 })(forgeValideDef);
 

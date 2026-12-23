@@ -60,12 +60,13 @@ OPS.cumul = (g => function* (P, op, ctx) {
   const mixte = s.def.cumulMixte, eff = s.def.cumulEffet;
   if (!mixte && !eff && !(s.def.cumul || s.def.cumulAutre || s.def.cumulFx)) return;
   const etat = P.cumulEn = {id: s.id, ctrl: ctx.ctrl, paye: true};
+  P.cumulMana = null;
   try {
     if (mixte) yield* cumulMixte(P, ctx, s, mixte);
     else if (eff) yield* cumulEffetJoue(P, ctx, s, eff);
     else yield* g(P, op, ctx);
   } finally { if (P.cumulEn === etat) P.cumulEn = null; }
-  if (etat.paye && obj(P, s.id)) emet(P, {t: 'cumulPaye', id: s.id, ctrl: ctx.ctrl, paye: true});
+  if (etat.paye && obj(P, s.id)) emet(P, {t: 'cumulPaye', id: s.id, ctrl: ctx.ctrl, paye: true, mana: P.cumulMana || null});
 })(OPS.cumul);
 
 function* cumulMixte(P, ctx, s, m) {

@@ -29,8 +29,15 @@ FORGE_API.Explore.gen = (g => function* (P, t, env) {
 forgeSait('param', 'Connive.ConniveNum', 'Explore.Num');
 
 FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
+  /* « On each other creature equal to that creature's toughness » (Canopy Gargantuan) : le nombre se compte sur chaque créature, non sur la
+     source ; tous d'abord, sans quoi le premier marqueur posé changerait le compte des suivants. */
+  if (t.CounterNumPerDefined) {
+    const l = objetsForge(P, t, env, 'Self').filter(o => o && o.j == null && !o.lki && o.zone === 'champ');
+    const n = l.map(o => forgeNombre(P, t.CounterNumPerDefined, {...env, src: o}));
+    l.forEach((o, i) => { if (n[i] > 0) poseMarqueurs(P, o, genreMarqueur(t.CounterType), n[i], env.src); });
+    return;
+  }
   let u = t;
-  if (t.CounterNumPerDefined) u = {...u, CounterNum: t.CounterNumPerDefined};
   /* « Up to three lore counters » : on choisit de zéro à N. */
   if (t.UpTo === 'True') {
     const max = forgeNombre(P, u.CounterNum || 1, env), opts = Array.from({length: max + 1}, (_, i) => String(i));
