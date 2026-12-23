@@ -1,6 +1,6 @@
 # Détail de la couverture : toutes les cartes, et celles d'EDHREC
 
-Mesure du 23 décembre 2026 (dépôt Forge au commit `799d9f48`, moteur après le lot F357). Chaque carte est lue avec son script Forge
+Mesure du 23 décembre 2026 (dépôt Forge au commit `799d9f48`, moteur après le lot F358). Chaque carte est lue avec son script Forge
 par `definitionForge()`, le moteur lui-même ; ce document ne compte que les cartes qui ont un script — 34 483 cartes (les jetons, eux,
 ont leurs scripts à part). Trois états :
 
@@ -22,7 +22,7 @@ ont leurs scripts à part). Trois états :
 | Mesure | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
 | 25 novembre 2026, après le lot F109 | 34 482 | 30 677 (89,0 %) | 2 445 (7,1 %) | 1 360 (3,9 %) |
-| 23 décembre 2026, après le lot F357 | 34 483 | 33 635 (97,5 %) | 582 (1,7 %) | 266 (0,8 %) |
+| 23 décembre 2026, après le lot F358 | 34 483 | 33 635 (97,5 %) | 582 (1,7 %) | 266 (0,8 %) |
 
 ### Par type de carte (un terrain d'abord, une créature ensuite, puis le premier type qui s'applique)
 

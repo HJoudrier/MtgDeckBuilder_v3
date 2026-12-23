@@ -77,7 +77,7 @@ function coutAutrePossible(P, j, o, c) {
   if (c.sac && champDe(P, j).filter(x => correspond(P, x, c.sac.desc, o, j) && !sacrificeInterdit(P, x, true)).length < c.sac.n) return false;
   if (c.defausse && P.joueurs[j].main.filter(id => id !== o.id && (!c.defausse.desc || correspond(P, obj(P, id), c.defausse.desc, o, j))).length < c.defausse.n) return false;
   if (c.retire && (o.marq[c.retire.genre] || 0) < c.retire.n) return false;
-  if (c.engageAutres && champDe(P, j).filter(x => !x.engage && x.id !== o.id && correspond(P, x, c.engageAutres.desc, o, j)).length < c.engageAutres.n) return false;
+  if (c.engageAutres && champDe(P, j).filter(x => !x.engage && (x.id !== o.id || c.engageAutres.soi) && correspond(P, x, c.engageAutres.desc, o, j)).length < c.engageAutres.n) return false;
   if (c.degageAutres && champDe(P, j).filter(x => x.engage && x.id !== o.id && correspond(P, x, c.degageAutres.desc, o, j)).length < c.degageAutres.n) return false;
   if ((c.sacSoi && (o.zone !== 'champ' || sacrificeInterdit(P, o, true))) || (c.defausseSoi && o.zone !== 'main')) return false;
   const J = P.joueurs[j], compte = (ids, d) => ids.filter(id => id !== o.id && correspond(P, obj(P, id), d, o, j)).length;
