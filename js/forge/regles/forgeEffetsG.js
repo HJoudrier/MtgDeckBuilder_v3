@@ -17,7 +17,7 @@ let PROFONDEUR_SOUS = 0;
 /* Compiler les sous-capacités qu'une table nomme ; refuser s'il en est une
    qu'on ne sait pas jouer, ou qui cible. */
 function sousEffets(op, noms) {
-  if (PROFONDEUR_SOUS > 3) return false;
+  if (PROFONDEUR_SOUS > 5) return false;
   PROFONDEUR_SOUS++;
   try {
     op.sous = op.sous || {};

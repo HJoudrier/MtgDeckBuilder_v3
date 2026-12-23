@@ -68,6 +68,8 @@ Object.assign(VERSION_FR, {
   'q.manaEnPlus': "Mana de plus, pour autant de marqueurs +1/+1 :",
   'qv.laisser': "Laisser tel quel",
   'jn.echangeTexte': "{a} et {b} échangent leur texte",
+  'q.payerVieRats': "Combien de points de vie payer ?",
+  'q.totalPour': "Quel total de vie pour {jo} ?",
   'typeCarte.Artifact': "artefact",
   'typeCarte.Battle': "bataille",
   'typeCarte.Creature': "créature",

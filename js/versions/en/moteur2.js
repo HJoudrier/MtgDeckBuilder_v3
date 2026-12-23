@@ -68,6 +68,8 @@ Object.assign(VERSION_EN, {
   'q.manaEnPlus': "Additional mana, for that many +1/+1 counters:",
   'qv.laisser': "Leave as is",
   'jn.echangeTexte': "{a} and {b} exchange text boxes",
+  'q.payerVieRats': "How much life to pay?",
+  'q.totalPour': "Which life total for {jo}?",
   'typeCarte.Artifact': "artifact",
   'typeCarte.Battle': "battle",
   'typeCarte.Creature': "creature",

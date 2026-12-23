@@ -2,7 +2,7 @@
 
 Document généré par `outils/genCouverture.js` — ne pas l'éditer à la main.
 
-Mesure du 23 décembre 2026 (dépôt Forge au commit `799d9f48`, moteur après le lot F367). Chaque carte est lue avec son script Forge
+Mesure du 23 décembre 2026 (dépôt Forge au commit `799d9f48`, moteur après le lot F368). Chaque carte est lue avec son script Forge
 par `definitionForge()`, le moteur lui-même ; ce document ne compte que les cartes qui ont un script — 34 483 cartes (les jetons, eux,
 ont leurs scripts à part). Trois états :
 
@@ -17,24 +17,24 @@ ont leurs scripts à part). Trois états :
 
 |  | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| **Toutes les cartes** | 34 483 | 33 806 (98,0 %) | 488 (1,4 %) | 189 (0,5 %) |
+| **Toutes les cartes** | 34 483 | 33 826 (98,1 %) | 481 (1,4 %) | 176 (0,5 %) |
 
 ### Depuis la mesure précédente
 
 | Mesure | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
 | 25 novembre 2026, après le lot F109 | 34 482 | 30 677 (89,0 %) | 2 445 (7,1 %) | 1 360 (3,9 %) |
-| 23 décembre 2026, après le lot F367 | 34 483 | 33 806 (98,0 %) | 488 (1,4 %) | 189 (0,5 %) |
+| 23 décembre 2026, après le lot F368 | 34 483 | 33 826 (98,1 %) | 481 (1,4 %) | 176 (0,5 %) |
 
 ### Par type de carte (un terrain d'abord, une créature ensuite, puis le premier type qui s'applique)
 
 | Type | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| Creature | 18 998 | 18 878 (99,4 %) | 99 (0,5 %) | 21 (0,1 %) |
-| Instant | 3 829 | 3 806 (99,4 %) | 4 (0,1 %) | 19 (0,5 %) |
-| Sorcery | 3 583 | 3 551 (99,1 %) | 1 (0,0 %) | 31 (0,9 %) |
-| Artifact | 2 545 | 2 462 (96,7 %) | 78 (3,1 %) | 5 (0,2 %) |
-| Enchantment | 3 499 | 3 475 (99,3 %) | 14 (0,4 %) | 10 (0,3 %) |
+| Creature | 18 998 | 18 882 (99,4 %) | 96 (0,5 %) | 20 (0,1 %) |
+| Instant | 3 829 | 3 811 (99,5 %) | 3 (0,1 %) | 15 (0,4 %) |
+| Sorcery | 3 583 | 3 555 (99,2 %) | 1 (0,0 %) | 27 (0,8 %) |
+| Artifact | 2 545 | 2 464 (96,8 %) | 76 (3,0 %) | 5 (0,2 %) |
+| Enchantment | 3 499 | 3 480 (99,5 %) | 13 (0,4 %) | 6 (0,2 %) |
 | Land | 1 201 | 1 201 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
 | Planeswalker | 337 | 333 (98,8 %) | 4 (1,2 %) | 0 (0,0 %) |
 | Battle | 37 | 36 (97,3 %) | 1 (2,7 %) | 0 (0,0 %) |
@@ -44,18 +44,18 @@ ont leurs scripts à part). Trois états :
 
 | Structure | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| Une face | 33 565 | 32 896 (98,0 %) | 481 (1,4 %) | 188 (0,6 %) |
+| Une face | 33 565 | 32 916 (98,1 %) | 474 (1,4 %) | 175 (0,5 %) |
 | Plusieurs faces (transformables, modales, aventures…) | 918 | 910 (99,1 %) | 7 (0,8 %) | 1 (0,1 %) |
-| Légendaires | 4 638 | 4 607 (99,3 %) | 25 (0,5 %) | 6 (0,1 %) |
-| Non légendaires | 29 845 | 29 199 (97,8 %) | 463 (1,6 %) | 183 (0,6 %) |
+| Légendaires | 4 638 | 4 608 (99,4 %) | 24 (0,5 %) | 6 (0,1 %) |
+| Non légendaires | 29 845 | 29 218 (97,9 %) | 457 (1,5 %) | 170 (0,6 %) |
 
 ### Par longueur du script (nombre de lignes de capacités, déclencheurs, statiques, remplacements et mots-clés)
 
 | Script | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| 0–1 ligne | 14 672 | 14 339 (97,7 %) | 245 (1,7 %) | 88 (0,6 %) |
-| 2–3 lignes | 17 997 | 17 684 (98,3 %) | 221 (1,2 %) | 92 (0,5 %) |
-| 4–6 lignes | 1 738 | 1 709 (98,3 %) | 20 (1,2 %) | 9 (0,5 %) |
+| 0–1 ligne | 14 672 | 14 347 (97,8 %) | 245 (1,7 %) | 80 (0,5 %) |
+| 2–3 lignes | 17 997 | 17 694 (98,3 %) | 215 (1,2 %) | 88 (0,5 %) |
+| 4–6 lignes | 1 738 | 1 711 (98,4 %) | 19 (1,1 %) | 8 (0,5 %) |
 | 7 lignes ou plus | 76 | 74 (97,4 %) | 2 (2,6 %) | 0 (0,0 %) |
 
 ## Sur les cartes d'EDHREC
@@ -67,7 +67,7 @@ recoupent largement, sans être identiques.
 |  | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
 | **Cartes d'EDHREC** | 7 360 | 7 359 (100,0 %) | 1 (0,0 %) | 0 (0,0 %) |
-| Le reste du pool Forge | 27 123 | 26 447 (97,5 %) | 487 (1,8 %) | 189 (0,7 %) |
+| Le reste du pool Forge | 27 123 | 26 467 (97,6 %) | 480 (1,8 %) | 176 (0,6 %) |
 
 Pondérées par le nombre de decks qui les jouent (additionné sur ces cent pages, 179 692 461 places de deck) :
 **100,00 %** des places de deck sont tenues par une carte complète, 0,00 % par une partielle, 0,00 % par une injouable.
@@ -93,24 +93,24 @@ Pondérées par le nombre de decks qui les jouent (additionné sur ces cent page
 
 ## Ce qui manque
 
-252 des 677 cartes non complètes n'ont **qu'un seul élément** inconnu (37,2 %) ; parmi celles d'EDHREC,
+248 des 657 cartes non complètes n'ont **qu'un seul élément** inconnu (37,7 %) ; parmi celles d'EDHREC,
 1 sur 1.
 
 ### Par famille d'élément (nombre de cartes non complètes qui en portent au moins un)
 
 | Famille | Toutes les cartes | Cartes d'EDHREC | Ce que c'est |
 |---|---|---|---|
-| `param` | 371 | 1 | un paramètre d'effet ou de statique |
-| `trig` | 320 | 0 | un déclencheur |
+| `param` | 354 | 1 | un paramètre d'effet ou de statique |
+| `trig` | 318 | 0 | un déclencheur |
 | `construction` | 128 | 0 | une construction refusée |
-| `api` | 98 | 0 | un effet entier |
+| `api` | 96 | 0 | un effet entier |
 | `kw` | 96 | 0 | un mot-clé |
-| `filtre` | 45 | 0 | une propriété de filtre |
-| `expr` | 34 | 0 | une quantité calculée |
-| `defini` | 21 | 0 | une désignation |
+| `filtre` | 43 | 0 | une propriété de filtre |
+| `expr` | 32 | 0 | une quantité calculée |
+| `defini` | 18 | 0 | une désignation |
 | `repl` | 6 | 0 | un remplacement |
-| `kwval` | 5 | 0 | une valeur de mot-clé |
-| `cout` | 4 | 0 | un morceau de coût |
+| `kwval` | 4 | 0 | une valeur de mot-clé |
+| `cout` | 3 | 0 | un morceau de coût |
 | `stat` | 3 | 0 | une statique |
 
 ### Par mécanisme (cartes non complètes dont au moins un élément relève du mécanisme)
@@ -125,10 +125,10 @@ pour un seul mécanisme ici.
 | Archenemy (SetInMotion, Scheme) | 101 | 0 |
 | Un-sets et attractions (Sticker, Contraption, Attraction) | 184 | 1 |
 | Conspiracy (Hidden agenda, choix au draft) | 15 | 0 |
-| Tout le reste | 179 | 0 |
+| Tout le reste | 159 | 0 |
 
 Les cartes de l'Alchemy, de Planechase, d'Archenemy, de Conspiracy et des Un-sets ne se jouent pas dans un deck Commander classique : elles font
-498 des 677 cartes non complètes, et presque rien de celles d'EDHREC.
+498 des 657 cartes non complètes, et presque rien de celles d'EDHREC.
 
 ### Les trente éléments qui bloquent le plus de cartes, toutes cartes confondues
 
