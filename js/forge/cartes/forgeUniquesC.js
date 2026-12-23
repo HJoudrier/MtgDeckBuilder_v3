@@ -52,6 +52,7 @@ FORGE_API.Investigate.gen = (g => function* (P, t, env) {
       if (r !== 1) continue;
     }
     yield* creeJetonsForge(P, [def], forgeNombre(P, t.Num || 1, env), [j], false, env, false);
+    emetEnquetes(P, j, forgeNombre(P, t.Num || 1, env));
     if (t.RememberInvestigatingPlayers === 'True') retiensForge(env.ctx, {j});
   }
 })(FORGE_API.Investigate.gen);

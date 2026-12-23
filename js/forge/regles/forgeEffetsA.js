@@ -119,7 +119,7 @@ forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'S
     faceCachee: t.FaceDown === 'True'};
   const cache = /Library|Hand/.test(t.Origin || '') && env.op.slot == null && !t.Defined;
   let objets;
-  if (cache || (t.ChangeType && env.op.slot == null && !t.Defined)) {
+  if (cache || ((t.ChangeType || t.AtRandom === 'True') && env.op.slot == null && !t.Defined)) {
     const j = t.DefinedPlayer ? forgeDefinis(P, t.DefinedPlayer, env).map(x => joueurDe(x))[0] : env.ctrl;
     if (j == null) return;
     const zones = String((t.Origin || 'Library') + (t.OriginAlternative ? ',' + t.OriginAlternative : '')).split(',').map(z => ZONES_FORGE[z.trim()]).filter(Boolean);
@@ -135,9 +135,11 @@ forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'S
     const qui = choisit ? yield* adversaireChoisisseur(P, env.ctrl, env.src) : t.Chooser ? env.ctrl : j;
     const texte = choisit ? msg('qv.choisirPourAdversaire') : msg('qv.chercher');
     let pris;
+    /* « A card at random » (Make a Wish) : personne ne choisit. */
     /* « Up to two basic land cards that share a land type » (Myriad Landscape) :
        la première se choisit librement, la seconde parmi celles de son type. */
-    if (t.ShareLandType === 'True' && n > 1) {
+    if (t.AtRandom === 'True') pris = melangeHasard(P.rng, ids.slice()).slice(0, n);
+    else if (t.ShareLandType === 'True' && n > 1) {
       pris = yield* choisitCartes(P, qui, ids, 1, texte, 'cartes', 0);
       if (pris.length) {
         const type = id => (obj(P, id).def.sousTypes || []).find(x => TERRAINS_DE_BASE.includes(x));

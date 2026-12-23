@@ -195,7 +195,9 @@ forgeEffet('Cleanup', ['ClearRemembered', 'ClearImprinted', 'ClearChosenCard', '
 
 forgeEffet('Investigate', ['Num'], function* (P, t, env) {
   const def = (env.op.jetons || {}).c_a_clue_draw;
-  if (def) yield* creeJetonsForge(P, [def], forgeNombre(P, t.Num || 1, env), [env.ctrl], false, env, false);
+  if (!def) return;
+  yield* creeJetonsForge(P, [def], forgeNombre(P, t.Num || 1, env), [env.ctrl], false, env, false);
+  emetEnquetes(P, env.ctrl, forgeNombre(P, t.Num || 1, env));
 }, (t, op) => { op.op = 'jetons'; op.n = 1; op.hostile = false; op._def = (op.jetons || {}).c_a_clue_draw || {types: ['artifact'], mots: 0, capacites: [], statiques: [], mv: 0}; });
 
 /* Un déclencheur réflexe (« when you do, … ») : il va en attente, et
