@@ -60,6 +60,8 @@ function motCleForge(def, k, face, jetons) {
     def.params.protection = [...(def.params.protection || []), ...[m[1], m[2]].filter(Boolean).map(c => COULEURS_ANGLAIS[c.toLowerCase()])];
     return true;
   }
+  /* La même, écrite en filtre (`Protection:Card.White:white`, White Ward). */
+  if (tete === 'Protection' && (m = /^Card\.(White|Blue|Black|Red|Green)$/.exec(reste[0]))) return motCleForge(def, 'Protection from ' + m[1].toLowerCase(), face, jetons);
   /* La protection contre autre chose qu'une couleur : un filtre de Forge
      (`K:Protection:Artifact`, `Protection from creatures`), que
      js/jeu/jeuCibles.js `protegeContre()` juge contre la source. */

@@ -42,8 +42,8 @@ forgeSait('filtre', 'TriggeredTarget');
 FORGE_API.Clone.prepare = (p => (t, op) => (t.Duration === 'UntilUnattached' ? p({...t, Duration: undefined}, op) : p(t, op)))(FORGE_API.Clone.prepare);
 FORGE_API.Clone.gen = (g => function* (P, t, env) {
   if (t.Duration !== 'UntilUnattached') return yield* g(P, t, env);
-  /* Le modèle est la cible de la capacité, ce qui devient sa copie est désigné par `CloneTarget$`. */
-  const m = env.op.slot != null ? ciblesForge(P, env, false)[0] : null;
+  /* Le modèle est la cible de la capacité, ou la carte choisie (Dinosaur Headdress) ; ce qui devient sa copie est désigné par `CloneTarget$`. */
+  const m = env.op.slot != null ? ciblesForge(P, env, false)[0] : forgeDefinis(P, t.Defined, env)[0];
   const c = forgeDefinis(P, t.CloneTarget || 'Self', env).find(x => x && x.j == null && !x.lki && x.zone === 'champ');
   if (!m || m.j != null || !c || m.id === c.id || !env.src) return;
   const avant = {def: c.def, copie: !!c.copie};

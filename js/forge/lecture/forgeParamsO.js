@@ -112,18 +112,24 @@ function protectionsDuMot(kw) {
   const d = {mots: 0, params: {}};
   return motCleForge(d, kw, null, null) && (d.mots & MOT.PROTECTION) ? d.params : null;
 }
+/* Les couleurs choisies en entrant (Flickering Ward, Pentarch Ward) : une ou plusieurs selon la carte. */
+function couleursChoisies(P, src) { const k = choixDe(P, src); return [...new Set([k.couleur, ...(k.couleurs || [])].filter(Boolean))]; }
 statiquesForgeSur = (g => function (P, o) {
   const r = g(P, o);
   let couleurs = null, filtres = null;
+  o._statSauf = null;
   for (const {src, s} of statiquesEnJeu(P)) {
     const t = s.t;
     if (s.s !== 'forge' || !t.AddKeyword || !/Protection/.test(t.AddKeyword) || !/(^|,)\s*Continuous\s*(,|$)/.test(String(t.Mode)) || t.MayPlay || !zoneChamp(t)) continue;
     if (!viseForge(P, src, s, o)) continue;
     for (const kw of t.AddKeyword.split('&').map(k => k.trim()).filter(k => /^Protection/.test(k))) {
-      const pr = protectionsDuMot(kw);
+      const pr = /^Protection:Card\.ChosenColor\b/.test(kw) ? {protection: couleursChoisies(P, src)} : protectionsDuMot(kw);
       if (!pr) continue;
+      /* « This effect doesn't remove this Aura » : le quatrième champ (js/forge/regles/forgeProtegeAttaches.js). */
+      const sauf = kw.split(':')[3], fs = (pr.protectionFiltres || []).map(v => ({v, de: src}));
+      if (sauf) (o._statSauf = o._statSauf || []).push({sauf, de: src, couleurs: pr.protection || [], filtres: fs});
       if (pr.protection) couleurs = [...(couleurs || []), ...pr.protection];
-      if (pr.protectionFiltres) filtres = [...(filtres || []), ...pr.protectionFiltres];
+      if (fs.length) filtres = [...(filtres || []), ...fs];
     }
   }
   o._statProt = couleurs;
@@ -135,5 +141,5 @@ statiquesForgeSur = (g => function (P, o) {
 protectionsDe = (g => function (o) { return o._statProt ? [...g(o), ...o._statProt] : g(o); })(protectionsDe);
 protegeFiltre = (g => function (P, o, src) {
   if (g(P, o, src)) return true;
-  return !!o._statProtF && !!src && src.j == null && o._statProtF.some(v => forgeValideObjet(P, src, v, o, o.ctrl, null, true));
+  return !!o._statProtF && !!src && src.j == null && o._statProtF.some(f => f.de ? repondProtection(P, f.v, src, f.de) : repondProtection(P, f, src, o));
 })(protegeFiltre);

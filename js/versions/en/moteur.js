@@ -203,6 +203,7 @@ Object.assign(VERSION_EN, {
   'q.payerSac': "Sacrifice {desc}?",
   'qv.mettreDessous': "Put on the bottom",
   'q.placePioche': "{carte}: instead of drawing?",
+  'q.appliquerRemplacement': "{carte}: apply its replacement effect?",
   'qv.piocher': "Draw",
   'qv.draguer': "Dredge {carte} (mill {n})",
   'q.draguer': "Dredge instead of drawing?",

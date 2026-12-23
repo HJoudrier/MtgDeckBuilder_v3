@@ -121,7 +121,15 @@ function protectionsDe(o) { return o.protTemp && o.protTemp.length ? [...(o.def.
    répond-elle à l'un des filtres de l'objet protégé ? */
 function protegeFiltre(P, o, src) {
   const f = [...((o.def.params && o.def.params.protectionFiltres) || []), ...(o.protFiltresTemp || [])];
-  return f.length > 0 && !!src && src.j == null && f.some(v => forgeValideObjet(P, src, v, o, o.ctrl, null, true));
+  return f.length > 0 && !!src && src.j == null && f.some(v => repondProtection(P, v, src, o));
+}
+
+/* La source répond-elle à ce filtre de protection ? `de` porte la protection : c'est lui qui a choisi le type,
+   le nombre ou le joueur. « Protection from each of your opponents » juge qui contrôle la source, non la source. */
+function repondProtection(P, v, src, de) {
+  if (/^Player\.PlayerUID_ChosenPlayerUID$/.test(v)) return choixDe(P, de).joueur === src.ctrl;
+  if (/^Player\./.test(v)) return forgeValideJoueur(P, src.ctrl, v, de.ctrl, null);
+  return forgeValideObjet(P, src, v, de, de.ctrl, null, true);
 }
 
 /* Les candidats légaux d'un emplacement de cible : des identifiants
