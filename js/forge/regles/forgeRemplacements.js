@@ -79,6 +79,8 @@ function destinationRemplacee(P, o, depuis, vers) {
   if (!x) return vers;
   /* Ce que la source a exilé (`ExiledWithEffectSource$`) : `deplace()` en note le nouvel identifiant. */
   if (x.w && x.w.ExiledWithEffectSource === 'True' && x.src.cid != null) o.exileAvec = x.src.cid;
+  /* « Exile it instead with a void counter on it » (Dauthi Voidwalker, Rayami, Draugr Necromancer) : `deplace()` les pose sur le nouvel objet. */
+  if (x.w && x.w.WithCountersType) o.marqueursExil = {[genreMarqueur(x.w.WithCountersType)]: forgeNombre(P, x.w.WithCountersAmount || 1, envRemplacement(x.src, x.r)) || 1};
   /* L'exil, la main, ou le dessus de la bibliothèque (Gravebane Zombie). */
   return x.z === 'bibliotheque' ? (x.w.LibraryPosition === '-1' ? 'dessous' : 'dessus') : x.z || 'exil';
 }
@@ -106,7 +108,8 @@ function exilsApplicables(P, o, depuis) {
 /* Un permanent qui entre sous le coup d'un « enters tapped » d'un autre
    permanent : jugé sur sa définition et sur qui le contrôlera. */
 function entreeEngageeParAutre(P, d, ctrl, o) {
-  return remplacementsEnJeu(P).some(({src, r}) => r.forme === 'engagee' && forgeValideDef(d, r.t.ValidCard, src.ctrl, ctrl, o.id));
+  return remplacementsEnJeu(P).some(({src, r}) => r.forme === 'engagee' && (!/\.MayPlaySource$/.test(r.t.ValidCause || '') || joueeParPermission(P, o.id)) &&
+    forgeValideDef(d, r.t.ValidCard, src.ctrl, ctrl, o.id, P, src, null, envRemplacement(src, r)));
 }
 
 /* « ~ doesn't untap during your untap step ». */

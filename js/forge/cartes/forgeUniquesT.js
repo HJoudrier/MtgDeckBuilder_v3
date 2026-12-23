@@ -277,16 +277,19 @@ effetCiblable = (g => function (P, j, src, effet, couleurs) {
   try { return g(P, j, src, effet, couleurs); } finally { delete src.xAnnonce; }
 })(effetCiblable);
 
-/* —— Une carte du même nom que la cible ————————————————————————————————— */
+/* —— Un filtre jugé depuis une autre carte ———————————————————————————————— */
 
-/* Bifurcate, Mask of the Mimic, March of Burgeoning Life : `ChangeType$
-   Targeted.Creature+sameName` cherche dans la bibliothèque une carte du nom
-   de la cible. Le filtre prenait « Targeted » pour un type de carte, que
-   rien ne porte : la recherche ne trouvait jamais rien. */
+/* `TargetedCard.sameName`, `Remembered.sameName` (Surgical Extraction, Extirpate, Crumble to Dust, Lobotomy), `Targeted.Creature+sameName`
+   (Bifurcate), `Targeted.Equipment+Attached` (Fires of Mount Doom), `Triggered.Other+sharesPermanentTypeWith` (Cloudstone Curio) : le premier
+   mot n'est pas un type, il dit de quelle carte se juge le reste. Pris pour un type, que rien ne porte, il ne trouvait jamais rien. */
+const JUGE_DEPUIS = {Targeted: 'Targeted', TargetedCard: 'Targeted', Remembered: 'Remembered', RememberedCard: 'Remembered', Triggered: 'TriggeredCard', TriggeredCard: 'TriggeredCard', TriggeredAttacker: 'TriggeredAttacker'};
+const JUGE_DEPUIS_MOT = /(^|,)\s*(Targeted|TargetedCard|Remembered|RememberedCard|Triggered|TriggeredCard|TriggeredAttacker)\./;
 forgeValideObjet = (g => function (P, o, valid, src, ctrl, env, base) {
-  const m = typeof valid === 'string' && /^Targeted\.([^,]*)$/.exec(valid);
-  if (!m || !o || !P || !env || !m[1].split('+').includes('sameName')) return g(P, o, valid, src, ctrl, env, base);
-  const noms = forgeDefinis(P, 'Targeted', env).filter(x => x && x.j == null && x.def).map(x => x.def.nom);
-  const reste = m[1].split('+').filter(p => p !== 'sameName').join('+');
-  return noms.includes(o.def.nom) && g(P, o, reste ? 'Card.' + reste : 'Card', src, ctrl, env, base);
+  const r = g(P, o, valid, src, ctrl, env, base);
+  if (r || !o || !P || !env || typeof valid !== 'string' || !JUGE_DEPUIS_MOT.test(valid)) return r;
+  return valid.split(',').some(clause => {
+    const m = /^(\w+)\.(.+)$/.exec(clause.trim());
+    return !!m && !!JUGE_DEPUIS[m[1]] && forgeDefinis(P, JUGE_DEPUIS[m[1]], env).some(x => x && x.j == null && x.def &&
+      (!m[2].split('+').includes('Attached') || o.att === x.id) && g(P, o, 'Card.' + m[2], x, ctrl, env, base));
+  });
 })(forgeValideObjet);

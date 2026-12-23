@@ -14,6 +14,8 @@
 
 /* `[motif, remplacement]`, appliqués dans l'ordre au texte entier. */
 const FORGE_REECRITURES = [
+  /* Kodama of the Center Tree : « has soulshift X », X compté par la statique. */
+  [/^S:Mode\$ Continuous \| AffectedDefined\$ Self \| AddKeyword\$ Soulshift:N \| CalcKeywordN\$ X \|.*$/m, 'K:Soulshift:X'],
   /* Mana Web, Faces of the Past : la comparaison portée par la carte déclenchante se dit de l'objet comparé. */
   [/ValidCards\$ TriggeredCard\.canProduceSameManaTypeWith\+Land \| Defined\$ TriggeredCardController/, 'ValidCards$$ Land.ControlledBy TriggeredCardController+canProduceSameManaTypeWith TriggeredCard'],
   [/ValidCards\$ TriggeredCard\.sharesCreatureTypeWith\b/, 'ValidCards$$ Creature.sharesCreatureTypeWith TriggeredCard'],

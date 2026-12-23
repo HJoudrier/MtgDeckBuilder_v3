@@ -143,6 +143,7 @@ function deplace(P, id, vers, opts = {}) {
   if (opts.meule) n.meuleTour = P.tour;
   P.suivi.set(id, n.id);
   /* Exilée « avec » une source (Forger's Foundry) : la source la retrouve par `ExiledWith`. */
+  if (o.marqueursExil && zone === 'exil') Object.assign(n.marq, o.marqueursExil);
   if (o.exileAvec != null && zone === 'exil' && P.cartes[o.exileAvec]) (P.cartes[o.exileAvec].exilees = P.cartes[o.exileAvec].exilees || []).push(n.id);
   if (zone === 'champ') {
     n.engage = !!opts.engage;

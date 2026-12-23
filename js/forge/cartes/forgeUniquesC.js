@@ -59,13 +59,14 @@ FORGE_API.Investigate.gen = (g => function* (P, t, env) {
 
 /* « Exile it face down. It becomes foretold » : la carte se lancera depuis
    l'exil pour son coût de présage, à partir du tour suivant. */
-etendEffet('ChangeZone', ['Foretold'], null, function* (P, t, env, touches) {
-  if (t.Foretold !== 'True') return;
-  (touches || []).filter(o => o && o.j == null).forEach(o => {
-    const x = P.joueurs.flatMap(J => J.exil).map(id => obj(P, id)).find(e => e && e.cid === o.cid);
-    if (x) { x.presageTour = P.tour; P.ver++; }
-  });
-});
+FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
+  if (t.Foretold !== 'True') return yield* g(P, t, env);
+  /* Ce qui vient d'arriver en exil, d'où que ce soit : une carte choisie dans la main n'est désignée nulle part avant l'effet. */
+  const exils = () => P.joueurs.flatMap(J => J.exil), avant = new Set(exils());
+  yield* g(P, t, env);
+  exils().filter(id => !avant.has(id)).forEach(id => { obj(P, id).presageTour = P.tour; P.ver++; });
+})(FORGE_API.ChangeZone.gen);
+forgeSait('param', 'ChangeZone.Foretold');
 
 /* « Remove a -1/-1 counter from that creature at the beginning of the next
    end step » : autant de marqueurs que l'effet en a posé, retirés à l'étape

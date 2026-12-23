@@ -264,6 +264,6 @@ FORGE_MODES.SpellAbilityCast = (j => (P, t, e, s, env) => {
 })(FORGE_MODES.SpellAbilityCast);
 forgeSait('param', 'SpellAbilityCast.ValidCard', 'ChooseCard.ChoiceTitleAppend');
 elementsTable = (g => function (face, t, genre, out, vus) {
-  if (t.Mode === 'SpellAbilityCast' && /ManaFromTreasure/.test(t.ValidSA || '') && !/^Spell\./.test(t.ValidSA)) out.add('param:SpellAbilityCast.ValidSA ' + t.ValidSA);
+  if (t.Mode === 'SpellAbilityCast' && /ManaFromTreasure/.test(t.ValidSA || '') && !/^(Spell\.|SpellAbility\.ManaFromTreasure$)/.test(t.ValidSA)) out.add('param:SpellAbilityCast.ValidSA ' + t.ValidSA);
   return g(face, t, genre, out, vus);
 })(elementsTable);
