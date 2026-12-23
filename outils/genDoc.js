@@ -43,9 +43,10 @@ function estBanniere(bloc) {
   return /^[=-]{10,}$/.test(bloc.replace(/[^=-]/g, '').slice(0, 20)) || /[=-]{10,}/.test(bloc);
 }
 
-/* Le rôle d'un module : la seconde ligne de sa bannière, « js/x.js — Titre ». */
+/* Le rôle d'un module : la seconde ligne de sa bannière, « js/…/x.js — Titre ». Seul le nom compte :
+   un fichier rangé ailleurs garde son titre, même si sa bannière tarde à suivre. */
 function titreModule(src, fichier) {
-  const m = src.match(new RegExp('js/' + fichier.replace('.', '\\.') + '\\s+[—-]\\s+(.+)'));
+  const m = src.match(new RegExp('js/(?:\\w+/)*' + path.basename(fichier).replace('.', '\\.') + '\\s+[—-]\\s+(.+)'));
   return m ? m[1].trim() : '';
 }
 
@@ -126,7 +127,7 @@ md += `**${totalF} fonctions**, ${modules.length} modules, ${ko(totalO)} de Java
 
 md += '| Module | Rôle | Fonctions | Lignes |\n|---|---|--:|--:|\n';
 modules.forEach(m => {
-  md += `| [\`${m.fichier}\`](#js${m.fichier.replace('.js', 'js').toLowerCase()}) | ${m.titre} | ${m.fonctions.length} | ${m.lignes} |\n`;
+  md += `| [\`${m.fichier}\`](#js${m.fichier.replace(/[/.]/g, '').toLowerCase()}) | ${m.titre} | ${m.fonctions.length} | ${m.lignes} |\n`;
 });
 md += '\n';
 

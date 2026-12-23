@@ -30,7 +30,8 @@ for (const l of ['fr', 'en']) {
 const FR = ctx.VERSION_FR, EN = ctx.VERSION_EN;
 
 /* Ce que le code demande. */
-const fichiers = fs.readdirSync(path.join(RACINE, 'js')).filter(f => f.endsWith('.js') && f !== 'langue.js').map(f => 'js/' + f);
+const fichiers = fs.readdirSync(path.join(RACINE, 'js'), {recursive: true}).map(f => f.split(path.sep).join('/'))
+  .filter(f => f.endsWith('.js') && !f.startsWith('versions/') && f !== 'socle/langue.js').map(f => 'js/' + f).sort();
 const demandees = new Map(), prefixes = new Set();
 /* Des chaînes en forme de clé qui n'en sont pas : des chemins de champs
    (`champDeck('budget.total', t(…))`) posés sur une ligne qui traduit. */

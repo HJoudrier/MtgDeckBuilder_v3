@@ -28,8 +28,8 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MODULES = ['reglesEffets', 'effets', 'synergies', 'cartesBrutes', 'analyse', 'categories', 'mana', 'cartes',
-  'forgeScript', 'grapheForgeQualif', 'grapheForgeTables', 'grapheForgeMotsCles', 'grapheForge'];
+const MODULES = ['graphe/reglesEffets', 'graphe/effets', 'graphe/synergies', 'cartes/cartesBrutes', 'graphe/analyse', 'cartes/categories', 'cartes/mana', 'cartes/cartes',
+  'forge/forgeScript', 'graphe/grapheForgeQualif', 'graphe/grapheForgeTables', 'graphe/grapheForgeMotsCles', 'graphe/grapheForge'];
 const HORS_JEU = /\b(Plane|Phenomenon|Scheme|Vanguard|Conspiracy|Dungeon|Emblem)\b/;
 
 const args = process.argv.slice(2);
