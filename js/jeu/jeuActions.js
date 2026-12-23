@@ -46,8 +46,8 @@ function* paieAutre(P, j, o, c) {
   if (c.defausseTout) J.main.slice().forEach(id => defausseCarte(P, id, j));
   if (c.exileCimetiere) {
     const ids = J.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.exileCimetiere.desc, o, j));
-    const partis = (yield* choisitCartes(P, j, ids, c.exileCimetiere.n, msg('qv.exilerCimetiere'))).map(id => deplace(P, id, 'exil'));
-    /* Ce que le coût a exilé se lit à la résolution (`Exiled`, js/forge/lecture/forgeDefiniD.js). */
+    const partis = (yield* choisitCartes(P, j, ids, c.exileCimetiere.n, msg('qv.exilerCimetiere'))).map(id => { obj(P, id).exileAvec = o.cid; return deplace(P, id, 'exil'); });
+    /* Ce que le coût a exilé se lit à la résolution (`Exiled`, js/forge/lecture/forgeDefiniD.js), et plus tard : « exiled with it » (`exileAvec`). */
     P.coutPaye = {...(P.coutPaye || {}), exiles: [...((P.coutPaye || {}).exiles || []), ...partis]};
     /* Fourrager (js/forge/regles/forgeDeclencheursG.js) : le coût payé est un évènement, que « whenever you forage » écoute. */
     if (c.exileCimetiere.forage) emet(P, {t: 'forage', joueur: j, source: o.id});

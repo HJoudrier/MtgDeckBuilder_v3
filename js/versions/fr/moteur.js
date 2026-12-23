@@ -203,6 +203,7 @@ Object.assign(VERSION_FR, {
   'q.payerSac': "Sacrifier {desc} ?",
   'qv.mettreDessous': "Mettre dessous",
   'q.placePioche': "{carte} : à la place de piocher ?",
+  'q.appliquerRemplacement': "{carte} : appliquer son remplacement ?",
   'qv.piocher': "Piocher",
   'qv.draguer': "Draguer {carte} (meuler {n})",
   'q.draguer': "Draguer au lieu de piocher ?",

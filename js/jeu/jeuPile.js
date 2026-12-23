@@ -129,8 +129,13 @@ function* priorite(P) {
   const echecs = new Set();
   const cle = a => a.k + a.id + '|' + (a.i == null ? '' : a.i) + '|' + (a.variante || '') + (a.depuis || '');
   for (;;) {
-    if (P.suitesRemp && P.suitesRemp.length) yield* joueSuitesRemplacement(P);
-    yield* stabilise(P);
+    /* Ce que la collecte met de côté (un déclencheur « statique », la suite d'un remplacement) se joue avant
+       que quiconque ait la main ; le compte garde d'une suite qui se relancerait elle-même. */
+    for (let garde = 0; garde < 20 && !P.fin; garde++) {
+      if (P.suitesRemp && P.suitesRemp.length) yield* joueSuitesRemplacement(P);
+      yield* stabilise(P);
+      if (!P.suitesRemp || !P.suitesRemp.length) break;
+    }
     if (P.fin || P.finTour) return;
     if (P.joueurs[j].elimine) j = suivantVivant(P, j);
     let actions = actionsPossibles(P, j);
