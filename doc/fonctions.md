@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2867 fonctions**, 685 modules, 4617 Ko de JavaScript.
+**2882 fonctions**, 688 modules, 4645 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -25,7 +25,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres3.js`](#jsversionsfrfenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversionsfrmagicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
 | [`versions/fr/moteur.js`](#jsversionsfrmoteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 338 |
-| [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 159 |
+| [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 172 |
 | [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -41,7 +41,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres3.js`](#jsversionsenfenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversionsenmagicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
 | [`versions/en/moteur.js`](#jsversionsenmoteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 338 |
-| [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 159 |
+| [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 172 |
 | [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
@@ -515,6 +515,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/cartes/forgeDerniersS.js`](#jsforgecartesforgedernierssjs) | Le tour à l'envers, le destin partagé et les visages d'emprunt | 0 | 165 |
 | [`forge/cartes/forgeDerniersT.js`](#jsforgecartesforgedernierstjs) | La téléportation, le contrat, les masques et les commandants de rechange | 4 | 202 |
 | [`forge/cartes/forgeDerniersU.js`](#jsforgecartesforgederniersujs) | Les secteurs, le booster et ce qui quitte la partie pour de bon | 2 | 159 |
+| [`forge/cartes/forgeDerniersV.js`](#jsforgecartesforgederniersvjs) | La mise, la propriété, et les textes qui changent | 7 | 195 |
+| [`forge/cartes/forgeDerniersW.js`](#jsforgecartesforgedernierswjs) | Les martyrs, le masque, le retard et l'ordre | 5 | 197 |
+| [`forge/regles/forgeSousPartie.js`](#jsforgereglesforgesouspartiejs) | Une partie dans la partie | 3 | 58 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -780,7 +783,7 @@ Le dictionnaire français : les messages du moteur : journal, libellés, questio
 
 ## js/versions/fr/moteur2.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 159 lignes, 7.1 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 172 lignes, 7.9 Ko.*
 
 ## js/versions/fr/table.js
 
@@ -844,7 +847,7 @@ Le dictionnaire anglais : les messages du moteur : journal, libellés, questions
 
 ## js/versions/en/moteur2.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 159 lignes, 6.7 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 172 lignes, 7.4 Ko.*
 
 ## js/versions/en/table.js
 
@@ -6445,6 +6448,56 @@ Les secteurs, le booster et ce qui quitte la partie pour de bon. *2 fonctions, 1
 |---|---|
 | `SECTEURS` | —— Les secteurs ———————————————————————————————————————————————————————— |
 | `RETIRE_PARTIE` | — |
+
+## js/forge/cartes/forgeDerniersV.js
+
+La mise, la propriété, et les textes qui changent. *7 fonctions, 195 lignes, 11 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `changeProprietaire(P, o, j)` | La carte appartient à `j` pour le reste de la partie ; hors du champ, elle passe dans ses zones. |
+| `paieDixVies(P, j, src)` | « That player may pay 10 life » : proposé à qui les a, et accepté d'office par un automate qui garde de quoi vivre. |
+| `carteDeLaSource(P, env)` | La carte de la source, où qu'elle soit maintenant : son coût l'a souvent sacrifiée. |
+| `OP_PROPRIETE(t, op)` | — |
+| `defVolrath(def, sienne)` | Le texte de la créature du dessus, augmenté de « {2} : défaussez-vous d'une carte ». |
+| `textesDuCimetiere(P)` | — |
+| `tireDiscorde(P, src, j)` | Une carte au hasard, hors terrain : une copie en exil, que Discord laisse lancer. |
+
+| Donnée | Rôle |
+|---|---|
+| `DRAPEAUX_V` | — |
+| `DEFS_VOLRATH` | —— Volrath's Shapeshifter —————————————————————————————————————————————— |
+
+## js/forge/cartes/forgeDerniersW.js
+
+Les martyrs, le masque, le retard et l'ordre. *5 fonctions, 197 lignes, 12 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `OP_W(hostile)` | — |
+| `choisitMartyrs(P, ids)` | — |
+| `itemBlesse(it)` | — |
+| `manaAuraitPaye(c, depense)` | Le mana dépensé pour X aurait-il payé ce coût ? Les couleurs d'abord, le reste pour le générique. |
+| `devoile(P, o)` | « If it would assign or deal damage, be dealt damage, or become tapped, instead it's turned face up » et le fait. |
+
+| Donnée | Rôle |
+|---|---|
+| `BLESSE` | — |
+| `CAP_RETARD` | —— Le retard ——————————————————————————————————————————————————————————— |
+
+## js/forge/regles/forgeSousPartie.js
+
+Une partie dans la partie. *3 fonctions, 58 lignes, 3.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `changeEtatPartie(P, etat)` | Remplace tout l'état de `P` par `etat`, sauf ce que les deux parties partagent. |
+| `siegesDeSousPartie(P, vie)` | Les sièges de la petite partie : chacun y joue sa bibliothèque, et son commandant s'il est dans la zone de commandement. |
+| `joueSousPartie(P, vie)` | Joue la petite partie jusqu'au bout. Rend le siège du vainqueur, ou `null` si elle est nulle. |
+
+| Donnée | Rôle |
+|---|---|
+| `COMMUN_AUX_PARTIES` | — |
 
 ## js/bots/iaValeur.js
 
