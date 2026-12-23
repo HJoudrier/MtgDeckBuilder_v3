@@ -140,11 +140,13 @@ function forgeDefinis(P, val, env) {
   return definisEtendus(P, v, env);
 }
 
+const DEFINIS_AVANT_CIBLE = /^(You|TargetedAndYou|ThisTargetedPlayer|Player|Player\.\w+|Opponent)$/;
 /* Les joueurs d'une capacité : ceux qu'elle cible, sinon ceux que
    `Defined$` nomme, sinon son contrôleur. */
 function joueursForge(P, t, env, cle = 'Defined') {
   let l;
-  if (env.op && env.op.slot != null) l = ciblesForge(P, env, false);
+  /* « Target opponent » qui ne sert qu'à compter, ou « you and target opponent each draw » : les joueurs nommés passent avant la cible. */
+  if (env.op && env.op.slot != null && !DEFINIS_AVANT_CIBLE.test(t[cle] || '')) l = ciblesForge(P, env, false);
   else if (t[cle]) {
     l = forgeDefinis(P, t[cle], env);
     /* Un joueur et des cartes visés ensemble : c'est au joueur que l'effet s'adresse (Suffer the Past). */

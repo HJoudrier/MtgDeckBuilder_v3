@@ -139,8 +139,10 @@ function forgeDeclenche(P, ec, e, s) {
   const limite = t.ActivationLimit ? +t.ActivationLimit : (t.FirstTime === 'True' && t.Mode !== 'CounterTypeAddedAll') || t.Valiant === 'True' ? 1 : 0;
   if (!P.declTour || P.declTour.tour !== P.tour) P.declTour = {tour: P.tour, m: new Map()};
   if (limite && (P.declTour.m.get(cle) || 0) >= limite) return false;
-  /* Un effet juge ses déclencheurs avec ce qu'il a retenu (« attacks during its controller's next combat », Trench Behemoth). */
-  const env = {face: ec.face, ctx: {evt: e, cibles: [], memo: s.zone === 'effet' ? (s.memo || []).slice() : [], memoJ: s.zone === 'effet' ? (s.memoJ || []).slice() : []},
+  /* Un effet juge ses déclencheurs avec ce qu'il a retenu (« attacks during its controller's next combat », Trench Behemoth) ;
+     un déclencheur retardé, avec ce qu'il a emporté (« at the beginning of that player's next end step », Faramir). */
+  const garde = ec.memo || ec.memoJ ? ec : s.zone === 'effet' ? s : {};
+  const env = {face: ec.face, ctx: {evt: e, cibles: [], memo: (garde.memo || []).slice(), memoJ: (garde.memoJ || []).slice()},
     src: s, ctrl: s.ctrl, op: {}};
   if (!juge(P, t, e, s, env) || !conditionForge(P, t, env)) return false;
   if (limite) P.declTour.m.set(cle, (P.declTour.m.get(cle) || 0) + 1);

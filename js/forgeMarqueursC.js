@@ -37,6 +37,8 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
     l.forEach((o, i) => { if (n[i] > 0) poseMarqueurs(P, o, genreMarqueur(t.CounterType), n[i], env.src); });
     return;
   }
+  /* « You get {E} », sur un sort qui vise autre chose (Jolted Awake) : c'est à vous que vont les marqueurs. */
+  if (t.Defined === 'You' && env.op.slot != null) return yield* g(P, t, {...env, op: {...env.op, slot: null}});
   let u = t;
   /* « Up to three lore counters » : on choisit de zéro à N. */
   if (t.UpTo === 'True') {
