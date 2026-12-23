@@ -131,6 +131,7 @@ Object.assign(VERSION_FR, {
   'cap.embaumement': "Embaumement",
   'cap.undying': "Immortel",
   'cap.persistance': "Persistance",
+  'cap.abriLave': "Prévenir 1 blessure de ce torrent de lave",
   'cap.transformer': "Transformer — {cout}",
   'cap.exhumation': "Exhumation — {cout}",
   'cap.equipage': "Équipage {n}",

@@ -132,10 +132,12 @@ FORGE_API.Play.gen = (g => function* (P, t, env) {
   const j = env.ctrl, n = forgeNombre(P, t.Amount || 1, env);
   for (const modele of forgeDefinis(P, t.Defined, env).filter(x => x && x.j == null && x.def)) {
     for (let k = 0; k < n; k++) {
-      if (t.Optional === 'True' && (yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.copieGratuite', {carte: modele.def.nom}), source: env.ctx.source})) !== 1) continue;
+      if (t.Optional === 'True' && (yield question(P, j, 'oui', ['non', 'oui'], {texte: msg(t.WithoutManaCost === 'True' ? 'q.copieGratuite' : 'q.lancerCopie', {carte: modele.def.nom}), source: env.ctx.source})) !== 1) continue;
       const c = conjure(P, j, modele.def);
       c.jeton = true; P.cartes[c.cid].jeton = true; P.cartes[c.cid].copieSort = true;
-      const ok = yield* lanceDepuisEffet(P, j, c, true);
+      const ok = yield* lanceDepuisEffet(P, j, c, t.WithoutManaCost === 'True', coutDeJeu(t));
+      /* « If you do, exile the enchanted card » (Spellweaver Volute) : la suite juge si la copie est partie. */
+      if (ok && t.RememberPlayed === 'True') retiensForge(env.ctx, c.id);
       if (!ok && obj(P, c.id) && obj(P, c.id).zone === 'main') deplace(P, c.id, 'exil');
     }
   }
