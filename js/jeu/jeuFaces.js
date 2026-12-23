@@ -74,7 +74,7 @@ function retourneFace(P, o) {
    inversement. */
 function transforme(P, o) {
   const k = P.cartes[o.cid];
-  if (!k || !k.def.dos || !/^(DoubleFaced|Flip)$/.test(k.def.modeFaces) || o.zone !== 'champ') return;
+  if (!k || !k.def.dos || !(/^(DoubleFaced|Flip)$/.test(k.def.modeFaces) || k.def.modaleTransformable) || o.zone !== 'champ') return;
   o.def = o.def === k.def ? k.def.dos : k.def;
   P.ver++;
   jn(P, 'jn.transforme', {carte: o.def.nom});

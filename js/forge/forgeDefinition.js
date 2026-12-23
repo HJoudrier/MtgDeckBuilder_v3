@@ -327,6 +327,8 @@ function definitionAFaces(s, fiche, jetons) {
      effet, le jour et la nuit, disturb, craft, ou un retour « transformed ». */
   const tenu = FORGE_FACES.includes(s.mode) && (!/^(DoubleFaced|Flip)$/.test(s.mode) || /SetState|Daybound|Nightbound|Disturb|Craft|Transformed\$ True|"Transformed":"True"/.test(brut) || s.faces[0].defense != null);
   if (tenu) { def.dos = ar.def; def.modeFaces = s.mode; portesRoom(def); }
+  /* Eddie Brock, Peter Parker : on choisit leur face en les lançant, et l'une d'elles se transforme quand même en l'autre. */
+  if (s.mode === 'Modal' && /"Mode":"Transform"|Mode\$ Transform/.test(brut)) def.modaleTransformable = true;
   const manque = tenu ? ar.def.couverture.manque.filter(e => !c.manque.includes(e)) : ['construction:' + (s.mode || 'faces')];
   if (c.etat === 'complete' && (manque.length || ar.def.couverture.etat !== 'complete')) c.etat = 'partielle';
   c.manque = c.manque.concat(manque);

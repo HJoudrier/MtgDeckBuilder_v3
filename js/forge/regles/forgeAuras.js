@@ -15,7 +15,8 @@
 /* Les mots-clés de ce fichier, lus par js/forge/motsCles/forgeMotsCles.js `motCleForge()`.
    Rend `null` si ce n'en est pas un. */
 function motCleAura(def, tete, reste) {
-  const c = reste.length === 1 ? manaSeul(reste[0]) : null;
+  /* `Bestow:5 U U:GainControl` (Hypnotic Siren) : le second mot ne parle qu'à l'IA de Forge. */
+  const c = reste.length === 1 || (tete === 'Bestow' && reste[1] === 'GainControl') ? manaSeul(reste[0]) : null;
   if (tete === 'Bestow') {
     if (!c || !def.types.includes('creature')) return false;
     def.bestow = coutComplet(c).mana;
