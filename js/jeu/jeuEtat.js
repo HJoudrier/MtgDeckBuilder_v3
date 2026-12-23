@@ -29,7 +29,9 @@ function nouvellePartie(cfg) {
        elle n'a pas. */
     montre: !!cfg.montre, montreCombat: !!cfg.montreCombat,
     /* Une partie de simulation relève chaque joueur à la fin de son tour (js/jeu/jeuSeries.js). */
-    serie: cfg.series ? {pts: cfg.sieges.map(() => []), base: cfg.sieges.map(() => ({}))} : null
+    serie: cfg.series ? {pts: cfg.sieges.map(() => []), base: cfg.sieges.map(() => ({}))} : null,
+    /* Une partie de la table retient de quoi en faire le bilan (js/jeu/jeuBilan.js). */
+    bilan: cfg.consigne ? [] : null
   };
   cfg.sieges.forEach((s, i) => {
     const J = {i, nom: s.nom || ('Joueur ' + (i + 1)), format: s.format || 'perso', vie: s.vie || 20, vieDepart: s.vie || 20, poison: 0, energie: 0,

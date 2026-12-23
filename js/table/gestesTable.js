@@ -39,6 +39,8 @@ function gestesTable(act, b) {
     case 'tFermeLoupe': TABLE.loupe = null; renduTable(); return true;
     case 'tFaceLoupe': TABLE.loupeDos = TABLE.loupeDos === TABLE.loupe ? null : TABLE.loupe; renduTable(); return true;
     case 'tPanneau': ouvrePanneau(+b.dataset.j); return true;
+    case 'tBilan': ouvreBilan(true); return true;
+    case 'tFermeBilan': ouvreBilan(false); return true;
     case 'tEtapes': ouvrePanneau('etapes'); return true;
     case 'tFermePanneau': ouvrePanneau(null); return true;
     case 'tZone': TABLE.panneau = null; TABLE.zone = {j: +b.dataset.j, z: b.dataset.z}; renduTable(); return true;

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2898 fonctions**, 692 modules, 4660 Ko de JavaScript.
+**2911 fonctions**, 694 modules, 4672 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -27,7 +27,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/moteur.js`](#jsversionsfrmoteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 338 |
 | [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 172 |
 | [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 242 |
-| [`versions/fr/tableLecture.js`](#jsversionsfrtablelecturejs) | Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 28 |
+| [`versions/fr/tableLecture.js`](#jsversionsfrtablelecturejs) | Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 51 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversionsenanalyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -44,7 +44,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/moteur.js`](#jsversionsenmoteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 338 |
 | [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 172 |
 | [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 242 |
-| [`versions/en/tableLecture.js`](#jsversionsentablelecturejs) | Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 28 |
+| [`versions/en/tableLecture.js`](#jsversionsentablelecturejs) | Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 51 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`graphe/effets.js`](#jsgrapheeffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
@@ -87,7 +87,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/forgeScript.js`](#jsforgeforgescriptjs) | Lire un script de carte de Forge | 9 | 133 |
 | [`forge/forgeCouverture.js`](#jsforgeforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 206 |
 | [`jeu/jeuHasard.js`](#jsjeujeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
-| [`jeu/jeuEtat.js`](#jsjeujeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 253 |
+| [`jeu/jeuEtat.js`](#jsjeujeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 255 |
 | [`jeu/jeuGestes.js`](#jsjeujeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeu/jeuHistorique.js`](#jsjeujeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 80 |
 | [`jeu/jeuCaracteristiques.js`](#jsjeujeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 14 | 215 |
@@ -118,7 +118,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuCombat.js`](#jsjeujeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 16 | 283 |
 | [`jeu/jeuRepartition.js`](#jsjeujeurepartitionjs) | Répartir des blessures : celui qui les inflige décide | 2 | 46 |
 | [`jeu/jeuSeries.js`](#jsjeujeuseriesjs) | Chaque joueur, à la fin de son tour | 2 | 42 |
-| [`jeu/jeuTour.js`](#jsjeujeutourjs) | Les étapes d'un tour | 6 | 136 |
+| [`jeu/jeuBilan.js`](#jsjeujeubilanjs) | Ce qu'une partie de la table retient d'elle-même | 3 | 41 |
+| [`jeu/jeuTour.js`](#jsjeujeutourjs) | Les étapes d'un tour | 6 | 137 |
 | [`jeu/jeuPartie.js`](#jsjeujeupartiejs) | Une partie, du mélange à la fin | 4 | 79 |
 | [`jeu/jeuPilote.js`](#jsjeujeupilotejs) | Dérouler une partie, question après question | 6 | 99 |
 | [`jeu/jeuCopie.js`](#jsjeujeucopiejs) | Copier une partie, et la reprendre | 7 | 118 |
@@ -681,7 +682,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`table/tablePanneau.js`](#jstabletablepanneaujs) | Ce que disent les petits nombres, en mots | 7 | 70 |
 | [`table/tableFleches.js`](#jstabletableflechesjs) | Ce qui vise quoi : des liens d'or, des flèches | 13 | 199 |
 | [`table/tableEclairs.js`](#jstabletableeclairsjs) | Les liens d'or, en arcs électriques | 5 | 111 |
-| [`table/tableRendu.js`](#jstabletablerendujs) | La table, peinte depuis une vue | 10 | 171 |
+| [`table/tableBilan.js`](#jstabletablebilanjs) | Le bilan d'une partie finie | 9 | 114 |
+| [`table/tableRendu.js`](#jstabletablerendujs) | La table, peinte depuis une vue | 11 | 176 |
 | [`table/tableQuestions.js`](#jstabletablequestionsjs) | Répondre à une question du moteur, à la main | 14 | 170 |
 | [`table/tableCombat.js`](#jstabletablecombatjs) | Attaquer et bloquer, au doigt | 4 | 49 |
 | [`table/tableBloque.js`](#jstabletablebloquejs) | Bloquer en glissant une créature sur son attaquant | 9 | 129 |
@@ -701,7 +703,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`table/tableReprise.js`](#jstabletablereprisejs) | Reprendre une partie après un rechargement | 4 | 71 |
 | [`table/tableAnnuler.js`](#jstabletableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenetres/fenArrets.js`](#jsfenetresfenarretsjs) | Les arrêts de la table | 5 | 55 |
-| [`table/gestesTable.js`](#jstablegestestablejs) | Les gestes de la table interactive | 6 | 113 |
+| [`table/gestesTable.js`](#jstablegestestablejs) | Les gestes de la table interactive | 6 | 115 |
 | [`socle/app.js`](#jssocleappjs) | L'aiguillage et le démarrage | 1 | 358 |
 
 ## js/socle/langue.js
@@ -795,7 +797,7 @@ Le dictionnaire français : la table de jeu : salon, ligne de front, questions, 
 
 ## js/versions/fr/tableLecture.js
 
-Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 28 lignes, 1.1 Ko.*
+Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 51 lignes, 2.2 Ko.*
 
 ## js/versions/fr/statsProfil.js
 
@@ -863,7 +865,7 @@ Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, me
 
 ## js/versions/en/tableLecture.js
 
-Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 28 lignes, 1.1 Ko.*
+Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 51 lignes, 2 Ko.*
 
 ## js/versions/en/statsProfil.js
 
@@ -1676,7 +1678,7 @@ Le hasard semé du moteur. *5 fonctions, 52 lignes, 1.8 Ko.*
 
 ## js/jeu/jeuEtat.js
 
-Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 253 lignes, 13 Ko.*
+Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 255 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2207,9 +2209,19 @@ Chaque joueur, à la fin de son tour. *2 fonctions, 42 lignes, 2.4 Ko.*
 | `FLUX_SERIE` | — |
 | `MESURES_SERIE` | — |
 
+## js/jeu/jeuBilan.js
+
+Ce qu'une partie de la table retient d'elle-même. *3 fonctions, 41 lignes, 2.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `noteBilan(P)` | — |
+| `carteLaPlusForte(P, j)` | La carte d'un joueur qui a infligé le plus de blessures, ses exemplaires et ses jetons de même nom réunis. |
+| `bilanDe(P)` | Le bilan d'une partie finie, tel qu'il part vers chaque joueur ; `null` si elle ne l'est pas, ou si une erreur l'a arrêtée. |
+
 ## js/jeu/jeuTour.js
 
-Les étapes d'un tour. *6 fonctions, 136 lignes, 5.9 Ko.*
+Les étapes d'un tour. *6 fonctions, 137 lignes, 5.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9228,9 +9240,30 @@ Les liens d'or, en arcs électriques. *5 fonctions, 111 lignes, 5.2 Ko.*
 | `LUEURS_ECLAIR` | Les flous du calque d'or : le rayonnement de l'éclair, et le voile du trajet lisse — tous deux du même or que le halo des cartes. |
 | `crepitement` | Le crépitement : tant que la table est ouverte et qu'un lien d'or s'y voit, chaque éclair se retord, à un rythme un peu irrégulier pour ne pas battre comme une horloge. |
 
+## js/table/tableBilan.js
+
+Le bilan d'une partie finie. *9 fonctions, 114 lignes, 7.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `ouvreBilan(oui)` | — |
+| `ordreBilan(v)` | Les joueurs dans l'ordre de lecture : soi d'abord, puis l'ordre du tour. |
+| `vieBilan(b, j)` | La vie d'un joueur, du départ au tour où il quitte la partie. |
+| `tournantsBilan(v)` | Les moments qui ont fait tourner la partie : chaque joueur éliminé, les plus grosses pertes de vie d'un seul tour, les tours où la table a perdu le plus de créatures. |
+| `tournantHTML(m, v)` | — |
+| `courbeVieHTML(v, joueurs)` | La vie de chacun, tour après tour ; une croix où un joueur sort. |
+| `tableVieHTML(v, joueurs)` | Les mêmes valeurs en tableau, un tour par ligne. |
+| `joueursBilanHTML(v, joueurs)` | Une ligne par joueur : ce qu'il a infligé, reçu, lancé et payé. |
+| `bilanHTML(v)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `BILAN_CHUTES` | — |
+| `BIL_L` | — |
+
 ## js/table/tableRendu.js
 
-La table, peinte depuis une vue. *10 fonctions, 171 lignes, 9.3 Ko.*
+La table, peinte depuis une vue. *11 fonctions, 176 lignes, 9.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9241,6 +9274,7 @@ La table, peinte depuis une vue. *10 fonctions, 171 lignes, 9.3 Ko.*
 | `journalTableLignes()` | Les dernières lignes du journal, qui disent ce que les autres ont fait. |
 | `filHTML()` | La dernière, lue au centre de la ligne de front (js/table/tableFront.js) : un toucher ouvre le journal entier. |
 | `menuHTML()` | Le menu de la table : la disposition, les arrêts, quitter. |
+| `resultatFin(v)` | Comment la partie s'est finie, en une phrase. |
 | `finHTML(v)` | — |
 | `regionsPartie(v)` | — |
 | `renduTable()` | Peindre la table, si elle est ouverte. |
@@ -9632,7 +9666,7 @@ Les arrêts de la table. *5 fonctions, 55 lignes, 2.6 Ko.*
 
 ## js/table/gestesTable.js
 
-Les gestes de la table interactive. *6 fonctions, 113 lignes, 5.9 Ko.*
+Les gestes de la table interactive. *6 fonctions, 115 lignes, 6 Ko.*
 
 | Fonction | Rôle |
 |---|---|

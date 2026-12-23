@@ -117,12 +117,17 @@ function menuHTML() {
         <button type="button" class="btn" data-act="tQuitterDemande">${t('menu.quitterTable')}</button></div></div>`;
 }
 
+/* Comment la partie s'est finie, en une phrase. */
+function resultatFin(v) {
+  const f = v.fin;
+  return f.nulle ? t('jn.nulle', {raison: msg('raison.' + f.raison)}) : f.gagnant === v.moi ? t('fin.gagne') : t('fin.gagneNom', {nom: v.joueurs[f.gagnant].nom});
+}
+
 function finHTML(v) {
   if (!v || !v.fin) return '';
-  const f = v.fin;
-  const txt = f.nulle ? t('jn.nulle', {raison: msg('raison.' + f.raison)}) : f.gagnant === v.moi ? t('fin.gagne') : t('fin.gagneNom', {nom: v.joueurs[f.gagnant].nom});
-  return `<div class="tb-fin"><b>${esc(txt)}</b> <button type="button" class="btn sm" data-act="tJournal">${t('table.journalCourt')}</button>
-    <button type="button" class="btn sm pri" data-act="tQuitter">${t('menu.quitterTable')}</button></div>`;
+  return `<div class="tb-fin"><b>${esc(resultatFin(v))}</b> ${v.bilan ? `<button type="button" class="btn sm pri" data-act="tBilan">${t('bilan.bouton')}</button>` : ''}
+    <button type="button" class="btn sm" data-act="tJournal">${t('table.journalCourt')}</button>
+    <button type="button" class="btn sm" data-act="tQuitter">${t('menu.quitterTable')}</button></div>`;
 }
 
 function regionsPartie(v) {
@@ -131,7 +136,7 @@ function regionsPartie(v) {
     alertes: (typeof alertesInvitesHTML === 'function' ? alertesInvitesHTML() : '') + (TABLE.liaisonPerdue ? perteHoteHTML() : ''),
     adv: adversairesTableHTML(v), front: frontHTML(v), moi: moiHTML(v), main: mainHTML(v),
     question: question ? `<div class="tq a-vous">${question}</div>` : '',
-    fin: finHTML(v), couche: loupeHTML(v) || zoneHTML(v) || panneauHTML(v) || menuHTML()};
+    fin: finHTML(v), couche: loupeHTML(v) || zoneHTML(v) || panneauHTML(v) || bilanHTML(v) || menuHTML()};
 }
 
 /* Peindre la table, si elle est ouverte. */

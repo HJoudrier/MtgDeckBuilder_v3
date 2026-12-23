@@ -86,7 +86,7 @@ function vue(P, j) {
   return {moi: j, tour: P.tour, etape: P.etape, actif: P.actif, joueurs, pile, resolvant,
     champ: P.champ.map(id => objetVue(P, obj(P, id), cartes)),
     main: P.joueurs[j].main.map(id => carteVue(P, id, cartes)),
-    fin: P.fin ? {gagnant: P.fin.gagnant, nulle: !!P.fin.nulle, raison: P.fin.raison} : null, cartes};
+    fin: P.fin ? {gagnant: P.fin.gagnant, nulle: !!P.fin.nulle, raison: P.fin.raison} : null, bilan: bilanDe(P), cartes};
 }
 
 /* Les façons de lancer qui se nomment d'un mot. Deux boutons « Lancer
