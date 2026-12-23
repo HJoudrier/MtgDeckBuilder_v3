@@ -14,12 +14,14 @@ scripts d'outillage.
 
 | Fichier | Ce qu'il porte |
 |---|---|
-| `README.md` | L'architecture, les décisions, les pièges. 200 lignes. |
+| `README.md` | L'architecture, les décisions, les pièges. Long : se lit par section. |
 | `PARCOURS.md` | Qui appelle qui et dans quel ordre, en diagrammes de séquence. |
-| `doc/fonctions.md` | L'inventaire des 451 fonctions. **Généré** — jamais écrit à la main. |
+| `doc/fonctions.md` | L'inventaire de toutes les fonctions, module par module. **Généré** — jamais écrit à la main. |
 
-Lire la carte avant de fouiller : ces trois fichiers coûtent moins que l'exploration qu'ils
-remplacent. Ensuite, lire **ciblé** — `grep -n`, `sed -n '120,180p'` — plutôt qu'un fichier entier.
+Lire la carte avant de fouiller, mais jamais ces fichiers en entier : ils comptent des milliers de
+lignes. Relever les titres (`grep -n '^#' README.md`) ou chercher le nom d'un module, puis lire la
+section utile. Même règle pour le code : lire **ciblé** — `grep -n`, `sed -n '120,180p'` — plutôt
+qu'un fichier entier.
 
 ## Règles de code
 
@@ -32,7 +34,7 @@ chose pour le reste (`apercu.js`, `ancre.js`, `tuiles.js`). Un fichier neuf s'aj
 
 **Le marqueur de version.** Chaque `<script>` et la feuille de style portent `?v=AAAAMMJJx` dans
 leur adresse. Dès qu'un changement touche `index.html` **et** ce qu'il charge, rehausser le marqueur
-partout d'un coup (`sed -i 's/?v=20260911a/?v=20260911b/g' index.html`) : sans quoi un cache en
+partout d'un coup (`sed -i 's/?v=<ancien>/?v=<nouveau>/g' index.html`) : sans quoi un cache en
 retard donne des boutons nus et des gestes sans effet.
 
 **Un seul aiguillage.** `app.js` porte un écouteur `click` délégué qui dispatche sur `data-act`, et
@@ -82,11 +84,13 @@ pas). Mettre la note au-dessus de la fonction.
 python3 -m http.server 8123          # depuis la racine du projet
 ```
 
-Playwright est installé dans le répertoire de travail temporaire de la séance ; le navigateur est
-**épinglé** et ne doit pas être retéléchargé :
+Playwright et son navigateur sont préinstallés dans le bac à sable, et ne doivent être ni réinstallés
+ni retéléchargés. `require('playwright')` marche depuis n'importe quel répertoire, et
+`chromium.launch()` sans option ; si un outil réclame un chemin, prendre celui qui ne porte pas de
+numéro de version :
 
 ```js
-chromium.launch({executablePath:'/opt/pw-browsers/chromium-1194/chrome-linux/chrome'})
+chromium.launch({executablePath:'/opt/pw-browsers/chromium'})
 ```
 
 Le réseau vers Scryfall et EDHREC est coupé dans le bac à sable : injecter de fausses données
