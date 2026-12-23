@@ -49,7 +49,11 @@ function memoireForge(P, ctx, src) {
 function retiensForge(ctx, x) {
   if (x == null) return;
   if (typeof x === 'object' && x.j != null) { if (!ctx.memoJ.includes(x.j)) ctx.memoJ.push(x.j); }
-  else { const id = typeof x === 'object' ? x.id : x; if (!ctx.memo.includes(id)) ctx.memo.push(id); }
+  else {
+    const id = typeof x === 'object' ? x.id : x;
+    if (!ctx.memo.includes(id)) ctx.memo.push(id);
+    if (ctx.retenusEnRoute) ctx.retenusEnRoute.add(id);
+  }
 }
 
 /* La porte : une table de Forge, résolue. */
@@ -121,7 +125,8 @@ function* executeForge(P, op, ctx) {
   /* Un effet qui déplace la mémoire elle-même (`Defined$ Remembered`, Revival Experiment) la lit d'abord : vidée avant, il ne
      trouverait plus rien. Il ne garde ensuite que ce qu'il a retenu en route (`RememberChanged`). */
   const oublie = t.ForgetOtherRemembered === 'True' || t.ForgetOtherTargets === 'True';
-  const litMemoire = oublie && t.ForgetOtherRemembered === 'True' && /^Remembered/.test(t.Defined || '');
+  const parmiRetenus = !api.oubliApres && (/IsRemembered/.test(t.ChangeType || '') || /IsRemembered/.test(t.Choices || ''));
+  const litMemoire = oublie && t.ForgetOtherRemembered === 'True' && (/^Remembered/.test(t.Defined || '') || parmiRetenus);
   if (oublie && !litMemoire && !(api.oubliApres && /IsRemembered/.test(t.ChangeType || ''))) { ctx.memo.length = 0; ctx.memoJ.length = 0; }
   const memo0 = litMemoire ? ctx.memo.slice() : null;
   if (t.RememberObjects) forgeDefinis(P, t.RememberObjects, env).forEach(x => retiensForge(ctx, x));
@@ -130,8 +135,11 @@ function* executeForge(P, op, ctx) {
      quitté sa place, ou ce que l'effet a touché, se retient après coup. */
   const retenir = RETENIR_APRES.find(k => t[k] === 'True');
   const avant = retenir ? cibleOuDefinis(P, t, env) : null;
+  /* Une carte choisie parmi les retenues (Shadow Kin) peut être retenue à nouveau : on note ce qui l'est en route, plutôt que de comparer deux listes. */
+  const enRoute = ctx.retenusEnRoute;
+  if (memo0) ctx.retenusEnRoute = new Set();
   yield* api.gen(P, t, env);
-  if (memo0) { const garde = ctx.memo.filter(id => !memo0.includes(id)); ctx.memo.length = 0; ctx.memo.push(...garde); ctx.memoJ.length = 0; }
+  if (memo0) { const garde = ctx.memo.filter(id => ctx.retenusEnRoute.has(id) || !memo0.includes(id)); ctx.retenusEnRoute = enRoute; ctx.memo.length = 0; ctx.memo.push(...garde); ctx.memoJ.length = 0; }
   if (retenir) avant.filter(x => x.j != null || retenir === 'RememberDamaged' || retenir === 'RememberControlled' || !obj(P, x.id) || obj(P, x.id).zone !== x.zone)
     .forEach(x => retiensForge(ctx, x));
 }
