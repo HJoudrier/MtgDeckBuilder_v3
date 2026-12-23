@@ -195,7 +195,9 @@ function coutsForge(P, j, o) {
   let plus = 0, moins = 0;
   /* « This spell costs {1} less for each… » : la statique de la carte
      elle-même, où qu'elle soit. */
-  const siennes = o.def.statiques.filter(s => s.s === 'forge' && s.t.EffectZone && s.t.EffectZone !== 'Battlefield').map(s => ({src: o, s}));
+  /* Celles qu'elle a reçues pour toujours (Lumbering Lightshield) la suivent dans sa main. */
+  const recues = o.zone === 'champ' ? [] : (o.anime || []).flatMap(a => a.statiques || []);
+  const siennes = o.def.statiques.concat(recues).filter(s => s.s === 'forge' && s.t.EffectZone && s.t.EffectZone !== 'Battlefield').map(s => ({src: o, s}));
   for (const {src, s} of [...statiquesEnJeu(P).filter(x => x.src.id !== o.id || !x.s.t || !x.s.t.EffectZone), ...siennes]) {
     if (s.s !== 'forge' || (s.t.Mode !== 'ReduceCost' && s.t.Mode !== 'RaiseCost')) continue;
     const t = s.t;

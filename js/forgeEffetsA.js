@@ -99,7 +99,7 @@ function* deplaceForge(P, o, dest, env, opts = {}) {
 
 /* Les objets d'une zone d'origine (`Battlefield,Graveyard`, `Any`). */
 function dansOrigine(o, origine) {
-  if (!origine || origine === 'Any') return true;
+  if (!origine || origine === 'Any' || origine === 'All') return true;
   return origine.split(',').some(z => ZONES_FORGE[z.trim()] === o.zone);
 }
 

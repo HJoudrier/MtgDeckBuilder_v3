@@ -121,6 +121,8 @@ function iaModes(P, q) {
   const opts = (q.extra && q.extra.options) || [];
   const score = op => op.ops.reduce((s, o) => s + (opHostile(o) ? 3 : o.op === 'pioche' ? 2 : 1), 0);
   const ordre = opts.map((o, i) => [i, score(o)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  /* Un mode à la fois, répétable (js/forgeRaresN.js) : dans l'ordre de ce qu'ils valent, sans s'acharner sur le meilleur. */
+  if (q.extra && q.extra.rang != null && ordre.length) return [ordre[q.extra.rang % ordre.length]];
   /* Les modes qui coûtent (Spree, Tiered, Escalate) : js/forgeModes.js. */
   return modesPayables(P, q, ordre) || ordre.slice(0, q.max);
 }

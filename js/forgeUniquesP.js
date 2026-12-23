@@ -32,7 +32,7 @@
 
 /* —— La taxe d'attaque en permanents ————————————————————————————————— */
 
-const TAXE_ATTAQUE_PERMANENTS = /^(Sac|Return)<\d+\/[^>]+>$/;
+const TAXE_ATTAQUE_PERMANENTS = /^(Sac|Return|tapXType)<\d+\/[^>]+>$/;
 /* Le coût lisible d'une taxe en permanents, ou rien. */
 function taxeEnPermanents(t) {
   if (!TAXE_ATTAQUE_PERMANENTS.test(String(t.Cost || '').trim())) return null;
