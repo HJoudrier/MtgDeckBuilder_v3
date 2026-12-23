@@ -1,0 +1,40 @@
+/* =====================================================================
+   js/forgeReecritures.js — Deux façons d'écrire la même chose
+
+   Lots F322 et suivants. Forge dit parfois d'une façon à lui ce que le
+   moteur sait déjà faire sous une autre forme : « tap all lands its
+   controller controls » s'écrit `TriggeredCard.sharesControllerWith+Land`
+   sur une seule carte, et `Land.ControlledBy TriggeredCardController`
+   partout ailleurs. Plutôt qu'un cas de plus dans le jeu, le script est
+   réécrit à la lecture.
+
+   Une réécriture ne vaut que si les deux textes disent exactement la même
+   chose : elle ne simplifie rien et n'enlève aucune condition.
+   ===================================================================== */
+
+/* `[motif, remplacement]`, appliqués dans l'ordre au texte entier. */
+const FORGE_REECRITURES = [
+  /* Tectonic Instability, Reincarnation : le contrôleur et le propriétaire de la carte déclenchante. */
+  [/TriggeredCard\.sharesControllerWith\+Land/g, 'Land.ControlledBy TriggeredCardController'],
+  [/sharesOwnerWith TriggeredCard\b/g, 'OwnedBy TriggeredCardOwner'],
+  /* Thought Prison : la carte empreinte est la seule que la source ait exilée. */
+  [/(SharesCMCWith|SharesColorWith) Imprinted\.ExiledWithSource/g, '$1 Imprinted'],
+  /* Firestorm : X est le nombre de cibles prises, au plus une par carte à défausser (js/forgeRaresF.js). */
+  [/^(A:SP\$ DealDamage \| Cost\$ R Discard<X\/Card> \|.*)TargetMax\$ MaxTargets/m, '$1TargetMax$$ Count$$InYourHand | XParCible$$ True'],
+  [/^SVar:X:TargetedObjects\$Amount$(?=[^]*SVar:MaxTargets:)/m, 'SVar:X:Count$$xPaid'],
+  /* Fireball, Officious Interrogation : « for each target beyond the first » est la règle de Strive. */
+  [/^S:Mode\$ RaiseCost \| ValidCard\$ Card\.Self \| Type\$ Spell \| Amount\$ IncreaseCost \| Relative\$ True \| Cost\$ ([^|]+?) \| EffectZone\$ All \|.*beyond the first.*$/m, 'K:Strive:$1'],
+  [/^S:Mode\$ RaiseCost \| ValidCard\$ Card\.Self \| Type\$ Spell \| Amount\$ IncreaseCost \| Relative\$ True \| EffectZone\$ All \|.*\{1\} more to cast for each target beyond the first.*$/m, 'K:Strive:1'],
+  /* Battlefield Thaumaturge : « each spell you cast », du champ de bataille comme toute statique. */
+  [/^(S:Mode\$ ReduceCost \| ValidCard\$ Instant\.YouCtrl,Sorcery\.YouCtrl \| Relative\$ True \| .*?) \| EffectZone\$ All/m, '$1'],
+  /* Scarlet Spider, Pharika's Spawn : entrer avec des marqueurs, à condition d'avoir été lancé de telle façon. */
+  [/^R:Event\$ Moved \| ValidCard\$ Card\.Self\+webSlinged\+wasCast \|.*ReplaceWith\$ AddExtraCounter .*$/m, 'K:etbCounter:P1P1:X:ValidCard$$ Card.Self+webSlinged+wasCast'],
+  [/^R:Event\$ Moved \| ValidCard\$ Card\.Self\+escaped \|.*ReplaceWith\$ ETBCounters \|(?=[^]*^SVar:DBTrigger:DB\$ ImmediateTrigger \| Execute\$ DBSac).*$/m,
+    'K:etbCounter:P1P1:2:ValidCard$$ Card.Self+escaped\nT:Mode$$ ChangesZone | Origin$$ Any | Destination$$ Battlefield | ValidCard$$ Card.Self+escaped | Execute$$ DBSac | TriggerDescription$$ When it enters this way, each opponent sacrifices a non-Gorgon creature.']
+];
+
+lisScriptForge = (g => function (texte) {
+  let s = String(texte || '');
+  for (const [motif, par] of FORGE_REECRITURES) s = s.replace(motif, par);
+  return g(s);
+})(lisScriptForge);

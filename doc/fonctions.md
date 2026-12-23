@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2556 fonctions**, 603 modules, 3859 Ko de JavaScript.
+**2559 fonctions**, 605 modules, 3871 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -427,6 +427,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 5 | 225 |
 | [`forgeRaresD.js`](#jsforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 3 | 266 |
 | [`forgeRaresE.js`](#jsforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 6 | 213 |
+| [`forgeReecritures.js`](#jsforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 41 |
+| [`forgeRaresF.js`](#jsforgeraresfjs) | Lots F322 et F323 : des filtres et des quantités | 3 | 156 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -5164,6 +5166,28 @@ Lots F315 et suivants : ce qui manque encore à des. *6 fonctions, 213 lignes, 1
 |---|---|
 | `SOURCE_UNIQUE` | — |
 | `CHAINES_DEGAGEMENT` | « If a permanent with a wind counter on it would untap during its controller's untap step, remove all wind counters from it instead » (Freyalise's Winds), ou le remplacement qu'une aura… |
+
+## js/forgeReecritures.js
+
+Deux façons d'écrire la même chose. *0 fonctions, 41 lignes, 3.2 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `FORGE_REECRITURES` | `[motif, remplacement]`, appliqués dans l'ordre au texte entier. |
+
+## js/forgeRaresF.js
+
+Lots F322 et F323 : des filtres et des quantités. *3 fonctions, 156 lignes, 9.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `ciblesPrises(effets)` | Les cibles d'un lancement en cours, sans compter deux fois la même. |
+| `coutsParCible(P, j, o, cibles)` | — |
+| `xParCible(d)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `PAR_CIBLE` | « Spells you cast cost {1} less to cast for each target they have » (Hinata), « for each creature it targets » (Battlefield Thaumaturge) : le nombre de cibles n'est connu qu'une fois prises. |
 
 ## js/forgeCiblesPile.js
 
