@@ -38,7 +38,10 @@ function gestesTable(act, b) {
     case 'tBloque': if (TABLE.question && TABLE.question.q === 'bloqueurs') posePaire(TABLE.question, i, +b.dataset.a); return true;
     case 'tFermeLoupe': TABLE.loupe = null; renduTable(); return true;
     case 'tFaceLoupe': TABLE.loupeDos = TABLE.loupeDos === TABLE.loupe ? null : TABLE.loupe; renduTable(); return true;
-    case 'tZone': TABLE.zone = {j: +b.dataset.j, z: b.dataset.z}; renduTable(); return true;
+    case 'tPanneau': ouvrePanneau(+b.dataset.j); return true;
+    case 'tEtapes': ouvrePanneau('etapes'); return true;
+    case 'tFermePanneau': ouvrePanneau(null); return true;
+    case 'tZone': TABLE.panneau = null; TABLE.zone = {j: +b.dataset.j, z: b.dataset.z}; renduTable(); return true;
     case 'tFermeZone': TABLE.zone = null; renduTable(); return true;
     case 'tMenu': TABLE.menu = true; renduTable(); return true;
     case 'tFermeMenu': TABLE.menu = null; renduTable(); return true;
@@ -49,7 +52,7 @@ function gestesTable(act, b) {
     case 'tPage': montrePage(i); return true;
     case 'tDeplie': TABLE.deplie = TABLE.deplie === +b.dataset.j ? null : +b.dataset.j; renduTable(); return true;
     case 'tJournal': ouvreJournalTable(); return true;
-    case 'tArrets': TABLE.menu = null; renduTable(); ouvreArrets(); return true;
+    case 'tArrets': TABLE.menu = null; TABLE.panneau = null; renduTable(); ouvreArrets(); return true;
     case 'tArretsDefaut': arretsDefaut(); return true;
     case 'tAppliquerArrets': appliqueArrets(); return true;
     case 'tAjoutInvite': ajouteInvite(); return true;

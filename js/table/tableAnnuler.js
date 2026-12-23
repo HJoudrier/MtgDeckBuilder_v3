@@ -38,7 +38,7 @@ function annuleTable() {
     if (TABLE.h.fini || !TABLE.h.attente) break;
     repondre(TABLE.h, TABLE.agents, r, Infinity, null);
   }
-  Object.assign(TABLE, {question: null, erreur: '', sel: null, loupe: null, zone: null, menu: null, leve: null, pause: null, suite: null, vuePeinte: null});
+  Object.assign(TABLE, {question: null, erreur: '', sel: null, loupe: null, zone: null, menu: null, panneau: null, leve: null, pause: null, suite: null, vuePeinte: null});
   TABLE.journalVu = journalTable().length;
   toast(t('annule.fait'));
   diffuseVues(true);

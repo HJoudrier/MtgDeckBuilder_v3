@@ -125,7 +125,7 @@ function frontHTML(v) {
   const replie = pile && q && !/^(priorite|attaquants|bloqueurs)$/.test(q.q);
   return `<div class="tfr${a && a.fort ? ' fort' : ''}${TABLE.question ? ' a-vous' : ''}${pile ? ' avec-pile' : ''}${replie ? ' pile-repliee' : ''}">
       <button type="button" class="tfr-poignee" data-act="tDecale" aria-label="${t('front.descendre')}"></button>
-      <div class="tfr-gauche">${phasesPointsHTML(v)}</div>
+      <button type="button" class="tfr-gauche" data-act="tEtapes" title="${t('panneau.etapes')}">${phasesPointsHTML(v)}</button>
       ${filHTML()}
       <div class="tfr-centre">${pile ? '<div class="tpi-place"></div>' : ''}</div>
       <div class="tfr-cmd"><div class="tfr-puces">${pucesHTML(v)}</div>${a ? boutonTourHTML(a) : ''}</div>

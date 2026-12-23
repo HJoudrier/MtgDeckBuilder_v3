@@ -74,6 +74,8 @@ function vue(P, j) {
     i: J.i, nom: J.nom, vie: J.vie, poison: J.poison, energie: J.energie || 0, main: J.main.length, bib: J.bibliotheque.length,
     cim: J.cimetiere.map(id => carteVue(P, id, cartes)), exil: J.exil.map(id => carteVue(P, id, cartes)),
     cmd: J.commandement.map(id => carteVue(P, id, cartes)), degatsCmd: {...J.degatsCmd},
+    /* Le même compte, commandant par commandant : vingt et un d'un seul font perdre, pas leur somme. */
+    degatsDe: Object.entries(J.degatsCmd).map(([cid, n]) => ({nom: P.cartes[cid].nom, j: P.cartes[cid].prop, n})), marqueurs: {...J.marqueurs},
     elimine: J.elimine, raison: J.raison, pool: {...J.pool}, manuel: !!J.manuel,
     /* Le mana qui ne paie pas n'importe quoi, et ce qu'il paie (js/forge/regles/forgeManaRestreintB.js). */
     poolR: (J.poolR || []).map(e => ({l: e.l, pour: libelleRestriction(e.valid)}))}));

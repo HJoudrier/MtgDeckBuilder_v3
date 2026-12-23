@@ -163,7 +163,7 @@ body.en-blocage{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .tj-c.poison{color:var(--bad-txt)} .tj-c.cmd{color:var(--brass)}
 .tj-dos{display:inline-block;width:8px;height:11px;border-radius:2px;background:var(--brass-d);border:1px solid var(--brass)}
 .tj-dos.pile{box-shadow:2px -2px 0 -1px var(--brass-d)}
-button.tj-zone{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);padding:4px 6px;cursor:pointer}
+button.tj-zone{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);padding:4px 6px;min-height:28px;cursor:pointer}
 .tj-reserve{display:inline-flex;align-items:center;gap:1px}
 .tj-reserve small{font:600 10px var(--mono);margin-right:3px}
 .tj-reserve.restreint{border:1px dashed var(--line,#888);border-radius:var(--r-sm);padding:0 4px;margin-left:3px}

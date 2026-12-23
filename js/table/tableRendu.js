@@ -131,7 +131,7 @@ function regionsPartie(v) {
     alertes: (typeof alertesInvitesHTML === 'function' ? alertesInvitesHTML() : '') + (TABLE.liaisonPerdue ? perteHoteHTML() : ''),
     adv: adversairesTableHTML(v), front: frontHTML(v), moi: moiHTML(v), main: mainHTML(v),
     question: question ? `<div class="tq a-vous">${question}</div>` : '',
-    fin: finHTML(v), couche: loupeHTML(v) || zoneHTML(v) || menuHTML()};
+    fin: finHTML(v), couche: loupeHTML(v) || zoneHTML(v) || panneauHTML(v) || menuHTML()};
 }
 
 /* Peindre la table, si elle est ouverte. */

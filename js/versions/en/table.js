@@ -193,7 +193,6 @@ Object.assign(VERSION_EN, {
   'tj.reserve': "mana pool",
   'tj.reservePour': "mana pool: {pour}",
   'tj.poison': "poison counters",
-  'tj.cmd': "commander damage received (highest)",
   'tj.energie': "energy",
   'tj.main': "cards in hand",
   'tj.bib': "library",
