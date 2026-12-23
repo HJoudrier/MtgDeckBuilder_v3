@@ -222,7 +222,7 @@ function paieMana(P, j, cout, x, pour) {
     const n = typeof option === 'string' ? option.length : 1, c = o.zone === 'champ' ? car(P, o) : o.def;
     ['creature', 'artifact'].forEach(t => { if ((c.types || []).includes(t)) de[t] += n; });
     ['treasure', 'cave', 'desert'].forEach(t => { if ((c.sousTypes || []).includes(t)) de[t] += n; });
-    if ((o.def.supers || []).includes('snow')) de.snow += n;
+    if ((o.def.supers || []).includes('snow')) { de.snow += n; de.neigeCouleurs = (de.neigeCouleurs || '') + (typeof option === 'string' ? option : ''); }
     activeSource(P, j, s, option, pour);
   }
   let sup = null;

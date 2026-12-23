@@ -246,6 +246,7 @@ Object.assign(VERSION_FR, {
   'q.type.land': "Terrain",
   'q.typeCreature': "Choisir un type de créature",
   'q.choisirJoueur': "Choisir un joueur",
+  'q.choisirMarqueur': "Choisir un marqueur",
   'q.choisirNombre': "Choisir un nombre",
   'q.carteLeFaire': "{carte} : le faire ?",
   'q.choisirType': "Choisir un type",
