@@ -90,7 +90,7 @@ function forgeDefinis(P, val, env) {
         : [objetEvt(P, ctx)];
       return v === 'TriggeredBlockerController' ? uniquesJ(l.filter(Boolean).map(o => o.ctrl)) : l.filter(Boolean);
     }
-    case 'TriggeredAttackers': return evt.t === 'attaquants' ? evt.ids.map(id => obj(P, id)).filter(Boolean) : [objetEvt(P, ctx)].filter(Boolean);
+    case 'TriggeredAttackers': return /^attaquants/.test(evt.t) ? evt.ids.map(id => obj(P, id)).filter(Boolean) : [objetEvt(P, ctx)].filter(Boolean);
     case 'TriggeredAttackerController': { const o = objetEvt(P, ctx); return o ? [{j: o.ctrl}] : evt.joueur != null ? [{j: evt.joueur}] : []; }
     case 'TriggeredTargetController': { const o = evt.t === 'cible' && evt.id != null ? obj(P, evt.id) : null; return o ? [{j: o.ctrl}] : evt.joueur != null ? [{j: evt.joueur}] : []; }
     case 'TriggeredDefender': {

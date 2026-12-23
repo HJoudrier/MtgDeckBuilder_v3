@@ -29,7 +29,7 @@ motCleLancementB = (g => function (def, face, jetons, tete, reste) {
     /* Training : avec une créature de plus grande force qui attaque, un marqueur +1/+1. */
     case 'Training': return !reste.length && synthese(def, face, jetons, 'Entrainement',
       {Mode: 'Attacks', ValidCard: 'Card.Self', IsPresent: 'Creature.attacking+Other+powerGTX', PresentCompare: 'GE1'},
-      'DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1', {X: 'Count$CardPower'});
+      'DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | Training$ True', {X: 'Count$CardPower'});
     case 'Undaunted': def.params.intrepide = true; return true;
     case 'Gravestorm':
       def.capacites.push({genre: 'declenchee', ecoutes: [{evt: 'lanceSoi'}], texte: tete, effet: {ops: [{op: 'tempeteTombe', hostile: false}], cibles: [], modes: null}});

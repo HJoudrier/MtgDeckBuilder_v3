@@ -41,6 +41,18 @@ function peutBloquer(P, b, a) {
 }
 
 /* Déclarer les attaquants (règle 508). Rend leur nombre. */
+/* « Whenever you attack a player » se juge joueur par joueur : deux adversaires
+   attaqués, deux déclenchements, chacun ne voyant que ses attaquants. */
+function emetParDefenseur(P, j) {
+  const lots = new Map();
+  for (const [id, d] of P.combat.attaquants) {
+    const k = d.pw != null ? 'p' + d.pw : 'j' + d.j;
+    if (!lots.has(k)) lots.set(k, {ids: [], defs: []});
+    lots.get(k).ids.push(id); lots.get(k).defs.push(d);
+  }
+  for (const l of lots.values()) emet(P, {t: 'attaquantsContre', joueur: j, ...l});
+}
+
 function* declareAttaquants(P) {
   const j = P.actif;
   const cands = champDe(P, j).filter(o => peutAttaquer(P, o)).map(o => o.id);
@@ -87,6 +99,7 @@ function* declareAttaquants(P) {
   }
   const n = P.combat.attaquants.size;
   if (n) emet(P, {t: 'attaquants', joueur: j, ids: [...P.combat.attaquants.keys()], defs: [...P.combat.attaquants.values()]});
+  if (n) emetParDefenseur(P, j);
   if (n) jn(P, 'jn.attaqueAvec', {jo: P.joueurs[j].nom, cartes: [...P.combat.attaquants.keys()].map(id => nomObj(P, id)).join(', ')});
   return n;
 }
@@ -129,7 +142,7 @@ function* declareBloqueurs(P) {
     if (d === P.actif) continue;
     const atts = [...cb.attaquants.keys()].filter(id => obj(P, id) && defenseurDe(P, cb.attaquants.get(id)) === d);
     if (!atts.length) continue;
-    const blqs = champDe(P, d).filter(o => estCreature(o) && !o.engage && !car(P, o).nePeutBloquer).map(o => o.id);
+    const blqs = champDe(P, d).filter(o => estCreature(o) && (!o.engage || bloqueEngage(P, o)) && !car(P, o).nePeutBloquer).map(o => o.id);
     if (!blqs.length) continue;
     const r = yield question(P, d, 'bloqueurs', blqs, {min: 0, max: blqs.length, multi: true, defaut: [], extra: {attaquants: atts}});
     const pose = (b, a) => {

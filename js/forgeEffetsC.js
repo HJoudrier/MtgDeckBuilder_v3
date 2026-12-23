@@ -155,6 +155,7 @@ forgeEffet('Fight', [], function* (P, t, env) {
   const [a, b] = tous;
   infligeDegats(P, a, b, car(P, a).force, false);
   infligeDegats(P, b, a, car(P, b).force, false);
+  emet(P, {t: 'duel', ids: [a.id, b.id]});
 }, (t, op) => { op.op = 'degats'; op.n = 2; op.a = op.slot != null ? {cible: op.slot} : null; op.hostile = op.slot != null; });
 
 forgeEffet('Attach', ['Object'], function* (P, t, env) {

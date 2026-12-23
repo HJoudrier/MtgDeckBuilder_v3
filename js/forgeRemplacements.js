@@ -143,6 +143,7 @@ function degatsApresPrevention(P, src, cible, n, combat) {
     if (t.ValidSource && !forgeValideObjet(P, src, t.ValidSource, h, h.ctrl, env, true)) continue;
     if (t.ValidTarget && !(cible.j != null ? forgeValideJoueur(P, cible.j, t.ValidTarget, h.ctrl, env)
       : forgeValideObjet(P, cible, t.ValidTarget, h, h.ctrl, env, true))) continue;
+    if (!relatifALaSource(P, r, src, cible, env)) continue;
     return 0;
   }
   const porteur = cible.j != null ? P.joueurs[cible.j] : cible;

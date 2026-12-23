@@ -83,7 +83,7 @@ FORGE_API.ChooseNumber.gen = (g => function* (P, t, env) {
   jn(P, 'jn.nombres', {liste: joueurs.map(j => `${P.joueurs[j].nom} ${nombres[j]}`).join(', ')});
   const valeurs = joueurs.map(j => nombres[j]), haut = Math.max(...valeurs), bas = Math.min(...valeurs), avant = env.ctx.memoJ;
   try {
-    env.ctx.memoJ = joueurs.filter(j => nombres[j] === haut); choixDe(P, env.src).nombre = haut;
+    env.ctx.memoJ = env.ctx.hauts = joueurs.filter(j => nombres[j] === haut); choixDe(P, env.src).nombre = haut;
     yield* joueSous(P, env, t.Highest);
     env.ctx.memoJ = joueurs.filter(j => nombres[j] !== bas);
     if (t.NotLowest) yield* joueSous(P, env, t.NotLowest);

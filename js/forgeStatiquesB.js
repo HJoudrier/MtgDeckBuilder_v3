@@ -95,6 +95,11 @@ function statiquePourLancer(s) {
   return s._lancer;
 }
 
+/* Ce qui compte encore une fois le sort sur la pile, au moment où il blesse. Les
+   mots qui se paient ou se déclenchent au lancement ont déjà joué depuis la
+   main : les y remettre les ferait jouer deux fois. */
+const MOTS_SUR_PILE = /^(Lifelink|Deathtouch|Wither|Infect|Prevent all damage that would be dealt by CARDNAME\.)$/;
+
 /* La passe : chaque carte visée reçoit sa définition augmentée, chaque
    carte qui ne l'est plus retrouve la sienne. Rend vrai si quelque chose a
    changé. */
@@ -108,6 +113,11 @@ function couchesHorsChamp(P) {
     for (const J of P.joueurs) for (const z of zones) for (const id of J[z]) {
       const o = obj(P, id);
       if (o && viseForge(P, x.src, statiquePourLancer(x.s), o)) voulu.set(id, [...(voulu.get(id) || []), ...mots]);
+    }
+    const dits = /Stack/.test(t.AffectedZone) ? mots.filter(k => MOTS_SUR_PILE.test(k)) : [];
+    if (dits.length) for (const id of [...P.pile.map(y => y.id), P.sortEnCours]) {
+      const o = id != null ? obj(P, id) : null;
+      if (o && o.zone === 'pile' && viseForge(P, x.src, statiquePourLancer(x.s), o)) voulu.set(id, [...(voulu.get(id) || []), ...dits]);
     }
   }
   let change = false;
@@ -202,3 +212,10 @@ function coutEquipement(P, j, o) {
 
 forgeSait('param', 'Continuous.MayPlayIgnoreType', 'Continuous.RaiseCost', 'Continuous.RemoveType', 'ReduceCost.ValidSpell', 'RaiseCost.Cost',
   'RaiseCost.EffectZone', 'MustAttack.MustAttack');
+
+/* Le sort qui se résout a quitté la file sans être encore ailleurs : il garde ses mots jusqu'au bout. */
+resoudre = (g => function* (P, item) {
+  const avant = P.sortEnCours;
+  P.sortEnCours = item.id;
+  try { return yield* g(P, item); } finally { P.sortEnCours = avant; }
+})(resoudre);
