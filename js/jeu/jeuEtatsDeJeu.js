@@ -67,7 +67,7 @@ function appliqueSBA(P) {
     if (o.def.aura) { if (auraOrpheline(P, o)) auCimetiere.add(id); }
     else if (o.att != null) {
       const h = obj(P, o.att);
-      if (!h || h.zone !== 'champ' || !estCreature(h)) { o.att = null; change = true; }
+      if (!h || h.zone !== 'champ' || !(o.def.sousTypes.includes('fortification') ? estType(h, 'land') : estCreature(h))) { o.att = null; change = true; }
     }
     if (o.marq['+1/+1'] > 0 && o.marq['-1/-1'] > 0) {
       const m = Math.min(o.marq['+1/+1'], o.marq['-1/-1']);
