@@ -73,7 +73,7 @@ function* piocheRemplacee(P, j) {
     jn(P, 'jn.remplacePioche', {carte: h.def.nom, jo: J.nom});
     if (t.Prevent === 'True' && !t.ReplaceWith) return true;
     const ef = h.zone === 'effet', ctx = {source: ef ? h.srcId : h.id, lki: ef ? h : null, effet: ef ? h : null, ctrl: h.ctrl, cibles: [], trouves: [], x: 0,
-      memo: (h.memo || []).slice(), memoJ: (h.memoJ || []).slice(), evt: {t: 'remplace', remJoueur: j}};
+      memo: (h.memo || (P.cartes[h.cid] || {}).memo || []).slice(), memoJ: (h.memoJ || (P.cartes[h.cid] || {}).memoJ || []).slice(), evt: {t: 'remplace', remJoueur: j}};
     enCours.push(cle);
     yield* executeOps(P, chainePioche(r.face, t.ReplaceWith).ops, ctx);
     enCours.splice(enCours.indexOf(cle), 1);

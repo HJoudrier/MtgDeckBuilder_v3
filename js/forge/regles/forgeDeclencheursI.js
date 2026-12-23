@@ -44,7 +44,7 @@ FORGE_API.Enlist.gen = (g => function* (P, t, env) {
 copieSort = (g => function* (P, j, o, it, nouvelles) {
   const n = P.pile.length;
   yield* g(P, j, o, it, nouvelles);
-  if (P.pile.length > n && o) emet(P, {t: 'copieSort', id: o.id, joueur: j});
+  if (P.pile.length > n && o) emet(P, {t: 'copieSort', id: o.id, joueur: j, copie: P.pile[P.pile.length - 1].id});
 })(copieSort);
 
 /* —— Les déclencheurs ———————————————————————————————————————————————— */
