@@ -17,7 +17,7 @@ function* paieAutre(P, j, o, c) {
   if (c.vie) payeVie(P, j, c.vie);
   if (c.retire) { o.marq[c.retire.genre] -= c.retire.n; P.ver++; emet(P, {t: 'marqueurRetire', id: o.id, genre: c.retire.genre, n: c.retire.n}); }
   if (c.engageAutres) {
-    const ids = champDe(P, j).filter(x => !x.engage && x.id !== o.id && correspond(P, x, c.engageAutres.desc, o, j)).map(x => x.id);
+    const ids = champDe(P, j).filter(x => !x.engage && (x.id !== o.id || c.engageAutres.soi) && correspond(P, x, c.engageAutres.desc, o, j)).map(x => x.id);
     /* Les créatures engagées : Station compte leur force (js/forge/motsCles/forgePaliers.js). */
     P.engagesCout = yield* choisitCartes(P, j, ids, c.engageAutres.n, msg('qv.engager'));
     P.engagesCout.forEach(id => engageObjet(P, obj(P, id)));
@@ -62,7 +62,12 @@ function* paieAutre(P, j, o, c) {
   if (c.equipage) yield* paieEquipage(P, j, o, c.equipage);
   if (coutSpecial(c)) yield* paieAutreB(P, j, o, c);
   if (c.defausseSoi && obj(P, o.id)) { lki = instantane(P, o); P.coutPaye = {...(P.coutPaye || {}), defausses: [...((P.coutPaye || {}).defausses || []), defausseCarte(P, o.id, j)]}; }
-  if (c.sacSoi && obj(P, o.id)) { lki = instantane(P, o); sacrifie(P, o.id); }
+  if (c.sacSoi && obj(P, o.id)) {
+    lki = instantane(P, o);
+    /* « Sacrifice ~ and X other creatures » : la source compte parmi ce qui a été pris (Emrakul's Evangel). */
+    if (c.sac && P.coutPaye) P.coutPaye.sacrifies = [...(P.coutPaye.sacrifies || []), lki];
+    sacrifie(P, o.id);
+  }
   if (c.exileSoi && obj(P, o.id)) { lki = instantane(P, o); deplace(P, o.id, 'exil'); }
   /* Renvoyer la carte elle-même en main (« Return CARDNAME to its owner's hand »). */
   if (c.renvoieSoi && obj(P, o.id)) { lki = instantane(P, o); deplace(P, o.id, 'main'); }
@@ -205,7 +210,7 @@ function* activeCapacite(P, j, a) {
     let delta = k.delta;
     if (delta === 'X') {
       const opts = Array.from({length: (o.marq.loyaute || 0) + 1}, (_, i) => i);
-      x = opts[(yield question(P, j, 'x', opts, {defaut: opts.length - 1, source: o.id}))] || 0;
+      x = P.xImpose != null ? P.xImpose : opts[(yield question(P, j, 'x', opts, {defaut: opts.length - 1, source: o.id}))] || 0;
       delta = -x;
     }
     o.marq.loyaute = (o.marq.loyaute || 0) + delta;
@@ -221,7 +226,7 @@ function* activeCapacite(P, j, a) {
     if (aCoutX(k.cout) && CHAMPS_X.some(([a, b]) => valeurX(k.cout, a, b) === 'X')) {
       const max = Math.min(k.cout.mana.x ? x : 30, maxXAutre(P, j, o, k.cout));
       x = yield* choisitXAutre(P, j, o, k.cout, max, o.id);
-    }
+    } else if (k.cout.mana.x) x = yield* choisitXAutre(P, j, o, k.cout, x, o.id);
     const cout = coutResolu(k.cout, x, o);
     retires = cout.retire ? cout.retire.n : 0;
     /* Les sources dont le mana a payé la capacité (« when you spend this mana to activate an ability », Sunken Palace). */

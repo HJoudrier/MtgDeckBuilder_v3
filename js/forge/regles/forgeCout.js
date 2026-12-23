@@ -97,7 +97,8 @@ function coutForge(txt) {
       }
       case 'tapXType':
         if (!nx) return null;
-        cout.engageAutres = {n, desc: descForge(type)};
+        /* `Card.Self` : « you may tap it. If you do… » — la source elle-même, qui n'est pas une autre (Gitaxian Anatomist). */
+        cout.engageAutres = {n, desc: descForge(type), ...(type === 'Card.Self' ? {soi: true} : {})};
         break;
       /* Dégager des permanents qu'on contrôle, engagés, pour payer (Halo Fountain). */
       case 'untapYType':
@@ -133,7 +134,7 @@ const COUTS_B = {
   CollectEvidence: (c, n) => { c.indices = n; return true; },
   Waterbend: (c, n, p, mana) => { mana.push(String(n)); return true; },
   /* « A card exiled with ~ » : cherchée dans l'exil de chaque joueur (js/jeu/jeuCoutsB.js). */
-  ExiledMoveToGrave: (c, n, p) => !/Triggered/.test(p[1] || '') && (c.exilVersCim = {n, desc: descForge(p[1] || 'Card'), avecSource: /ExiledWithSource/.test(p[1] || '')}),
+  ExiledMoveToGrave: (c, n, p) => !/Triggered/.test(p[1] || '') && (c.exilVersCim = {n, desc: descForge(p[1] || 'Card'), avecSource: /ExiledWithSource|OppOwn/.test(p[1] || '')}),
   Behold: (c, n, p) => !/Chosen/.test(p[1] || '') && (c.contemple = {n, desc: descForge(p[1] || 'Card')}),
   PutCardToLibFromGrave: (c, n, p) => (c.versBib = {n, desc: descForge(String(p[2] || 'Card').split(';')[0])}),
   PutCardToLibFromHand: (c, n, p) => (c.mainVersBib = {n, desc: descForge(String(p[2] || 'Card').split(';')[0])}),

@@ -42,7 +42,7 @@ function coutAutrePossibleB(P, j, o, c) {
 }
 
 /* Les cartes exilées que le coût peut renvoyer au cimetière : de son propre
-   exil, ou, pour « a card exiled with ~ », de l'exil de chacun. */
+   exil, ou, pour « a card exiled with ~ » et « a card an opponent owns », de l'exil de chacun. */
 function exilesPourCout(P, j, o, c) {
   const ids = c.exilVersCim.avecSource ? [].concat(...P.joueurs.map(J => J.exil)) : P.joueurs[j].exil;
   return ids.filter(id => correspond(P, obj(P, id), c.exilVersCim.desc, o, j));
@@ -51,7 +51,12 @@ function exilesPourCout(P, j, o, c) {
 function* paieAutreB(P, j, o, c) {
   const J = P.joueurs[j];
   if (c.meule) for (let k = 0; k < c.meule && J.bibliotheque.length; k++) deplace(P, J.bibliotheque[J.bibliotheque.length - 1], 'cimetiere');
-  if (c.exileDessus) for (let k = 0; k < c.exileDessus && J.bibliotheque.length; k++) deplace(P, J.bibliotheque[J.bibliotheque.length - 1], 'exil');
+  if (c.exileDessus) {
+    const partis = [];
+    for (let k = 0; k < c.exileDessus && J.bibliotheque.length; k++) partis.push(deplace(P, J.bibliotheque[J.bibliotheque.length - 1], 'exil'));
+    /* « Where X is the exiled card's mana value » (Phyrexian Devourer). */
+    P.coutPaye = {...(P.coutPaye || {}), exiles: [...((P.coutPaye || {}).exiles || []), ...partis]};
+  }
   if (c.exileTousCim) {
     const ids = [].concat(...P.joueurs.map(K => K.cimetiere)).filter(id => id !== o.id && correspond(P, obj(P, id), c.exileTousCim.desc, o, j));
     (yield* choisitCartes(P, j, ids, c.exileTousCim.n, msg('qv.exilerUnCimetiere'))).forEach(id => deplace(P, id, 'exil'));

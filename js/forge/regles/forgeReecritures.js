@@ -57,6 +57,8 @@ const FORGE_REECRITURES = [
   [/^(S:Mode\$ Continuous \|.*MayPlay\$ True.*AffectedZone\$ )Sideboard,Graveyard/m, '$1Graveyard'],
   /* Rebbec : « each mana value among artifacts you control » se juge source par source. */
   [/AddKeyword\$ Protection from EachCMCAmongDefined \| KeywordDefined\$ Artifact\.YouCtrl/, 'AddKeyword$$ Protection:Card.valeurParmiArtefacts'],
+  /* Young Necromancer : « two cards », sans majuscule, n'est pas un genre de carte. */
+  [/ExileFromGrave<(\d+)\/card>/g, 'ExileFromGrave<$1/Card>'],
   /* Clay Golem : X, dans la capacité, est le résultat du dé lancé en payant (js/forge/cartes/forgeRaresH.js). */
   [/^(A:.*\bRollDice<1\/\d+\/X>.*)$/m, '$1\nSVar:X:Count$$JetPaye']
 ];

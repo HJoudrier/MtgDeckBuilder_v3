@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2764 fonctions**, 659 modules, 4325 Ko de JavaScript.
+**2766 fonctions**, 660 modules, 4332 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -97,12 +97,12 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuDeclencheurs.js`](#jsjeujeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeu/jeuEtatsDeJeu.js`](#jsjeujeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 3 | 102 |
 | [`jeu/jeuLancer.js`](#jsjeujeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 286 |
-| [`jeu/jeuActions.js`](#jsjeujeuactionsjs) | Exécuter une action choisie à la priorité | 6 | 284 |
+| [`jeu/jeuActions.js`](#jsjeujeuactionsjs) | Exécuter une action choisie à la priorité | 6 | 289 |
 | [`jeu/jeuEquipe.js`](#jsjeujeuequipejs) | Équiper | 1 | 28 |
 | [`jeu/jeuVariantes.js`](#jsjeujeuvariantesjs) | Les autres façons de lancer et de payer | 12 | 234 |
 | [`jeu/jeuConvocation.js`](#jsjeujeuconvocationjs) | Payer autrement qu'en mana | 6 | 89 |
 | [`jeu/jeuVariantesB.js`](#jsjeujeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
-| [`jeu/jeuCoutsB.js`](#jsjeujeucoutsbjs) | Les morceaux de coût de plus | 6 | 93 |
+| [`jeu/jeuCoutsB.js`](#jsjeujeucoutsbjs) | Les morceaux de coût de plus | 6 | 98 |
 | [`jeu/jeuCoutsX.js`](#jsjeujeucoutsxjs) | Les coûts dont la quantité est X, et ceux qui | 11 | 140 |
 | [`jeu/jeuManaFiltres.js`](#jsjeujeumanafiltresjs) | Le mana qui coûte du mana : les filtres | 6 | 142 |
 | [`jeu/jeuManaManuel.js`](#jsjeujeumanamanueljs) | Engager son mana soi-même, et choisir sa couleur | 9 | 113 |
@@ -129,7 +129,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/lecture/forgeExprB.js`](#jsforgelectureforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 166 |
 | [`forge/lecture/forgeDefini.js`](#jsforgelectureforgedefinijs) | Ce que `Defined$` désigne | 7 | 174 |
 | [`forge/lecture/forgeDesignations.js`](#jsforgelectureforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
-| [`forge/regles/forgeCout.js`](#jsforgereglesforgecoutjs) | Lire un coût de Forge | 3 | 155 |
+| [`forge/regles/forgeCout.js`](#jsforgereglesforgecoutjs) | Lire un coût de Forge | 3 | 156 |
 | [`forge/regles/forgeEffetsA.js`](#jsforgereglesforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 247 |
 | [`forge/regles/forgeChaque.js`](#jsforgereglesforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forge/forgeExecute.js`](#jsforgeforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 164 |
@@ -429,7 +429,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/cartes/forgeRaresC.js`](#jsforgecartesforgerarescjs) | D'autres tournures rares, suite de js/forge/cartes/forgeRaresB.js | 5 | 225 |
 | [`forge/cartes/forgeRaresD.js`](#jsforgecartesforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 3 | 266 |
 | [`forge/cartes/forgeRaresE.js`](#jsforgecartesforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 6 | 215 |
-| [`forge/regles/forgeReecritures.js`](#jsforgereglesforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 69 |
+| [`forge/regles/forgeReecritures.js`](#jsforgereglesforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 71 |
 | [`forge/cartes/forgeRaresF.js`](#jsforgecartesforgeraresfjs) | Lots F322 et F323 : des filtres et des quantités | 3 | 156 |
 | [`forge/cartes/forgeRaresG.js`](#jsforgecartesforgeraresgjs) | Lots F324 et F325 : ce qui se décide en entrant | 1 | 159 |
 | [`forge/cartes/forgeRaresH.js`](#jsforgecartesforgerareshjs) | Lots F326 à F328 : des coûts qu'on ne voit qu'une fois | 9 | 223 |
@@ -489,6 +489,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgePiecesNotees.js`](#jsforgereglesforgepiecesnoteesjs) | Des pièces que l'on retient | 1 | 37 |
 | [`forge/cartes/forgeCommanderRestesB.js`](#jsforgecartesforgecommanderrestesbjs) | D'autres commandants et leurs voisins | 5 | 215 |
 | [`forge/regles/forgeMuets.js`](#jsforgereglesforgemuetsjs) | Des sorts compris, et pourtant sans effet | 3 | 154 |
+| [`forge/regles/forgeMuetsB.js`](#jsforgereglesforgemuetsbjs) | Des capacités comprises, et pourtant sans effet | 2 | 106 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -1858,7 +1859,7 @@ Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 286 lign
 
 ## js/jeu/jeuActions.js
 
-Exécuter une action choisie à la priorité. *6 fonctions, 284 lignes, 16 Ko.*
+Exécuter une action choisie à la priorité. *6 fonctions, 289 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1934,7 +1935,7 @@ Les façons de lancer, suite. *6 fonctions, 74 lignes, 4.2 Ko.*
 
 ## js/jeu/jeuCoutsB.js
 
-Les morceaux de coût de plus. *6 fonctions, 93 lignes, 5.6 Ko.*
+Les morceaux de coût de plus. *6 fonctions, 98 lignes, 5.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1942,7 +1943,7 @@ Les morceaux de coût de plus. *6 fonctions, 93 lignes, 5.6 Ko.*
 | `indicesPossibles(P, j, o, c)` | Les cartes du cimetière dont la valeur totale paie : toutes, ou celles que le coût nomme (The Capitoline Triad). |
 | `marqueursRetirables(P, j, o, c)` | — |
 | `coutAutrePossibleB(P, j, o, c)` | — |
-| `exilesPourCout(P, j, o, c)` | Les cartes exilées que le coût peut renvoyer au cimetière : de son propre exil, ou, pour « a card exiled with ~ », de l'exil de chacun. |
+| `exilesPourCout(P, j, o, c)` | Les cartes exilées que le coût peut renvoyer au cimetière : de son propre exil, ou, pour « a card exiled with ~ » et « a card an opponent owns », de l'exil de chacun. |
 | `paieAutreB(P, j, o, c)` | — |
 
 | Donnée | Rôle |
@@ -2392,7 +2393,7 @@ Ce que Forge désigne encore : des joueurs. *5 fonctions, 117 lignes, 7.7 Ko.*
 
 ## js/forge/regles/forgeCout.js
 
-Lire un coût de Forge. *3 fonctions, 155 lignes, 9.2 Ko.*
+Lire un coût de Forge. *3 fonctions, 156 lignes, 9.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5293,7 +5294,7 @@ Lots F315 et suivants : ce qui manque encore à des. *6 fonctions, 215 lignes, 1
 
 ## js/forge/regles/forgeReecritures.js
 
-Deux façons d'écrire la même chose. *0 fonctions, 69 lignes, 6.9 Ko.*
+Deux façons d'écrire la même chose. *0 fonctions, 71 lignes, 7 Ko.*
 
 | Donnée | Rôle |
 |---|---|
@@ -6035,6 +6036,19 @@ Des sorts compris, et pourtant sans effet. *3 fonctions, 154 lignes, 10 Ko.*
 | `texteSoutien(qui, n)` | — |
 | `estUnSort(def)` | —— Le sort lui-même ——————————————————————————————————————————————— |
 | `joueurAbrite(P, c, ctrl)` | — |
+
+## js/forge/regles/forgeMuetsB.js
+
+Des capacités comprises, et pourtant sans effet. *2 fonctions, 106 lignes, 6.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `viseSurX(effet)` | — |
+| `xPossibles(P, j, o, k, couleurs)` | Les X que le coût permet, et pour lesquels il reste de quoi viser. |
+
+| Donnée | Rôle |
+|---|---|
+| `FILTRE_SUR_X` | —— X se choisit avant la cible ———————————————————————————————————————— |
 
 ## js/bots/iaValeur.js
 
