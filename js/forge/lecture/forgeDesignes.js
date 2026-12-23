@@ -64,7 +64,7 @@ exprEtendue = (g => function (P, tete, q, env) {
 })(exprEtendue);
 
 forgeSait('filtre', ...DESIGNES_FILTRABLES.flatMap(d => ['Defined' + d, 'NotDefined' + d]));
-forgeSait('defini', 'Targeted.ChosenType', 'Targeted.Creature', 'Targeted.!ChosenCard', 'Targeted.powerLE0', 'Targeted.YouDontCtrl', 'Targeted.RememberedPlayerCtrl',
+forgeSait('defini', 'Targeted.ChosenType', 'Targeted.cmcLE4', 'Targeted.Creature', 'Targeted.!ChosenCard', 'Targeted.powerLE0', 'Targeted.YouDontCtrl', 'Targeted.RememberedPlayerCtrl',
   'Targeted.Snake', 'Targeted.nonVehicle', 'Targeted.nonCreature+nonVehicle', 'Targeted.Spacecraft', 'Targeted.YouCtrl', 'Targeted.Artifact+Creature',
   'Targeted.!Creature', 'Targeted.Vampire', 'Remembered.nonLand', 'Remembered.Creature', 'Remembered.Plains', 'Remembered.withoutSuspend',
   'Remembered.!ChosenCard', 'Remembered.ExiledWithSource', 'Remembered.Saga', 'Remembered.YouOwn', 'Imprinted.ExiledWithSource', 'DirectRemembered.Land');

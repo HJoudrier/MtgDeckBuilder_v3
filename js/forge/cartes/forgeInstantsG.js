@@ -31,14 +31,20 @@ function sortXCibles(effet) {
 }
 
 /* Choisir X avant les cibles : au plus ce que le mana permet, et ce que les cibles légales offrent. */
-function* choisitXAvant(P, j, s, d, cout0, nid) {
+function* choisitXAvant(P, j, s, d, cout0, nid, autre) {
   const l = d.sort.modes ? [].concat(...d.sort.modes.options.map(o => o.cibles)) : d.sort.cibles;
-  const offertes = Math.max(0, ...l.filter(sl => sl.xCibles).map(sl => ciblesLegales(P, sl, s, j, d.couleurs).length));
-  const max = maxX(P, j, cout0, {sort: s}), opts = Array.from({length: max + 1}, (_, i) => i);
-  if (max === 0) return 0;
-  /* « Exactly X targets » : autant que les cibles en offrent ; sinon X le plus grand que le mana permet. */
+  const legales = l.filter(sl => sl.xCibles).map(sl => ciblesLegales(P, sl, s, j, d.couleurs)), offertes = Math.max(0, ...legales.map(c => c.length));
+  /* « Exactly X targets » : autant que les cibles en offrent, à moins que d'autres modes ne s'en passent. */
   const exact = l.some(sl => sl.xCibles && sl.minX);
-  const r = yield question(P, j, 'x', opts, {defaut: exact ? Math.min(max, offertes) : max, source: nid});
+  let max = d.cout.x || cout0.x ? maxX(P, j, cout0, {sort: s}) : 30;
+  if (aCoutX(autre)) max = Math.min(max, maxXAutre(P, j, s, autre));
+  if (exact && !d.sort.modes) max = Math.min(max, offertes);
+  const opts = Array.from({length: max + 1}, (_, i) => i);
+  if (max === 0) return 0;
+  /* L'automate ne compte que ce qu'il voudrait viser : le camp adverse si l'effet nuit, le sien sinon. */
+  const nuit = (d.sort.modes ? d.sort.modes.options.flatMap(o => o.ops) : d.sort.ops).some(op => op.hostile && op.slot != null);
+  const voulues = Math.max(0, ...legales.map(c => c.filter(x => { const o = typeof x === 'number' ? obj(P, x) : null; return o && o.zone === 'champ' ? (o.ctrl !== j) === nuit : true; }).length));
+  const r = yield question(P, j, 'x', opts, {defaut: exact ? Math.min(max, voulues) : max, source: nid});
   return opts[r] || 0;
 }
 

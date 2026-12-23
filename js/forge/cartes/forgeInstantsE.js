@@ -40,7 +40,10 @@ restreintCibles = (g => function (P, sl, l) {
 
 /* —— Un marqueur de plus ou de moins ————————————————————————————————— */
 
+/* Un marqueur d'une sorte dite (Plague Boiler, Guile) se pose même quand il n'y en a aucun : js/forge/regles/forgeEffetsH.js. */
+const marqueurDeSorteDite = FORGE_API.AddOrRemoveCounter.gen;
 forgeEffet('AddOrRemoveCounter', ['CounterNum', 'CounterType', 'AITgts'], function* (P, t, env) {
+  if (t.CounterType) return yield* marqueurDeSorteDite(P, t, env);
   for (const o of objetsForge(P, t, env, 'Targeted').filter(x => x && x.j == null)) {
     const suspendue = o.zone === 'exil' && o.suspendu;
     const genres = suspendue ? ['temps'] : Object.keys(o.marq || {}).filter(g => o.marq[g] > 0 && g !== 'loyaute' || (g === 'loyaute' && o.marq[g] > 0));

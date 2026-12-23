@@ -87,14 +87,20 @@ forgeEffet('RemoveCounterAll', ['ValidCards', 'CounterType', 'AllCounters', 'Cou
 const MARQUEURS_GENANTS = new Set(['-1/-1', 'time', 'doom', 'age', 'ice', 'stun', 'depletion', 'fade']);
 
 /* « Put a counter on it or remove one from it » : au choix de qui résout. */
-forgeEffet('AddOrRemoveCounter', ['CounterType', 'CounterNum'], function* (P, t, env) {
+forgeEffet('AddOrRemoveCounter', ['CounterType', 'CounterNum', 'DefinedPlayer', 'RememberRemovedCards'], function* (P, t, env) {
   const g = genreMarqueur(t.CounterType), n = forgeNombre(P, t.CounterNum || 1, env);
+  /* « That player may put a doom counter on it or remove one » (Lavabrink Floodgates) : le joueur désigné, non celui qui contrôle. */
+  const autre = t.DefinedPlayer ? forgeDefinis(P, t.DefinedPlayer, env).map(x => joueurDe(x)).find(x => x != null) : null, qui = autre != null ? autre : env.ctrl;
   for (const o of surChampForge(P, env.op.slot != null ? ciblesForge(P, env, false) : forgeDefinis(P, t.Defined || 'Self', env))) {
-    const aMoi = o.ctrl === env.ctrl, genant = MARQUEURS_GENANTS.has(g);
+    const aMoi = o.ctrl === qui, genant = MARQUEURS_GENANTS.has(g);
     const pref = (o.marq[g] || 0) > 0 && aMoi === genant ? 1 : 0;
-    const i = (o.marq[g] || 0) > 0 ? yield* choisitUn(P, env.ctrl, [msg('qv.ajouter'), msg('qv.retirer')], msg('q.marqueursSur', {genre: g, carte: o.def.nom}), pref, env.ctx.source) : 0;
+    const i = (o.marq[g] || 0) > 0 ? yield* choisitUn(P, qui, [msg('qv.ajouter'), msg('qv.retirer')], msg('q.marqueursSur', {genre: g, carte: o.def.nom}), pref, env.ctx.source) : 0;
     if (i === 0) poseMarqueurs(P, o, g, n, env.src);
-    else { o.marq[g] = Math.max(0, o.marq[g] - n); P.ver++; }
+    else {
+      o.marq[g] = Math.max(0, o.marq[g] - n); P.ver++;
+      emet(P, {t: 'marqueurRetire', id: o.id, genre: g, n});
+      if (t.RememberRemovedCards === 'True') retiensForge(env.ctx, o.id);
+    }
   }
 }, (t, op) => { op.op = 'forge'; op.hostile = false; }, {prepare: t => !!t.CounterType});
 

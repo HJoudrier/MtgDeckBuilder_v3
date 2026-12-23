@@ -41,7 +41,7 @@ function xPossibles(P, j, o, k, couleurs) {
 effetCiblable = (g => function (P, j, src, effet, couleurs) {
   if (!src || src.xAnnonce != null || !viseSurX(effet)) return g(P, j, src, effet, couleurs);
   const k = capacitesDe(P, src).find(x => x.effet === effet);
-  return !k || xPossibles(P, j, src, k, couleurs).length > 0;
+  return k ? xPossibles(P, j, src, k, couleurs).length > 0 : g(P, j, src, effet, couleurs);
 })(effetCiblable);
 
 activeCapacite = (g => function* (P, j, a) {

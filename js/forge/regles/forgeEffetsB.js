@@ -162,7 +162,7 @@ forgeEffet('Sacrifice', ['SacValid', 'Amount', 'RememberSacrificed', 'Random'], 
   const v = t.SacValid || 'Self';
   if (/^(Self|CARDNAME|Card\.Self)$/.test(v)) {
     const o = forgeDefinis(P, 'Self', env)[0];
-    if (o && !o.lki && o.zone === 'champ' && o.ctrl === env.ctrl) { const lki = instantane(P, o); sacrifie(P, o.id); env.ctx.sacrifies = [lki]; }
+    if (o && !o.lki && o.zone === 'champ' && o.ctrl === env.ctrl) { const lki = instantane(P, o); sacrifie(P, o.id); env.ctx.sacrifies = [lki]; if (t.RememberSacrificed === 'True') retiensForge(env.ctx, lki.id); }
     return;
   }
   const n = forgeNombre(P, t.Amount || 1, env);

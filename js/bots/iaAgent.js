@@ -40,7 +40,7 @@ function agentIA(graine, siege) {
       case 'cibles': return iaCibles(P, q);
       case 'oui': return iaOui(P, q);
       case 'modes': return iaModes(P, q);
-      case 'x': return q.options.length - 1;
+      case 'x': return q.defaut != null ? q.defaut : q.options.length - 1;
       case 'attaquants': return iaAttaquants(P, q);
       case 'bloqueurs': return iaBloqueurs(P, q);
     }

@@ -194,7 +194,7 @@ forgeSait('param', 'ChangeZone.FaceDownPower', 'ChangeZone.FaceDownToughness', '
 
 /* `DigMultiple | ChangeValid$ Creature,Land` (Kiora, Master of the Depths) : parmi le dessus de la bibliothèque, au plus une carte de chaque sorte rejoint la main — une
    créature, un terrain — et le reste va à `DestinationZone2$`. */
-forgeEffet('DigMultiple', ['DigNum', 'Reveal', 'ChangeValid', 'DestinationZone', 'DestinationZone2', 'Optional'], function* (P, t, env) {
+forgeEffet('DigMultiple', ['DigNum', 'Reveal', 'ChangeValid', 'DestinationZone', 'DestinationZone2', 'Optional', 'ChooseAmount', 'ChosenZone'], function* (P, t, env) {
   const j = env.ctrl, B = P.joueurs[j].bibliotheque, dessus = B.slice(-forgeNombre(P, t.DigNum || 1, env)).reverse();
   if (!dessus.length) return;
   const prises = [];
@@ -203,7 +203,10 @@ forgeEffet('DigMultiple', ['DigNum', 'Reveal', 'ChangeValid', 'DestinationZone',
     if (l.length) prises.push(...yield* choisitCartes(P, j, l, 1, msg('qv.prendre'), 'cartes', t.Optional === 'True' ? 0 : 1));
   }
   const d1 = zoneForge(t.DestinationZone) || 'main', d2 = zoneForge(t.DestinationZone2) || 'bibliotheque';
-  for (const id of prises) yield* deplaceForge(P, obj(P, id), d1, env, {});
+  /* « Put one of the chosen cards onto the battlefield, the other chosen cards into your hand » (Selective Adaptation). */
+  const posables = t.ChooseAmount ? prises.filter(id => ZONES_FORGE[t.ChosenZone] !== 'champ' || obj(P, id).def.types.some(x => TYPES_PERMANENTS.includes(x))) : [];
+  const elues = posables.length ? yield* choisitCartes(P, j, posables, forgeNombre(P, t.ChooseAmount, env), msg('qv.mettreEnJeu'), 'cartes', 1) : [];
+  for (const id of prises) yield* deplaceForge(P, obj(P, id), elues.includes(id) ? zoneForge(t.ChosenZone) : d1, env, {});
   for (const id of dessus.filter(x => !prises.includes(x))) { if (d2 === 'bibliotheque') { retireDe(B, id); B.unshift(id); } else yield* deplaceForge(P, obj(P, id), d2, env, {}); }
 }, (t, op) => { op.op = 'cherche'; op.n = 1; op.hostile = false; op.desc = {types: []}; });
 
