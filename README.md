@@ -3131,6 +3131,13 @@ la restriction avec `+`. Un message codé ne se concatène jamais à du texte �
   - **Où l'on en est après le lot F346**, sur les 34 483 scripts de Forge : **33 479 cartes entières**, 675 partielles, 329 injouables. Près de la moitié du reste (490 cartes) appartient à des jeux à part.
 - **Ce qu'on a laissé** et pourquoi : les plans et le chaos (178 cartes), les machinations (101), les autocollants (93), les engins (65), les attractions qu'on visite (30) et les conspirations (23), des sous-jeux entiers avec leur propre paquet. Les 514 autres cartes manquent chacune d'une ligne rare : une statique ou une réduction de coût qui ne se construit pas, un remplacement de transformation ou de retournement. L'IA, elle, ne forme pas de bande.
 
+**La force du moment, ou l'imprimée** (`js/jeu/jeuCaracteristiques.js`, `js/forge/regles/forgeStatiques.js`, `js/forge/lecture/forgeValide.js`, `js/forge/regles/forgeManaChaque.js`)
+
+- **Un filtre juge sur la force du moment, sauf pendant qu'elle se calcule.** Fanatic of Rhonas ignorait une 2/2 portée à 4 par un marqueur et un équipement : sa condition se lisait sur l'imprimé, comme toute statique. Ce repli n'est nécessaire que dans `car()`, qui tournerait en rond ; `jugeSurImprime()` le borne à ce calcul, à la passe des couches et aux statiques accordées. Activations, combat et dégagement (Meekstone) lisent la force réelle.
+- **Les interdictions viennent après la force** (`poseInterdits()`) : « can't attack or block unless you control another creature with power 4 or greater » (Rhonas), « creatures you control with power or toughness 1 or less can't be blocked » (Tetsuko). `car()` pose d'abord les caractéristiques, puis ce qu'elles interdisent.
+- **Reste une approximation** : un effet continu dont la portée dépend de la force (« creatures with power 4 or greater have trample ») se juge toujours sur l'imprimé, faute de couches complètes.
+- **Une source à choix inégaux** (« G » ou « GGGG ») : quand le paiement automatique échoue, il essaie chaque option entière. Avant, une telle source ne payait qu'un mana de couleur.
+
 ## La synchronisation entre appareils
 
 Un même atelier sur deux PC, par un dossier d'application Dropbox — aucun serveur de l'atelier
