@@ -79,7 +79,7 @@ function sourceDegats(P, t, env) {
 function letalPour(P, c) {
   if (c.j != null || c.zone !== 'champ') return Infinity;
   if (estType(c, 'planeswalker') && !estCreature(c)) return Math.max(0, c.marq.loyaute || 0);
-  return Math.max(0, car(P, c).endurance - c.bless);
+  return Math.max(0, enduranceLetale(P, c) - c.bless);
 }
 
 /* Infliger, et noter ce qui dépasse le létal : `ExcessSVar$ Excess` pose
@@ -208,7 +208,8 @@ function* creeJetonsForge(P, defs, n0, qui, engage, env, retenir) {
     if (def.loyaute != null) o.marq.loyaute = def.loyaute;
     P.champ.push(o.id);
     P.ver++;
-    emet(P, {t: 'entre', id: o.id, ctrl: j, jeton: true});
+    if (!(yield* entreeJeton(P, o))) continue;
+    emet(P, {t: 'entre', id: o.id, ctrl: o.ctrl, jeton: true});
     noteEntree(P, null, 'champ', o);
     if (retenir) retiensForge(env.ctx, o.id);
   }

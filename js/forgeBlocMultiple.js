@@ -41,7 +41,7 @@ function* repartitionBloqueur(P, b, a, force) {
   if (cibles.length < 2) return cibles.length ? [[b, cibles[0], force]] : [];
   let reste = force;
   const auto = cibles.map((x, i) => {
-    const n = i === cibles.length - 1 ? reste : Math.min(reste, Math.max(1, car(P, x).endurance - x.bless));
+    const n = i === cibles.length - 1 ? reste : Math.min(reste, Math.max(1, enduranceLetale(P, x) - x.bless));
     reste -= n;
     return n;
   });

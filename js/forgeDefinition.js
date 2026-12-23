@@ -110,7 +110,7 @@ function capaciteForge(def, face, t, jetons) {
     return true;
   }
   /* Depuis la main ou le cimetière : js/jeuLancer.js les propose aussi. */
-  const zone = {Hand: 'main', Graveyard: 'cimetiere', Command: 'commandement'}[t.ActivationZone] || null;
+  const zone = {Hand: 'main', Graveyard: 'cimetiere', Command: 'commandement', Exile: 'exil'}[t.ActivationZone] || null;
   if (t.ActivationZone && t.ActivationZone !== 'Battlefield' && !zone) return false;
   if (zone && (api === 'Mana' || t.Planeswalker === 'True' || c.cout.engage)) return false;
   /* Une condition d'activation inconnue écarte la capacité (js/forgeActivations.js). */
@@ -144,7 +144,7 @@ function capaciteForge(def, face, t, jetons) {
        quantité calculée : js/jeuMana.js les lit au moment de payer. */
     const choisie = t.Produced === 'Chosen' || t.Produced === 'Combo Chosen';
     /* « For each color among permanents you control, add one mana of that color ». */
-    const parmi = (/^Special EachColorAmong_Valid (.+)$/.exec(t.Produced || '') || [])[1];
+    const parmi = (/^Special EachColorAmong_(?:Valid )?(.+)$/.exec(t.Produced || '') || [])[1];
     const n = /^\d+$/.test(t.Amount || '1') ? +(t.Amount || 1) : 1;
     const options = choisie || parmi ? [] : optionsMana(t.Produced, n);
     if ((!options.length && !choisie && !parmi) || !tableJouable(t)) return false;
@@ -256,10 +256,11 @@ function definitionDepuisScript(s, fiche, jetons) {
   const face = s.faces[0];
   const typeLigne = forgeLigneType(face.types), ti = lisTypeLigne(typeLigne);
   const cout = coutMana(face.cout) || coutManaVide();
-  const pt = /^(-?\d+)\/(-?\d+)$/.exec(face.pt || '');
-  const def = {nom: fiche.nom || face.nom, cout, mv: cout.total, types: ti.types, sousTypes: ti.sousTypes, supers: ti.supers,
-    couleurs: face.couleurs ? couleursForge(face.couleurs) : couleursDe(cout, {}), force: pt ? +pt[1] : null,
-    endurance: pt ? +pt[2] : null, loyaute: /^\d+$/.test(face.loyaute || '') ? +face.loyaute : null, defense: /^\d+$/.test(face.defense || '') ? +face.defense : null, mots: 0, params: {},
+  /* Une étoile d'un côté, un chiffre de l'autre (Adeline) : le chiffre vaut ce qu'il dit, l'étoile se calcule. */
+  const pt = /^([^/]+)\/(.+)$/.exec(face.pt || ''), moitie = v => /^-?\d+$/.test(v) ? +v : null;
+  const def = {nom: fiche.nom || face.nom, cout, mv: valeurMana(cout), types: ti.types, sousTypes: ti.sousTypes, supers: ti.supers,
+    couleurs: face.couleurs ? couleursForge(face.couleurs) : couleursDe(cout, {}), force: pt ? moitie(pt[1]) : null,
+    endurance: pt ? moitie(pt[2]) : null, loyaute: /^\d+$/.test(face.loyaute || '') ? +face.loyaute : null, defense: /^\d+$/.test(face.defense || '') ? +face.defense : null, mots: 0, params: {},
     sort: null, capacites: [], statiques: [], entree: null, aura: null, equipe: null, kicker: null, flashback: null, cycling: null,
     jeton: !!fiche.jeton, couverture: null, coutTexte: face.cout, typeLigne, texteOracle: face.oracle.replace(/\n/g, ' // '), source: 'forge'};
   if (def.types.includes('creature') && (def.force == null || def.endurance == null)) {

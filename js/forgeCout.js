@@ -14,15 +14,16 @@ function manaForge(morceaux) {
   if (!morceaux.length) return coutManaVide();
   /* `WB`, `WP` : l'hybride et le phyrexian s'écrivent sans barre dans les
      coûts d'activation. */
-  return coutMana(morceaux.map(m => '{' + (/^[WUBRG2][WUBRGP]$/i.test(m) ? m[0] + '/' + m[1] : m).toUpperCase() + '}').join(''));
+  return coutMana(morceaux.map(symboleForge).join(''));
 }
 
-function estManaForge(m) { return /^(\d+|X|[WUBRGCS]|[WUBRG2]\/?[WUBRGP])$/.test(m); }
+function estManaForge(m) { return /^(\d+|X|[WUBRGCS]|[WUBRGC2]\/?[WUBRGP]|P?[WUBRG][WUBRG]P?)$/.test(m); }
 
 /* Lire un coût. Rend `{cout, loyaute}` — `loyaute` : le changement de
    loyauté d'une capacité de planeswalker, un nombre ou `'X'`. */
 function coutForge(txt) {
-  const s = String(txt == null ? '' : txt).trim();
+  /* `X1+` : X, qui ne peut pas être zéro — ce que `XMin1` dit déjà ailleurs. */
+  const s = String(txt == null ? '' : txt).trim().replace(/<X1\+/g, '<X');
   const cout = {mana: null};
   let loyaute = null;
   if (!s || /^0$/.test(s) || /^no cost$/i.test(s)) return {cout: {mana: coutManaVide()}, loyaute};
@@ -87,6 +88,8 @@ function coutForge(txt) {
         if (g === 'loyaute') { loyaute = n === 'X' ? 'X' : typeof n === 'number' ? (k[1] === 'AddCounter' ? n : -n) : null; if (loyaute == null) return null; break; }
         /* Poser un marqueur sur la carte elle-même (« put a -1/-1 counter on
            CARDNAME »). Retirer X marqueurs, ou tous. */
+        /* « Put a -1/-1 counter on a creature you control » : sur un autre permanent que la source (js/forgeRaresH.js). */
+        if (k[1] === 'AddCounter' && parts.length >= 3) { if (nb == null) return null; cout.marqueSur = {genre: g, n: nb, desc: descForge(parts[2])}; break; }
         if (k[1] === 'AddCounter') { if (typeof n !== 'number' || m.split('/').length !== 2) return null; cout.ajoute = {genre: g, n}; break; }
         if (!nx && n !== 'All') return null;
         cout.retire = {genre: g, n};

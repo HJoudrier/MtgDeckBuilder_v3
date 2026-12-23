@@ -16,7 +16,7 @@
    ===================================================================== */
 
 /* Les désignations qu'un filtre ou une désignation pointée peut nommer. */
-const DESIGNES_FILTRABLES = ['Targeted', 'ParentTarget', 'TriggeredCard', 'TriggeredTarget', 'Remembered', 'DirectRemembered', 'Imprinted', 'ChosenCard'];
+const DESIGNES_FILTRABLES = ['Targeted', 'ParentTarget', 'TriggeredCard', 'TriggeredTarget', 'Remembered', 'DirectRemembered', 'Imprinted', 'ChosenCard', 'ThisTargetedCard'];
 
 /* L'objet est-il parmi ceux que la désignation nomme ? */
 function parmiDesignes(P, o, v, src, ctrl, env) {

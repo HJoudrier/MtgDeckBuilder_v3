@@ -89,7 +89,7 @@ function vue(P, j) {
 /* Les façons de lancer qui se nomment d'un mot. Deux boutons « Lancer
    Cyclonic Rift » ne disent pas lequel surcharge : chaque variante que
    produit un `essaie()` des fichiers de lancement a ici son nom. */
-const NOMS_VARIANTES = tableTraduite(['kicker', 'rachat', 'evocation', 'folie', 'suspension', 'morph', 'dash', 'spectacle', 'surge', 'escape', 'retrace', 'jumpstart', 'disturb', 'aftermath', 'prototype', 'fuse', 'entwine', 'casualty', 'offspring', 'blitz', 'warp', 'optionnel', 'surcharge', 'eveil', 'sneak', 'gift', 'bargain', 'conspire', 'mayhem', 'harmonie', 'toile', 'courseLibre', 'imminence', 'prowl', 'cleave', 'bestow', 'airbend', 'gratuit', 'convertie', 'complot', 'profane'], 'variante.');
+const NOMS_VARIANTES = tableTraduite(['kicker', 'rachat', 'evocation', 'folie', 'suspension', 'morph', 'dash', 'spectacle', 'surge', 'escape', 'retrace', 'jumpstart', 'disturb', 'aftermath', 'prototype', 'fuse', 'entwine', 'casualty', 'offspring', 'blitz', 'warp', 'optionnel', 'surcharge', 'eveil', 'sneak', 'gift', 'bargain', 'conspire', 'mayhem', 'harmonie', 'toile', 'courseLibre', 'imminence', 'prowl', 'cleave', 'bestow', 'airbend', 'gratuit', 'convertie', 'complot', 'profane', 'enVie'], 'variante.');
 
 /* Ce qu'ajoute au nom d'un sort la façon de le lancer : la zone d'où il
    part, puis la variante. Une variante sans nom connu se nomme d'après sa
@@ -102,7 +102,7 @@ function suffixeLancer(P, o, a) {
     : a.depuis === 'exil' && !(v in NOMS_VARIANTES) ? msg(o && o.warpTour != null ? 'variante.warp' : 'act.zone.presage') : '';
   if (!v || v === 'permis') return zone ? msg('act.suffixe', {z: zone}) : '';
   const n = /\d+$/.exec(v), base = n ? v.slice(0, n.index) : v;
-  const nomV = (v === 'choixA' || v === 'choixB') && d && d.coutsAuChoix ? d.coutsAuChoix[v === 'choixA' ? 0 : 1].texte
+  const nomV = /^choix[ABC]$/.test(v) && d && d.coutsAuChoix ? d.coutsAuChoix['ABC'.indexOf(v[5])].texte
     : v === 'omen' || v === 'dos' || v === 'aventure' ? dos
     : v === 'prepare' ? (dos ? msg('act.prepareNom', {nom: dos}) : msg('act.prepare'))
     : /^(replicate|squad|multikicker)$/.test(base) && n ? `${base} ×${n[0]}`

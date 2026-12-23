@@ -195,7 +195,7 @@ function repartitionAuto(P, a, bs, force) {
 }
 
 /* Ce qu'il faut de blessures pour tuer ce bloqueur : une seule au contact. */
-function mortelPour(P, a, b) { return aMot(P, a, MOT.CONTACT) ? 1 : Math.max(0, car(P, b).endurance - b.bless); }
+function mortelPour(P, a, b) { return aMot(P, a, MOT.CONTACT) ? 1 : Math.max(0, enduranceLetale(P, b) - b.bless); }
 
 /* Répartir les dégâts d'un attaquant bloqué : c'est son contrôleur qui
    choisit, bloqueur par bloqueur, sans ordre d'assignation. Il n'y a rien à
@@ -233,6 +233,8 @@ function* degatsCombat(P, passe) {
     const force = forceDeCombat(P, a);
     if (force <= 0) continue;
     const cible = def.j != null ? (P.joueurs[def.j].elimine ? null : {j: def.j}) : obj(P, def.pw);
+    /* Butcher Orgg : ses dégâts vont où il veut, bloqué ou non (js/forgeCombatMots.js). */
+    if (a.def.params.partageLibre && cible) { coups.push(...yield* partageLibre(P, a, def, cible, force)); continue; }
     /* Thorn Elemental : ses dégâts vont au joueur comme s'il n'était pas bloqué. */
     if (!cb.bloque.has(aid) || commeNonBloque(P, a)) { if (cible) coups.push([a, cible, force]); continue; }
     const bs = (cb.bloquesPar.get(aid) || []).map(id => obj(P, id)).filter(Boolean);

@@ -32,7 +32,7 @@ function chainePioche(face, nom) {
    `formeRemplacement()`. La cause d'une pioche (`ValidCause`) n'est pas
    suivie : refusée. */
 function formePioche(face, r) {
-  if (r.Event !== 'Draw' || r.ValidCause || (r.ActivePhases && r.ActivePhases !== 'Draw') || r.FirstExtraCardDrawnThisTurn) return null;
+  if (r.Event !== 'Draw' || r.ValidCause || (r.ActivePhases && r.ActivePhases !== 'Draw') ) return null;
   if (r.Prevent === 'True' && !r.ReplaceWith) return 'pioche';
   return r.ReplaceWith && chainePioche(face, r.ReplaceWith) ? 'pioche' : null;
 }
@@ -45,6 +45,7 @@ function* pioche(P, j, n) {
     if (yield* dragage(P, j)) continue;
     const premiere = !J.piochesTour, haut = J.bibliotheque[J.bibliotheque.length - 1];
     piocheN(P, j, 1);
+    if (premiere && P.etape === 'pioche' && P.actif === j) J.piocheNormale = P.tour;
     if (premiere && haut != null && J.main.includes(haut)) yield* miracle(P, j, haut);
   }
 }
@@ -61,6 +62,7 @@ function* piocheRemplacee(P, j) {
     if (t.ValidPlayer && !forgeValideJoueur(P, j, t.ValidPlayer, h.ctrl, env)) continue;
     /* « Each draw after the first in your draw step » (Notion Thief). */
     if (t.NotFirstCardInDrawStep === 'True' && P.etape === 'pioche' && P.actif === j && !J.piochesTour) continue;
+    if (t.FirstExtraCardDrawnThisTurn === 'True' && ((P.etape === 'pioche' && P.actif === j && !J.piochesTour) || piochesEnPlus(P, j) > 0)) continue;
     if (t.ActivePhases === 'Draw' && P.etape !== 'pioche') continue;
     if (t.Hellbent === 'True' && P.joueurs[h.ctrl].main.length) continue;
     if (!conditionForge(P, t, env)) continue;

@@ -34,6 +34,9 @@ function elimine(P, j, raison) {
     P.fin = restent.length ? {gagnant: restent[0].i, raison} : {nulle: true, raison};
 }
 
+/* Combien de blessures tuent une créature : son endurance, sauf Zilortha (js/forgeRaresI.js). */
+function enduranceLetale(P, o) { return car(P, o).endurance; }
+
 /* Les actions d'état, une passe. Rend vrai si quelque chose a changé. */
 function appliqueSBA(P) {
   let change = false;
@@ -57,7 +60,7 @@ function appliqueSBA(P) {
     const o = obj(P, id), c = car(P, o);
     if (estCreature(o)) {
       if (c.endurance <= 0) auCimetiere.add(id);
-      else if ((o.bless >= c.endurance || (o.toucheMortel && o.bless > 0)) && !(c.mots & MOT.INDESTRUCTIBLE)) detruits.add(id);
+      else if ((o.bless >= enduranceLetale(P, o) || (o.toucheMortel && o.bless > 0)) && !(c.mots & MOT.INDESTRUCTIBLE)) detruits.add(id);
     }
     if (estType(o, 'planeswalker') && (o.marq.loyaute || 0) <= 0) auCimetiere.add(id);
     if (estType(o, 'battle') && o.marq.defense != null && o.marq.defense <= 0) vaincus.add(id);

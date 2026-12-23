@@ -102,7 +102,7 @@ function compileDefinition(fiche, comportement) {
   const ti = lisTypeLigne(face.type);
   const cout = coutMana(face.cout) || coutManaVide();
   const def = {
-    nom: face.nom, cout, mv: cout.total + 0, types: ti.types, sousTypes: ti.sousTypes, supers: ti.supers,
+    nom: face.nom, cout, mv: valeurMana(cout), types: ti.types, sousTypes: ti.sousTypes, supers: ti.supers,
     couleurs: couleursDe(cout, fiche), force: nombreFiche(face.force), endurance: nombreFiche(face.endurance),
     loyaute: nombreFiche(face.loyaute), mots: 0, params: {}, sort: null, capacites: [], statiques: [],
     entree: null, aura: null, equipe: null, kicker: null, flashback: null, cycling: null,

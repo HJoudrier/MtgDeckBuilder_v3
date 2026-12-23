@@ -79,7 +79,7 @@ forgeEffet('ManaSpecial', ['Produced'], function* (P, t, env) {
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 /* Une capacité de mana « spéciale » n'est pas une capacité de mana pour le moteur : elle passe par la pile. */
 capaciteForge = (g => function (def, face, t, jetons) {
-  if (forgeApi(t) !== 'Mana' || !/^Special /.test(t.Produced || '')) return g(def, face, t, jetons);
+  if (forgeApi(t) !== 'Mana' || !/^Special /.test(t.Produced || '') || MANA_PARMI.test(t.Produced)) return g(def, face, t, jetons);
   const u = {...t}; delete u.AB; u.AB = 'ManaSpecial';
   return g(def, face, u, jetons);
 })(capaciteForge);

@@ -28,7 +28,7 @@ function motCleLancementB(def, face, jetons, tete, reste) {
     case 'Awaken': return reste.length === 2 && /^\d+$/.test(reste[0]) && eveilForge(def, face, jetons, +reste[0], manaSeul(reste[1]));
     case 'Sneak': return !!(def.sneak = mana());
     case 'Mayhem': return !!(def.mayhem = mana());
-    case 'Emerge': return !!(def.emerge = mana());
+    case 'Emerge': if (reste.length === 2) { const c = manaSeul(reste[0]); def.emergeDe = reste[1]; return !!c && !!(def.emerge = coutComplet(c).mana); } return !!(def.emerge = mana());
     case 'Bargain': return !reste.length && (def.marchandage = true);
     case 'Conspire': return !reste.length && !!def.sort && (def.conspire = true);
     case 'Cipher': return !reste.length && !!def.sort && (def.chiffre = true);
@@ -124,7 +124,7 @@ function variantesMotsClesE(P, j, o, depuis, essaie) {
     if (d.marchandage) essaie('bargain', base(), fusionAutres(d.coutSup, {sac: {n: 1, desc: descForge('Artifact,Enchantment,Permanent.token')}}));
     if (d.conspire) essaie('conspire', base(), fusionAutres(d.coutSup, {conspire: true}));
     /* Emerge : une variante par créature qu'on sacrifierait. */
-    if (d.emerge) champDe(P, j).filter(estCreature).forEach(c => {
+    if (d.emerge) champDe(P, j).filter(x => d.emergeDe ? forgeValideObjet(P, x, d.emergeDe, o, j, null) : estCreature(x)).forEach(c => {
       const m = coutSort(P, j, o, depuis, d.emerge), g = Math.min(m.generique, mvDe(c));
       essaie('emerge' + c.id, {...m, generique: m.generique - g, total: m.total - g}, fusionAutres(d.coutSup, {sacId: c.id}));
     });

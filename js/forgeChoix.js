@@ -185,6 +185,8 @@ function* effetsEntree(P, no) {
   if (!l) return;
   for (const e of l) {
     if (e.valid && !forgeValideObjet(P, no, e.valid, no, no.ctrl, null, true)) continue;
+    /* « If you attacked this turn, you may have… » : la condition se juge à l'entrée (js/forgeRaresG.js). */
+    if (e.si && !conditionForge(P, e.si.t, {face: e.si.face, src: no, ctrl: no.ctrl, op: {}, ctx: {cibles: [], memo: [], memoJ: []}})) continue;
     if (e.optionnel) {
       const r = yield question(P, no.ctrl, 'oui', ['non', 'oui'], {texte: msg('q.carteLeFaire', {carte: no.def.nom}), source: no.id});
       if (r !== 1) continue;

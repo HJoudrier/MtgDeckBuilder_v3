@@ -33,37 +33,46 @@ FORGE_API.PutCounterAll.gen = (g => function* (P, t, env) {
 
 /* —— Escalate et Replicate en engageant des créatures ———————————————————— */
 
-const coutEngage = c => c && !c.cout.sacSoi && Object.keys(c.cout).every(k => k === 'mana' || k === 'engageAutres') && c.cout.engageAutres ? c.cout : null;
+/* Une part de coût non-mana qui sait se payer plusieurs fois : des créatures engagées, une défausse, de l'énergie, de
+   la vie, des cartes exilées du cimetière. */
+const PARTS_REPETABLES = ['engageAutres', 'defausse', 'energie', 'vie', 'exileCimetiere'];
+const coutRepetable = c => c && Object.keys(c.cout).length > 1 && Object.keys(c.cout).every(k => k === 'mana' || (PARTS_REPETABLES.includes(k) && !aCoutX(c.cout))) ? c.cout : null;
+function foisAutre(autre, k) {
+  const r = {};
+  Object.entries(autre).forEach(([cle, v]) => { r[cle] = typeof v === 'number' ? v * k : {...v, n: v.n * k}; });
+  return r;
+}
 motCleLancementB = (g => function (def, face, jetons, tete, reste) {
-  const c = tete === 'Escalate' && reste.length === 1 ? coutEngage(coutForge(reste[0])) : null;
+  const c = tete === 'Escalate' && reste.length === 1 ? coutRepetable(coutForge(reste[0])) : null;
   if (!c) return g(def, face, jetons, tete, reste);
-  def.escalade = coutManaVide();
-  def.escaladeAutre = {engageAutres: c.engageAutres};
+  def.escalade = c.mana;
+  def.escaladeAutre = autresCout(c);
   return true;
 })(motCleLancementB);
-/* Autant de créatures de plus à engager que de modes au-delà du premier ; on lâche les derniers modes tant qu'on ne peut pas. */
+/* Autant de fois la part de plus que de modes au-delà du premier ; on lâche les derniers modes tant qu'on ne peut pas. */
 function coutEscaladeAutre(P, j, s, d, effets, autre) {
-  const min = (d.sort && d.sort.modes && d.sort.modes.min) || 1, a = d.escaladeAutre.engageAutres;
-  const pour = k => ({engageAutres: {...a, n: a.n * k}});
-  const total = k => k ? fusionAutres(autre, pour(k)) || pour(k) : autre;
+  const min = (d.sort && d.sort.modes && d.sort.modes.min) || 1;
+  const total = k => k ? fusionAutres(autre, foisAutre(d.escaladeAutre, k)) || foisAutre(d.escaladeAutre, k) : autre;
   while (effets.length > min && !coutAutrePossible(P, j, s, total(effets.length - 1))) effets.pop();
   return total(Math.max(0, effets.length - 1));
 }
+const REPETES = {Replicate: 'repliqueAutre', Squad: 'escouadeAutre'};
 motCleLancement = (g => function (def, k, face, jetons, tete, reste) {
-  const c = tete === 'Replicate' && reste.length === 1 ? coutForge(reste[0]) : null;
-  const e = c && c.cout.engageAutres && !c.cout.sacSoi && Object.keys(c.cout).every(x => x === 'mana' || x === 'engageAutres') ? c.cout : null;
-  if (!e) return g(def, k, face, jetons, tete, reste);
-  def.repliqueEngage = {mana: e.mana, engageAutres: e.engageAutres};
+  const c = REPETES[tete] && reste.length === 1 ? coutRepetable(coutForge(reste[0])) : null;
+  if (!c) return g(def, k, face, jetons, tete, reste);
+  def[REPETES[tete]] = {mana: c.mana, autre: autresCout(c)};
   return true;
 })(motCleLancement);
 variantesEtendues = (g => function (P, j, o, depuis, essaie) {
   g(P, j, o, depuis, essaie);
-  const d = o.def, r = d.repliqueEngage;
-  if (!r || (depuis !== 'main' && depuis !== 'commandement')) return;
-  for (let k = 1; k <= 3; k++) {
-    let m = coutSort(P, j, o, depuis);
-    for (let i = 0; i < k; i++) m = sommeMana(m, r.mana);
-    essaie('replicate' + k, m, fusionAutres(d.coutSup, {engageAutres: {...r.engageAutres, n: r.engageAutres.n * k}}));
+  if (depuis !== 'main' && depuis !== 'commandement') return;
+  for (const [tete, champ] of Object.entries(REPETES)) {
+    const r = o.def[champ];
+    for (let k = 1; r && k <= 3; k++) {
+      let m = coutSort(P, j, o, depuis);
+      for (let i = 0; i < k; i++) m = sommeMana(m, r.mana);
+      essaie(tete.toLowerCase() + k, m, fusionAutres(o.def.coutSup, foisAutre(r.autre, k)));
+    }
   }
 })(variantesEtendues);
 

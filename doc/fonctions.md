@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2556 fonctions**, 603 modules, 3859 Ko de JavaScript.
+**2624 fonctions**, 616 modules, 3981 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -23,9 +23,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
-| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 144 |
-| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 310 |
-| [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 113 |
+| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
+| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 320 |
+| [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 116 |
 | [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversions/fr/statsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -39,9 +39,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
-| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 144 |
-| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 310 |
-| [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 113 |
+| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
+| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 320 |
+| [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 116 |
 | [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversions/en/statsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
@@ -74,7 +74,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`achats.js`](#jsachatsjs) | Ce qu'il reste à acheter | 12 | 177 |
 | [`oracleTexte.js`](#jsoracletextejs) | Préparer le texte oracle pour le compilateur | 7 | 123 |
 | [`oracleMotsCles.js`](#jsoraclemotsclesjs) | Les mots-clés que le moteur sait jouer | 3 | 75 |
-| [`oracleCouts.js`](#jsoraclecoutsjs) | Lire un coût : celui d'un sort, celui d'une capacité | 4 | 82 |
+| [`oracleCouts.js`](#jsoraclecoutsjs) | Lire un coût : celui d'un sort, celui d'une capacité | 5 | 87 |
 | [`oracleCibles.js`](#jsoracleciblesjs) | Une seule grammaire pour désigner des objets | 6 | 172 |
 | [`oracleEffetsA.js`](#jsoracleeffetsajs) | Les motifs d'effet : dégâts, vie, cartes, retraits | 3 | 140 |
 | [`oracleEffetsB.js`](#jsoracleeffetsbjs) | Les motifs d'effet : jetons, marqueurs, pompes, | 4 | 206 |
@@ -82,22 +82,22 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`oracleStatiques.js`](#jsoraclestatiquesjs) | Lire une capacité statique, et la façon d'entrer | 4 | 94 |
 | [`oracleLignes.js`](#jsoraclelignesjs) | Ranger chaque ligne d'une carte | 7 | 155 |
 | [`definitions.js`](#jsdefinitionsjs) | D'une carte à sa définition de jeu | 12 | 191 |
-| [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 8 | 127 |
+| [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 9 | 133 |
 | [`forgeCouverture.js`](#jsforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 206 |
 | [`jeuHasard.js`](#jsjeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
 | [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 247 |
 | [`jeuGestes.js`](#jsjeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeuHistorique.js`](#jsjeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 79 |
-| [`jeuCaracteristiques.js`](#jsjeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 9 | 177 |
+| [`jeuCaracteristiques.js`](#jsjeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 9 | 178 |
 | [`jeuCibles.js`](#jsjeuciblesjs) | Juger un objet contre un descripteur | 12 | 165 |
 | [`jeuMana.js`](#jsjeumanajs) | La réserve de mana, et le paiement automatique | 13 | 285 |
 | [`jeuManaChoix.js`](#jsjeumanachoixjs) | Choisir quel mana de la réserve paie le générique | 2 | 48 |
 | [`jeuOpsA.js`](#jsjeuopsajs) | Exécuter les opérations : références, dégâts, vie, | 10 | 230 |
 | [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 207 |
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
-| [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 2 | 99 |
+| [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 3 | 102 |
 | [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 275 |
-| [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 298 |
+| [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 299 |
 | [`jeuVariantes.js`](#jsjeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 304 |
 | [`jeuVariantesB.js`](#jsjeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
 | [`jeuCoutsB.js`](#jsjeucoutsbjs) | Les morceaux de coût de plus | 5 | 86 |
@@ -111,7 +111,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuPermis.js`](#jsjeupermisjs) | Jouer une carte depuis une autre zone | 9 | 103 |
 | [`jeuPrepare.js`](#jsjeupreparejs) | Lancer le sort d'une créature préparée | 2 | 37 |
 | [`jeuPile.js`](#jsjeupilejs) | La priorité, la pile, la résolution | 5 | 155 |
-| [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 15 | 259 |
+| [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 15 | 261 |
 | [`jeuRepartition.js`](#jsjeurepartitionjs) | Répartir des blessures : celui qui les inflige décide | 2 | 46 |
 | [`jeuSeries.js`](#jsjeuseriesjs) | Chaque joueur, à la fin de son tour | 2 | 42 |
 | [`jeuTour.js`](#jsjeutourjs) | Les étapes d'un tour | 6 | 136 |
@@ -127,28 +127,28 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeExprB.js`](#jsforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
 | [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 6 | 157 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
-| [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 152 |
-| [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 237 |
+| [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 155 |
+| [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 239 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 155 |
-| [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 266 |
+| [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 267 |
 | [`forgeEffetsC.js`](#jsforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 215 |
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 211 |
 | [`forgeEffetsE.js`](#jsforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 152 |
 | [`forgeBatailles.js`](#jsforgebataillesjs) | Les batailles (Siege) : points de défense, | 4 | 63 |
-| [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 195 |
-| [`forgeCopies.js`](#jsforgecopiesjs) | Les copies de Forge : un jeton copie d'un | 4 | 138 |
-| [`forgeTraine.js`](#jsforgetrainejs) | La traîne : des mots-clés et des effets moins | 2 | 105 |
+| [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 197 |
+| [`forgeCopies.js`](#jsforgecopiesjs) | Les copies de Forge : un jeton copie d'un | 4 | 139 |
+| [`forgeTraine.js`](#jsforgetrainejs) | La traîne : des mots-clés et des effets moins | 3 | 108 |
 | [`forgeEffetsF.js`](#jsforgeeffetsfjs) | Les paramètres de plus des effets courants | 4 | 219 |
 | [`forgeCopiesB.js`](#jsforgecopiesbjs) | Des copies de plus (lot F81) | 0 | 43 |
 | [`forgeCopiesC.js`](#jsforgecopiescjs) | Des copies de plus, III (lot F89) | 0 | 66 |
 | [`forgeEffetsG.js`](#jsforgeeffetsgjs) | Les mécaniques de partie de Forge | 10 | 290 |
 | [`forgeDephasage.js`](#jsforgedephasagejs) | Le phasing : hors du champ sans le quitter | 1 | 30 |
 | [`forgeEffetsH.js`](#jsforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 260 |
-| [`forgeEntrees.js`](#jsforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 9 | 159 |
+| [`forgeEntrees.js`](#jsforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 10 | 172 |
 | [`forgeDurees.js`](#jsforgedureesjs) | Ce qui dure sur un objet, et les attributs | 7 | 146 |
-| [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 206 |
-| [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 126 |
+| [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 210 |
+| [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 128 |
 | [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 10 | 151 |
 | [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 129 |
 | [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 12 | 252 |
@@ -167,7 +167,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeMotsClesE.js`](#jsforgemotsclesejs) | Les mots-clés de lancement, II | 10 | 281 |
 | [`forgeEffetsI.js`](#jsforgeeffetsijs) | Les effets nouveaux, II | 4 | 287 |
 | [`forgeAuras.js`](#jsforgeaurasjs) | Les auras de joueur, Bestow, Reconfigure | 3 | 103 |
-| [`forgeDefinition.js`](#jsforgedefinitionjs) | D'un script de Forge à une définition de jeu | 13 | 332 |
+| [`forgeDefinition.js`](#jsforgedefinitionjs) | D'un script de Forge à une définition de jeu | 13 | 333 |
 | [`forgeDeclencheursC.js`](#jsforgedeclencheurscjs) | Les déclencheurs qui butaient encore | 2 | 94 |
 | [`forgeDegagements.js`](#jsforgedegagementsjs) | Dégager et piocher « jusqu'à » | 2 | 79 |
 | [`forgeRemplacementsD.js`](#jsforgeremplacementsdjs) | Les remplacements, IV | 7 | 188 |
@@ -210,7 +210,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsM.js`](#jsforgeeffetsmjs) | Des effets et des déclencheurs de plus | 0 | 57 |
 | [`forgeEffetsN.js`](#jsforgeeffetsnjs) | Des paramètres d'effets de plus | 0 | 43 |
 | [`forgeEffetsO.js`](#jsforgeeffetsojs) | Poser des marqueurs de plusieurs sortes, ou les répartir | 1 | 41 |
-| [`forgeActivationsB.js`](#jsforgeactivationsbjs) | Compter les activations du tour | 5 | 95 |
+| [`forgeActivationsB.js`](#jsforgeactivationsbjs) | Compter les activations du tour | 5 | 99 |
 | [`forgeCapacitesAccordees.js`](#jsforgecapacitesaccordeesjs) | Avoir les capacités des autres | 0 | 44 |
 | [`forgeManaD.js`](#jsforgemanadjs) | Dépenser du mana d'une autre couleur, et en compter la dépense | 2 | 73 |
 | [`forgeDeclencheursF.js`](#jsforgedeclencheursfjs) | Des déclencheurs de plus, III | 1 | 73 |
@@ -289,7 +289,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeArtefactsB.js`](#jsforgeartefactsbjs) | Les artefacts d'EDHREC : coûts, joueurs, mots-clés | 1 | 138 |
 | [`forgeRituelsC.js`](#jsforgerituelscjs) | Les rituels d'EDHREC : les derniers, premier lot | 1 | 64 |
 | [`forgeRituelsD.js`](#jsforgerituelsdjs) | Les rituels d'EDHREC : votes, groupes, choix secrets | 0 | 179 |
-| [`forgeRituelsE.js`](#jsforgerituelsejs) | Les rituels d'EDHREC : les mots-clés qui changent le coût | 4 | 156 |
+| [`forgeRituelsE.js`](#jsforgerituelsejs) | Les rituels d'EDHREC : les mots-clés qui changent le coût | 5 | 165 |
 | [`forgeRituelsF.js`](#jsforgerituelsfjs) | Les rituels d'EDHREC : les derniers choix | 2 | 169 |
 | [`forgeArtefactsC.js`](#jsforgeartefactscjs) | Les artefacts d'EDHREC : de petites pièces | 0 | 102 |
 | [`forgeArtefactsD.js`](#jsforgeartefactsdjs) | Les artefacts d'EDHREC : l'équipage | 1 | 80 |
@@ -427,6 +427,19 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 5 | 225 |
 | [`forgeRaresD.js`](#jsforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 3 | 266 |
 | [`forgeRaresE.js`](#jsforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 6 | 213 |
+| [`forgeReecritures.js`](#jsforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 50 |
+| [`forgeRaresF.js`](#jsforgeraresfjs) | Lots F322 et F323 : des filtres et des quantités | 3 | 156 |
+| [`forgeRaresG.js`](#jsforgeraresgjs) | Lots F324 et F325 : ce qui se décide en entrant | 1 | 159 |
+| [`forgeRaresH.js`](#jsforgerareshjs) | Lots F326 à F328 : des coûts qu'on ne voit qu'une fois | 9 | 223 |
+| [`forgeManaSpecial.js`](#jsforgemanaspecialjs) | Du mana qui se lit ailleurs que sur la carte | 2 | 62 |
+| [`forgeMotsJoueur.js`](#jsforgemotsjoueurjs) | Les mots-clés qu'une statique donne à un joueur | 7 | 137 |
+| [`forgeVieOuMana.js`](#jsforgevieoumanajs) | Payer un symbole autrement que par sa couleur | 3 | 115 |
+| [`forgeRaresI.js`](#jsforgeraresijs) | Des règles du jeu qu'une carte change seule | 2 | 146 |
+| [`forgeRaresJ.js`](#jsforgeraresjjs) | D'autres prix, d'autres entrées | 13 | 195 |
+| [`forgeMotsTexte.js`](#jsforgemotstextejs) | Changer les mots d'une carte | 11 | 137 |
+| [`forgeExtensions.js`](#jsforgeextensionsjs) | Les cartes jugées sur leur première extension | 0 | 60 |
+| [`forgeCombatMots.js`](#jsforgecombatmotsjs) | Attaquer, bloquer, tuer sous condition | 3 | 156 |
+| [`forgeRaresK.js`](#jsforgerareskjs) | Boucliers, portes et pioches en plus | 8 | 206 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -690,15 +703,15 @@ Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, e
 
 ## js/versions/fr/magic.js
 
-Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 144 lignes, 5.5 Ko.*
+Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 145 lignes, 5.5 Ko.*
 
 ## js/versions/fr/moteur.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 310 lignes, 15 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 320 lignes, 15 Ko.*
 
 ## js/versions/fr/moteur2.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 113 lignes, 4.7 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 116 lignes, 4.8 Ko.*
 
 ## js/versions/fr/table.js
 
@@ -754,15 +767,15 @@ Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, exp
 
 ## js/versions/en/magic.js
 
-Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 144 lignes, 5.1 Ko.*
+Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 145 lignes, 5.2 Ko.*
 
 ## js/versions/en/moteur.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 310 lignes, 14 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 320 lignes, 14 Ko.*
 
 ## js/versions/en/moteur2.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 113 lignes, 4.4 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 116 lignes, 4.5 Ko.*
 
 ## js/versions/en/table.js
 
@@ -1388,11 +1401,12 @@ Les mots-clés que le moteur sait jouer. *3 fonctions, 75 lignes, 3.4 Ko.*
 
 ## js/oracleCouts.js
 
-Lire un coût : celui d'un sort, celui d'une capacité. *4 fonctions, 82 lignes, 3.8 Ko.*
+Lire un coût : celui d'un sort, celui d'une capacité. *5 fonctions, 87 lignes, 4.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `coutMana(str)` | Un coût en mana : symboles, part générique, couleurs exigées, hybrides, nombre de X, et sa valeur de mana. |
+| `valeurMana(c)` | La valeur de mana d'un coût : `{2/W}` y compte pour deux, quoi qu'on paie (règle 202.3f). |
 | `coutManaVide()` | Un coût vide, pour les capacités qui ne coûtent qu'un engagement. |
 | `morceauCout(p)` | Un morceau de coût d'activation. Rend la clé et la valeur à poser sur le coût, ou `null`. |
 | `coutActivation(txt)` | Le coût d'une capacité activée, morceau par morceau. |
@@ -1519,13 +1533,14 @@ D'une carte à sa définition de jeu. *12 fonctions, 191 lignes, 10 Ko.*
 
 ## js/forgeScript.js
 
-Lire un script de carte de Forge. *8 fonctions, 127 lignes, 6.1 Ko.*
+Lire un script de carte de Forge. *9 fonctions, 133 lignes, 6.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `forgeTable(txt)` | Une capacité `Clé$ Valeur \| Clé$ Valeur` en table. |
 | `forgeApi(t)` | L'effet d'une capacité : la valeur de sa première clé SP, AB ou DB. |
 | `forgeLigneType(types)` | `Legendary Creature Human Soldier` → la ligne de type de l'atelier, `Legendary Creature — Human Soldier`. |
+| `symboleForge(x)` | Un symbole de Forge, avec ses barres. Le `P` d'un hybride phyrexian se range à la fin, où que Forge l'écrive (`GWP`, `PRG`). |
 | `forgeCoutMana(c)` | `4 B B`, `X R`, `W/U W/U`, `2/G`, `W/P` → `{4}{B}{B}`… ; `no cost` → ''. |
 | `faceVide()` | — |
 | `lisScriptForge(texte)` | Lire un script. Rend `{faces: [face, …], mode}` ; `mode` dit comment les faces se rapportent (`DoubleFaced`, `Split`, `Adventure`, `Modal`, `Flip`…). |
@@ -1631,7 +1646,7 @@ Ce qui s'est passé ce tour. *5 fonctions, 79 lignes, 4.5 Ko.*
 
 ## js/jeuCaracteristiques.js
 
-Ce qu'un permanent est en ce moment. *9 fonctions, 177 lignes, 9.6 Ko.*
+Ce qu'un permanent est en ce moment. *9 fonctions, 178 lignes, 9.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1759,11 +1774,12 @@ Des évènements aux capacités déclenchées. *7 fonctions, 150 lignes, 7.6 Ko.
 
 ## js/jeuEtatsDeJeu.js
 
-Les actions d'état, et un joueur qui perd. *2 fonctions, 99 lignes, 4.5 Ko.*
+Les actions d'état, et un joueur qui perd. *3 fonctions, 102 lignes, 4.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `elimine(P, j, raison)` | Un joueur perd : il quitte la partie avec tout ce qu'il possède (règle 800.4a). |
+| `enduranceLetale(P, o)` | Combien de blessures tuent une créature : son endurance, sauf Zilortha (js/forgeRaresI.js). |
 | `appliqueSBA(P)` | Les actions d'état, une passe. Rend vrai si quelque chose a changé. |
 
 ## js/jeuLancer.js
@@ -1792,7 +1808,7 @@ Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 275 lign
 
 ## js/jeuActions.js
 
-Exécuter une action choisie à la priorité. *7 fonctions, 298 lignes, 16 Ko.*
+Exécuter une action choisie à la priorité. *7 fonctions, 299 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1806,7 +1822,7 @@ Exécuter une action choisie à la priorité. *7 fonctions, 298 lignes, 16 Ko.*
 
 ## js/jeuVariantes.js
 
-Les autres façons de lancer et de payer. *18 fonctions, 304 lignes, 14 Ko.*
+Les autres façons de lancer et de payer. *18 fonctions, 304 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1957,7 +1973,7 @@ Ce qui dure : effets, déclencheurs retardés, retours. *11 fonctions, 162 ligne
 
 ## js/jeuFaces.js
 
-Les faces d'une carte, et les objets qui changent de. *13 fonctions, 144 lignes, 6.6 Ko.*
+Les faces d'une carte, et les objets qui changent de. *13 fonctions, 144 lignes, 6.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2036,7 +2052,7 @@ La priorité, la pile, la résolution. *5 fonctions, 155 lignes, 9.1 Ko.*
 
 ## js/jeuCombat.js
 
-Attaquants, bloqueurs, dégâts de combat. *15 fonctions, 259 lignes, 15 Ko.*
+Attaquants, bloqueurs, dégâts de combat. *15 fonctions, 261 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2305,7 +2321,7 @@ Ce que Forge désigne encore : des joueurs. *5 fonctions, 117 lignes, 7.6 Ko.*
 
 ## js/forgeCout.js
 
-Lire un coût de Forge. *3 fonctions, 152 lignes, 8.8 Ko.*
+Lire un coût de Forge. *3 fonctions, 155 lignes, 9.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2320,7 +2336,7 @@ Lire un coût de Forge. *3 fonctions, 152 lignes, 8.8 Ko.*
 
 ## js/forgeEffetsA.js
 
-Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 237 lignes, 15 Ko.*
+Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 239 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2366,7 +2382,7 @@ La porte des effets de Forge : `executeForge()`. *6 fonctions, 155 lignes, 10 Ko
 
 ## js/forgeEffetsB.js
 
-Les effets de Forge : regarder la bibliothèque,. *7 fonctions, 266 lignes, 18 Ko.*
+Les effets de Forge : regarder la bibliothèque,. *7 fonctions, 267 lignes, 18 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2442,7 +2458,7 @@ Les batailles (Siege) : points de défense,. *4 fonctions, 63 lignes, 2.7 Ko.*
 
 ## js/forgeChoix.js
 
-Les choix de Forge : une couleur, un type, une. *7 fonctions, 195 lignes, 11 Ko.*
+Les choix de Forge : une couleur, un type, une. *7 fonctions, 197 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2460,7 +2476,7 @@ Les choix de Forge : une couleur, un type, une. *7 fonctions, 195 lignes, 11 Ko.
 
 ## js/forgeCopies.js
 
-Les copies de Forge : un jeton copie d'un. *4 fonctions, 138 lignes, 8.8 Ko.*
+Les copies de Forge : un jeton copie d'un. *4 fonctions, 139 lignes, 8.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2471,12 +2487,13 @@ Les copies de Forge : un jeton copie d'un. *4 fonctions, 138 lignes, 8.8 Ko.*
 
 ## js/forgeTraine.js
 
-La traîne : des mots-clés et des effets moins. *2 fonctions, 105 lignes, 5.3 Ko.*
+La traîne : des mots-clés et des effets moins. *3 fonctions, 108 lignes, 5.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `declencheurSynthetique(def, face, jetons, nom, table, effet)` | Un déclencheur synthétique : une face prolongée d'une SVar, puis `declencheurForge()` comme pour une ligne `T:`. |
 | `motCleTraine(def, k, face, jetons, tete, reste)` | Un mot-clé de la traîne. Rend `null` s'il n'en est pas un. |
+| `apresExilCascade()` | Ce qui se glisse entre le dernier exil et le choix de lancer (Averna, js/forgeCombatMots.js). |
 
 ## js/forgeEffetsF.js
 
@@ -2555,12 +2572,13 @@ Les marqueurs qu'on double ou déplace, le nom. *8 fonctions, 260 lignes, 16 Ko.
 
 ## js/forgeEntrees.js
 
-Ce qui se passe en entrant, et qui le décide. *9 fonctions, 159 lignes, 8.9 Ko.*
+Ce qui se passe en entrant, et qui le décide. *10 fonctions, 172 lignes, 9.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `entreeAutres(def, effet, valid, optionnel)` | Un remplacement d'entrée pour les autres, porté par la définition. |
 | `entreesAutres(P, no)` | Jouer, sur l'objet qui vient d'entrer, les remplacements que portent les autres permanents. |
+| `entreeJeton(P, o)` | Un jeton entre comme une carte : la copie d'un Clone choisit son modèle, celle d'une créature à marqueurs les reçoit, et ce que les autres permanents font à ce qui entre lui est fait. |
 | `entreeSoiForge(def, face, r)` | `R:Event$ Moved \| ValidCard$ Card.Self \| Destination$ Battlefield \| ReplaceWith$ …` dont la chaîne ne fait que préparer l'entrée : un effet d'entrée comme ceux de `K:ETBReplacement`. |
 | `payeAvantForge(def, face, w)` | « If CARDNAME would enter, sacrifice a Forest instead. |
 | `payeAvantEntree(P, id, j, pa)` | Payer avant d'entrer : rend faux si l'on ne peut, ou ne veut, pas — la carte va alors au cimetière (js/jeuOpsB.js `metEnJeu()`). |
@@ -2589,7 +2607,7 @@ Ce qui dure sur un objet, et les attributs. *7 fonctions, 146 lignes, 8.3 Ko.*
 
 ## js/forgeRemplacementsC.js
 
-Les dégâts remplacés. *12 fonctions, 206 lignes, 11 Ko.*
+Les dégâts remplacés. *12 fonctions, 210 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2612,7 +2630,7 @@ Les dégâts remplacés. *12 fonctions, 206 lignes, 11 Ko.*
 
 ## js/jeuPioche.js
 
-La pioche remplacée, Dredge, Miracle. *7 fonctions, 126 lignes, 6.5 Ko.*
+La pioche remplacée, Dredge, Miracle. *7 fonctions, 128 lignes, 6.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2743,7 +2761,7 @@ Ce que les statiques de Forge interdisent,. *35 fonctions, 316 lignes, 18 Ko.*
 
 ## js/jeuCouches.js
 
-Ce qu'une statique fait devenir un permanent : son. *5 fonctions, 118 lignes, 6.7 Ko.*
+Ce qu'une statique fait devenir un permanent : son. *5 fonctions, 118 lignes, 6.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2923,7 +2941,7 @@ Les mots-clés des permanents, troisième partie. *8 fonctions, 247 lignes, 14 K
 
 ## js/forgeMotsClesE.js
 
-Les mots-clés de lancement, II. *10 fonctions, 281 lignes, 16 Ko.*
+Les mots-clés de lancement, II. *10 fonctions, 281 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2973,7 +2991,7 @@ Les auras de joueur, Bestow, Reconfigure. *3 fonctions, 103 lignes, 5.6 Ko.*
 
 ## js/forgeDefinition.js
 
-D'un script de Forge à une définition de jeu. *13 fonctions, 332 lignes, 20 Ko.*
+D'un script de Forge à une définition de jeu. *13 fonctions, 333 lignes, 20 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3437,7 +3455,7 @@ Poser des marqueurs de plusieurs sortes, ou les répartir. *1 fonctions, 41 lign
 
 ## js/forgeActivationsB.js
 
-Compter les activations du tour. *5 fonctions, 95 lignes, 4.7 Ko.*
+Compter les activations du tour. *5 fonctions, 99 lignes, 5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3989,14 +4007,20 @@ Les rituels d'EDHREC : votes, groupes, choix secrets. *0 fonctions, 179 lignes, 
 
 ## js/forgeRituelsE.js
 
-Les rituels d'EDHREC : les mots-clés qui changent le coût. *4 fonctions, 156 lignes, 9 Ko.*
+Les rituels d'EDHREC : les mots-clés qui changent le coût. *5 fonctions, 165 lignes, 9.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `coutEngage(c)` | —— Escalate et Replicate en engageant des créatures ———————————————————— |
-| `coutEscaladeAutre(P, j, s, d, effets, autre)` | Autant de créatures de plus à engager que de modes au-delà du premier ; on lâche les derniers modes tant qu'on ne peut pas. |
+| `coutRepetable(c)` | — |
+| `foisAutre(autre, k)` | — |
+| `coutEscaladeAutre(P, j, s, d, effets, autre)` | Autant de fois la part de plus que de modes au-delà du premier ; on lâche les derniers modes tant qu'on ne peut pas. |
 | `prowlPossible(P, j, d)` | Un joueur a-t-il blessé en combat un adversaire, ce tour, avec une créature du même type que le sort ? |
 | `aDecay(o)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `PARTS_REPETABLES` | Une part de coût non-mana qui sait se payer plusieurs fois : des créatures engagées, une défausse, de l'énergie, de la vie, des cartes exilées du cimetière. |
+| `REPETES` | — |
 
 ## js/forgeRituelsF.js
 
@@ -5164,6 +5188,208 @@ Lots F315 et suivants : ce qui manque encore à des. *6 fonctions, 213 lignes, 1
 |---|---|
 | `SOURCE_UNIQUE` | — |
 | `CHAINES_DEGAGEMENT` | « If a permanent with a wind counter on it would untap during its controller's untap step, remove all wind counters from it instead » (Freyalise's Winds), ou le remplacement qu'une aura… |
+
+## js/forgeReecritures.js
+
+Deux façons d'écrire la même chose. *0 fonctions, 50 lignes, 4.6 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `FORGE_REECRITURES` | `[motif, remplacement]`, appliqués dans l'ordre au texte entier. |
+
+## js/forgeRaresF.js
+
+Lots F322 et F323 : des filtres et des quantités. *3 fonctions, 156 lignes, 9.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `ciblesPrises(effets)` | Les cibles d'un lancement en cours, sans compter deux fois la même. |
+| `coutsParCible(P, j, o, cibles)` | — |
+| `xParCible(d)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `PAR_CIBLE` | « Spells you cast cost {1} less to cast for each target they have » (Hinata), « for each creature it targets » (Battlefield Thaumaturge) : le nombre de cibles n'est connu qu'une fois prises. |
+
+## js/forgeRaresG.js
+
+Lots F324 et F325 : ce qui se décide en entrant. *1 fonctions, 159 lignes, 9.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `formeDeSoi(t, op)` | « CARDNAME is 2/2 with flying » : la carte devient la copie d'elle-même, avec une force et des mots en plus — des valeurs copiables, qu'un clone reprendra. |
+
+| Donnée | Rôle |
+|---|---|
+| `API_ENTREE_CHOIX` | Les effets qu'une carte peut jouer sur elle-même en entrant sans qu'aucun autre remplacement les lise : les mêmes que porte `K:ETBReplacement`, écrits ici comme un remplacement `Moved`. |
+| `CLES_ENTREE_SOI` | — |
+| `FORME_ENTREE` | Une force écrite `*` et décidée en entrant n'est pas une force que le moteur ignore. |
+| `PAIE_VIE_ENTREE` | « As it enters, pay any amount of life » : le montant reste sur la carte, que ses autres lignes liront plus tard par le nom de la variable. |
+| `TERRAINS_CHOISIS` | « Choose Island or Swamp » : le type de terrain de base, moins ceux que la carte écarte. |
+
+## js/forgeRaresH.js
+
+Lots F326 à F328 : des coûts qu'on ne voit qu'une fois. *9 fonctions, 223 lignes, 13 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `cimetieresQuiSuffisent(P, j, o, m)` | Les cimetières qui ont à eux seuls de quoi payer. |
+| `effetDe(face, jetons, svars, texte)` | L'effet d'une capacité que le mot-clé ne détaille pas, écrite comme Forge l'aurait écrite. |
+| `morphReduit(P, j, o)` | Le coût réduit se calcule au moment de retourner la carte. |
+| `avecMorphReduit(P, j, o, f)` | — |
+| `artisanatForge(def, txt, face)` | `3 W ExileCtrlOrGrave<1/Artifact.Other>`, `5 XMin1 ExileCtrlOrGrave<X/Creature.Other>` : chaque morceau, le nombre qu'il faut — au moins, pour X — et d'où il vient. |
+| `candidatsMateriau(P, j, o, m)` | Les cartes qui peuvent servir à un morceau : ses permanents, et son cimetière. |
+| `memeTypeDeCarte(P, a, b)` | — |
+| `materiauxPossibles(P, j, o, l, pris = [])` | Une même carte ne sert qu'à un morceau : on cherche une répartition, morceau par morceau. |
+| `paieMateriaux(P, j, o, l)` | — |
+
+## js/forgeManaSpecial.js
+
+Du mana qui se lit ailleurs que sur la carte. *2 fonctions, 62 lignes, 3.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `manaDuCout(P, env, cout, couleur)` | Le mana d'un coût, symbole par symbole ; un symbole à deux couleurs se choisit. |
+| `manaSpecial(P, t, env)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `MANA_PARMI` | Les deux premières sortes sont des capacités de mana comme les autres : le détour par la pile les rendait muettes. |
+
+## js/forgeMotsJoueur.js
+
+Les mots-clés qu'une statique donne à un joueur. *7 fonctions, 137 lignes, 9.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `viseJoueur(t)` | — |
+| `motsAccordes(t)` | — |
+| `clesJoueur(P, j, genre)` | Les mots-clés de ce genre que ce joueur a en ce moment : `[{x, mot}]`, `x` la statique qui le donne. |
+| `choixDegagement(P)` | « Players can't untap more than one land during their untap steps » : le joueur actif choisit avant que rien ne se dégage. |
+| `portee(P, j)` | Combien de cartes du dessus ce joueur peut voir en cherchant : aucune, quatre, toutes. |
+| `joueurProtegeDe(P, j, s, ctrl)` | Cette source se heurte-t-elle à une protection du joueur ? |
+| `joueurHors(P, c, s, ctrl)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `CLES_JOUEUR` | — |
+| `PHRASE_SANS_CHERCHE` | —— Chercher dans une bibliothèque ————————————————————————————————————— |
+
+## js/forgeVieOuMana.js
+
+Payer un symbole autrement que par sa couleur. *3 fonctions, 115 lignes, 6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `symbolesSouples(P, j, cout)` | Les autres prix d'un coût : `[{lettres, vie}]`, un par symbole qui en a un. |
+| `sansSymbole(cout, lettres, plus)` | Le coût sans ce symbole, `null` s'il n'y est plus (une réduction l'a déjà pris). |
+| `coutSouple(P, j, cout, plan)` | Le coût tel qu'on va le payer : `{cout, vie}`, `null` si rien n'y suffit. |
+
+| Donnée | Rôle |
+|---|---|
+| `SYMBOLE_SOUPLE` | — |
+| `planMana` | Le plan en mana seul, avant toute conversion : ce que `paieMana()` juge aussi, sans quoi un coût déjà converti le serait deux fois. |
+
+## js/forgeRaresI.js
+
+Des règles du jeu qu'une carte change seule. *2 fonctions, 146 lignes, 9.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `taxeDePile(t)` | —— Un sort qui coûte plus cher à viser ———————————————————————————————— |
+| `lettresProduites(P, o)` | Ce qu'un terrain pourrait produire, sans regarder s'il est engagé. |
+
+| Donnée | Rôle |
+|---|---|
+| `COUT_DESIGNE` | —— Le coût d'une carte désignée ——————————————————————————————————————— |
+
+## js/forgeRaresJ.js
+
+D'autres prix, d'autres entrées. *13 fonctions, 195 lignes, 13 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `cyclageGratuit(t)` | —— Le cyclage et l'équipage à un autre prix —————————————————————————————— |
+| `miseSousTensionGratuite(t)` | « The first power-up ability you activate during each of your turns » (Advancing the Spirit) : toute la capacité pour rien. |
+| `equipageAutre(t)` | — |
+| `loyauteEquipage(P, j, o)` | Les planeswalkers dont ce véhicule peut prendre un marqueur au lieu d'engager un équipage. |
+| `taxeEnVie(t)` | —— La taxe de commandant en vie ——————————————————————————————————————————— |
+| `paieTaxeEnVie(d)` | — |
+| `sacrificeEnPlus(t)` | —— Des capacités plus chères ————————————————————————————————————————————— |
+| `morphPlus(t)` | — |
+| `morphTaxe(P, o)` | — |
+| `vieDuCanal(P, j, cout, plan)` | Combien de vie il faut verser pour payer ce coût, 0 si rien n'y suffit. |
+| `planSansCanal(P, j, cout, x, pour)` | — |
+| `interditPropre(t)` | « You may cast CARDNAME from your graveyard, but not from anywhere else ». |
+| `entreeRemplacee(P, forme, def, ctrl, id, depuis, o)` | Le remplacement qui touche ce qui va entrer sous le contrôle de `ctrl`, venant de `depuis`. |
+
+| Donnée | Rôle |
+|---|---|
+| `EQUIPAGE_AUTRE` | — |
+
+## js/forgeMotsTexte.js
+
+Changer les mots d'une carte. *11 fonctions, 137 lignes, 8.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `remplaceMot(texte, de, vers)` | Le même mot, avec sa majuscule, en minuscules, ou précédé de « non ». |
+| `horsTexte(l, jeton)` | Ce qui, dans un script, n'est pas du texte de règle : le nom et le coût, les couleurs d'une carte ; pour une couleur, la ligne de types non plus. |
+| `scriptChange(s, de, vers, jeton)` | — |
+| `scriptPorte(s, mot)` | — |
+| `defAuxMotsChanges(def, de, vers)` | La définition dont le texte a changé : relue depuis son script quand on l'a, recopiée sinon. |
+| `motsDuTexte(def, mots)` | — |
+| `changeMotEnPile(P, o, de, vers)` | Un sort en pile garde ses effets déjà choisis : leurs mots changent sur place, les cibles restent. |
+| `quelMotChange(t)` | — |
+| `typesEnPresence(P)` | Les types de créature qu'on voit dans la partie : deux mille types ne se proposent pas un par un. |
+| `estPartageLarge(t)` | — |
+| `empruntsLarges(P, o)` | Ce que la carte emprunte : {couleurs, filtres, passage, peur}, ou null. |
+
+| Donnée | Rôle |
+|---|---|
+| `MOTS_COULEUR` | — |
+| `MOTS_TERRAIN` | — |
+| `FICHES_DEF` | La fiche dont vient une définition, pour pouvoir la relire autrement. |
+| `MOT_CHANGEABLE` | — |
+| `PARTAGE_A_OBJET` | —— Les mots-clés à objet qu'une statique partage ——————————————————————————————— |
+
+## js/forgeExtensions.js
+
+Les cartes jugées sur leur première extension. *0 fonctions, 60 lignes, 6.3 Ko.*
+
+| Donnée | Rôle |
+|---|---|
+| `NOMS_EXTENSION` | — |
+| `EXTENSIONS` | — |
+
+## js/forgeCombatMots.js
+
+Attaquer, bloquer, tuer sous condition. *3 fonctions, 156 lignes, 10 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `parUneSource(P, o)` | — |
+| `partageLibre(P, a, def, cible, force)` | Par défaut, le partage ordinaire : tuer ce qui bloque, sinon frapper le défenseur. |
+| `etourdiReste(r)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `PHRASES_COMBAT` | — |
+
+## js/forgeRaresK.js
+
+Boucliers, portes et pioches en plus. *8 fonctions, 206 lignes, 14 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `defRoomFermee(k)` | Une Room aux deux portes fermées : ni nom, ni texte, seulement de quoi les rouvrir. |
+| `cotesOuverts(s, k)` | — |
+| `poseEtatRoom(P, s, k, cotes)` | — |
+| `estRoom(P, s)` | — |
+| `ouvrePorte(P, s, cote)` | — |
+| `piochesEnPlus(P, j)` | Les pioches du tour, sans celle de l'étape de pioche : vaut zéro tant que rien ne s'est ajouté. |
+| `manaDesCouleurs(t)` | « Add three mana in any combination of its colors » : la carte révélée donne ses couleurs, une à une. |
+| `equilibreTerres(face, r)` | — |
 
 ## js/forgeCiblesPile.js
 

@@ -55,7 +55,7 @@ proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
 exprEtendue = (g => function (P, tete, q, env) {
   let k;
   if (tete === 'TriggeredCard' && (k = /^AttachedTo (.+)$/.exec(q))) {
-    const h = objetEvt(P, env.ctx);
+    const h = env && objetEvt(P, env.ctx);
     return h ? objetsZone(P, 'champ').filter(a => a.att === h.id && forgeValideObjet(P, a, k[1], env.src, env.ctrl, env)).length : 0;
   }
   return g(P, tete, q, env);

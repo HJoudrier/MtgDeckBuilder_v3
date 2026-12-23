@@ -227,7 +227,8 @@ function* activeCapacite(P, j, a) {
     pourC = {capacite: o, sources: []};
     /* « Sacrifice all lands » : le mana d'abord, avec ces terrains-là — après, il n'y en a plus (Tomb of Urami). */
     yield* choisitManaPaye(P, j, k.cout.mana, x);
-    if (cout.sac && cout.sac.tout) {
+    /* Les matériaux d'un artisanat aussi peuvent être ces terrains-là (js/forgeRaresH.js). */
+    if ((cout.sac && cout.sac.tout) || cout.materiaux) {
       if (!paieMana(P, j, k.cout.mana, x, pourC)) return false;
       lki = yield* paieAutre(P, j, o, cout);
     } else {
