@@ -150,7 +150,7 @@ forgeEffet('Balance', ['Valid', 'Zone'], function* (P, t, env) {
    qui joue la pièce ; ce qu'elle déclenche (« whenever a player wins a coin
    flip ») lui revient. Un seul joueur désigné ; chacun des joueurs
    (`Flipper$ Player`) reste refusé. */
-const LANCEUR_PIECE = /^(TriggeredActivator|TriggeredPlayer|You)$/;
+const LANCEUR_PIECE = /^(TriggeredActivator|TriggeredPlayer|Remembered|You)$/;
 FORGE_API.FlipCoin.gen = (g => function* (P, t, env) {
   if (!t.Flipper) return yield* g(P, t, env);
   const j = joueursForge(P, {Defined: t.Flipper}, env)[0], n = P.evts.length;
