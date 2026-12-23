@@ -77,15 +77,7 @@ forgeSait('kw', 'Phasing');
 phasesEntrent = (g => function (P) {
   const sortent = champDe(P, P.actif).filter(o => o.def.params && o.def.params.phasing);
   g(P);
-  sortent.forEach(o => {
-    if (!P.champ.includes(o.id)) return;
-    [o, ...P.champ.map(id => obj(P, id)).filter(a => a.att === o.id)].forEach(a => {
-      retireDe(P.champ, a.id);
-      P.horsPhase = P.horsPhase || [];
-      if (!P.horsPhase.some(x => x.id === a.id)) P.horsPhase.push({id: a.id, ctrl: a.ctrl});
-    });
-    P.ver++;
-  });
+  dephaseTous(P, sortent.filter(o => P.champ.includes(o.id)));
 })(phasesEntrent);
 
 /* —— Un jeton Wastes ———————————————————————————————————————————————— */

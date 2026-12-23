@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2708 fonctions**, 639 modules, 4191 Ko de JavaScript.
+**2719 fonctions**, 641 modules, 4207 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -96,7 +96,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuOpsB.js`](#jsjeujeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 207 |
 | [`jeu/jeuDeclencheurs.js`](#jsjeujeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeu/jeuEtatsDeJeu.js`](#jsjeujeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 3 | 102 |
-| [`jeu/jeuLancer.js`](#jsjeujeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 282 |
+| [`jeu/jeuLancer.js`](#jsjeujeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 286 |
 | [`jeu/jeuActions.js`](#jsjeujeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 300 |
 | [`jeu/jeuVariantes.js`](#jsjeujeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 304 |
 | [`jeu/jeuVariantesB.js`](#jsjeujeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
@@ -111,7 +111,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuPermis.js`](#jsjeujeupermisjs) | Jouer une carte depuis une autre zone | 9 | 103 |
 | [`jeu/jeuPrepare.js`](#jsjeujeupreparejs) | Lancer le sort d'une créature préparée | 2 | 37 |
 | [`jeu/jeuPile.js`](#jsjeujeupilejs) | La priorité, la pile, la résolution | 5 | 160 |
-| [`jeu/jeuCombat.js`](#jsjeujeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 16 | 279 |
+| [`jeu/jeuCombat.js`](#jsjeujeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 16 | 280 |
 | [`jeu/jeuRepartition.js`](#jsjeujeurepartitionjs) | Répartir des blessures : celui qui les inflige décide | 2 | 46 |
 | [`jeu/jeuSeries.js`](#jsjeujeuseriesjs) | Chaque joueur, à la fin de son tour | 2 | 42 |
 | [`jeu/jeuTour.js`](#jsjeujeutourjs) | Les étapes d'un tour | 6 | 136 |
@@ -143,7 +143,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeCopiesB.js`](#jsforgereglesforgecopiesbjs) | Des copies de plus (lot F81) | 0 | 43 |
 | [`forge/regles/forgeCopiesC.js`](#jsforgereglesforgecopiescjs) | Des copies de plus, III (lot F89) | 0 | 66 |
 | [`forge/regles/forgeEffetsG.js`](#jsforgereglesforgeeffetsgjs) | Les mécaniques de partie de Forge | 10 | 291 |
-| [`forge/regles/forgeDephasage.js`](#jsforgereglesforgedephasagejs) | Le phasing : hors du champ sans le quitter | 1 | 30 |
+| [`forge/regles/forgeDephasage.js`](#jsforgereglesforgedephasagejs) | Le phasing : hors du champ sans le quitter | 3 | 38 |
 | [`forge/regles/forgeEffetsH.js`](#jsforgereglesforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 260 |
 | [`forge/regles/forgeEntrees.js`](#jsforgereglesforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 10 | 172 |
 | [`forge/regles/forgeDurees.js`](#jsforgereglesforgedureesjs) | Ce qui dure sur un objet, et les attributs | 7 | 146 |
@@ -153,7 +153,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeDeclencheursB.js`](#jsforgereglesforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 132 |
 | [`forge/regles/forgeStatiques.js`](#jsforgereglesforgestatiquesjs) | Les capacités statiques de Forge | 16 | 275 |
 | [`forge/regles/forgeInterdits.js`](#jsforgereglesforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 35 | 316 |
-| [`jeu/jeuCouches.js`](#jsjeujeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 120 |
+| [`jeu/jeuCouches.js`](#jsjeujeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 121 |
 | [`forge/regles/forgeStatiquesB.js`](#jsforgereglesforgestatiquesbjs) | Les statiques hors du champ | 18 | 222 |
 | [`forge/regles/forgeRemplacements.js`](#jsforgereglesforgeremplacementsjs) | Les remplacements de Forge (`R:`) | 10 | 178 |
 | [`forge/regles/forgeEntreesB.js`](#jsforgereglesforgeentreesbjs) | « Ce sort entre avec des marqueurs de plus » | 1 | 44 |
@@ -174,7 +174,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeManaB.js`](#jsforgereglesforgemanabjs) | Le mana, II | 4 | 173 |
 | [`forge/regles/forgeManaC.js`](#jsforgereglesforgemanacjs) | Le mana qui porte quelque chose | 2 | 96 |
 | [`forge/regles/forgeEmpreinte.js`](#jsforgereglesforgeempreintejs) | L'empreinte | 6 | 150 |
-| [`forge/cartes/forgeTerrains.js`](#jsforgecartesforgeterrainsjs) | Ce que les terrains font de plus | 4 | 210 |
+| [`forge/cartes/forgeTerrains.js`](#jsforgecartesforgeterrainsjs) | Ce que les terrains font de plus | 4 | 202 |
 | [`forge/motsCles/forgeSeek.js`](#jsforgemotsclesforgeseekjs) | Chercher au hasard, et ne le faire qu'une fois la partie | 2 | 45 |
 | [`forge/motsCles/forgeAlchemie.js`](#jsforgemotsclesforgealchemiejs) | Des cartes qui n'existent que dans la partie | 5 | 133 |
 | [`forge/regles/forgeDefausseDessus.js`](#jsforgereglesforgedefaussedessusjs) | « Vous pouvez la remettre sur votre bibliothèque » | 1 | 75 |
@@ -272,7 +272,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeRedemarrage.js`](#jsforgereglesforgeredemarragejs) | Recommencer la partie | 0 | 52 |
 | [`forge/regles/forgeManaRestreint.js`](#jsforgereglesforgemanarestreintjs) | Du mana en réserve qui ne paie pas n'importe quoi | 2 | 81 |
 | [`forge/cartes/forgeInstants.js`](#jsforgecartesforgeinstantsjs) | Les instants : conditions, cibles, quantités | 2 | 100 |
-| [`forge/cartes/forgeInstantsB.js`](#jsforgecartesforgeinstantsbjs) | Les instants : mémoires, tours en plus, combats | 5 | 230 |
+| [`forge/cartes/forgeInstantsB.js`](#jsforgecartesforgeinstantsbjs) | Les instants : mémoires, tours en plus, combats | 4 | 219 |
 | [`forge/cartes/forgeInstantsC.js`](#jsforgecartesforgeinstantscjs) | Les instants : la pile, les coûts facultatifs | 0 | 131 |
 | [`forge/cartes/forgeInstantsD.js`](#jsforgecartesforgeinstantsdjs) | Les instants : mots accordés, vie, déclarations | 5 | 140 |
 | [`forge/cartes/forgeInstantsE.js`](#jsforgecartesforgeinstantsejs) | Les instants : filtres, marqueurs, piles, coûts | 0 | 233 |
@@ -413,7 +413,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/cartes/forgeUniquesO.js`](#jsforgecartesforgeuniquesojs) | D'autres tournures rares, suite de js/forge/cartes/forgeUniquesN.js | 8 | 211 |
 | [`forge/cartes/forgeUniquesP.js`](#jsforgecartesforgeuniquespjs) | D'autres tournures rares, suite de js/forge/cartes/forgeUniquesO.js | 4 | 259 |
 | [`forge/cartes/forgeUniquesQ.js`](#jsforgecartesforgeuniquesqjs) | D'autres tournures rares, suite de js/forge/cartes/forgeUniquesP.js | 2 | 251 |
-| [`forge/cartes/forgeUniquesR.js`](#jsforgecartesforgeuniquesrjs) | D'autres tournures rares, suite de js/forge/cartes/forgeUniquesQ.js | 7 | 268 |
+| [`forge/cartes/forgeUniquesR.js`](#jsforgecartesforgeuniquesrjs) | D'autres tournures rares, suite de js/forge/cartes/forgeUniquesQ.js | 7 | 270 |
 | [`forge/cartes/forgeUniquesS.js`](#jsforgecartesforgeuniquessjs) | D'autres tournures rares, suite de js/forge/cartes/forgeUniquesR.js | 3 | 280 |
 | [`forge/cartes/forgeUniquesT.js`](#jsforgecartesforgeuniquestjs) | D'autres tournures rares, suite de js/forge/cartes/forgeUniquesS.js | 1 | 293 |
 | [`forge/cartes/forgeUniquesU.js`](#jsforgecartesforgeuniquesujs) | D'autres tournures rares, suite de js/forge/cartes/forgeUniquesT.js | 10 | 280 |
@@ -469,6 +469,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeEffetsP.js`](#jsforgereglesforgeeffetspjs) | Des effets et des filtres de plus, pour EDHREC | 0 | 61 |
 | [`forge/regles/forgeRemplFaces.js`](#jsforgereglesforgeremplfacesjs) | Ce qui se fait au moment où une face apparaît | 2 | 67 |
 | [`forge/regles/forgeRemplGestes.js`](#jsforgereglesforgeremplgestesjs) | Les gestes qu'un remplacement change ou accompagne | 3 | 147 |
+| [`forge/regles/forgeStatiquesObjets.js`](#jsforgereglesforgestatiquesobjetsjs) | Des statiques rares, sur les objets et leurs cibles | 3 | 117 |
+| [`forge/regles/forgeStatiquesGestes.js`](#jsforgereglesforgestatiquesgestesjs) | Des statiques rares, sur le combat et les gestes d'un joueur | 7 | 114 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -1690,7 +1692,7 @@ Ce qu'un permanent est en ce moment. *14 fonctions, 215 lignes, 12 Ko.*
 
 ## js/jeu/jeuCibles.js
 
-Juger un objet contre un descripteur. *13 fonctions, 175 lignes, 8.7 Ko.*
+Juger un objet contre un descripteur. *13 fonctions, 175 lignes, 8.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1803,7 +1805,7 @@ Des évènements aux capacités déclenchées. *7 fonctions, 150 lignes, 7.6 Ko.
 
 ## js/jeu/jeuEtatsDeJeu.js
 
-Les actions d'état, et un joueur qui perd. *3 fonctions, 102 lignes, 4.6 Ko.*
+Les actions d'état, et un joueur qui perd. *3 fonctions, 102 lignes, 4.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1813,7 +1815,7 @@ Les actions d'état, et un joueur qui perd. *3 fonctions, 102 lignes, 4.6 Ko.*
 
 ## js/jeu/jeuLancer.js
 
-Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 282 lignes, 18 Ko.*
+Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 286 lignes, 19 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2081,7 +2083,7 @@ La priorité, la pile, la résolution. *5 fonctions, 160 lignes, 9.4 Ko.*
 
 ## js/jeu/jeuCombat.js
 
-Attaquants, bloqueurs, dégâts de combat. *16 fonctions, 279 lignes, 16 Ko.*
+Attaquants, bloqueurs, dégâts de combat. *16 fonctions, 280 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2573,10 +2575,12 @@ Les mécaniques de partie de Forge. *10 fonctions, 291 lignes, 20 Ko.*
 
 ## js/forge/regles/forgeDephasage.js
 
-Le phasing : hors du champ sans le quitter. *1 fonctions, 30 lignes, 1.7 Ko.*
+Le phasing : hors du champ sans le quitter. *3 fonctions, 38 lignes, 2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
+| `dephase(P, o)` | Un permanent sort avec ce qui lui est attaché, sauf si une statique le retient (js/forge/regles/forgeStatiquesObjets.js). |
+| `dephaseTous(P, l)` | — |
 | `phasesEntrent(P)` | — |
 
 ## js/forge/regles/forgeEffetsH.js
@@ -2799,7 +2803,7 @@ Ce que les statiques de Forge interdisent,. *35 fonctions, 316 lignes, 18 Ko.*
 
 ## js/jeu/jeuCouches.js
 
-Ce qu'une statique fait devenir un permanent : son. *5 fonctions, 120 lignes, 6.9 Ko.*
+Ce qu'une statique fait devenir un permanent : son. *5 fonctions, 121 lignes, 7.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3135,7 +3139,7 @@ L'empreinte. *6 fonctions, 150 lignes, 7.9 Ko.*
 
 ## js/forge/cartes/forgeTerrains.js
 
-Ce que les terrains font de plus. *4 fonctions, 210 lignes, 12 Ko.*
+Ce que les terrains font de plus. *4 fonctions, 202 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3919,14 +3923,13 @@ Les instants : conditions, cibles, quantités. *2 fonctions, 100 lignes, 5.2 Ko.
 
 ## js/forge/cartes/forgeInstantsB.js
 
-Les instants : mémoires, tours en plus, combats. *5 fonctions, 230 lignes, 13 Ko.*
+Les instants : mémoires, tours en plus, combats. *4 fonctions, 219 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `contreElement(P, it, env, dest)` | Un élément de la pile, qu'il soit un sort ou une capacité, retiré de la pile. |
 | `elementDePileValide(P, it, filtre, env)` | « Spell.OppCtrl,Activated.OppCtrl,Triggered.OppCtrl » : l'élément de la pile répond-il à l'un des filtres ? |
 | `totalMarqueurs(o)` | —— Proliférer, puis faire disparaître quelques-uns de ceux qui ont reçu un marqueur ——— |
-| `metsHorsPhase(P, l)` | Hors du champ sans le quitter, avec ce qui leur est attaché (js/forge/regles/forgeEffetsG.js `Phases`). |
 | `demarreTourEnPlus(P, e)` | — |
 
 ## js/forge/cartes/forgeInstantsC.js
@@ -5058,7 +5061,7 @@ D'autres tournures rares, suite de js/forge/cartes/forgeUniquesP.js. *2 fonction
 
 ## js/forge/cartes/forgeUniquesR.js
 
-D'autres tournures rares, suite de js/forge/cartes/forgeUniquesQ.js. *7 fonctions, 268 lignes, 16 Ko.*
+D'autres tournures rares, suite de js/forge/cartes/forgeUniquesQ.js. *7 fonctions, 270 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5762,6 +5765,40 @@ Les gestes qu'un remplacement change ou accompagne. *3 fonctions, 147 lignes, 8.
 | Donnée | Rôle |
 |---|---|
 | `GESTES_REMPLACES` | — |
+
+## js/forge/regles/forgeStatiquesObjets.js
+
+Des statiques rares, sur les objets et leurs cibles. *3 fonctions, 117 lignes, 7.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `statiqueObjet(mode, cle)` | — |
+| `drapeauExige(P, j, src, slots, si, cands, choix, extra, couleurs)` | Les candidats dont l'un doit être pris à cet emplacement, ou `null`. |
+| `linceulIgnore(P, o, ctrl)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `dephasageInterdit` | — |
+| `loyauteNulleIgnoree` | — |
+| `controleInterdit` | — |
+
+## js/forge/regles/forgeStatiquesGestes.js
+
+Des statiques rares, sur le combat et les gestes d'un joueur. *7 fonctions, 114 lignes, 6.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `defenseurExige(P, d, v, src, env)` | Le défenseur répond-il à « you or a planeswalker you control » ? |
+| `joueurDoitAttaquer(P, j, cands, defenseurs, choisis)` | — |
+| `bloqueCommePortee(P, a, b)` | « ~ can block Dragons as though it had reach. |
+| `presageTousTours(P, j)` | — |
+| `coutPresager(P, j)` | — |
+| `complotDuDessus(P, j)` | La carte du dessus qu'on peut comploter pour son coût de mana (Fblthp), ou `null`. |
+| `piecesDuTour(P, j)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `attaqueSansEngager` | — |
 
 ## js/bots/iaValeur.js
 

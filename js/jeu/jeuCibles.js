@@ -105,7 +105,7 @@ function ciblable(P, o, ctrl, couleurs, src) {
   /* Hors du champ, seule une statique qui nomme la zone protège (Ground Seal). */
   if (o.zone !== 'champ') return !(src && cibleInterdite(P, o, src, ctrl));
   const m = car(P, o).mots;
-  if (m & MOT.INTOUCHABLE) return false;
+  if ((m & MOT.INTOUCHABLE) && !linceulIgnore(P, o, ctrl)) return false;
   if ((m & MOT.LINCEUL) && o.ctrl !== ctrl && !hexproofIgnore(P, o, ctrl)) return false;
   if ((m & MOT.PROTECTION) && couleurs && protectionsDe(o).some(k => couleurs.includes(k))) return false;
   if (src && protegeFiltre(P, o, src)) return false;

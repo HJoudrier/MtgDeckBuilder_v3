@@ -88,7 +88,7 @@ forgeSait('expr', 'Remembered$DifferentCardNames', 'Remembered$DifferentCardMana
    faute de carte retenue, ne fait plus rien. Toute autre suite est refusée. */
 function copieRetenue(t, face) {
   const a = t.SubAbility && forgeSousCapacite(face, t.SubAbility);
-  if (!a || a.DB !== 'Animate' || a.Defined !== 'Remembered' || a.ConditionDefined !== 'Remembered' || a.ConditionPresent !== 'Permanent'
+  if (!a || a.DB !== 'Animate' || a.Defined !== 'Remembered' || !(a.ConditionDefined ? a.ConditionDefined === 'Remembered' && a.ConditionPresent === 'Permanent' : /^Creature\b/.test(t.ValidTgts || ''))
     || a.Keywords !== 'Haste' || a.Duration !== 'Permanent') return null;
   let sac = false;
   if (a.Triggers) {

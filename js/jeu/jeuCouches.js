@@ -70,7 +70,7 @@ function couchesStatiques(P) {
         if (t.GainControl === 'Player.isMonarch' && P.monarque != null) v.ctrl = P.monarque;
         const ty = t.AddType ? typesCouche(P, x.src, t.AddType) : null;
         if (ty || t.RemoveCardTypes || t.RemoveCreatureTypes || t.RemoveAllAbilities || t.RemoveNonManaAbilities || t.RemoveLandTypes || t.AddAllCreatureTypes || t.RemoveType || t.RemoveArtifactTypes) {
-          v.anime.push({stat: true, types: ty ? ty.types : [], sousTypes: ty ? ty.sousTypes : [], changelin: !!(ty && ty.changelin) || t.AddAllCreatureTypes === 'True',
+          v.anime.push({stat: true, ...(x.src.id === id ? {soi: true} : {}), types: ty ? ty.types : [], sousTypes: ty ? ty.sousTypes : [], changelin: !!(ty && ty.changelin) || t.AddAllCreatureTypes === 'True',
             retireTypes: t.RemoveCardTypes === 'True', retireSousTypes: t.RemoveCreatureTypes === 'True', perdTout: t.RemoveAllAbilities === 'True' || t.RemoveNonManaAbilities === 'True', ...(t.RemoveNonManaAbilities === 'True' ? {saufMana: true} : {}),
             retireTerrains: t.RemoveLandTypes === 'True', retireArtefacts: t.RemoveArtifactTypes === 'True', ...(t.RemoveType ? {retireType: typesForge(t.RemoveType).types, retireSuper: supersForge(t.RemoveType)} : {})});
         }
@@ -81,7 +81,7 @@ function couchesStatiques(P) {
   for (const id of P.champ) {
     const o = obj(P, id), v = voulu.get(id) || {anime: [], ctrl: null}, avant = poses.get(id) || {anime: [], ctrl: o.ctrl};
     if (v.anime.length) o.anime = [...(o.anime || []), ...v.anime];
-    if (v.ctrl != null && v.ctrl !== o.ctrl) { o.ctrlAvant = o.ctrl; o.ctrl = v.ctrl; }
+    if (v.ctrl != null && v.ctrl !== o.ctrl && !controleInterdit(P, o)) { o.ctrlAvant = o.ctrl; o.ctrl = v.ctrl; }
     if (JSON.stringify(avant.anime) !== JSON.stringify(v.anime)) change = true;
     if (o.ctrl !== avant.ctrl) { o.pret = false; change = true; }
     if (v.anime.length || o.ctrlAvant != null) actives++;
@@ -93,8 +93,9 @@ function couchesStatiques(P) {
 
 /* Un permanent qui a perdu toutes ses capacités (« loses all abilities »),
    ou un terrain dont les types de terrain sont remplacés (Blood Moon) : il
-   perd celles de son texte (règle 305.7). */
-function sansCapacites(o) { return !!o.anime && o.anime.some(a => a.perdTout || (a.retireTerrains && o.def.types.includes('land'))); }
+   perd celles de son texte (règle 305.7). Sauf si c'est la sienne qui parle : Multiversal Passage perdrait
+   la statique qui lui donne son type, la retrouverait à la passe suivante, et ainsi sans fin. */
+function sansCapacites(o) { return !!o.anime && o.anime.some(a => !a.soi && (a.perdTout || (a.retireTerrains && o.def.types.includes('land')))); }
 
 /* Les types de terrain que les statiques retirent avec `RemoveLandTypes`. */
 const TYPES_TERRAIN = new Set(['plains', 'island', 'swamp', 'mountain', 'forest', 'desert', 'gate', 'lair', 'locus', 'mine', 'power-plant',

@@ -28,7 +28,7 @@ function peutBloquer(P, b, a) {
   const passe = a.mods.some(m => m.sansPassage) ? null : [...(a.def.params.passage || []), ...a.mods.flatMap(m => m.passage || [])];
   if (passe && champDe(P, b.ctrl).some(l => estType(l, 'land') && passe.some(f => forgeValideObjet(P, l, f, null, b.ctrl, null, true)))) return false;
   if (ca.pasPar && ca.pasPar.some(x => x.joueur ? forgeValideJoueur(P, b.ctrl, x.v, x.src.ctrl) : forgeValideObjet(P, b, x.v, x.src, x.src.ctrl, null, true))) return false;
-  if ((ca.mots & MOT.VOL) && !(cb.mots & (MOT.VOL | MOT.PORTEE))) return false;
+  if ((ca.mots & MOT.VOL) && !(cb.mots & (MOT.VOL | MOT.PORTEE)) && !bloqueCommePortee(P, a, b)) return false;
   /* Ombre, cavalerie, furtivité (js/forge/motsCles/forgeMotsClesB.js). */
   if (!!a.def.params.ombre !== !!b.def.params.ombre) return false;
   if (a.def.params.cavalerie && !b.def.params.cavalerie) return false;
@@ -81,6 +81,7 @@ function* declareAttaquants(P) {
     const def = defenseurIncite(P, obj(P, id), libres, libres[0]);
     if (def) choisis.set(id, def);
   });
+  joueurDoitAttaquer(P, j, cands, defenseurs, choisis);
   limiteAttaquants(P, choisis);
   yield* paieTaxesAttaque(P, j, choisis);
   yield* exertsAttaque(P, j, choisis);
@@ -90,7 +91,7 @@ function* declareAttaquants(P) {
     P.combat.attaquants.set(id, def);
     if (doitAttaquer(P, o)) P.combat.forces.add(id);
     P.attaquantsTour = (P.attaquantsTour || 0) + 1;
-    if (!aMot(P, o, MOT.VIGILANCE)) engageObjet(P, o, false, true);
+    if (!aMot(P, o, MOT.VIGILANCE) && !attaqueSansEngager(P, o)) engageObjet(P, o, false, true);
     /* Le rang de cette attaque pour ce permanent, ce tour (« attacks for the first time each turn »). */
     const rang = o.attaquesTour && o.attaquesTour.tour === P.tour ? ++o.attaquesTour.n : ((o.attaquesTour = {tour: P.tour, n: 1}).n);
     /* Le tour de son contrôleur où elle a attaqué (« creatures that attacked during their controller's last turn », Halls of Mist). */

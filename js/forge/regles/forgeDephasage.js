@@ -10,16 +10,24 @@
    de retour au prochain dégagement de son contrôleur. */
 forgeEffet('Phases', ['AllValid'], function* (P, t, env) {
   const l = t.AllValid ? objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.AllValid, env.src, env.ctrl, env)) : objetsForge(P, t, env, 'Targeted');
-  for (const o of l.filter(x => x.zone === 'champ' && !x.lki)) {
-    const avec = [o, ...P.champ.map(id => obj(P, id)).filter(a => a.att === o.id)];
-    avec.forEach(a => {
-      retireDe(P.champ, a.id);
-      P.horsPhase = P.horsPhase || [];
-      if (!P.horsPhase.some(x => x.id === a.id)) P.horsPhase.push({id: a.id, ctrl: a.ctrl});
-    });
-    P.ver++;
-  }
+  dephaseTous(P, l.filter(x => x.zone === 'champ' && !x.lki));
 }, (t, op) => { op.op = 'exile'; op.a = op.slot != null ? {cible: op.slot} : {soi: 1}; op.hostile = op.slot != null; }, {prepare: t => !t.PhaseInOrOut && !t.WontPhaseInNormal});
+/* Un permanent sort avec ce qui lui est attaché, sauf si une statique le retient (js/forge/regles/forgeStatiquesObjets.js). */
+function dephase(P, o) {
+  if (dephasageInterdit(P, o)) return;
+  [o, ...P.champ.map(id => obj(P, id)).filter(a => a.att === o.id)].forEach(a => {
+    retireDe(P.champ, a.id);
+    P.horsPhase = P.horsPhase || [];
+    if (!P.horsPhase.some(x => x.id === a.id)) P.horsPhase.push({id: a.id, ctrl: a.ctrl});
+  });
+  P.ver++;
+  emet(P, {t: 'phaseOut', id: o.id});
+}
+function dephaseTous(P, l) {
+  l.forEach(o => dephase(P, o));
+  const ids = l.map(o => o.id).filter(id => !P.champ.includes(id));
+  if (ids.length) emet(P, {t: 'phaseOutTous', ids});
+}
 function phasesEntrent(P) {
   if (!P.horsPhase || !P.horsPhase.length) return;
   /* Un permanent revient une fois, et seulement s'il n'est pas déjà là. */
