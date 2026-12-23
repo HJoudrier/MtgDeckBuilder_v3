@@ -137,12 +137,12 @@ choisitXAutre = (g => function* (P, j, o, c, max, source) {
   if (o && o.zone === 'pile' && xParCible(o.def) && P.lancementVise && P.lancementVise.id === o.id) return P.lancementVise.n;
   return yield* g(P, j, o, c, max, source);
 })(choisitXAutre);
-maxX = (g => function (P, j, cout) {
+maxX = (g => function (P, j, cout, pour) {
   const v = P.lancementVise, o = v && obj(P, v.id);
-  if (!o || o.zone !== 'pile' || !o.def.strive || !o.def.cout.x || v.n < 2 || P.pile.some(it => it.id === o.id)) return g(P, j, cout);
+  if (!o || o.zone !== 'pile' || !o.def.strive || !o.def.cout.x || v.n < 2 || P.pile.some(it => it.id === o.id)) return g(P, j, cout, pour);
   let c = cout;
   for (let k = 1; k < v.n; k++) c = sommeMana(c, o.def.strive);
-  return g(P, j, c);
+  return g(P, j, c, pour);
 })(maxX);
 
 /* « Divided evenly, rounded down, among any number of targets » : la part de chacune, une fois écartées celles qui ne sont plus légales. */

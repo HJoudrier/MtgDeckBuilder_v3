@@ -246,6 +246,7 @@ function* prepareEffets(P, j, src, effet, couleurs, extra) {
     const r = m.hasard && ok.length ? [entierHasard(P.rng, ok.length)] : yield question(P, qui, 'modes', ok.map(o => o.texte), {min: exige, max: Math.min(plafond, ok.length), multi: true, source: src && src.id,
       extra: {options: ok, ...(qui !== j ? {adverse: true} : {})}});
     options = (Array.isArray(r) ? r : [r]).map(i => ok[i]).filter(Boolean);
+    if (m.hasard && options.length) emet(P, {t: 'dilemme', joueur: qui, id: src ? src.id : null, hasard: true});
     if (m.restr && src && P.cartes[src.cid]) { const k2 = P.cartes[src.cid]; k2.modesPris = k2.modesPris || {}; options.forEach(o => { k2.modesPris[o.texte] = P.tour; }); }
   }
   const effets = [];

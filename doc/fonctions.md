@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2816 fonctions**, 671 modules, 4471 Ko de JavaScript.
+**2826 fonctions**, 673 modules, 4495 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -25,7 +25,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres3.js`](#jsversionsfrfenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversionsfrmagicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
 | [`versions/fr/moteur.js`](#jsversionsfrmoteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 338 |
-| [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 132 |
+| [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 137 |
 | [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -41,7 +41,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres3.js`](#jsversionsenfenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversionsenmagicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
 | [`versions/en/moteur.js`](#jsversionsenmoteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 338 |
-| [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 132 |
+| [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 137 |
 | [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
@@ -96,7 +96,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuOpsB.js`](#jsjeujeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 207 |
 | [`jeu/jeuDeclencheurs.js`](#jsjeujeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeu/jeuEtatsDeJeu.js`](#jsjeujeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 3 | 102 |
-| [`jeu/jeuLancer.js`](#jsjeujeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 287 |
+| [`jeu/jeuLancer.js`](#jsjeujeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 288 |
 | [`jeu/jeuActions.js`](#jsjeujeuactionsjs) | Exécuter une action choisie à la priorité | 6 | 289 |
 | [`jeu/jeuEquipe.js`](#jsjeujeuequipejs) | Équiper | 1 | 28 |
 | [`jeu/jeuVariantes.js`](#jsjeujeuvariantesjs) | Les autres façons de lancer et de payer | 12 | 234 |
@@ -501,6 +501,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/cartes/forgeDerniersG.js`](#jsforgecartesforgederniersgjs) | Du mana venu d'ailleurs, et teinté | 6 | 133 |
 | [`forge/cartes/forgeDerniersH.js`](#jsforgecartesforgederniershjs) | Ce qu'une seule carte demandait encore, VI | 8 | 269 |
 | [`forge/cartes/forgeDerniersI.js`](#jsforgecartesforgederniersijs) | Ce qu'une seule carte demandait encore, VII | 9 | 233 |
+| [`forge/cartes/forgeDerniersJ.js`](#jsforgecartesforgederniersjjs) | Ce qu'une seule carte demandait encore, VIII | 7 | 222 |
+| [`forge/cartes/forgeDerniersK.js`](#jsforgecartesforgedernierskjs) | Ce qu'une seule carte demandait encore, IX | 3 | 152 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -766,7 +768,7 @@ Le dictionnaire français : les messages du moteur : journal, libellés, questio
 
 ## js/versions/fr/moteur2.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 132 lignes, 5.7 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 137 lignes, 5.9 Ko.*
 
 ## js/versions/fr/table.js
 
@@ -830,7 +832,7 @@ Le dictionnaire anglais : les messages du moteur : journal, libellés, questions
 
 ## js/versions/en/moteur2.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 132 lignes, 5.3 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 137 lignes, 5.6 Ko.*
 
 ## js/versions/en/table.js
 
@@ -1846,7 +1848,7 @@ Les actions d'état, et un joueur qui perd. *3 fonctions, 102 lignes, 4.7 Ko.*
 
 ## js/jeu/jeuLancer.js
 
-Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 287 lignes, 19 Ko.*
+Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 288 lignes, 19 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6240,6 +6242,39 @@ Ce qu'une seule carte demandait encore, VII. *9 fonctions, 233 lignes, 15 Ko.*
 | `DEGATS_FERMES` | —— Combat, blessures, pile —————————————————————————————————————————————— |
 | `cibleFermee` | — |
 | `FENDUE_PAR_ARTEFACT` | — |
+
+## js/forge/cartes/forgeDerniersJ.js
+
+Ce qu'une seule carte demandait encore, VIII. *7 fonctions, 222 lignes, 13 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `plusFrequent(l)` | Les résultats que la carte garde, et ceux qu'elle relance. |
+| `exilablesSomme(P, j, o, c)` | — |
+| `sommesDe(P, ids)` | — |
+| `sommesExil(P, j, o, c)` | — |
+| `lotsCouleurs(x, de = LETTRES_MANA.filter(k => k !== 'C')` | Une couleur différente pour chaque mana de X : on essaie les lots de couleurs, de X en X. |
+| `enArcEnCiel(cout, x, pour)` | — |
+| `couleursEnPlus(c, l)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `CLES_DITES` | —— Les dés ————————————————————————————————————————————————————————————— |
+| `auSort` | Un évènement où le sort a choisi le dit : la défausse, les cibles, les modes. |
+
+## js/forge/cartes/forgeDerniersK.js
+
+Ce qu'une seule carte demandait encore, IX. *3 fonctions, 152 lignes, 9.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `texteDe(corps, texte)` | — |
+| `departInterdit(P, o, mode)` | — |
+| `gardeAuDepart(P, l)` | À l'heure dite, chacun part par la capacité de son contrôleur ; ce qui reste n'est plus attendu. |
+
+| Donnée | Rôle |
+|---|---|
+| `HORS_TEXTE` | Ce qui n'est pas la boîte de texte : le nom, le coût, les couleurs, la ligne de types, la force et l'endurance. |
 
 ## js/bots/iaValeur.js
 
