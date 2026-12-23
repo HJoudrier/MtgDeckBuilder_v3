@@ -1,6 +1,6 @@
 # Détail de la couverture : toutes les cartes, et celles d'EDHREC
 
-Mesure du 23 décembre 2026 (dépôt Forge au commit `799d9f48`, moteur après le lot F354). Chaque carte est lue avec son script Forge
+Mesure du 23 décembre 2026 (dépôt Forge au commit `799d9f48`, moteur après le lot F355). Chaque carte est lue avec son script Forge
 par `definitionForge()`, le moteur lui-même ; ce document ne compte que les cartes qui ont un script — 34 483 cartes (les jetons, eux,
 ont leurs scripts à part). Trois états :
 
@@ -15,24 +15,24 @@ ont leurs scripts à part). Trois états :
 
 |  | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| **Toutes les cartes** | 34 483 | 33 596 (97,4 %) | 606 (1,8 %) | 281 (0,8 %) |
+| **Toutes les cartes** | 34 483 | 33 612 (97,5 %) | 597 (1,7 %) | 274 (0,8 %) |
 
 ### Depuis la mesure précédente
 
 | Mesure | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
 | 25 novembre 2026, après le lot F109 | 34 482 | 30 677 (89,0 %) | 2 445 (7,1 %) | 1 360 (3,9 %) |
-| 23 décembre 2026, après le lot F354 | 34 483 | 33 596 (97,4 %) | 606 (1,8 %) | 281 (0,8 %) |
+| 23 décembre 2026, après le lot F355 | 34 483 | 33 612 (97,5 %) | 597 (1,7 %) | 274 (0,8 %) |
 
 ### Par type de carte (un terrain d'abord, une créature ensuite, puis le premier type qui s'applique)
 
 | Type | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| Creature | 18 998 | 18 754 (98,7 %) | 184 (1,0 %) | 60 (0,3 %) |
+| Creature | 18 998 | 18 767 (98,8 %) | 176 (0,9 %) | 55 (0,3 %) |
 | Instant | 3 829 | 3 788 (98,9 %) | 5 (0,1 %) | 36 (0,9 %) |
-| Sorcery | 3 583 | 3 527 (98,4 %) | 1 (0,0 %) | 55 (1,5 %) |
-| Artifact | 2 545 | 2 444 (96,0 %) | 91 (3,6 %) | 10 (0,4 %) |
-| Enchantment | 3 499 | 3 453 (98,7 %) | 30 (0,9 %) | 16 (0,5 %) |
+| Sorcery | 3 583 | 3 528 (98,5 %) | 1 (0,0 %) | 54 (1,5 %) |
+| Artifact | 2 545 | 2 445 (96,1 %) | 90 (3,5 %) | 10 (0,4 %) |
+| Enchantment | 3 499 | 3 454 (98,7 %) | 30 (0,9 %) | 15 (0,4 %) |
 | Land | 1 201 | 1 201 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
 | Planeswalker | 337 | 330 (97,9 %) | 7 (2,1 %) | 0 (0,0 %) |
 | Battle | 37 | 36 (97,3 %) | 1 (2,7 %) | 0 (0,0 %) |
@@ -42,18 +42,18 @@ ont leurs scripts à part). Trois états :
 
 | Structure | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| Une face | 33 565 | 32 699 (97,4 %) | 586 (1,7 %) | 280 (0,8 %) |
-| Plusieurs faces (transformables, modales, aventures…) | 918 | 897 (97,7 %) | 20 (2,2 %) | 1 (0,1 %) |
-| Légendaires | 4 638 | 4 541 (97,9 %) | 67 (1,4 %) | 30 (0,6 %) |
-| Non légendaires | 29 845 | 29 055 (97,4 %) | 539 (1,8 %) | 251 (0,8 %) |
+| Une face | 33 565 | 32 713 (97,5 %) | 579 (1,7 %) | 273 (0,8 %) |
+| Plusieurs faces (transformables, modales, aventures…) | 918 | 899 (97,9 %) | 18 (2,0 %) | 1 (0,1 %) |
+| Légendaires | 4 638 | 4 550 (98,1 %) | 61 (1,3 %) | 27 (0,6 %) |
+| Non légendaires | 29 845 | 29 062 (97,4 %) | 536 (1,8 %) | 247 (0,8 %) |
 
 ### Par longueur du script (nombre de lignes de capacités, déclencheurs, statiques, remplacements et mots-clés)
 
 | Script | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| 0–1 ligne | 14 672 | 14 253 (97,1 %) | 283 (1,9 %) | 136 (0,9 %) |
-| 2–3 lignes | 17 997 | 17 582 (97,7 %) | 285 (1,6 %) | 130 (0,7 %) |
-| 4–6 lignes | 1 738 | 1 690 (97,2 %) | 33 (1,9 %) | 15 (0,9 %) |
+| 0–1 ligne | 14 672 | 14 256 (97,2 %) | 281 (1,9 %) | 135 (0,9 %) |
+| 2–3 lignes | 17 997 | 17 592 (97,7 %) | 280 (1,6 %) | 125 (0,7 %) |
+| 4–6 lignes | 1 738 | 1 693 (97,4 %) | 31 (1,8 %) | 14 (0,8 %) |
 | 7 lignes ou plus | 76 | 71 (93,4 %) | 5 (6,6 %) | 0 (0,0 %) |
 
 ## Sur les cartes d'EDHREC
@@ -64,21 +64,21 @@ recoupent largement, sans être identiques.
 
 |  | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| **Cartes d'EDHREC** | 7 360 | 7 341 (99,7 %) | 12 (0,2 %) | 7 (0,1 %) |
-| Le reste du pool Forge | 27 123 | 26 255 (96,8 %) | 594 (2,2 %) | 274 (1,0 %) |
+| **Cartes d'EDHREC** | 7 360 | 7 356 (99,9 %) | 3 (0,0 %) | 1 (0,0 %) |
+| Le reste du pool Forge | 27 123 | 26 256 (96,8 %) | 594 (2,2 %) | 273 (1,0 %) |
 
 Pondérées par le nombre de decks qui les jouent (additionné sur ces cent pages, 179 692 461 places de deck) :
-**99,93 %** des places de deck sont tenues par une carte complète, 0,04 % par une partielle, 0,03 % par une injouable.
+**99,99 %** des places de deck sont tenues par une carte complète, 0,01 % par une partielle, 0,00 % par une injouable.
 
 ### Les cartes d'EDHREC, par type
 
 | Type | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| Creature | 3 242 | 3 225 (99,5 %) | 11 (0,3 %) | 6 (0,2 %) |
+| Creature | 3 242 | 3 238 (99,9 %) | 3 (0,1 %) | 1 (0,0 %) |
 | Instant | 773 | 773 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
 | Sorcery | 795 | 795 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
-| Artifact | 778 | 777 (99,9 %) | 1 (0,1 %) | 0 (0,0 %) |
-| Enchantment | 922 | 921 (99,9 %) | 0 (0,0 %) | 1 (0,1 %) |
+| Artifact | 778 | 778 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
+| Enchantment | 922 | 922 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
 | Land | 706 | 706 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
 | Planeswalker | 139 | 139 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
 | Battle | 5 | 5 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
@@ -87,43 +87,28 @@ Pondérées par le nombre de decks qui les jouent (additionné sur ces cent page
 
 | Carte | État | Ce qui manque |
 |---|---|---|
-| Opposition Agent | injouable | `param:Continuous.ControlOpponentsSearchingLibrary`, `param:Moved.FoundSearchingLibrary` |
-| Gollum, Obsessed Stalker | partielle | `param:Effect.Unique`, `defini:Opponent.HasCardsInCommand_Effect.namedDamaged` |
-| Quicksilver Elemental | partielle | `param:Effect.RememberLKI` |
 | Deadpool, Trading Card | partielle | `api:ExchangeTextBox` |
-| Grell Philosopher | injouable | `param:Continuous.ManaConversion Blue->AnyColor`, `param:Effect.RememberLKI` |
-| Gonti, Night Minister | injouable | `param:Dig.ForceReveal`, `param:Dig.DefinedExiler` |
-| Gogo, Master of Mimicry | partielle | `param:CopySpellAbility.CantCopy` |
-| Tamiyo, Upriser Crowned | injouable | `param:DamageDoneOnce.CheckDefinedPlayer`, `param:DamageDoneOnce.NoResolvingCheck` |
-| Nils, Discipline Enforcer | injouable | `param:CantAttackUnless.RememberingAttacker` |
-| Master of the Wild Hunt | partielle | `param:DealDamage.DividerOnResolution` |
 | "Lifetime" Pass Holder | partielle | `param:RolledDie.RolledToVisitAttractions` |
 | Xenosquirrels | partielle | `kw:After you roll a die, you may remove a +1/+1 counter from Xenosquirrels. If you do, increase or decrease the result by 1.` |
-| Rebbec, Architect of Ascension | partielle | `param:Continuous.KeywordDefined` |
-| Mila, Crafty Companion | partielle | `param:Effect.sVars` |
-| Ghostly Dancers | partielle | `param:UnlockDoor.Choices`, `filtre:FullyUnlocked` |
-| Deification | injouable | `param:RemoveCounter.Result`, `param:RemoveCounter.IsDamage`, `param:RemoveCounter.ReplaceWith` |
 | Chira, All In | injouable | `param:DiscardedAll.Random`, `param:BecomesTargetOnce.ValidCause`, `param:BecomesTargetOnce.Random`, `param:FacesDilemma.Random`, `trig:FlippedCoinOnce`, `param:FlippedCoinOnce.ValidPlayer` |
-| Hela, Mistress of Darkness | partielle | `param:LifeLost.ResolvedLimit`, `construction:Vengeance` |
-| The Holodeck | partielle | `construction:Continuous` |
 
 ## Ce qui manque
 
-391 des 887 cartes non complètes n'ont **qu'un seul élément** inconnu (44,1 %) ; parmi celles d'EDHREC,
-10 sur 19.
+384 des 871 cartes non complètes n'ont **qu'un seul élément** inconnu (44,1 %) ; parmi celles d'EDHREC,
+3 sur 4.
 
 ### Par famille d'élément (nombre de cartes non complètes qui en portent au moins un)
 
 | Famille | Toutes les cartes | Cartes d'EDHREC | Ce que c'est |
 |---|---|---|---|
-| `param` | 496 | 16 | un paramètre d'effet ou de statique |
+| `param` | 480 | 2 | un paramètre d'effet ou de statique |
 | `trig` | 322 | 1 | un déclencheur |
-| `construction` | 194 | 2 | une construction refusée |
+| `construction` | 192 | 0 | une construction refusée |
 | `kw` | 103 | 1 | un mot-clé |
 | `api` | 101 | 1 | un effet entier |
-| `filtre` | 65 | 1 | une propriété de filtre |
+| `filtre` | 64 | 0 | une propriété de filtre |
 | `expr` | 50 | 0 | une quantité calculée |
-| `defini` | 28 | 1 | une désignation |
+| `defini` | 27 | 0 | une désignation |
 | `repl` | 9 | 0 | un remplacement |
 | `kwval` | 8 | 0 | une valeur de mot-clé |
 | `cout` | 5 | 0 | un morceau de coût |
@@ -141,17 +126,17 @@ pour un seul mécanisme ici.
 | Archenemy (SetInMotion, Scheme) | 101 | 0 |
 | Un-sets et attractions (Sticker, Contraption, Attraction) | 184 | 1 |
 | Conspiracy (Hidden agenda, choix au draft) | 15 | 0 |
-| Tout le reste | 385 | 18 |
+| Tout le reste | 369 | 3 |
 
 Les cartes de l'Alchemy, de Planechase, d'Archenemy, de Conspiracy et des Un-sets ne se jouent pas dans un deck Commander classique : elles font
-502 des 887 cartes non complètes, et presque rien de celles d'EDHREC.
+502 des 871 cartes non complètes, et presque rien de celles d'EDHREC.
 
 ### Les trente éléments qui bloquent le plus de cartes, toutes cartes confondues
 
 | Élément | Cartes | Exemples |
 |---|---|---|
 | `trig:ChaosEnsues` | 158 | Academy at Tolaria West ; Agyrem ; Akoum |
-| `construction:Continuous` | 87 | Assemble the Rank and Vile ; Bant ; Besieged Viking Village |
+| `construction:Continuous` | 86 | Assemble the Rank and Vile ; Bant ; Besieged Viking Village |
 | `param:SetInMotion.ValidCard` | 84 | A Display of My Dark Power ; A Premonition of Your Demise ; A Reckoning Approaches |
 | `trig:SetInMotion` | 84 | A Display of My Dark Power ; A Premonition of Your Demise ; A Reckoning Approaches |
 | `trig:PlaneswalkedTo` | 62 | Agyrem ; Amy's Home ; Antarctic Research Base |

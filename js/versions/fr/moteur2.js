@@ -103,6 +103,8 @@ Object.assign(VERSION_FR, {
   'qv.bande': "Regroupement : qui rejoint la bande de {carte} ? (au plus une créature sans regroupement)",
   'qv.bandeAvec': "Qui rejoint la bande de {carte} ?",
   'qv.chercher': "Chercher",
+  'qv.chercherPour': "Chercher pour {jo}",
+  'jn.fouilleDetournee': "{jo} détourne la fouille et exile {carte}",
   'qv.choisirPourAdversaire': "Choisir les cartes de l'adversaire",
   'qv.prendre': "Prendre",
   'qv.copier': "Copier",

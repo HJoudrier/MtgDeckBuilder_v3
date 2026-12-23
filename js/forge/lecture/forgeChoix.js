@@ -137,7 +137,9 @@ forgeEffet('ChooseCard', ['Choices', 'ChoiceZone', 'Amount', 'Mandatory', 'Remem
 forgeEffet('GenericChoice', ['Choices', 'ShowChoice', 'TempRemember'], function* (P, t, env) {
   const j = joueursForge(P, t, env)[0];
   if (j == null) return;
-  const modes = env.op.modes;
+  /* Un choix que sa propre condition écarte (« unlock a locked door of a Room you control », sans Room) ne se propose pas. */
+  const tenus = env.op.modes.filter(m => { const t0 = m.effet.ops[0] && m.effet.ops[0].t; return !t0 || !t0.IsPresent || conditionForge(P, t0, env); });
+  const modes = tenus.length ? tenus : env.op.modes;
   /* Celui qui choisit pour un adversaire prend ce qui le gêne le moins. */
   /* Un mode qu'on doit payer pour qu'il ait lieu, et qu'on ne peut pas
      payer, ne vaut rien. */
