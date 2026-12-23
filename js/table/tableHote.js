@@ -98,7 +98,7 @@ function signePublic(P) {
 
 /* Le siège moteur d'une source choisie au salon : un deck de l'atelier, ou les fiches reçues d'un invité. */
 function siegeDeSource(s) {
-  if (s.fiches) return siegeDepuisFiches(s.nom, s.fiches.format, s.fiches.cartes, s.fiches.commandants, s.fiches.comportements);
+  if (s.fiches) return siegeDepuisFiches(s.nom, s.fiches.format, s.fiches.cartes, s.fiches.commandants, s.fiches.comportements, s.fiches.reserve);
   const siege = siegeDeck(cleDeSource(s.deck));
   if (siege) siege.nom = s.nom || siege.nom;
   return siege;
@@ -116,7 +116,7 @@ function reglageMana(mode) {
 async function commenceTable() {
   const sources = TABLE.sieges;
   await chargeSimCartes();
-  const manquent = sources.filter(s => !s.fiches).map(siegeDeSource).filter(Boolean).flatMap(x => x.manquantes);
+  const manquent = sources.filter(s => !s.fiches).map(siegeDeSource).filter(Boolean).flatMap(x => [...x.manquantes, ...(x.reserveManquante || [])]);
   if (manquent.length) { toast(t('simu.scryfall', {n: manquent.length})); await chercheFichesScryfall([...new Set(manquent)]); }
   sources.forEach(s => { s.fiches = fichesDeSource(s); });
   /* Les visuels de toute la table, jetons et emblèmes compris, dès le début (js/interface/visuelsLocaux.js). */

@@ -37,8 +37,8 @@ function bilanCouverture(entrees, manquantes) {
 }
 
 /* Un siège à partir d'une liste `[[nom, quantité]]` et de commandants. */
-function siegeDepuisListe(nom, format, liste, commandants, resout = ficheParNom, comportement = comportementDe) {
-  const cartes = [], manquantes = [], entrees = [], cmds = [];
+function siegeDepuisListe(nom, format, liste, commandants, resout = ficheParNom, comportement = comportementDe, reserve = []) {
+  const cartes = [], manquantes = [], entrees = [], cmds = [], res = [], sansFiche = [];
   for (const [n, q] of liste) {
     const f = resout(n);
     if (!f) { manquantes.push(n); continue; }
@@ -53,19 +53,25 @@ function siegeDepuisListe(nom, format, liste, commandants, resout = ficheParNom,
     cmds.push(def);
     entrees.push({nom: f.nom, n: 1, def, fiche: f, cmd: true});
   }
-  return {nom, format, vie: vieDuFormat(format), cartes, commandants: cmds, manquantes,
+  /* La réserve ne compte pas dans la couverture : elle n'est pas dans le deck, elle attend qu'une carte l'appelle. */
+  for (const [n, q] of reserve) {
+    const f = resout(n);
+    if (f) res.push({def: definitionDe(f, comportement(f.nom)), n: q}); else sansFiche.push(n);
+  }
+  return {nom, format, vie: vieDuFormat(format), cartes, commandants: cmds, reserve: res, reserveManquante: sansFiche, manquantes,
     couverture: bilanCouverture(entrees, manquantes)};
 }
 
 /* Un siège bâti sur les fiches qu'un invité a envoyées : l'hôte ne lit ni
    son `S` ni son archive, il joue les cartes telles que l'invité les connaît,
    avec les comportements que l'invité a écrits pour elles. */
-function siegeDepuisFiches(nom, format, cartes, commandants, comportements) {
+function siegeDepuisFiches(nom, format, cartes, commandants, comportements, reserve = []) {
   const parNom = new Map();
   cartes.forEach(([f]) => parNom.set(f.nom, f));
   commandants.forEach(f => parNom.set(f.nom, f));
+  reserve.forEach(([f]) => parNom.set(f.nom, f));
   const comp = n => { const c = (comportements || {})[n]; return typeof c === 'string' && c.trim() ? c : undefined; };
-  return siegeDepuisListe(nom, format, cartes.map(([f, n]) => [f.nom, n]), commandants.map(f => f.nom), n => parNom.get(n) || null, comp);
+  return siegeDepuisListe(nom, format, cartes.map(([f, n]) => [f.nom, n]), commandants.map(f => f.nom), n => parNom.get(n) || null, comp, reserve.map(([f, n]) => [f.nom, n]));
 }
 
 /* Les fiches d'un deck de l'atelier, telles qu'un invité les envoie à
@@ -76,22 +82,32 @@ function fichesDeDeck(cle) {
   const d = S.decks[cle];
   if (!d) return null;
   const cmd = (FORMATS[d.format] || {}).commander && d.commander ? [d.commander] : [];
-  return fichesDeListe(d.nom, d.format, [...d.deck].filter(([n]) => !cmd.includes(n)), cmd);
+  return fichesDeListe(d.nom, d.format, [...d.deck].filter(([n]) => !cmd.includes(n)), cmd, reserveDuDeck(d));
 }
 
 /* Les fiches d'une liste `[[nom, quantité]]` et de ses commandants. */
-function fichesDeListe(nom, format, liste, commandants) {
-  const cartes = [], cmds = [], manquantes = [], comportements = {};
+function fichesDeListe(nom, format, liste, commandants, res = []) {
+  const cartes = [], cmds = [], reserve = [], manquantes = [], comportements = {};
   const prends = n => { const f = ficheParNom(n); if (!f) manquantes.push(n); else if (comportementDe(f.nom)) comportements[f.nom] = comportementDe(f.nom); return f; };
   liste.forEach(([n, q]) => { const f = prends(n); if (f) cartes.push([f, q]); });
   commandants.forEach(n => { const f = prends(n); if (f) cmds.push(f); });
-  return {nom, format, cartes, commandants: cmds, comportements, manquantes};
+  res.forEach(([n, q]) => { const f = prends(n); if (f) reserve.push([f, q]); });
+  return {nom, format, cartes, commandants: cmds, reserve, comportements, manquantes};
 }
 
 /* Les fiches d'une source du salon : un deck, ou ce qu'un invité a envoyé. */
 function fichesDeSource(s) {
   if (s.fiches) return s.fiches;
   return fichesDeDeck(cleDeSource(s.deck));
+}
+
+/* La réserve qu'un deck apporte à la table : seulement si l'une de ses cartes va chercher « hors de la partie » ou fait apprendre. Un deck
+   qui n'y touche jamais garde ainsi ses parties, sa signature et ses fiches à demander telles qu'elles étaient. */
+const APPELLE_RESERVE = /outside the game|\blearn\b/i;
+function reserveDuDeck(d) {
+  if (!d || !(d.sideboard instanceof Map) || !d.sideboard.size) return [];
+  const appelle = n => { const c = find(n), f = c && c.text ? null : ficheSansForge(n); return APPELLE_RESERVE.test((c && c.text) || (f && f.texte) || ''); };
+  return [...d.deck.keys(), d.commander].filter(Boolean).some(appelle) ? [...d.sideboard].filter(([, n]) => n > 0) : [];
 }
 
 /* Le siège d'un deck de l'atelier. Son commandant ne joue comme tel que si
@@ -102,14 +118,14 @@ function siegeDeck(cle) {
   const fmtCmd = (FORMATS[d.format] || {}).commander;
   const cmd = fmtCmd && d.commander ? [d.commander] : [];
   const liste = [...d.deck].filter(([n]) => !cmd.includes(n));
-  return siegeDepuisListe(d.nom, d.format, liste, cmd);
+  return siegeDepuisListe(d.nom, d.format, liste, cmd, undefined, undefined, reserveDuDeck(d));
 }
 
 /* Les noms qu'aucune source ne connaît encore, pour toute une table. */
 function nomsManquants(cfg) {
   const noms = [];
   const d = S.decks[cfg.deck];
-  if (d) [...d.deck.keys(), d.commander].filter(Boolean).forEach(n => { if (!ficheParNom(n)) noms.push(n); });
+  if (d) [...d.deck.keys(), d.commander, ...reserveDuDeck(d).map(([n]) => n)].filter(Boolean).forEach(n => { if (!ficheParNom(n)) noms.push(n); });
   cfg.sieges.forEach(k => nomsDeSource(k).forEach(n => { if (!ficheParNom(n)) noms.push(n); }));
   return [...new Set(noms)];
 }

@@ -206,9 +206,8 @@ forgeEffet('Endure', ['Num'], function* (P, t, env) {
   else yield* creeJetonsForge(P, [defJetonCreature('Spirit', 'spirit', n, n, ['W'])], 1, [env.ctrl], false, env, false);
 }, (t, op) => { op.op = 'forge'; op.hostile = false; });
 
-/* Apprendre : la réserve de leçons hors de la partie n'existe pas ici,
-   reste « défausser une carte pour en piocher une » — simplification
-   annoncée. L'IA le fait pour se défaire d'un terrain de trop. */
+/* Apprendre sans leçon en réserve (js/forge/regles/forgeReserve.js) :
+   reste « défausser une carte pour en piocher une ». L'IA le fait pour se défaire d'un terrain de trop. */
 forgeEffet('Learn', [], function* (P, t, env) {
   const j = env.ctrl, J = P.joueurs[j];
   if (!J.main.length) return;

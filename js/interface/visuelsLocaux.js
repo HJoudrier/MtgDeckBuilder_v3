@@ -149,7 +149,7 @@ function oublieVisuels(gardes) {
 /* Ce qu'une partie montrera : les cartes et commandants de chaque siège,
    et les jetons et emblèmes qu'ils savent créer. */
 function visuelsDePartie(sources) {
-  const fiches = sources.flatMap(s => s.fiches ? [...s.fiches.cartes.map(([f]) => f), ...s.fiches.commandants] : []);
+  const fiches = sources.flatMap(s => s.fiches ? [...s.fiches.cartes.map(([f]) => f), ...s.fiches.commandants, ...(s.fiches.reserve || []).map(([f]) => f)] : []);
   return {noms: [...new Set(fiches.map(f => f.nom))], jetons: fiches.flatMap(jetonsDeFiche)};
 }
 

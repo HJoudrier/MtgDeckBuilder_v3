@@ -56,7 +56,6 @@ const FORGE_REECRITURES = [
   /* Quicksilver Elemental, Grell Philosopher : la créature visée, qu'elle soit encore là ou non, donne ses capacités. */
   [/^((?:A|SVar:\w+):(?:AB|DB)\$ Effect \|.*)RememberLKI\$ Targeted(?=[^]*GainsAbilitiesOfDefined\$ RememberedLKI)/m, '$1RememberObjects$$ Targeted'],
   /* The Holodeck : une partie n'a pas de réserve, rien n'y vient « de l'extérieur » ; reste le cimetière. */
-  [/^(S:Mode\$ Continuous \|.*MayPlay\$ True.*AffectedZone\$ )Sideboard,Graveyard/m, '$1Graveyard'],
   /* Rebbec : « each mana value among artifacts you control » se juge source par source. */
   [/AddKeyword\$ Protection from EachCMCAmongDefined \| KeywordDefined\$ Artifact\.YouCtrl/, 'AddKeyword$$ Protection:Card.valeurParmiArtefacts'],
   /* Young Necromancer : « two cards », sans majuscule, n'est pas un genre de carte. */

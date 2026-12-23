@@ -50,7 +50,7 @@ function reprendTable() {
     return x;
   });
   prechargeVisuelsTable(TABLE.sieges);
-  const sieges = TABLE.sieges.map(s => ({...siegeDepuisFiches(s.nom, s.fiches.format, s.fiches.cartes, s.fiches.commandants, s.fiches.comportements), nom: s.nom}));
+  const sieges = TABLE.sieges.map(s => ({...siegeDepuisFiches(s.nom, s.fiches.format, s.fiches.cartes, s.fiches.commandants, s.fiches.comportements, s.fiches.reserve), nom: s.nom}));
   /* Une partie rangée avant les questions « voir » — celles de la pile, puis celles du combat — se rejoue sans elles. */
   /* Une partie rangée avant le paiement manuel n'en connaît aucun. */
   const mana = d.mana || sieges.map(() => ({}));

@@ -21,7 +21,9 @@ function nomDeSiege(k) { return (S.decks[cleDeSource(k)] || {}).nom; }
 function signatureDeck(cle) {
   const d = S.decks[cle];
   if (!d) return '';
-  return empreinte(d.format + '|' + (d.commander || '') + '|' + [...d.deck].map(([n, q]) => q + n).sort().join(','));
+  /* La réserve ne change les parties que d'un deck qui y puise (js/simulation/simPreparation.js). */
+  const r = reserveDuDeck(d).map(([n, q]) => q + n).sort().join(',');
+  return empreinte(d.format + '|' + (d.commander || '') + '|' + [...d.deck].map(([n, q]) => q + n).sort().join(',') + (r ? '|' + r : ''));
 }
 
 function signatureSource(k) { return signatureDeck(cleDeSource(k)); }
@@ -31,7 +33,7 @@ function siegeSource(k) { return siegeDeck(cleDeSource(k)); }
 /* Les noms de cartes d'une source, commandant compris. */
 function nomsDeSource(k) {
   const d = S.decks[cleDeSource(k)];
-  return d ? [...d.deck.keys(), d.commander].filter(Boolean) : [];
+  return d ? [...d.deck.keys(), d.commander, ...reserveDuDeck(d).map(([n]) => n)].filter(Boolean) : [];
 }
 
 /* Un deck vide ne se joue pas. */

@@ -109,9 +109,11 @@ function collecteDeclencheurs(P) {
           P.unefois.add(cle);
         }
         if (s.zone === 'effet') {
+          /* Épuisée par un évènement de ce même lot. */
+          if (s.boon === 0) return;
           P.enAttente.push({src: s.srcId, lki: s, ctrl: s.ctrl, cap, evt: e, memo: s.memo, memoJ: s.memoJ});
           /* Une faveur à usage unique (`Boon$ True`, Loch Larent) disparaît à son premier déclenchement. */
-          if (s.boon) { s.boon = false; P.effets = P.effets.filter(x => x !== s); P.ver++; }
+          if (s.boon && --s.boon <= 0) { s.boon = 0; P.effets = P.effets.filter(x => x !== s); P.ver++; }
         }
         else {
           /* Panharmonicon : la même capacité, une fois de plus par statique. */

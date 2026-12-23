@@ -135,4 +135,5 @@ Object.assign(VERSION_FR, {
   'qv.impair': "Impair",
   'q.pairOuImpair': "Choisir pair ou impair",
   'qv.apparier': "Apparier",
+  'qv.prendreLecon': "Prendre une leçon de la réserve",
 });

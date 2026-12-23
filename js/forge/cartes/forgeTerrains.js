@@ -192,10 +192,15 @@ degageObjet = (g => function (P, o) {
   g(P, o);
 })(degageObjet);
 
-/* `Effect | Boon$ True` : un effet à usage unique, que son premier déclenchement défait (js/jeu/jeuDeclencheurs.js). */
+/* `Effect | Boon$ True` : un effet à usage unique, que son premier déclenchement défait (js/jeu/jeuDeclencheurs.js) ; `BoonAmount$ N` sur son déclencheur en
+   donne N (« a three-time boon », Merfolk Tunnel-Guide). */
+function usagesFaveur(env, t) {
+  const e = env.op.face && forgeTable(env.op.face.svars[String(t.Triggers || '').split(',')[0].trim()] || '');
+  return (e && +e.BoonAmount) || 1;
+}
 FORGE_API.Effect.gen = (g => function* (P, t, env) {
   const n = (P.effets || []).length;
   yield* g(P, t, env);
-  if (t.Boon === 'True' && P.effets && P.effets.length > n) P.effets[P.effets.length - 1].boon = true;
+  if (t.Boon === 'True' && P.effets && P.effets.length > n) P.effets[P.effets.length - 1].boon = usagesFaveur(env, t);
 })(FORGE_API.Effect.gen);
 forgeSait('param', 'Effect.Boon', 'Scry.GameActivationLimit');

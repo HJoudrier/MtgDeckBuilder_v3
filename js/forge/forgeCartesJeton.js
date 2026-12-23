@@ -18,7 +18,14 @@ FORGE_API.MakeCard.gen = (g => function* (P, t, env) {
     for (let k = 0; k < n; k++) yield* g(P, {...t, Amount: undefined}, env);
     return;
   }
-  const def = t.Name ? defNommee(t.Name) : null;
+  /* Un double, plusieurs noms, un grimoire : js/forge/motsCles/forgeConjure.js sait les tirer et les ranger. Sans rang dit, la
+     bibliothèque se mélange ensuite (« conjure the Power Nine into your library, then shuffle », Oracle of the Alpha). */
+  if (!t.Name || t.DefinedName || t.Names || t.Spellbook) {
+    yield* g(P, t, env);
+    if (t.Zone === 'Library' && t.LibraryPosition == null) for (const j of joueursForge(P, t, env)) { melangeHasard(P.rng, P.joueurs[j].bibliotheque); P.ver++; }
+    return;
+  }
+  const def = defNommee(t.Name);
   if (!def) { jn(P, 'jn.sansScript', {carte: t.Name}); return; }
   for (const j of joueursForge(P, t, env)) for (let k = 0; k < n; k++) {
     const o = conjure(P, j, def);

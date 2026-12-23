@@ -101,7 +101,7 @@ coutSort = (g => function (P, j, o, depuis, imprime) {
   let c = g(P, j, o, depuis, imprime);
   for (const {src, s} of statiquesMode(P, 'ReduceCost')) {
     const t = s.t;
-    if (!t.Color || t.IgnoreGeneric !== 'True' || src.id === o.id || (t.Type && t.Type !== 'Spell') || t.ValidTarget || t.Cost) continue;
+    if (!t.Color || t.IgnoreGeneric !== 'True' || src.id === o.id || (t.Type && t.Type !== 'Spell') || t.ValidTarget || t.Cost || /IsTargeting/.test(t.ValidSpell || '')) continue;
     if ((t.Activator === 'You' && j !== src.ctrl) || (t.Activator === 'Opponent' && j === src.ctrl)) continue;
     if (t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src, zoneDeLancement(o), envCout(src, s))) continue;
     const env = envCout(src, s);
