@@ -82,6 +82,9 @@ function maxX(P, j, cout, pour) {
   return x;
 }
 
+/* Ce que les cibles prises ôtent au mana de couleur du sort : rien, tant qu'aucune carte ne le dit. */
+function coutColoreVise(P, j, o, effets, cout) { return cout; }
+
 /* Lancer un sort. Rend vrai s'il est allé sur la pile. */
 function* lanceSort(P, j, a) {
   const J = P.joueurs[j], o0 = obj(P, a.id);
@@ -148,6 +151,8 @@ function* lanceSort(P, j, a) {
   const garde = coutDeGarde(P, j, effets) - reductionParCibles(P, j, s, effets);
   const gen = Math.max(0, cout0.generique + garde);
   let cout = garde ? {...cout0, generique: gen, total: cout0.total + gen - cout0.generique} : cout0;
+  /* Du mana de couleur en moins selon les cibles (Head of the Class, js/forge/cartes/forgeDerniersO.js). */
+  cout = coutColoreVise(P, j, s, effets, cout);
   /* Strive : plus cher pour chaque cible de plus (js/forge/motsCles/forgeMotsClesD.js). */
   if (d.strive) cout = coutStrive(P, j, s, d, effets, cout, x);
   /* Escalate qui s'engage plutôt que de payer du mana (js/forge/cartes/forgeRituelsE.js). */

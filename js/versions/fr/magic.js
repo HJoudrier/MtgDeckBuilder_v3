@@ -79,6 +79,7 @@ Object.assign(VERSION_FR, {
   'zone.depuis.exil': "l'exil",
   'zone.depuis.cimetiere': "le cimetière",
   'zone.depuis.bibliotheque': "la bibliothèque",
+  'zone.depuis.reserve': "la réserve",
   'act.suffixe': p => [p.z, p.v].filter(Boolean).map(x => ' (' + t(x) + ')').join(''),
   'act.prepareNom': "{nom}, préparé",
   'act.prepare': "préparé",

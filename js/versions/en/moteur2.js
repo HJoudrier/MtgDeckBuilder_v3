@@ -135,4 +135,5 @@ Object.assign(VERSION_EN, {
   'qv.impair': "Odd",
   'q.pairOuImpair': "Choose odd or even",
   'qv.apparier': "Pair",
+  'qv.prendreLecon': "Take a Lesson from the sideboard",
 });
