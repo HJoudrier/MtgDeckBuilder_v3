@@ -40,7 +40,6 @@ function peutBloquer(P, b, a) {
   return true;
 }
 
-/* Déclarer les attaquants (règle 508). Rend leur nombre. */
 /* « Whenever you attack a player » se juge joueur par joueur : deux adversaires
    attaqués, deux déclenchements, chacun ne voyant que ses attaquants. */
 function emetParDefenseur(P, j) {
@@ -53,6 +52,7 @@ function emetParDefenseur(P, j) {
   for (const l of lots.values()) emet(P, {t: 'attaquantsContre', joueur: j, ...l});
 }
 
+/* Déclarer les attaquants (règle 508). Rend leur nombre. */
 function* declareAttaquants(P) {
   const j = P.actif;
   const cands = champDe(P, j).filter(o => peutAttaquer(P, o)).map(o => o.id);

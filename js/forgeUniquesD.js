@@ -67,12 +67,12 @@ FORGE_MODES.ChangesZoneAll = (j => (P, t, e, s, env) => {
 /* —— La prochaine capacité, copiée ——————————————————————————————————— */
 
 /* Une capacité d'épuisement (`Activated.Exhaust`) : l'évènement porte la capacité activée (js/jeuActions.js). */
-capaciteActivee = (g => function (v, e) {
-  return String(v).split(',').some(x => !/[.+]Exhaust\b/.test(x) ? g(x, e) : !!(e.cap && epuisable(e.cap)) && g(x.replace(/[.+]Exhaust\b/, ''), e));
+capaciteActivee = (g => function (v, e, s) {
+  return String(v).split(',').some(x => !/[.+]Exhaust\b/.test(x) ? g(x, e, s) : !!(e.cap && epuisable(e.cap)) && g(x.replace(/[.+]Exhaust\b/, ''), e, s));
 })(capaciteActivee);
 /* « Copy the next loyalty ability you activate » : `SpellAbilityCast` écartait les capacités de loyauté. */
 FORGE_MODES.SpellAbilityCast = (j => (P, t, e, s, env) => {
-  if (e.t === 'active' && e.loyaute && /(^|[.+,])Loyalty\b/.test(t.ValidSA || '')) return capaciteActivee(t.ValidSA, e) && joueurOuRien(P, e.joueur, t.ValidActivatingPlayer, s, env);
+  if (e.t === 'active' && e.loyaute && /(^|[.+,])Loyalty\b/.test(t.ValidSA || '')) return capaciteActivee(t.ValidSA, e, s) && joueurOuRien(P, e.joueur, t.ValidActivatingPlayer, s, env);
   return j(P, t, e, s, env);
 })(FORGE_MODES.SpellAbilityCast);
 

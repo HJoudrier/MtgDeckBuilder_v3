@@ -1273,6 +1273,36 @@ sequenceDiagram
 Un échec rend le deck d'avant (`S.deckActif` repose, le dossier neuf est supprimé). Une collection trop
 courte donne un deck incomplet, annoncé tel quel dans le message ; rien n'est acheté.
 
+### 3.33 Déclarer les attaquants
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T as jeuTour.js
+    participant C as jeuCombat.js
+    participant I as forgeInterdits.js
+    participant B as jeuBandes.js
+    participant E as emet()
+    participant J as joueur ou IA
+
+    T->>C: declareAttaquants(P)
+    C-->>J: question « attaquants » (créatures, défenseurs)
+    J-->>C: paires créature → défenseur
+    C->>I: attaquePermise() — « ne peut pas attaquer ce joueur »
+    C->>C: incitations, attaques forcées, limiteAttaquants()
+    C->>C: paieTaxesAttaque(), exertsAttaque()
+    C->>B: formeBandes()
+    loop chaque attaquant
+        C->>C: engageObjet(), sauf vigilance
+        C->>E: « attaque » (créature, défenseur, rang)
+    end
+    C->>E: « attaquants » — une fois pour toute la déclaration
+    C->>E: « attaquantsContre » — une fois par joueur ou planeswalker attaqué
+```
+
+Trois évènements, parce que les cartes comptent de trois façons : par créature (« whenever ~ attacks »),
+par déclaration (« whenever you attack »), par joueur attaqué (« whenever you attack a player »).
+
 ## 4. Ce qui périme quoi
 
 Un même clic coûte parfois rien, parfois la notation de vingt mille cartes. Trois mémos l'expliquent,

@@ -112,6 +112,8 @@ Object.assign(VERSION_EN, {
   'jn.mise': "{jo} bids {n}",
   'q.miseVie': "Bid how much life? (current bid: {n})",
   'qv.passeMise': "Do not top the bid",
+  'q.jetonsAuChoix': "Which tokens to create?",
+  'qv.jetonsPrevus': "The original ones",
   'jn.sauteTour': "{jo} skips their turn",
   'jn.retourneMain': "{carte} returns to hand",
   'jn.lance': "{jo} casts {carte}",

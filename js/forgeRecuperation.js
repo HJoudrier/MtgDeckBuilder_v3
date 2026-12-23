@@ -12,10 +12,10 @@
 forgeSait('kw', 'Recover');
 
 motCleForge = (g => function (def, k, face, jetons) {
-  const m = /^Recover:([\dWUBRGCX ]+)$/.exec(k);
+  const m = /^Recover:([\dWUBRGCX ]+|PayLife<X(?=\/[^>]*>$))/.exec(k);
   if (!m) return g(def, k, face, jetons);
   return synthese(def, face, jetons, 'Recuperation',
     {Mode: 'ChangesZone', Origin: 'Battlefield', Destination: 'Graveyard', ValidCard: 'Creature.YouOwn+Other', TriggerZones: 'Graveyard'},
-    `DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | Defined$ Self | UnlessCost$ ${m[1]} | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ RecuperationExil`,
+    `DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | Defined$ Self | UnlessCost$ ${m[1]}${/</.test(m[1]) ? '>' : ''} | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ RecuperationExil`,
     {RecuperationExil: 'DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | Defined$ Self'});
 })(motCleForge);
