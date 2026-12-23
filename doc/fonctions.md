@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2644 fonctions**, 620 modules, 4044 Ko de JavaScript.
+**2646 fonctions**, 623 modules, 4057 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -125,7 +125,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDescripteurs.js`](#jsforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
 | [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 182 |
 | [`forgeExprB.js`](#jsforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
-| [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 7 | 172 |
+| [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 7 | 174 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
 | [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 155 |
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 239 |
@@ -149,7 +149,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDurees.js`](#jsforgedureesjs) | Ce qui dure sur un objet, et les attributs | 7 | 146 |
 | [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 210 |
 | [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 128 |
-| [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 10 | 151 |
+| [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 10 | 153 |
 | [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 129 |
 | [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 12 | 254 |
 | [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 35 | 316 |
@@ -243,7 +243,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDefausseDefinie.js`](#jsforgedefaussedefiniejs) | Défausser des cartes désignées | 0 | 22 |
 | [`forgeExprE.js`](#jsforgeexprejs) | Des quantités de choix et de seuils | 0 | 30 |
 | [`forgeManaChaque.js`](#jsforgemanachaquejs) | « X de l'une ou X de l'autre » | 1 | 66 |
-| [`forgeMarqueursC.js`](#jsforgemarqueurscjs) | Marqueurs et dés : des paramètres de plus | 0 | 63 |
+| [`forgeMarqueursC.js`](#jsforgemarqueurscjs) | Marqueurs et dés : des paramètres de plus | 0 | 65 |
 | [`forgeFouilles.js`](#jsforgefouillesjs) | Fouiller, chercher : ce que le moteur en dit | 0 | 46 |
 | [`jeuRevelations.js`](#jsjeurevelationsjs) | Montrer toutes les cartes révélées | 2 | 42 |
 | [`forgeDes.js`](#jsforgedesjs) | Des dés de plus | 0 | 46 |
@@ -444,6 +444,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresM.js`](#jsforgeraresmjs) | Des échéances et des échanges que peu de cartes demandent | 3 | 213 |
 | [`forgeRaresN.js`](#jsforgeraresnjs) | Ce qu'une carte devient pour un temps | 6 | 264 |
 | [`forgeExprK.js`](#jsforgeexprkjs) | Les comptes qui valaient toujours zéro | 6 | 163 |
+| [`forgeFiltresI.js`](#jsforgefiltresijs) | Les filtres que la couverture tenait et que rien | 2 | 130 |
+| [`forgeDefausseModes.js`](#jsforgedefaussemodesjs) | Trois façons de défausser qui ne faisaient rien | 0 | 37 |
+| [`forgeExilAvec.js`](#jsforgeexilavecjs) | Ce qu'une carte exile en creusant, elle l'a exilé | 0 | 24 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1959,7 +1962,7 @@ Les capacités de mana qu'on paie autrement qu'en mana. *4 fonctions, 77 lignes,
 
 ## js/jeuDurees.js
 
-Ce qui dure : effets, déclencheurs retardés, retours. *11 fonctions, 162 lignes, 7.5 Ko.*
+Ce qui dure : effets, déclencheurs retardés, retours. *11 fonctions, 162 lignes, 7.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2296,7 +2299,7 @@ Les expressions de Forge, suite : la mémoire, les. *7 fonctions, 165 lignes, 11
 
 ## js/forgeDefini.js
 
-Ce que `Defined$` désigne. *7 fonctions, 172 lignes, 11 Ko.*
+Ce que `Defined$` désigne. *7 fonctions, 174 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2311,6 +2314,7 @@ Ce que `Defined$` désigne. *7 fonctions, 172 lignes, 11 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `FORGE_DEFINIS` | — |
+| `DEFINIS_AVANT_CIBLE` | — |
 
 ## js/forgeDesignations.js
 
@@ -2653,7 +2657,7 @@ La pioche remplacée, Dredge, Miracle. *7 fonctions, 128 lignes, 6.7 Ko.*
 
 ## js/forgeDeclencheurs.js
 
-Quand une capacité déclenchée de Forge se. *10 fonctions, 151 lignes, 9.8 Ko.*
+Quand une capacité déclenchée de Forge se. *10 fonctions, 153 lignes, 9.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3674,7 +3678,7 @@ Des quantités de choix et de seuils. *0 fonctions, 30 lignes, 1.6 Ko.*
 
 ## js/forgeMarqueursC.js
 
-Marqueurs et dés : des paramètres de plus. *0 fonctions, 63 lignes, 3.4 Ko.*
+Marqueurs et dés : des paramètres de plus. *0 fonctions, 65 lignes, 3.7 Ko.*
 
 ## js/forgeFouilles.js
 
@@ -5468,6 +5472,29 @@ Les comptes qui valaient toujours zéro. *6 fonctions, 163 lignes, 11 Ko.*
 | `AU_LANCEMENT` | Ce qu'un sort devra savoir de l'instant où il a été lancé, compté avant que rien ne change. |
 | `PLUSIEURS_ZONES` | —— Les comptes ———————————————————————————————————————————————————————————————— |
 | `VRAI_OU_FAUX` | — |
+
+## js/forgeFiltresI.js
+
+Les filtres que la couverture tenait et que rien. *2 fonctions, 130 lignes, 8.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `defenseursDesRetenus(P, env)` | Le défenseur qu'attaque une créature retenue par la capacité en cours. |
+| `aAideHote(P, o, hote)` | L'attache est-elle la seule de son nom sur l'hôte, ou la première ? Une seule des deux Animal Friend se tait. |
+
+| Donnée | Rôle |
+|---|---|
+| `SEUIL_MARQUEURS` | — |
+| `VITESSE_MAX` | — |
+| `PARTAGE_DEUX` | « That shares a color with the sacrificed creature », « with the same name as a card exiled with ~ » : le second terme est toujours une désignation, que `forgeDefinis()` sait lire —… |
+
+## js/forgeDefausseModes.js
+
+Trois façons de défausser qui ne faisaient rien. *0 fonctions, 37 lignes, 2 Ko.*
+
+## js/forgeExilAvec.js
+
+Ce qu'une carte exile en creusant, elle l'a exilé. *0 fonctions, 24 lignes, 1.2 Ko.*
 
 ## js/forgeCiblesPile.js
 

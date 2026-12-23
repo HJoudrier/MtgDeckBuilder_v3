@@ -196,7 +196,7 @@ FORGE_API.Dig.gen = (g => function* (P, t, env) {
 forgeDefinis = (g => function (P, val, env) {
   const l = g(P, val, env);
   if (l.length || (val !== 'Sacrificed' && val !== 'SacrificedCards')) return l;
-  const cp = env && env.ctx && env.ctx.coutPaye;
+  const cp = env && ((env.ctx && env.ctx.coutPaye) || (env.src && env.src.lance && env.src.lance.coutPaye));
   return ((cp && cp.sacrifies) || []).filter(Boolean);
 })(forgeDefinis);
 
