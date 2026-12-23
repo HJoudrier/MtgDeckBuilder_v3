@@ -243,6 +243,8 @@ FORGE_API.Play.gen = (g => function* (P, t, env) {
     const c = creeObjet(P, cid, j, 'main');
     P.joueurs[j].main.push(c.id);
     if (!(yield* lanceDepuisEffet(P, j, c, t.WithoutManaCost === 'True', coutDeJeu(t)))) { retireDe(P.joueurs[j].main, c.id); P.objets.delete(c.id); }
+    /* « If you do, exile the enchanted card » (Spellweaver Volute) : la suite juge si la copie est partie. */
+    else if (t.RememberPlayed === 'True') retiensForge(env.ctx, c.id);
   }
 })(FORGE_API.Play.gen);
 

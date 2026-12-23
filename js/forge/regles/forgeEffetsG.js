@@ -232,7 +232,7 @@ forgeEffet('Incubate', ['Amount', 'Times'], function* (P, t, env) {
 }, (t, op) => { op.op = 'jetons'; op.n = 1; op.hostile = false; op._def = {types: ['artifact'], mots: 0, capacites: [], statiques: [], mv: 0}; });
 
 /* Manifester : le dessus de la bibliothèque, face cachée, en 2/2. */
-function* manifeste(P, j, id) { return yield* metEnJeu(P, id, j, {faceCachee: true}); }
+function* manifeste(P, j, id) { return noteManifeste(P, yield* metEnJeu(P, id, j, {faceCachee: true})); }
 forgeEffet('Manifest', ['Amount', 'RememberManifested'], function* (P, t, env) {
   const B = P.joueurs[env.ctrl].bibliotheque;
   for (let k = forgeNombre(P, t.Amount || 1, env); k > 0 && B.length; k--) {

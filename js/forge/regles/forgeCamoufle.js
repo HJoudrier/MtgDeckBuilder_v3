@@ -17,6 +17,7 @@ forgeEffet('Cloak', ['Defined', 'RememberCloaked'], function* (P, t, env) {
     const n = yield* metEnJeu(P, id, j, {faceCachee: true});
     const o = n != null ? obj(P, n) : null;
     if (!o) continue;
+    noteManifeste(P, n);
     o.def = {...o.def, mots: o.def.mots | MOT.GARDE, params: {...o.def.params, garde: 2}};
     if (t.RememberCloaked === 'True') retiensForge(env.ctx, n);
   }
