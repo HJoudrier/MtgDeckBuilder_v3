@@ -2,7 +2,7 @@
 
 Document généré par `outils/genCouverture.js` — ne pas l'éditer à la main.
 
-Mesure du 23 décembre 2026 (dépôt Forge au commit `799d9f48`, moteur après le lot F372). Chaque carte est lue avec son script Forge
+Mesure du 23 décembre 2026 (dépôt Forge au commit `799d9f48`, moteur après le lot F373). Chaque carte est lue avec son script Forge
 par `definitionForge()`, le moteur lui-même ; ce document ne compte que les cartes qui ont un script — 34 483 cartes (les jetons, eux,
 ont leurs scripts à part). Trois états :
 
@@ -17,23 +17,23 @@ ont leurs scripts à part). Trois états :
 
 |  | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| **Toutes les cartes** | 34 483 | 33 911 (98,3 %) | 431 (1,2 %) | 141 (0,4 %) |
+| **Toutes les cartes** | 34 483 | 33 926 (98,4 %) | 425 (1,2 %) | 132 (0,4 %) |
 
 ### Depuis la mesure précédente
 
 | Mesure | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
 | 25 novembre 2026, après le lot F109 | 34 482 | 30 677 (89,0 %) | 2 445 (7,1 %) | 1 360 (3,9 %) |
-| 23 décembre 2026, après le lot F372 | 34 483 | 33 911 (98,3 %) | 431 (1,2 %) | 141 (0,4 %) |
+| 23 décembre 2026, après le lot F373 | 34 483 | 33 926 (98,4 %) | 425 (1,2 %) | 132 (0,4 %) |
 
 ### Par type de carte (un terrain d'abord, une créature ensuite, puis le premier type qui s'applique)
 
 | Type | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| Creature | 18 998 | 18 923 (99,6 %) | 67 (0,4 %) | 8 (0,0 %) |
-| Instant | 3 829 | 3 817 (99,7 %) | 2 (0,1 %) | 10 (0,3 %) |
-| Sorcery | 3 583 | 3 569 (99,6 %) | 0 (0,0 %) | 14 (0,4 %) |
-| Artifact | 2 545 | 2 469 (97,0 %) | 71 (2,8 %) | 5 (0,2 %) |
+| Creature | 18 998 | 18 927 (99,6 %) | 64 (0,3 %) | 7 (0,0 %) |
+| Instant | 3 829 | 3 821 (99,8 %) | 2 (0,1 %) | 6 (0,2 %) |
+| Sorcery | 3 583 | 3 573 (99,7 %) | 0 (0,0 %) | 10 (0,3 %) |
+| Artifact | 2 545 | 2 472 (97,1 %) | 68 (2,7 %) | 5 (0,2 %) |
 | Enchantment | 3 499 | 3 493 (99,8 %) | 5 (0,1 %) | 1 (0,0 %) |
 | Land | 1 201 | 1 201 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
 | Planeswalker | 337 | 337 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
@@ -44,18 +44,18 @@ ont leurs scripts à part). Trois états :
 
 | Structure | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| Une face | 33 565 | 32 993 (98,3 %) | 431 (1,3 %) | 141 (0,4 %) |
+| Une face | 33 565 | 33 008 (98,3 %) | 425 (1,3 %) | 132 (0,4 %) |
 | Plusieurs faces (transformables, modales, aventures…) | 918 | 918 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
-| Légendaires | 4 638 | 4 630 (99,8 %) | 8 (0,2 %) | 0 (0,0 %) |
-| Non légendaires | 29 845 | 29 281 (98,1 %) | 423 (1,4 %) | 141 (0,5 %) |
+| Légendaires | 4 638 | 4 631 (99,8 %) | 7 (0,2 %) | 0 (0,0 %) |
+| Non légendaires | 29 845 | 29 295 (98,2 %) | 418 (1,4 %) | 132 (0,4 %) |
 
 ### Par longueur du script (nombre de lignes de capacités, déclencheurs, statiques, remplacements et mots-clés)
 
 | Script | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
-| 0–1 ligne | 14 672 | 14 377 (98,0 %) | 233 (1,6 %) | 62 (0,4 %) |
-| 2–3 lignes | 17 997 | 17 739 (98,6 %) | 185 (1,0 %) | 73 (0,4 %) |
-| 4–6 lignes | 1 738 | 1 719 (98,9 %) | 13 (0,7 %) | 6 (0,3 %) |
+| 0–1 ligne | 14 672 | 14 384 (98,0 %) | 232 (1,6 %) | 56 (0,4 %) |
+| 2–3 lignes | 17 997 | 17 746 (98,6 %) | 181 (1,0 %) | 70 (0,4 %) |
+| 4–6 lignes | 1 738 | 1 720 (99,0 %) | 12 (0,7 %) | 6 (0,3 %) |
 | 7 lignes ou plus | 76 | 76 (100,0 %) | 0 (0,0 %) | 0 (0,0 %) |
 
 ## Sur les cartes d'EDHREC
@@ -67,7 +67,7 @@ recoupent largement, sans être identiques.
 |  | Cartes | Complètes | Partielles | Injouables |
 |---|---|---|---|---|
 | **Cartes d'EDHREC** | 7 360 | 7 359 (100,0 %) | 1 (0,0 %) | 0 (0,0 %) |
-| Le reste du pool Forge | 27 123 | 26 552 (97,9 %) | 430 (1,6 %) | 141 (0,5 %) |
+| Le reste du pool Forge | 27 123 | 26 567 (98,0 %) | 424 (1,6 %) | 132 (0,5 %) |
 
 Pondérées par le nombre de decks qui les jouent (additionné sur ces cent pages, 179 692 461 places de deck) :
 **100,00 %** des places de deck sont tenues par une carte complète, 0,00 % par une partielle, 0,00 % par une injouable.
@@ -93,7 +93,7 @@ Pondérées par le nombre de decks qui les jouent (additionné sur ces cent page
 
 ## Ce qui manque
 
-206 des 572 cartes non complètes n'ont **qu'un seul élément** inconnu (36,0 %) ; parmi celles d'EDHREC,
+202 des 557 cartes non complètes n'ont **qu'un seul élément** inconnu (36,3 %) ; parmi celles d'EDHREC,
 1 sur 1.
 
 ### Par famille d'élément (nombre de cartes non complètes qui en portent au moins un)
@@ -101,11 +101,11 @@ Pondérées par le nombre de decks qui les jouent (additionné sur ces cent page
 | Famille | Toutes les cartes | Cartes d'EDHREC | Ce que c'est |
 |---|---|---|---|
 | `trig` | 318 | 0 | un déclencheur |
-| `param` | 301 | 1 | un paramètre d'effet ou de statique |
-| `construction` | 106 | 0 | une construction refusée |
-| `api` | 91 | 0 | un effet entier |
+| `param` | 289 | 1 | un paramètre d'effet ou de statique |
+| `construction` | 103 | 0 | une construction refusée |
 | `kw` | 90 | 0 | un mot-clé |
-| `filtre` | 33 | 0 | une propriété de filtre |
+| `api` | 84 | 0 | un effet entier |
+| `filtre` | 32 | 0 | une propriété de filtre |
 | `expr` | 25 | 0 | une quantité calculée |
 | `defini` | 12 | 0 | une désignation |
 | `repl` | 5 | 0 | un remplacement |
@@ -122,12 +122,12 @@ pour un seul mécanisme ici.
 | Alchemy (MakeCard, Seek, Draft, Empower, Spellbook…) | 7 | 0 |
 | Planechase (ChaosEnsues, PlaneswalkedTo, Planar Die) | 173 | 0 |
 | Archenemy (SetInMotion, Scheme) | 101 | 0 |
-| Un-sets et attractions (Sticker, Contraption, Attraction) | 184 | 1 |
+| Un-sets et attractions (Sticker, Contraption, Attraction) | 183 | 1 |
 | Conspiracy (Hidden agenda, choix au draft) | 15 | 0 |
-| Tout le reste | 92 | 0 |
+| Tout le reste | 78 | 0 |
 
 Les cartes de l'Alchemy, de Planechase, d'Archenemy, de Conspiracy et des Un-sets ne se jouent pas dans un deck Commander classique : elles font
-480 des 572 cartes non complètes, et presque rien de celles d'EDHREC.
+479 des 557 cartes non complètes, et presque rien de celles d'EDHREC.
 
 ### Les trente éléments qui bloquent le plus de cartes, toutes cartes confondues
 
@@ -162,4 +162,4 @@ Les cartes de l'Alchemy, de Planechase, d'Archenemy, de Conspiracy et des Un-set
 | `param:StickerPlaced.ValidCard` | 5 | _____ Balls of Fire ; A Good Day to Pie ; Make a _____ Splash |
 | `trig:NewGame` | 5 | Elvish Champion Avatar ; Ink-Eyes, Servant of Oni Avatar ; Maralen of the Mornsong Avatar |
 | `trig:PlanarDice` | 5 | P-No Way Out ; Pompeii ; Stairs to Infinity |
-| `api:GainOwnership` | 4 | Bronze Tablet ; Darkpact ; Tempest Efreet |
+| `defini:OppNonParentTarget` | 4 | Feed the Machine ; May Civilization Collapse ; Surrender Your Thoughts |
