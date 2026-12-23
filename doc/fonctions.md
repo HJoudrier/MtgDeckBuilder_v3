@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2624 fonctions**, 616 modules, 3981 Ko de JavaScript.
+**2629 fonctions**, 617 modules, 3997 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -125,7 +125,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDescripteurs.js`](#jsforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
 | [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 181 |
 | [`forgeExprB.js`](#jsforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
-| [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 6 | 157 |
+| [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 7 | 172 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
 | [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 155 |
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 239 |
@@ -426,7 +426,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresB.js`](#jsforgeraresbjs) | D'autres tournures rares, suite de js/forgeRaresA.js | 3 | 263 |
 | [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 5 | 225 |
 | [`forgeRaresD.js`](#jsforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 3 | 266 |
-| [`forgeRaresE.js`](#jsforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 6 | 213 |
+| [`forgeRaresE.js`](#jsforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 6 | 215 |
 | [`forgeReecritures.js`](#jsforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 50 |
 | [`forgeRaresF.js`](#jsforgeraresfjs) | Lots F322 et F323 : des filtres et des quantités | 3 | 156 |
 | [`forgeRaresG.js`](#jsforgeraresgjs) | Lots F324 et F325 : ce qui se décide en entrant | 1 | 159 |
@@ -440,6 +440,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeExtensions.js`](#jsforgeextensionsjs) | Les cartes jugées sur leur première extension | 0 | 60 |
 | [`forgeCombatMots.js`](#jsforgecombatmotsjs) | Attaquer, bloquer, tuer sous condition | 3 | 156 |
 | [`forgeRaresK.js`](#jsforgerareskjs) | Boucliers, portes et pioches en plus | 8 | 206 |
+| [`forgeRaresL.js`](#jsforgeraresljs) | À l'abri d'un joueur, X annoncé avec un sacrifice | 4 | 202 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1997,7 +1998,7 @@ Les faces d'une carte, et les objets qui changent de. *13 fonctions, 144 lignes,
 
 ## js/jeuFacesB.js
 
-Les faces, suite : jour et nuit, loups-garous,. *7 fonctions, 75 lignes, 3.3 Ko.*
+Les faces, suite : jour et nuit, loups-garous,. *7 fonctions, 75 lignes, 3.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2292,11 +2293,12 @@ Les expressions de Forge, suite : la mémoire, les. *7 fonctions, 165 lignes, 11
 
 ## js/forgeDefini.js
 
-Ce que `Defined$` désigne. *6 fonctions, 157 lignes, 10 Ko.*
+Ce que `Defined$` désigne. *7 fonctions, 172 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `ciblesForge(P, env, parent)` | Les cibles prises par l'emplacement de la capacité en cours, ou de celle qu'elle suit. |
+| `ciblesDeLaChaine(P, env)` | « Destroy target artifact, target creature, target enchantment, and target land » : quatre emplacements, puis un effet qui les nomme tous d'un mot. |
 | `joueurDe(x, proprio)` | Le contrôleur d'un objet, ou le joueur lui-même. |
 | `uniquesJ(liste)` | — |
 | `forgeDefinis(P, val, env)` | Résoudre une valeur de `Defined$`. Plusieurs se joignent par ` & `. |
@@ -5173,7 +5175,7 @@ Lot F308 et suivants : des cartes rares, une à une. *3 fonctions, 266 lignes, 1
 
 ## js/forgeRaresE.js
 
-Lots F315 et suivants : ce qui manque encore à des. *6 fonctions, 213 lignes, 12 Ko.*
+Lots F315 et suivants : ce qui manque encore à des. *6 fonctions, 215 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5390,6 +5392,21 @@ Boucliers, portes et pioches en plus. *8 fonctions, 206 lignes, 14 Ko.*
 | `piochesEnPlus(P, j)` | Les pioches du tour, sans celle de l'étape de pioche : vaut zéro tant que rien ne s'est ajouté. |
 | `manaDesCouleurs(t)` | « Add three mana in any combination of its colors » : la carte révélée donne ses couleurs, une à une. |
 | `equilibreTerres(face, r)` | — |
+
+## js/forgeRaresL.js
+
+À l'abri d'un joueur, X annoncé avec un sacrifice. *4 fonctions, 202 lignes, 14 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `protegeDeQui(P, t, env)` | Contre qui, au moment où l'effet se résout ; `null` si le texte ne parle pas d'un joueur. |
+| `joueurProtegeContre(P, j, ctrl)` | — |
+| `estSortModal(P, e)` | —— Un sort à modes ——————————————————————————————————————————————————————————— |
+| `toxiqueDe(o)` | —— Compter, désigner ————————————————————————————————————————————————————————— |
+
+| Donnée | Rôle |
+|---|---|
+| `MOT_PROT_JOUEUR` | —— La protection contre un joueur ————————————————————————————————————————————— |
 
 ## js/forgeCiblesPile.js
 
