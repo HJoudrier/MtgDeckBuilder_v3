@@ -14,6 +14,9 @@
 
 /* `[motif, remplacement]`, appliqués dans l'ordre au texte entier. */
 const FORGE_REECRITURES = [
+  /* Mana Web, Faces of the Past : la comparaison portée par la carte déclenchante se dit de l'objet comparé. */
+  [/ValidCards\$ TriggeredCard\.canProduceSameManaTypeWith\+Land \| Defined\$ TriggeredCardController/, 'ValidCards$$ Land.ControlledBy TriggeredCardController+canProduceSameManaTypeWith TriggeredCard'],
+  [/ValidCards\$ TriggeredCard\.sharesCreatureTypeWith\b/, 'ValidCards$$ Creature.sharesCreatureTypeWith TriggeredCard'],
   /* Shaman's Trance : le mot-clé se dit comme n'importe quelle permission de jouer d'un cimetière. */
   [/Affected\$ You \| AddKeyword\$ Shaman's Trance/, 'Affected$$ Card.YouDontOwn | AffectedZone$$ Graveyard | MayPlay$$ True'],
   /* Tectonic Instability, Reincarnation : le contrôleur et le propriétaire de la carte déclenchante. */

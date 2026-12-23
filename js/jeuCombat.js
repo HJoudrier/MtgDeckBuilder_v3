@@ -195,7 +195,7 @@ function repartitionAuto(P, a, bs, force) {
 }
 
 /* Ce qu'il faut de blessures pour tuer ce bloqueur : une seule au contact. */
-function mortelPour(P, a, b) { return aMot(P, a, MOT.CONTACT) ? 1 : Math.max(0, car(P, b).endurance - b.bless); }
+function mortelPour(P, a, b) { return aMot(P, a, MOT.CONTACT) ? 1 : Math.max(0, enduranceLetale(P, b) - b.bless); }
 
 /* Répartir les dégâts d'un attaquant bloqué : c'est son contrôleur qui
    choisit, bloqueur par bloqueur, sans ordre d'assignation. Il n'y a rien à

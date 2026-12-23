@@ -21,13 +21,17 @@ exprEtendue = (g => function (P, tete, q, env) {
   const k = /^ThisTurnActivated_Activated\.(.+)$/.exec(tete === 'Count' ? q : '');
   if (!k) return g(P, tete, q, env);
   const jetons = k[1].split('+').map(x => x.trim()), ctrl = env.ctrl;
-  const connus = /^(Equip|Loyalty|YouCtrl|OppCtrl|Planeswalker|Artifact|Creature|inZoneBattlefield)$/;
+  const connus = /^(Equip|Loyalty|Cycling|Exhaust|PowerUp|Boast|Unearth|inZoneGraveyard|YouCtrl|OppCtrl|Planeswalker|Artifact|Creature|inZoneBattlefield)$/;
   if (!jetons.every(x => connus.test(x))) return 0;
   return (histoire(P).activations || []).filter(a => jetons.every(x => {
     const types = (a.lki && a.lki.types) || (obj(P, a.id) && obj(P, a.id).def.types) || [];
     switch (x) {
       case 'Equip': return !!a.equip;
       case 'Loyalty': return !!a.loyaute;
+      case 'Cycling': return !!(a.cap && a.cap.cycle);
+      case 'Exhaust': case 'PowerUp': case 'Boast': return familleDe(a.cap, x);
+      case 'Unearth': return !!(a.cap && a.cap.effet && a.cap.effet.ops.some(y => y.op === 'exhume'));
+      case 'inZoneGraveyard': return !!(a.cap && a.cap.zone === 'cimetiere');
       case 'YouCtrl': return a.joueur === ctrl;
       case 'OppCtrl': return a.joueur !== ctrl;
       case 'Planeswalker': case 'Artifact': case 'Creature': return types.includes(x.toLowerCase());

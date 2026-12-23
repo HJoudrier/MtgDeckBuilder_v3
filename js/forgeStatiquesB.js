@@ -179,7 +179,7 @@ function* exertsAttaque(P, j, choisis) {
 const hausseTenable = t => t.ValidCard === 'Card.Self' && (!t.Type || t.Type === 'Spell') && /^(All|Hand)$/.test(t.EffectZone || 'All') && !!coutForge(t.Cost);
 function hausseDeCout(def) {
   for (const s of def.statiques) {
-    if (s.s !== 'forge' || s.t.Mode !== 'RaiseCost' || !s.t.Cost) continue;
+    if (s.s !== 'forge' || s.t.Mode !== 'RaiseCost' || !s.t.Cost || taxeEnVie(s.t)) continue;
     const c = coutForge(s.t.Cost);
     def.coutSup = fusionAutres(def.coutSup, autresCout(c.cout)) || def.coutSup;
     if (c.cout.mana.total || c.cout.mana.x) def.hausseMana = def.hausseMana ? sommeMana(def.hausseMana, c.cout.mana) : c.cout.mana;

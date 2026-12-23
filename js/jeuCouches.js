@@ -21,7 +21,7 @@ function statiquesCouches(P) {
   P._couches = statiquesMode(P, 'Continuous').filter(x => {
     const t = x.s.t;
     return !t.MayPlay && !t.MayLookAt && zoneChamp(t) &&
-      !!(t.AddType || t.RemoveCardTypes || t.RemoveCreatureTypes || t.RemoveAllAbilities || t.GainControl || t.RemoveLandTypes || t.AddAllCreatureTypes || t.RemoveType || t.RemoveArtifactTypes);
+      !!(t.AddType || t.RemoveCardTypes || t.RemoveCreatureTypes || t.RemoveAllAbilities || t.RemoveNonManaAbilities || t.GainControl || t.RemoveLandTypes || t.AddAllCreatureTypes || t.RemoveType || t.RemoveArtifactTypes);
   });
   P._couchesV = P.ver;
   return P._couches;
@@ -68,9 +68,9 @@ function couchesStatiques(P) {
       /* Fealty to the Realm : le monarque, quel qu'il soit, et personne tant qu'il n'y en a pas. */
       if (t.GainControl === 'Player.isMonarch' && P.monarque != null) v.ctrl = P.monarque;
       const ty = t.AddType ? typesCouche(P, x.src, t.AddType) : null;
-      if (ty || t.RemoveCardTypes || t.RemoveCreatureTypes || t.RemoveAllAbilities || t.RemoveLandTypes || t.AddAllCreatureTypes || t.RemoveType || t.RemoveArtifactTypes) {
+      if (ty || t.RemoveCardTypes || t.RemoveCreatureTypes || t.RemoveAllAbilities || t.RemoveNonManaAbilities || t.RemoveLandTypes || t.AddAllCreatureTypes || t.RemoveType || t.RemoveArtifactTypes) {
         v.anime.push({stat: true, types: ty ? ty.types : [], sousTypes: ty ? ty.sousTypes : [], changelin: !!(ty && ty.changelin) || t.AddAllCreatureTypes === 'True',
-          retireTypes: t.RemoveCardTypes === 'True', retireSousTypes: t.RemoveCreatureTypes === 'True', perdTout: t.RemoveAllAbilities === 'True',
+          retireTypes: t.RemoveCardTypes === 'True', retireSousTypes: t.RemoveCreatureTypes === 'True', perdTout: t.RemoveAllAbilities === 'True' || t.RemoveNonManaAbilities === 'True', ...(t.RemoveNonManaAbilities === 'True' ? {saufMana: true} : {}),
           retireTerrains: t.RemoveLandTypes === 'True', retireArtefacts: t.RemoveArtifactTypes === 'True', ...(t.RemoveType ? {retireType: typesForge(t.RemoveType).types, retireSuper: supersForge(t.RemoveType)} : {})});
       }
     }
