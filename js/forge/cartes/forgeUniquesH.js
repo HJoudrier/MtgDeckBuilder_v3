@@ -27,7 +27,7 @@ forgeEffet('ExchangeLifeVariant', ['Mode'], function* (P, t, env) {
   const j = (env.op.slot != null ? ciblesForge(P, env, false) : forgeDefinis(P, t.Defined || 'You', env)).map(x => joueurDe(x)).find(x => x != null);
   if (j == null || P.joueurs[j].elimine) return;
   const c = car(P, s), endurance = t.Mode === 'Toughness', valeur = endurance ? c.endurance : c.force, vie = P.joueurs[j].vie;
-  P.joueurs[j].vie = valeur;
+  fixeVie(P, j, valeur);
   animeForge(P, [s], {[endurance ? 'Toughness' : 'Power']: String(vie), Duration: 'Permanent'}, env);
   P.ver++;
   jn(P, endurance ? 'jn.vieContreEndurance' : 'jn.vieContreForce', {jo: P.joueurs[j].nom, carte: s.def.nom});

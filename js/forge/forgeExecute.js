@@ -92,7 +92,7 @@ function* executeForge(P, op, ctx) {
     if (P.coutPaye && P.coutPaye.sacrifies) ctx.sacrifies = [...(ctx.sacrifies || []), ...P.coutPaye.sacrifies];
     if (P.coutPaye) ctx.coutPaye = {...(ctx.coutPaye || {}), ...P.coutPaye};
     P.coutPaye = null;
-    if (decl) deplace(P, decl.id, 'exil');
+    if (decl) { const n = deplace(P, decl.id, 'exil'); ctx.coutPaye = {...(ctx.coutPaye || {}), exiles: [...((ctx.coutPaye || {}).exiles || []), n]}; }
   }
   /* Le joueur choisi décide lui-même, par sa propre question (js/forge/regles/forgeChoisisseur.js). */
   if ((t.Optional === 'True' || t.OptionalDecider) && !api.optionnel && t.Chooser !== 'ChosenPlayer') {

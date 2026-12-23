@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2724 fonctions**, 643 modules, 4221 Ko de JavaScript.
+**2728 fonctions**, 646 modules, 4244 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -124,14 +124,14 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/lecture/forgeValide.js`](#jsforgelectureforgevalidejs) | Le langage de filtres de Forge | 13 | 311 |
 | [`forge/lecture/forgeDescripteurs.js`](#jsforgelectureforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
 | [`forge/lecture/forgeExpr.js`](#jsforgelectureforgeexprjs) | Les quantités de Forge | 8 | 184 |
-| [`forge/lecture/forgeExprB.js`](#jsforgelectureforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
+| [`forge/lecture/forgeExprB.js`](#jsforgelectureforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 166 |
 | [`forge/lecture/forgeDefini.js`](#jsforgelectureforgedefinijs) | Ce que `Defined$` désigne | 7 | 174 |
 | [`forge/lecture/forgeDesignations.js`](#jsforgelectureforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
 | [`forge/regles/forgeCout.js`](#jsforgereglesforgecoutjs) | Lire un coût de Forge | 3 | 155 |
 | [`forge/regles/forgeEffetsA.js`](#jsforgereglesforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 246 |
 | [`forge/regles/forgeChaque.js`](#jsforgereglesforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forge/forgeExecute.js`](#jsforgeforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 164 |
-| [`forge/regles/forgeEffetsB.js`](#jsforgereglesforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 267 |
+| [`forge/regles/forgeEffetsB.js`](#jsforgereglesforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 268 |
 | [`forge/regles/forgeEffetsC.js`](#jsforgereglesforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 218 |
 | [`forge/regles/forgeEffetsD.js`](#jsforgereglesforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 213 |
 | [`forge/regles/forgeEffetsE.js`](#jsforgereglesforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 154 |
@@ -199,7 +199,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/forgeAlias.js`](#jsforgeforgealiasjs) | Ce que Forge a tiré de « Pump » | 0 | 53 |
 | [`forge/regles/forgeActivations.js`](#jsforgereglesforgeactivationsjs) | Lancer et activer autrement | 6 | 167 |
 | [`forge/regles/forgeCoutsC.js`](#jsforgereglesforgecoutscjs) | Ce que les statiques font au coût de jouer et au | 6 | 145 |
-| [`forge/lecture/forgeChoixC.js`](#jsforgelectureforgechoixcjs) | Choisir, défausser, répéter, sacrifier : ce que les | 3 | 216 |
+| [`forge/lecture/forgeChoixC.js`](#jsforgelectureforgechoixcjs) | Choisir, défausser, répéter, sacrifier : ce que les | 3 | 217 |
 | [`forge/lecture/forgeExprC.js`](#jsforgelectureforgeexprcjs) | Des quantités de plus | 1 | 102 |
 | [`forge/lecture/forgeExprD.js`](#jsforgelectureforgeexprdjs) | Des quantités sur les joueurs | 3 | 147 |
 | [`forge/lecture/forgeDefiniC.js`](#jsforgelectureforgedefinicjs) | Ce que `Defined$` désigne encore | 0 | 63 |
@@ -473,6 +473,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeStatiquesGestes.js`](#jsforgereglesforgestatiquesgestesjs) | Des statiques rares, sur le combat et les gestes d'un joueur | 7 | 114 |
 | [`forge/regles/forgeDeclencheursRares.js`](#jsforgereglesforgedeclencheursraresjs) | Des gestes que personne n'annonçait | 4 | 114 |
 | [`forge/regles/forgePilesEchanges.js`](#jsforgereglesforgepilesechangesjs) | Piles, échanges et ordre du cimetière | 1 | 94 |
+| [`forge/regles/forgeCopiesFormes.js`](#jsforgereglesforgecopiesformesjs) | Des copies de sorts retouchées | 1 | 133 |
+| [`forge/regles/forgeViesEchangees.js`](#jsforgereglesforgeviesechangeesjs) | Un total de vie qu'on fixe | 1 | 34 |
+| [`forge/regles/forgeCommandantsRares.js`](#jsforgereglesforgecommandantsraresjs) | Une ligne manquante, une carte | 2 | 181 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -2308,7 +2311,7 @@ Les quantités de Forge. *8 fonctions, 184 lignes, 12 Ko.*
 
 ## js/forge/lecture/forgeExprB.js
 
-Les expressions de Forge, suite : la mémoire, les. *7 fonctions, 165 lignes, 11 Ko.*
+Les expressions de Forge, suite : la mémoire, les. *7 fonctions, 166 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2418,7 +2421,7 @@ La porte des effets de Forge : `executeForge()`. *6 fonctions, 164 lignes, 11 Ko
 
 ## js/forge/regles/forgeEffetsB.js
 
-Les effets de Forge : regarder la bibliothèque,. *7 fonctions, 267 lignes, 18 Ko.*
+Les effets de Forge : regarder la bibliothèque,. *7 fonctions, 268 lignes, 18 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3393,7 +3396,7 @@ Lancer et activer autrement. *6 fonctions, 167 lignes, 9.3 Ko.*
 
 ## js/forge/regles/forgeCoutsC.js
 
-Ce que les statiques font au coût de jouer et au. *6 fonctions, 145 lignes, 8.2 Ko.*
+Ce que les statiques font au coût de jouer et au. *6 fonctions, 145 lignes, 8.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3406,7 +3409,7 @@ Ce que les statiques font au coût de jouer et au. *6 fonctions, 145 lignes, 8.2
 
 ## js/forge/lecture/forgeChoixC.js
 
-Choisir, défausser, répéter, sacrifier : ce que les. *3 fonctions, 216 lignes, 13 Ko.*
+Choisir, défausser, répéter, sacrifier : ce que les. *3 fonctions, 217 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4138,7 +4141,7 @@ Quand un attachement se pose. *0 fonctions, 66 lignes, 3.4 Ko.*
 
 ## js/forge/cartes/forgeArtefactsI.js
 
-Les artefacts d'EDHREC : le combat. *0 fonctions, 97 lignes, 6.1 Ko.*
+Les artefacts d'EDHREC : le combat. *0 fonctions, 97 lignes, 6.2 Ko.*
 
 ## js/forge/cartes/forgeArtefactsJ.js
 
@@ -5824,6 +5827,36 @@ Piles, échanges et ordre du cimetière. *1 fonctions, 94 lignes, 6.3 Ko.*
 | Fonction | Rôle |
 |---|---|
 | `contientOp(effet, op)` | L'effet contient-il cette opération, dans sa chaîne ou dans une sous-capacité ? |
+
+## js/forge/regles/forgeCopiesFormes.js
+
+Des copies de sorts retouchées. *1 fonctions, 133 lignes, 8.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `capaciteVisant(P, source)` | Agrus Kos : la capacité qui ne vise que lui, copiée pour chaque autre créature qu'elle pourrait viser. |
+
+| Donnée | Rôle |
+|---|---|
+| `VISE_FILTRE` | —— Ce que vise un sort ——————————————————————————————————————————————————————— |
+| `VISE_LES_AUTRES` | Zevlor : pour chaque adversaire que le sort ne touche pas, une copie qui le vise, lui ou un permanent à lui. |
+
+## js/forge/regles/forgeViesEchangees.js
+
+Un total de vie qu'on fixe. *1 fonctions, 34 lignes, 1.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `fixeVie(P, j, n)` | — |
+
+## js/forge/regles/forgeCommandantsRares.js
+
+Une ligne manquante, une carte. *2 fonctions, 181 lignes, 12 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `sousAura(t)` | Le contrôle dure autant que l'aura qui l'a donné : l'évènement qui la détache le rend. |
+| `choixCruelsEnPlus(P, j)` | The Valeyard : combien de fois de plus ce joueur fait face au même choix cruel (js/forge/cartes/forgeArtefactsI.js). |
 
 ## js/bots/iaValeur.js
 

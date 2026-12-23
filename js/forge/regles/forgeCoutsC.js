@@ -44,7 +44,7 @@ forgeSait('param', 'Continuous.MayPlayAltManaCost');
    carte qui se le donne à elle-même, ou un permanent qui l'offre aux sorts
    de son contrôleur (`ValidSA$ Spell`, `Spell.Samurai`). */
 function alternativeLisible(t) {
-  if (!coutForge(t.Cost) || t.XAlternative || t.Announce) return false;
+  if (!coutForge(t.Cost) || (t.XAlternative && (t.XAlternative !== 'Count$CardManaCost' || t.Cost !== 'X')) || t.Announce) return false;
   if (/^(All|Hand)$/.test(t.EffectZone || 'All') && (t.ValidSA === 'Spell.Self' || (t.ValidSA === 'Spell' && t.ValidCard === 'Card.Self'))) return true;
   return /^(Battlefield|Command)?$/.test(t.EffectZone || '') && /^Spell(\.\w+)?$/.test(t.ValidSA || '') && t.ValidSA !== 'Spell.Self' && (!t.ValidPlayer || t.ValidPlayer === 'You');
 }
@@ -58,7 +58,7 @@ variantesEtendues = (g => function (P, j, o, depuis, essaie) {
     if (src.id === o.id || src.ctrl !== j || t.ValidSA === 'Spell.Self') continue;
     const type = (/^Spell\.(\w+)$/.exec(t.ValidSA) || [])[1], filtre = t.ValidCard || (type ? 'Card.' + type : null);
     if (filtre && !forgeValideDef(o.def, filtre, src.ctrl, j, o.id, P)) continue;
-    const env = envCout(src, s), c = coutForge(t.Cost);
+    const env = envCout(src, s), c = coutForge(t.XAlternative ? String(mvDe(o)) : t.Cost);
     if (c && conditionForge(P, t, env)) essaie('alt' + k++, coutSort(P, j, o, depuis, c.cout.mana), autresCout(c.cout));
   }
 })(variantesEtendues);

@@ -13,6 +13,7 @@
 function caracEtendue(P, o, q, env) {
   let k;
   if (!o) return 0;
+  if (q === 'CardCounters.ALL') return o.j != null ? 0 : Object.values(o.marq || {}).reduce((a, b) => a + b, 0);
   if ((k = /^CardCounters\.(\w+)$/.exec(q))) return o.j != null ? 0 : (o.marq || {})[genreMarqueur(k[1])] || 0;
   if ((k = /^Valid (.+)$/.exec(q))) return o.j == null && forgeValideObjet(P, o, k[1], env.src, env.ctrl, env) ? 1 : 0;
   if (q === 'CardManaCostLKI') return mvDe(o);
