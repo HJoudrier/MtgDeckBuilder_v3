@@ -1,0 +1,21 @@
+/* =====================================================================
+   Lire la table (js/table/tableMotsCles.js) : le ruban des mots-clés d'une
+   carte, et leur liste dans la loupe.
+
+   Comme table.css : aucune couleur en dur, seulement les variables des
+   deux thèmes.
+   ===================================================================== */
+
+/* Le ruban, juste au-dessus de la force : quatre cases tiennent dans la
+   largeur de la plus petite carte. Une icône gagnée se teinte — la loupe
+   le dit en mots. */
+.tc-mots{position:absolute;left:0;bottom:calc(var(--fpt) + 6px);z-index:1;display:flex;padding:1px;border-radius:4px;background:var(--panel);border:1px solid var(--line2);color:var(--txt-vif);pointer-events:none}
+.tc-mots i{display:flex;align-items:center;justify-content:center;width:clamp(11px,calc(var(--w) * .2),16px);height:clamp(11px,calc(var(--w) * .2),16px);font:700 11px/1 var(--body)}
+.tc-mots svg{width:100%;height:100%}
+.tc-mots i.gagne{color:var(--ok-txt)}
+
+/* La loupe : chaque icône à côté de son nom. */
+.tl-mots{display:flex;flex-wrap:wrap;gap:4px}
+.tl-mot{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border:1px solid var(--line2);border-radius:var(--r-pill);background:var(--panel2);font-size:var(--fs-2)}
+.tl-mot svg{width:14px;height:14px;flex:0 0 auto}
+.tl-mot.gagne{border-color:var(--ok-d);color:var(--ok-txt)}

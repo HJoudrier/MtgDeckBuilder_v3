@@ -93,6 +93,7 @@ function etatEnMots(o, v) {
   if (o.malade) m.push(t('loupe.mal'));
   if (o.attaque) m.push(t('loupe.attaque', {nom: o.attaque.j != null && v.joueurs[o.attaque.j] ? v.joueurs[o.attaque.j].nom : t('loupe.unPlaneswalker')}));
   if (o.bloque != null) m.push(t('loupe.bloque'));
+  if (o.cmd) m.push(t('loupe.commandant'));
   if (o.jeton) m.push(t('loupe.jeton'));
   return m.join(' · ');
 }
@@ -145,6 +146,7 @@ function loupeHTML(v) {
         <div class="tl-titre"><b${titreNomAnglais(nomVu)}>${esc(nomAffiche(nomVu))}</b> ${String(f.cout || '').replace(/\{([^}]+)\}/g, (_, s) => symIcon(s, 'sm'))}</div>
         <div class="small muted">${esc(typeAffiche(nomVu, f.type || ''))}${pt ? ' · <b class="tl-pt">' + pt + '</b>' : ''}${!retournee && o.marq && o.marq.loyaute != null ? ' · ' + NOMS_MARQUEURS.loyaute + ' ' + o.marq.loyaute : ''}</div>
         ${etat && !retournee ? `<div class="small tl-etat">${esc(etat)}</div>` : ''}
+        ${retournee ? '' : motsLoupeHTML(o)}
         <div class="small tl-oracle">${texteOracleHTML(texteAffiche(nomVu, f.texte || ''))}</div>
         ${f.couv && f.couv !== 'complete' ? `<div class="small muted">${esc(t('loupe.couv', {etat: t('couv.' + f.couv)}))}</div>` : ''}
         ${f.src === 'oracle' || f.src === 'manuel' ? `<div class="small muted">${esc(t('loupe.src.' + f.src))}</div>` : ''}

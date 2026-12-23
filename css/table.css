@@ -52,7 +52,7 @@ body.table-ouverte{overflow:hidden}
 .tj.actif .tj-nom b::before{content:'▶ ';color:var(--brass);font-size:.8em}
 
 /* ---------- Une carte ---------- */
-.tc{--w:var(--tw,58px);--h:calc(var(--w) * 1.396);position:relative;flex:0 0 auto;width:var(--w);height:var(--h);padding:0;margin:0;border:0;
+.tc{--w:var(--tw,58px);--h:calc(var(--w) * 1.396);--fpt:clamp(13px,calc(var(--w) * .2),18px);position:relative;flex:0 0 auto;width:var(--w);height:var(--h);padding:0;margin:0;border:0;
   background:none;color:var(--txt);font:inherit;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
 .tc-corps{position:absolute;left:0;top:0;width:var(--w);height:var(--h);border-radius:calc(var(--w) * .055);overflow:hidden;
@@ -73,20 +73,21 @@ body.table-ouverte{overflow:hidden}
 .tc.engage .tc-corps{transform-origin:0 0;transform:translate(var(--h), calc((var(--h) - var(--w)) / 2)) rotate(90deg)}
 
 /* Les badges, droits même sur une carte couchée. */
-.tc-pt,.tc-loy{position:absolute;right:-2px;bottom:-2px;z-index:2;font:700 max(10px,calc(var(--w) * .17))/1 var(--mono);padding:2px 4px;
+.tc-pt,.tc-loy{position:absolute;right:-2px;bottom:-2px;z-index:2;font:700 var(--fpt)/1 var(--mono);padding:2px 4px;
   border-radius:5px;background:var(--panel);color:var(--txt-vif);border:1px solid var(--line2);box-shadow:0 1px 2px var(--ombre)}
 .tc-pt.plus{color:var(--ok-txt);border-color:var(--ok-d)}
 .tc-pt.moins,.tc-pt.blesse{color:var(--bad-txt);border-color:var(--bad-line)}
 .tc-loy{border-color:var(--brass);color:var(--brass);border-radius:5px 5px 9px 9px}
-.tc-marqs{position:absolute;left:-2px;top:14%;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
-.tc-marq{font:600 9px/1 var(--mono);padding:2px 3px;border-radius:4px;background:var(--panel);border:1px solid var(--line2);color:var(--txt);white-space:nowrap}
+.tc-marqs{position:absolute;left:-2px;top:20px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.tc-marq{display:flex;gap:3px;max-width:calc(var(--w) + 4px);box-sizing:border-box;font:700 12px/1 var(--body);font-variant-numeric:tabular-nums;padding:2px 4px;border-radius:4px;background:var(--panel);border:1px solid var(--line2);color:var(--txt);white-space:nowrap}
+.tc-marq span{overflow:hidden;text-overflow:ellipsis}
 .tc-marq.plus{color:var(--ok-txt);border-color:var(--ok-d)} .tc-marq.moins{color:var(--bad-txt);border-color:var(--bad-line)}
-.tc-etats{position:absolute;left:-2px;bottom:-2px;z-index:2;display:flex;gap:1px}
-.tc-etats i{font-style:normal;font-size:10px;line-height:1;padding:2px 3px;border-radius:4px;background:var(--panel);border:1px solid var(--line2);color:var(--txt)}
-.tc-nb{position:absolute;right:-3px;top:-3px;z-index:2;font:700 11px/1 var(--mono);padding:2px 5px;border-radius:99px;background:var(--brass);color:var(--sur-brass)}
+.tc-etats{position:absolute;left:-2px;top:-2px;z-index:2;display:flex;gap:1px}
+.tc-etats i{font-style:normal;font-size:12px;line-height:1;padding:2px 3px;border-radius:4px;background:var(--panel);border:1px solid var(--line2);color:var(--txt)}
+.tc-nb{position:absolute;right:-3px;top:-3px;z-index:2;font:700 12px/1 var(--mono);padding:2px 5px;border-radius:99px;background:var(--brass);color:var(--sur-brass)}
 .tc-coche{position:absolute;left:50%;top:40%;z-index:3;transform:translate(-50%,-50%);width:24px;height:24px;line-height:24px;border-radius:50%;
   background:var(--ok);color:var(--bg2);font-weight:700;text-align:center}
-.tc-legende{position:absolute;top:calc(100% + 3px);left:0;width:max-content;max-width:130px;font-size:10px;line-height:1.15;color:var(--txt);text-align:left}
+.tc-legende{position:absolute;top:calc(100% + 3px);left:0;width:max-content;max-width:130px;font-size:12px;line-height:1.15;color:var(--txt);text-align:left}
 
 /* Ce que la question attend : la carte brille, choisie elle s'allume. */
 .tc.choix .tc-corps{box-shadow:0 0 0 2px var(--brass),0 0 12px 2px var(--brass)}
@@ -115,18 +116,24 @@ body.en-blocage{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .tc.attache{order:-1;margin-right:calc(var(--w) * -.72)}
 
 /* La vignette : l'illustration seule, le nom dessous. */
-.tc.vign{--w:var(--tvw,62px);--ih:calc(var(--w) * .73);--h:calc(var(--ih) + 14px)}
+.tc.vign{--w:var(--tvw,62px);--ih:calc(var(--w) * .78);--h:calc(var(--ih) + 16px)}
 .tc.vign .tc-corps{height:var(--ih);border-radius:var(--r-sm)}
 .tc.vign .tc-cadre{font-size:max(8px,calc(var(--w) * .12))}
 .tc.vign .tc-cadre .tc-type{display:none}
-.tc-etiq{position:absolute;left:-2px;right:-2px;bottom:0;height:14px;font-size:10px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;color:var(--txt)}
-.tc.vign .tc-pt,.tc.vign .tc-loy{bottom:12px}
-.tc.vign .tc-etats{bottom:12px}
+.tc-etiq{position:absolute;left:-2px;right:-2px;bottom:0;height:16px;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;color:var(--txt)}
+.tc.vign .tc-pt,.tc.vign .tc-loy{bottom:16px}
+.tc.vign .tc-mots{bottom:calc(var(--fpt) + 22px);padding:0}
+.tc.vign .tc-mots i{width:clamp(11px,calc(var(--w) * .17),14px);height:clamp(11px,calc(var(--w) * .17),14px)}
+.tc.vign .tc-etats i{padding:2px 1px}
+.tc.vign .tc-marqs{top:-2px;left:auto;right:-2px;align-items:flex-end}
+.tc.vign .tc-marq{max-width:calc(var(--w) - 24px);padding:2px 3px;gap:2px}
 .tc.vign.engage{width:var(--w)}
 .tc.vign.engage .tc-corps{transform:rotate(-8deg) scale(.9);filter:saturate(.45) brightness(.75)}
-.tc.mini{--w:42px;--h:var(--ih)}
+.tc.mini{--w:48px;--h:var(--ih)}
 .tc.mini .tc-etiq{display:none}
-.tc.mini .tc-pt,.tc.mini .tc-loy,.tc.mini .tc-etats{bottom:-3px;font-size:9px;padding:1px 3px}
+.tc.mini .tc-pt,.tc.mini .tc-loy{bottom:-3px;font-size:12px;padding:1px 3px}
+.tc.mini .tc-etats{top:auto;bottom:-3px}
+.tc.mini .tc-mots{top:-3px;bottom:auto}
 .tc.mini .tc-marqs{display:none}
 
 /* ---------- Les rangées ---------- */

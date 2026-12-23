@@ -14,6 +14,9 @@
 
 const NOMS_MARQUEURS = tableTraduite(['loyaute', 'age', 'lore', 'time'], 'marqueur.');
 
+/* Sur la carte, la place manque : le nom entier reste à la loupe. */
+const MARQUEURS_COURTS = {'+1/+1': '+1', '-1/-1': '−1'};
+
 /* La couleur du cadre d'une carte : celle des symboles de son coût. */
 function teinteCarte(f) {
   const c = [...new Set(String(f.cout || '').toUpperCase().match(/[WUBRG]/g) || [])];
@@ -40,13 +43,13 @@ function marqueursHTML(o) {
   const m = o.marq || {};
   const loy = m.loyaute != null ? `<span class="tc-loy">${m.loyaute}</span>` : '';
   const autres = Object.keys(m).filter(k => k !== 'loyaute' && m[k]);
-  return loy + (autres.length ? `<span class="tc-marqs">${autres.map(k => `<span class="tc-marq${k === '+1/+1' ? ' plus' : k === '-1/-1' ? ' moins' : ''}">${
-    esc(NOMS_MARQUEURS[k] || k)} ×${m[k]}</span>`).join('')}</span>` : '');
+  return loy + (autres.length ? `<span class="tc-marqs">${autres.map(k => `<span class="tc-marq${k === '+1/+1' ? ' plus' : k === '-1/-1' ? ' moins' : ''}"><span>${
+    esc(MARQUEURS_COURTS[k] || NOMS_MARQUEURS[k] || k)}</span> ×${m[k]}</span>`).join('')}</span>` : '');
 }
 
 function etatsHTML(o) {
-  const e = [o.cmd ? '<i title="commandant">★</i>' : '', o.attaque ? '<i title="attaque">⚔</i>' : '',
-    o.bloque != null ? '<i title="bloque">⛨</i>' : '', o.malade ? '<i title="mal d\'invocation">z</i>' : ''].join('');
+  const e = [o.cmd ? `<i title="${t('loupe.commandant')}">★</i>` : '', o.attaque ? `<i title="${t('loupe.attaqueMot')}">⚔</i>` : '',
+    o.bloque != null ? `<i title="${t('loupe.bloque')}">⛨</i>` : '', o.malade ? `<i title="${t('loupe.mal')}">z</i>` : ''].join('');
   return e ? `<span class="tc-etats">${e}</span>` : '';
 }
 
@@ -63,15 +66,17 @@ function tuile(o, v, opts = {}) {
   const vign = opts.mode === 'vignette';
   const img = imageCarte(o.nom, vign ? 'art_crop' : 'normal');
   const m = v && v.pile ? marquesPile(v) : null;
+  /* Dans une miniature, le nombre d'exemplaires prend la place de deux icônes. */
+  const mots = motsHTML(o, /\bmini\b/.test(opts.classe || '') && opts.n > 1 ? 2 : MOTS_MAX), clair = motsEnClair(o);
   const cls = ['tc', vign ? 'vign' : '', o.engage ? 'engage' : '', o.jeton ? 'jeton' : '', o.attaque ? 'attaque' : '',
     m && m.sources.has(o.id) ? 'active' : '', m && m.visees.has(o.id) ? 'ciblee' : '',
     o.bloque != null ? 'bloque' : '', leveValide(TABLE.question) && TABLE.leve.id === o.id ? 'leve' : '', opts.classe || '', etat].filter(Boolean).join(' ');
   return `<button type="button" class="${cls}" data-act="${opts.act || 'tCarte'}" data-id="${o.id}"${opts.i != null ? ` data-i="${opts.i}"` : ''}${
     o.ctrl != null ? ` data-ctrl="${o.ctrl}"` : ''}${opts.style ? ` style="${opts.style}"` : ''}
-    data-loupe="${o.id}" data-teinte="${teinteCarte(f)}" aria-label="${esc(nomAffiche(o.nom))}"><span class="tc-corps">
+    data-loupe="${o.id}" data-teinte="${teinteCarte(f)}" aria-label="${esc(nomAffiche(o.nom) + (clair ? ' — ' + clair : ''))}"><span class="tc-corps">
       <span class="tc-cadre"><span class="tc-nom">${esc(nomAffiche(o.nom))}</span><span class="tc-type">${esc(typeAffiche(o.nom, f.type || ''))}</span></span>
       ${img ? `<span class="tc-img" style="background-image:url('${esc(img)}')"></span>${vign ? '' : surcoucheFr(o.nom, null, 'table')}` : ''}</span>
-    ${vign ? `<span class="tc-etiq">${esc(nomAffiche(o.nom))}</span>` : ''}${forceHTML(o, f)}${marqueursHTML(o)}${etatsHTML(o)}
+    ${vign ? `<span class="tc-etiq">${esc(nomAffiche(o.nom))}</span>` : ''}${mots}${forceHTML(o, f)}${marqueursHTML(o)}${etatsHTML(o)}
     ${opts.n > 1 ? `<span class="tc-nb">×${opts.n}</span>` : ''}${etat === 'choisi' ? '<span class="tc-coche">✓</span>' : ''}
     ${opts.legende ? `<span class="tc-legende">${opts.legende}</span>` : ''}</button>`;
 }
@@ -86,7 +91,7 @@ function regroupe(objs, designes) {
     const seul = etatChoix(o.id) || Object.keys(o.marq || {}).some(k => o.marq[k]) || o.attaque || o.bloque != null || o.cmd || o.bless ||
       (designes && (designes.sources.has(o.id) || designes.visees.has(o.id)));
     if (seul) { out.push({o, n: 1}); continue; }
-    const cle = [o.nom, o.engage, o.malade, o.f, o.e, o.jeton].join('|');
+    const cle = [o.nom, o.engage, o.malade, o.f, o.e, o.jeton, o.mots || 0].join('|');
     const g = par.get(cle);
     if (g) g.n++;
     else { const ng = {o, n: 1}; par.set(cle, ng); out.push(ng); }

@@ -38,7 +38,8 @@ function objetVue(P, o, cartes) {
   const att = cb && cb.attaquants.get(o.id);
   return {id: o.id, nom: o.def.nom, dos: autreFaceDeJeu(P, o, cartes), ctrl: o.ctrl, prop: o.prop, engage: o.engage, types: o.def.types,
     f: c.force, e: c.endurance, bless: o.bless, marq: {...o.marq}, att: o.att, jeton: o.jeton, cmd: o.cmd,
-    mots: c.mots, malade: estCreature(o) && !o.pret && !(c.mots & MOT.CELERITE),
+    /* Ce que la partie lui a donné : ses mots-clés du moment que la carte ne porte pas d'origine. */
+    mots: c.mots, gagnes: c.mots & ~(o.def.mots || 0), malade: estCreature(o) && !o.pret && !(c.mots & MOT.CELERITE),
     attaque: att ? (att.j != null ? {j: att.j} : {pw: att.pw}) : null,
     bloque: cb && cb.bloqueurs.has(o.id) ? cb.bloqueurs.get(o.id) : null};
 }
