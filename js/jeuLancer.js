@@ -202,7 +202,7 @@ function* choisitCibles(P, j, src, slots, couleurs, extra) {
       .filter(c => !sl.choisisseur || !sl.controle || (typeof c === 'number' ? (obj(P, c) || {}).ctrl : c.j) === qui);
     if (cands.length < sl.min) return null;
     if (!cands.length) { choix.push([]); continue; }
-    const plafond = sl.maxExpr ? Math.max(sl.min, forgeNombre(P, sl.maxExpr, {face: sl.maxFace || {svars: {}}, ctx: {cibles: [], memo: [], memoJ: [], x: (src && src.xAnnonce) || 0}, src, ctrl: j, op: {}})) : sl.max;
+    const plafond = sl.maxExpr ? Math.max(sl.min, forgeNombre(P, sl.maxExpr, {face: sl.maxFace || {svars: {}}, ctx: {cibles: [], memo: [], memoJ: [], x: (src && src.xAnnonce) || 0, ...(P.ctxCibles || {})}, src, ctrl: j, op: {}})) : sl.max;
     const max = Math.min(plafond, cands.length);
     /* « Exactly X targets » : X est annoncé avant les cibles (js/forgeInstantsG.js). */
     if (sl.minX && cands.length < plafond) return null;
@@ -222,6 +222,9 @@ function* prepareEffets(P, j, src, effet, couleurs, extra) {
   if (!effet) return [];
   let options = [{ops: effet.ops, cibles: effet.cibles}];
   if (effet.modes) {
+    /* « An opponent chooses one » (Misfortune, js/forgeRaresO.js). */
+    const qui = effet.modes.adverse ? yield* adversaireChoisisseur(P, j, src) : j;
+    if (effet.modes.adverse && src && P.cartes[src.cid]) P.cartes[src.cid].choisisseurModes = qui;
     /* « Choose one that hasn't been chosen this game / this turn » : les
        modes déjà pris par cette carte (`P.cartes[cid].modesPris`). */
     const k = m0 => src && P.cartes[src.cid] && (P.cartes[src.cid].modesPris || {})[m0.texte];
@@ -235,7 +238,8 @@ function* prepareEffets(P, j, src, effet, couleurs, extra) {
     const plafond = m.maxForge ? Math.max(plancher, forgeNombre(P, m.maxForge.v, envM(m.maxForge))) : m.max;
     const exige = m.exact ? Math.min(plafond, ok.length) : plancher;
     /* Summon: Magus Sisters : le mode se tire au hasard, personne ne le choisit. */
-    const r = m.hasard && ok.length ? [entierHasard(P.rng, ok.length)] : yield question(P, j, 'modes', ok.map(o => o.texte), {min: exige, max: Math.min(plafond, ok.length), multi: true, source: src && src.id, extra: {options: ok}});
+    const r = m.hasard && ok.length ? [entierHasard(P.rng, ok.length)] : yield question(P, qui, 'modes', ok.map(o => o.texte), {min: exige, max: Math.min(plafond, ok.length), multi: true, source: src && src.id,
+      extra: {options: ok, ...(qui !== j ? {adverse: true} : {})}});
     options = (Array.isArray(r) ? r : [r]).map(i => ok[i]).filter(Boolean);
     if (m.restr && src && P.cartes[src.cid]) { const k2 = P.cartes[src.cid]; k2.modesPris = k2.modesPris || {}; options.forEach(o => { k2.modesPris[o.texte] = P.tour; }); }
   }

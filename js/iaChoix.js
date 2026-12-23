@@ -124,6 +124,8 @@ function iaModes(P, q) {
   const ordre = opts.map((o, i) => [i, score(o)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
   /* Un mode à la fois, répétable (js/forgeRaresN.js) : dans l'ordre de ce qu'ils valent, sans s'acharner sur le meilleur. */
   if (q.extra && q.extra.rang != null && ordre.length) return [ordre[q.extra.rang % ordre.length]];
+  /* Le mode d'un sort adverse : le moins bon pour celui qui l'a lancé. */
+  if (q.extra && q.extra.adverse) return ordre.slice().reverse().slice(0, q.min);
   /* Les modes qui coûtent (Spree, Tiered, Escalate) : js/forgeModes.js. */
   return modesPayables(P, q, ordre) || ordre.slice(0, q.max);
 }
