@@ -182,7 +182,7 @@ function* paieReductions(P, j, o, mana, x) {
    suivant. */
 function* presage(P, j, a) {
   const o = obj(P, a.id);
-  if (!o || o.zone !== 'main' || !paieMana(P, j, MANA_DEUX, 0)) return false;
+  if (!o || o.zone !== 'main' || !paieMana(P, j, coutPresager(P, j), 0)) return false;
   const n = deplace(P, a.id, 'exil');
   obj(P, n).presageTour = P.tour;
   jn(P, 'jn.presage', {jo: P.joueurs[j].nom});

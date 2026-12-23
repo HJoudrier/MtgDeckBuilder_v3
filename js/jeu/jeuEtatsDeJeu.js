@@ -62,7 +62,7 @@ function appliqueSBA(P) {
       if (c.endurance <= 0) auCimetiere.add(id);
       else if ((o.bless >= enduranceLetale(P, o) || (o.toucheMortel && o.bless > 0)) && !(c.mots & MOT.INDESTRUCTIBLE)) detruits.add(id);
     }
-    if (estType(o, 'planeswalker') && (o.marq.loyaute || 0) <= 0) auCimetiere.add(id);
+    if (estType(o, 'planeswalker') && (o.marq.loyaute || 0) <= 0 && !loyauteNulleIgnoree(P, o)) auCimetiere.add(id);
     if (estType(o, 'battle') && o.marq.defense != null && o.marq.defense <= 0) vaincus.add(id);
     if (o.def.aura) { if (auraOrpheline(P, o)) auCimetiere.add(id); }
     else if (o.att != null) {

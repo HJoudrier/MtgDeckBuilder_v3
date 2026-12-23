@@ -143,7 +143,9 @@ elementsTable = (g => function (face, t, genre, out, vus) {
    hôte ; s'il y est déjà, l'Aura va au cimetière, l'équipement se détache. */
 forgeStatique('CantAttach', ['ValidCard', 'Target'], () => {});
 const attachInterdit = (P, a, h) => !!statiqueQui(P, 'CantAttach', (t, src, env) =>
-  objetOuRien(P, a, t.ValidCard, src, env) && objetOuRien(P, h, t.Target, src, env));
+  objetOuRien(P, a, t.ValidCard, src, env) && objetOuRien(P, h, t.Target, src, env) &&
+  /* « Can't be enchanted » laisse les auras déjà posées (Guardian Beast). */
+  (!t.ValidCardToTarget || (a.att !== h.id && objetOuRien(P, a, t.ValidCardToTarget.replace('.!Attached', ''), src, env))));
 ciblable = (g => function (P, o, ctrl, couleurs, src) {
   if (src && o.zone === 'champ' && (src.def.aura || src.def.equipe) && attachInterdit(P, src, o)) return false;
   return g(P, o, ctrl, couleurs, src);

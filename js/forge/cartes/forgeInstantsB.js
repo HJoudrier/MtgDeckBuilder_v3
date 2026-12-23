@@ -105,23 +105,12 @@ FORGE_API.Proliferate.gen = (g => function* (P, t, env) {
 })(FORGE_API.Proliferate.gen);
 forgeSait('param', 'Proliferate.RememberPut');
 
-/* Hors du champ sans le quitter, avec ce qui leur est attaché (js/forge/regles/forgeEffetsG.js `Phases`). */
-function metsHorsPhase(P, l) {
-  for (const o of l.filter(x => x.zone === 'champ' && !x.lki)) {
-    [o, ...P.champ.map(id => obj(P, id)).filter(a => a.att === o.id)].forEach(a => {
-      retireDe(P.champ, a.id);
-      P.horsPhase = P.horsPhase || [];
-      if (!P.horsPhase.some(x => x.id === a.id)) P.horsPhase.push({id: a.id, ctrl: a.ctrl});
-    });
-    P.ver++;
-  }
-}
 FORGE_API.Phases.gen = (g => function* (P, t, env) {
   if (t.AnyNumber !== 'True') return yield* g(P, t, env);
   const l = (t.Defined ? forgeDefinis(P, t.Defined, env) : objetsForge(P, t, env, 'Targeted')).filter(o => o && o.j == null && o.zone === 'champ' && !o.lki);
   if (!l.length) return;
   const ids = yield* choisitCartes(P, env.ctrl, l.map(o => o.id), l.length, msg('qv.horsPhase'), 'cartes', 0);
-  metsHorsPhase(P, ids.map(id => obj(P, id)).filter(Boolean));
+  dephaseTous(P, ids.map(id => obj(P, id)));
 })(FORGE_API.Phases.gen);
 forgeSait('param', 'Phases.AnyNumber');
 

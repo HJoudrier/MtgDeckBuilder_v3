@@ -128,7 +128,7 @@ function actionsLegales(P, j) {
   });
   J.exil.forEach(id => { const o = obj(P, id); if ((o.presageTour != null && o.presageTour < P.tour) || o.aventure || exilLancable(P, o, rituel)) essaie(id, 'exil'); });
   r.push(...actionsComplot(P, j, rituel), ...actionsPrepare(P, j, rituel));
-  if (P.actif === j) J.main.forEach(id => { if (obj(P, id).def.presage && planPaiement(P, j, MANA_DEUX, 0)) r.push({k: 'presager', id}); });
+  if (P.actif === j || presageTousTours(P, j)) J.main.forEach(id => { if (obj(P, id).def.presage && planPaiement(P, j, coutPresager(P, j), 0)) r.push({k: 'presager', id}); });
   J.main.forEach(id => { if (suspendable(P, j, obj(P, id), rituel)) r.push({k: 'suspendre', id}); });
   /* Les capacités qui s'activent depuis la main (cycle) ou le cimetière. */
   [['main', J.main], ['cimetiere', J.cimetiere], ['commandement', J.commandement], ['exil', J.exil]].forEach(([zone, ids]) => ids.forEach(id => {
@@ -183,7 +183,7 @@ function actionsPossibles(P, j) {
     J.commandement.some(id => estEphemere(obj(P, id).def)) || horsChamp(J.main, 'main') || horsChamp(J.cimetiere, 'cimetiere') || horsChamp(J.commandement, 'commandement') || horsChamp(J.exil, 'exil') ||
     J.cimetiere.some(id => { const d = obj(P, id).def; return lancableDuCimetiere(d, obj(P, id), P) && estEphemere(d); }) ||
     J.exil.some(id => { const o = obj(P, id); return ((o.presageTour != null && o.presageTour < P.tour) || o.aventure || exilLancable(P, o, false)) && estEphemere(o.def); }) ||
-    cartesPermises(P, j).some(x => estEphemere(x.o.def)) || flashPossible(P, j) || actionsPrepare(P, j, false).length || sneakPossible(P, j) || J.main.some(id => obj(P, id).def.offrande) ||
+    cartesPermises(P, j).some(x => estEphemere(x.o.def)) || flashPossible(P, j) || actionsPrepare(P, j, false).length || sneakPossible(P, j) || J.main.some(id => obj(P, id).def.offrande || (obj(P, id).def.presage && presageTousTours(P, j))) ||
     champDe(P, j).some(o => retournable(P, j, o)) ||
     P.champ.some(id => { const o = obj(P, id); return capacitesDe(P, o).some(k => k.genre === 'activee' && !k.zone && k.vitesse !== 'rituel' && (o.ctrl === j || activeParAutrui(k, j, o))); });
   return peut ? actionsLegales(P, j) : [PASSE];
@@ -198,18 +198,22 @@ function* choisitCibles(P, j, src, slots, couleurs, extra) {
     /* Un contrôleur imposé par le déclencheur (js/forge/regles/forgeEntrees.js). */
     /* Les cibles qu'un adversaire choisit (« target creature of an opponent's choice they control », Arena) : js/forge/regles/forgeChoisisseur.js. */
     const qui = sl.choisisseur ? yield* adversaireChoisisseur(P, j, src, sl, extra) : j;
-    const cands = enTournante(P, sl, candidatsDuControleur(P, sl, ciblesLegales(P, sl, src, j, couleurs), src, j, extra, choix))
+    let cands = enTournante(P, sl, candidatsDuControleur(P, sl, ciblesLegales(P, sl, src, j, couleurs), src, j, extra, choix))
       .filter(c => !sl.choisisseur || !sl.controle || (typeof c === 'number' ? (obj(P, c) || {}).ctrl : c.j) === qui);
     if (cands.length < sl.min) return null;
     if (!cands.length) { choix.push([]); continue; }
+    /* Un porte-drapeau que l'adversaire doit viser (js/forge/regles/forgeStatiquesObjets.js). */
+    const drapeaux = drapeauExige(P, j, src, slots, si, cands, choix, extra, couleurs);
+    if (drapeaux && sl.max === 1) cands = drapeaux;
     const plafond = sl.maxExpr ? Math.max(sl.min, forgeNombre(P, sl.maxExpr, {face: sl.maxFace || {svars: {}}, ctx: {memo: [], memoJ: [], x: (src && src.xAnnonce) || 0, ...(P.ctxCibles || {}), cibles: choix}, src, ctrl: j, op: {}})) : sl.max;
     const max = Math.min(plafond, cands.length);
     /* « Exactly X targets » : X est annoncé avant les cibles (js/forge/cartes/forgeInstantsG.js). */
     if (sl.minX && cands.length < plafond) return null;
     /* « Chosen at random » : le hasard choisit, pas le joueur (js/forge/cartes/forgeUniquesC.js). */
     if (sl.auHasard) { choix.push(restreintCibles(P, sl, melangeHasard(P.rng, cands.slice()).slice(0, max))); continue; }
-    const r = yield question(P, qui, 'cibles', cands, {min: sl.minX ? plafond : sl.min, max, multi: true, source: src && src.id, extra: {slot: sl, indice: si, ...extra}});
+    const r = yield question(P, qui, 'cibles', cands, {min: sl.minX ? plafond : drapeaux ? Math.max(1, sl.min) : sl.min, max, multi: true, source: src && src.id, extra: {slot: sl, indice: si, ...extra}});
     const pris = restreintCibles(P, sl, (Array.isArray(r) ? r : [r]).map(i => cands[i]).filter(x => x != null));
+    if (drapeaux && !pris.some(c => drapeaux.includes(c))) pris.splice(0, pris.length >= max ? 1 : 0, drapeaux[0]);
     /* Un choix que la restriction a réduit sous le minimum n'est pas un choix. */
     if (pris.length < sl.min) return null;
     choix.push(sl.cmcMax != null ? restreintValeurTotale(P, sl.cmcMax, pris) : pris);
