@@ -43,7 +43,8 @@ function forgeFiltre(txt) {
   const cle = String(txt || '');
   let f = FORGE_FILTRES.get(cle);
   if (f) return f;
-  f = cle.split(',').map(s => s.trim()).filter(Boolean).map(alt => {
+  /* Un nom peut porter sa virgule (« Card.namedBaru, Fist of Krosa ») : elle ne sépare pas deux filtres. */
+  f = cle.replace(/(named[^,+]*), ([^,.+]*)(?=$|[,+])/g, '$1; $2').split(',').map(s => s.trim()).filter(Boolean).map(alt => {
     const i = alt.indexOf('.');
     const tete = i < 0 ? alt : alt.slice(0, i);
     const props = i < 0 ? [] : alt.slice(i + 1).split('+').map(s => s.trim()).filter(Boolean);

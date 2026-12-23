@@ -141,6 +141,8 @@ function deplace(P, id, vers, opts = {}) {
   const n = creeObjet(P, o.cid, o.prop, zone, zone === 'champ' ? (opts.ctrl != null ? opts.ctrl : o.prop) : o.prop);
   /* Meulée ce tour : « target creature in a graveyard that was milled this turn ». */
   if (opts.meule) n.meuleTour = P.tour;
+  /* D'où elle vient ce tour, quelle que soit la zone d'arrivée : « put into a graveyard from the battlefield this turn ». */
+  n.venuDe = depuis; n.venuTour = P.tour;
   P.suivi.set(id, n.id);
   /* Exilée « avec » une source (Forger's Foundry) : la source la retrouve par `ExiledWith`. */
   if (o.marqueursExil && zone === 'exil') Object.assign(n.marq, o.marqueursExil);

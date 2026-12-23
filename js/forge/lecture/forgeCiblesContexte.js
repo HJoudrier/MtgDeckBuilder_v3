@@ -13,7 +13,7 @@
    contexte sert à revérifier les cibles à la résolution.
    ===================================================================== */
 
-const FILTRE_LIE = /(?:ControlledBy|OwnedBy|OpponentOf|ProtectedBy|attacking|[sS]haresNameWith|SharesCMCWith) \S|Triggered|Remembered|Spawner>/;
+const FILTRE_LIE = /DamageThis\w+By(?:Source| Self)|EnchantedBy|(?:ControlledBy|OwnedBy|OpponentOf|ProtectedBy|attacking|[sS]haresNameWith|SharesCMCWith) \S|Triggered|Remembered|Spawner>/;
 
 /* Ce filtre a-t-il besoin du contexte ? X payé se lit déjà sur le sort (`xAnnonce`). */
 function filtreLie(valid, face) {
