@@ -39,7 +39,7 @@ function reductionVariante(P, j, o, variante) {
     const t = s.t;
     if (t.Variante !== variante) continue;
     if (t.Activator === 'You' && j !== src.ctrl) continue;
-    if (variante !== 'morph' && t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src)) continue;
+    if (variante !== 'morph' && t.ValidCard && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src, zoneDeLancement(o), envCout(src, s))) continue;
     n += +t.Amount;
   }
   return n;

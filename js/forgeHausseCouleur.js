@@ -23,7 +23,7 @@ coutSort = (g => function (P, j, o, depuis, imprime) {
   for (const {src, s} of statiquesMode(P, 'RaiseCost')) {
     const t = s.t, m = s.s === 'forge' && hausseCouleur(t);
     if (!m || (t.Activator === 'You' && j !== src.ctrl) || (t.Activator === 'Opponent' && j === src.ctrl)) continue;
-    if (!forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src) || !conditionForge(P, t, envCout(src, s))) continue;
+    if (!forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src, zoneDeLancement(o), envCout(src, s)) || !conditionForge(P, t, envCout(src, s))) continue;
     c = sommeMana(c, m);
   }
   return c;

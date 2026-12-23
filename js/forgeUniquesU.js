@@ -257,7 +257,7 @@ variantesSort = (g => function (P, j, o, depuis) {
       const t = s.t, env = envCout(src, s);
       if (VARIANTE_SPELL[t.ValidSpell] !== variante || (t.Activator === 'You' && j !== src.ctrl) || (t.Activator === 'Opponent' && j === src.ctrl)) continue;
       if (t.OnlyFirstSpell === 'True' && P.joueurs[j].kickeTour === P.tour) continue;
-      if (t.ValidCard && t.ValidCard !== 'Card' && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src)) continue;
+      if (t.ValidCard && t.ValidCard !== 'Card' && !forgeValideDef(o.def, t.ValidCard, src.ctrl, j, o.id, P, src, zoneDeLancement(o), env)) continue;
       if (conditionForge(P, t, env)) n += +t.Amount;
     }
     return variante === 'rachat' ? Math.min(n, (coutComplet(o.def.rachat).mana || {}).generique || 0) : n;

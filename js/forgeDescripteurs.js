@@ -14,11 +14,11 @@
    ne se juge pas sans elle, et ne laisse rien passer.
    `depuis` — la zone d'où le sort est lancé — rend lisibles les filtres sur l'origine (`wasCastFromTheirHand`) : sans lui l'objet
    fictif n'a pas de `lance`, et un `Card.!wasCastFromTheirHand` laisserait passer même un sort lancé depuis la main. */
-function forgeValideDef(def, valid, ctrl, lanceur, id, P = null, source = null, depuis = null) {
+function forgeValideDef(def, valid, ctrl, lanceur, id, P = null, source = null, depuis = null, env = null) {
   const pseudo = {id, def, lki: true, zone: 'pile', ctrl: lanceur, prop: lanceur, types: def.types, sousTypes: def.sousTypes,
     supers: def.supers, couleurs: def.couleurs, mots: def.mots, force: def.force || 0, endurance: def.endurance || 0, marq: {},
     cmd: !!P && id != null && !!(obj(P, id) || {}).cmd, ...(depuis ? {lance: {par: lanceur, depuis}} : {})};
-  return forgeValideObjet(P, pseudo, valid, source || {id}, ctrl, null);
+  return forgeValideObjet(P, pseudo, valid, source || {id}, ctrl, env);
 }
 
 /* Le genre de marqueur de Forge (`P1P1`) dans le vocabulaire du moteur. */

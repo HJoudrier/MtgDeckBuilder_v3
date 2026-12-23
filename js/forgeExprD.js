@@ -59,6 +59,7 @@ function groupeJoueurs(P, qui, env) {
   if (qui === 'Players' || qui === '') return vivants(P).map(J => J.i);
   if (qui === 'Opponents' || qui === 'RegisteredOpponents') return adversaires(P, ctrl);
   if (qui === 'PropertyYou') return [ctrl];
+  if (qui === 'Other') return vivants(P).map(J => J.i).filter(j => j !== ctrl);
   if (qui === 'Remembered') return [...(ctx.memoJ || [])];
   if (qui === 'RememberedOwner') return [...new Set((ctx.memo || []).map(id => passeOuPresent(P, id)).filter(Boolean).map(o => o.prop))];
   if (/^Defined/.test(qui)) {
@@ -79,6 +80,11 @@ function quantiteGroupe(P, qui, q, env) {
   if (q === 'HighestLifeLostThisTurn') return max(j => quantiteJoueur(P, j, 'LifeLostThisTurn'));
   if (q === 'LowestLifeTotal') return J.length ? min(j => P.joueurs[j].vie) : 0;
   if (/^(LifeLostThisTurn|LifeTotal|CardsInHand|CardsInLibrary|CardsInGraveyard|CardsDrawn|RingTemptedYou|LandsPlayed|SacrificedThisTurn)$/.test(q)) return J.reduce((s, j) => s + quantiteJoueur(P, j, q), 0);
+  /* « The number of artifacts you've sacrificed this turn » : jugés sur leur dernière image. */
+  if ((m = /^SacrificedThisTurn (.+)$/.exec(q))) return (histoire(P).sacrifiesQui || []).filter(x => J.includes(x.j) && x.lki && forgeValideObjet(P, x.lki, m[1], env.src, x.j, env)).length;
+  if ((m = /^HighestValid (.+)$/.exec(q)) && (qui === 'Other' || /^Defined/.test(qui))) return max(j => objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, m[1], env.src, j, env)).length);
+  if (q === 'HighestCardsInHand') return max(j => P.joueurs[j].main.length);
+  if (q === 'HighestLifeTotal') return max(j => P.joueurs[j].vie);
   if ((m = /^Counters\.(\w+)$/.exec(q))) return J.reduce((s, j) => s + quantiteJoueur(P, j, q), 0);
   if (q === 'OpponentsAttackedThisCombat') return new Set(J.flatMap(j => ((histoire(P).attaques || {})[j] || []))).size;
   if (q === 'NonCombatDamageDealtThisTurn') return J.reduce((s, j) => s + ((histoire(P).degatsHorsCombat || {})[j] || 0), 0);
@@ -101,7 +107,7 @@ function quantiteGroupe(P, qui, q, env) {
 exprEtendue = (g => function (P, tete, q, env) {
   const ctx = env.ctx || {}, evt = ctx.evt || {};
   let m;
-  if ((m = /^PlayerCount(Players|Opponents|RegisteredOpponents|Remembered|RememberedOwner|PropertyYou|Defined\w+)?$/.exec(tete))) {
+  if ((m = /^PlayerCount(Players|Opponents|RegisteredOpponents|Remembered|RememberedOwner|PropertyYou|Other|Defined\w+)?$/.exec(tete))) {
     const r = quantiteGroupe(P, m[1] || '', q, env);
     if (r !== undefined) return r;
   }

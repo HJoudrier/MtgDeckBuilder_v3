@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2670 fonctions**, 631 modules, 4102 Ko de JavaScript.
+**2674 fonctions**, 633 modules, 4113 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -123,7 +123,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuArrets.js`](#jsjeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
 | [`forgeValide.js`](#jsforgevalidejs) | Le langage de filtres de Forge | 13 | 311 |
 | [`forgeDescripteurs.js`](#jsforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
-| [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 182 |
+| [`forgeExpr.js`](#jsforgeexprjs) | Les quantités de Forge | 8 | 184 |
 | [`forgeExprB.js`](#jsforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 165 |
 | [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 7 | 174 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
@@ -151,7 +151,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 128 |
 | [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 11 | 159 |
 | [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 129 |
-| [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 12 | 254 |
+| [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 13 | 257 |
 | [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 35 | 316 |
 | [`jeuCouches.js`](#jsjeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 118 |
 | [`forgeStatiquesB.js`](#jsforgestatiquesbjs) | Les statiques hors du champ | 18 | 205 |
@@ -201,7 +201,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeCoutsC.js`](#jsforgecoutscjs) | Ce que les statiques font au coût de jouer et au | 6 | 145 |
 | [`forgeChoixC.js`](#jsforgechoixcjs) | Choisir, défausser, répéter, sacrifier : ce que les | 3 | 216 |
 | [`forgeExprC.js`](#jsforgeexprcjs) | Des quantités de plus | 1 | 102 |
-| [`forgeExprD.js`](#jsforgeexprdjs) | Des quantités sur les joueurs | 3 | 141 |
+| [`forgeExprD.js`](#jsforgeexprdjs) | Des quantités sur les joueurs | 3 | 147 |
 | [`forgeDefiniC.js`](#jsforgedefinicjs) | Ce que `Defined$` désigne encore | 0 | 63 |
 | [`forgeStatiquesC.js`](#jsforgestatiquescjs) | Des statiques que la construction refusait | 1 | 55 |
 | [`forgeStatiquesD.js`](#jsforgestatiquesdjs) | Des statiques que le moteur ne connaissait pas | 10 | 164 |
@@ -298,7 +298,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeArtefactsG.js`](#jsforgeartefactsgjs) | Les artefacts d'EDHREC : l'équipement | 0 | 82 |
 | [`forgeArtefactsH.js`](#jsforgeartefactshjs) | Les artefacts d'EDHREC : dés, jetons, début de tour | 0 | 105 |
 | [`forgeAttaches.js`](#jsforgeattachesjs) | Quand un attachement se pose | 0 | 66 |
-| [`forgeArtefactsI.js`](#jsforgeartefactsijs) | Les artefacts d'EDHREC : le combat | 0 | 96 |
+| [`forgeArtefactsI.js`](#jsforgeartefactsijs) | Les artefacts d'EDHREC : le combat | 0 | 97 |
 | [`forgeArtefactsJ.js`](#jsforgeartefactsjjs) | Les artefacts d'EDHREC : les remplacements | 3 | 175 |
 | [`forgeEnchantements.js`](#jsforgeenchantementsjs) | Les enchantements d'EDHREC : de petites pièces | 0 | 105 |
 | [`forgeEnchantementsB.js`](#jsforgeenchantementsbjs) | Les enchantements d'EDHREC : les sagas | 1 | 65 |
@@ -455,6 +455,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeBoucliersSuite.js`](#jsforgebouclierssuitejs) | « If damage is prevented this way… » | 2 | 56 |
 | [`forgeRaresO.js`](#jsforgeraresojs) | Conditions de joueur, modes d'en face, vieux jetons | 2 | 150 |
 | [`forgeCiblesContexte.js`](#jsforgeciblescontextejs) | Choisir une cible en sachant pourquoi | 4 | 69 |
+| [`forgeExprL.js`](#jsforgeexprljs) | Des quantités et des joueurs qu'on lisait à zéro | 1 | 55 |
+| [`forgeVerrous.js`](#jsforgeverrousjs) | Ce qu'une statique a choisi, exilé ou empreint | 2 | 65 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1649,7 +1651,7 @@ Les gestes qui font un évènement : engager, dégager,. *4 fonctions, 55 lignes
 
 ## js/jeuHistorique.js
 
-Ce qui s'est passé ce tour. *5 fonctions, 79 lignes, 4.5 Ko.*
+Ce qui s'est passé ce tour. *5 fonctions, 79 lignes, 4.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2259,7 +2261,7 @@ Ce que les filtres de Forge deviennent pour. *4 fonctions, 80 lignes, 6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `forgeValideDef(def, valid, ctrl, lanceur, id, P = null, source = null, depuis = null)` | Une définition — un sort lancé, une carte qu'on réduit — répond-elle ? La partie (`P`) n'est donnée que par qui en a besoin : un filtre qui regarde les commandants (« shares a creature… |
+| `forgeValideDef(def, valid, ctrl, lanceur, id, P = null, source = null, depuis = null, env = null)` | Une définition — un sort lancé, une carte qu'on réduit — répond-elle ? La partie (`P`) n'est donnée que par qui en a besoin : un filtre qui regarde les commandants (« shares a creature… |
 | `genreMarqueur(t)` | Le genre de marqueur de Forge (`P1P1`) dans le vocabulaire du moteur. |
 | `descForge(valid, zone, sort)` | Un descripteur d'emplacement de cible, lu dans `ValidTgts$` et `TgtZone$`. |
 | `emplacementForge(t, face)` | Un emplacement de cible d'une table de Forge : son descripteur, son nombre de cibles, et les restrictions entre elles. |
@@ -2270,7 +2272,7 @@ Ce que les filtres de Forge deviennent pour. *4 fonctions, 80 lignes, 6 Ko.*
 
 ## js/forgeExpr.js
 
-Les quantités de Forge. *8 fonctions, 182 lignes, 11 Ko.*
+Les quantités de Forge. *8 fonctions, 184 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2285,7 +2287,7 @@ Les quantités de Forge. *8 fonctions, 182 lignes, 11 Ko.*
 
 | Donnée | Rôle |
 |---|---|
-| `FORGE_MATHS` | L'opérande est un nombre, ou le nom d'une SVar (`SVar$X/Times.Y`). |
+| `FORGE_MATHS` | L'opérande est un nombre, le nom d'une SVar (`SVar$X/Times.Y`), ou une expression entière (`…/Minus.Remembered$Amount`). |
 
 ## js/forgeExprB.js
 
@@ -2707,7 +2709,7 @@ Les déclencheurs de Forge, suite : engager,. *6 fonctions, 129 lignes, 8.4 Ko.*
 
 ## js/forgeStatiques.js
 
-Les capacités statiques de Forge. *12 fonctions, 254 lignes, 16 Ko.*
+Les capacités statiques de Forge. *13 fonctions, 257 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2720,6 +2722,7 @@ Les capacités statiques de Forge. *12 fonctions, 254 lignes, 16 Ko.*
 | `envCout(src, s)` | Le contexte d'une statique qui fixe un coût : le coût se calcule hors des couches, si bien que rien n'oblige à juger sur les caractéristiques imprimées. |
 | `viseForge(P, src, s, o, cle)` | La statique vise-t-elle cet objet, et ses conditions tiennent-elles ? |
 | `statiquesForgeSur(P, o)` | Ce que les statiques de Forge font à un objet : bonus, mots-clés, force fixée, interdictions. |
+| `zoneDeLancement(o)` | D'où l'on lance ce sort : la zone où il est, ou celle d'où il est venu sur la pile (« spells you cast from exile cost {1} less »). |
 | `coutsForge(P, j, o)` | Les réductions et les hausses de coût de Forge pour un sort que `j` lance : `[plus, moins]`. |
 | `reductionParCibles(P, j, o, effets)` | « This spell costs {2} less to cast if it targets a creature you control » : la réduction se juge une fois les cibles prises (js/jeuActions.js `lanceSort()`). |
 | `reductionPossible(P, j, o)` | La plus grande réduction selon la cible qu'un sort peut espérer : une cible qui la donne est en jeu. |
@@ -3397,7 +3400,7 @@ Des quantités de plus. *1 fonctions, 102 lignes, 7.4 Ko.*
 
 ## js/forgeExprD.js
 
-Des quantités sur les joueurs. *3 fonctions, 141 lignes, 9.2 Ko.*
+Des quantités sur les joueurs. *3 fonctions, 147 lignes, 9.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4105,7 +4108,7 @@ Quand un attachement se pose. *0 fonctions, 66 lignes, 3.3 Ko.*
 
 ## js/forgeArtefactsI.js
 
-Les artefacts d'EDHREC : le combat. *0 fonctions, 96 lignes, 5.9 Ko.*
+Les artefacts d'EDHREC : le combat. *0 fonctions, 97 lignes, 6.1 Ko.*
 
 ## js/forgeArtefactsJ.js
 
@@ -4275,7 +4278,7 @@ Une carte de la main d'un joueur visé. *0 fonctions, 29 lignes, 1.9 Ko.*
 
 ## js/forgeHausseCouleur.js
 
-« Black spells you cast cost {B} more to cast ». *1 fonctions, 31 lignes, 1.6 Ko.*
+« Black spells you cast cost {B} more to cast ». *1 fonctions, 31 lignes, 1.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5595,6 +5598,27 @@ Choisir une cible en sachant pourquoi. *4 fonctions, 69 lignes, 4.4 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `FILTRE_LIE` | — |
+
+## js/forgeExprL.js
+
+Des quantités et des joueurs qu'on lisait à zéro. *1 fonctions, 55 lignes, 4.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `joueursAttaques(P)` | Les joueurs que l'attaque du moment vise. |
+
+## js/forgeVerrous.js
+
+Ce qu'une statique a choisi, exilé ou empreint. *2 fonctions, 65 lignes, 4.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `cartesTenues(P, src, ref)` | Les cartes que la source tient : son empreinte, ou ce qu'elle a exilé et qui l'est encore. |
+| `terrainRepond(x, valid)` | Un terrain joué répond-il à `Card.!inRealZoneHand,Card.YouDontOwn` ? Sa zone est celle d'où il fut joué. |
+
+| Donnée | Rôle |
+|---|---|
+| `TOUR_PRECIS` | « If you've cast a spell from anywhere other than your hand this turn » (The Twelfth Doctor), « for each noncreature spell that player has cast » (Magebane Lizard) : la liste des… |
 
 ## js/forgeCiblesPile.js
 
