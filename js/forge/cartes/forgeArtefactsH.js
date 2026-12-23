@@ -89,7 +89,7 @@ FORGE_API.PutCounter.gen = (g => function* (P, t, env) {
 
 /* « It gains "Whenever a land you control enters, if ~ is exiled, …" » : un déclencheur donné à une carte qui vient d'être exilée (Cosima). */
 FORGE_API.Animate.gen = (g => function* (P, t, env) {
-  if (t.Triggers && env.op.accorde && env.op.accorde.capacites.length)
+  if ((t.Triggers || t.Abilities) && env.op.accorde && env.op.accorde.capacites.some(k => t.Triggers || k.zone === 'exil'))
     for (const o of objetsForge(P, t, env).filter(x => x && x.j == null && x.zone === 'exil')) { (o.animeExil = o.animeExil || []).push({capacites: env.op.accorde.capacites}); P.ver++; }
   return yield* g(P, t, env);
 })(FORGE_API.Animate.gen);

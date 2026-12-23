@@ -159,7 +159,7 @@ forgeSait('param', 'ChooseNumber.RememberHighest', 'ChooseNumber.ChooseNumberSub
 
 /* Illicit Auction : on part de zéro, chacun à son tour peut surenchérir ; le dernier mieux-disant perd sa mise et prend l'objet. */
 forgeEffet('BidLife', ['BidSubAbility'], function* (P, t, env) {
-  let mise = 0, tenant = env.ctrl, j = suivantVivant(P, env.ctrl);
+  let mise = P.miseOuverte || 0, tenant = env.ctrl, j = suivantVivant(P, env.ctrl);
   while (j !== tenant && mise < 40) {
     const options = [msg('qv.passeMise'), ...Array.from({length: 20}, (_, k) => String(mise + 1 + k))];
     const i = yield* choisitUn(P, j, options, msg('q.miseVie', {n: mise}), mise < 5 && P.joueurs[j].vie > mise + 8 ? 1 : 0, env.ctx.source);

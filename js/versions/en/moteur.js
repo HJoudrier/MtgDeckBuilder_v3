@@ -111,6 +111,8 @@ Object.assign(VERSION_EN, {
   'jn.sensInverse': "Turn order is reversed",
   'jn.mise': "{jo} bids {n}",
   'q.miseVie': "Bid how much life? (current bid: {n})",
+  'q.miseOuverture': "Opening bid, in life points:",
+  'q.retournerFace': "Turn {carte} face up?",
   'qv.passeMise': "Do not top the bid",
   'q.jetonsAuChoix': "Which tokens to create?",
   'qv.jetonsPrevus': "The original ones",

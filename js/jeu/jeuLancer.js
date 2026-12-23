@@ -78,7 +78,7 @@ function coutAutrePossible(P, j, o, c) {
   if (c.defausse && P.joueurs[j].main.filter(id => id !== o.id && (!c.defausse.desc || correspond(P, obj(P, id), c.defausse.desc, o, j))).length < c.defausse.n) return false;
   if (c.retire && (o.marq[c.retire.genre] || 0) < c.retire.n) return false;
   if (c.engageAutres && champDe(P, j).filter(x => !x.engage && (x.id !== o.id || c.engageAutres.soi) && correspond(P, x, c.engageAutres.desc, o, j)).length < c.engageAutres.n) return false;
-  if (c.degageAutres && champDe(P, j).filter(x => x.engage && x.id !== o.id && correspond(P, x, c.degageAutres.desc, o, j)).length < c.degageAutres.n) return false;
+  if (c.degageAutres && degageables(P, j, o, c.degageAutres).length < c.degageAutres.n) return false;
   if ((c.sacSoi && (o.zone !== 'champ' || sacrificeInterdit(P, o, true))) || (c.defausseSoi && o.zone !== 'main')) return false;
   const J = P.joueurs[j], compte = (ids, d) => ids.filter(id => id !== o.id && correspond(P, obj(P, id), d, o, j)).length;
   if (c.exileCimetiere && compte(J.cimetiere, c.exileCimetiere.desc) < c.exileCimetiere.n) return false;
@@ -133,7 +133,8 @@ function actionsLegales(P, j) {
   /* Les capacités qui s'activent depuis la main (cycle) ou le cimetière. */
   [['main', J.main], ['cimetiere', J.cimetiere], ['commandement', J.commandement], ['exil', J.exil]].forEach(([zone, ids]) => ids.forEach(id => {
     const o = obj(P, id);
-    o.def.capacites.forEach((k, i) => {
+    /* Celles qu'on lui a données hors du champ comptent aussi (Frogkin Kidnapper). */
+    capacitesDe(P, o).forEach((k, i) => {
       if (k.zone !== zone || k.genre !== 'activee') return;
       if ((k.vitesse === 'rituel' && !rituel) || (k.unefois && P.unefois.has(id + '|a' + i)) || (k.phases && !dansPhases(P, k.phases))) return;
       const kc = capaciteReduite(P, j, o, k);
@@ -178,7 +179,7 @@ function actionsLegales(P, j) {
 function actionsPossibles(P, j) {
   if (enPhasePrincipale(P, j)) return actionsLegales(P, j);
   const J = P.joueurs[j];
-  const horsChamp = (ids, zone) => ids.some(id => obj(P, id).def.capacites.some(k => k.zone === zone && k.vitesse !== 'rituel'));
+  const horsChamp = (ids, zone) => ids.some(id => capacitesDe(P, obj(P, id)).some(k => k.zone === zone && k.vitesse !== 'rituel'));
   const peut = J.main.some(id => estEphemere(obj(P, id).def)) ||
     J.commandement.some(id => estEphemere(obj(P, id).def)) || horsChamp(J.main, 'main') || horsChamp(J.cimetiere, 'cimetiere') || horsChamp(J.commandement, 'commandement') || horsChamp(J.exil, 'exil') ||
     J.cimetiere.some(id => { const d = obj(P, id).def; return lancableDuCimetiere(d, obj(P, id), P) && estEphemere(d); }) ||
