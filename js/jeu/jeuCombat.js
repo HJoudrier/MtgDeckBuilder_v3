@@ -267,7 +267,10 @@ function* degatsCombat(P, passe) {
     const f = forceDeCombat(P, b);
     if (f > 0) for (const c of yield* repartitionBloqueur(P, b, a, f)) coups.push(c);
   }
+  /* Les coups tombent ensemble : le monarque blessé par le premier l'est aussi par les suivants, bien que la couronne ait déjà changé de tête. */
+  P.roiCoups = P.monarque;
   coups.forEach(([src, cible, n]) => infligeDegats(P, src, cible, n, true));
+  P.roiCoups = undefined;
   yield* priorite(P);
 }
 

@@ -96,6 +96,9 @@ function infligeDegats(P, src, cible, n, combat) {
   return degatsRemplaces(P, src, cible, n, combat).reduce((s, [c, k]) => s + infligeUnePart(P, src, c, k, combat), 0);
 }
 
+/* La loyauté qui reste à un planeswalker blessé ; Deification la retient (js/forge/cartes/forgeCommanderRestes.js). */
+function loyauteApresDegats(P, o, reste) { return reste; }
+
 function infligeUnePart(P, src, cible, n, combat) {
   n = degatsApresPrevention(P, src, cible, n, combat);
   if (n <= 0) return 0;
@@ -118,7 +121,7 @@ function infligeUnePart(P, src, cible, n, combat) {
     if (!o || o.zone !== 'champ') return 0;
     if ((car(P, o).mots & MOT.PROTECTION) && protectionsDe(o).some(k => cs.couleurs.includes(k))) return 0;
     if (protegeFiltre(P, o, src)) return 0;
-    if (estType(o, 'planeswalker') && !estCreature(o)) { o.marq.loyaute = (o.marq.loyaute || 0) - n; P.ver++; }
+    if (estType(o, 'planeswalker') && !estCreature(o)) { o.marq.loyaute = loyauteApresDegats(P, o, (o.marq.loyaute || 0) - n); P.ver++; }
     else if (estType(o, 'battle') && !estCreature(o)) { o.marq.defense = Math.max(0, (o.marq.defense || 0) - n); P.ver++; }
     else if ((mots & MOT.INFECTION) || (src.def && src.def.params && src.def.params.fletri)) poseMarqueurs(P, o, '-1/-1', n, src);
     else { o.bless += n; if (mots & MOT.CONTACT) o.toucheMortel = true; }

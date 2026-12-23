@@ -24,10 +24,15 @@ const TOUTES_COULEURS_MANA = ['W', 'U', 'B', 'R', 'G'];
 
 /* Ce que la conversion permet à `j` pour ce paiement : tout, ou seulement l'incolore. */
 function conversionsMana(P, j, pour) {
-  let tout = false, incolore = false;
+  let tout = false, incolore = false, bleu = false;
   for (const x of statiquesMode(P, 'ManaConvert')) {
     const t = x.s.t, env = envStatique(x.src, x.s);
     if (!conditionForge(P, t, env) || !joueurStatique(P, j, t.ValidPlayer, x.src, env)) continue;
+    /* « Spend blue mana as though it were mana of any color to pay the activation costs of ~'s abilities » (Quicksilver Elemental). */
+    if (t.ValidSA === 'Activated') {
+      if (pour && pour.capacite && objetOuRien(P, pour.capacite, t.ValidCard, x.src, env) && t.ManaConversion === 'Blue->AnyColor') bleu = true;
+      continue;
+    }
     if (t.ValidSA && !(pour && pour.sort && (!/MayPlaySource/.test(t.ValidSA) || pour.sort.varianteLance === 'permis'))) continue;
     /* Le type du sort : `Planeswalker.YouCtrl`. Un filtre plus fin n'est pas jugé, et vaut « tout sort ». */
     const type = /^(Creature|Planeswalker|Artifact|Enchantment|Land|Instant|Sorcery)\b/.exec(t.ValidCard || '');
@@ -35,7 +40,10 @@ function conversionsMana(P, j, pour) {
     if (t.ManaConversion === 'AnyType->AnyColor') tout = true;
     else if (t.ManaConversion === 'C->AnyColor') incolore = true;
   }
-  return {tout, incolore};
+  /* La même, donnée avec les capacités d'un autre (Grell Philosopher) : elle ne vaut que pour celles-là. */
+  if (pour && pour.capacite && pour.cap && !pour.capacite.def.capacites.includes(pour.cap)) for (const x of statiquesMode(P, 'Continuous'))
+    if (x.s.t.ManaConversion === 'Blue->AnyColor' && viseForge(P, x.src, x.s, pour.capacite)) bleu = true;
+  return {tout, incolore, bleu};
 }
 
 /* Une source qui offre, en plus des siennes, chaque couleur à chaque longueur qu'elle produit. */
@@ -50,8 +58,8 @@ sourcesMana = (g => function (P, j, pour) {
   const r = g(P, j, pour);
   if (!r.length || !P.champ.some(id => obj(P, id).def.statiques.length)) return r;
   const c = conversionsMana(P, j, pour);
-  if (!c.tout && !c.incolore) return r;
-  return r.map(s => c.tout || s.options.every(o => /^C+$/.test(o)) ? sourceConvertie(s) : s);
+  if (!c.tout && !c.incolore && !c.bleu) return r;
+  return r.map(s => c.tout || (c.incolore && s.options.every(o => /^C+$/.test(o))) || (c.bleu && s.options.some(o => /^U+$/.test(o))) ? sourceConvertie(s) : s);
 })(sourcesMana);
 
 /* —— Dépenser son N-ième mana —————————————————————————————————— */

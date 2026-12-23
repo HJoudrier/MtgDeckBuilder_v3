@@ -173,7 +173,8 @@ function taxeAttaque(P, o, def) {
     /* Sacrifier, renvoyer : un coût en permanents, payé à part (js/forge/cartes/forgeUniquesP.js). */
     if (/^PayLife/.test(t.Cost || '') || t.Cost === 'WP' || TAXE_ATTAQUE_PERMANENTS.test(t.Cost || '')) continue;
     if (!objetOuRien(P, o, t.ValidCard, x.src, env) || !defenseurVise(P, def, t.Target, x.src, env) || !conditionForge(P, t, env)) continue;
-    n += forgeNombre(P, t.Cost, env);
+    /* « {X}, where X is the number of counters on that creature » (Nils) : le nombre se compte sur l'attaquant. */
+    n += forgeNombre(P, t.Cost, t.RememberingAttacker === 'True' ? {...env, ctx: {...env.ctx, memo: [o.id]}} : env);
   }
   return n;
 }

@@ -313,7 +313,7 @@ function nomsJetonsForge(texte) {
 /* Les modes de cartes à deux faces que le moteur sait jouer : la face
    arrière d'une carte modale, partagée ou à aventure se lance ; celle d'une
    carte transformable n'est jouée que si un effet la transforme. */
-const FORGE_FACES = ['Modal', 'Split', 'Adventure', 'DoubleFaced', 'Flip', 'Omen', 'Prepare', 'Meld'];
+const FORGE_FACES = ['Modal', 'Split', 'Adventure', 'DoubleFaced', 'Flip', 'Omen', 'Prepare', 'Meld', 'Vengeance'];
 
 /* Une carte à deux faces : la définition de chacune, la face arrière
    rangée dans `def.dos`. La carte n'est complète que si les deux le sont,

@@ -49,6 +49,12 @@ const FORGE_REECRITURES = [
   [/^(T:Mode\$ Drawn \|.*OptionalDecider\$ You \| )Static\$ True \| (ForReveal\$ True)/m, '$1$2'],
   /* Urianger Augurelt : les sorts lancés grâce à l'effet sont les cartes que la source a exilées. */
   [/^(SVar:SReduceCost:Mode\$ ReduceCost \| ValidCard\$ )Card \| ValidSpell\$ Spell\.MayPlaySource/m, '$1Card.ExiledWithEffectSource'],
+  /* Quicksilver Elemental, Grell Philosopher : la créature visée, qu'elle soit encore là ou non, donne ses capacités. */
+  [/^((?:A|SVar:\w+):(?:AB|DB)\$ Effect \|.*)RememberLKI\$ Targeted(?=[^]*GainsAbilitiesOfDefined\$ RememberedLKI)/m, '$1RememberObjects$$ Targeted'],
+  /* The Holodeck : une partie n'a pas de réserve, rien n'y vient « de l'extérieur » ; reste le cimetière. */
+  [/^(S:Mode\$ Continuous \|.*MayPlay\$ True.*AffectedZone\$ )Sideboard,Graveyard/m, '$1Graveyard'],
+  /* Rebbec : « each mana value among artifacts you control » se juge source par source. */
+  [/AddKeyword\$ Protection from EachCMCAmongDefined \| KeywordDefined\$ Artifact\.YouCtrl/, 'AddKeyword$$ Protection:Card.valeurParmiArtefacts'],
   /* Clay Golem : X, dans la capacité, est le résultat du dé lancé en payant (js/forge/cartes/forgeRaresH.js). */
   [/^(A:.*\bRollDice<1\/\d+\/X>.*)$/m, '$1\nSVar:X:Count$$JetPaye']
 ];

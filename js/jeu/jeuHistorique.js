@@ -34,6 +34,7 @@ function noteHistorique(P, e) {
       if (e.t === 'degatsJoueur' && e.combat) ((h.degatsCombatPar = h.degatsCombatPar || {})[e.joueur] = h.degatsCombatPar[e.joueur] || []).push(e.source);
       if (P.vitesses) vitesseMonte(P, e);
       if (e.t === 'degatsJoueur' && e.combat && P.initiative === e.joueur) initiativeVolee(P, e);
+      if (e.t === 'degatsJoueur' && e.combat) e.roi = P.roiCoups !== undefined ? P.roiCoups : P.monarque;
       /* Infliger des dégâts de combat au monarque prend la couronne. */
       if (e.t === 'degatsJoueur' && e.combat && P.monarque === e.joueur) { const s = obj(P, e.source) || P.lkis.get(e.source); if (s && s.ctrl != null && s.ctrl !== P.monarque && peutRegner(P, s.ctrl)) { const avant = P.monarque; P.monarque = s.ctrl; emet(P, {t: 'monarque', joueur: s.ctrl, avant}); } }
       break;

@@ -103,6 +103,8 @@ Object.assign(VERSION_EN, {
   'qv.bande': "Banding: who joins {carte}'s band? (at most one creature without banding)",
   'qv.bandeAvec': "Who joins {carte}'s band?",
   'qv.chercher': "Search",
+  'qv.chercherPour': "Search for {jo}",
+  'jn.fouilleDetournee': "{jo} takes over the search and exiles {carte}",
   'qv.choisirPourAdversaire': "Choose the opponent's cards",
   'qv.prendre': "Take",
   'qv.copier': "Copy",

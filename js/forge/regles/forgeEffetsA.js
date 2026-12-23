@@ -133,7 +133,7 @@ forgeEffet('ChangeZone', ['Origin', 'Destination', 'ChangeType', 'ChangeNum', 'S
        celui que le lanceur nomme s'ils sont plusieurs — js/forge/regles/forgeChoisisseur.js. */
     const choisit = /^(Player\.)?Opponent$/.test(t.Chooser || '');
     const qui = choisit ? yield* adversaireChoisisseur(P, env.ctrl, env.src) : t.Chooser ? env.ctrl : j;
-    const texte = choisit ? msg('qv.choisirPourAdversaire') : msg('qv.chercher');
+    const texte = choisit ? msg('qv.choisirPourAdversaire') : msg(zones.includes('bibliotheque') ? 'qv.chercher' : dest === 'champ' ? 'qv.mettreEnJeu' : 'qv.choisirCarte');
     let pris;
     /* « A card at random » (Make a Wish) : personne ne choisit. */
     /* « Up to two basic land cards that share a land type » (Myriad Landscape) :

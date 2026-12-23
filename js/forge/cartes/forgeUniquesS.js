@@ -81,17 +81,7 @@ FORGE_API.CopySpellAbility.gen = (g => function* (P, t, env) {
   if (t.Defined !== 'TriggeredSpellAbility' || ((env.ctx || {}).evt || {}).t !== 'capaciteDeclenchee') return yield* g(P, t, env);
   const it = capaciteDeclenchee(P, env), j = env.ctrl;
   if (!it) return;
-  const src = obj(P, it.source) || it.lki;
-  const effets = it.effets.map(ef => ({...ef, cibles: ef.cibles.map(c => c.slice())}));
-  if (t.MayChooseTarget === 'True' && src) {
-    for (const ef of effets) {
-      if (!ef.slots || !ef.slots.length) continue;
-      const c = yield* choisitCibles(P, j, src, ef.slots, src.lki ? src.couleurs : src.def.couleurs, {});
-      if (c) ef.cibles = c;
-    }
-  }
-  P.pile.push({...it, id: P.prochainId++, copie: true, ctrl: j, effets, nom: it.nom, manaDeSources: null});
-  jn(P, 'jn.copieCapacite', {jo: P.joueurs[j].nom, carte: it.nom});
+  yield* copieCapacite(P, j, it, t.MayChooseTarget === 'True');
 })(FORGE_API.CopySpellAbility.gen);
 
 /* —— Un lancement par effet à coût réduit ——————————————————————————————— */
@@ -215,7 +205,7 @@ conversionsMana = (g => function (P, j, pour) {
 })(conversionsMana);
 forgeSait('param', 'Continuous.ManaConversion');
 elementsTable = (g => function (face, t, genre, out, vus) {
-  if (t.Mode === 'Continuous' && t.ManaConversion && !conversionEmpruntee(t)) out.add('param:Continuous.ManaConversion ' + t.ManaConversion);
+  if (t.Mode === 'Continuous' && t.ManaConversion && !conversionEmpruntee(t) && !(t.ManaConversion === 'Blue->AnyColor' && t.GainsAbilitiesOfDefined)) out.add('param:Continuous.ManaConversion ' + t.ManaConversion);
   return g(face, t, genre, out, vus);
 })(elementsTable);
 
