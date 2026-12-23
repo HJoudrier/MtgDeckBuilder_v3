@@ -67,6 +67,7 @@ function iaCartes(P, q) {
   /* Dévorer (js/forgeMotsClesD.js) : les jetons et ce qui vaut moins qu'un
      marqueur ou deux. */
   /* Dégager : autant qu'on peut, les siens d'abord (js/forgeDegagements.js les range ainsi). */
+  if (quoi === 'qv.bande' || quoi === 'qv.bandeAvec') return [];
   if (quoi === 'qv.degager') return q.options.slice(0, q.max).map((_, i) => i);
   /* Deux piles : la meilleure carte seule d'un côté. */
   if (quoi === 'qv.separer') return q.options.length ? [q.options.map((id, i) => [i, obj(P, id) ? valeurDef(obj(P, id).def) : 0]).sort((a, b) => b[1] - a[1])[0][0]] : [];

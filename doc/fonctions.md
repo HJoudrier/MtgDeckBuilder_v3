@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2652 fonctions**, 627 modules, 4076 Ko de JavaScript.
+**2661 fonctions**, 628 modules, 4085 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -24,8 +24,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
-| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 320 |
-| [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 119 |
+| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 321 |
+| [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 121 |
 | [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversions/fr/statsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/en/analyses.js`](#jsversions/en/analysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -40,8 +40,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
-| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 320 |
-| [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 119 |
+| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 321 |
+| [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 121 |
 | [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversions/en/statsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`reglesEffets.js`](#jsregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
@@ -111,7 +111,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuPermis.js`](#jsjeupermisjs) | Jouer une carte depuis une autre zone | 9 | 103 |
 | [`jeuPrepare.js`](#jsjeupreparejs) | Lancer le sort d'une créature préparée | 2 | 37 |
 | [`jeuPile.js`](#jsjeupilejs) | La priorité, la pile, la résolution | 5 | 155 |
-| [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 15 | 261 |
+| [`jeuCombat.js`](#jsjeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 15 | 266 |
 | [`jeuRepartition.js`](#jsjeurepartitionjs) | Répartir des blessures : celui qui les inflige décide | 2 | 46 |
 | [`jeuSeries.js`](#jsjeuseriesjs) | Chaque joueur, à la fin de son tour | 2 | 42 |
 | [`jeuTour.js`](#jsjeutourjs) | Les étapes d'un tour | 6 | 136 |
@@ -128,7 +128,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDefini.js`](#jsforgedefinijs) | Ce que `Defined$` désigne | 7 | 174 |
 | [`forgeDesignations.js`](#jsforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
 | [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 155 |
-| [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 242 |
+| [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 244 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 163 |
 | [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 267 |
@@ -308,7 +308,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEnchantementsF.js`](#jsforgeenchantementsfjs) | Les enchantements d'EDHREC : le hasard et la pile | 1 | 125 |
 | [`forgeEnchantementsG.js`](#jsforgeenchantementsgjs) | Les enchantements d'EDHREC : le déphasage | 1 | 83 |
 | [`forgeEnchantementsH.js`](#jsforgeenchantementshjs) | Les enchantements d'EDHREC : les types notés | 2 | 73 |
-| [`forgeBlocMultiple.js`](#jsforgeblocmultiplejs) | Un bloqueur qui arrête plusieurs attaquants | 4 | 52 |
+| [`forgeBlocMultiple.js`](#jsforgeblocmultiplejs) | Un bloqueur qui arrête plusieurs attaquants | 5 | 57 |
 | [`forgeParamsD.js`](#jsforgeparamsdjs) | Quelques paramètres de plus | 0 | 35 |
 | [`forgeParamsE.js`](#jsforgeparamsejs) | Retenir ce qu'un effet de masse a touché | 0 | 57 |
 | [`forgeParamsF.js`](#jsforgeparamsfjs) | Des paramètres d'effets de plus | 0 | 25 |
@@ -451,6 +451,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeDefiniE.js`](#jsforgedefiniejs) | Ce qui était attaché, et des joueurs de plus | 1 | 130 |
 | [`forgeEntreContre.js`](#jsforgeentrecontrejs) | Entrer « attaquant ce joueur » | 2 | 34 |
 | [`forgeClonesB.js`](#jsforgeclonesbjs) | Devenir la copie d'un modèle désigné | 1 | 63 |
+| [`jeuBandes.js`](#jsjeubandesjs) | Le regroupement (règle 702.22) | 8 | 155 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -458,7 +459,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeMotsClesH.js`](#jsforgemotscleshjs) | Des mots-clés de plus, pour EDHREC | 0 | 98 |
 | [`forgeEffetsP.js`](#jsforgeeffetspjs) | Des effets et des filtres de plus, pour EDHREC | 0 | 61 |
 | [`iaValeur.js`](#jsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
-| [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 129 |
+| [`iaChoix.js`](#jsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 130 |
 | [`iaPriorite.js`](#jsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
 | [`iaActiveurs.js`](#jsiaactiveursjs) | L'IA et les capacités que tout joueur peut activer | 0 | 12 |
 | [`iaCombat.js`](#jsiacombatjs) | Attaquer et bloquer, pour le joueur automatique | 6 | 95 |
@@ -718,11 +719,11 @@ Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes
 
 ## js/versions/fr/moteur.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 320 lignes, 15 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 321 lignes, 15 Ko.*
 
 ## js/versions/fr/moteur2.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 119 lignes, 4.9 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 121 lignes, 5.1 Ko.*
 
 ## js/versions/fr/table.js
 
@@ -782,11 +783,11 @@ Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, 
 
 ## js/versions/en/moteur.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 320 lignes, 14 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 321 lignes, 15 Ko.*
 
 ## js/versions/en/moteur2.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 119 lignes, 4.6 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 121 lignes, 4.8 Ko.*
 
 ## js/versions/en/table.js
 
@@ -1396,7 +1397,7 @@ Préparer le texte oracle pour le compilateur. *7 fonctions, 123 lignes, 6 Ko.*
 
 ## js/oracleMotsCles.js
 
-Les mots-clés que le moteur sait jouer. *3 fonctions, 75 lignes, 3.4 Ko.*
+Les mots-clés que le moteur sait jouer. *3 fonctions, 75 lignes, 3.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2063,7 +2064,7 @@ La priorité, la pile, la résolution. *5 fonctions, 155 lignes, 9.1 Ko.*
 
 ## js/jeuCombat.js
 
-Attaquants, bloqueurs, dégâts de combat. *15 fonctions, 261 lignes, 15 Ko.*
+Attaquants, bloqueurs, dégâts de combat. *15 fonctions, 266 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2349,7 +2350,7 @@ Lire un coût de Forge. *3 fonctions, 155 lignes, 9.2 Ko.*
 
 ## js/forgeEffetsA.js
 
-Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 242 lignes, 16 Ko.*
+Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 244 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4167,13 +4168,14 @@ Les enchantements d'EDHREC : les types notés. *2 fonctions, 73 lignes, 4.9 Ko.*
 
 ## js/forgeBlocMultiple.js
 
-Un bloqueur qui arrête plusieurs attaquants. *4 fonctions, 52 lignes, 2.6 Ko.*
+Un bloqueur qui arrête plusieurs attaquants. *5 fonctions, 57 lignes, 2.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `blocsSupDe(P, b)` | Combien d'attaquants de plus ce bloqueur peut arrêter. |
 | `blocSupplementaire(P, cb, b, a)` | Un deuxième blocage de `b`, contre un attaquant qu'il n'arrête pas déjà. |
 | `retireBloc(cb, b, a)` | Un bloqueur ne bloque plus cet attaquant ; il garde les autres. |
+| `attaquantsBloques(P, b)` | Les attaquants, encore sur le champ, que ce bloqueur arrête. |
 | `repartitionBloqueur(P, b, a, force)` | Les coups d'un bloqueur : un seul attaquant, ou sa force répartie comme son contrôleur le décide ; faute de choix, de quoi tuer chaque attaquant dans l'ordre, le reste au dernier. |
 
 ## js/forgeParamsD.js
@@ -5538,6 +5540,21 @@ Devenir la copie d'un modèle désigné. *1 fonctions, 63 lignes, 3.4 Ko.*
 |---|---|
 | `modeleDesigne(t)` | — |
 
+## js/jeuBandes.js
+
+Le regroupement (règle 702.22). *8 fonctions, 155 lignes, 8.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `bandesAvec(P, o)` | Les qualités de « bands with other X » que porte cette créature. |
+| `estDeQualite(P, o, f)` | — |
+| `recruesDe(P, m, libres)` | Ceux qui peuvent rejoindre la bande que mène `m`, et si le nombre des étrangers au mot-clé y est compté. |
+| `formeBandes(P, j, choisis)` | Former les bandes, défenseur par défenseur. |
+| `compagnonsDe(P, id)` | Les autres membres, encore au combat, de la bande de cet attaquant. |
+| `etendBlocs(P)` | Qui bloque un membre bloque toute la bande (702.22h). |
+| `partageSubi(P, a, l, force)` | Le partage le moins douloureux pour celui qui le subit : tout sur une créature qui y survit, sinon juste assez peu sur chacune pour n'en perdre aucune, sinon tout sur celle qui vaut le… |
+| `campRepartit(P, l)` | Cette bande de bloqueurs répartit-elle ce qu'elle subit ? Un seul regroupement suffit, ou deux X dont l'une a « bands with other X ». |
+
 ## js/forgeCiblesPile.js
 
 Viser une capacité sur la pile. *6 fonctions, 126 lignes, 7.1 Ko.*
@@ -5597,7 +5614,7 @@ Ce que vaut une carte, un permanent, un adversaire. *8 fonctions, 85 lignes, 3.9
 
 ## js/iaChoix.js
 
-Les choix du joueur automatique hors de la priorité. *7 fonctions, 129 lignes, 6.2 Ko.*
+Les choix du joueur automatique hors de la priorité. *7 fonctions, 130 lignes, 6.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|

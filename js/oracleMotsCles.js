@@ -11,7 +11,7 @@ const MOT = {
   VOL: 1, PORTEE: 2, PIETINEMENT: 4, INITIATIVE: 8, DOUBLE: 16, CONTACT: 32, LIEN: 64,
   VIGILANCE: 128, CELERITE: 256, MENACE: 512, DEFENSEUR: 1024, LINCEUL: 2048,
   INDESTRUCTIBLE: 4096, FLASH: 8192, IMBLOCABLE: 16384, INFECTION: 32768, PROUESSE: 65536,
-  INTOUCHABLE: 131072, GARDE: 262144, PROTECTION: 524288
+  INTOUCHABLE: 131072, GARDE: 262144, PROTECTION: 524288, REGROUPEMENT: 1048576
 };
 
 /* Le nom anglais de chaque mot-clé simple, tel que l'oracle et Scryfall
@@ -21,7 +21,7 @@ const MOTS_ANGLAIS = {
   'double strike': MOT.DOUBLE, 'deathtouch': MOT.CONTACT, 'lifelink': MOT.LIEN,
   'vigilance': MOT.VIGILANCE, 'haste': MOT.CELERITE, 'menace': MOT.MENACE,
   'defender': MOT.DEFENSEUR, 'hexproof': MOT.LINCEUL, 'indestructible': MOT.INDESTRUCTIBLE,
-  'flash': MOT.FLASH, 'infect': MOT.INFECTION, 'prowess': MOT.PROUESSE, 'shroud': MOT.INTOUCHABLE,
+  'flash': MOT.FLASH, 'infect': MOT.INFECTION, 'prowess': MOT.PROUESSE, 'shroud': MOT.INTOUCHABLE, 'banding': MOT.REGROUPEMENT,
   "can't be blocked": MOT.IMBLOCABLE
 };
 

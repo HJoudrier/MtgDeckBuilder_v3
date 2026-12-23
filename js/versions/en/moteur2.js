@@ -94,6 +94,8 @@ Object.assign(VERSION_EN, {
   'manaR.type.Planeswalker': "planeswalker",
   'qv.choisir': "Choose",
   'qv.attacher': "Attach",
+  'qv.bande': "Banding: who joins {carte}'s band? (at most one creature without banding)",
+  'qv.bandeAvec': "Who joins {carte}'s band?",
   'qv.chercher': "Search",
   'qv.choisirPourAdversaire': "Choose the opponent's cards",
   'qv.prendre': "Take",
