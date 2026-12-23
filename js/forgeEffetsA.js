@@ -187,6 +187,8 @@ forgeEffet('ChangeZoneAll', ['Origin', 'Destination', 'ChangeType', 'Shuffle', '
   for (const o of objets) {
     const n = yield* deplaceForge(P, o, dest, env, {dessous: t.LibraryPosition === '-1'});
     if (n != null && t.RememberChanged === 'True') retiensForge(env.ctx, n);
+    /* « The cards exiled with ~ » (Day of the Dragons, Realm Razer) : l'exil en bloc se note comme l'exil d'une seule carte. */
+    if (n != null && dest === 'exil' && env.src && P.cartes[env.src.cid]) (P.cartes[env.src.cid].exilees = P.cartes[env.src.cid].exilees || []).push(n);
     /* Ce qui vient de bouger n'est plus retenu : la suite ne vise que le reste. */
     if (t.ForgetChanged === 'True') { const i = env.ctx.memo.indexOf(o.id); if (i >= 0) env.ctx.memo.splice(i, 1); }
   }

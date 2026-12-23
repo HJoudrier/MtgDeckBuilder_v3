@@ -256,6 +256,8 @@ Object.assign(VERSION_FR, {
   'q.engagerDegagerTout': "{n} permanents : les engager ou les dégager ?",
   'q.sauterTour': "Sauter ce tour pour dégager {carte} ?",
   'q.equipageLoyaute': "Payer l'équipage de {carte} avec un marqueur de loyauté ?",
+  'q.motRemplace': "Quel mot de {carte} remplacer ?",
+  'q.motNouveau': "Remplacer {de} par quel mot ?",
   'qv.reveler': "Révéler",
   'q.mettreChamp': "Mettre {carte} sur le champ de bataille ?",
   'qv.jouer': "Jouer",

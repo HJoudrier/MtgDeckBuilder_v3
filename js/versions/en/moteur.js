@@ -256,6 +256,8 @@ Object.assign(VERSION_EN, {
   'q.engagerDegagerTout': "{n} permanents: tap or untap them?",
   'q.sauterTour': "Skip this turn to untap {carte}?",
   'q.equipageLoyaute': "Pay {carte}'s crew cost with a loyalty counter?",
+  'q.motRemplace': "Which word of {carte} to replace?",
+  'q.motNouveau': "Replace {de} with which word?",
   'qv.reveler': "Reveal",
   'q.mettreChamp': "Put {carte} onto the battlefield?",
   'qv.jouer': "Play",

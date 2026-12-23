@@ -101,8 +101,9 @@ function car(P, o) {
     if (d.params && d.params.interditAttaque) nePeutAttaquer = true;
     if (d.params && d.params.interditBlocage) nePeutBloquer = true;
     /* Ce qu'un effet retire (« loses flying until end of turn »), après ce
-       qu'on ajoute ; la protection gagnée compte comme un mot-clé. */
-    for (const m of o.mods) if (m.retire) mots &= ~m.retire;
+       qu'on ajoute, sauf ce qu'un effet plus récent a rendu (Mist Dragon) ;
+       la protection gagnée compte comme un mot-clé. */
+    o.mods.forEach((m, i) => { if (m.retire) mots &= ~o.mods.slice(i + 1).reduce((r, x) => r & ~(x.mots || 0), m.retire); });
     /* « Can't have hexproof » : rien ne le rend, ni avant ni après (Arcane Lighthouse). */
     if (a.interdits) mots &= ~a.interdits;
     if (o.protTemp && o.protTemp.length) mots |= MOT.PROTECTION;

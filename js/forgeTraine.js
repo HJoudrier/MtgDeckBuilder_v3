@@ -50,6 +50,8 @@ OPS.tempete = function* (P, op, ctx) {
 /* La cascade : exiler du dessus jusqu'à une carte non-terrain de valeur
    moindre, la lancer sans payer si l'on veut, le reste dessous dans un
    ordre au hasard. */
+/* Ce qui se glisse entre le dernier exil et le choix de lancer (Averna, js/forgeCombatMots.js). */
+function* apresExilCascade() {}
 OPS.cascade = function* (P, op, ctx) {
   const s = sourceCtx(P, ctx), j = ctx.ctrl, B = P.joueurs[j].bibliotheque;
   if (!s) return;
@@ -61,6 +63,7 @@ OPS.cascade = function* (P, op, ctx) {
     exiles.push(o.cid);
     if (!estType(o, 'land') && mvDe(o) < mv) { trouve = o; break; }
   }
+  yield* apresExilCascade(P, j, exiles);
   if (trouve) {
     trouve.gratuit = true;
     const r = yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.lancerSansPayer', {carte: trouve.def.nom}), source: trouve.id});
