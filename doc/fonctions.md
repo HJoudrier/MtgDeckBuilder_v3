@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2719 fonctions**, 641 modules, 4207 Ko de JavaScript.
+**2724 fonctions**, 643 modules, 4221 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -128,11 +128,11 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/lecture/forgeDefini.js`](#jsforgelectureforgedefinijs) | Ce que `Defined$` désigne | 7 | 174 |
 | [`forge/lecture/forgeDesignations.js`](#jsforgelectureforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
 | [`forge/regles/forgeCout.js`](#jsforgereglesforgecoutjs) | Lire un coût de Forge | 3 | 155 |
-| [`forge/regles/forgeEffetsA.js`](#jsforgereglesforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 244 |
+| [`forge/regles/forgeEffetsA.js`](#jsforgereglesforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 246 |
 | [`forge/regles/forgeChaque.js`](#jsforgereglesforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forge/forgeExecute.js`](#jsforgeforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 164 |
 | [`forge/regles/forgeEffetsB.js`](#jsforgereglesforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 267 |
-| [`forge/regles/forgeEffetsC.js`](#jsforgereglesforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 216 |
+| [`forge/regles/forgeEffetsC.js`](#jsforgereglesforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 218 |
 | [`forge/regles/forgeEffetsD.js`](#jsforgereglesforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 213 |
 | [`forge/regles/forgeEffetsE.js`](#jsforgereglesforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 154 |
 | [`forge/motsCles/forgeBatailles.js`](#jsforgemotsclesforgebataillesjs) | Les batailles (Siege) : points de défense, | 4 | 63 |
@@ -146,7 +146,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeDephasage.js`](#jsforgereglesforgedephasagejs) | Le phasing : hors du champ sans le quitter | 3 | 38 |
 | [`forge/regles/forgeEffetsH.js`](#jsforgereglesforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 260 |
 | [`forge/regles/forgeEntrees.js`](#jsforgereglesforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 10 | 172 |
-| [`forge/regles/forgeDurees.js`](#jsforgereglesforgedureesjs) | Ce qui dure sur un objet, et les attributs | 7 | 146 |
+| [`forge/regles/forgeDurees.js`](#jsforgereglesforgedureesjs) | Ce qui dure sur un objet, et les attributs | 7 | 151 |
 | [`forge/regles/forgeRemplacementsC.js`](#jsforgereglesforgeremplacementscjs) | Les dégâts remplacés | 12 | 211 |
 | [`jeu/jeuPioche.js`](#jsjeujeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 128 |
 | [`forge/regles/forgeDeclencheurs.js`](#jsforgereglesforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 11 | 159 |
@@ -383,7 +383,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/cartes/forgeUniques.js`](#jsforgecartesforgeuniquesjs) | Lot F198 : ce qu'une seule carte demandait | 1 | 111 |
 | [`forge/cartes/forgeUniquesB.js`](#jsforgecartesforgeuniquesbjs) | Lot F199 : ce qu'une seule carte demandait, II | 0 | 110 |
 | [`forge/regles/forgePompesAccords.js`](#jsforgereglesforgepompesaccordsjs) | Lot F200 : protection, équipement et | 6 | 112 |
-| [`forge/cartes/forgeUniquesC.js`](#jsforgecartesforgeuniquescjs) | Lot F201 : ce qu'une seule carte demandait, III | 1 | 132 |
+| [`forge/cartes/forgeUniquesC.js`](#jsforgecartesforgeuniquescjs) | Lot F201 : ce qu'une seule carte demandait, III | 1 | 133 |
 | [`forge/cartes/forgeUniquesD.js`](#jsforgecartesforgeuniquesdjs) | Lot F202 : ce qu'une seule carte demandait, IV | 2 | 80 |
 | [`forge/cartes/forgeUniquesE.js`](#jsforgecartesforgeuniquesejs) | Lot F203 : ce qu'une seule carte demandait, V | 0 | 84 |
 | [`forge/regles/forgeDeclencheursI.js`](#jsforgereglesforgedeclencheursijs) | Lot F204 : des déclencheurs nouveaux | 1 | 75 |
@@ -471,6 +471,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeRemplGestes.js`](#jsforgereglesforgeremplgestesjs) | Les gestes qu'un remplacement change ou accompagne | 3 | 147 |
 | [`forge/regles/forgeStatiquesObjets.js`](#jsforgereglesforgestatiquesobjetsjs) | Des statiques rares, sur les objets et leurs cibles | 3 | 117 |
 | [`forge/regles/forgeStatiquesGestes.js`](#jsforgereglesforgestatiquesgestesjs) | Des statiques rares, sur le combat et les gestes d'un joueur | 7 | 114 |
+| [`forge/regles/forgeDeclencheursRares.js`](#jsforgereglesforgedeclencheursraresjs) | Des gestes que personne n'annonçait | 4 | 114 |
+| [`forge/regles/forgePilesEchanges.js`](#jsforgereglesforgepilesechangesjs) | Piles, échanges et ordre du cimetière | 1 | 94 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -2370,7 +2372,7 @@ Lire un coût de Forge. *3 fonctions, 155 lignes, 9.2 Ko.*
 
 ## js/forge/regles/forgeEffetsA.js
 
-Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 244 lignes, 16 Ko.*
+Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 246 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2430,7 +2432,7 @@ Les effets de Forge : regarder la bibliothèque,. *7 fonctions, 267 lignes, 18 K
 
 ## js/forge/regles/forgeEffetsC.js
 
-Les effets de Forge : pompes, engagements, mana,. *6 fonctions, 216 lignes, 14 Ko.*
+Les effets de Forge : pompes, engagements, mana,. *6 fonctions, 218 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2629,7 +2631,7 @@ Ce qui se passe en entrant, et qui le décide. *10 fonctions, 172 lignes, 9.6 Ko
 
 ## js/forge/regles/forgeDurees.js
 
-Ce qui dure sur un objet, et les attributs. *7 fonctions, 146 lignes, 8.3 Ko.*
+Ce qui dure sur un objet, et les attributs. *7 fonctions, 151 lignes, 8.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -4736,7 +4738,7 @@ Lot F200 : protection, équipement et. *6 fonctions, 112 lignes, 6 Ko.*
 
 ## js/forge/cartes/forgeUniquesC.js
 
-Lot F201 : ce qu'une seule carte demandait, III. *1 fonctions, 132 lignes, 7.1 Ko.*
+Lot F201 : ce qu'une seule carte demandait, III. *1 fonctions, 133 lignes, 7.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5799,6 +5801,29 @@ Des statiques rares, sur le combat et les gestes d'un joueur. *7 fonctions, 114 
 | Donnée | Rôle |
 |---|---|
 | `attaqueSansEngager` | — |
+
+## js/forge/regles/forgeDeclencheursRares.js
+
+Des gestes que personne n'annonçait. *4 fonctions, 114 lignes, 7.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `noteVoix(P, j, texte, choix)` | — |
+| `votesAdverses(P, j, e, memes)` | Les adversaires de `j` qui ont voté pour un choix que `j` a pris aussi, ou au contraire pour un choix qu'il n'a pas pris. |
+| `estMonture(o)` | —— Enfourcher, équiper, mettre en station ———————————————————————————————————— |
+| `emetEnquetes(P, j, n)` | `rang` : la combientième enquête du joueur ce tour. |
+
+| Donnée | Rôle |
+|---|---|
+| `QUESTIONS_DE_VOTE` | —— Voter ————————————————————————————————————————————————————————————————————— |
+
+## js/forge/regles/forgePilesEchanges.js
+
+Piles, échanges et ordre du cimetière. *1 fonctions, 94 lignes, 6.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `contientOp(effet, op)` | L'effet contient-il cette opération, dans sa chaîne ou dans une sous-capacité ? |
 
 ## js/bots/iaValeur.js
 

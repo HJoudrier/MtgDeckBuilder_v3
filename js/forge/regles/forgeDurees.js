@@ -134,12 +134,17 @@ FORGE_API.AlterAttribute.gen = (g => function* (P, t, env) {
    vitesse d'un rituel ; la monture est enfourchée jusqu'à la fin du tour. */
 function motCleSelle(def, reste) {
   if (!/^\d+$/.test(reste[0] || '')) return false;
+  def.params.selle = true;
   def.capacites.push({genre: 'activee', vitesse: 'rituel', cout: {mana: coutManaVide(), equipage: +reste[0]}, texte: 'Saddle ' + reste[0],
     effet: {ops: [{op: 'enfourche', hostile: false}], cibles: [], modes: null}});
   return true;
 }
 OPS.enfourche = function* (P, op, ctx) {
   const s = sourceCtx(P, ctx);
-  if (s && !s.lki && s.zone === 'champ') { s.enfourche = P.tour; P.ver++; emet(P, {t: 'enfourche', id: s.id, ctrl: s.ctrl}); }
+  if (s && !s.lki && s.zone === 'champ') {
+    s.enfourche = P.tour; P.ver++;
+    const k = s.enfourchesTour && s.enfourchesTour.tour === P.tour ? s.enfourchesTour : (s.enfourchesTour = {tour: P.tour, n: 0});
+    emet(P, {t: 'enfourche', id: s.id, ctrl: s.ctrl, rang: ++k.n});
+  }
 };
 forgeSait('kw', 'Saddle');
