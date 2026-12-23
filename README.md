@@ -27,6 +27,7 @@ css/utilitaires.css l'échelle d'espacement en classes (`.mt-2`, `.gap-2`…), c
 outils/genDoc.js    écrit doc/fonctions.md à partir des sources
 outils/compareLectures.js  confronte les deux lectures du graphe sur un dépôt de Forge cloné
 outils/verifLangues.js  les deux dictionnaires se tiennent-ils, et que reste-t-il écrit en dur
+outils/genCouverture.js  écrit doc/couverture-detail.md sur un dépôt de Forge cloné (mise en page : rapportCouverture.js)
 js/                 modules, chargés dans cet ordre :
 
   — les langues —
@@ -3322,6 +3323,24 @@ Ces fichiers se rangent par catégorie dans les sous-répertoires de `js/` :
 répertoire à l'autre. Beaucoup de fichiers de `forge/` enveloppent une fonction posée par un autre ;
 les charger répertoire par répertoire casserait le moteur. Un nom de fichier reste unique dans tout
 `js/`, si bien qu'on peut le citer sans son chemin.
+
+## Combien de cartes le moteur joue
+
+[doc/couverture-detail.md](doc/couverture-detail.md) est **écrit par la machine**, lui aussi, après
+chaque lot de cartes :
+
+```
+git clone --depth 1 https://github.com/Card-Forge/forge <forge>
+node outils/genCouverture.js <forge>/forge-gui/res --edhrec=<dossier du relevé>
+```
+
+Chaque script de Forge passe par `definitionForge()`, chargé dans un `vm` de Node dans l'ordre
+d'`index.html`. Le dossier du relevé garde les pages d'EDHREC : ce qui y manque est téléchargé, ce
+qui y est ressert — le même dossier d'un lot à l'autre rend deux mesures comparables, un dossier neuf
+refait le relevé. Le numéro du lot est le dernier que nomme ce README ; `--mesure=<fichier.json>`
+garde l'état de chaque carte, pour voir ce qui avance ou recule. Ni le dépôt de Forge ni le relevé ne
+se versionnent ici : les cloner et les garder hors du projet. `doc/couverture-sets.md` et
+`doc/couverture-edhrec.md` ne viennent pas de cet outil.
 
 ## Qui appelle qui
 

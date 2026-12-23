@@ -81,6 +81,9 @@ pas). Mettre la note au-dessus de la fonction.
    Ajouter une fonction ne les concerne pas : ils ne portent aucun décompte ni aucune taille.
 3. Rehausser le marqueur `?v=` si `index.html` est touché.
 4. Vérifier dans le navigateur (ci-dessous).
+5. Après un lot de cartes : `node outils/genCouverture.js <forge-gui/res> --edhrec=<dossier>` —
+   réécrit `doc/couverture-detail.md`, à ne jamais éditer à la main (README, « Combien de cartes le
+   moteur joue »).
 
 ## Vérifier
 
