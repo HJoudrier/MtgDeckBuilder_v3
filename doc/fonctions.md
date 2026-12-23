@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2573 fonctions**, 608 modules, 3900 Ko de JavaScript.
+**2585 fonctions**, 610 modules, 3916 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -23,8 +23,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres.js`](#jsversions/fr/fenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
-| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 144 |
-| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 310 |
+| [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
+| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 314 |
 | [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 113 |
 | [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversions/fr/statsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
@@ -39,8 +39,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres.js`](#jsversions/en/fenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
-| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 144 |
-| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 310 |
+| [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
+| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 314 |
 | [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 113 |
 | [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversions/en/statsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
@@ -74,7 +74,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`achats.js`](#jsachatsjs) | Ce qu'il reste à acheter | 12 | 177 |
 | [`oracleTexte.js`](#jsoracletextejs) | Préparer le texte oracle pour le compilateur | 7 | 123 |
 | [`oracleMotsCles.js`](#jsoraclemotsclesjs) | Les mots-clés que le moteur sait jouer | 3 | 75 |
-| [`oracleCouts.js`](#jsoraclecoutsjs) | Lire un coût : celui d'un sort, celui d'une capacité | 4 | 82 |
+| [`oracleCouts.js`](#jsoraclecoutsjs) | Lire un coût : celui d'un sort, celui d'une capacité | 5 | 87 |
 | [`oracleCibles.js`](#jsoracleciblesjs) | Une seule grammaire pour désigner des objets | 6 | 172 |
 | [`oracleEffetsA.js`](#jsoracleeffetsajs) | Les motifs d'effet : dégâts, vie, cartes, retraits | 3 | 140 |
 | [`oracleEffetsB.js`](#jsoracleeffetsbjs) | Les motifs d'effet : jetons, marqueurs, pompes, | 4 | 206 |
@@ -82,7 +82,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`oracleStatiques.js`](#jsoraclestatiquesjs) | Lire une capacité statique, et la façon d'entrer | 4 | 94 |
 | [`oracleLignes.js`](#jsoraclelignesjs) | Ranger chaque ligne d'une carte | 7 | 155 |
 | [`definitions.js`](#jsdefinitionsjs) | D'une carte à sa définition de jeu | 12 | 191 |
-| [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 8 | 127 |
+| [`forgeScript.js`](#jsforgescriptjs) | Lire un script de carte de Forge | 9 | 133 |
 | [`forgeCouverture.js`](#jsforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 206 |
 | [`jeuHasard.js`](#jsjeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
 | [`jeuEtat.js`](#jsjeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 247 |
@@ -427,11 +427,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRaresC.js`](#jsforgerarescjs) | D'autres tournures rares, suite de js/forgeRaresB.js | 5 | 225 |
 | [`forgeRaresD.js`](#jsforgeraresdjs) | Lot F308 et suivants : des cartes rares, une à une | 3 | 266 |
 | [`forgeRaresE.js`](#jsforgeraresejs) | Lots F315 et suivants : ce qui manque encore à des | 6 | 213 |
-| [`forgeReecritures.js`](#jsforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 45 |
+| [`forgeReecritures.js`](#jsforgereecrituresjs) | Deux façons d'écrire la même chose | 0 | 47 |
 | [`forgeRaresF.js`](#jsforgeraresfjs) | Lots F322 et F323 : des filtres et des quantités | 3 | 156 |
 | [`forgeRaresG.js`](#jsforgeraresgjs) | Lots F324 et F325 : ce qui se décide en entrant | 1 | 159 |
 | [`forgeRaresH.js`](#jsforgerareshjs) | Lots F326 à F328 : des coûts qu'on ne voit qu'une fois | 9 | 223 |
 | [`forgeManaSpecial.js`](#jsforgemanaspecialjs) | Du mana qui se lit ailleurs que sur la carte | 2 | 62 |
+| [`forgeMotsJoueur.js`](#jsforgemotsjoueurjs) | Les mots-clés qu'une statique donne à un joueur | 7 | 137 |
+| [`forgeVieOuMana.js`](#jsforgevieoumanajs) | Payer un symbole autrement que par sa couleur | 3 | 115 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -695,11 +697,11 @@ Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, e
 
 ## js/versions/fr/magic.js
 
-Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 144 lignes, 5.5 Ko.*
+Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 145 lignes, 5.5 Ko.*
 
 ## js/versions/fr/moteur.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 310 lignes, 15 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 314 lignes, 15 Ko.*
 
 ## js/versions/fr/moteur2.js
 
@@ -759,11 +761,11 @@ Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, exp
 
 ## js/versions/en/magic.js
 
-Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 144 lignes, 5.1 Ko.*
+Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 145 lignes, 5.2 Ko.*
 
 ## js/versions/en/moteur.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 310 lignes, 14 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 314 lignes, 14 Ko.*
 
 ## js/versions/en/moteur2.js
 
@@ -1393,11 +1395,12 @@ Les mots-clés que le moteur sait jouer. *3 fonctions, 75 lignes, 3.4 Ko.*
 
 ## js/oracleCouts.js
 
-Lire un coût : celui d'un sort, celui d'une capacité. *4 fonctions, 82 lignes, 3.8 Ko.*
+Lire un coût : celui d'un sort, celui d'une capacité. *5 fonctions, 87 lignes, 4.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `coutMana(str)` | Un coût en mana : symboles, part générique, couleurs exigées, hybrides, nombre de X, et sa valeur de mana. |
+| `valeurMana(c)` | La valeur de mana d'un coût : `{2/W}` y compte pour deux, quoi qu'on paie (règle 202.3f). |
 | `coutManaVide()` | Un coût vide, pour les capacités qui ne coûtent qu'un engagement. |
 | `morceauCout(p)` | Un morceau de coût d'activation. Rend la clé et la valeur à poser sur le coût, ou `null`. |
 | `coutActivation(txt)` | Le coût d'une capacité activée, morceau par morceau. |
@@ -1524,13 +1527,14 @@ D'une carte à sa définition de jeu. *12 fonctions, 191 lignes, 10 Ko.*
 
 ## js/forgeScript.js
 
-Lire un script de carte de Forge. *8 fonctions, 127 lignes, 6.1 Ko.*
+Lire un script de carte de Forge. *9 fonctions, 133 lignes, 6.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `forgeTable(txt)` | Une capacité `Clé$ Valeur \| Clé$ Valeur` en table. |
 | `forgeApi(t)` | L'effet d'une capacité : la valeur de sa première clé SP, AB ou DB. |
 | `forgeLigneType(types)` | `Legendary Creature Human Soldier` → la ligne de type de l'atelier, `Legendary Creature — Human Soldier`. |
+| `symboleForge(x)` | Un symbole de Forge, avec ses barres. Le `P` d'un hybride phyrexian se range à la fin, où que Forge l'écrive (`GWP`, `PRG`). |
 | `forgeCoutMana(c)` | `4 B B`, `X R`, `W/U W/U`, `2/G`, `W/P` → `{4}{B}{B}`… ; `no cost` → ''. |
 | `faceVide()` | — |
 | `lisScriptForge(texte)` | Lire un script. Rend `{faces: [face, …], mode}` ; `mode` dit comment les faces se rapportent (`DoubleFaced`, `Split`, `Adventure`, `Modal`, `Flip`…). |
@@ -5179,7 +5183,7 @@ Lots F315 et suivants : ce qui manque encore à des. *6 fonctions, 213 lignes, 1
 
 ## js/forgeReecritures.js
 
-Deux façons d'écrire la même chose. *0 fonctions, 45 lignes, 3.9 Ko.*
+Deux façons d'écrire la même chose. *0 fonctions, 47 lignes, 4.2 Ko.*
 
 | Donnée | Rôle |
 |---|---|
@@ -5243,6 +5247,40 @@ Du mana qui se lit ailleurs que sur la carte. *2 fonctions, 62 lignes, 3.4 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `MANA_PARMI` | Les deux premières sortes sont des capacités de mana comme les autres : le détour par la pile les rendait muettes. |
+
+## js/forgeMotsJoueur.js
+
+Les mots-clés qu'une statique donne à un joueur. *7 fonctions, 137 lignes, 9.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `viseJoueur(t)` | — |
+| `motsAccordes(t)` | — |
+| `clesJoueur(P, j, genre)` | Les mots-clés de ce genre que ce joueur a en ce moment : `[{x, mot}]`, `x` la statique qui le donne. |
+| `choixDegagement(P)` | « Players can't untap more than one land during their untap steps » : le joueur actif choisit avant que rien ne se dégage. |
+| `portee(P, j)` | Combien de cartes du dessus ce joueur peut voir en cherchant : aucune, quatre, toutes. |
+| `joueurProtegeDe(P, j, s, ctrl)` | Cette source se heurte-t-elle à une protection du joueur ? |
+| `joueurHors(P, c, s, ctrl)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `CLES_JOUEUR` | — |
+| `PHRASE_SANS_CHERCHE` | —— Chercher dans une bibliothèque ————————————————————————————————————— |
+
+## js/forgeVieOuMana.js
+
+Payer un symbole autrement que par sa couleur. *3 fonctions, 115 lignes, 6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `symbolesSouples(P, j, cout)` | Les autres prix d'un coût : `[{lettres, vie}]`, un par symbole qui en a un. |
+| `sansSymbole(cout, lettres, plus)` | Le coût sans ce symbole, `null` s'il n'y est plus (une réduction l'a déjà pris). |
+| `coutSouple(P, j, cout, plan)` | Le coût tel qu'on va le payer : `{cout, vie}`, `null` si rien n'y suffit. |
+
+| Donnée | Rôle |
+|---|---|
+| `SYMBOLE_SOUPLE` | — |
+| `planMana` | Le plan en mana seul, avant toute conversion : ce que `paieMana()` juge aussi, sans quoi un coût déjà converti le serait deux fois. |
 
 ## js/forgeCiblesPile.js
 

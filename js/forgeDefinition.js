@@ -258,7 +258,7 @@ function definitionDepuisScript(s, fiche, jetons) {
   const cout = coutMana(face.cout) || coutManaVide();
   /* Une étoile d'un côté, un chiffre de l'autre (Adeline) : le chiffre vaut ce qu'il dit, l'étoile se calcule. */
   const pt = /^([^/]+)\/(.+)$/.exec(face.pt || ''), moitie = v => /^-?\d+$/.test(v) ? +v : null;
-  const def = {nom: fiche.nom || face.nom, cout, mv: cout.total, types: ti.types, sousTypes: ti.sousTypes, supers: ti.supers,
+  const def = {nom: fiche.nom || face.nom, cout, mv: valeurMana(cout), types: ti.types, sousTypes: ti.sousTypes, supers: ti.supers,
     couleurs: face.couleurs ? couleursForge(face.couleurs) : couleursDe(cout, {}), force: pt ? moitie(pt[1]) : null,
     endurance: pt ? moitie(pt[2]) : null, loyaute: /^\d+$/.test(face.loyaute || '') ? +face.loyaute : null, defense: /^\d+$/.test(face.defense || '') ? +face.defense : null, mots: 0, params: {},
     sort: null, capacites: [], statiques: [], entree: null, aura: null, equipe: null, kicker: null, flashback: null, cycling: null,

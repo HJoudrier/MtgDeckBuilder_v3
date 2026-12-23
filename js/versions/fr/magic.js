@@ -30,6 +30,7 @@ Object.assign(VERSION_FR, {
   'mana.nom.G': "vert",
   'mana.nom.C': "incolore",
   'variante.kicker': "kick",
+  'variante.enVie': "en payant de la vie",
   'variante.rachat': "rachat",
   'variante.evocation': "évocation",
   'variante.folie': "folie",

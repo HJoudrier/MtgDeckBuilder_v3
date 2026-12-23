@@ -9,9 +9,9 @@
    ===================================================================== */
 
 /* Un coût en mana : symboles, part générique, couleurs exigées, hybrides,
-   nombre de X, et sa valeur de mana. Un hybride `{2/W}` se paie en blanc,
-   un phyrexian `{W/P}` aussi — simplification annoncée : le moteur ne paie
-   pas en vie à la place du mana. */
+   nombre de X, et sa valeur de mana. Un hybride `{2/W}` et un phyrexian
+   `{W/P}` se rangent sous leur couleur ; deux manas quelconques ou deux
+   points de vie les paient aussi (js/forgeVieOuMana.js). */
 function coutMana(str) {
   const sym = String(str || '').toUpperCase().match(/\{[^}]+\}/g) || [];
   const c = {sym, generique: 0, couleurs: {W: 0, U: 0, B: 0, R: 0, G: 0, C: 0}, hybrides: [], x: 0, total: 0};
@@ -20,7 +20,9 @@ function coutMana(str) {
     if (/^\d+$/.test(v)) { c.generique += +v; c.total += +v; continue; }
     if (v === 'X') { c.x++; continue; }
     if (v === 'S') { c.generique++; c.total++; continue; }
-    const parts = v.split('/');
+    let parts = v.split('/');
+    /* Le `P` d'un hybride phyrexian ne change que la façon de le payer. */
+    if (parts.length === 3 && parts[2] === 'P') parts = parts.slice(0, 2);
     if (parts.length === 1 && c.couleurs[v] != null) { c.couleurs[v]++; c.total++; continue; }
     if (parts.length === 2 && parts[1] === 'P' && c.couleurs[parts[0]] != null) { c.couleurs[parts[0]]++; c.total++; continue; }
     if (parts.length === 2 && /^\d+$/.test(parts[0]) && c.couleurs[parts[1]] != null) { c.couleurs[parts[1]]++; c.total++; continue; }
@@ -31,6 +33,9 @@ function coutMana(str) {
   }
   return c;
 }
+
+/* La valeur de mana d'un coût : `{2/W}` y compte pour deux, quoi qu'on paie (règle 202.3f). */
+function valeurMana(c) { return c.total + (c.sym || []).filter(s => /^\{2\/[WUBRG]\}$/.test(s)).length; }
 
 /* Un coût vide, pour les capacités qui ne coûtent qu'un engagement. */
 function coutManaVide() {

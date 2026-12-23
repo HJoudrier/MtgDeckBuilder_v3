@@ -46,13 +46,19 @@ function forgeLigneType(types) {
   return avant.join(' ') + (apres.length ? ' — ' + apres.join(' ') : '');
 }
 
+/* Un symbole de Forge, avec ses barres. Le `P` d'un hybride phyrexian se range à la fin, où que Forge l'écrive (`GWP`, `PRG`). */
+function symboleForge(x) {
+  const s = x.toUpperCase(), p = /^P?([WUBRG])([WUBRG])P?$/.exec(s);
+  return '{' + (s.length === 3 && p ? p[1] + '/' + p[2] + '/P' : /^[WUBRGC2][WUBRGP]$/.test(s) ? s[0] + '/' + s[1] : s) + '}';
+}
+
 /* `4 B B`, `X R`, `W/U W/U`, `2/G`, `W/P` → `{4}{B}{B}`… ; `no cost` → ''. */
 function forgeCoutMana(c) {
   const s = String(c || '').trim();
   if (!s || /^no cost$/i.test(s)) return '';
   /* `GW`, `2W`, `WP` : l'hybride et le phyrexian s'écrivent sans barre ; sans
      elle, le coût se lisait vide — une carte hybride ne coûtait rien. */
-  return s.split(/\s+/).map(x => '{' + (/^[WUBRG2][WUBRGP]$/i.test(x) ? x[0] + '/' + x[1] : x).toUpperCase() + '}').join('');
+  return s.split(/\s+/).map(symboleForge).join('');
 }
 
 function faceVide() {

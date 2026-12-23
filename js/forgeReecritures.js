@@ -14,6 +14,8 @@
 
 /* `[motif, remplacement]`, appliqués dans l'ordre au texte entier. */
 const FORGE_REECRITURES = [
+  /* Shaman's Trance : le mot-clé se dit comme n'importe quelle permission de jouer d'un cimetière. */
+  [/Affected\$ You \| AddKeyword\$ Shaman's Trance/, 'Affected$$ Card.YouDontOwn | AffectedZone$$ Graveyard | MayPlay$$ True'],
   /* Tectonic Instability, Reincarnation : le contrôleur et le propriétaire de la carte déclenchante. */
   [/TriggeredCard\.sharesControllerWith\+Land/g, 'Land.ControlledBy TriggeredCardController'],
   [/sharesOwnerWith TriggeredCard\b/g, 'OwnedBy TriggeredCardOwner'],

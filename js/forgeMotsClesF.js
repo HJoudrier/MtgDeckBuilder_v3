@@ -6,8 +6,8 @@
      (Jacked Rabbit) : des déclencheurs synthétiques ;
    - Web-slinging (Spider-Sense), Freerunning (Overpowering Attack),
      Harmonize (Nature's Rhythm) : des façons de lancer ;
-   - Compleated (Vraska, Betrayal's Sting) : sans effet ici, le moteur ne
-     payant jamais le mana phyrexian en vie (js/oracleCouts.js) ;
+   - Compleated (Vraska, Betrayal's Sting) : le mana phyrexian payé en vie
+     coûte des marqueurs de loyauté (js/forgeVieOuMana.js) ;
    - les jetons qui gagnent des capacités en naissant (`PumpKeywords$`).
    ===================================================================== */
 

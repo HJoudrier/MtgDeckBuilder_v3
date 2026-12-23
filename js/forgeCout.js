@@ -14,10 +14,10 @@ function manaForge(morceaux) {
   if (!morceaux.length) return coutManaVide();
   /* `WB`, `WP` : l'hybride et le phyrexian s'écrivent sans barre dans les
      coûts d'activation. */
-  return coutMana(morceaux.map(m => '{' + (/^[WUBRG2][WUBRGP]$/i.test(m) ? m[0] + '/' + m[1] : m).toUpperCase() + '}').join(''));
+  return coutMana(morceaux.map(symboleForge).join(''));
 }
 
-function estManaForge(m) { return /^(\d+|X|[WUBRGCS]|[WUBRG2]\/?[WUBRGP])$/.test(m); }
+function estManaForge(m) { return /^(\d+|X|[WUBRGCS]|[WUBRGC2]\/?[WUBRGP]|P?[WUBRG][WUBRG]P?)$/.test(m); }
 
 /* Lire un coût. Rend `{cout, loyaute}` — `loyaute` : le changement de
    loyauté d'une capacité de planeswalker, un nombre ou `'X'`. */

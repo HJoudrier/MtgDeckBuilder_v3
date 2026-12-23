@@ -60,7 +60,7 @@ function defFusionnee(d) {
    couleur de ce coût. */
 function defPrototype(d) {
   const p = d.prototype, c = p.cout;
-  return {...d, cout: c, mv: c.total, force: p.force, endurance: p.endurance, couleurs: couleursDe(c, {}), _eph: undefined};
+  return {...d, cout: c, mv: valeurMana(c), force: p.force, endurance: p.endurance, couleurs: couleursDe(c, {}), _eph: undefined};
 }
 
 /* Craft : la carte exilée revient transformée. */
