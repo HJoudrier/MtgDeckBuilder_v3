@@ -138,7 +138,7 @@ FORGE_API.Discard.prepare = (p => function (t, op) {
 
 /* « Attacks you each combat if able » (Alluring Siren), « attacks the chosen player » (Ruhan), « attack enchanted creature's
    controller » (Public Enemy) : la statique force l'attaque (`doitAttaquer()`), et le défenseur se lit comme pour l'incitation. */
-const ATTAQUE_DESIGNEE = /^(You|ChosenPlayer|RememberedPlayer|EnchantedController|Player\.IsRemembered)$/;
+const ATTAQUE_DESIGNEE = /^(You|ChosenPlayer|RememberedPlayer|EnchantedController|Player\.IsRemembered|Remembered\.!Active)$/;
 
 statiqueTenable = (g => function (t) {
   return t.Mode === 'MustAttack' && ATTAQUE_DESIGNEE.test(t.MustAttack || '') ? g({...t, MustAttack: undefined}) : g(t);
@@ -150,7 +150,7 @@ function joueurImpose(P, o) {
     if (!ATTAQUE_DESIGNEE.test(s.t.MustAttack || '')) continue;
     const env = envStatique(src, s);
     if (!objetOuRien(P, o, s.t.ValidCreature, src, env) || !conditionForge(P, s.t, env)) continue;
-    const v = s.t.MustAttack === 'RememberedPlayer' ? 'Player.IsRemembered' : s.t.MustAttack;
+    const v = /^Remembered/.test(s.t.MustAttack) ? 'Player.IsRemembered' : s.t.MustAttack;
     const j = forgeDefinis(P, v, env).map(x => joueurDe(x)).find(x => x != null && x !== o.ctrl);
     if (j != null) return j;
   }

@@ -126,7 +126,9 @@ forgeEffet('DelayedTrigger', ['Mode', 'Phase', 'ValidPlayer', 'Execute', 'ThisTu
     const memo = [], memoJ = [];
     if (t.RememberObjects) forgeDefinis(P, t.RememberObjects, env).forEach(x => { if (x.j != null) memoJ.push(x.j); else memo.push(x.id); });
     const src = env.src;
-    durees(P).retardes.push({t, face: env.op.face, effet: env.op.effetRetarde, src: src ? src.id : null, lki: src && src.lki ? src : null,
+    /* Les conditions de l'effet (`ConditionDefined$ Remembered`) valent pour sa pose, déjà faite : rejugées au départ, sans sa mémoire, elles le retiendraient toujours. */
+    const pose = Object.fromEntries(Object.entries(t).filter(([k]) => !/^Condition[A-Z]/.test(k)));
+    durees(P).retardes.push({t: pose, face: env.op.face, effet: env.op.effetRetarde, src: src ? src.id : null, lki: src && src.lki ? src : null,
       ctrl: env.ctrl, memo, memoJ, ceTour: t.ThisTurn === 'True', apresTour: t.NextTurn === 'True' ? P.tour : null,
       nom: src ? src.def.nom : '?', texte: texteForge(env.op.face, t),
       /* Ce que le déclencheur retardé lira du contexte de son créateur (`Spawner>…`, js/forgeFiltresE.js). */

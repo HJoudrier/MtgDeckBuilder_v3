@@ -181,7 +181,8 @@ function propObjet(P, o, c, p, src, ctrl, env) {
     case 'attacking': return !!P && etatCombat(P, o, 'attaquant');
     case 'blocking': return !!P && etatCombat(P, o, 'bloquant');
     case 'unblocked': return !!P && !!P.combat && P.combat.attaquants.has(o.id) && !(P.combat.bloquesPar.get(o.id) || []).length;
-    case 'EnchantedBy': case 'EquippedBy': case 'AttachedBy': return !!src && src.att === o.id;
+    /* Un porteur parti n'est plus attaché à rien : c'est sa dernière information connue qui dit ce qu'il portait (Skullclamp). */
+    case 'EnchantedBy': case 'EquippedBy': case 'AttachedBy': return !!src && (src.att === o.id || (!!o.lki && (o.attaches || []).includes(src.id)));
     case 'IsRemembered': return !!(env && env.ctx && (env.ctx.memo || []).some(x => x === o.id || (P && suit(P, x) === o.id)));
     case 'IsNotRemembered': return !(env && env.ctx && (env.ctx.memo || []).some(x => x === o.id));
     case 'TargetedPlayerCtrl': return !!(env && env.ctx && ciblesJoueurs(env).includes(tient));

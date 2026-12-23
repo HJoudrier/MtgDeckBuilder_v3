@@ -92,7 +92,7 @@ function typesEnPresence(P) {
 /* —— Les mots-clés à objet qu'une statique partage ——————————————————————————————— */
 
 const PARTAGE_A_OBJET = /^(Protection|ProtectionColor|Landwalk|Fear)$/;
-const estPartageLarge = t => !!t.SharedKeywordsZone && t.AffectedDefined === 'Self' && !t.Affected &&
+const estPartageLarge = t => !!t.SharedKeywordsZone && (t.AffectedDefined === 'Self' ? !t.Affected : t.AffectedDefined === 'Equipped' && t.Affected === 'Creature') &&
   String(t.AddKeyword || '').split('&').every(k => PARTAGE_A_OBJET.test(k.trim()) || MOTS_ANGLAIS[k.trim().toLowerCase()]);
 statiqueTenable = (g => function (t) { return estPartageLarge(t) ? g({...t, AddKeyword: 'Flying'}) : g(t); })(statiqueTenable);
 /* La part en bits suit la voie ordinaire ; le reste se lit au moment où il compte. */
@@ -103,12 +103,15 @@ FORGE_STATIQUES.Continuous = (g => function (P, src, s, o, r) {
 })(FORGE_STATIQUES.Continuous);
 /* Ce que la carte emprunte : {couleurs, filtres, passage, peur}, ou null. */
 function empruntsLarges(P, o) {
-  const l = (o.def.statiques || []).filter(s => s.s === 'forge' && s.t && estPartageLarge(s.t) && /Protection|Landwalk|Fear/.test(s.t.AddKeyword));
-  if (!l.length || o.zone !== 'champ') return null;
+  if (o.zone !== 'champ') return null;
+  /* Les siennes, et celles de l'équipement qu'elle porte (Eater of Virtue). */
+  const large = (x, par) => (x.def.statiques || []).filter(s => s.s === 'forge' && s.t && s.t.AffectedDefined === par && estPartageLarge(s.t) && /Protection|Landwalk|Fear/.test(s.t.AddKeyword)).map(s => [x, s]);
+  const l = [...large(o, 'Self'), ...P.champ.map(id => obj(P, id)).filter(a => a.att === o.id).flatMap(a => large(a, 'Equipped'))];
+  if (!l.length) return null;
   const r = {couleurs: [], filtres: [], passage: [], peur: false};
-  for (const s of l) {
+  for (const [porteur, s] of l) {
     const noms = s.t.AddKeyword.split('&').map(k => k.trim());
-    for (const x of objetsDesZones(P, s.t.SharedKeywordsZone, s.t.SharedRestrictions || 'Card', envStatique(o, s))) {
+    for (const x of objetsDesZones(P, s.t.SharedKeywordsZone, s.t.SharedRestrictions || 'Card', envStatique(porteur, s))) {
       if (x.id === o.id) continue;
       const p = x.def.params || {}, mods = x.zone === 'champ' ? x.mods || [] : [];
       if (noms.some(k => /^Protection/.test(k))) r.couleurs.push(...(x.zone === 'champ' ? protectionsDe(x) : p.protection || []));

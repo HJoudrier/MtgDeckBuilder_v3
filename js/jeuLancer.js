@@ -226,7 +226,7 @@ function* prepareEffets(P, j, src, effet, couleurs, extra) {
     const k = m0 => src && P.cartes[src.cid] && (P.cartes[src.cid].modesPris || {})[m0.texte];
     const pris = op => effet.modes.restr && k(op) != null && (effet.modes.restr === 'ThisGame' || k(op) === P.tour);
     const m = effet.modes, ok = m.options.filter(op => !pris(op) && op.cibles.every(sl => ciblesLegales(P, sl, src, j, couleurs).length >= sl.min));
-    const envM = f => ({face: f.face, ctx: {cibles: [], memo: [], memoJ: []}, src, ctrl: j, op: {}});
+    const envM = f => ({face: f.face, ctx: {cibles: [], memo: [], memoJ: [], evt: extra && extra.evt}, src, ctrl: j, op: {}});
     const plancher = m.minForge ? Math.max(0, forgeNombre(P, m.minForge.v, envM(m.minForge))) : m.min;
     if (ok.length < plancher) return null;
     const plafond = m.maxForge ? Math.max(plancher, forgeNombre(P, m.maxForge.v, envM(m.maxForge))) : m.max;
