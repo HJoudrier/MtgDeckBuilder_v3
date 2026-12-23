@@ -16,6 +16,12 @@
    bloc, comme le mana d'une capacité de filtre.
    ===================================================================== */
 
+/* Les permanents engagés qu'un coût peut dégager : les siens, ou — quand le filtre le dit — ceux d'un adversaire (Benthic Explorers). */
+function degageables(P, j, o, d) {
+  const l = /OppCtrl/.test((d.desc && d.desc.forge) || '') ? P.champ.map(id => obj(P, id)) : champDe(P, j);
+  return l.filter(x => x.engage && x.id !== o.id && correspond(P, x, d.desc, o, j));
+}
+
 /* Cette capacité de mana a-t-elle un coût que le solveur ne sait pas payer ? */
 function manaSansSolveur(c) {
   return !!(c.defausse || c.defausseTout || c.defausseSoi || c.engageAutres || c.degageAutres || c.retire || c.degage || c.energie || c.exileCimetiere ||

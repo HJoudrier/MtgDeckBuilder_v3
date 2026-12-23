@@ -111,6 +111,8 @@ Object.assign(VERSION_FR, {
   'jn.sensInverse': "Le sens du tour s'inverse",
   'jn.mise': "{jo} mise {n}",
   'q.miseVie': "Miser combien de points de vie ? (mise en cours : {n})",
+  'q.miseOuverture': "Première mise, en points de vie :",
+  'q.retournerFace': "Retourner {carte} face visible ?",
   'qv.passeMise': "Ne pas surenchérir",
   'q.jetonsAuChoix': "Quels jetons créer ?",
   'qv.jetonsPrevus': "Ceux prévus",

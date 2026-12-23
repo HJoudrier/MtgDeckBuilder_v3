@@ -31,6 +31,14 @@ creeObjet = (g => function (P, cid, prop, zone, ctrl) {
   return o;
 })(creeObjet);
 
+/* Une capacité donnée sans fin suit la carte hors du champ, où sert celle qui s'active de là (Renew, Sibsig's Artisan). */
+capacitesDe = (g => function (P, o) {
+  const r = g(P, o);
+  if (!o || o.zone === 'champ' || !o.anime) return r;
+  const l = [].concat(...o.anime.filter(a => a.fin === 'jamais' && a.capacites).map(a => a.capacites.filter(k => k.zone === o.zone && !r.includes(k))));
+  return l.length ? r.concat(l) : r;
+})(capacitesDe);
+
 /* Animer sans fin : `animeForge()` compose l'animation, sur des objets d'emprunt qui la reçoivent, puis la carte la garde. */
 animeForge = (g => function (P, objets, t, env) {
   if (t.Duration !== 'Perpetual') return g(P, objets, t, env);

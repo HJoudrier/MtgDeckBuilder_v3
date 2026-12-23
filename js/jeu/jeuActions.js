@@ -23,7 +23,7 @@ function* paieAutre(P, j, o, c) {
     P.engagesCout.forEach(id => engageObjet(P, obj(P, id)));
   }
   if (c.degageAutres) {
-    const ids = champDe(P, j).filter(x => x.engage && x.id !== o.id && correspond(P, x, c.degageAutres.desc, o, j)).map(x => x.id);
+    const ids = degageables(P, j, o, c.degageAutres).map(x => x.id);
     (yield* choisitCartes(P, j, ids, c.degageAutres.n, msg('qv.degager'))).forEach(id => degageObjet(P, obj(P, id)));
   }
   if (c.sac) {
