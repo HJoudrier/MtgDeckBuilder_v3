@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2684 fonctions**, 635 modules, 4137 Ko de JavaScript.
+**2689 fonctions**, 636 modules, 4157 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -24,7 +24,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres2.js`](#jsversions/fr/fenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversions/fr/fenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversions/fr/magicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
-| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 325 |
+| [`versions/fr/moteur.js`](#jsversions/fr/moteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 327 |
 | [`versions/fr/moteur2.js`](#jsversions/fr/moteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 121 |
 | [`versions/fr/table.js`](#jsversions/fr/tablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversions/fr/statsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
@@ -40,7 +40,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres2.js`](#jsversions/en/fenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversions/en/fenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversions/en/magicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 145 |
-| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 325 |
+| [`versions/en/moteur.js`](#jsversions/en/moteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 327 |
 | [`versions/en/moteur2.js`](#jsversions/en/moteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 121 |
 | [`versions/en/table.js`](#jsversions/en/tablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversions/en/statsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
@@ -130,7 +130,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeCout.js`](#jsforgecoutjs) | Lire un coût de Forge | 3 | 155 |
 | [`forgeEffetsA.js`](#jsforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 244 |
 | [`forgeChaque.js`](#jsforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
-| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 163 |
+| [`forgeExecute.js`](#jsforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 164 |
 | [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 267 |
 | [`forgeEffetsC.js`](#jsforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 216 |
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 213 |
@@ -150,7 +150,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 211 |
 | [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 128 |
 | [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 11 | 159 |
-| [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 131 |
+| [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 132 |
 | [`forgeStatiques.js`](#jsforgestatiquesjs) | Les capacités statiques de Forge | 13 | 257 |
 | [`forgeInterdits.js`](#jsforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 35 | 316 |
 | [`jeuCouches.js`](#jsjeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 118 |
@@ -252,7 +252,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsL.js`](#jsforgeeffetsljs) | Des effets et des conditions de plus (lot F82) | 2 | 141 |
 | [`forgeZonesC.js`](#jsforgezonescjs) | Chercher, creuser, déplacer : des paramètres de plus | 0 | 82 |
 | [`forgeChoixMultiples.js`](#jsforgechoixmultiplesjs) | Choisir à plusieurs, en plusieurs fois | 1 | 150 |
-| [`forgePlaneswalkers.js`](#jsforgeplaneswalkersjs) | Des planeswalkers, un à un | 3 | 228 |
+| [`forgePlaneswalkers.js`](#jsforgeplaneswalkersjs) | Des planeswalkers, un à un | 4 | 231 |
 | [`forgePlaneswalkersB.js`](#jsforgeplaneswalkersbjs) | Des planeswalkers, un à un (suite) | 0 | 279 |
 | [`forgePerpetuel.js`](#jsforgeperpetueljs) | « Perpetually » : ce que la carte garde | 3 | 105 |
 | [`forgeExprH.js`](#jsforgeexprhjs) | Des expressions de plus | 0 | 28 |
@@ -459,6 +459,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeVerrous.js`](#jsforgeverrousjs) | Ce qu'une statique a choisi, exilé ou empreint | 2 | 65 |
 | [`forgeRaresP.js`](#jsforgerarespjs) | Les règles du jeu qu'un permanent change | 6 | 174 |
 | [`forgeRaresQ.js`](#jsforgeraresqjs) | Ce qui vient d'arriver, et quelques gestes rares | 3 | 173 |
+| [`forgeRaresR.js`](#jsforgeraresrjs) | Ce qu'on aurait reçu, changé en autre chose | 4 | 263 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -726,7 +727,7 @@ Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes
 
 ## js/versions/fr/moteur.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 325 lignes, 16 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 327 lignes, 16 Ko.*
 
 ## js/versions/fr/moteur2.js
 
@@ -790,7 +791,7 @@ Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, 
 
 ## js/versions/en/moteur.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 325 lignes, 15 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 327 lignes, 15 Ko.*
 
 ## js/versions/en/moteur2.js
 
@@ -2078,7 +2079,7 @@ Attaquants, bloqueurs, dégâts de combat. *16 fonctions, 279 lignes, 16 Ko.*
 | `peutAttaquer(P, o)` | — |
 | `peutBloquer(P, b, a)` | — |
 | `emetParDefenseur(P, j)` | « Whenever you attack a player » se juge joueur par joueur : deux adversaires attaqués, deux déclenchements, chacun ne voyant que ses attaquants. |
-| `declareAttaquants(P)` | — |
+| `declareAttaquants(P)` | Déclarer les attaquants (règle 508). Rend leur nombre. |
 | `defenseurIncite(P, o, defenseurs, def)` | Le défenseur qu'une créature incitée doit viser : un joueur autre que celui qui l'incite (701.15b), qu'elle peut attaquer sans taxe ; à défaut d'un tel joueur, `def` reste. |
 | `paieTaxesAttaque(P, j, choisis)` | La taxe d'attaque (Ghostly Prison) : l'attaquant la paie en une fois, ou les attaquants taxés restent chez eux — les plus chers d'abord, tant que le total dépasse ce qu'il peut payer. |
 | `defenseurDe(P, def)` | Le joueur que vise un attaquant, directement ou par son planeswalker. |
@@ -2387,7 +2388,7 @@ Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 244 lignes
 
 ## js/forgeExecute.js
 
-La porte des effets de Forge : `executeForge()`. *6 fonctions, 163 lignes, 11 Ko.*
+La porte des effets de Forge : `executeForge()`. *6 fonctions, 164 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2695,14 +2696,14 @@ Quand une capacité déclenchée de Forge se. *11 fonctions, 159 lignes, 10 Ko.*
 
 ## js/forgeDeclencheursB.js
 
-Les déclencheurs de Forge, suite : engager,. *6 fonctions, 131 lignes, 8.6 Ko.*
+Les déclencheurs de Forge, suite : engager,. *6 fonctions, 132 lignes, 8.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `defenseurDeclare(P, d, v, s, env)` | Le défenseur d'une attaque répond-il à `AttackedTarget$` ? |
 | `attaquantsDeclares(P, t, e, s, env)` | — |
 | `sourceCiblante(P, e, v, s, env)` | « Becomes the target of a spell or ability an opponent controls » : la source se juge comme un sort (`Spell`) ou comme un sort ou une capacité (`SpellAbility`), puis par ses propriétés. |
-| `capaciteActivee(v, e)` | « Whenever you activate an ability that isn't a mana ability » : le moteur n'émet pas l'activation d'une capacité de mana. |
+| `capaciteActivee(v, e, s)` | « Whenever you activate an ability that isn't a mana ability » : le moteur n'émet pas l'activation d'une capacité de mana. |
 | `marqueurPose(P, t, e, s, env)` | — |
 | `declencheursEtat(P)` | — |
 
@@ -3752,13 +3753,14 @@ Choisir à plusieurs, en plusieurs fois. *1 fonctions, 150 lignes, 9.1 Ko.*
 
 ## js/forgePlaneswalkers.js
 
-Des planeswalkers, un à un. *3 fonctions, 228 lignes, 14 Ko.*
+Des planeswalkers, un à un. *4 fonctions, 231 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `voisinDansLeSens(P, j, sens)` | Le joueur suivant dans ce sens (+1 : gauche, −1 : droite), en passant les éliminés. |
 | `taxeVieAttaque(P, o, def)` | « Creatures can't attack you … unless their controller pays 2 life for each of those creatures » (Sivitri, Dragon Master). |
 | `reduitCapaciteTenable(t)` | Tezzeret, Betrayer of Flesh : la première capacité activée d'un artefact qu'on contrôle chaque tour coûte {2} de moins. |
+| `aGauche(P, j)` | Le voisin de gauche ne dépend pas du sens du tour (Grenzo's Rebuttal). |
 
 ## js/forgePlaneswalkersB.js
 
@@ -5650,6 +5652,21 @@ Ce qui vient d'arriver, et quelques gestes rares. *3 fonctions, 173 lignes, 12 K
 | `ciblesUniques(P, e)` | Les cibles de ce qu'on vient de lancer ou d'activer, sans doublon. |
 | `poseBloc(P, b, a)` | La créature bloque, même si l'attaquant n'était pas bloqué : « reselect ». |
 | `nombresSubis(P, t, env)` | Goblin Game : chacun subit son nombre, puis celui qui a dit le plus petit subit davantage. |
+
+## js/forgeRaresR.js
+
+Ce qu'on aurait reçu, changé en autre chose. *4 fonctions, 263 lignes, 19 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `coutRabattu(cout, n)` | Un coût écrit à la Forge, son mana générique baissé de n : jamais sous zéro. |
+| `pompePile(t)` | Le sort sur la pile reçoit deathtouch et lifelink (Judith) : ses dégâts les lisent parmi ses caractéristiques. |
+| `echangeParAttaquants(t)` | Les bloqueurs de deux attaquants changent de vis-à-vis, tous ou aucun : « if each of those creatures could block the other attacker ». |
+| `viseRetenu(v)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `DEFENSEUR_RETENU` | « … can't attack you or permanents you control during their next turn » : l'effet appartient à l'adversaire et se souvient de nous ; ses créatures ne peuvent s'en prendre ni au joueur… |
 
 ## js/forgeCiblesPile.js
 

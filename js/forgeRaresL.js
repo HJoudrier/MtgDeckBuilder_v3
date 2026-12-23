@@ -195,7 +195,7 @@ definisEtendus = (g => function (P, v, env) {
 forgeSait('defini', 'ImprintedLKI.RememberedPlayerCtrl', 'Player.NotedForExileDraw');
 forgeSait('filtre', 'NotedForExileDraw', 'withoutForetell');
 refObjetFiltre = (g => function (P, ref, env) { return ref === 'RememberedLKI' ? forgeDefinis(P, 'RememberedLKI', env)[0] || null : g(P, ref, env); })(refObjetFiltre);
-propObjet = (g => function (P, o, c, p, src, ctrl, env) { return p === 'withoutForetell' ? !o.def.presage : g(P, o, c, p, src, ctrl, env); })(propObjet);
+propObjet = (g => function (P, o, c, p, src, ctrl, env) { return p === 'withoutForetell' ? !(o.defBase || o.def).presage : g(P, o, c, p, src, ctrl, env); })(propObjet);
 
 /* Des blessures simultanées dans Forge, une par une ici : aucune ne change la suivante. */
 forgeSait('param', 'GenericChoice.DamageMap');

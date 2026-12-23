@@ -194,13 +194,16 @@ sacrificeInterdit = (g => function (P, o, pourCout) {
 
 /* —— Choisir parmi ce qu'un joueur contrôle ——————————————————————————— */
 
+/* Le voisin de gauche ne dépend pas du sens du tour (Grenzo's Rebuttal). */
+function aGauche(P, j) { let k = j; do k = (k + 1) % P.nb; while (P.joueurs[k].elimine && k !== j); return k; }
+
 /* `ChooseCard | ControlledByPlayer$ Remembered|Chooser` : les cartes qu'un joueur contrôle — celui que la boucle parcourt (The Eternal Wanderer), ou celui qui
    choisit lui-même (Liliana, Dreadhorde General). `ChooseEach$ Artifact & Creature…` : un choix par type, chacun parmi ce qui n'a pas déjà été pris. */
 FORGE_API.ChooseCard.gen = (g => function* (P, t, env) {
   if (t.ControlledByPlayer !== 'Remembered' && !t.ChooseEach) return yield* g(P, t, env);
   const memoJ = env.ctx.memoJ || [], cumul = [];
   for (const j of joueursForge(P, t, env)) {
-    const proprio = t.ControlledByPlayer === 'Remembered' ? memoJ[memoJ.length - 1] : t.ControlledByPlayer === 'Chooser' ? j : null;
+    const proprio = t.ControlledByPlayer === 'Remembered' ? memoJ[memoJ.length - 1] : t.ControlledByPlayer === 'Chooser' ? j : t.ControlledByPlayer === 'Left' ? aGauche(P, j) : null;
     if (t.ControlledByPlayer && proprio == null) continue;
     const base = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.Choices || 'Permanent', env.src, env.ctrl, env) && (proprio == null || o.ctrl === proprio));
     const groupes = t.ChooseEach ? t.ChooseEach.split(/\s*&\s*/).map(ty => base.filter(o => forgeValideObjet(P, o, ty, env.src, env.ctrl, env))) : [base];

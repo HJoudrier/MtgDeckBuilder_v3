@@ -154,7 +154,7 @@ forgeSait('param', 'RepeatEach.RepeatTargeted');
 /* Le vote pour une carte (Council's Judgment) : chacun vote, à partir de celui qui lance ; les cartes qui ont le plus de voix, ou à égalité, passent à la suite. */
 FORGE_API.Vote.gen = (g => function* (P, t, env) {
   if (!t.VoteCard) return yield* g(P, t, env);
-  const candidats = objetsZone(P, 'champ').filter(o => forgeValideObjet(P, o, t.VoteCard, env.src, env.ctrl, env)).map(o => o.id);
+  const candidats = objetsZone(P, ZONES_FORGE[t.Zone] || 'champ').filter(o => forgeValideObjet(P, o, t.VoteCard, env.src, env.ctrl, env)).map(o => o.id);
   if (!candidats.length && t.UpTo !== 'True') return;
   const votants = forgeDefinis(P, t.Defined || 'Player', env).map(x => joueurDe(x)).filter(j => j != null && !P.joueurs[j].elimine);
   votants.sort((a, b) => ((a - env.ctrl + P.nb) % P.nb) - ((b - env.ctrl + P.nb) % P.nb));

@@ -74,16 +74,17 @@ forgeMode('DamageAll', ['ValidSource', 'ValidTarget', 'CombatDamage'], (P, t, e,
 
 /* « Whenever you activate an ability that isn't a mana ability » : le
    moteur n'émet pas l'activation d'une capacité de mana. */
-function capaciteActivee(v, e) {
+function capaciteActivee(v, e, s) {
   return String(v).split(',').some(x => {
     const [tete, ...props] = x.trim().split(/[.+]/);
     if (!/^(Activated|SpellAbility|Ability)$/.test(tete)) return false;
-    return props.every(p => ({'!ManaAbility': true, nonManaAbility: true, Loyalty: e.loyaute, '!Loyalty': !e.loyaute, nonLoyalty: !e.loyaute})[p] === true);
+    return props.every(p => ({'!ManaAbility': true, nonManaAbility: true, Loyalty: e.loyaute, '!Loyalty': !e.loyaute, nonLoyalty: !e.loyaute,
+      YouCtrl: s && e.joueur === s.ctrl, OppCtrl: s && e.joueur !== s.ctrl})[p] === true);
   });
 }
 forgeMode('AbilityCast', ['ValidCard', 'ValidActivatingPlayer', 'ValidSA'], (P, t, e, s, env) => e.t === 'active' &&
   valideOuRien(P, obj(P, e.id) || e.lki, t.ValidCard, s, env) && joueurOuRien(P, e.joueur, t.ValidActivatingPlayer, s, env) &&
-  (!t.ValidSA || capaciteActivee(t.ValidSA, e)));
+  (!t.ValidSA || capaciteActivee(t.ValidSA, e, s)));
 FORGE_MODES.SpellCastOrCopy = FORGE_MODES.SpellCast;
 forgeSait('trig', 'SpellCastOrCopy');
 forgeSait('param', 'SpellCastOrCopy.ValidCard', 'SpellCastOrCopy.ValidActivatingPlayer', 'SpellCast.OpponentTurn');

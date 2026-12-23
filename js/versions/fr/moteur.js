@@ -112,6 +112,8 @@ Object.assign(VERSION_FR, {
   'jn.mise': "{jo} mise {n}",
   'q.miseVie': "Miser combien de points de vie ? (mise en cours : {n})",
   'qv.passeMise': "Ne pas surenchérir",
+  'q.jetonsAuChoix': "Quels jetons créer ?",
+  'qv.jetonsPrevus': "Ceux prévus",
   'jn.sauteTour': "{jo} saute son tour",
   'jn.retourneMain': "{carte} retourne en main",
   'jn.lance': "{jo} lance {carte}",
