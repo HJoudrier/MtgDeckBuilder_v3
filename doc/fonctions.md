@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2689 fonctions**, 636 modules, 4171 Ko de JavaScript.
+**2697 fonctions**, 636 modules, 4174 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -88,7 +88,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuEtat.js`](#jsjeujeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 247 |
 | [`jeu/jeuGestes.js`](#jsjeujeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeu/jeuHistorique.js`](#jsjeujeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 79 |
-| [`jeu/jeuCaracteristiques.js`](#jsjeujeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 9 | 178 |
+| [`jeu/jeuCaracteristiques.js`](#jsjeujeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 13 | 207 |
 | [`jeu/jeuCibles.js`](#jsjeujeuciblesjs) | Juger un objet contre un descripteur | 12 | 165 |
 | [`jeu/jeuMana.js`](#jsjeujeumanajs) | La réserve de mana, et le paiement automatique | 13 | 286 |
 | [`jeu/jeuManaChoix.js`](#jsjeujeumanachoixjs) | Choisir quel mana de la réserve paie le générique | 2 | 48 |
@@ -151,9 +151,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuPioche.js`](#jsjeujeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 128 |
 | [`forge/regles/forgeDeclencheurs.js`](#jsforgereglesforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 11 | 159 |
 | [`forge/regles/forgeDeclencheursB.js`](#jsforgereglesforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 132 |
-| [`forge/regles/forgeStatiques.js`](#jsforgereglesforgestatiquesjs) | Les capacités statiques de Forge | 13 | 257 |
+| [`forge/regles/forgeStatiques.js`](#jsforgereglesforgestatiquesjs) | Les capacités statiques de Forge | 15 | 272 |
 | [`forge/regles/forgeInterdits.js`](#jsforgereglesforgeinterditsjs) | Ce que les statiques de Forge interdisent, | 35 | 316 |
-| [`jeu/jeuCouches.js`](#jsjeujeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 118 |
+| [`jeu/jeuCouches.js`](#jsjeujeucouchesjs) | Ce qu'une statique fait devenir un permanent : son | 5 | 120 |
 | [`forge/regles/forgeStatiquesB.js`](#jsforgereglesforgestatiquesbjs) | Les statiques hors du champ | 18 | 222 |
 | [`forge/regles/forgeRemplacements.js`](#jsforgereglesforgeremplacementsjs) | Les remplacements de Forge (`R:`) | 10 | 178 |
 | [`forge/regles/forgeEntreesB.js`](#jsforgereglesforgeentreesbjs) | « Ce sort entre avec des marqueurs de plus » | 1 | 44 |
@@ -242,7 +242,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeFinalite.js`](#jsforgereglesforgefinalitejs) | Entrer avec un marqueur parce qu'on a été lancé d'ailleurs | 1 | 50 |
 | [`forge/regles/forgeDefausseDefinie.js`](#jsforgereglesforgedefaussedefiniejs) | Défausser des cartes désignées | 0 | 22 |
 | [`forge/lecture/forgeExprE.js`](#jsforgelectureforgeexprejs) | Des quantités de choix et de seuils | 0 | 30 |
-| [`forge/regles/forgeManaChaque.js`](#jsforgereglesforgemanachaquejs) | « X de l'une ou X de l'autre » | 1 | 66 |
+| [`forge/regles/forgeManaChaque.js`](#jsforgereglesforgemanachaquejs) | « X de l'une ou X de l'autre » | 3 | 80 |
 | [`forge/regles/forgeMarqueursC.js`](#jsforgereglesforgemarqueurscjs) | Marqueurs et dés : des paramètres de plus | 0 | 65 |
 | [`forge/regles/forgeFouilles.js`](#jsforgereglesforgefouillesjs) | Fouiller, chercher : ce que le moteur en dit | 0 | 46 |
 | [`jeu/jeuRevelations.js`](#jsjeujeurevelationsjs) | Montrer toutes les cartes révélées | 2 | 42 |
@@ -1666,13 +1666,17 @@ Ce qui s'est passé ce tour. *5 fonctions, 79 lignes, 4.6 Ko.*
 
 ## js/jeu/jeuCaracteristiques.js
 
-Ce qu'un permanent est en ce moment. *9 fonctions, 178 lignes, 9.8 Ko.*
+Ce qu'un permanent est en ce moment. *13 fonctions, 207 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
+| `jugeSurImprime(P, f)` | Tant que les caractéristiques se calculent, un filtre juge sur l'imprimé : demander alors la force du moment, celle qu'on est en train d'établir, tournerait en rond. |
+| `surImprime(P)` | — |
 | `statiquesEnJeu(P)` | Les statiques en vigueur, relevées une fois par version de l'état. |
 | `statiqueVise(P, src, s, o)` | Une statique s'applique-t-elle à cet objet ? Le sujet se juge sur les caractéristiques **imprimées** de l'objet : les juger sur ses caractéristiques calculées ferait dépendre le calcul… |
 | `car(P, o)` | Les caractéristiques calculées d'un objet du champ (ou d'une carte, pour laquelle seule la définition compte). |
+| `calculeCar(P, o)` | — |
+| `poseInterdits(P, o)` | Les interdictions d'attaquer, de bloquer et d'être bloqué viennent après la force, dont elles peuvent dépendre : « ~ can't attack unless you control another creature with power 4 or… |
 | `animation(o)` | La couche propre à l'objet : ce qu'un effet l'a fait devenir — un terrain qui devient créature, un véhicule piloté (`o.anime`, une liste, la dernière force fixée l'emportant : règle 613,… |
 | `aMot(P, o, m)` | — |
 | `estType(o, t)` | — |
@@ -2713,7 +2717,7 @@ Les déclencheurs de Forge, suite : engager,. *6 fonctions, 132 lignes, 8.7 Ko.*
 
 ## js/forge/regles/forgeStatiques.js
 
-Les capacités statiques de Forge. *13 fonctions, 257 lignes, 17 Ko.*
+Les capacités statiques de Forge. *15 fonctions, 272 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2725,7 +2729,9 @@ Les capacités statiques de Forge. *13 fonctions, 257 lignes, 17 Ko.*
 | `envStatique(src, s)` | Le contexte d'une statique : sa source en est le seul repère. |
 | `envCout(src, s)` | Le contexte d'une statique qui fixe un coût : le coût se calcule hors des couches, si bien que rien n'oblige à juger sur les caractéristiques imprimées. |
 | `viseForge(P, src, s, o, cle)` | La statique vise-t-elle cet objet, et ses conditions tiennent-elles ? |
-| `statiquesForgeSur(P, o)` | Ce que les statiques de Forge font à un objet : bonus, mots-clés, force fixée, interdictions. |
+| `parcourtStatiques(P, o, r, interdits)` | Parcourir les statiques de Forge pour un objet : les interdictions, ou tout le reste. |
+| `interditsForgeSur(P, o)` | Ce que les statiques interdisent à un objet : attaquer, bloquer, être bloqué. |
+| `statiquesForgeSur(P, o)` | Ce que les statiques de Forge font à un objet : bonus, mots-clés, force fixée. |
 | `zoneDeLancement(o)` | D'où l'on lance ce sort : la zone où il est, ou celle d'où il est venu sur la pile (« spells you cast from exile cost {1} less »). |
 | `coutsForge(P, j, o)` | Les réductions et les hausses de coût de Forge pour un sort que `j` lance : `[plus, moins]`. |
 | `reductionParCibles(P, j, o, effets)` | « This spell costs {2} less to cast if it targets a creature you control » : la réduction se juge une fois les cibles prises (js/jeu/jeuActions.js `lanceSort()`). |
@@ -2735,6 +2741,7 @@ Les capacités statiques de Forge. *13 fonctions, 257 lignes, 17 Ko.*
 |---|---|
 | `FORGE_STATIQUES` | — |
 | `CACHES_TENUS` | Les mots-clés cachés que le moteur tient : des interdictions. |
+| `MODES_INTERDITS` | Les interdictions, que `car()` pose une fois la force connue. |
 
 ## js/forge/regles/forgeInterdits.js
 
@@ -2786,7 +2793,7 @@ Ce que les statiques de Forge interdisent,. *35 fonctions, 316 lignes, 18 Ko.*
 
 ## js/jeu/jeuCouches.js
 
-Ce qu'une statique fait devenir un permanent : son. *5 fonctions, 118 lignes, 6.9 Ko.*
+Ce qu'une statique fait devenir un permanent : son. *5 fonctions, 120 lignes, 6.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3686,11 +3693,13 @@ Des quantités de choix et de seuils. *0 fonctions, 30 lignes, 1.6 Ko.*
 
 ## js/forge/regles/forgeManaChaque.js
 
-« X de l'une ou X de l'autre ». *1 fonctions, 66 lignes, 3 Ko.*
+« X de l'une ou X de l'autre ». *3 fonctions, 80 lignes, 3.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `multiOptions(s)` | — |
+| `optionsLarges(s)` | Une source à choix inégaux : « G » ou « GGGG » (Fanatic of Rhonas), « C » ou « CC » (Crystal Vein). |
+| `combineOptions(l, options)` | Toutes les façons de figer ces sources, chacune sur l'une de ses options. |
 
 | Donnée | Rôle |
 |---|---|

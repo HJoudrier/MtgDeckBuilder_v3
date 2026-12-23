@@ -96,7 +96,8 @@ function forgeStatique(mode, params, f) {
   forgeSait('param', ...params.map(p => mode + '.' + p));
 }
 
-/* Le contexte d'une statique : sa source en est le seul repère. */
+/* Le contexte d'une statique : sa source en est le seul repère. `base` ne vaut que pendant le calcul des
+   caractéristiques (js/jeu/jeuCaracteristiques.js `jugeSurImprime()`). */
 function envStatique(src, s) {
   return {face: s.face, ctx: {cibles: [], memo: src.memo || [], memoJ: src.memoJ || [], x: 0}, src, ctrl: src.ctrl, op: {}, base: true};
 }
@@ -173,18 +174,32 @@ forgeStatique('CantBlockBy', ['ValidAttacker', 'ValidBlocker', 'ValidDefender'],
 forgeStatique('ReduceCost', ['ValidCard', 'Type', 'Activator', 'Amount', 'EffectZone'], () => {});
 forgeStatique('RaiseCost', ['ValidCard', 'Type', 'Activator', 'Amount'], () => {});
 
+/* Les interdictions, que `car()` pose une fois la force connue. */
+const MODES_INTERDITS = new Set(['CantAttack', 'CantBlock', 'CantBlockBy']);
+
+/* Parcourir les statiques de Forge pour un objet : les interdictions, ou tout le reste. */
+function parcourtStatiques(P, o, r, interdits) {
+  for (const {src, s} of statiquesEnJeu(P)) {
+    if (s.s !== 'forge') continue;
+    String(s.t.Mode).split(',').forEach(m => {
+      const mode = m.trim(), f = FORGE_STATIQUES[mode];
+      if (f && MODES_INTERDITS.has(mode) === interdits) f(P, src, s, o, r);
+    });
+  }
+  return r;
+}
+
+/* Ce que les statiques interdisent à un objet : attaquer, bloquer, être bloqué. */
+function interditsForgeSur(P, o) { return parcourtStatiques(P, o, {mots: 0, attaque: false, blocage: false, pasPar: null}, true); }
+
 /* Ce que les statiques de Forge font à un objet : bonus, mots-clés,
-   force fixée, interdictions. Appelé par `car()` une fois par version de
-   l'état. */
+   force fixée. Appelé par `car()` une fois par version de l'état. */
 function statiquesForgeSur(P, o) {
   const r = {f: 0, e: 0, mots: 0, setF: null, setE: null, attaque: false, blocage: false, pasPar: null, types: [], sousTypes: [], couleurs: null};
   if (P._forgeProfondeur > 2) return r;
   P._forgeProfondeur = (P._forgeProfondeur || 0) + 1;
   try {
-    for (const {src, s} of statiquesEnJeu(P)) {
-      if (s.s !== 'forge') continue;
-      String(s.t.Mode).split(',').forEach(m => { const f = FORGE_STATIQUES[m.trim()]; if (f) f(P, src, s, o, r); });
-    }
+    jugeSurImprime(P, () => parcourtStatiques(P, o, r, false));
   } finally { P._forgeProfondeur--; }
   return r;
 }

@@ -12,6 +12,15 @@
    entre-temps.
    ===================================================================== */
 
+/* Tant que les caractéristiques se calculent, un filtre juge sur l'imprimé : demander alors la force du
+   moment, celle qu'on est en train d'établir, tournerait en rond. Partout ailleurs — un coût, une
+   activation, le combat, le dégagement —, c'est la force du moment qui compte (Fanatic of Rhonas). */
+function jugeSurImprime(P, f) {
+  P._imprime = (P._imprime || 0) + 1;
+  try { return f(); } finally { P._imprime--; }
+}
+function surImprime(P) { return P._imprime > 0; }
+
 /* Les statiques en vigueur, relevées une fois par version de l'état. */
 function statiquesEnJeu(P) {
   if (P._statV === P.ver) return P._stat;
@@ -37,10 +46,12 @@ function statiquesEnJeu(P) {
   /* Les statiques accordées par une statique : la liste est déjà posée,
      si bien que juger qui elles visent ne la recalcule pas. */
   const accordees = r.filter(x => x.s.accordeStat);
-  for (const {src, s} of accordees) for (const id of P.champ) {
-    const o = obj(P, id);
-    if (viseForge(P, src, s, o)) s.accordeStat.forEach(g => r.push({src: o, s: g}));
-  }
+  if (accordees.length) jugeSurImprime(P, () => {
+    for (const {src, s} of accordees) for (const id of P.champ) {
+      const o = obj(P, id);
+      if (viseForge(P, src, s, o)) s.accordeStat.forEach(g => r.push({src: o, s: g}));
+    }
+  });
   return r;
 }
 
@@ -57,7 +68,12 @@ function statiqueVise(P, src, s, o) {
 /* Les caractéristiques calculées d'un objet du champ (ou d'une carte, pour
    laquelle seule la définition compte). */
 function car(P, o) {
-  if (o._v === P.ver && o._c) return o._c;
+  if (o._v !== P.ver || !o._c) jugeSurImprime(P, () => calculeCar(P, o));
+  if (!o._interdits && !surImprime(P)) poseInterdits(P, o);
+  return o._c;
+}
+
+function calculeCar(P, o) {
   const d = o.def, a = animation(o);
   let force = a.force, endurance = a.endurance, mots = a.mots;
   let types = a.types, sousTypes = a.sousTypes, couleurs = a.couleurs;
@@ -118,7 +134,20 @@ function car(P, o) {
   o._c = {force, endurance, mots, types, sousTypes, couleurs, changelin: a.changelin,
     supers, nePeutAttaquer, nePeutBloquer, pasPar, loyaute: o.marq.loyaute || 0};
   o._v = P.ver;
-  return o._c;
+  o._interdits = false;
+}
+
+/* Les interdictions d'attaquer, de bloquer et d'être bloqué viennent après la force, dont elles peuvent
+   dépendre : « ~ can't attack unless you control another creature with power 4 or greater » (Rhonas).
+   Le repère se pose d'abord : deux Rhonas face à face se demandent chacun la force de l'autre, déjà connue. */
+function poseInterdits(P, o) {
+  o._interdits = true;
+  if (o.zone !== 'champ' || typeof interditsForgeSur !== 'function' || P.forgeStat === false) return;
+  const c = o._c, r = interditsForgeSur(P, o);
+  if (r.attaque) c.nePeutAttaquer = true;
+  if (r.blocage) c.nePeutBloquer = true;
+  if (r.pasPar) c.pasPar = [...(c.pasPar || []), ...r.pasPar];
+  c.mots |= r.mots;
 }
 
 /* La couche propre à l'objet : ce qu'un effet l'a fait devenir — un terrain

@@ -57,24 +57,26 @@ function couchesStatiques(P) {
      version ne bouge qu'à un vrai changement, sans quoi chaque passe des
      actions d'état viderait tous les caches de `car()`. */
   const voulu = new Map();
-  for (const x of statiquesCouches(P)) {
-    const t = x.s.t;
-    for (const id of P.champ) {
-      const o = obj(P, id);
-      if (!viseForge(P, x.src, x.s, o)) continue;
-      if (!voulu.has(id)) voulu.set(id, {anime: [], ctrl: null});
-      const v = voulu.get(id);
-      if (t.GainControl === 'You') v.ctrl = x.src.ctrl;
-      /* Fealty to the Realm : le monarque, quel qu'il soit, et personne tant qu'il n'y en a pas. */
-      if (t.GainControl === 'Player.isMonarch' && P.monarque != null) v.ctrl = P.monarque;
-      const ty = t.AddType ? typesCouche(P, x.src, t.AddType) : null;
-      if (ty || t.RemoveCardTypes || t.RemoveCreatureTypes || t.RemoveAllAbilities || t.RemoveNonManaAbilities || t.RemoveLandTypes || t.AddAllCreatureTypes || t.RemoveType || t.RemoveArtifactTypes) {
-        v.anime.push({stat: true, types: ty ? ty.types : [], sousTypes: ty ? ty.sousTypes : [], changelin: !!(ty && ty.changelin) || t.AddAllCreatureTypes === 'True',
-          retireTypes: t.RemoveCardTypes === 'True', retireSousTypes: t.RemoveCreatureTypes === 'True', perdTout: t.RemoveAllAbilities === 'True' || t.RemoveNonManaAbilities === 'True', ...(t.RemoveNonManaAbilities === 'True' ? {saufMana: true} : {}),
-          retireTerrains: t.RemoveLandTypes === 'True', retireArtefacts: t.RemoveArtifactTypes === 'True', ...(t.RemoveType ? {retireType: typesForge(t.RemoveType).types, retireSuper: supersForge(t.RemoveType)} : {})});
+  jugeSurImprime(P, () => {
+    for (const x of statiquesCouches(P)) {
+      const t = x.s.t;
+      for (const id of P.champ) {
+        const o = obj(P, id);
+        if (!viseForge(P, x.src, x.s, o)) continue;
+        if (!voulu.has(id)) voulu.set(id, {anime: [], ctrl: null});
+        const v = voulu.get(id);
+        if (t.GainControl === 'You') v.ctrl = x.src.ctrl;
+        /* Fealty to the Realm : le monarque, quel qu'il soit, et personne tant qu'il n'y en a pas. */
+        if (t.GainControl === 'Player.isMonarch' && P.monarque != null) v.ctrl = P.monarque;
+        const ty = t.AddType ? typesCouche(P, x.src, t.AddType) : null;
+        if (ty || t.RemoveCardTypes || t.RemoveCreatureTypes || t.RemoveAllAbilities || t.RemoveNonManaAbilities || t.RemoveLandTypes || t.AddAllCreatureTypes || t.RemoveType || t.RemoveArtifactTypes) {
+          v.anime.push({stat: true, types: ty ? ty.types : [], sousTypes: ty ? ty.sousTypes : [], changelin: !!(ty && ty.changelin) || t.AddAllCreatureTypes === 'True',
+            retireTypes: t.RemoveCardTypes === 'True', retireSousTypes: t.RemoveCreatureTypes === 'True', perdTout: t.RemoveAllAbilities === 'True' || t.RemoveNonManaAbilities === 'True', ...(t.RemoveNonManaAbilities === 'True' ? {saufMana: true} : {}),
+            retireTerrains: t.RemoveLandTypes === 'True', retireArtefacts: t.RemoveArtifactTypes === 'True', ...(t.RemoveType ? {retireType: typesForge(t.RemoveType).types, retireSuper: supersForge(t.RemoveType)} : {})});
+        }
       }
     }
-  }
+  });
   let change = false, actives = 0;
   for (const id of P.champ) {
     const o = obj(P, id), v = voulu.get(id) || {anime: [], ctrl: null}, avant = poses.get(id) || {anime: [], ctrl: o.ctrl};

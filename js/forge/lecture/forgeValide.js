@@ -271,7 +271,7 @@ function ciblesJoueurs(env) {
 /* Un objet répond-il à un filtre Forge ? */
 function forgeValideObjet(P, o, valid, src, ctrl, env, base) {
   if (!o) return false;
-  base = base || !!(env && env.base);
+  base = !!P && surImprime(P) && (base || !!(env && env.base));
   const c = o.lki ? o : P && !base ? caracsJugees(P, o, false) : caracsJugees(P, o, true);
   return forgeFiltre(valid).some(a => !a.joueur && (a.tete === 'TargetedCard' ? ciblesObjets(P, env).some(id => id === o.id || (P && suit(P, id) === o.id)) : teteObjet(a.tete, c, o)) &&
     a.props.every(p => propObjet(P, o, c, p, a.tete === 'TargetedCard' ? o : src, ctrl, env)));
