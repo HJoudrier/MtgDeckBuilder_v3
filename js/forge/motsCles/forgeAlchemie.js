@@ -93,7 +93,7 @@ FORGE_API.NameCard.gen = (g => function* (P, t, env) {
   const j = joueursForge(P, t, env)[0];
   if (j == null) return;
   const noms = t.ChooseFromList.split(',').map(x => x.trim().replace(/;/g, ',')).filter(Boolean);
-  const i = noms.length > 1 ? yield* choisitUn(P, j, noms, msg('q.nommerCarte'), 0, env.ctx.source) : 0;
+  const i = t.AtRandom === 'True' ? entierHasard(P.rng, noms.length) : noms.length > 1 ? yield* choisitUn(P, j, noms, msg('q.nommerCarte'), 0, env.ctx.source) : 0;
   choixDe(P, env.src).nom = noms[i];
   jn(P, 'jn.nomme', {jo: P.joueurs[j].nom, nom: noms[i]});
 })(FORGE_API.NameCard.gen);

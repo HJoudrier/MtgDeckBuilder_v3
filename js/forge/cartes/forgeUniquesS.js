@@ -122,7 +122,7 @@ FORGE_API.NameCard.gen = (g => function* (P, t, env) {
   if (ch.nom) pris.push(ch.nom);
 })(FORGE_API.NameCard.gen);
 elementsTable = (g => function (face, t, genre, out, vus) {
-  if (forgeApi(t) === 'NameCard' && t.ExcludeChosen === 'True' && (!t.ChooseFromList || t.AtRandom === 'True')) out.add('param:NameCard.ExcludeChosen.AtRandom');
+  if (forgeApi(t) === 'NameCard' && t.ExcludeChosen === 'True' && t.ChooseFromList && t.AtRandom === 'True') out.add('param:NameCard.ExcludeChosen.AtRandom');
   return g(face, t, genre, out, vus);
 })(elementsTable);
 forgeSait('param', 'NameCard.ExcludeChosen');

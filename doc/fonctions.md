@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2771 fonctions**, 663 modules, 4360 Ko de JavaScript.
+**2777 fonctions**, 664 modules, 4372 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -493,6 +493,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeCoutsLies.js`](#jsforgereglesforgecoutsliesjs) | Des coûts dont les cartes se tiennent | 3 | 130 |
 | [`forge/regles/forgeCiblesX.js`](#jsforgereglesforgeciblesxjs) | « X target … » : autant de cibles que X | 2 | 43 |
 | [`forge/cartes/forgeDerniersA.js`](#jsforgecartesforgederniersajs) | Lot F361 : ce qu'une seule carte demandait encore, I | 0 | 241 |
+| [`forge/cartes/forgeDerniersB.js`](#jsforgecartesforgederniersbjs) | Lot F362 : ce qu'une seule carte demandait encore, II | 6 | 180 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -3206,7 +3207,7 @@ Chercher au hasard, et ne le faire qu'une fois la partie. *2 fonctions, 45 ligne
 
 ## js/forge/motsCles/forgeAlchemie.js
 
-Des cartes qui n'existent que dans la partie. *5 fonctions, 133 lignes, 7.6 Ko.*
+Des cartes qui n'existent que dans la partie. *5 fonctions, 133 lignes, 7.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6092,6 +6093,25 @@ Lot F361 : ce qu'une seule carte demandait encore, I. *0 fonctions, 241 lignes, 
 |---|---|
 | `CAUSE_JOUEE_ADVERSE` | « Creatures played by your opponents enter tapped » (Uphill Battle) : jouée, donc venue de la pile ; `entreeEngageeParAutre()` (js/forge/regles/forgeRemplacements.js) le juge. |
 | `COUT_ENCHANTEE` | « This ability costs {1} more to activate for each card in your hand » (Loreseeker's Stone). |
+
+## js/forge/cartes/forgeDerniersB.js
+
+Lot F362 : ce qu'une seule carte demandait encore, II. *6 fonctions, 180 lignes, 12 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `planeswalkersNommables(P, j, valid, env)` | Les planeswalkers connus qui répondent au filtre : un premier tri sur le texte évite de compiler des centaines de scripts pour en garder cinq. |
+| `coutFlashback(t)` | « Flashback costs you pay cost {2} less », « … your opponents pay cost {2} more » : les autres sorts n'y sont pour rien, et le mode à part empêche les réductions de sorts de s'en saisir. |
+| `reduitAuCimetiere(t)` | « Activated abilities of cards in your graveyard cost {2} less » (Convergence of Dominion) : au cimetière, et nulle part ailleurs. |
+| `flashEquipe(o)` | — |
+| `flashSoiPermis(o)` | — |
+| `sortesPromises(face, r)` | « That creature enters with an additional +1/+1 counter, a trample counter, and a vigilance counter on it » : une sorte à la fois, le reste est à js/forge/regles/forgeEntreesB.js. |
+
+| Donnée | Rôle |
+|---|---|
+| `NOMME_PLANESWALKER` | — |
+| `FLASH_RESERVE` | — |
+| `CAUSES_PREVENUES` | « Prevent all damage that would be dealt to ~ by spells that target it » (Bronze Horse) ; « … by spells or abilities » (Silhouette) : ce qui se résout vise-t-il celui qui serait blessé ?… |
 
 ## js/bots/iaValeur.js
 
