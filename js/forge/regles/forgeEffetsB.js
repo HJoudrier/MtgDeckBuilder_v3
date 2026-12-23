@@ -91,6 +91,7 @@ function infligeAvecExces(P, t, env, src, c, n) {
   if (t.ExcessDamage === 'TargetedController' && c.j == null && c.zone === 'champ') {
     const part = Math.min(n, letal), exces = n - part, fait = part > 0 ? infligeDegats(P, src, c, part, false) : 0;
     if (exces > 0) infligeDegats(P, src, {j: c.ctrl}, exces, false);
+    if (t.RememberRedirectedExcess === 'True') env.ctx.nombre = exces;
     if (t.ExcessSVar) { const v = varsDe(env.ctx); v[t.ExcessSVar] = (v[t.ExcessSVar] || 0) + exces; }
     return fait + exces;
   }

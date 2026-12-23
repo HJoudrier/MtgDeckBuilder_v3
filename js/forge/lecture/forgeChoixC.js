@@ -49,7 +49,8 @@ forgeSait('param', 'ChooseType.ValidTypes');
 const defausseSpecifique = t => t.UnlessType || t.Optional === 'True' || t.RememberDiscardingPlayers === 'True';
 FORGE_API.Discard.optionnel = true;
 FORGE_API.Discard.gen = (g => function* (P, t, env) {
-  if (!defausseSpecifique(t)) return yield* g(P, t, env);
+  /* « Any number of » se choisit d'un bloc, filtre compris (js/forge/regles/forgeEffetsI.js). */
+  if (!defausseSpecifique(t) || t.AnyNumber === 'True') return yield* g(P, t, env);
   const n = forgeNombre(P, t.NumCards || 1, env);
   for (const j of joueursForge(P, t, env)) {
     if (t.Optional === 'True' && (yield question(P, j, 'oui', ['non', 'oui'], {texte: msg('q.defausser'), source: env.ctx.source})) !== 1) continue;

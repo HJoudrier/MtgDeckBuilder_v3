@@ -63,7 +63,7 @@ forgeSait('param', 'VillainousChoice.Choices', 'VillainousChoice.Defined');
 forgeEffet('VillainousChoice', ['Choices', 'Defined'], function* (P, t, env) {
   const noms = String(t.Choices).split(',').map(s => s.trim()), avant = env.ctx.memoJ;
   try {
-    for (const j of joueursForge(P, t, env)) {
+    for (const j of joueursForge(P, t, env)) for (let fois = choixCruelsEnPlus(P, j); fois >= 0; fois--) {
       const i = yield* choisitUn(P, j, noms.map(n => (env.op.sousTextes || {})[n] || n), msg('q.choixCruel', {jo: P.joueurs[j].nom}), 0, env.ctx.source);
       env.ctx.memoJ = [j];
       yield* joueSous(P, env, noms[i]);
