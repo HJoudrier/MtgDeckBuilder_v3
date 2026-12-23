@@ -43,23 +43,37 @@ let SOURCES_FIGEES = null;
 
 const multiOptions = s => s.options.length > 1 && s.options.every(o => o.length > 1 && new Set(o).size === 1);
 
+/* Une source à choix inégaux : « G » ou « GGGG » (Fanatic of Rhonas), « C » ou « CC » (Crystal Vein). */
+const optionsLarges = s => s.options.length > 1 && !multiOptions(s) ? [...new Set(s.options.filter(o => o.length > 1))] : [];
+
 sourcesMana = (g => function (P, j, pour) {
   const r = g(P, j, pour);
   if (!SOURCES_FIGEES) return r;
-  return r.map(s => SOURCES_FIGEES.has(s.id) && multiOptions(s) ? {...s, options: [SOURCES_FIGEES.get(s.id)], couleurs: [SOURCES_FIGEES.get(s.id)[0]]} : s);
+  return r.map(s => {
+    const o = SOURCES_FIGEES.get(s.id);
+    return o && s.options.length > 1 && s.options.includes(o) ? {...s, options: [o], couleurs: [...new Set(o)]} : s;
+  });
 })(sourcesMana);
 
+/* Toutes les façons de figer ces sources, chacune sur l'une de ses options. */
+const combineOptions = (l, options) => l.reduce((acc, s) => acc.flatMap(m => options(s).map(o => o ? [...m, [s.id, o]] : m)), [[]]);
+
+/* Les choix inégaux ne se figent que si le solveur a échoué sans eux : ce qui se payait déjà se paie
+   comme avant, et l'essai ne coûte rien aux parties qui n'ont pas de telle source. */
 planPaiement = (g => function (P, j, cout, x, pour) {
   if (SOURCES_FIGEES) return g(P, j, cout, x, pour);
-  const multi = sourcesMana(P, j, pour).filter(multiOptions).slice(0, 3);
-  if (!multi.length) return g(P, j, cout, x, pour);
-  const essais = multi.reduce((acc, s) => acc.flatMap(m => s.options.map(o => [...m, [s.id, o]])), [[]]);
-  try {
-    for (const choix of essais) {
+  const src = sourcesMana(P, j, pour), multi = src.filter(multiOptions).slice(0, 3);
+  const essaie = l => {
+    for (const choix of l) {
       SOURCES_FIGEES = new Map(choix);
       const plan = g(P, j, cout, x, pour);
       if (plan) return plan;
     }
     return null;
+  };
+  try {
+    const plan = essaie(combineOptions(multi, s => s.options)), larges = src.filter(s => optionsLarges(s).length).slice(0, 3);
+    if (plan || !larges.length || paiementManuel(P, j)) return plan;
+    return essaie(combineOptions([...larges, ...multi], s => multiOptions(s) ? s.options : [...optionsLarges(s), null]).slice(0, 60));
   } finally { SOURCES_FIGEES = null; }
 })(planPaiement);
