@@ -74,7 +74,7 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
     case 'bargained': return !!o.marchande || o.varianteLance === 'bargain';
   }
   /* Le tour : d'où une carte est entrée, comment un sort a été lancé, le combat en cours. */
-  if ((m = /^ThisTurnEnteredFrom_(\w+)$/.exec(p))) return !!P && (P.entresTour || []).some(x => x.vers === 'champ' && x.de === ZONES_FORGE[m[1]] && x.o && x.o.id === o.id);
+  if ((m = /^ThisTurnEnteredFrom_(\w+)$/.exec(p))) return !!P && o.venuTour === P.tour && o.venuDe === ZONES_FORGE[m[1]];
   if ((m = /^CastSa (.+)$/.exec(p))) {
     const depense = Object.values(manaDepenseDe(o) || {}).reduce((a, b) => a + b, 0);
     if (m[1] === 'Spell.MayPlaySource') return o.varianteLance === 'permis';

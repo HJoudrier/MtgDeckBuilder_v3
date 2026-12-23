@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2769 fonctions**, 661 modules, 4339 Ko de JavaScript.
+**2769 fonctions**, 661 modules, 4340 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -85,7 +85,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/forgeScript.js`](#jsforgeforgescriptjs) | Lire un script de carte de Forge | 9 | 133 |
 | [`forge/forgeCouverture.js`](#jsforgeforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 206 |
 | [`jeu/jeuHasard.js`](#jsjeujeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
-| [`jeu/jeuEtat.js`](#jsjeujeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 248 |
+| [`jeu/jeuEtat.js`](#jsjeujeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 250 |
 | [`jeu/jeuGestes.js`](#jsjeujeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeu/jeuHistorique.js`](#jsjeujeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 80 |
 | [`jeu/jeuCaracteristiques.js`](#jsjeujeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 14 | 215 |
@@ -123,7 +123,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuVue.js`](#jsjeujeuvuejs) | Ce qu'un joueur voit de la partie | 10 | 176 |
 | [`jeu/jeuPileExplique.js`](#jsjeujeupileexpliquejs) | Dire ce qui est sur la pile, et ce qui se résout | 7 | 99 |
 | [`jeu/jeuArrets.js`](#jsjeujeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
-| [`forge/lecture/forgeValide.js`](#jsforgelectureforgevalidejs) | Le langage de filtres de Forge | 13 | 311 |
+| [`forge/lecture/forgeValide.js`](#jsforgelectureforgevalidejs) | Le langage de filtres de Forge | 13 | 312 |
 | [`forge/lecture/forgeDescripteurs.js`](#jsforgelectureforgedescripteursjs) | Ce que les filtres de Forge deviennent pour | 4 | 80 |
 | [`forge/lecture/forgeExpr.js`](#jsforgelectureforgeexprjs) | Les quantités de Forge | 9 | 190 |
 | [`forge/lecture/forgeExprB.js`](#jsforgelectureforgeexprbjs) | Les expressions de Forge, suite : la mémoire, les | 7 | 166 |
@@ -1637,7 +1637,7 @@ Le hasard semé du moteur. *5 fonctions, 52 lignes, 1.8 Ko.*
 
 ## js/jeu/jeuEtat.js
 
-Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 248 lignes, 12 Ko.*
+Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 250 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2278,7 +2278,7 @@ Quand demander à un joueur humain. *2 fonctions, 33 lignes, 1.6 Ko.*
 
 ## js/forge/lecture/forgeValide.js
 
-Le langage de filtres de Forge. *13 fonctions, 311 lignes, 19 Ko.*
+Le langage de filtres de Forge. *13 fonctions, 312 lignes, 20 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3392,7 +3392,7 @@ Des propriétés de filtre de plus. *1 fonctions, 58 lignes, 3.6 Ko.*
 
 ## js/forge/lecture/forgeFiltresD.js
 
-Des propriétés de filtre de plus, II. *2 fonctions, 106 lignes, 8.2 Ko.*
+Des propriétés de filtre de plus, II. *2 fonctions, 106 lignes, 8.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
