@@ -1,5 +1,7 @@
 # Détail de la couverture : toutes les cartes, et celles d'EDHREC
 
+Document généré par `outils/genCouverture.js` — ne pas l'éditer à la main.
+
 Mesure du 23 décembre 2026 (dépôt Forge au commit `799d9f48`, moteur après le lot F360). Chaque carte est lue avec son script Forge
 par `definitionForge()`, le moteur lui-même ; ce document ne compte que les cartes qui ont un script — 34 483 cartes (les jetons, eux,
 ont leurs scripts à part). Trois états :
