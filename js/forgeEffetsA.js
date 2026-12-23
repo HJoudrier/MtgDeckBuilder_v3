@@ -84,6 +84,8 @@ function zoneForge(z) {
 /* Déplacer un objet où Forge le dit. Rend le nouvel identifiant. */
 function* deplaceForge(P, o, dest, env, opts = {}) {
   if (!o || o.lki || o.j != null) return null;
+  /* Désignée deux fois, sous son ancien identifiant et sous le nouveau (Conqueror's Galleon), une carte ne se déplace qu'une fois. */
+  if (!obj(P, o.id)) return null;
   if (o.zone === 'pile') retireDeLaPile(P, o.id);
   if (dest === 'champ') {
     if (!o.def.types.some(x => TYPES_PERMANENTS.includes(x))) return null;

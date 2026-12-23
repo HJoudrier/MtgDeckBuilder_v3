@@ -114,6 +114,7 @@ Object.assign(VERSION_EN, {
   'jn.active': "{jo} activates {carte}",
   'jn.joue': "{jo} plays {carte}",
   'jn.incitee': "{carte} is goaded: it attacks {jo}",
+  'jn.bande': "{cartes} attack in a band",
   'jn.attaqueAvec': "{jo} attacks with {cartes}",
   'jn.regenere': "{carte} regenerates",
   'jn.perd': "{jo} loses ({raison})",

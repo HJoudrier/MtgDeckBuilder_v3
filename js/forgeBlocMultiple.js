@@ -33,11 +33,16 @@ function retireBloc(cb, b, a) {
   else cb.blocsSup.set(b, sup.filter(x => x !== a));
 }
 
+/* Les attaquants, encore sur le champ, que ce bloqueur arrête. */
+function attaquantsBloques(P, b) {
+  return [P.combat.bloqueurs.get(b.id), ...(P.combat.blocsSup.get(b.id) || [])].map(id => obj(P, id)).filter(x => x && x.zone === 'champ');
+}
+
 /* Les coups d'un bloqueur : un seul attaquant, ou sa force répartie comme
    son contrôleur le décide ; faute de choix, de quoi tuer chaque attaquant
    dans l'ordre, le reste au dernier. */
 function* repartitionBloqueur(P, b, a, force) {
-  const cibles = [a, ...((P.combat.blocsSup.get(b.id)) || []).map(id => obj(P, id))].filter(x => x && x.zone === 'champ');
+  const cibles = attaquantsBloques(P, b);
   if (cibles.length < 2) return cibles.length ? [[b, cibles[0], force]] : [];
   let reste = force;
   const auto = cibles.map((x, i) => {

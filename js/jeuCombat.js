@@ -72,6 +72,7 @@ function* declareAttaquants(P) {
   limiteAttaquants(P, choisis);
   yield* paieTaxesAttaque(P, j, choisis);
   yield* exertsAttaque(P, j, choisis);
+  yield* formeBandes(P, j, choisis);
   for (const [id, def] of choisis) {
     const o = obj(P, id);
     P.combat.attaquants.set(id, def);
@@ -151,10 +152,13 @@ function* declareBloqueurs(P) {
     const min = Math.max(aMot(P, obj(P, a), MOT.MENACE) ? 2 : 1, bornesBlocage(P, obj(P, a)).min);
     if (bs.length < min) { bs.forEach(b => retireBloc(cb, b, a)); cb.bloquesPar.delete(a); }
   }
+  etendBlocs(P);
+  /* Un bloqueur de plusieurs attaquants n'a bloqué qu'une fois (« whenever ~ blocks »). */
+  const vus = new Set();
   for (const [a, bs] of cb.bloquesPar) {
     cb.bloque.add(a);
     emet(P, {t: 'estBloque', id: a, defenseur: P.combat.attaquants.get(a)});
-    bs.forEach(b => { emet(P, {t: 'bloque', id: b}); emet(P, {t: 'bloquePar', id: a, bloqueur: b}); });
+    bs.forEach(b => { if (!vus.has(b)) emet(P, {t: 'bloque', id: b}); vus.add(b); emet(P, {t: 'bloquePar', id: a, bloqueur: b}); });
   }
   /* « Whenever one or more creatures block » (Tide of War) : un seul évènement pour toute la déclaration. */
   if (cb.bloquesPar.size) emet(P, {t: 'bloqueurs', ids: [...cb.bloquesPar.values()].flat(), attaques: [...cb.bloquesPar.keys()]});
@@ -242,7 +246,8 @@ function* degatsCombat(P, passe) {
     for (const [b, n] of yield* repartition(P, a, bs, force, cible)) { const c = b || cible; if (c) coups.push(...coupsPietinePW(P, a, c, n, !b)); }
   }
   for (const [bid, aid] of cb.bloqueurs) {
-    const b = obj(P, bid), a = obj(P, aid);
+    /* Le premier attaquant bloqué est peut-être mort à l'initiative : le bloqueur frappe les autres. */
+    const b = obj(P, bid), a = obj(P, aid) || (b && attaquantsBloques(P, b)[0]);
     if (!b || !a || !frappe(P, b, passe, avecInit)) continue;
     cb.frappe.add(bid);
     const f = forceDeCombat(P, b);
