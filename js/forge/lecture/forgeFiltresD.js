@@ -34,7 +34,7 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
     case 'cmcOdd': return mvDe(o) % 2 === 1;
     case 'equalPT': return c.force === c.endurance;
     case 'hasManaAbility': return (o.zone === 'champ' ? capacitesDe(P, o) : o.def.capacites).some(k => k.genre === 'mana');
-    case 'hasAbility Activated.hasTapCost': return (o.zone === 'champ' ? capacitesDe(P, o) : o.def.capacites).some(k => k.genre === 'activee' && !!(k.cout && k.cout.engage));
+    case 'hasAbility Activated.hasTapCost': return (o.zone === 'champ' ? capacitesDe(P, o) : o.def.capacites).some(k => (k.genre === 'activee' || k.genre === 'mana') && !!(k.cout && k.cout.engage));
     case 'powerNOTbasePower': return c.force !== (o.def.force || 0);
     case 'greatestCMC_Artifact': return !!P && !P.champ.some(id => { const x = obj(P, id); return x.ctrl === joueur && estType(x, 'artifact') && mvDe(x) > mvDe(o); });
     /* La plus grande force parmi les créatures du champ, de qui que ce soit — à égalité, toutes y sont :

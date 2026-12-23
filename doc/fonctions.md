@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2766 fonctions**, 660 modules, 4332 Ko de JavaScript.
+**2769 fonctions**, 661 modules, 4339 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -490,6 +490,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/cartes/forgeCommanderRestesB.js`](#jsforgecartesforgecommanderrestesbjs) | D'autres commandants et leurs voisins | 5 | 215 |
 | [`forge/regles/forgeMuets.js`](#jsforgereglesforgemuetsjs) | Des sorts compris, et pourtant sans effet | 3 | 154 |
 | [`forge/regles/forgeMuetsB.js`](#jsforgereglesforgemuetsbjs) | Des capacités comprises, et pourtant sans effet | 2 | 106 |
+| [`forge/regles/forgeCoutsLies.js`](#jsforgereglesforgecoutsliesjs) | Des coûts dont les cartes se tiennent | 3 | 130 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -2646,7 +2647,7 @@ Les marqueurs qu'on double ou déplace, le nom. *8 fonctions, 260 lignes, 16 Ko.
 
 ## js/forge/regles/forgeEntrees.js
 
-Ce qui se passe en entrant, et qui le décide. *10 fonctions, 172 lignes, 9.6 Ko.*
+Ce qui se passe en entrant, et qui le décide. *10 fonctions, 172 lignes, 9.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6049,6 +6050,24 @@ Des capacités comprises, et pourtant sans effet. *2 fonctions, 106 lignes, 6.3 
 | Donnée | Rôle |
 |---|---|
 | `FILTRE_SUR_X` | —— X se choisit avant la cible ———————————————————————————————————————— |
+
+## js/forge/regles/forgeCoutsLies.js
+
+Des coûts dont les cartes se tiennent. *3 fonctions, 130 lignes, 7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `candidatsLies(P, j, o, champ, desc)` | —— Payer ————————————————————————————————————————————————————————————————— |
+| `choixLies(P, lot, cands, pris)` | Les cartes qu'on peut prendre à cette place sans empêcher de remplir les suivantes. |
+| `portentMarqueurs(P, j, o, r)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `LIENS_COUT` | —— Lire ————————————————————————————————————————————————————————————————— |
+| `LIEN_ECRIT` | — |
+| `CHAMPS_LIES` | — |
+| `SOI_COUT` | — |
+| `TEXTE_LIE` | — |
 
 ## js/bots/iaValeur.js
 

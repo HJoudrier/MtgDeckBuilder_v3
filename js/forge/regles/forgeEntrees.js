@@ -138,12 +138,12 @@ FORGE_API.Clone.gen = (g => function* (P, t, env) {
 /* « Target instant or sorcery card in that player's graveyard » : les
    candidats d'un emplacement dont le contrôleur est désigné par le
    déclencheur (`TargetsWithDefinedController$ TriggeredCardController`)
-   ou par l'emplacement d'avant (`ParentTarget`). */
+   ou par l'emplacement d'avant (`ParentTarget`, `ParentTargetedController`). */
 function candidatsDuControleur(P, sl, cands, src, j, extra, choix) {
   if (!sl.ctrlDefini) return cands;
   const tient = c => typeof c === 'object' ? c.j : (o => o && (o.zone === 'champ' || o.zone === 'pile' ? o.ctrl : o.prop))(obj(P, c));
   let qui;
-  if (sl.ctrlDefini === 'ParentTarget') qui = (choix[choix.length - 1] || []).map(tient);
+  if (/^ParentTarget(edController)?$/.test(sl.ctrlDefini)) qui = (choix[choix.length - 1] || []).map(tient);
   else {
     const env = {ctx: {evt: (extra && extra.evt) || {}, cibles: choix, memo: [], memoJ: []}, src, ctrl: j, op: {}};
     qui = forgeDefinis(P, sl.ctrlDefini, env).map(x => joueurDe(x));
