@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2646 fonctions**, 623 modules, 4057 Ko de JavaScript.
+**2651 fonctions**, 626 modules, 4070 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -96,7 +96,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeuOpsB.js`](#jsjeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 207 |
 | [`jeuDeclencheurs.js`](#jsjeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 150 |
 | [`jeuEtatsDeJeu.js`](#jsjeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 3 | 102 |
-| [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 275 |
+| [`jeuLancer.js`](#jsjeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 278 |
 | [`jeuActions.js`](#jsjeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 300 |
 | [`jeuVariantes.js`](#jsjeuvariantesjs) | Les autres façons de lancer et de payer | 18 | 304 |
 | [`jeuVariantesB.js`](#jsjeuvariantesbjs) | Les façons de lancer, suite | 6 | 74 |
@@ -134,12 +134,12 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsB.js`](#jsforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 267 |
 | [`forgeEffetsC.js`](#jsforgeeffetscjs) | Les effets de Forge : pompes, engagements, mana, | 6 | 215 |
 | [`forgeEffetsD.js`](#jsforgeeffetsdjs) | Les effets de Forge qui durent : régénération, | 8 | 213 |
-| [`forgeEffetsE.js`](#jsforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 152 |
+| [`forgeEffetsE.js`](#jsforgeeffetsejs) | Les effets de Forge : la bibliothèque et ce qu'on | 1 | 154 |
 | [`forgeBatailles.js`](#jsforgebataillesjs) | Les batailles (Siege) : points de défense, | 4 | 63 |
 | [`forgeChoix.js`](#jsforgechoixjs) | Les choix de Forge : une couleur, un type, une | 7 | 197 |
 | [`forgeCopies.js`](#jsforgecopiesjs) | Les copies de Forge : un jeton copie d'un | 4 | 139 |
 | [`forgeTraine.js`](#jsforgetrainejs) | La traîne : des mots-clés et des effets moins | 3 | 108 |
-| [`forgeEffetsF.js`](#jsforgeeffetsfjs) | Les paramètres de plus des effets courants | 4 | 219 |
+| [`forgeEffetsF.js`](#jsforgeeffetsfjs) | Les paramètres de plus des effets courants | 4 | 221 |
 | [`forgeCopiesB.js`](#jsforgecopiesbjs) | Des copies de plus (lot F81) | 0 | 43 |
 | [`forgeCopiesC.js`](#jsforgecopiescjs) | Des copies de plus, III (lot F89) | 0 | 66 |
 | [`forgeEffetsG.js`](#jsforgeeffetsgjs) | Les mécaniques de partie de Forge | 10 | 290 |
@@ -147,7 +147,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsH.js`](#jsforgeeffetshjs) | Les marqueurs qu'on double ou déplace, le nom | 8 | 260 |
 | [`forgeEntrees.js`](#jsforgeentreesjs) | Ce qui se passe en entrant, et qui le décide | 10 | 172 |
 | [`forgeDurees.js`](#jsforgedureesjs) | Ce qui dure sur un objet, et les attributs | 7 | 146 |
-| [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 210 |
+| [`forgeRemplacementsC.js`](#jsforgeremplacementscjs) | Les dégâts remplacés | 12 | 211 |
 | [`jeuPioche.js`](#jsjeupiochejs) | La pioche remplacée, Dredge, Miracle | 7 | 128 |
 | [`forgeDeclencheurs.js`](#jsforgedeclencheursjs) | Quand une capacité déclenchée de Forge se | 10 | 153 |
 | [`forgeDeclencheursB.js`](#jsforgedeclencheursbjs) | Les déclencheurs de Forge, suite : engager, | 6 | 129 |
@@ -168,7 +168,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeEffetsI.js`](#jsforgeeffetsijs) | Les effets nouveaux, II | 4 | 287 |
 | [`forgeAuras.js`](#jsforgeaurasjs) | Les auras de joueur, Bestow, Reconfigure | 3 | 103 |
 | [`forgeDefinition.js`](#jsforgedefinitionjs) | D'un script de Forge à une définition de jeu | 13 | 335 |
-| [`forgeDeclencheursC.js`](#jsforgedeclencheurscjs) | Les déclencheurs qui butaient encore | 2 | 94 |
+| [`forgeDeclencheursC.js`](#jsforgedeclencheurscjs) | Les déclencheurs qui butaient encore | 2 | 95 |
 | [`forgeDegagements.js`](#jsforgedegagementsjs) | Dégager et piocher « jusqu'à » | 2 | 79 |
 | [`forgeRemplacementsD.js`](#jsforgeremplacementsdjs) | Les remplacements, IV | 7 | 188 |
 | [`forgeManaB.js`](#jsforgemanabjs) | Le mana, II | 4 | 173 |
@@ -284,7 +284,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeFiltresF.js`](#jsforgefiltresfjs) | Des propriétés de filtre, VI | 0 | 24 |
 | [`forgeVieDuTour.js`](#jsforgeviedutourjs) | Les joueurs que la vie perdue ce tour désigne | 0 | 19 |
 | [`forgeRituels.js`](#jsforgerituelsjs) | Les rituels d'EDHREC | 0 | 187 |
-| [`forgeRituelsB.js`](#jsforgerituelsbjs) | Les rituels d'EDHREC : boucles, votes, saisons | 2 | 190 |
+| [`forgeRituelsB.js`](#jsforgerituelsbjs) | Les rituels d'EDHREC : boucles, votes, saisons | 2 | 189 |
 | [`forgeArtefacts.js`](#jsforgeartefactsjs) | Les artefacts d'EDHREC | 0 | 79 |
 | [`forgeArtefactsB.js`](#jsforgeartefactsbjs) | Les artefacts d'EDHREC : coûts, joueurs, mots-clés | 1 | 138 |
 | [`forgeRituelsC.js`](#jsforgerituelscjs) | Les rituels d'EDHREC : les derniers, premier lot | 1 | 64 |
@@ -447,6 +447,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forgeFiltresI.js`](#jsforgefiltresijs) | Les filtres que la couverture tenait et que rien | 2 | 130 |
 | [`forgeDefausseModes.js`](#jsforgedefaussemodesjs) | Trois façons de défausser qui ne faisaient rien | 0 | 37 |
 | [`forgeExilAvec.js`](#jsforgeexilavecjs) | Ce qu'une carte exile en creusant, elle l'a exilé | 0 | 24 |
+| [`forgeFinEtape.js`](#jsforgefinetapejs) | Partir plus tard : quand, et comment | 2 | 45 |
+| [`forgeDefiniE.js`](#jsforgedefiniejs) | Ce qui était attaché, et des joueurs de plus | 1 | 125 |
+| [`forgeEntreContre.js`](#jsforgeentrecontrejs) | Entrer « attaquant ce joueur » | 2 | 34 |
 | [`forgeCiblesPile.js`](#jsforgeciblespilejs) | Viser une capacité sur la pile | 6 | 126 |
 | [`forgeFiltresG.js`](#jsforgefiltresgjs) | Des filtres de plus, pour EDHREC | 0 | 64 |
 | [`forgeExprF.js`](#jsforgeexprfjs) | Des expressions et des joueurs désignés, pour EDHREC | 0 | 74 |
@@ -1791,7 +1794,7 @@ Les actions d'état, et un joueur qui perd. *3 fonctions, 102 lignes, 4.6 Ko.*
 
 ## js/jeuLancer.js
 
-Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 275 lignes, 17 Ko.*
+Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 278 lignes, 18 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2444,7 +2447,7 @@ Les effets de Forge qui durent : régénération,. *8 fonctions, 213 lignes, 13 
 
 ## js/forgeEffetsE.js
 
-Les effets de Forge : la bibliothèque et ce qu'on. *1 fonctions, 152 lignes, 10 Ko.*
+Les effets de Forge : la bibliothèque et ce qu'on. *1 fonctions, 154 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2506,12 +2509,12 @@ La traîne : des mots-clés et des effets moins. *3 fonctions, 108 lignes, 5.5 K
 
 ## js/forgeEffetsF.js
 
-Les paramètres de plus des effets courants. *4 fonctions, 219 lignes, 12 Ko.*
+Les paramètres de plus des effets courants. *4 fonctions, 221 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `etendEffet(api, params, avant, apres)` | Envelopper un effet : `avant(P, t, env)` peut rendre une table changée, `apres(P, t, env, touches, nouveaux)` reçoit les objets visés avant l'effet et les objets entrés pendant. |
-| `finEtapeForge(objets, v, cond)` | « At the beginning of the next end step, sacrifice / exile it » : le départ que js/forgeCopies.js `copiesFin()` joue à l'étape de fin. |
+| `finEtapeForge(objets, v, cond, j)` | « At the beginning of the next end step, sacrifice / exile it » : le départ que js/forgeCopies.js `copiesFin()` joue à l'étape de fin. |
 | `conditionFinEtape(P, t, env)` | « … unless you have the city's blessing » (`AtEOTCondition$ Y`) : la SVar se juge à l'étape de fin, avec la face, le contrôleur et la source de l'effet qui a posé le départ. |
 | `entreAttaquant(P, o, env)` | Entrer « tapped and attacking » : dans le combat en cours, contre le défenseur de la source si elle attaque, sinon le premier adversaire. |
 
@@ -2616,7 +2619,7 @@ Ce qui dure sur un objet, et les attributs. *7 fonctions, 146 lignes, 8.3 Ko.*
 
 ## js/forgeRemplacementsC.js
 
-Les dégâts remplacés. *12 fonctions, 210 lignes, 12 Ko.*
+Les dégâts remplacés. *12 fonctions, 211 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3026,7 +3029,7 @@ D'un script de Forge à une définition de jeu. *13 fonctions, 335 lignes, 20 Ko
 
 ## js/forgeDeclencheursC.js
 
-Les déclencheurs qui butaient encore. *2 fonctions, 94 lignes, 5.4 Ko.*
+Les déclencheurs qui butaient encore. *2 fonctions, 95 lignes, 5.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3720,7 +3723,7 @@ Des effets et des conditions de plus (lot F82). *2 fonctions, 141 lignes, 7.1 Ko
 
 ## js/forgeZonesC.js
 
-Chercher, creuser, déplacer : des paramètres de plus. *0 fonctions, 82 lignes, 5 Ko.*
+Chercher, creuser, déplacer : des paramètres de plus. *0 fonctions, 82 lignes, 5.1 Ko.*
 
 ## js/forgeChoixMultiples.js
 
@@ -3983,7 +3986,7 @@ Les rituels d'EDHREC. *0 fonctions, 187 lignes, 12 Ko.*
 
 ## js/forgeRituelsB.js
 
-Les rituels d'EDHREC : boucles, votes, saisons. *2 fonctions, 190 lignes, 12 Ko.*
+Les rituels d'EDHREC : boucles, votes, saisons. *2 fonctions, 189 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -5495,6 +5498,36 @@ Trois façons de défausser qui ne faisaient rien. *0 fonctions, 37 lignes, 2 Ko
 ## js/forgeExilAvec.js
 
 Ce qu'une carte exile en creusant, elle l'a exilé. *0 fonctions, 24 lignes, 1.2 Ko.*
+
+## js/forgeFinEtape.js
+
+Partir plus tard : quand, et comment. *2 fonctions, 45 lignes, 2.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `echeanceForge(v, j)` | — |
+| `partSelonFin(P, o)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `SORTS_DE_FIN` | — |
+
+## js/forgeDefiniE.js
+
+Ce qui était attaché, et des joueurs de plus. *1 fonctions, 125 lignes, 8.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `etatsAttaches(P, qui, env)` | Le dernier état connu d'un objet désigné, celui qui portait encore ses attaches. |
+
+## js/forgeEntreContre.js
+
+Entrer « attaquant ce joueur ». *2 fonctions, 34 lignes, 1.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `entreContre(P, o, v, env)` | — |
+| `attachesDe(P, o)` | Ce qui est attaché à un objet ; pour un état connu, ce qui l'était quand il est parti. |
 
 ## js/forgeCiblesPile.js
 

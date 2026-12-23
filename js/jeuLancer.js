@@ -118,7 +118,8 @@ function actionsLegales(P, j) {
     });
   };
   J.main.forEach(id => essaie(id, 'main'));
-  J.commandement.forEach(id => essaie(id, 'commandement'));
+  /* Un emblème y loge aussi : ce n'est pas une carte, on ne le lance pas. */
+  J.commandement.filter(id => !obj(P, id).jeton).forEach(id => essaie(id, 'commandement'));
   J.cimetiere.forEach(id => { if (lancableDuCimetiere(obj(P, id).def, obj(P, id), P)) essaie(id, 'cimetiere'); });
   /* Ce qu'une permission laisse jouer d'ailleurs (js/jeuPermis.js). */
   cartesPermises(P, j).forEach(({o, depuis}) => {
@@ -224,7 +225,9 @@ function* prepareEffets(P, j, src, effet, couleurs, extra) {
     /* « Choose one that hasn't been chosen this game / this turn » : les
        modes déjà pris par cette carte (`P.cartes[cid].modesPris`). */
     const k = m0 => src && P.cartes[src.cid] && (P.cartes[src.cid].modesPris || {})[m0.texte];
-    const pris = op => effet.modes.restr && k(op) != null && (effet.modes.restr === 'ThisGame' || k(op) === P.tour);
+    /* « Since your last combat » : on n'écarte que le dernier mode pris, à un tour d'avant. */
+    const dernier = effet.modes.restr === 'YourLastCombat' ? Math.max(...effet.modes.options.map(op => k(op) || 0)) : P.tour;
+    const pris = op => effet.modes.restr && k(op) != null && (effet.modes.restr === 'ThisGame' || k(op) === dernier);
     const m = effet.modes, ok = m.options.filter(op => !pris(op) && op.cibles.every(sl => ciblesLegales(P, sl, src, j, couleurs).length >= sl.min));
     const envM = f => ({face: f.face, ctx: {cibles: [], memo: [], memoJ: [], evt: extra && extra.evt}, src, ctrl: j, op: {}});
     const plancher = m.minForge ? Math.max(0, forgeNombre(P, m.minForge.v, envM(m.minForge))) : m.min;

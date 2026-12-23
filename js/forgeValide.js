@@ -154,8 +154,8 @@ function propObjet(P, o, c, p, src, ctrl, env) {
     case 'kicked': return !!o.kicked;
     case 'IsCommander': return !!o.cmd;
     case 'TopLibrary': { const B = P && o.zone === 'bibliotheque' ? P.joueurs[o.prop].bibliotheque : null; return !!B && B[B.length - 1] === o.id; }
-    case 'enchanted': return !!P && P.champ.some(id => { const a = obj(P, id); return a.att === o.id && !!a.def.aura; });
-    case 'equipped': return !!P && P.champ.some(id => { const a = obj(P, id); return a.att === o.id && !a.def.aura; });
+    case 'enchanted': return attachesDe(P, o).some(a => !!a.def.aura);
+    case 'equipped': return attachesDe(P, o).some(a => !a.def.aura);
     case 'Historic': return c.types.includes('artifact') || (c.supers || []).includes('legendary') || (c.sousTypes || []).includes('saga');
     case 'ChosenColor': { const k = P && src && choixDe(P, src).couleur; return !!k && c.couleurs.includes(k); }
     case 'ChosenType': { const k = P && src && choixDe(P, src).type; return !!k && ((c.sousTypes || []).includes(k) || (c.types || []).includes(k) || !!c.changelin); }

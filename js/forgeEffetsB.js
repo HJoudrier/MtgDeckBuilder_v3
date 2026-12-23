@@ -33,7 +33,7 @@ function* fouilleForge(P, t, env, j) {
   if (t.WithTotalCMC) pris = restreintValeurTotale(P, forgeNombre(P, t.WithTotalCMC, env), pris);
   const d1 = zoneForge(t.DestinationZone) || 'main', d2 = zoneForge(t.DestinationZone2) || 'bibliotheque';
   for (const id of pris) {
-    const nid = yield* deplaceForge(P, obj(P, id), d1, env, {dessous: t.LibraryPosition === '-1', marqueurs: t.WithCounters ? {[genreMarqueur(t.WithCounters)]: 1} : null});
+    const nid = yield* deplaceForge(P, obj(P, id), d1, env, {dessous: t.LibraryPosition === '-1', marqueurs: t.WithCounters || (d1 === 'exil' && t.ExileWithCounters) ? {[genreMarqueur(t.WithCounters || t.ExileWithCounters)]: 1} : null});
     if (nid != null && t.RememberChanged === 'True') retiensForge(env.ctx, nid);
     if (nid != null && t.Imprint === 'True') retiensEmpreinte(empreinteDe(P, env.ctx, env.src), nid);
   }

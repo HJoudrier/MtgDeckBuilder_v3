@@ -106,7 +106,7 @@ forgeSait('param', 'RolledDie.Natural');
 /* —— Le dessus ou le dessous, au choix du propriétaire ———————————————————— */
 
 FORGE_API.ChangeZone.gen = (g => function* (P, t, env) {
-  if (t.AlternativeDecider !== 'TargetedOwner') return yield* g(P, t, env);
+  if (!/^(This)?TargetedOwner$/.test(t.AlternativeDecider || '')) return yield* g(P, t, env);
   const cible = objetsForge(P, t, env, 'Targeted')[0], j = cible ? (cible.zone === 'champ' || cible.zone === 'pile' ? cible.prop : cible.prop) : env.ctrl;
   const r = yield question(P, j == null ? env.ctrl : j, 'oui', ['non', 'oui'], {texte: msg('q.dessousPlutot'), source: env.ctx.source});
   return yield* g(P, {...t, DestinationAlternative: undefined, AlternativeDecider: undefined, LibraryPosition: r === 1 ? t.LibraryPositionAlternative : t.LibraryPosition}, env);

@@ -47,7 +47,8 @@ declencheurForge = (g => function (def, face, t, jetons) {
 
 /* Les conditions de plus, pour tout ce que `conditionForge()` juge. */
 conditionForge = (g => function (P, t, env) {
-  if (t.Revolt && (t.Revolt === 'True') !== !!(histoire(P).revolte || {})[env.ctrl]) return false;
+  if (t.Revolt === 'None' && Object.keys(histoire(P).revolte || {}).length) return false;
+  if (t.Revolt && t.Revolt !== 'None' && (t.Revolt === 'True') !== !!(histoire(P).revolte || {})[env.ctrl]) return false;
   if (t.Delirium === 'True' && new Set([].concat(...P.joueurs[env.ctrl].cimetiere.map(id => obj(P, id).def.types))).size < 4) return false;
   if (t.CheckDefinedPlayer && !/^TriggeredDefender\./.test(t.CheckDefinedPlayer)) {
     const [base, k] = t.CheckDefinedPlayer.split('.');

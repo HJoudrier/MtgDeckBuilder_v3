@@ -81,7 +81,6 @@ destinationRemplacee = (g => function (P, o, depuis, vers) {
 /* —— Retourner au cimetière « au début de votre prochaine étape de fin » ———————————————— */
 
 FORGE_API.CopyPermanent.prepare = (p => function (t, op) { return p.call(this, t.AtEOT === 'YourSacrifice' ? {...t, AtEOT: 'Sacrifice'} : t, op); })(FORGE_API.CopyPermanent.prepare);
-FORGE_API.CopyPermanent.gen = (g => function* (P, t, env) { return yield* g(P, t.AtEOT === 'YourSacrifice' ? {...t, AtEOT: 'Sacrifice'} : t, env); })(FORGE_API.CopyPermanent.gen);
 forgeSait('param', 'CopyPermanent.AtEOT');
 
 /* —— Des paramètres d'ordre —————————————————————————————————————————— */

@@ -29,7 +29,7 @@ etendEffet('Effect', ['AtEOT'], null, function* (P, t, env) {
 });
 
 etendEffet('DigUntil', ['Attacking'], null, function* (P, t, env, touches, nouveaux) {
-  if (t.Attacking === 'True') nouveaux.forEach(o => entreAttaquant(P, o, env));
+  if (t.Attacking) for (const o of nouveaux) yield* entreContre(P, o, t.Attacking, env);
 });
 
 etendEffet('ChangeZone', ['AttachedToPlayer'], null, function* (P, t, env, touches, nouveaux) {
