@@ -15,6 +15,14 @@
    - `ValidLibrary`, `ValidStack`, `ExiledWithSource`, `NextPlayerToYourRight`.
    ===================================================================== */
 
+/* Ce qui vient d'être sacrifié : par l'effet, sinon au coût de la capacité, sinon au coût du sort lui-même (Endemic Plague), que lui
+   seul retient. Un permanent qu'on a payé d'un sacrifice ne le désigne plus une fois en jeu. */
+function sacrifiesDe(env) {
+  const ctx = env.ctx || {}, lance = env.src && env.src.zone !== 'champ' && env.src.lance && env.src.lance.coutPaye;
+  const l = [ctx.sacrifies, (ctx.coutPaye || {}).sacrifies, (lance || {}).sacrifies].find(x => x && x.length);
+  return (l || []).filter(Boolean);
+}
+
 definisEtendus = (g => function (P, v, env) {
   const ctx = env.ctx || {}, evt = ctx.evt || {}, ctrl = env.ctrl;
   let m;
@@ -22,7 +30,7 @@ definisEtendus = (g => function (P, v, env) {
   switch (v) {
     case 'TriggeredDefender.Opponent': return forgeDefinis(P, 'TriggeredDefender', env).filter(x => x.j != null && x.j !== ctrl);
     case 'TriggeredAttackedTarget': return forgeDefinis(P, 'TriggeredDefender', env);
-    case 'Sacrificed': case 'SacrificedCards': return (ctx.sacrifies || []).filter(Boolean);
+    case 'Sacrificed': case 'SacrificedCards': return sacrifiesDe(env);
     case 'ExiledWithSource': return ((env.src && P.cartes[env.src.cid] || {}).exilees || []).map(id => obj(P, id)).filter(o => o && o.zone === 'exil');
     case 'NextPlayerToYourRight': {
       const tous = vivants(P).map(J => J.i), i = tous.indexOf(ctrl);

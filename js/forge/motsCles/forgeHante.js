@@ -19,7 +19,7 @@ motCleForge = (g => function (def, k, face, jetons) {
   const sv = face.svars && face.svars[m[1]];
   if (!sv) return false;
   const creature = (def.types || []).includes('creature');
-  const depart = creature ? MEURT : {Mode: 'ChangesZone', Origin: 'Stack', Destination: 'Graveyard', ValidCard: 'Card.Self'};
+  const depart = creature ? MEURT : {Mode: 'ChangesZone', Origin: 'Stack', Destination: 'Graveyard', ValidCard: 'Card.Self', TriggerZones: 'Graveyard'};
   return (!creature || synthese(def, face, jetons, 'HanteEntre', ENTRE, sv)) &&
     synthese(def, face, jetons, 'HanteExile', depart, 'DB$ Haunt | ValidTgts$ Creature | TgtPrompt$ Select target creature to haunt', {}, true) &&
     synthese(def, face, jetons, 'HanteMort', {Mode: 'ChangesZone', Origin: 'Battlefield', Destination: 'Graveyard', ValidCard: 'Creature.HauntedBySelf', TriggerZones: 'Exile'}, sv);

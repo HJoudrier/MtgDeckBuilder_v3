@@ -138,7 +138,7 @@ proprieteDesignee = (g => function (P, o, p, c, src, ctrl, env) {
   if (!m || !DESIGNES_PARTAGE.includes(m[2])) return g(P, o, p, c, src, ctrl, env);
   if (!P || !env) return false;
   const e = {...env, src: src || env.src}, ctx = e.ctx || {};
-  const l = m[2] === 'Sacrificed' ? ctx.sacrifies || [] : forgeDefinis(P, m[2], e);
+  const l = m[2] === 'Sacrificed' ? sacrifiesDe(e) : forgeDefinis(P, m[2], e);
   const cc = {...c, nom: o.def.nom};
   return l.some(x => x && x.j == null && x.id !== o.id && PARTAGES[m[1]](P, cc, x));
 })(proprieteDesignee);

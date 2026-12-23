@@ -156,7 +156,11 @@ coutAutrePossible = (g => function (P, j, o, c) {
 paieAutre = (g => function* (P, j, o, c) {
   if (!c || (!c.conspire && c.sacId == null)) return yield* g(P, j, o, c);
   if (c.conspire) (yield* choisitCartes(P, j, conspirateurs(P, j, o).map(x => x.id), 2, msg('qv.engagerConspire'), 'cartes', 2)).forEach(id => engageObjet(P, obj(P, id)));
-  if (c.sacId != null && obj(P, c.sacId)) sacrifie(P, c.sacId);
+  if (c.sacId != null && obj(P, c.sacId)) {
+    /* Ce que l'émergence a pris se relit ensuite (`Emerged$CardToughness`, Adipose Offspring). */
+    P.coutPaye = {...(P.coutPaye || {}), sacrifies: [instantane(P, obj(P, c.sacId))]};
+    sacrifie(P, c.sacId);
+  }
   const r = {...c}; delete r.conspire; delete r.sacId;
   return yield* g(P, j, o, r);
 })(paieAutre);
