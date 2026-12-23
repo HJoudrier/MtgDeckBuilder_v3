@@ -61,8 +61,8 @@ function coutForge(txt) {
       case 'Discard':
         if (!nx) return null;
         if (soi) { if (n !== 1) return null; cout.defausseSoi = true; break; }
-        /* `Discard<0/Hand>` : toute la main (Lion's Eye Diamond). */
-        if (n === 0 && type === 'Hand') { cout.defausseTout = true; break; }
+        /* `Discard<0/Hand>`, `Discard<1/Hand>` : toute la main, quel que soit le nombre écrit (Lion's Eye Diamond, 1996 World Champion). */
+        if (type === 'Hand') { cout.defausseTout = true; break; }
         cout.defausse = type === 'Random' ? {n, aleatoire: true} : type === 'Card' || !type ? {n} : {n, desc: {...descForge(type), genre: 'carte', zone: 'main'}};
         break;
       /* Exiler une carte de sa main (Force of Will) : comme une défausse,

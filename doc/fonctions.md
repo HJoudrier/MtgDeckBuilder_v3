@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2861 fonctions**, 683 modules, 4592 Ko de JavaScript.
+**2867 fonctions**, 685 modules, 4617 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -25,7 +25,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres3.js`](#jsversionsfrfenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversionsfrmagicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
 | [`versions/fr/moteur.js`](#jsversionsfrmoteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 338 |
-| [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 147 |
+| [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 159 |
 | [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -41,7 +41,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres3.js`](#jsversionsenfenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversionsenmagicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
 | [`versions/en/moteur.js`](#jsversionsenmoteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 338 |
-| [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 147 |
+| [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 159 |
 | [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 243 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
@@ -130,7 +130,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/lecture/forgeDefini.js`](#jsforgelectureforgedefinijs) | Ce que `Defined$` désigne | 8 | 183 |
 | [`forge/lecture/forgeDesignations.js`](#jsforgelectureforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
 | [`forge/regles/forgeCout.js`](#jsforgereglesforgecoutjs) | Lire un coût de Forge | 3 | 156 |
-| [`forge/regles/forgeEffetsA.js`](#jsforgereglesforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 248 |
+| [`forge/regles/forgeEffetsA.js`](#jsforgereglesforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 260 |
 | [`forge/regles/forgeChaque.js`](#jsforgereglesforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forge/forgeExecute.js`](#jsforgeforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 173 |
 | [`forge/regles/forgeEffetsB.js`](#jsforgereglesforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 268 |
@@ -215,7 +215,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeActivationsB.js`](#jsforgereglesforgeactivationsbjs) | Compter les activations du tour | 5 | 99 |
 | [`forge/regles/forgeCapacitesAccordees.js`](#jsforgereglesforgecapacitesaccordeesjs) | Avoir les capacités des autres | 0 | 44 |
 | [`forge/regles/forgeManaD.js`](#jsforgereglesforgemanadjs) | Dépenser du mana d'une autre couleur, et en compter la dépense | 2 | 81 |
-| [`forge/regles/forgeDeclencheursF.js`](#jsforgereglesforgedeclencheursfjs) | Des déclencheurs de plus, III | 1 | 73 |
+| [`forge/regles/forgeDeclencheursF.js`](#jsforgereglesforgedeclencheursfjs) | Des déclencheurs de plus, III | 1 | 79 |
 | [`forge/motsCles/forgeMotsClesG.js`](#jsforgemotsclesforgemotsclesgjs) | Les mots-clés, IV | 0 | 73 |
 | [`forge/regles/forgeIncrement.js`](#jsforgereglesforgeincrementjs) | Increment : le mana dépensé contre la plus petite mesure | 0 | 30 |
 | [`forge/regles/forgePompesB.js`](#jsforgereglesforgepompesbjs) | Les mots-clés qu'une pompe pose pour le tour, II | 0 | 42 |
@@ -513,6 +513,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/cartes/forgeDerniersR.js`](#jsforgecartesforgederniersrjs) | Les rives, les piles, le cercueil et les brumes | 6 | 208 |
 | [`forge/regles/forgeManifeste.js`](#jsforgereglesforgemanifestejs) | Retourner une carte manifestée pour son coût de mana | 3 | 42 |
 | [`forge/cartes/forgeDerniersS.js`](#jsforgecartesforgedernierssjs) | Le tour à l'envers, le destin partagé et les visages d'emprunt | 0 | 165 |
+| [`forge/cartes/forgeDerniersT.js`](#jsforgecartesforgedernierstjs) | La téléportation, le contrat, les masques et les commandants de rechange | 4 | 202 |
+| [`forge/cartes/forgeDerniersU.js`](#jsforgecartesforgederniersujs) | Les secteurs, le booster et ce qui quitte la partie pour de bon | 2 | 159 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
 | [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
@@ -778,7 +780,7 @@ Le dictionnaire français : les messages du moteur : journal, libellés, questio
 
 ## js/versions/fr/moteur2.js
 
-Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 147 lignes, 6.5 Ko.*
+Le dictionnaire français : les messages du moteur : journal, libellés, questions. *0 fonctions, 159 lignes, 7.1 Ko.*
 
 ## js/versions/fr/table.js
 
@@ -842,7 +844,7 @@ Le dictionnaire anglais : les messages du moteur : journal, libellés, questions
 
 ## js/versions/en/moteur2.js
 
-Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 147 lignes, 6.1 Ko.*
+Le dictionnaire anglais : les messages du moteur : journal, libellés, questions. *0 fonctions, 159 lignes, 6.7 Ko.*
 
 ## js/versions/en/table.js
 
@@ -2419,7 +2421,7 @@ Ce que Forge désigne encore : des joueurs. *5 fonctions, 117 lignes, 7.7 Ko.*
 
 ## js/forge/regles/forgeCout.js
 
-Lire un coût de Forge. *3 fonctions, 156 lignes, 9.4 Ko.*
+Lire un coût de Forge. *3 fonctions, 156 lignes, 9.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2434,7 +2436,7 @@ Lire un coût de Forge. *3 fonctions, 156 lignes, 9.4 Ko.*
 
 ## js/forge/regles/forgeEffetsA.js
 
-Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 248 lignes, 17 Ko.*
+Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 260 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -3601,7 +3603,7 @@ Dépenser du mana d'une autre couleur, et en compter la dépense. *2 fonctions, 
 
 ## js/forge/regles/forgeDeclencheursF.js
 
-Des déclencheurs de plus, III. *1 fonctions, 73 lignes, 4.9 Ko.*
+Des déclencheurs de plus, III. *1 fonctions, 79 lignes, 5.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6412,6 +6414,37 @@ Le tour à l'envers, le destin partagé et les visages d'emprunt. *0 fonctions, 
 | `DRAPEAUX_S` | — |
 | `PHASES_A_REBOURS` | Les phases s'inversent, pas les étapes de chacune. |
 | `JETS_FAITS` | Des jets faits d'avance, que le lancer suivant reprend tels quels : le hasard a déjà parlé, il ne reste qu'à en écarter un. |
+
+## js/forge/cartes/forgeDerniersT.js
+
+La téléportation, le contrat, les masques et les commandants de rechange. *4 fonctions, 202 lignes, 13 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `cartesDesScripts()` | — |
+| `retourneGUPossible(P, j, o)` | — |
+| `nomsDePortes(P, o)` | Une Room au champ n'a que les noms de ses portes ouvertes ; ailleurs, elle a les deux. |
+| `portesDe(P, j)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `DRAPEAUX_T` | — |
+| `CARTES_SCRIPTS` | Les noms des cartes dont l'appareil a le script, avec leurs types et leur valeur de mana : une seule lecture par état du dépôt. |
+| `COUT_GU` | « {G/U}: Turn this creature face up » : une façon de plus de se retourner, la moins chère. |
+
+## js/forge/cartes/forgeDerniersU.js
+
+Les secteurs, le booster et ce qui quitte la partie pour de bon. *2 fonctions, 159 lignes, 10 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `nomsSecteurs()` | — |
+| `retireDeLaPartie(P, o)` | La carte passe par l'exil, que les déclencheurs de départ entendent, puis elle n'est plus nulle part. |
+
+| Donnée | Rôle |
+|---|---|
+| `SECTEURS` | —— Les secteurs ———————————————————————————————————————————————————————— |
+| `RETIRE_PARTIE` | — |
 
 ## js/bots/iaValeur.js
 
