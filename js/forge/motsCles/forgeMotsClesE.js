@@ -205,6 +205,7 @@ function* epissures(P, j, s, d, cout, effets) {
     if (!e) continue;
     if (o.def.epissure.autre) yield* paieAutre(P, j, s, o.def.epissure.autre);
     effets.push(...e); cout = c2;
+    if (P.journalGreffes) P.journalGreffes.push(id);
     jn(P, 'jn.greffe', {jo: P.joueurs[j].nom, carte: o.def.nom, cible: d.nom});
   }
   return cout;

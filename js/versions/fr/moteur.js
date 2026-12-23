@@ -325,4 +325,8 @@ Object.assign(VERSION_FR, {
   'qv.encoder': "Encoder sur",
   'q.copieGratuite': "Lancer une copie de {carte} sans payer ?",
   'qv.gauche': "Gauche",
+  'q.quelCimetiere': "Dans quel cimetière ?",
+  'q.garde': "Garde de {carte} :",
+  'q.gardeDefausse': "Défausser {n} carte(s)",
+  'q.gardeMana': "Payer {n} mana",
 });

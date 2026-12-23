@@ -325,4 +325,8 @@ Object.assign(VERSION_EN, {
   'qv.encoder': "Encode on",
   'q.copieGratuite': "Cast a copy of {carte} without paying?",
   'qv.gauche': "Left",
+  'q.quelCimetiere': "Which graveyard?",
+  'q.garde': "Ward of {carte}:",
+  'q.gardeDefausse': "Discard {n} card(s)",
+  'q.gardeMana': "Pay {n} mana",
 });

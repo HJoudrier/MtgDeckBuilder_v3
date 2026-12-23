@@ -92,7 +92,7 @@ function forgeDefinis(P, val, env) {
     }
     case 'TriggeredAttackers': return /^attaquants/.test(evt.t) ? evt.ids.map(id => obj(P, id)).filter(Boolean) : [objetEvt(P, ctx)].filter(Boolean);
     case 'TriggeredAttackerController': { const o = objetEvt(P, ctx); return o ? [{j: o.ctrl}] : evt.joueur != null ? [{j: evt.joueur}] : []; }
-    case 'TriggeredTargetController': { const o = evt.t === 'cible' && evt.id != null ? obj(P, evt.id) : null; return o ? [{j: o.ctrl}] : evt.joueur != null ? [{j: evt.joueur}] : []; }
+    case 'TriggeredTargetController': { const o = evt.id == null ? null : evt.t === 'cible' ? obj(P, evt.id) : evt.t === 'degatsObjet' ? passeOuPresent(P, evt.id) : null; return o ? [{j: o.ctrl}] : evt.joueur != null ? [{j: evt.joueur}] : []; }
     case 'TriggeredDefender': {
       const d = evt.defenseur;
       if (d == null) return [];
@@ -111,6 +111,8 @@ function forgeDefinis(P, val, env) {
     }
     case 'TriggeredCardOwner': { const o = objetEvt(P, ctx); return o ? [{j: o.prop}] : []; }
     case 'TriggeredTarget': case 'TriggeredTargetLKICopy': if (evt.t === 'cible' && evt.id != null) return [obj(P, evt.id)].filter(Boolean);
+      /* La créature qu'on vient de blesser (Stinkweed Imp, Kashi-Tribe Reaver). */
+      if (evt.t === 'degatsObjet' && evt.id != null) return [passeOuPresent(P, evt.id)].filter(Boolean);
       /* L'hôte auquel un attachement vient de se poser (js/forge/regles/forgeAttaches.js). */
       if (evt.t === 'attache') { const h = passeOuPresent(P, evt.hote); return h ? [h] : []; }
       return evt.joueur != null ? [{j: evt.joueur}] : [];

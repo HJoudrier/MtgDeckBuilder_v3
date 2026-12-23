@@ -118,7 +118,7 @@ function degagementEmpeche(P, o) {
   /* Tant que la statique dure, « doesn't untap during your next untap step » vaut à chaque dégagement. */
   if (statiquesForgeSur(P, o).sansDegager) return true;
   return [...(o.def.remplacements || []).map(r => ({src: o, r})), ...remplacementsEnJeu(P).filter(x => x.src.id !== o.id || !(o.def.remplacements || []).includes(x.r))]
-    .some(({src, r}) => r.forme === 'untap' && forgeValideObjet(P, o, r.t.ValidCard, src, src.ctrl, envRemplacement(src, r), true));
+    .some(({src, r}) => r.forme === 'untap' && !(r.t.EnduringStory === 'False' && histoireDe(P, src.ctrl)) && forgeValideObjet(P, o, r.t.ValidCard, src, src.ctrl, envRemplacement(src, r), true));
 }
 
 /* « ~ can't be countered », ou « creature spells you control can't be
