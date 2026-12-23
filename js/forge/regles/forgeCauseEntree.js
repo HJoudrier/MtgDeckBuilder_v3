@@ -1,3 +1,7 @@
+/* =====================================================================
+   js/forge/regles/forgeCauseEntree.js — Ce qui a causé une entrée, et « pas avec cette capacité »
+   ===================================================================== */
+
 /* —— « Si ce n'est pas avec cette capacité » : Kodama of the East Tree ————————————
 
    Le Kodama met en jeu un permanent depuis la main ; ce permanent, en entrant, ne doit pas déclencher

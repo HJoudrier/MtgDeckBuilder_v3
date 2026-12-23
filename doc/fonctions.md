@@ -235,8 +235,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeLoyauteTaxe.js`](#jsforgereglesforgeloyautetaxejs) | Une capacité de loyauté qui coûte un marqueur de plus | 1 | 29 |
 | [`forge/motsCles/forgeWarp.js`](#jsforgemotsclesforgewarpjs) | Warp, depuis la main et depuis le cimetière | 2 | 57 |
 | [`forge/regles/forgeCimetiereCouts.js`](#jsforgereglesforgecimetierecoutsjs) | Se lancer depuis le cimetière, par un coût propre | 4 | 54 |
-| [`forge/regles/forgeCauseEntree.js`](#jsforgereglesforgecauseentreejs) |  | 0 | 29 |
-| [`forge/regles/forgeCouleursTout.js`](#jsforgereglesforgecouleurstoutjs) |  | 0 | 9 |
+| [`forge/regles/forgeCauseEntree.js`](#jsforgereglesforgecauseentreejs) | Ce qui a causé une entrée, et « pas avec cette capacité » | 0 | 33 |
+| [`forge/regles/forgeCouleursTout.js`](#jsforgereglesforgecouleurstoutjs) | `Colors$ All` : les cinq couleurs | 0 | 13 |
 | [`forge/motsCles/forgeMotsAccordes.js`](#jsforgemotsclesforgemotsaccordesjs) | Des évasions accordées pour le tour | 0 | 40 |
 | [`forge/motsCles/forgeConjure.js`](#jsforgemotsclesforgeconjurejs) | Conjurer une carte qu'on désigne, ou une parmi plusieurs | 2 | 81 |
 | [`forge/regles/forgeFinalite.js`](#jsforgereglesforgefinalitejs) | Entrer avec un marqueur parce qu'on a été lancé d'ailleurs | 1 | 50 |
@@ -348,7 +348,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgePermisFlash.js`](#jsforgereglesforgepermisflashjs) | « you may cast them as though they had flash » | 0 | 18 |
 | [`forge/regles/forgeVoyageTemps.js`](#jsforgereglesforgevoyagetempsjs) | « time travel » | 0 | 28 |
 | [`forge/regles/forgeTypeAuHasard.js`](#jsforgereglesforgetypeauhasardjs) | « choose a random creature type from those in target opponent's deck » | 1 | 24 |
-| [`forge/regles/forgeTransforme.js`](#jsforgereglesforgetransformejs) |  | 0 | 15 |
+| [`forge/regles/forgeTransforme.js`](#jsforgereglesforgetransformejs) | Le permanent qui montre sa face arrière | 0 | 19 |
 | [`forge/regles/forgeCompteRetraits.js`](#jsforgereglesforgecompteretraitsjs) | « counters removed this turn » | 2 | 49 |
 | [`forge/regles/forgeReflexeChaque.js`](#jsforgereglesforgereflexechaquejs) | un déclencheur réflexe par objet retenu | 0 | 26 |
 | [`forge/motsCles/forgeGardeCouts.js`](#jsforgemotsclesforgegardecoutsjs) | la garde qui se paie en autre chose que du mana | 0 | 26 |
@@ -3641,7 +3641,11 @@ Se lancer depuis le cimetière, par un coût propre. *4 fonctions, 54 lignes, 3.
 
 ## js/forge/regles/forgeCauseEntree.js
 
+Ce qui a causé une entrée, et « pas avec cette capacité ». *0 fonctions, 33 lignes, 1.6 Ko.*
+
 ## js/forge/regles/forgeCouleursTout.js
+
+`Colors$ All` : les cinq couleurs. *0 fonctions, 13 lignes, 0.7 Ko.*
 
 ## js/forge/motsCles/forgeMotsAccordes.js
 
@@ -4463,6 +4467,8 @@ Epic. *0 fonctions, 46 lignes, 2.2 Ko.*
 | `typeDuDeck(t)` | — |
 
 ## js/forge/regles/forgeTransforme.js
+
+Le permanent qui montre sa face arrière. *0 fonctions, 19 lignes, 0.9 Ko.*
 
 ## js/forge/regles/forgeCompteRetraits.js
 
