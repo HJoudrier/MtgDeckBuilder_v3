@@ -8,16 +8,25 @@
    une attaque sans l'avoir vue.
    ===================================================================== */
 
+/* De quel camp est ce lien : `mien`, un de mes objets ; `contre`, celui d'un
+   autre qui me vise ou vise une de mes cartes ; `autrui`, le reste. */
+function campLien(it, ref, v) {
+  if (it.ctrl === v.moi) return 'mien';
+  const chez = ref.j != null ? ref.j : (v.champ.find(o => o.id === ref.id) || elementsPile(v).map(e => e.it).find(x => x.id === ref.id) || {}).ctrl;
+  return chez === v.moi ? 'contre' : 'autrui';
+}
+
 /* Les ids que la pile désigne, pour allumer les cartes : celles qui
-   s'activent, celles qui sont visées — l'objet qu'on résout compris. */
+   s'activent, celles qui sont visées — l'objet qu'on résout compris —, et
+   parmi elles les miennes qu'un autre vise. */
 function marquesPile(v) {
   if (v._marques) return v._marques;
-  const sources = new Set(), visees = new Set();
+  const sources = new Set(), visees = new Set(), contres = new Set();
   elementsPile(v).forEach(({it}) => {
     if (it.source != null) sources.add(it.source);
-    (it.refs || []).forEach(c => { if (c.id != null) visees.add(c.id); });
+    (it.refs || []).forEach(c => { if (c.id == null) return; visees.add(c.id); if (campLien(it, c, v) === 'contre') contres.add(c.id); });
   });
-  Object.defineProperty(v, '_marques', {value: {sources, visees}, enumerable: false});
+  Object.defineProperty(v, '_marques', {value: {sources, visees, contres}, enumerable: false});
   return v._marques;
 }
 
@@ -27,8 +36,8 @@ function liensPile(v) {
   const l = [], champ = new Set(v.champ.map(o => o.id)), devant = rangPile();
   elementsPile(v).forEach((e, k) => {
     const it = e.it, faible = k !== devant;
-    if (it.source != null && champ.has(it.source)) l.push({de: {id: it.id}, a: {id: it.source}, genre: 'active', faible});
-    (it.refs || []).forEach(c => l.push({de: {id: it.id}, a: c, genre: 'cible', faible}));
+    if (it.source != null && champ.has(it.source)) l.push({de: {id: it.id}, a: {id: it.source}, genre: 'active', faible, camp: it.ctrl === v.moi ? 'mien' : 'autrui', enCours: e.enCours});
+    (it.refs || []).forEach(c => l.push({de: {id: it.id}, a: c, genre: 'cible', faible, camp: campLien(it, c, v), enCours: e.enCours}));
   });
   return l;
 }
@@ -84,7 +93,7 @@ function liensCiblage() {
   const v = TABLE.vue, q = v && cibleSurTable(v);
   if (!q || !q.contexte) return [];
   const de = {id: q.contexte.resout && v.resolvant ? v.resolvant.id : ID_CONTEXTE};
-  return [...selDe(q).choix].map(i => q.options[i]).filter(Boolean).map(o => ({de, a: o.j != null ? {j: o.j} : {id: o.id}, genre: 'cible', projet: true}));
+  return [...selDe(q).choix].map(i => q.options[i]).filter(Boolean).map(o => ({de, a: o.j != null ? {j: o.j} : {id: o.id}, genre: 'cible', camp: 'mien', projet: true}));
 }
 
 /* ---------- Dire les traits en mots ---------- */

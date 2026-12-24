@@ -111,7 +111,8 @@ function traitGarde(cle, calque, corps, vus) {
 /* Un lien d'or. Les chemins lisses reçoivent le tracé ; les éclairs se
    tordent à part (js/table/tableEclairs.js). */
 const CORPS_LIEN = '<path class="lien-halo" filter="url(#tf-voile)"/><path class="lien-fond" pathLength="1"/><g class="lien-eclair" filter="url(#tf-lueur)">'
-  + '<path class="lien-arc" pathLength="1"/><path class="lien-arc2" pathLength="1"/><path class="lien-branches"/></g><path class="lien-flux"/>';
+  + '<path class="lien-arc" pathLength="1"/><path class="lien-arc2" pathLength="1"/><path class="lien-branches"/></g><path class="lien-flux"/><path class="lien-trait"/>'
+  + '<path class="lien-pointe" d="M0 0L-15-8L-10 0L-15 8Z"/>';
 
 function traceLiens(calque, v, vus) {
   const autour = new Map(), isole = APPUI.isole;
@@ -122,9 +123,12 @@ function traceLiens(calque, v, vus) {
     if (!d) return;
     autour.set(cleB, n + 1);
     const t = traitGarde(`${l.genre}:${cleRefTrait(l.de)}>${cleB}`, calque, CORPS_LIEN, vus);
-    t.dore = true;
-    t.g.setAttribute('class', `tf-lien ${l.genre}${t.neuf ? ' neuf' : ''}${l.faible ? ' faible' : ''}${l.projet ? ' projet' : ''}${isole != null && l.de.id !== isole && l.a.id !== isole ? ' cache' : ''}`);
-    t.g.querySelectorAll('.lien-halo, .lien-fond, .lien-flux').forEach(p => p.setAttribute('d', d));
+    if (!t.dore) Object.assign(t, {dore: true, vifJusqua: t.neuf ? performance.now() + CLAQUE_MS : 0});
+    Object.assign(t, {camp: l.camp, enCours: l.enCours, projet: l.projet});
+    t.g.setAttribute('class', `tf-lien ${l.genre} ${l.camp}${classeVif(t)}${t.neuf ? ' neuf' : ''}${l.faible ? ' faible' : ''}${l.projet ? ' projet' : ''}${isole != null && l.de.id !== isole && l.a.id !== isole ? ' cache' : ''}`);
+    t.g.querySelectorAll('.lien-halo, .lien-fond, .lien-flux, .lien-trait').forEach(p => p.setAttribute('d', d));
+    const [, , cx, cy, ex, ey] = d.slice(0, d.indexOf('L')).match(/-?[\d.]+/g).map(Number);
+    t.g.querySelector('.lien-pointe').setAttribute('transform', `translate(${f1(ex)} ${f1(ey)}) rotate(${f1(Math.atan2(ey - cy, ex - cx) * 180 / Math.PI)})`);
     eclairBase(t, d);
   });
 }

@@ -17,15 +17,19 @@
    le trajet lisse, deux éclairs se tordent autour, des ramifications en
    jaillissent, des étincelles y courent. Ceux d'un objet qu'on ne regarde
    pas pâlissent. */
-.tf .tf-lien{transition:opacity .3s ease}
+/* La couleur d'un lien dit son camp ; sa forme aussi, pour qui ne distingue
+   pas les couleurs. */
+.table{--lien-contre:color-mix(in srgb,var(--bad) 40%,var(--serie-4));--lien-autrui:color-mix(in srgb,var(--C) 75%,var(--txt))}
+.tf .tf-lien{--lc:var(--brass);transition:opacity .3s ease}
+.tf .tf-lien.contre{--lc:var(--lien-contre)} .tf .tf-lien.autrui{--lc:var(--lien-autrui)}
 .tf .tf-lien path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tf .lien-halo{stroke:var(--brass);stroke-width:12;opacity:.3}
+.tf .lien-halo{stroke:var(--lc);stroke-width:12;opacity:.3}
 .tf .lien-fond{stroke:var(--bg);stroke-width:4;opacity:.18}
 .tf .lien-eclair{opacity:.92}
-.tf .lien-arc{stroke:color-mix(in srgb,var(--brass) 80%,white);stroke-width:1.8}
-.tf .lien-arc2{stroke:color-mix(in srgb,var(--brass) 40%,white);stroke-width:1;opacity:.85}
-.tf .lien-branches{stroke:color-mix(in srgb,var(--brass) 60%,white);stroke-width:.9;opacity:.7}
-.tf .lien-flux{stroke:color-mix(in srgb,var(--brass) 15%,white);stroke-width:2.6;stroke-dasharray:0 26;animation:lien-coule 1.1s linear infinite}
+.tf .lien-arc{stroke:color-mix(in srgb,var(--lc) 80%,white);stroke-width:1.8}
+.tf .lien-arc2{stroke:color-mix(in srgb,var(--lc) 40%,white);stroke-width:1;opacity:.85}
+.tf .lien-branches{stroke:color-mix(in srgb,var(--lc) 60%,white);stroke-width:.9;opacity:.7}
+.tf .lien-flux{stroke:color-mix(in srgb,var(--lc) 15%,white);stroke-width:2.6;stroke-dasharray:0 26;animation:lien-coule 1.1s linear infinite}
 .tf .tf-lien.active .lien-arc{stroke-width:1.5}
 .tf .tf-lien.active .lien-halo{stroke-width:8}
 .tf .tf-lien.faible{opacity:.22}
@@ -37,6 +41,19 @@
 @keyframes lien-coule{to{stroke-dashoffset:-26}}
 @keyframes lien-apparait{to{opacity:1}}
 @keyframes lien-halo{to{opacity:.3}}
+.tf .tf-lien.autrui :is(.lien-arc2,.lien-branches){display:none}
+.tf .tf-lien path.lien-pointe{fill:var(--lc);stroke:var(--bg);stroke-width:1.5;display:none}
+.tf .tf-lien.contre path.lien-pointe{display:inline}
+/* Calmé, l'arc laisse place à un filet de lumière immobile. */
+.tf .lien-eclair,.tf .lien-trait{transition:opacity .45s ease}
+.tf .lien-trait{stroke:color-mix(in srgb,var(--lc) 82%,white);stroke-width:2;opacity:0}
+.tf .calme .lien-trait{opacity:1}
+.tf .calme .lien-eclair{opacity:0}
+.tf .tf-lien.calme .lien-flux{display:none}
+.tf .contre .lien-trait{stroke-width:3}
+.tf .autrui .lien-trait{stroke-dasharray:7 5}
+.tf .projet .lien-trait{stroke-dasharray:2 6;stroke-width:2.6}
+.tf .tf-lien.simple .lien-halo{display:none}
 
 /* Les flèches du combat (js/table/tableFaisceaux.js) : des branches fines, qui
    laissent voir les cartes qu'elles traversent, un tronc qui s'épaissit avec
@@ -77,9 +94,11 @@ body.table-attaquer #table [data-region="moi"] .tc:is(.choix,.choisi){touch-acti
 /* Ce que la pile désigne brille d'or : la carte qui s'active, celle qu'on vise. */
 .tc.active .tc-corps{animation:tc-active 1.1s ease-in-out infinite}
 @keyframes tc-active{50%{box-shadow:0 0 0 3px var(--brass),0 0 16px 4px var(--brass)}}
+.tc.ciblee.contre{--lc:var(--lien-contre)}
+.tpi-cible.contre{color:var(--lien-contre)}
 .tc.ciblee .tc-corps{animation:tc-ciblee 1.4s ease-in-out infinite}
-@keyframes tc-ciblee{0%,100%{box-shadow:0 0 0 2px var(--brass),0 0 8px 2px color-mix(in srgb,var(--brass) 50%,transparent)}
-  50%{box-shadow:0 0 0 2px var(--brass),0 0 18px 6px color-mix(in srgb,var(--brass) 60%,transparent)}}
+@keyframes tc-ciblee{0%,100%{box-shadow:0 0 0 2px var(--lc,var(--brass)),0 0 8px 2px color-mix(in srgb,var(--lc,var(--brass)) 50%,transparent)}
+  50%{box-shadow:0 0 0 2px var(--lc,var(--brass)),0 0 18px 6px color-mix(in srgb,var(--lc,var(--brass)) 60%,transparent)}}
 
 /* Les coups (js/table/tableEclats.js, js/table/tableCoups.js) : la carte qui frappe part
    en doublure sur le calque, l'original se cache dessous. */
@@ -106,5 +125,5 @@ body.table-attaquer #table [data-region="moi"] .tc:is(.choix,.choisi){touch-acti
   .tf .lien-flux,.tf .tf-lien.neuf .lien-flux{animation:none;opacity:.9}
   .tf .tf-lien.neuf :is(.lien-halo,.lien-fond,.lien-arc,.lien-arc2,.lien-branches){animation:none;stroke-dashoffset:0}
   .tf .tf-lien.neuf .lien-halo{opacity:.3} .tf .tf-lien.neuf .lien-branches{opacity:.7}
-  .tc.active .tc-corps,.tc.ciblee .tc-corps{animation:none;box-shadow:0 0 0 2px var(--brass),0 0 12px 3px color-mix(in srgb,var(--brass) 55%,transparent)}
+  .tc.active .tc-corps,.tc.ciblee .tc-corps{animation:none;box-shadow:0 0 0 2px var(--lc,var(--brass)),0 0 12px 3px color-mix(in srgb,var(--lc,var(--brass)) 55%,transparent)}
 }

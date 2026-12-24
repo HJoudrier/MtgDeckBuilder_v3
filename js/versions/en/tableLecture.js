@@ -56,4 +56,9 @@ Object.assign(VERSION_EN, {
   'lien.attaqueePar': "Attacked by {noms}",
   'lien.vise': "Targeting {noms}",
   'lien.viseePar': "Targeted by {nom}, from {qui}",
+  'menu.liens': "Stack links",
+  'menu.liens.vif': "Always lively",
+  'menu.liens.calme': "Calm",
+  'menu.liens.trait': "Plain line",
+  'menu.liensAide': "Gold: your spells. Purple with a point: what targets you or your cards. Silver: the rest.",
 });

@@ -108,6 +108,10 @@ function menuHTML() {
       <div class="row"><b>${t('menu.effets')}</b></div>
       <div class="row tm-vitesse">${EFFETS_TABLE.map(([k, nom]) => `<button type="button" class="btn sm" data-act="tEffet" data-d="${k}"
         aria-pressed="${!!S.table[k]}">${nom}</button>`).join('')}</div>
+      <div class="row"><b>${t('menu.liens')}</b></div>
+      <div class="row tm-vitesse">${LIENS_TABLE.map(k => `<button type="button" class="btn sm" data-act="tLiens" data-d="${k}"
+        aria-pressed="${k === styleLiens()}">${t('menu.liens.' + k)}</button>`).join('')}</div>
+      <div class="small muted">${t('menu.liensAide')}</div>
       ${langue() !== 'fr' ? '' : `<div class="row"><b>${t('menu.surcouche')}</b></div>
       <div class="row tm-vitesse">${[[true, t('menu.surcoucheTraduites')], [false, t('menu.surcoucheOriginales')]].map(([k, nom]) => `<button type="button" class="btn sm" data-act="tSurcouche" data-d="${k ? 1 : 0}"
         aria-pressed="${k === surcoucheActive('table')}">${nom}</button>`).join('')}</div>

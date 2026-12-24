@@ -56,4 +56,9 @@ Object.assign(VERSION_FR, {
   'lien.attaqueePar': "Attaquée par {noms}",
   'lien.vise': "Vise {noms}",
   'lien.viseePar': "Visée par {nom}, de {qui}",
+  'menu.liens': "Liens de la pile",
+  'menu.liens.vif': "Toujours vifs",
+  'menu.liens.calme': "Calmes",
+  'menu.liens.trait': "Simple trait",
+  'menu.liensAide': "Or : vos sorts. Violet avec une pointe : ce qui vise vous ou vos cartes. Argent : le reste.",
 });

@@ -687,8 +687,11 @@ js/                 modules, chargés dans cet ordre :
   table/tableLoupe.js                    voir une carte en grand, d'un appui long
   table/tablePhases.js                   les phases du tour en points, et qui a la priorité
   table/tablePanneau.js                  un joueur ou les étapes du tour, écrits en toutes lettres d'un toucher
-  table/tableFleches.js                  ce qui vise quoi : les liens d'or de la pile, les flèches du combat
-  table/tableEclairs.js                  les liens d'or en arcs électriques, qui crépitent
+  table/tableLiens.js                    qui vise, attaque et bloque qui : les traits à montrer, et les mêmes en mots
+  table/tableFleches.js                  les liens de la pile, et les traits gardés d'un tracé à l'autre
+  table/tableFaisceaux.js                les flèches du combat, réunies en faisceaux ; les blocages
+  table/tableAttaque.js                  attaquer en tirant une créature vers sa cible
+  table/tableEclairs.js                  les liens de la pile en arcs électriques : quand ils crépitent, quand ils se calment
   table/tableBilan.js                    le bilan d'une partie finie : courbe de vie, tournants, ce que chacun a fait
   table/tableRendu.js                    la table, peinte depuis une vue, région par région
   table/tableQuestions.js                répondre à une question du moteur, à la main
@@ -1236,11 +1239,28 @@ carte qui s'active à sa capacité, l'attaquant au joueur qu'il attaque, le bloq
 (`js/table/tableFleches.js`) ; pour les tracer, la vue de la pile porte ses cibles et sa source, réduites
 à ce qui est public (`refPublique()`). Ceux de la pile sont des **liens d'or** : le trait arrive puis
 s'enroule autour de la carte ou du cartouche visé, en **arc électrique** : deux éclairs se tordent
-autour du trajet lisse et se retordent sans cesse, des étincelles y courent (`js/table/tableEclairs.js`).
+autour du trajet lisse, des étincelles y courent, puis l'arc se calme (`js/table/tableEclairs.js`).
 L'éclair rayonne du même flou que le halo des cartes et se calme autour de la carte visée, pour se
 fondre dans son halo. Ils se gardent d'un tracé à l'autre, rangés par ce qu'ils relient, et ne se dessinent qu'à leur
 naissance. Les flèches du combat sont fines et vivent sur un calque à part, sous la ligne de front :
 une pile pleine passe devant elles, et les liens d'or devant tout.
+
+**Les traits du combat** (`js/table/tableLiens.js`, `js/table/tableFaisceaux.js`). Neuf attaquants faisaient neuf flèches aux pointes
+confondues. Ceux d'un joueur vers une même cible se rejoignent en un **faisceau** qui porte leur nombre ; le nœud ne se pose jamais
+sur la ligne de front, que la pile rend opaque. Un attaquant **bloqué** en sort (`bloquee` dans la vue : il le reste quand son bloqueur
+meurt) et ne garde qu'un trait à bouclier ; s'il piétine, un fil pointillé dit que l'excédent passera. Les choix pas encore validés
+comptent déjà, en tirets (`combatTable()`). Des jetons jumeaux qui attaquent la même cible ne font qu'une carte, dont `data-groupe`
+retient les membres : un trait ou un coup destiné à l'un d'eux la trouve.
+
+**Les gestes** (`js/table/tableAttaque.js`, `js/table/tableLiens.js`). On attaque aussi en **tirant** une créature vers un camp, un nom, un
+onglet ou un planeswalker ; le doigt qui part de côté fait défiler la rangée (`touch-action: pan-x`). Pendant un ciblage, ce qui n'est
+pas une cible s'assombrit, chaque cible choisie est reliée à la carte, et l'onglet d'une page cachée compte les siennes. **Tenir** une carte
+reliée ne laisse que ses traits : sa loupe s'ouvre donc quand le doigt se lève, et non pendant qu'il la tient, sinon elle les couvrirait. Elle
+redit les traits en mots.
+
+**Le camp et le calme des liens** (`js/table/tableEclairs.js`). Or pour ses propres sorts, violet avec une pointe pour ce qui vise soi ou ses
+cartes, argent en tirets pour le reste : la forme double toujours la couleur. L'arc claque à sa naissance, puis se fige en filet de lumière, sans
+aucune animation, et ne crépite de nouveau qu'à la résolution. `S.table.liens` le garde vif, ou le réduit à un trait.
 
 **Lire la table sans infobulle.** Un téléphone ne survole rien : ce qu'une infobulle seule disait doit s'atteindre au doigt. Les
 mots-clés d'une créature — les siens et ceux qu'elle a gagnés — s'affichent en icônes au-dessus de sa force, quatre cases au plus, dans l'ordre

@@ -69,7 +69,7 @@ function tuile(o, v, opts = {}) {
   /* Dans une miniature, le nombre d'exemplaires prend la place de deux icônes. */
   const mots = motsHTML(o, /\bmini\b/.test(opts.classe || '') && opts.n > 1 ? 2 : MOTS_MAX), clair = motsEnClair(o);
   const cls = ['tc', vign ? 'vign' : '', o.engage ? 'engage' : '', o.jeton ? 'jeton' : '', o.attaque ? 'attaque' : '', o.bloquee ? 'bloquee' : '',
-    m && m.sources.has(o.id) ? 'active' : '', m && m.visees.has(o.id) ? 'ciblee' : '',
+    m && m.sources.has(o.id) ? 'active' : '', m && m.visees.has(o.id) ? 'ciblee' + (m.contres.has(o.id) ? ' contre' : '') : '',
     o.bloque != null ? 'bloque' : '', leveValide(TABLE.question) && TABLE.leve.id === o.id ? 'leve' : '', opts.classe || '', etat].filter(Boolean).join(' ');
   return `<button type="button" class="${cls}" data-act="${opts.act || 'tCarte'}" data-id="${o.id}"${opts.i != null ? ` data-i="${opts.i}"` : ''}${
     o.ctrl != null ? ` data-ctrl="${o.ctrl}"` : ''}${opts.style ? ` style="${opts.style}"` : ''}${opts.ids && opts.ids.length > 1 ? ` data-groupe="${opts.ids.join(' ')}"` : ''}

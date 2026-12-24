@@ -14,10 +14,33 @@
 
    Le trajet n'est relevé en points qu'à son changement — un repeint, un
    défilement — ; l'éclair, lui, se refait de ces points à chaque
-   crépitement, sans relire la géométrie. Mouvements coupés (réglage de
+   crépitement, sans relire la géométrie.
+
+   Un arc qui crépite tout le temps lasse, et retient l'œil sur ce qui
+   attend. Il claque donc à l'arrivée du sort, puis se calme en un filet de
+   lumière immobile, et ne se réveille que lorsque le sort se résout. Le menu
+   de la table (`S.table.liens`) le garde toujours vif, ou le réduit à un
+   simple trait. Le camp se lit à la couleur et à la forme : un arc double
+   pour ses propres sorts, un arc plus nerveux et une pointe pour ce qui vise
+   soi ou ses cartes, un arc seul, puis des tirets, pour le reste. Mouvements coupés (réglage de
    la table, ou préférence du système), l'éclair reste figé : tordu une
    fois, il ne crépite plus.
    ===================================================================== */
+
+const LIENS_TABLE = ['vif', 'calme', 'trait'];
+const styleLiens = () => LIENS_TABLE.includes(S.table.liens) ? S.table.liens : 'calme';
+
+/* Le temps que dure le claquement d'un lien qui vient de naître. */
+const CLAQUE_MS = 1100;
+
+/* Ce lien crépite-t-il en ce moment ? */
+function lienVif(t) {
+  const style = styleLiens();
+  if (style === 'trait' || t.projet) return false;
+  return style === 'vif' || (mouvementsActifs() && (!!t.enCours || performance.now() < t.vifJusqua));
+}
+
+const classeVif = t => lienVif(t) ? '' : ' calme' + (styleLiens() === 'trait' ? ' simple' : '');
 
 /* L'écart entre deux coudes de l'éclair, en pixels du trajet. */
 const PAS_ECLAIR = 11;
@@ -87,21 +110,23 @@ function ramifications(coudes, iTour) {
    une carte à sa propre capacité crépite plus bas. */
 function zebreLien(t) {
   if (!t.pts) return;
-  const amp = t.g.classList.contains('active') ? 2.2 : 3.4;
+  const amp = (t.g.classList.contains('active') ? 2.2 : 3.4) * (t.camp === 'contre' ? 1.5 : 1);
   const a = zebre(t.pts, amp, t.iTour), b = zebre(t.pts, amp * .75, t.iTour);
   t.g.querySelector('.lien-arc').setAttribute('d', a.d);
   t.g.querySelector('.lien-arc2').setAttribute('d', b.d);
   t.g.querySelector('.lien-branches').setAttribute('d', ramifications(a.coudes, t.iTour));
 }
 
-/* Le crépitement : tant que la table est ouverte et qu'un lien d'or s'y
-   voit, chaque éclair se retord, à un rythme un peu irrégulier pour ne
+/* Le crépitement : tant que la table est ouverte et qu'un lien y est vif,
+   chaque éclair vif se retord — les autres se calment —, à un rythme un peu irrégulier pour ne
    pas battre comme une horloge. */
 let crepitement = 0;
 function crepiteEclairs() {
-  if (crepitement || !mouvementsActifs()) return;
+  const liens = () => [...TRAITS.values()].filter(t => t.dore && t.g.isConnected);
+  if (crepitement || !mouvementsActifs() || !liens().some(lienVif)) return;
   const tour = () => {
-    const vifs = [...TRAITS.values()].filter(t => t.dore && t.g.isConnected);
+    const vifs = [];
+    liens().forEach(t => { const vif = lienVif(t); t.g.classList.toggle('calme', !vif); if (vif) vifs.push(t); });
     if (!TABLE.ouverte || !vifs.length || !mouvementsActifs()) { crepitement = 0; return; }
     vifs.forEach(zebreLien);
     crepitement = setTimeout(tour, 70 + Math.random() * 60);
