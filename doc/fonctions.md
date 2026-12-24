@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2922 fonctions**, 698 modules, 4683 Ko de JavaScript.
+**2931 fonctions**, 700 modules, 4691 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -125,7 +125,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuPartie.js`](#jsjeujeupartiejs) | Une partie, du mélange à la fin | 4 | 79 |
 | [`jeu/jeuPilote.js`](#jsjeujeupilotejs) | Dérouler une partie, question après question | 6 | 99 |
 | [`jeu/jeuCopie.js`](#jsjeujeucopiejs) | Copier une partie, et la reprendre | 7 | 118 |
-| [`jeu/jeuVue.js`](#jsjeujeuvuejs) | Ce qu'un joueur voit de la partie | 10 | 179 |
+| [`jeu/jeuVue.js`](#jsjeujeuvuejs) | Ce qu'un joueur voit de la partie | 10 | 181 |
 | [`jeu/jeuPileExplique.js`](#jsjeujeupileexpliquejs) | Dire ce qui est sur la pile, et ce qui se résout | 7 | 99 |
 | [`jeu/jeuArrets.js`](#jsjeujeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
 | [`forge/lecture/forgeValide.js`](#jsforgelectureforgevalidejs) | Le langage de filtres de Forge | 13 | 312 |
@@ -678,13 +678,15 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/cartesFr.js`](#jscartescartesfrjs) | Les cartes en français : nom, type et texte imprimés | 15 | 193 |
 | [`table/tableImages.js`](#jstabletableimagesjs) | Le visuel d'une carte, à la table | 3 | 51 |
 | [`table/tableMotsCles.js`](#jstabletablemotsclesjs) | Les mots-clés d'un permanent, d'un coup d'œil | 7 | 81 |
-| [`table/tableCartes.js`](#jstabletablecartesjs) | Une carte posée sur la table | 12 | 134 |
+| [`table/tableCartes.js`](#jstabletablecartesjs) | Une carte posée sur la table | 12 | 135 |
 | [`table/tableJoueurs.js`](#jstabletablejoueursjs) | Ce qu'on sait d'un joueur, d'un coup d'œil | 6 | 78 |
 | [`table/tableDispositions.js`](#jstabletabledispositionsjs) | Trois façons de disposer la table | 14 | 142 |
 | [`table/tableLoupe.js`](#jstabletableloupejs) | Voir une carte en grand | 13 | 158 |
 | [`table/tablePhases.js`](#jstabletablephasesjs) | Où en est le tour, et qui a la main | 2 | 46 |
 | [`table/tablePanneau.js`](#jstabletablepanneaujs) | Ce que disent les petits nombres, en mots | 7 | 70 |
-| [`table/tableFleches.js`](#jstabletableflechesjs) | Ce qui vise quoi : des liens d'or, des flèches | 13 | 199 |
+| [`table/tableLiens.js`](#jstabletableliensjs) | Qui vise qui, qui attaque qui, qui bloque qui | 4 | 61 |
+| [`table/tableFleches.js`](#jstabletableflechesjs) | Ce qui vise quoi : les liens d'or, et les traits gardés | 11 | 164 |
+| [`table/tableFaisceaux.js`](#jstabletablefaisceauxjs) | Les flèches du combat, réunies | 7 | 114 |
 | [`table/tableEclairs.js`](#jstabletableeclairsjs) | Les liens d'or, en arcs électriques | 5 | 111 |
 | [`table/tableBilan.js`](#jstabletablebilanjs) | Le bilan d'une partie finie | 9 | 114 |
 | [`table/tableRendu.js`](#jstabletablerendujs) | La table, peinte depuis une vue | 11 | 176 |
@@ -2292,7 +2294,7 @@ Copier une partie, et la reprendre. *7 fonctions, 118 lignes, 5.2 Ko.*
 
 ## js/jeu/jeuVue.js
 
-Ce qu'un joueur voit de la partie. *10 fonctions, 179 lignes, 13 Ko.*
+Ce qu'un joueur voit de la partie. *10 fonctions, 181 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9119,7 +9121,7 @@ Les mots-clés d'un permanent, d'un coup d'œil. *7 fonctions, 81 lignes, 6.6 Ko
 
 ## js/table/tableCartes.js
 
-Une carte posée sur la table. *12 fonctions, 134 lignes, 7.7 Ko.*
+Une carte posée sur la table. *12 fonctions, 135 lignes, 8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9129,7 +9131,7 @@ Une carte posée sur la table. *12 fonctions, 134 lignes, 7.7 Ko.*
 | `marqueursHTML(o)` | Les marqueurs d'un permanent, la loyauté à part. |
 | `etatsHTML(o)` | — |
 | `tuile(o, v, opts = {})` | Une carte de la table. `o` est un objet de la vue — permanent, carte d'une zone, élément de la pile — ou une option de question ({id, nom}). `opts` : mode ('carte' ou 'vignette'), act et… |
-| `regroupe(objs, designes)` | Un permanent est seul quand il a quelque chose à dire : un marqueur, une blessure, un rôle au combat, une question ou un objet de la pile qui le désigne (`designes`, de marquesPile()). |
+| `regroupe(objs, designes)` | Un permanent est seul quand il a quelque chose à dire : un marqueur, une blessure, un blocage, une question ou un objet de la pile qui le désigne (`designes`, de marquesPile()). |
 | `suiteTuiles(objs, v, opts = {})` | Une suite de permanents : chacun suivi de ce qui lui est attaché (aura, équipement), qui dépasse derrière lui. |
 | `estTerrain(o)` | — |
 | `estFront(o)` | — |
@@ -9237,22 +9239,31 @@ Ce que disent les petits nombres, en mots. *7 fonctions, 70 lignes, 4 Ko.*
 | `panneauEtapes(v)` | Les étapes d'un tour, dans l'ordre, celle en cours marquée. |
 | `panneauHTML(v)` | — |
 
-## js/table/tableFleches.js
+## js/table/tableLiens.js
 
-Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 199 lignes, 10 Ko.*
+Qui vise qui, qui attaque qui, qui bloque qui. *4 fonctions, 61 lignes, 2.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `liensTable(v)` | Les liens à tracer, d'après la vue seule, et le tunnel pour savoir lequel on regarde. |
 | `marquesPile(v)` | Les ids que la pile désigne, pour allumer les cartes : celles qui s'activent, celles qui sont visées — l'objet qu'on résout compris. |
+| `liensPile(v)` | Les liens de la pile, d'après la vue seule, et le tunnel pour savoir lequel on regarde. |
+| `defenseurRef(d)` | — |
+| `combatTable(v)` | Le combat tel qu'on doit le voir : chaque attaque et ce qu'elle vise, chaque blocage, et les attaquants arrêtés. |
+
+## js/table/tableFleches.js
+
+Ce qui vise quoi : les liens d'or, et les traits gardés. *11 fonctions, 164 lignes, 8.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
 | `rectVisible(el)` | Le rectangle d'un élément, s'il se voit : ni hors de l'écran, ni caché par le bord d'une rangée qui défile. |
 | `ancreDe(ref, v)` | L'élément visible qui représente une référence : la carte, sinon le cartouche ou l'onglet de son joueur. |
 | `f1(x)` | — |
-| `cheminFleche(a, b)` | Une flèche courbe d'un centre à l'autre, arrêtée au bord de la cible. |
 | `tourDe(E, rr, px, py)` | Le tour d'un rectangle arrondi, dans le sens des aiguilles, en partant du point de son bord où le lien arrive et en y revenant. |
 | `cheminLien(a, b, marge, rang, pilule)` | Un lien d'or : de l'objet de la pile `a` jusqu'au bord de `b`, élargi de `marge` — un deuxième lien vers la même carte l'entoure d'un peu plus loin —, puis le tour de `b`. |
 | `cleRefTrait(r)` | — |
-| `creeTrait(calques, genre)` | Un trait neuf, sur son calque. Les chemins lisses reçoivent le tracé ; les éclairs d'un lien d'or se tordent à part (js/table/tableEclairs.js). |
+| `traitGarde(cle, calque, corps, vus)` | Le trait de cette clé, gardé du tracé d'avant ou créé sur son calque ; `neuf` vaut tant qu'il vit : il paraît d'un geste, une seule fois. |
+| `traceLiens(calque, v, vus)` | — |
 | `traceFleches()` | — |
 | `planifieFleches()` | — |
 | `suisFleches(ms)` | — |
@@ -9261,8 +9272,29 @@ Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 199 lignes, 10 K
 |---|---|
 | `MARQUES_FLECHES` | — |
 | `TRAITS` | Les traits tracés, par ce qu'ils relient : ils survivent aux repeints. |
+| `CORPS_LIEN` | Un lien d'or. Les chemins lisses reçoivent le tracé ; les éclairs se tordent à part (js/table/tableEclairs.js). |
 | `flechesPrevues` | Un défilement ou un changement de taille : un seul tracé par image. |
 | `flechesJusqua` | Pendant qu'une carte glisse — le tunnel qui change de cran, une carte qui voyage —, les liens la suivent image par image. |
+
+## js/table/tableFaisceaux.js
+
+Les flèches du combat, réunies. *7 fonctions, 114 lignes, 6.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `centreBoite(r)` | — |
+| `bordVers(r, p, air = 2)` | Le point du bord d'une boîte qui regarde vers `p`, avec un peu d'air. |
+| `faisceauxTable(v)` | Les attaques, réunies par cible, et les blocages. |
+| `noeudFaisceau(g, T, front)` | Où les branches se rejoignent : près de la cible, sur la ligne qui y mène depuis le milieu des attaquants — mais jamais sur la ligne de front. |
+| `geometrieFaisceau(boites, b, front)` | Les tracés d'un faisceau : ses branches, son tronc, et la place du nombre. |
+| `poseFaisceau(g, geo, n)` | — |
+| `traceCombat(calque, v, vus)` | Tracer le combat : chaque trait garde son nœud d'un tracé à l'autre. |
+
+| Donnée | Rôle |
+|---|---|
+| `RECUL_NOEUD` | Le nœud d'un faisceau se tient à cette distance de la cible, au plus. |
+| `ECU_BLOCAGE` | — |
+| `CORPS_FAISCEAU` | Une flèche du combat, prête à recevoir ses tracés. |
 
 ## js/table/tableEclairs.js
 

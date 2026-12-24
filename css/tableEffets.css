@@ -38,14 +38,23 @@
 @keyframes lien-apparait{to{opacity:1}}
 @keyframes lien-halo{to{opacity:.3}}
 
-/* Les flèches du combat : un trait fin, qui laisse voir les cartes qu'il
-   traverse. */
-.tf .fl path.tf-fond{fill:none;stroke:var(--bg);stroke-width:3.5;opacity:.45;stroke-linecap:round}
-.tf .fl path{fill:none;stroke-width:1.6;stroke-linecap:round}
-.tf .fl{opacity:.9}
-.tf path.attaque{stroke:var(--bad)} .tf path.bloque{stroke:var(--U)}
-.tf marker path,.tf circle{stroke:none}
-.tf .attaque path,.tf circle.attaque{fill:var(--bad)} .tf .bloque path,.tf circle.bloque{fill:var(--U)}
+/* Les flèches du combat (js/table/tableFaisceaux.js) : des branches fines, qui
+   laissent voir les cartes qu'elles traversent, un tronc qui s'épaissit avec
+   le nombre d'attaquants. Ce qui vient sur soi est franc, le combat des
+   autres s'efface ; un choix pas encore validé est en tirets. */
+.tf .fl{--c:var(--bad)}
+.tf .fl.bloque{--c:var(--U)}
+.tf .fl path{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tf .fl path.tf-fond{stroke:var(--bg);stroke-width:5;opacity:.5}
+.tf .fl.moi path:not(.tf-fond){filter:drop-shadow(0 0 3px var(--bad))}
+.tf .fl.moi .tf-branches{stroke-width:2.6}
+.tf .fl.autrui{opacity:.55}
+.tf .fl.projet :is(.tf-branches,.tf-tronc){stroke-dasharray:7 6}
+.tf .fl.deborde .tf-tronc,.tf .fl.deborde .tf-branches{stroke-dasharray:1 6;stroke-width:2.4!important}
+.tf .fl path.tf-bouclier{fill:var(--c);stroke:var(--bg);stroke-width:1.5}
+.tf .tf-nombre circle{fill:var(--bad);stroke:var(--bg);stroke-width:2}
+.tf .tf-nombre text{fill:var(--bg);font:800 13px/1 var(--mono)}
+.tf marker path{fill:var(--bad);stroke:none}
 .tf .fl.neuf{animation:lien-apparait .25s ease-out backwards}
 
 /* Ce que la pile désigne brille d'or : la carte qui s'active, celle qu'on vise. */

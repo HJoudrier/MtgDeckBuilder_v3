@@ -41,7 +41,9 @@ function objetVue(P, o, cartes) {
     /* Ce que la partie lui a donné : ses mots-clés du moment que la carte ne porte pas d'origine. */
     mots: c.mots, gagnes: c.mots & ~(o.def.mots || 0), malade: estCreature(o) && !o.pret && !(c.mots & MOT.CELERITE),
     attaque: att ? (att.j != null ? {j: att.j} : {pw: att.pw}) : null,
-    bloque: cb && cb.bloqueurs.has(o.id) ? cb.bloqueurs.get(o.id) : null};
+    bloque: cb && cb.bloqueurs.has(o.id) ? cb.bloqueurs.get(o.id) : null,
+    /* Bloqué une fois, un attaquant le reste, même si son bloqueur est mort. */
+    bloquee: !!(cb && cb.bloque.has(o.id))};
 }
 
 /* Une carte d'une zone publique, ou de sa propre main. */
