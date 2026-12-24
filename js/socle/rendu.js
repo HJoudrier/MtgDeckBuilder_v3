@@ -36,6 +36,8 @@ function renderAll() {
   renderSuggestions();
   renderK();
   renderP();
+  renderQ();
+  renderR();
   renduTable();
   scheduleSave();
 }

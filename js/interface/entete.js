@@ -246,6 +246,9 @@ function activerOnglet(cle, opts) {
   /* La nouvelle partie dit ce que le moteur comprend du deck choisi : elle se
      peint, elle aussi, en y arrivant. */
   if (cle === 'jouer' && typeof renderP === 'function') renderP();
+  /* Les deux listes de decks à trouver ne se chargent qu'à leur ouverture. */
+  if (cle === 'precons' && typeof renderQ === 'function') renderQ();
+  if (cle === 'cedh' && typeof renderR === 'function') renderR();
 }
 
 /* Aller à une section, d'où qu'on parte : l'onglet qui la porte s'ouvre, et

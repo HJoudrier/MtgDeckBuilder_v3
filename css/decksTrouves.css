@@ -1,0 +1,38 @@
+/* =====================================================================
+   css/decksTrouves.css — Les préconstruits et le top cEDH (js/decks/decksTrouves.js)
+
+   Des listes qu'on parcourt, longues : la vignette est une ligne, l'image à
+   gauche, pour qu'un téléphone en montre plusieurs à la fois. Aucune couleur en
+   dur, jamais de texte sous douze pixels.
+   ===================================================================== */
+
+.trouve-filtres{display:grid;grid-template-columns:2fr 1fr;gap:var(--sp-3);margin-bottom:var(--sp-2)}
+.trouve-filtres input,.trouve-filtres select{width:100%;min-height:44px}
+.trouve-ext{margin-top:var(--sp-5)}
+.trouve-ext h3{margin:0 0 var(--sp-3);font-family:var(--display);font-size:var(--fs-5)}
+.trouve-ext h3 small{font-size:var(--fs-2);font-weight:400}
+
+.trouves-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--sp-3)}
+.trouve{display:grid;grid-template-columns:112px 1fr;grid-template-rows:1fr auto;gap:0 var(--sp-3);overflow:hidden;
+  border:1px solid var(--line2);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--elev-1)}
+.trouve-illu{grid-row:1/3;position:relative;min-height:132px;background-color:var(--vide-img);background-size:cover;background-position:center 22%}
+.trouve-rang{position:absolute;left:6px;top:6px;min-width:28px;padding:3px 7px;text-align:center;border-radius:var(--r-pill);
+  background:var(--bandeau);color:var(--illu-txt);font-size:var(--fs-2);font-variant-numeric:tabular-nums}
+.trouve-corps{min-width:0;padding:var(--sp-3) var(--sp-3) 0 0;display:flex;flex-direction:column;gap:2px}
+.trouve-corps h4{margin:0;font-size:var(--fs-4);line-height:1.25;overflow-wrap:anywhere}
+.trouve-mana{display:flex;gap:4px;min-height:20px;align-items:center}
+.trouve-gestes{display:flex;flex-wrap:wrap;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3) var(--sp-3) 0}
+@media (pointer:coarse){.trouve-gestes .btn{min-height:44px}}
+.trouve-suite{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-5)}
+.trouve-suite .btn{min-height:44px}
+
+/* La liste d'un deck, en colonnes tant que la fenêtre le permet. */
+.trouve-liste{columns:260px;column-gap:var(--sp-5)}
+.trouve-groupe{break-inside:avoid-column;margin-bottom:var(--sp-4)}
+.trouve-groupe h4{margin:0 0 4px;font-size:var(--fs-3)}
+.trouve-groupe ul{list-style:none;margin:0;padding:0}
+.trouve-groupe li{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-size:var(--fs-3);line-height:1.35;border-bottom:1px solid var(--line)}
+.trouve-groupe li .mono{flex:0 0 22px;text-align:right;color:var(--dim)}
+.trouve-groupe li small{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-1);color:var(--ok-txt);white-space:nowrap}
+
+@media (max-width:480px){.trouve-filtres{grid-template-columns:1fr}}

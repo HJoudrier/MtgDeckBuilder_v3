@@ -20,10 +20,13 @@ css/sections.css    les sections, les décomptes, les jauges, le panneau détail
 css/cartes.css      vignettes, lignes de liste, recherche d'une section
 css/fenetres.css    la fenêtre modale commune et ce qu'elle accueille
 css/decks.css       la page Decks, la liste d'achats, le mana du deck
+css/decksTrouves.css  les préconstruits et le top cEDH
 css/simulation.css  la section Simulation
 css/table.css       styles de la table interactive (avec tableFront.css, tableLecture.css, tableBilan.css et tableEffets.css)
 css/analyse.css     styles de l'onglet Analyse
 css/utilitaires.css l'échelle d'espacement en classes (`.mt-2`, `.gap-2`…), chargée la dernière
+donnees/precons.js  les decks vendus par Wizards, **généré** ; lu seulement à l'ouverture de sa page
+outils/genPrecons.js  écrit donnees/precons.js depuis un relevé public (à relancer quand une extension sort)
 outils/genDoc.js    écrit doc/fonctions.md à partir des sources
 outils/compareLectures.js  confronte les deux lectures du graphe sur un dépôt de Forge cloné
 outils/verifLangues.js  les deux dictionnaires se tiennent-ils, et que reste-t-il écrit en dur
@@ -553,6 +556,9 @@ js/                 modules, chargés dans cet ordre :
 
   — les sections —
   decks/decksSection.js                  les sections « Mes decks » et « Decks externes » : les vignettes
+  decks/decksTrouves.js                  un deck trouvé ailleurs : sa vignette, sa liste, son ajout parmi les externes
+  decks/precons.js                       la section « Préconstruits » : les decks vendus par Wizards
+  decks/topCedh.js                       la section « EDHREC » : les cent commandants du cEDH et leur deck moyen
   decks/decksIllustration.js             la carte qui illustre un deck (choix, commandant, carte phare) et la pose de son image
   decks/decksResume.js                   ce que porte une vignette de deck : couleurs, valeur, dernière synergie et dernier palier
   collection/wishlistSection.js          la section « Liste d'achats »
@@ -653,6 +659,7 @@ js/                 modules, chargés dans cet ordre :
 
   — les gestes —
   decks/gestesDecks.js                   créer, ouvrir, configurer, dupliquer, supprimer un deck
+  decks/gestesTrouves.js                 les gestes des préconstruits et du top cEDH
   collection/gestesStats.js              charger les thèmes, déplier un bloc, ouvrir et lancer le générateur
   collection/gestesAcquisition.js        commander, recevoir, annuler une acquisition
   decks/gestesVue.js                     fermer, cocher une couleur, changer d'onglet
@@ -718,8 +725,8 @@ js/                 modules, chargés dans cet ordre :
   socle/app.js                           l'aiguillage et le démarrage
 ```
 
-Les treize sections de la page se répartissent en douze onglets, et les douze onglets en cinq **espaces**
-(`ESPACES`, `js/socle/espaces.js`) : **Collection** (Cartes, Statistiques, Achats), **Decks** (Mes decks, Externes), **Construire** (Liste,
+Les quinze sections de la page se répartissent en quatorze onglets, et les quatorze onglets en cinq **espaces**
+(`ESPACES`, `js/socle/espaces.js`) : **Collection** (Cartes, Statistiques, Achats), **Decks** (Mes decks, Externes, Préconstruits, EDHREC), **Construire** (Liste,
 Analyse), **Suggestions** (Graphe, EDHREC, Catalogue) et **Jouer**. Neuf onglets à plat ne tenaient
 pas dans une barre : sur un téléphone, quatre restaient cachés derrière un défilement que rien ne
 signalait. La barre des espaces est fixe en bas jusqu'à 640 px, devient un rail à gauche au-delà, et
@@ -986,6 +993,16 @@ d'achats.** Un deck externe ne demande rien (`demandesTousDecks()`, `js/collecti
 compte pas l'acheter —, son budget n'entre pas dans les plafonds, et sa vignette dit combien de ses cartes sont
 hors de la collection, non combien il y a à acheter. Le basculer d'un côté à l'autre rend ou retire sa demande à
 la liste, sans autre geste.
+
+**Où trouver un deck** (`js/decks/decksTrouves.js`). Deux sous-onglets de « Decks » listent des decks qu'on n'a pas : « Préconstruits »
+(`js/decks/precons.js`) et « EDHREC » (`js/decks/topCedh.js`). Aucun n'entre dans `S` tant qu'on ne l'ajoute pas ; ajouté, c'est un deck externe
+comme un autre. Les deux pages ne se peignent que sous les yeux : trente ou cent illustrations se demanderaient sinon au réseau à chaque
+`renderAll()`. **Les préconstruits sont livrés avec l'atelier** (`donnees/precons.js`, un demi-mégaoctet) plutôt que téléchargés : leur source pèse
+près de trente mégaoctets, et ces listes ne changent jamais. Le fichier se charge par une balise `<script>` posée à la première
+ouverture — `fetch()` ne lit pas un fichier voisin quand l'atelier est ouvert sans serveur. `node outils/genPrecons.js` le réécrit ; il n'y garde que
+les produits qui sont des decks à jouer, par une liste blanche. **EDHREC ne classe pas des decks mais des commandants** : le top cEDH ouvre
+donc le *deck moyen* que le site publie pour chacun. Le classement se garde une semaine (`top-cedh`), un deck moyen ne se demande qu'au
+moment où on le regarde.
 
 **L'illustration d'un deck** (`js/decks/decksIllustration.js`). Chaque deck a une image : le cadrage `art_crop` d'une de ses cartes.
 `d.illustration` (le nom d'une carte, rangé, synchronisé — `DECK_CHAMPS_SIMPLES` — et réglé dans la fenêtre de configuration) l'emporte ; sans choix, c'est
