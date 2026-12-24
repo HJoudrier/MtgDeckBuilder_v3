@@ -47,4 +47,13 @@ Object.assign(VERSION_FR, {
   'bilan.manaAide': "Dégâts : ceux infligés aux joueurs. Mana : dépensé sur ce que les sources offraient à ses propres tours.",
   'bilan.cartes': "Les cartes qui ont le plus frappé",
   'bilan.blessures': {un: "{n} blessure", plusieurs: "{n} blessures"},
+  'lien.cibles': {un: "{n} cible", plusieurs: "{n} cibles"},
+  'lien.unObjet': "une carte",
+  'lien.attaque': "Attaque {nom}",
+  'lien.bloquee': "Bloquée",
+  'lien.bloqueePar': "Bloquée par {noms}",
+  'lien.bloque': "Bloque {noms}",
+  'lien.attaqueePar': "Attaquée par {noms}",
+  'lien.vise': "Vise {noms}",
+  'lien.viseePar': "Visée par {nom}, de {qui}",
 });

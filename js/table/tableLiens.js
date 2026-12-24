@@ -58,3 +58,62 @@ function combatTable(v) {
   });
   return {attaques, blocs, arretes};
 }
+
+/* ---------- Choisir une cible en la voyant ---------- */
+
+/* La question de cibles qui se joue sur la table : au moins une réponse est
+   un joueur, ou un permanent du champ. Rien sinon — on ne va pas assombrir
+   la table pour une carte à prendre dans un cimetière. */
+function cibleSurTable(v) {
+  const q = TABLE.question;
+  if (!q || q.q !== 'cibles') return null;
+  const champ = new Set(v.champ.map(o => o.id));
+  return q.options.some(o => o && (o.j != null || champ.has(o.id))) ? q : null;
+}
+
+/* Combien de cibles possibles chez ce joueur, lui compris : ce que son
+   onglet annonce quand il est sur une autre page de l'Arène. */
+function ciblesChez(j, v) {
+  const q = cibleSurTable(v);
+  return q ? q.options.filter(o => o && (o.j === j || (o.id != null && (v.champ.find(x => x.id === o.id) || {}).ctrl === j))).length : 0;
+}
+
+/* Les cibles déjà choisies, reliées à la carte qui les vise : quand il en
+   faut plusieurs, on voit ce qu'on désigne avant de valider. */
+function liensCiblage() {
+  const v = TABLE.vue, q = v && cibleSurTable(v);
+  if (!q || !q.contexte) return [];
+  const de = {id: q.contexte.resout && v.resolvant ? v.resolvant.id : ID_CONTEXTE};
+  return [...selDe(q).choix].map(i => q.options[i]).filter(Boolean).map(o => ({de, a: o.j != null ? {j: o.j} : {id: o.id}, genre: 'cible', projet: true}));
+}
+
+/* ---------- Dire les traits en mots ---------- */
+
+/* Cette carte est-elle au bout d'un trait ? */
+function estReliee(id, v) {
+  if (!v) return false;
+  const c = combatTable(v);
+  return c.attaques.has(id) || c.blocs.some(b => b.de === id || b.a === id) || [...c.attaques.values()].some(x => x.a.id === id) ||
+    liensPile(v).some(l => l.de.id === id || l.a.id === id);
+}
+
+/* Qui cette carte attaque, bloque ou vise, et qui s'en prend à elle : les
+   traits qu'elle porte, une ligne chacun. */
+function liensEnMots(o, v) {
+  const c = combatTable(v), pile = elementsPile(v).map(e => e.it), l = [];
+  const nom = id => { const x = v.champ.find(y => y.id === id) || pile.find(y => y.id === id); return x ? nomAffiche(x.nom) : t('lien.unObjet'); };
+  const ref = r => r.j != null ? (v.joueurs[r.j] || {}).nom : nom(r.id);
+  const liste = ids => ids.map(nom).join(', ');
+  const att = c.attaques.get(o.id), moiPile = pile.find(x => x.id === o.id);
+  if (att) l.push(t('lien.attaque', {nom: ref(att.a)}));
+  const par = c.blocs.filter(b => b.a === o.id).map(b => b.de), bloque = c.blocs.filter(b => b.de === o.id).map(b => b.a);
+  if (par.length) l.push(t('lien.bloqueePar', {noms: liste(par)})); else if (o.bloquee) l.push(t('lien.bloquee'));
+  if (bloque.length) l.push(t('lien.bloque', {noms: liste(bloque)}));
+  const contre = [...c.attaques.values()].filter(x => x.a.id === o.id).map(x => x.o.id);
+  if (contre.length) l.push(t('lien.attaqueePar', {noms: liste(contre)}));
+  if (moiPile && (moiPile.refs || []).length) l.push(t('lien.vise', {noms: moiPile.refs.map(ref).join(', ')}));
+  pile.filter(x => x.id !== o.id && (x.refs || []).some(r => r.id === o.id)).forEach(x => l.push(t('lien.viseePar', {nom: nomAffiche(x.nom), qui: (v.joueurs[x.ctrl] || {}).nom})));
+  return l;
+}
+
+const liensLoupeHTML = (o, v) => { const l = liensEnMots(o, v); return l.length ? `<ul class="tl-liens">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; };

@@ -41,32 +41,32 @@ function couloir(J, v) {
   const c = rangsDe(J, v), o = {mode: 'vignette'}, sep = '<i class="co-sep"></i>';
   const corps = c.cmd.map(x => tuile(x, v, o)).join('') + suiteTuiles(c.front, v, o) +
     (c.autres.length ? sep + suiteTuiles(c.autres, v, o) : '') + (c.terrains.length ? sep + suiteTuiles(c.terrains, v, o) : '');
-  return `<section class="co-couloir${v.actif === J.i ? ' actif' : ''}">${cartouche(J, v)}${rangee('co' + J.i, corps)}</section>`;
+  return `<section class="co-couloir${v.actif === J.i ? ' actif' : ''}" data-camp="${J.i}">${cartouche(J, v)}${rangee('co' + J.i, corps)}</section>`;
 }
 
 function areneAdversaires(v) {
   const adv = adversairesDe(v);
   const page = Math.min(TABLE.page || 0, adv.length - 1);
   const onglets = adv.length > 1 ? `<div class="ar-onglets">${adv.map((J, k) => {
-    const e = etatJoueur(J.i);
+    const e = etatJoueur(J.i), nc = k === page ? 0 : ciblesChez(J.i, v);
     return `<button type="button" class="ar-onglet${k === page ? ' vu' : ''}${v.actif === J.i ? ' actif' : ''}${v.prio === J.i ? ' prio' : ''}${J.elimine ? ' elimine' : ''}${e ? ' ' + e : ''}"
       data-act="tPage" data-i="${k}" data-ancre-j="${J.i}"><span class="tj-vie">${J.vie}</span><span class="ar-nom">${esc(J.nom)}</span>
-      <span class="tj-c"><i class="tj-dos"></i>${J.main}</span></button>`;
+      <span class="tj-c"><i class="tj-dos"></i>${J.main}</span>${nc ? `<span class="ar-cibles">${t('lien.cibles', {n: nc})}</span>` : ''}</button>`;
   }).join('')}</div>` : '';
   return onglets + `<div class="ar-pages" data-defile="ar-pages">${adv.map(J =>
-    `<section class="ar-page">${cartouche(J, v)}${champDeuxRangs(J, v, 'ar' + J.i)}</section>`).join('')}</div>`;
+    `<section class="ar-page" data-camp="${J.i}">${cartouche(J, v)}${champDeuxRangs(J, v, 'ar' + J.i)}</section>`).join('')}</div>`;
 }
 
 /* Un adversaire replié : ses menaces en miniatures, et ce qu'une question
    désigne chez lui ; le reste en nombres. */
 function cartoucheTour(J, v) {
   const c = rangsDe(J, v);
-  if (TABLE.deplie === J.i) return `<section class="tt-joueur ouvert">${cartouche(J, v)}
+  if (TABLE.deplie === J.i) return `<section class="tt-joueur ouvert" data-camp="${J.i}">${cartouche(J, v)}
     <button type="button" class="btn sm tt-plier" data-act="tDeplie" data-j="${J.i}">${t('disp.replier')} ▴</button>${champDeuxRangs(J, v, 'tt' + J.i)}</section>`;
   const designes = [...c.autres, ...c.terrains].filter(o => etatChoix(o.id));
   const menaces = suiteTuiles([...c.front, ...designes], v, {mode: 'vignette', classe: 'mini'});
   const eng = c.terrains.filter(o => o.engage).length;
-  return `<section class="tt-joueur${v.actif === J.i ? ' actif' : ''}">${cartouche(J, v)}
+  return `<section class="tt-joueur${v.actif === J.i ? ' actif' : ''}" data-camp="${J.i}">${cartouche(J, v)}
     <div class="tt-menaces">${c.cmd.map(x => tuile(x, v, {mode: 'vignette', classe: 'mini'})).join('')}${menaces || `<span class="small muted">${t('disp.aucuneCreature')}</span>`}</div>
     <button type="button" class="tt-resume" data-act="tDeplie" data-j="${J.i}">${t('disp.terrains', {n: c.terrains.length})}${
       eng ? ' ' + t('disp.dontEngages', {n: eng}) : ''}${c.autres.length ? ' · ' + t('disp.autres', {n: c.autres.length}) : ''} <b>▾</b></button></section>`;

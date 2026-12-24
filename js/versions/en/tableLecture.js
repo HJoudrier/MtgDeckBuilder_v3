@@ -47,4 +47,13 @@ Object.assign(VERSION_EN, {
   'bilan.manaAide': "Damage: dealt to players. Mana: spent, out of what the sources offered on the player's own turns.",
   'bilan.cartes': "The cards that hit hardest",
   'bilan.blessures': "{n} damage",
+  'lien.cibles': {un: "{n} target", plusieurs: "{n} targets"},
+  'lien.unObjet': "a card",
+  'lien.attaque': "Attacking {nom}",
+  'lien.bloquee': "Blocked",
+  'lien.bloqueePar': "Blocked by {noms}",
+  'lien.bloque': "Blocking {noms}",
+  'lien.attaqueePar': "Attacked by {noms}",
+  'lien.vise': "Targeting {noms}",
+  'lien.viseePar': "Targeted by {nom}, from {qui}",
 });

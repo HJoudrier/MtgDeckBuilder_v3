@@ -41,6 +41,8 @@ function rectVisible(el) {
 function ancreDe(ref, v) {
   const t = document.getElementById('table');
   const essaie = sel => { for (const el of t.querySelectorAll(sel)) { if (el.closest('[data-region="question"], [data-region="main"], [data-region="couche"]')) continue; const r = rectVisible(el); if (r) return r; } return null; };
+  /* La carte dont parle la question n'est que dans son bandeau (js/table/tableQuestions.js). */
+  if (ref.id === ID_CONTEXTE) { const c = t.querySelector(`[data-region="question"] [data-loupe="${ID_CONTEXTE}"]`); return c && rectVisible(c); }
   if (ref.j != null) return essaie(`[data-ancre-j="${ref.j}"]`);
   /* Une carte fondue dans un groupe de jumelles est là où est le groupe. */
   const r = essaie(`[data-loupe="${ref.id}"]`) || essaie(`[data-groupe~="${ref.id}"]`);
@@ -112,8 +114,8 @@ const CORPS_LIEN = '<path class="lien-halo" filter="url(#tf-voile)"/><path class
   + '<path class="lien-arc" pathLength="1"/><path class="lien-arc2" pathLength="1"/><path class="lien-branches"/></g><path class="lien-flux"/>';
 
 function traceLiens(calque, v, vus) {
-  const autour = new Map();
-  liensPile(v).forEach(l => {
+  const autour = new Map(), isole = APPUI.isole;
+  [...liensPile(v), ...liensCiblage()].forEach(l => {
     const a = ancreDe(l.de, v), b = ancreDe(l.a, v);
     if (!a || !b) return;
     const cleB = cleRefTrait(l.a), n = autour.get(cleB) || 0, d = cheminLien(a, b, 4 + n * 4, n, l.a.j != null);
@@ -121,7 +123,7 @@ function traceLiens(calque, v, vus) {
     autour.set(cleB, n + 1);
     const t = traitGarde(`${l.genre}:${cleRefTrait(l.de)}>${cleB}`, calque, CORPS_LIEN, vus);
     t.dore = true;
-    t.g.setAttribute('class', `tf-lien ${l.genre}${t.neuf ? ' neuf' : ''}${l.faible ? ' faible' : ''}`);
+    t.g.setAttribute('class', `tf-lien ${l.genre}${t.neuf ? ' neuf' : ''}${l.faible ? ' faible' : ''}${l.projet ? ' projet' : ''}${isole != null && l.de.id !== isole && l.a.id !== isole ? ' cache' : ''}`);
     t.g.querySelectorAll('.lien-halo, .lien-fond, .lien-flux').forEach(p => p.setAttribute('d', d));
     eclairBase(t, d);
   });

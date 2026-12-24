@@ -57,6 +57,23 @@
 .tf marker path{fill:var(--bad);stroke:none}
 .tf .fl.neuf{animation:lien-apparait .25s ease-out backwards}
 
+/* Attaquer en tirant (js/table/tableAttaque.js). Le doigt posé sur une créature
+   laisse au navigateur le défilement de côté, et prend le reste. */
+body.table-attaquer #table [data-region="moi"] .tc:is(.choix,.choisi){touch-action:pan-x;cursor:grab}
+.tf .fl.geste .tf-tronc{stroke-width:3.5!important}
+.tf .fl.geste.vers-rien{opacity:.5}
+.att-cible:is([data-camp],[data-ancre-j]){outline:2px dashed var(--bad-line);outline-offset:-2px;border-radius:var(--r)}
+.att-survol:is([data-camp],[data-ancre-j]){outline:3px solid var(--bad)}
+.tc.att-cible .tc-corps{box-shadow:0 0 0 3px var(--bad-line)}
+.tc.att-survol .tc-corps{box-shadow:0 0 0 4px var(--bad),0 0 16px var(--bad)}
+
+/* Choisir une cible (js/table/tableLiens.js) : ce qu'on ne peut pas viser
+   s'assombrit ; un onglet annonce les cibles qu'on ne voit pas. */
+.table.en-ciblage :is([data-region="adv"],[data-region="moi"],[data-region="main"]) .tc:not(.choix):not(.choisi){filter:brightness(.55) saturate(.5)}
+.ar-cibles{flex:0 0 auto;padding:1px 7px;border-radius:var(--r-pill);background:var(--brass);color:var(--sur-brass);font-size:var(--fs-1);font-weight:700;white-space:nowrap}
+.tf .tf-lien.cache{opacity:0}
+.tl-liens{margin:0;padding-left:18px;font-size:var(--fs-2);color:var(--txt-vif)}
+
 /* Ce que la pile désigne brille d'or : la carte qui s'active, celle qu'on vise. */
 .tc.active .tc-corps{animation:tc-active 1.1s ease-in-out infinite}
 @keyframes tc-active{50%{box-shadow:0 0 0 3px var(--brass),0 0 16px 4px var(--brass)}}

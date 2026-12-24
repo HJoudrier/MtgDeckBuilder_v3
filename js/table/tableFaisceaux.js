@@ -31,17 +31,19 @@ function bordVers(r, p, air = 2) {
   return {x: c.x + dx * k, y: c.y + dy * k};
 }
 
-/* Les attaques, réunies par cible, et les blocages. */
+/* Les attaques, réunies par cible, et les blocages. Une carte qu'on tient
+   sous le doigt (js/table/tableLoupe.js) n'en laisse voir que les siens. */
 function faisceauxTable(v) {
-  const c = combatTable(v), par = new Map();
+  const c = combatTable(v), par = new Map(), garde = (...ids) => APPUI.isole == null || ids.includes(APPUI.isole);
   c.attaques.forEach(({o, a, projet}) => {
+    if (!garde(o.id, a.id)) return;
     const arrete = c.arretes.has(o.id);
     if (arrete && !((o.mots || 0) & MOT.PIETINEMENT)) return;
     const cle = `${arrete ? 'deborde' : 'attaque'}:${o.ctrl}>${cleRefTrait(a)}`;
     const f = par.get(cle) || par.set(cle, {cle, a, des: [], projet, deborde: arrete, pour: a.j === v.moi || (a.j == null && (v.champ.find(x => x.id === a.id) || {}).ctrl === v.moi) ? 'moi' : o.ctrl === v.moi ? 'mien' : 'autrui'}).get(cle);
     f.des.push(o.id);
   });
-  return {faisceaux: [...par.values()], blocs: c.blocs};
+  return {faisceaux: [...par.values()], blocs: c.blocs.filter(l => garde(l.de, l.a))};
 }
 
 /* Où les branches se rejoignent : près de la cible, sur la ligne qui y mène

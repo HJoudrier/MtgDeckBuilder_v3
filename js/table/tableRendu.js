@@ -146,6 +146,7 @@ function renduTable() {
   el.hidden = !TABLE.ouverte;
   document.body.classList.toggle('table-ouverte', TABLE.ouverte);
   document.body.classList.toggle('table-bloquer', !!(TABLE.ouverte && TABLE.question && TABLE.question.q === 'bloqueurs'));
+  document.body.classList.toggle('table-attaquer', !!(TABLE.ouverte && TABLE.question && TABLE.question.q === 'attaquants'));
   const pleine = html => { el.className = 'table'; el.innerHTML = html; REPEINT.charpente = ''; TABLE.vuePeinte = null; posePile(null); };
   /* Hors partie, la table est fermée, et le salon vit dans la page « Jouer » :
      ce qui le change — un invité qui répond — la repeint. */
@@ -153,7 +154,7 @@ function renduTable() {
   if (TABLE.phase === 'rejoindre' && typeof rejoindreHTML === 'function') return pleine(rejoindreHTML());
   const v = TABLE.vue;
   if (!v) return pleine(`<div class="tb-attente">${t('table.preparation')}</div>`);
-  el.className = 'table en-partie disp-' + dispositionTable() + (v.joueurs.length > 2 ? ' multi' : '');
+  el.className = 'table en-partie disp-' + dispositionTable() + (v.joueurs.length > 2 ? ' multi' : '') + (cibleSurTable(v) ? ' en-ciblage' : '');
   suisActif(v);
   /* Les cartes sont mesurées avant le repeint, pour voyager après ; le
      tunnel de la pile reprend sa place, et les flèches se tracent avant le
