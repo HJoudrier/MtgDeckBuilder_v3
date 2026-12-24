@@ -97,6 +97,8 @@ body.table-ouverte{overflow:hidden}
 .tq-rev-titre{margin-top:4px}
 .tc.vise .tc-corps{box-shadow:0 0 0 2px var(--bad-line);opacity:.75}
 .tc.attaque .tc-corps{box-shadow:0 0 0 2px var(--bad),0 0 10px var(--bad-a)}
+/* Bloqué, un attaquant ne menace plus personne : son cadre passe au bleu du bouclier. */
+.tc.attaque.bloquee .tc-corps{box-shadow:0 0 0 2px var(--U)}
 .tc.attaque.choisi .tc-corps,.tc.attaque.choix .tc-corps{box-shadow:0 0 0 3px var(--bad),0 0 12px var(--bad)}
 
 /* Bloquer en glissant (js/table/tableBloque.js) : la créature tenue s'efface à sa

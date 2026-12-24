@@ -93,7 +93,7 @@ function planCoups(av, ap) {
 /* La carte d'un permanent sur la table, ou celle qu'on retient sur le calque. */
 function carteCoup(id, c) {
   if (c.noeuds.has(String(id))) return c.noeuds.get(String(id)).el;
-  const el = document.querySelector(`#table :is([data-region="adv"],[data-region="moi"]) .tc[data-id="${id}"]`);
+  const el = document.querySelector(`#table :is([data-region="adv"],[data-region="moi"]) .tc:is([data-id="${id}"],[data-groupe~="${id}"])`);
   return el && rectVisible(el) ? el : null;
 }
 

@@ -143,7 +143,7 @@ function descPileHTML(v, e, k, n) {
     <div class="tpi-meta"><span class="pill">${esc(it.genreLibelle)}</span> ${qui}${it.kicked ? ' · ' + t('variante.kicker') : ''}${it.x ? ' · X = ' + it.x : ''}</div>
     ${it.texte ? `<div class="tpi-texte">${esc(t(it.texte))}</div>` : ''}
     ${it.permanent ? `<div class="tpi-note">${t('pile.entre')}</div>` : ''}
-    ${it.cibles && it.cibles.length ? `<div class="tpi-cible">→ ${esc(it.cibles.join(', '))}</div>` : ''}${geste}`;
+    ${it.cibles && it.cibles.length ? `<div class="tpi-cible${(it.refs || []).some(r => campLien(it, r, v) === 'contre') ? ' contre' : ''}">→ ${esc(it.cibles.join(', '))}</div>` : ''}${geste}`;
 }
 
 /* Pendant une résolution, la table s'assombrit, sauf ce que l'objet touche :

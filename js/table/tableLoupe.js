@@ -14,10 +14,13 @@
 /* L'identifiant de la carte du contexte d'une question : jamais celui d'un objet de la partie. */
 const ID_CONTEXTE = -1;
 
-const APPUI = {t: null, x: 0, y: 0, ouvert: 0};
-const APPUI_MS = 380;
+const APPUI = {t: null, x: 0, y: 0, ouvert: 0, isole: null, tenu: false};
+const APPUI_MS = 380, ISOLE_MS = 140;
 
-/* Un doigt se pose : s'il reste sur la carte, elle s'ouvre en grand. */
+/* Un doigt se pose : s'il reste sur la carte, elle s'ouvre en grand. Une
+   carte prise dans le combat ou visée par la pile montre d'abord ses seuls
+   traits, tant que le doigt la tient — la loupe les cacherait —, et s'ouvre
+   quand il se lève. */
 function appuiDebut(ev) {
   appuiAnnule();
   if (!TABLE.ouverte || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
@@ -25,19 +28,32 @@ function appuiDebut(ev) {
   if (!el) return;
   const id = +el.dataset.loupe;
   APPUI.x = ev.clientX; APPUI.y = ev.clientY;
-  APPUI.t = setTimeout(() => { APPUI.t = null; APPUI.ouvert = Date.now(); ouvreLoupe(id); }, APPUI_MS);
+  const pose = Date.now();
+  APPUI.t = estReliee(id, TABLE.vue) ? setTimeout(() => {
+    APPUI.t = setTimeout(() => { APPUI.t = null; APPUI.tenu = true; vibreTable('tic'); }, Math.max(0, APPUI_MS - (Date.now() - pose)));
+    isoleLiens(id);
+  }, ISOLE_MS) : setTimeout(() => { APPUI.t = null; APPUI.ouvert = Date.now(); ouvreLoupe(id); }, APPUI_MS);
+}
+
+/* Ne plus montrer que les traits d'une carte, ou de nouveau tous. */
+function isoleLiens(id) {
+  if (APPUI.isole === id) return;
+  APPUI.isole = id;
+  traceFleches();
 }
 
 /* Le doigt glisse : c'est un défilement, pas un appui. */
 function appuiBouge(ev) {
-  if (APPUI.t && Math.hypot(ev.clientX - APPUI.x, ev.clientY - APPUI.y) > 10) appuiAnnule();
+  if ((APPUI.t || APPUI.tenu) && Math.hypot(ev.clientX - APPUI.x, ev.clientY - APPUI.y) > 10) appuiAnnule();
 }
 
-function appuiAnnule() { clearTimeout(APPUI.t); APPUI.t = null; }
+function appuiAnnule() { clearTimeout(APPUI.t); APPUI.t = null; APPUI.tenu = false; isoleLiens(null); }
 
 /* Le doigt se lève après un appui long : le clic qui suit est avalé. */
 function appuiFin() {
+  const id = APPUI.tenu ? APPUI.isole : null;
   appuiAnnule();
+  if (id != null) { APPUI.ouvert = Date.now(); ouvreLoupe(id); }
   if (APPUI.ouvert) APPUI.ouvert = Date.now();
 }
 
@@ -53,6 +69,7 @@ function clicAvale() {
 function loupeContextuelle(ev) {
   const el = TABLE.ouverte && ev.target.closest && ev.target.closest('#table [data-loupe]');
   if (!el) return false;
+  if (APPUI.isole != null) return true;
   if (TABLE.loupe == null) {
     if (APPUI.t) APPUI.ouvert = Date.now();
     appuiAnnule();
@@ -91,8 +108,6 @@ function etatEnMots(o, v) {
   Object.keys(o.marq || {}).forEach(k => { if (o.marq[k]) m.push(`${NOMS_MARQUEURS[k] || k} ×${o.marq[k]}`); });
   if (o.engage) m.push(t('loupe.engagee'));
   if (o.malade) m.push(t('loupe.mal'));
-  if (o.attaque) m.push(t('loupe.attaque', {nom: o.attaque.j != null && v.joueurs[o.attaque.j] ? v.joueurs[o.attaque.j].nom : t('loupe.unPlaneswalker')}));
-  if (o.bloque != null) m.push(t('loupe.bloque'));
   if (o.cmd) m.push(t('loupe.commandant'));
   if (o.jeton) m.push(t('loupe.jeton'));
   return m.join(' · ');
@@ -146,7 +161,7 @@ function loupeHTML(v) {
         <div class="tl-titre"><b${titreNomAnglais(nomVu)}>${esc(nomAffiche(nomVu))}</b> ${String(f.cout || '').replace(/\{([^}]+)\}/g, (_, s) => symIcon(s, 'sm'))}</div>
         <div class="small muted">${esc(typeAffiche(nomVu, f.type || ''))}${pt ? ' · <b class="tl-pt">' + pt + '</b>' : ''}${!retournee && o.marq && o.marq.loyaute != null ? ' · ' + NOMS_MARQUEURS.loyaute + ' ' + o.marq.loyaute : ''}</div>
         ${etat && !retournee ? `<div class="small tl-etat">${esc(etat)}</div>` : ''}
-        ${retournee ? '' : motsLoupeHTML(o)}
+        ${retournee ? '' : liensLoupeHTML(o, v) + motsLoupeHTML(o)}
         <div class="small tl-oracle">${texteOracleHTML(texteAffiche(nomVu, f.texte || ''))}</div>
         ${f.couv && f.couv !== 'complete' ? `<div class="small muted">${esc(t('loupe.couv', {etat: t('couv.' + f.couv)}))}</div>` : ''}
         ${f.src === 'oracle' || f.src === 'manuel' ? `<div class="small muted">${esc(t('loupe.src.' + f.src))}</div>` : ''}

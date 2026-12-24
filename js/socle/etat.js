@@ -215,6 +215,8 @@ const S = {
      ordinateur non. Le son est coupé au départ. */
   table: {nom: '', deck: '', sieges: [], adresse: '', disposition: 'arene', vitesse: 'normale', paiementManuel: false,
     son: false, vibre: true, mouvements: true,
+    /* Les liens de la pile : `vif`, `calme` ou `trait` (js/table/tableEclairs.js). */
+    liens: 'calme',
     /* `null` : la partie suit le réglage de l'atelier (`S.surcouche`). */
     surcouche: null},
   arrets: {}

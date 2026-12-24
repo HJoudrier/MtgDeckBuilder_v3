@@ -108,6 +108,10 @@ function menuHTML() {
       <div class="row"><b>${t('menu.effets')}</b></div>
       <div class="row tm-vitesse">${EFFETS_TABLE.map(([k, nom]) => `<button type="button" class="btn sm" data-act="tEffet" data-d="${k}"
         aria-pressed="${!!S.table[k]}">${nom}</button>`).join('')}</div>
+      <div class="row"><b>${t('menu.liens')}</b></div>
+      <div class="row tm-vitesse">${LIENS_TABLE.map(k => `<button type="button" class="btn sm" data-act="tLiens" data-d="${k}"
+        aria-pressed="${k === styleLiens()}">${t('menu.liens.' + k)}</button>`).join('')}</div>
+      <div class="small muted">${t('menu.liensAide')}</div>
       ${langue() !== 'fr' ? '' : `<div class="row"><b>${t('menu.surcouche')}</b></div>
       <div class="row tm-vitesse">${[[true, t('menu.surcoucheTraduites')], [false, t('menu.surcoucheOriginales')]].map(([k, nom]) => `<button type="button" class="btn sm" data-act="tSurcouche" data-d="${k ? 1 : 0}"
         aria-pressed="${k === surcoucheActive('table')}">${nom}</button>`).join('')}</div>
@@ -146,6 +150,7 @@ function renduTable() {
   el.hidden = !TABLE.ouverte;
   document.body.classList.toggle('table-ouverte', TABLE.ouverte);
   document.body.classList.toggle('table-bloquer', !!(TABLE.ouverte && TABLE.question && TABLE.question.q === 'bloqueurs'));
+  document.body.classList.toggle('table-attaquer', !!(TABLE.ouverte && TABLE.question && TABLE.question.q === 'attaquants'));
   const pleine = html => { el.className = 'table'; el.innerHTML = html; REPEINT.charpente = ''; TABLE.vuePeinte = null; posePile(null); };
   /* Hors partie, la table est fermée, et le salon vit dans la page « Jouer » :
      ce qui le change — un invité qui répond — la repeint. */
@@ -153,7 +158,7 @@ function renduTable() {
   if (TABLE.phase === 'rejoindre' && typeof rejoindreHTML === 'function') return pleine(rejoindreHTML());
   const v = TABLE.vue;
   if (!v) return pleine(`<div class="tb-attente">${t('table.preparation')}</div>`);
-  el.className = 'table en-partie disp-' + dispositionTable() + (v.joueurs.length > 2 ? ' multi' : '');
+  el.className = 'table en-partie disp-' + dispositionTable() + (v.joueurs.length > 2 ? ' multi' : '') + (cibleSurTable(v) ? ' en-ciblage' : '');
   suisActif(v);
   /* Les cartes sont mesurées avant le repeint, pour voyager après ; le
      tunnel de la pile reprend sa place, et les flèches se tracent avant le

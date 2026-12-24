@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2922 fonctions**, 698 modules, 4683 Ko de JavaScript.
+**2948 fonctions**, 701 modules, 4705 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -27,8 +27,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/magic.js`](#jsversionsfrmagicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
 | [`versions/fr/moteur.js`](#jsversionsfrmoteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 338 |
 | [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 172 |
-| [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 242 |
-| [`versions/fr/tableLecture.js`](#jsversionsfrtablelecturejs) | Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 51 |
+| [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 240 |
+| [`versions/fr/tableLecture.js`](#jsversionsfrtablelecturejs) | Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 65 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversionsenanalyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -45,8 +45,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/magic.js`](#jsversionsenmagicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
 | [`versions/en/moteur.js`](#jsversionsenmoteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 338 |
 | [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 172 |
-| [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 242 |
-| [`versions/en/tableLecture.js`](#jsversionsentablelecturejs) | Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 51 |
+| [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 240 |
+| [`versions/en/tableLecture.js`](#jsversionsentablelecturejs) | Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 65 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`graphe/effets.js`](#jsgrapheeffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
@@ -63,7 +63,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/impressions.js`](#jscartesimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 9 | 96 |
 | [`cartes/cartes.js`](#jscartescartesjs) | La base de cartes et ses index | 20 | 231 |
 | [`graphe/liens.js`](#jsgrapheliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
-| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 224 |
+| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 226 |
 | [`collection/collectionDates.js`](#jscollectioncollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 156 |
 | [`decks/decks.js`](#jsdecksdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 204 |
 | [`decks/archetypesSets.js`](#jsdecksarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 175 |
@@ -125,7 +125,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuPartie.js`](#jsjeujeupartiejs) | Une partie, du mélange à la fin | 4 | 79 |
 | [`jeu/jeuPilote.js`](#jsjeujeupilotejs) | Dérouler une partie, question après question | 6 | 99 |
 | [`jeu/jeuCopie.js`](#jsjeujeucopiejs) | Copier une partie, et la reprendre | 7 | 118 |
-| [`jeu/jeuVue.js`](#jsjeujeuvuejs) | Ce qu'un joueur voit de la partie | 10 | 179 |
+| [`jeu/jeuVue.js`](#jsjeujeuvuejs) | Ce qu'un joueur voit de la partie | 10 | 181 |
 | [`jeu/jeuPileExplique.js`](#jsjeujeupileexpliquejs) | Dire ce qui est sur la pile, et ce qui se résout | 7 | 99 |
 | [`jeu/jeuArrets.js`](#jsjeujeuarretsjs) | Quand demander à un joueur humain | 2 | 33 |
 | [`forge/lecture/forgeValide.js`](#jsforgelectureforgevalidejs) | Le langage de filtres de Forge | 13 | 312 |
@@ -678,16 +678,19 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/cartesFr.js`](#jscartescartesfrjs) | Les cartes en français : nom, type et texte imprimés | 15 | 193 |
 | [`table/tableImages.js`](#jstabletableimagesjs) | Le visuel d'une carte, à la table | 3 | 51 |
 | [`table/tableMotsCles.js`](#jstabletablemotsclesjs) | Les mots-clés d'un permanent, d'un coup d'œil | 7 | 81 |
-| [`table/tableCartes.js`](#jstabletablecartesjs) | Une carte posée sur la table | 12 | 134 |
+| [`table/tableCartes.js`](#jstabletablecartesjs) | Une carte posée sur la table | 12 | 135 |
 | [`table/tableJoueurs.js`](#jstabletablejoueursjs) | Ce qu'on sait d'un joueur, d'un coup d'œil | 6 | 78 |
 | [`table/tableDispositions.js`](#jstabletabledispositionsjs) | Trois façons de disposer la table | 14 | 142 |
-| [`table/tableLoupe.js`](#jstabletableloupejs) | Voir une carte en grand | 13 | 158 |
+| [`table/tableLoupe.js`](#jstabletableloupejs) | Voir une carte en grand | 14 | 173 |
 | [`table/tablePhases.js`](#jstabletablephasesjs) | Où en est le tour, et qui a la main | 2 | 46 |
 | [`table/tablePanneau.js`](#jstabletablepanneaujs) | Ce que disent les petits nombres, en mots | 7 | 70 |
-| [`table/tableFleches.js`](#jstabletableflechesjs) | Ce qui vise quoi : des liens d'or, des flèches | 13 | 199 |
-| [`table/tableEclairs.js`](#jstabletableeclairsjs) | Les liens d'or, en arcs électriques | 5 | 111 |
+| [`table/tableLiens.js`](#jstabletableliensjs) | Qui vise qui, qui attaque qui, qui bloque qui | 11 | 129 |
+| [`table/tableFleches.js`](#jstabletableflechesjs) | Ce qui vise quoi : les liens d'or, et les traits gardés | 11 | 170 |
+| [`table/tableFaisceaux.js`](#jstabletablefaisceauxjs) | Les flèches du combat, réunies | 7 | 116 |
+| [`table/tableAttaque.js`](#jstabletableattaquejs) | Attaquer en tirant une créature vers sa cible | 6 | 93 |
+| [`table/tableEclairs.js`](#jstabletableeclairsjs) | Les liens d'or, en arcs électriques | 8 | 136 |
 | [`table/tableBilan.js`](#jstabletablebilanjs) | Le bilan d'une partie finie | 9 | 114 |
-| [`table/tableRendu.js`](#jstabletablerendujs) | La table, peinte depuis une vue | 11 | 176 |
+| [`table/tableRendu.js`](#jstabletablerendujs) | La table, peinte depuis une vue | 11 | 181 |
 | [`table/tableQuestions.js`](#jstabletablequestionsjs) | Répondre à une question du moteur, à la main | 14 | 170 |
 | [`table/tableCombat.js`](#jstabletablecombatjs) | Attaquer et bloquer, au doigt | 4 | 49 |
 | [`table/tableBloque.js`](#jstabletablebloquejs) | Bloquer en glissant une créature sur son attaquant | 9 | 129 |
@@ -707,8 +710,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`table/tableReprise.js`](#jstabletablereprisejs) | Reprendre une partie après un rechargement | 4 | 71 |
 | [`table/tableAnnuler.js`](#jstabletableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenetres/fenArrets.js`](#jsfenetresfenarretsjs) | Les arrêts de la table | 5 | 55 |
-| [`table/gestesTable.js`](#jstablegestestablejs) | Les gestes de la table interactive | 6 | 115 |
-| [`socle/app.js`](#jssocleappjs) | L'aiguillage et le démarrage | 1 | 358 |
+| [`table/gestesTable.js`](#jstablegestestablejs) | Les gestes de la table interactive | 6 | 116 |
+| [`socle/app.js`](#jssocleappjs) | L'aiguillage et le démarrage | 1 | 363 |
 
 ## js/socle/langue.js
 
@@ -801,11 +804,11 @@ Le dictionnaire français : les messages du moteur : journal, libellés, questio
 
 ## js/versions/fr/table.js
 
-Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 242 lignes, 11 Ko.*
+Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 240 lignes, 11 Ko.*
 
 ## js/versions/fr/tableLecture.js
 
-Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 51 lignes, 2.2 Ko.*
+Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 65 lignes, 2.8 Ko.*
 
 ## js/versions/fr/statsProfil.js
 
@@ -873,11 +876,11 @@ Le dictionnaire anglais : les messages du moteur : journal, libellés, questions
 
 ## js/versions/en/table.js
 
-Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 242 lignes, 10 Ko.*
+Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 240 lignes, 10 Ko.*
 
 ## js/versions/en/tableLecture.js
 
-Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 51 lignes, 2 Ko.*
+Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 65 lignes, 2.6 Ko.*
 
 ## js/versions/en/statsProfil.js
 
@@ -1171,7 +1174,7 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 ## js/socle/etat.js
 
-État global de l'application & utilitaires. *1 fonctions, 224 lignes, 14 Ko.*
+État global de l'application & utilitaires. *1 fonctions, 226 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2292,7 +2295,7 @@ Copier une partie, et la reprendre. *7 fonctions, 118 lignes, 5.2 Ko.*
 
 ## js/jeu/jeuVue.js
 
-Ce qu'un joueur voit de la partie. *10 fonctions, 179 lignes, 13 Ko.*
+Ce qu'un joueur voit de la partie. *10 fonctions, 181 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9119,7 +9122,7 @@ Les mots-clés d'un permanent, d'un coup d'œil. *7 fonctions, 81 lignes, 6.6 Ko
 
 ## js/table/tableCartes.js
 
-Une carte posée sur la table. *12 fonctions, 134 lignes, 7.7 Ko.*
+Une carte posée sur la table. *12 fonctions, 135 lignes, 8.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9129,7 +9132,7 @@ Une carte posée sur la table. *12 fonctions, 134 lignes, 7.7 Ko.*
 | `marqueursHTML(o)` | Les marqueurs d'un permanent, la loyauté à part. |
 | `etatsHTML(o)` | — |
 | `tuile(o, v, opts = {})` | Une carte de la table. `o` est un objet de la vue — permanent, carte d'une zone, élément de la pile — ou une option de question ({id, nom}). `opts` : mode ('carte' ou 'vignette'), act et… |
-| `regroupe(objs, designes)` | Un permanent est seul quand il a quelque chose à dire : un marqueur, une blessure, un rôle au combat, une question ou un objet de la pile qui le désigne (`designes`, de marquesPile()). |
+| `regroupe(objs, designes)` | Un permanent est seul quand il a quelque chose à dire : un marqueur, une blessure, un blocage, une question ou un objet de la pile qui le désigne (`designes`, de marquesPile()). |
 | `suiteTuiles(objs, v, opts = {})` | Une suite de permanents : chacun suivi de ce qui lui est attaché (aura, équipement), qui dépasse derrière lui. |
 | `estTerrain(o)` | — |
 | `estFront(o)` | — |
@@ -9160,7 +9163,7 @@ Ce qu'on sait d'un joueur, d'un coup d'œil. *6 fonctions, 78 lignes, 5.3 Ko.*
 
 ## js/table/tableDispositions.js
 
-Trois façons de disposer la table. *14 fonctions, 142 lignes, 7.2 Ko.*
+Trois façons de disposer la table. *14 fonctions, 142 lignes, 7.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9185,11 +9188,12 @@ Trois façons de disposer la table. *14 fonctions, 142 lignes, 7.2 Ko.*
 
 ## js/table/tableLoupe.js
 
-Voir une carte en grand. *13 fonctions, 158 lignes, 8.2 Ko.*
+Voir une carte en grand. *14 fonctions, 173 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `appuiDebut(ev)` | Un doigt se pose : s'il reste sur la carte, elle s'ouvre en grand. |
+| `isoleLiens(id)` | Ne plus montrer que les traits d'une carte, ou de nouveau tous. |
 | `appuiBouge(ev)` | Le doigt glisse : c'est un défilement, pas un appui. |
 | `appuiAnnule()` | — |
 | `appuiFin()` | Le doigt se lève après un appui long : le clic qui suit est avalé. |
@@ -9237,22 +9241,38 @@ Ce que disent les petits nombres, en mots. *7 fonctions, 70 lignes, 4 Ko.*
 | `panneauEtapes(v)` | Les étapes d'un tour, dans l'ordre, celle en cours marquée. |
 | `panneauHTML(v)` | — |
 
-## js/table/tableFleches.js
+## js/table/tableLiens.js
 
-Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 199 lignes, 10 Ko.*
+Qui vise qui, qui attaque qui, qui bloque qui. *11 fonctions, 129 lignes, 6.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `liensTable(v)` | Les liens à tracer, d'après la vue seule, et le tunnel pour savoir lequel on regarde. |
-| `marquesPile(v)` | Les ids que la pile désigne, pour allumer les cartes : celles qui s'activent, celles qui sont visées — l'objet qu'on résout compris. |
+| `campLien(it, ref, v)` | De quel camp est ce lien : `mien`, un de mes objets ; `contre`, celui d'un autre qui me vise ou vise une de mes cartes ; `autrui`, le reste. |
+| `marquesPile(v)` | Les ids que la pile désigne, pour allumer les cartes : celles qui s'activent, celles qui sont visées — l'objet qu'on résout compris —, et parmi elles les miennes qu'un autre vise. |
+| `liensPile(v)` | Les liens de la pile, d'après la vue seule, et le tunnel pour savoir lequel on regarde. |
+| `defenseurRef(d)` | — |
+| `combatTable(v)` | Le combat tel qu'on doit le voir : chaque attaque et ce qu'elle vise, chaque blocage, et les attaquants arrêtés. |
+| `cibleSurTable(v)` | La question de cibles qui se joue sur la table : au moins une réponse est un joueur, ou un permanent du champ. |
+| `ciblesChez(j, v)` | Combien de cibles possibles chez ce joueur, lui compris : ce que son onglet annonce quand il est sur une autre page de l'Arène. |
+| `liensCiblage()` | Les cibles déjà choisies, reliées à la carte qui les vise : quand il en faut plusieurs, on voit ce qu'on désigne avant de valider. |
+| `estReliee(id, v)` | Cette carte est-elle au bout d'un trait ? |
+| `liensEnMots(o, v)` | Qui cette carte attaque, bloque ou vise, et qui s'en prend à elle : les traits qu'elle porte, une ligne chacun. |
+| `liensLoupeHTML(o, v)` | — |
+
+## js/table/tableFleches.js
+
+Ce qui vise quoi : les liens d'or, et les traits gardés. *11 fonctions, 170 lignes, 9.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
 | `rectVisible(el)` | Le rectangle d'un élément, s'il se voit : ni hors de l'écran, ni caché par le bord d'une rangée qui défile. |
 | `ancreDe(ref, v)` | L'élément visible qui représente une référence : la carte, sinon le cartouche ou l'onglet de son joueur. |
 | `f1(x)` | — |
-| `cheminFleche(a, b)` | Une flèche courbe d'un centre à l'autre, arrêtée au bord de la cible. |
 | `tourDe(E, rr, px, py)` | Le tour d'un rectangle arrondi, dans le sens des aiguilles, en partant du point de son bord où le lien arrive et en y revenant. |
 | `cheminLien(a, b, marge, rang, pilule)` | Un lien d'or : de l'objet de la pile `a` jusqu'au bord de `b`, élargi de `marge` — un deuxième lien vers la même carte l'entoure d'un peu plus loin —, puis le tour de `b`. |
 | `cleRefTrait(r)` | — |
-| `creeTrait(calques, genre)` | Un trait neuf, sur son calque. Les chemins lisses reçoivent le tracé ; les éclairs d'un lien d'or se tordent à part (js/table/tableEclairs.js). |
+| `traitGarde(cle, calque, corps, vus)` | Le trait de cette clé, gardé du tracé d'avant ou créé sur son calque ; `neuf` vaut tant qu'il vit : il paraît d'un geste, une seule fois. |
+| `traceLiens(calque, v, vus)` | — |
 | `traceFleches()` | — |
 | `planifieFleches()` | — |
 | `suisFleches(ms)` | — |
@@ -9261,15 +9281,56 @@ Ce qui vise quoi : des liens d'or, des flèches. *13 fonctions, 199 lignes, 10 K
 |---|---|
 | `MARQUES_FLECHES` | — |
 | `TRAITS` | Les traits tracés, par ce qu'ils relient : ils survivent aux repeints. |
+| `CORPS_LIEN` | Un lien d'or. Les chemins lisses reçoivent le tracé ; les éclairs se tordent à part (js/table/tableEclairs.js). |
 | `flechesPrevues` | Un défilement ou un changement de taille : un seul tracé par image. |
 | `flechesJusqua` | Pendant qu'une carte glisse — le tunnel qui change de cran, une carte qui voyage —, les liens la suivent image par image. |
 
-## js/table/tableEclairs.js
+## js/table/tableFaisceaux.js
 
-Les liens d'or, en arcs électriques. *5 fonctions, 111 lignes, 5.2 Ko.*
+Les flèches du combat, réunies. *7 fonctions, 116 lignes, 6.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
+| `centreBoite(r)` | — |
+| `bordVers(r, p, air = 2)` | Le point du bord d'une boîte qui regarde vers `p`, avec un peu d'air. |
+| `faisceauxTable(v)` | Les attaques, réunies par cible, et les blocages. |
+| `noeudFaisceau(g, T, front)` | Où les branches se rejoignent : près de la cible, sur la ligne qui y mène depuis le milieu des attaquants — mais jamais sur la ligne de front. |
+| `geometrieFaisceau(boites, b, front)` | Les tracés d'un faisceau : ses branches, son tronc, et la place du nombre. |
+| `poseFaisceau(g, geo, n)` | — |
+| `traceCombat(calque, v, vus)` | Tracer le combat : chaque trait garde son nœud d'un tracé à l'autre. |
+
+| Donnée | Rôle |
+|---|---|
+| `RECUL_NOEUD` | Le nœud d'un faisceau se tient à cette distance de la cible, au plus. |
+| `ECU_BLOCAGE` | — |
+| `CORPS_FAISCEAU` | Une flèche du combat, prête à recevoir ses tracés. |
+
+## js/table/tableAttaque.js
+
+Attaquer en tirant une créature vers sa cible. *6 fonctions, 93 lignes, 4.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `attaqueDebut(ev)` | — |
+| `ciblesAttaque(q)` | Les éléments où l'on peut lâcher la créature, défenseur par défenseur. |
+| `defenseurSous(ev, q)` | Le défenseur sous le doigt : le planeswalker avant le camp qui l'entoure. |
+| `attaqueBouge(ev)` | — |
+| `attaqueFin(ev)` | — |
+| `attaqueNettoie()` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `ATTAQUE` | — |
+
+## js/table/tableEclairs.js
+
+Les liens d'or, en arcs électriques. *8 fonctions, 136 lignes, 6.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `styleLiens()` | — |
+| `lienVif(t)` | Ce lien crépite-t-il en ce moment ? |
+| `classeVif(t)` | — |
 | `eclairBase(t, d)` | Le trajet lisse relevé en points serrés, seulement s'il a changé : la lueur, qui ne porte pas de pathLength, se mesure en vraie longueur. |
 | `zebre(pts, amp, iTour)` | Un éclair le long des points : chaque coude s'écarte au hasard de la normale, d'autant moins qu'il est près du départ — l'arc jaillit de la carte de la pile, il ne la frôle pas — et… |
 | `ramifications(coudes, iTour)` | Deux ou trois ramifications : de courts zigzags qui partent d'un coude de l'éclair et meurent dans le vide, d'un côté ou de l'autre. |
@@ -9278,9 +9339,11 @@ Les liens d'or, en arcs électriques. *5 fonctions, 111 lignes, 5.2 Ko.*
 
 | Donnée | Rôle |
 |---|---|
+| `LIENS_TABLE` | — |
+| `CLAQUE_MS` | Le temps que dure le claquement d'un lien qui vient de naître. |
 | `PAS_ECLAIR` | L'écart entre deux coudes de l'éclair, en pixels du trajet. |
 | `LUEURS_ECLAIR` | Les flous du calque d'or : le rayonnement de l'éclair, et le voile du trajet lisse — tous deux du même or que le halo des cartes. |
-| `crepitement` | Le crépitement : tant que la table est ouverte et qu'un lien d'or s'y voit, chaque éclair se retord, à un rythme un peu irrégulier pour ne pas battre comme une horloge. |
+| `crepitement` | Le crépitement : tant que la table est ouverte et qu'un lien y est vif, chaque éclair vif se retord — les autres se calment —, à un rythme un peu irrégulier pour ne pas battre comme une… |
 
 ## js/table/tableBilan.js
 
@@ -9305,7 +9368,7 @@ Le bilan d'une partie finie. *9 fonctions, 114 lignes, 7.4 Ko.*
 
 ## js/table/tableRendu.js
 
-La table, peinte depuis une vue. *11 fonctions, 176 lignes, 9.5 Ko.*
+La table, peinte depuis une vue. *11 fonctions, 181 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9708,7 +9771,7 @@ Les arrêts de la table. *5 fonctions, 55 lignes, 2.6 Ko.*
 
 ## js/table/gestesTable.js
 
-Les gestes de la table interactive. *6 fonctions, 115 lignes, 6 Ko.*
+Les gestes de la table interactive. *6 fonctions, 116 lignes, 6.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9721,7 +9784,7 @@ Les gestes de la table interactive. *6 fonctions, 115 lignes, 6 Ko.*
 
 ## js/socle/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 358 lignes, 15 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 363 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|

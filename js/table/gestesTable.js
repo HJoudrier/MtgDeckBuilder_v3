@@ -50,6 +50,7 @@ function gestesTable(act, b) {
     case 'tQuitterDemande': TABLE.menu = 'quitter'; renduTable(); return true;
     case 'tDisposition': choisitDisposition(b.dataset.d); return true;
     case 'tVitesse': if (VITESSES[b.dataset.d]) { S.table.vitesse = b.dataset.d; scheduleSave(); renduTable(); } return true;
+    case 'tLiens': if (LIENS_TABLE.includes(b.dataset.d)) { S.table.liens = b.dataset.d; scheduleSave(); renduTable(); } return true;
     case 'tMana': choisitPaiementMana(b.dataset.d === '1'); return true;
     case 'tPage': montrePage(i); return true;
     case 'tDeplie': TABLE.deplie = TABLE.deplie === +b.dataset.j ? null : +b.dataset.j; renduTable(); return true;

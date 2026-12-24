@@ -34,6 +34,11 @@ document.addEventListener('pointerdown', bloqueDebut);
 document.addEventListener('pointermove', bloqueBouge, {passive: true});
 document.addEventListener('pointerup', bloqueFin);
 document.addEventListener('pointercancel', bloqueFin);
+/* Une créature tirée vers l'adversaire qu'elle attaque (js/table/tableAttaque.js). */
+document.addEventListener('pointerdown', attaqueDebut);
+document.addEventListener('pointermove', attaqueBouge, {passive: true});
+document.addEventListener('pointerup', attaqueFin);
+document.addEventListener('pointercancel', attaqueFin);
 /* Et la pile qu'on fait défiler d'un glissé vertical (js/table/tablePile.js). */
 document.addEventListener('pointerdown', pileDebut);
 document.addEventListener('pointermove', pileBouge, {passive: true});
