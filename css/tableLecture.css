@@ -41,14 +41,3 @@ button.tfr-gauche{min-height:28px;padding:0;border:0;background:none;color:inher
 .tp-elimine{color:var(--bad-txt)}
 .tp-etapes{margin:4px 0;padding-left:26px;font-size:var(--fs-3);line-height:1.7}
 .tp-etapes [aria-current]{font-weight:700;color:var(--brass)}
-
-/* Le bilan d'une partie finie (js/table/tableBilan.js). */
-.tm.tbi{width:min(94vw,760px);gap:4px}
-.tbi h4{margin:10px 0 2px;font-size:var(--fs-3)}
-.tbi .ss-legende{margin:2px 0}
-.tbi-tournants{margin:2px 0;padding-left:18px;font-size:var(--fs-3);line-height:1.6}
-@media (max-width:640px){
-  .tm.tbi{width:100vw}
-  /* Le dessin rétrécit de moitié : ses chiffres doublent, pour rester à douze pixels. */
-  .tbi-courbe .ss-axe{font-size:22px}
-}
