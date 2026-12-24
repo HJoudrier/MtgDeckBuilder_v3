@@ -132,4 +132,5 @@ function* suiteDuTour(P) {
     videReserves(P);
   }
   noteSerie(P);
+  noteBilan(P);
 }

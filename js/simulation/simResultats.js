@@ -25,14 +25,16 @@ function barresHTML(lignes) {
 function cartesHTML(r) {
   const cartes = r.cartes.filter(c => !c.terrain);
   if (!cartes.length) return '';
+  /* La marge de chaque gain, sur une échelle commune (js/simulation/simIncertitude.js). */
+  const {e, max} = ecartsCartes(cartes);
   return `<details class="sim-bloc"><summary><b>${t('simRes.cartes')}</b>
     <span class="small muted">— ${t('simRes.cartesAide')}</span></summary>
-    <div class="scroll"><table class="tbl"><thead><tr><th>${t('simRes.carte')}</th><th>${t('simRes.piochee')}</th><th>${t('anaMana.enMain')}</th><th>${t('simRes.gain')}</th><th>${t('simRes.lancee')}</th><th>${t('simRes.morte')}</th></tr></thead>
+    <div class="scroll"><table class="tbl"><thead><tr><th>${t('simRes.carte')}</th><th>${t('simRes.piochee')}</th><th>${t('anaMana.enMain')}</th><th>${t('simRes.gain')}</th><th>${t('simMarge.titre')}</th><th>${t('simRes.lancee')}</th><th>${t('simRes.morte')}</th></tr></thead>
     <tbody>${cartes.map(c => `<tr class="${c.piochee < 10 ? 'sim-maigre' : ''}">
       <td>${esc(c.nom)}</td><td>${c.piochee}</td><td>${pct(c.gih)}</td>
-      <td>${c.iwd == null ? '—' : (c.iwd >= 0 ? '+' : '') + t('simRes.pts', {n: Math.round(c.iwd * 100)})}</td>
+      ${gainHTML(e.get(c.nom), max)}
       <td>${c.piochee ? un(c.lancee / c.piochee) : '—'}</td><td>${pct(c.partMorte)}</td></tr>`).join('')}</tbody></table></div>
-    <div class="small muted">${t('simRes.gris')}</div>
+    <div class="small muted">${t('simMarge.aide', {max: Math.round(max * 100)})} ${t('simRes.gris')}</div>
   </details>`;
 }
 
@@ -78,6 +80,7 @@ function lotHTML(lot) {
         ${t('simRes.tempoDegats', {n: un(r.degats)})}</div></div>
     </div>
   </div>
+  ${detailsLotHTML(lot)}
   ${seriesHTML(lot)}
   ${cartesHTML(r)}
   ${partiesHTML(lot)}`;

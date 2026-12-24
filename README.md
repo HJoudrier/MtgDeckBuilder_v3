@@ -21,7 +21,7 @@ css/cartes.css      vignettes, lignes de liste, recherche d'une section
 css/fenetres.css    la fenêtre modale commune et ce qu'elle accueille
 css/decks.css       la page Decks, la liste d'achats, le mana du deck
 css/simulation.css  la section Simulation
-css/table.css       styles de la table interactive (avec tableFront.css et tableEffets.css)
+css/table.css       styles de la table interactive (avec tableFront.css, tableLecture.css et tableEffets.css)
 css/analyse.css     styles de l'onglet Analyse
 css/utilitaires.css l'échelle d'espacement en classes (`.mt-2`, `.gap-2`…), chargée la dernière
 outils/genDoc.js    écrit doc/fonctions.md à partir des sources
@@ -110,6 +110,7 @@ js/                 modules, chargés dans cet ordre :
   jeu/jeuCombat.js                       attaquants, bloqueurs, dégâts de combat
   jeu/jeuRepartition.js                  répartir des blessures entre plusieurs cibles : celui qui les inflige décide
   jeu/jeuSeries.js                       relever chaque joueur à la fin de son tour, pour les courbes d'une simulation
+  jeu/jeuBilan.js                        ce qu'une partie de la table retient d'elle-même, pour son bilan
   jeu/jeuTour.js                         les étapes d'un tour
   jeu/jeuPartie.js                       mélange, mulligans, la partie entière
   jeu/jeuPilote.js                       dérouler une partie, question après question
@@ -592,6 +593,8 @@ js/                 modules, chargés dans cet ordre :
   simulation/simCartes.js                d'un nom de carte à sa fiche de jeu, cartes des decks externes comprises
   simulation/simPreparation.js           d'un deck à un siège de table
   simulation/simStats.js                 ce qu'on retient d'une partie, et d'un lot
+  simulation/simIncertitude.js           la marge à 95 % d'un écart, dessinée et dite en mots
+  simulation/simDetails.js               la durée des parties, les victoires selon les mulligans et les terrains du quatrième tour
   simulation/simStockage.js              les résultats des lots, gardés et comparés
   simulation/simulation.js               un lot de parties, par tranches
   simulation/simSection.js               la section « Simulation », sous « Construire » : le deck en cours contre ses adversaires
@@ -677,13 +680,16 @@ js/                 modules, chargés dans cet ordre :
   interface/visuelsLocaux.js             les visuels gardés dans IndexedDB, chargés d'avance (decks, partie)
   cartes/cartesFr.js                     les cartes en français : nom, type et texte imprimés, la surcouche
   table/tableImages.js                   le visuel d'une carte à la table : gardé, connu, ou demandé par lots
+  table/tableMotsCles.js                 les mots-clés d'une créature, en icônes sur la carte et en mots dans la loupe
   table/tableCartes.js                   une carte posée sur la table : visuel, force, marqueurs, engagement
   table/tableJoueurs.js                  le cartouche d'un joueur : vie, main, bibliothèque, cimetière
   table/tableDispositions.js             Arène, Couloirs, Tour de table : trois façons de disposer la table
   table/tableLoupe.js                    voir une carte en grand, d'un appui long
   table/tablePhases.js                   les phases du tour en points, et qui a la priorité
+  table/tablePanneau.js                  un joueur ou les étapes du tour, écrits en toutes lettres d'un toucher
   table/tableFleches.js                  ce qui vise quoi : les liens d'or de la pile, les flèches du combat
   table/tableEclairs.js                  les liens d'or en arcs électriques, qui crépitent
+  table/tableBilan.js                    le bilan d'une partie finie : courbe de vie, tournants, ce que chacun a fait
   table/tableRendu.js                    la table, peinte depuis une vue, région par région
   table/tableQuestions.js                répondre à une question du moteur, à la main
   table/tableCombat.js                   attaquer au doigt ; l'état d'une carte pendant un combat
@@ -1236,6 +1242,19 @@ fondre dans son halo. Ils se gardent d'un tracé à l'autre, rangés par ce qu'i
 naissance. Les flèches du combat sont fines et vivent sur un calque à part, sous la ligne de front :
 une pile pleine passe devant elles, et les liens d'or devant tout.
 
+**Lire la table sans infobulle.** Un téléphone ne survole rien : ce qu'une infobulle seule disait doit s'atteindre au doigt. Les
+mots-clés d'une créature — les siens et ceux qu'elle a gagnés — s'affichent en icônes au-dessus de sa force, quatre cases au plus, dans l'ordre
+où ils pèsent sur un combat ; la loupe et le nom accessible les disent en mots (`js/table/tableMotsCles.js`). Deux jetons de même nom dont les
+mots-clés diffèrent ne se regroupent pas. Les compteurs d'un joueur et les points des phases sont des boutons : ils ouvrent un
+panneau qui écrit tout en toutes lettres (`js/table/tablePanneau.js`). Le nom d'un joueur l'ouvre aussi, sauf quand il est une cible.
+Les dégâts de commandant se lisent **par adversaire** : c'est vingt et un d'un seul commandant qui font perdre, et le plus haut
+sans son auteur ne disait pas de qui se garder (`degatsDe`, `js/jeu/jeuVue.js`).
+
+**Le bilan d'une partie** (`js/jeu/jeuBilan.js`, `js/table/tableBilan.js`). À la fin de chaque tour, une partie de la table relève la
+vie et les créatures de tous les joueurs dans `P.bilan`. La reprise et l'annulation le refont en rejouant la partie : rien de plus
+n'est rangé. Il ne part dans la vue qu'une fois la partie finie, l'invité l'a donc comme l'hôte. Les tournants — éliminations,
+grosses pertes de vie, créatures balayées — se déduisent du relevé au moment de l'affichage.
+
 **La pile en profondeur** (`js/table/tablePile.js`). Au centre de la ligne de front, un tunnel : l'objet de
 devant en grand, ceux du dessous qui reculent et montent derrière lui, leur nom dépassant ; l'objet qu'on
 résout s'avance, brille, et le reste de la table s'assombrit, sauf ce qu'il touche. Un glissé vertical
@@ -1358,6 +1377,13 @@ manque de mana, le mana dépensé sur le disponible, le tour du commandant, et p
 mesures de 17lands : le taux de victoire quand elle est en main, et ce qu'elle rapporte quand on la
 pioche. Le résumé de chaque lot va dans IndexedDB (`sim-resultats`), qu'`idbVider()` épargne ;
 le classement compare les decks sur une même table.
+
+**Ce qu'un chiffre vaut** (`js/simulation/simIncertitude.js`, `js/simulation/simDetails.js`). Le gain d'une carte est un écart
+entre deux proportions, souvent sur peu de parties : il porte son intervalle à 95 % par la méthode de Newcombe, un dessin et un
+verdict — « hasard possible » tant que la marge contient zéro. La note rappelle qu'une carte sur vingt environ paraîtra marquante
+sans l'être. Tout vient des décomptes déjà rangés : les lots anciens ont leur marge. La durée des parties se lit dans la liste des
+parties ; les victoires selon les mulligans et les terrains du quatrième tour (`parMull`, `parT4`) sont des décomptes neufs, et un
+lot qui ne les a pas invite à le relancer.
 
 **Ce que le lot 1 ne fait pas**, et que la couverture ne peut pas toujours dire : pas de système de
 couches complet (les bonus s'additionnent), ni copie, ni changement de contrôle, ni remplacement ou

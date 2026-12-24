@@ -71,9 +71,8 @@ function clicCarte(id) {
 
 function clicJoueur(j) {
   const q = TABLE.question;
-  if (!q || q.q !== 'cibles') return;
-  const i = q.options.findIndex(o => o && o.j === j);
-  if (i >= 0) basculeChoix(q, selDe(q), i);
+  const i = q && q.q === 'cibles' ? q.options.findIndex(o => o && o.j === j) : -1;
+  if (i >= 0) basculeChoix(q, selDe(q), i); else ouvrePanneau(j);
 }
 
 /* « Valider » : la sélection en cours, sous la forme que le moteur attend. */

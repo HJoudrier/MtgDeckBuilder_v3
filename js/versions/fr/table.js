@@ -193,7 +193,6 @@ Object.assign(VERSION_FR, {
   'tj.reserve': "mana en réserve",
   'tj.reservePour': "mana en réserve : {pour}",
   'tj.poison': "marqueurs poison",
-  'tj.cmd': "dégâts de commandant reçus (le plus haut)",
   'tj.energie': "énergie",
   'tj.main': "cartes en main",
   'tj.bib': "bibliothèque",

@@ -71,3 +71,15 @@ tr.sim-maigre td{color:var(--dim2)}
 .ss-s0{--c:var(--serie-1)}.ss-s1{--c:var(--serie-2)}.ss-s2{--c:var(--serie-3)}.ss-s3{--c:var(--serie-4)}.ss-s4{--c:var(--serie-5)}.ss-s5{--c:var(--serie-6)}
 .ss-ligne{stroke:var(--c)}
 .ss-bande,.ss-point{fill:var(--c)}
+
+/* Une mesure et sa marge (js/simulation/simIncertitude.js) : le repère dit
+   « aucun effet », ou la moyenne du lot. La teinte double le verdict écrit. */
+.sm{display:block;width:120px;height:16px;--c:var(--dim2)}
+.sm.favorable{--c:var(--ok)} .sm.defavorable{--c:var(--bad)}
+.sm-repere{stroke:var(--line-champ);stroke-width:1}
+.sm-marge{stroke:var(--c);stroke-width:3;stroke-linecap:round;opacity:.55}
+.sm-point{fill:var(--c)}
+.sm-verdict{color:var(--dim2)} .sm-verdict.favorable{color:var(--ok-txt)} .sm-verdict.defavorable{color:var(--bad-txt)}
+.sm-ligne{display:grid;grid-template-columns:86px 120px 1fr;gap:10px;align-items:center;min-height:30px}
+.sm-ligne.sim-maigre{color:var(--dim2)}
+.sm-ligne.sim-maigre .sm{--c:var(--dim2)}

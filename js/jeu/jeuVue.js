@@ -38,7 +38,8 @@ function objetVue(P, o, cartes) {
   const att = cb && cb.attaquants.get(o.id);
   return {id: o.id, nom: o.def.nom, dos: autreFaceDeJeu(P, o, cartes), ctrl: o.ctrl, prop: o.prop, engage: o.engage, types: o.def.types,
     f: c.force, e: c.endurance, bless: o.bless, marq: {...o.marq}, att: o.att, jeton: o.jeton, cmd: o.cmd,
-    mots: c.mots, malade: estCreature(o) && !o.pret && !(c.mots & MOT.CELERITE),
+    /* Ce que la partie lui a donné : ses mots-clés du moment que la carte ne porte pas d'origine. */
+    mots: c.mots, gagnes: c.mots & ~(o.def.mots || 0), malade: estCreature(o) && !o.pret && !(c.mots & MOT.CELERITE),
     attaque: att ? (att.j != null ? {j: att.j} : {pw: att.pw}) : null,
     bloque: cb && cb.bloqueurs.has(o.id) ? cb.bloqueurs.get(o.id) : null};
 }
@@ -73,6 +74,8 @@ function vue(P, j) {
     i: J.i, nom: J.nom, vie: J.vie, poison: J.poison, energie: J.energie || 0, main: J.main.length, bib: J.bibliotheque.length,
     cim: J.cimetiere.map(id => carteVue(P, id, cartes)), exil: J.exil.map(id => carteVue(P, id, cartes)),
     cmd: J.commandement.map(id => carteVue(P, id, cartes)), degatsCmd: {...J.degatsCmd},
+    /* Le même compte, commandant par commandant : vingt et un d'un seul font perdre, pas leur somme. */
+    degatsDe: Object.entries(J.degatsCmd).map(([cid, n]) => ({nom: P.cartes[cid].nom, j: P.cartes[cid].prop, n})), marqueurs: {...J.marqueurs},
     elimine: J.elimine, raison: J.raison, pool: {...J.pool}, manuel: !!J.manuel,
     /* Le mana qui ne paie pas n'importe quoi, et ce qu'il paie (js/forge/regles/forgeManaRestreintB.js). */
     poolR: (J.poolR || []).map(e => ({l: e.l, pour: libelleRestriction(e.valid)}))}));
@@ -83,7 +86,7 @@ function vue(P, j) {
   return {moi: j, tour: P.tour, etape: P.etape, actif: P.actif, joueurs, pile, resolvant,
     champ: P.champ.map(id => objetVue(P, obj(P, id), cartes)),
     main: P.joueurs[j].main.map(id => carteVue(P, id, cartes)),
-    fin: P.fin ? {gagnant: P.fin.gagnant, nulle: !!P.fin.nulle, raison: P.fin.raison} : null, cartes};
+    fin: P.fin ? {gagnant: P.fin.gagnant, nulle: !!P.fin.nulle, raison: P.fin.raison} : null, bilan: bilanDe(P), cartes};
 }
 
 /* Les façons de lancer qui se nomment d'un mot. Deux boutons « Lancer

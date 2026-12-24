@@ -16,9 +16,9 @@
 
 const TABLE = {ouverte: false, phase: '', role: '', h: null, sieges: [], agents: [], moi: 0, boucle: false,
   vue: null, question: null, erreur: '', sel: null, attenteNom: '', journalVu: 0, minuterie: null,
-  /* L'affichage : la carte en grand, la zone dépliée, le menu, la page de
-     l'Arène, l'adversaire déplié du Tour de table. */
-  loupe: null, zone: null, menu: null, page: 0, deplie: null, suivi: '',
+  /* L'affichage : la carte en grand, la zone dépliée, le menu, le panneau
+     d'un joueur ou des étapes, la page de l'Arène, l'adversaire déplié du Tour de table. */
+  loupe: null, zone: null, menu: null, panneau: null, bilan: false, page: 0, deplie: null, suivi: '',
   /* Le rythme, en ms à la vitesse normale : la pause après un geste visible
      d'un joueur automatique, et celle d'un changement d'étape. */
   pauseIA: 1300, pauseEtape: 350, pauseResolution: 1100, suite: null,
@@ -261,6 +261,6 @@ function quitteTable() {
   if (TABLE.role === 'hote' && TABLE.h) oublieTableSauvee();
   if (typeof fermeLiaisons === 'function') fermeLiaisons();
   Object.assign(TABLE, {ouverte: false, phase: '', h: null, question: null, vue: null, role: '',
-    loupe: null, zone: null, menu: null, page: 0, deplie: null, suivi: '', pause: null, leve: null, vuePeinte: null, tunnel: null});
+    loupe: null, zone: null, menu: null, panneau: null, bilan: false, page: 0, deplie: null, suivi: '', pause: null, leve: null, vuePeinte: null, tunnel: null});
   renduTable();
 }
