@@ -7,31 +7,22 @@
    le même bilan que l'hôte. La fenêtre s'ouvre d'un bouton, pas d'elle-même :
    on veut d'abord voir le dernier coup porter.
 
-   Une courbe se reconnaît à sa couleur ET à son tracé, comme celles d'un lot
-   (js/simulation/simSeries.js), et ses valeurs s'écrivent en tableau dessous :
-   un doigt ne survole rien.
+   Une seule chose défile : la fenêtre, sous son titre et sa croix qui
+   restent en place. Aucune section n'a son propre défilement, dans un sens ni
+   dans l'autre ; ce qui ne tenait pas en largeur — un tableau de cinq
+   colonnes — est devenu une fiche par joueur. La courbe est dans
+   js/table/tableBilanCourbe.js.
    ===================================================================== */
 
 const BILAN_CHUTES = 3, BILAN_BALAYAGES = 2;
 
 function ouvreBilan(oui) {
-  TABLE.bilan = oui;
+  Object.assign(TABLE, {bilan: oui, bilanTour: null, bilanChiffres: false});
   renduTable();
 }
 
 /* Les joueurs dans l'ordre de lecture : soi d'abord, puis l'ordre du tour. */
 const ordreBilan = v => v.joueurs.map((_, k) => v.joueurs[(v.moi + k) % v.joueurs.length]);
-
-/* La vie d'un joueur, du départ au tour où il quitte la partie. Une vie sous
-   zéro se montre à zéro : au-delà, elle ne dit plus rien. */
-function vieBilan(b, j) {
-  const pts = [{t: 0, vie: b.joueurs[j].depart}];
-  for (const p of b.points) {
-    pts.push({t: p.t, vie: Math.max(0, p.vie[j])});
-    if (b.joueurs[j].elim != null && p.t >= b.joueurs[j].elim) break;
-  }
-  return pts;
-}
 
 /* Les moments qui ont fait tourner la partie : chaque joueur éliminé, les
    plus grosses pertes de vie d'un seul tour, les tours où la table a perdu
@@ -55,59 +46,49 @@ function tournantsBilan(v) {
   return [...elims, ...plus(chutes, BILAN_CHUTES), ...plus(balayages, BILAN_BALAYAGES)].sort((x, y) => x.t - y.t);
 }
 
-function tournantHTML(m, v) {
+/* Un tournant, sous le numéro qu'il porte sur la courbe. */
+function tournantHTML(m, v, i) {
   const p = v.bilan.points.find(x => x.t === m.t), J = m.j != null ? v.joueurs[m.j] : null;
   const p2 = {n: m.n, nom: J ? J.nom : '', raison: J ? CAUSES[J.raison] || t('raison.' + J.raison) : ''};
-  return `<li><b>${esc(t('phase.tour', {n: m.t}))}</b>${p ? ` <small class="muted">${esc(t('bilan.auTourDe', {nom: v.joueurs[p.a].nom}))}</small>` : ''} — ${esc(t('bilan.' + m.genre, p2))}</li>`;
+  return `<li><i class="tbi-pastille">${i + 1}</i><span><b>${esc(t('bilan.' + m.genre, p2))}</b>
+    <small>${esc(t('phase.tour', {n: m.t}))}${p ? ` · ${esc(t('bilan.auTourDe', {nom: v.joueurs[p.a].nom}))}` : ''}</small></span></li>`;
 }
 
-const BIL_L = 640, BIL_H = 260, BIL_G = 48, BIL_D = 14, BIL_HAUT = 12, BIL_BAS = 52;
-
-/* La vie de chacun, tour après tour ; une croix où un joueur sort. */
-function courbeVieHTML(v, joueurs) {
-  const b = v.bilan, courbes = joueurs.map(J => vieBilan(b, J.i));
-  const tmax = Math.max(1, ...courbes.flat().map(p => p.t)), ech = echelleSerie(0, Math.max(1, ...courbes.flat().map(p => p.vie)));
-  const f = x => Math.round(x * 10) / 10;
-  const x = k => f(BIL_G + k / tmax * (BIL_L - BIL_G - BIL_D)), y = n => f(BIL_H - BIL_BAS - n / ech.haut * (BIL_H - BIL_BAS - BIL_HAUT));
-  const pas = Math.max(1, Math.ceil(tmax / 10));
-  const grille = ech.graduations.map(n => `<line class="ss-grille" x1="${BIL_G}" x2="${BIL_L - BIL_D}" y1="${y(n)}" y2="${y(n)}"/><text class="ss-axe" x="${BIL_G - 6}" y="${y(n) + 5}" text-anchor="end">${esc(formatNombre(n))}</text>`).join('');
-  const abscisse = Array.from({length: Math.floor(tmax / pas) + 1}, (_, k) => k * pas).map(k => `<text class="ss-axe" x="${x(k)}" y="${BIL_H - BIL_BAS + 21}" text-anchor="middle">${k}</text>`).join('');
-  const lignes = courbes.map((pts, i) => {
-    const d = pts[pts.length - 1], tr = SERIE_TRACES[i % SERIE_TRACES.length], e = 5;
-    return `<polyline class="ss-ligne ss-s${i}" points="${pts.map(p => x(p.t) + ',' + y(p.vie)).join(' ')}"${tr ? ` stroke-dasharray="${tr}"` : ''}/>${b.joueurs[joueurs[i].i].elim != null
-      ? `<path class="ss-ligne ss-s${i}" d="M${x(d.t) - e} ${y(d.vie) - e}l${2 * e} ${2 * e}m0 ${-2 * e}l${-2 * e} ${2 * e}"/>` : ''}`;
-  }).join('');
-  return `<svg class="ss tbi-courbe" viewBox="0 0 ${BIL_L} ${BIL_H}" role="img" aria-label="${esc(t('bilan.vieAria'))}">${grille}${abscisse}
-    <text class="ss-axe" x="${(BIL_G + BIL_L - BIL_D) / 2}" y="${BIL_H - 6}" text-anchor="middle">${esc(t('bilan.axe'))}</text>${lignes}</svg>`;
-}
-
-/* Les mêmes valeurs en tableau, un tour par ligne. */
+/* Les valeurs de la courbe en tableau, un tour par ligne ; replié, car il
+   compte autant de lignes que la partie a de tours. */
 function tableVieHTML(v, joueurs) {
+  const bouton = `<button type="button" class="btn tbi-chiffres" data-act="tBilanChiffres" aria-expanded="${!!TABLE.bilanChiffres}">${t(TABLE.bilanChiffres ? 'bilan.cacher' : 'bilan.chiffres')}</button>`;
+  if (!TABLE.bilanChiffres) return bouton;
   const pts = joueurs.map(J => new Map(vieBilan(v.bilan, J.i).map(p => [p.t, p.vie])));
-  return `<details><summary class="small">${t('bilan.chiffres')}</summary><div class="scroll"><table class="tbl"><thead><tr><th>${t('bilan.tour')}</th>${joueurs.map(J => `<th>${esc(J.nom)}</th>`).join('')}</tr></thead>
-    <tbody>${[0, ...v.bilan.points.map(p => p.t)].map(k => `<tr><td>${k || t('bilan.depart')}</td>${pts.map(m => `<td class="mono">${m.has(k) ? formatNombre(m.get(k)) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+  return bouton + `<table class="tbl tbi-table"><thead><tr><th>${t('bilan.tour')}</th>${joueurs.map(J => `<th>${esc(J.nom)}</th>`).join('')}</tr></thead>
+    <tbody>${[0, ...v.bilan.points.map(p => p.t)].map(k => `<tr><td>${k || t('bilan.depart')}</td>${pts.map(m => `<td>${m.has(k) ? formatNombre(m.get(k)) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
-/* Une ligne par joueur : ce qu'il a infligé, reçu, lancé et payé. */
+/* Une mesure d'un joueur : son nom, sa valeur, et une barre qui la compare
+   aux autres — ou, pour le mana, à ce qu'il aurait pu dépenser. */
+const mesureBilan = (nom, valeur, part) => `<div class="tbi-mesure"><dt>${nom}</dt><dd>${valeur}<span class="track"><span class="fill" style="width:${Math.round(100 * Math.min(1, part || 0))}%"></span></span></dd></div>`;
+
+/* La fiche de chaque joueur : ce qu'il a infligé, reçu, lancé et payé, et la
+   carte qui a le plus frappé pour lui. */
 function joueursBilanHTML(v, joueurs) {
-  return `<div class="scroll"><table class="tbl"><thead><tr><th>${t('bilan.joueur')}</th><th>${t('bilan.infliges')}</th><th>${t('bilan.recus')}</th><th>${t('bilan.sorts')}</th><th>${t('bilan.mana')}</th></tr></thead>
-    <tbody>${joueurs.map(J => {
-      const x = v.bilan.joueurs[J.i];
-      return `<tr><td>${v.fin.gagnant === J.i ? '♛ ' : ''}${esc(J.nom)}</td><td class="mono">${x.degats}</td><td class="mono">${x.recus}</td><td class="mono">${x.sorts}</td>
-        <td class="mono">${x.manaDepense} / ${x.manaDispo}${x.manaDispo ? ` <small class="muted">${pctAna(x.manaDepense / x.manaDispo)}</small>` : ''}</td></tr>`;
-    }).join('')}</tbody></table></div>`;
+  const l = v.bilan.joueurs, max = k => Math.max(1, ...l.map(x => x[k])), md = max('degats'), mr = max('recus'), ms = max('sorts');
+  return `<div class="tbi-fiches">${joueurs.map((J, i) => {
+    const x = l[J.i], mana = x.manaDispo ? x.manaDepense / x.manaDispo : 0;
+    return `<section class="tbi-fiche ss-s${i}"><h4>${traitJoueur(i)}<span class="tbi-nom">${esc(J.nom)}</span><small>${v.fin.gagnant === J.i ? `♛ ${t('bilan.gagnant')}` : x.elim != null ? t('bilan.sortiTour', {n: x.elim}) : ''}</small></h4>
+      <dl>${mesureBilan(t('bilan.infliges'), x.degats, x.degats / md)}${mesureBilan(t('bilan.recus'), x.recus, x.recus / mr)}${mesureBilan(t('bilan.sorts'), x.sorts, x.sorts / ms)}${
+        mesureBilan(t('bilan.mana'), `${x.manaDepense} <small>/ ${x.manaDispo}</small>`, mana)}</dl>
+      ${x.carte ? `<div class="tbi-carte"><small>${t('bilan.carte')}</small> <b>${esc(nomAffiche(x.carte.nom))}</b> <small>${esc(t('bilan.blessures', {n: x.carte.n}))}</small></div>` : ''}</section>`;
+  }).join('')}</div>`;
 }
 
 function bilanHTML(v) {
   if (!TABLE.bilan || !v || !v.fin || !v.bilan) return '';
-  const joueurs = ordreBilan(v), moments = tournantsBilan(v), fortes = joueurs.filter(J => v.bilan.joueurs[J.i].carte);
+  const joueurs = ordreBilan(v), moments = tournantsBilan(v);
   return `<div class="tl-voile" data-act="tFermeBilan"></div>
-    <div class="tm tbi" role="dialog" aria-label="${t('bilan.titre')}"><div class="row"><b>${t('bilan.titre')}</b>
-      <button type="button" class="btn sm ml-auto" data-act="tFermeBilan" aria-label="${t('commun.fermer')}">✕</button></div>
-      <div class="small">${esc(resultatFin(v))} ${t('bilan.duree', {n: v.tour})}</div>
-      <h4>${t('bilan.vie')}</h4>${legendeSerie(joueurs.map(J => J.nom))}${courbeVieHTML(v, joueurs)}${tableVieHTML(v, joueurs)}
-      ${moments.length ? `<h4>${t('bilan.tournants')}</h4><ul class="tbi-tournants">${moments.map(m => tournantHTML(m, v)).join('')}</ul>` : ''}
-      <h4>${t('bilan.joueurs')}</h4>${joueursBilanHTML(v, joueurs)}<div class="small muted">${t('bilan.manaAide')}</div>
-      ${fortes.length ? `<h4>${t('bilan.cartes')}</h4><ul class="tbi-tournants">${fortes.map(J => { const c = v.bilan.joueurs[J.i].carte;
-        return `<li>${esc(J.nom)} — <b>${esc(nomAffiche(c.nom))}</b>, ${esc(t('bilan.blessures', {n: c.n}))}</li>`; }).join('')}</ul>` : ''}</div>`;
+    <div class="tm tbi" role="dialog" aria-label="${t('bilan.titre')}" data-defile="bilan">
+      <header class="tbi-tete"><div><b class="tbi-resultat">${esc(resultatFin(v))}</b><small>${t('bilan.duree', {n: v.tour})}</small></div>
+        <button type="button" class="btn tbi-ferme" data-act="tFermeBilan" aria-label="${t('commun.fermer')}">✕</button></header>
+      <section><h3>${t('bilan.vie')}</h3>${legendeVieHTML(v, joueurs)}${Object.keys(FORMATS_COURBE).map(f => courbeVieHTML(v, joueurs, moments, f)).join('')}${tableVieHTML(v, joueurs)}</section>
+      ${moments.length ? `<section><h3>${t('bilan.tournants')}</h3><ol class="tbi-tournants">${moments.map((m, i) => tournantHTML(m, v, i)).join('')}</ol></section>` : ''}
+      <section><h3>${t('bilan.joueurs')}</h3>${joueursBilanHTML(v, joueurs)}<p class="small muted">${t('bilan.manaAide')}</p></section></div>`;
 }

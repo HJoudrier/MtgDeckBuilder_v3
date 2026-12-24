@@ -1,0 +1,80 @@
+/* =====================================================================
+   Le bilan d'une partie finie (js/table/tableBilan.js) et sa courbe de vie
+   (js/table/tableBilanCourbe.js).
+
+   La fenêtre est la seule à défiler ; son titre et sa croix restent en vue.
+   Comme table.css : aucune couleur en dur, seulement les variables des deux
+   thèmes, et jamais de texte sous douze pixels.
+   ===================================================================== */
+
+.tm.tbi{width:min(94vw,820px);padding:0;gap:0;overflow:hidden auto;overscroll-behavior:contain}
+.tbi>section{padding:16px 20px 4px}
+.tbi>section:last-child{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.tbi h3{margin:0 0 10px;font:600 var(--fs-5)/1.2 var(--display);color:var(--txt-vif)}
+.tbi small{font-size:var(--fs-1);color:var(--dim);font-weight:400}
+
+.tbi-tete{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.tbi-resultat{display:block;font:600 var(--fs-6)/1.15 var(--display);color:var(--txt-vif)}
+.tbi-ferme,.tbi-pas{flex:0 0 auto;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;font-size:18px}
+.tbi-pas:disabled{opacity:.35}
+
+/* La légende : la vie de chacun au tour choisi, tout contre la courbe. */
+.tbi-tour{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tbi-tour b{font-size:var(--fs-4);font-variant-numeric:tabular-nums}
+.tbi-legende{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:2px 16px}
+.tbi-legende li{display:flex;align-items:center;gap:7px;min-height:30px;min-width:0;font-size:var(--fs-3)}
+.tbi-legende b{margin-left:auto;font:700 17px/1 var(--mono);font-variant-numeric:tabular-nums}
+.tbi-legende small{margin-left:auto;white-space:nowrap}
+.tbi-legende .sorti .tbi-nom{color:var(--dim)}
+.tbi-nom{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbi-trait{flex:0 0 28px;width:28px;height:8px}
+
+/* Deux formats du même dessin : le navigateur montre celui de l'écran. */
+.tbi-courbe{max-height:80vh;max-height:80dvh;touch-action:pan-y}
+.tbi-courbe.etroite{display:none}
+.tbi-courbe .ss-ligne{stroke-width:2.4} .tbi-courbe .ss-s0.ss-ligne{stroke-width:3.4}
+.tbi-repere{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 4}
+.tbi-num circle{fill:var(--panel2);stroke:var(--line-champ)}
+.tbi-num text{font:700 12px/1 var(--body);fill:var(--txt)}
+.tbi-choisi{stroke:var(--brass);stroke-width:1.5}
+.tbi-point{fill:var(--c);stroke:var(--panel);stroke-width:2}
+.tbi-touches rect{fill:transparent;cursor:pointer}
+.tbi-chiffres{min-height:44px;margin:8px 0}
+
+/* Les chiffres : une largeur partagée, sans défilement de côté ; les noms
+   restent en vue sous le titre de la fenêtre. */
+table.tbi-table{table-layout:fixed;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+table.tbi-table th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:0;color:var(--txt)}
+table.tbi-table tr>:first-child{width:52px}
+
+.tbi-tournants{list-style:none;margin:0;padding:0}
+.tbi-tournants li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.tbi-tournants li:last-child{border-bottom:0}
+.tbi-tournants b{display:block;font-weight:600;font-size:var(--fs-3);line-height:1.35}
+.tbi-pastille{flex:0 0 22px;height:22px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line-champ);background:var(--panel2);font:700 12px/1 var(--body)}
+
+/* Une fiche par joueur, à la couleur de sa courbe. */
+.tbi-fiches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.tbi-fiche{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel2)}
+.tbi-fiche h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:var(--fs-3)}
+.tbi-fiche h4 small{margin-left:auto;white-space:nowrap}
+.tbi-fiche dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:0}
+.tbi-mesure dt{font-size:var(--fs-1);color:var(--dim)}
+.tbi-mesure dd{margin:0;font:700 17px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.tbi-mesure .track{display:block;margin-top:3px}
+.tbi-mesure .fill{display:block;height:100%;background:var(--c)}
+.tbi-carte{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:var(--fs-2);line-height:1.5}
+
+/* Un téléphone, debout ou couché : tout l'écran. */
+@media (max-width:640px),(max-height:560px){
+  .tm.tbi{inset:0;transform:none;width:100%;height:100%;max-height:none;border:0;border-radius:0}
+}
+@media (max-width:640px){
+  .tbi>section{padding:14px 12px 4px}
+  .tbi-tete{padding-left:14px}
+  .tbi-courbe.etroite{display:block} .tbi-courbe.large{display:none}
+}
+/* Là où le dessin rétrécit encore, ses chiffres grossissent d'autant. */
+@media (max-width:350px){.tbi-courbe .ss-axe{font-size:15px}}
+@media (min-width:641px) and (max-height:560px){.tbi-courbe .ss-axe{font-size:14px}}

@@ -250,6 +250,8 @@ button.tj-zone{border:1px solid var(--line);border-radius:var(--r-sm);background
 .tz-tete .btn{margin-left:auto}
 .tz-cartes{display:flex;flex-wrap:wrap;gap:8px;--tw:76px}
 .tm{width:min(94vw,440px);display:flex;flex-direction:column;gap:8px}
+/* C'est la fenêtre qui défile : sans cela, une colonne trop haute écraserait celles de ses sections qui savent défiler. */
+.tm>*{flex-shrink:0}
 .tm-disp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-md);
   background:var(--panel2);color:var(--txt);font:inherit;text-align:left;cursor:pointer}
 .tm-disp[aria-pressed="true"]{border-color:var(--brass);box-shadow:inset 3px 0 0 var(--brass)}

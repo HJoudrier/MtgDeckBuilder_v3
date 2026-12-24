@@ -21,7 +21,7 @@ css/cartes.css      vignettes, lignes de liste, recherche d'une section
 css/fenetres.css    la fenêtre modale commune et ce qu'elle accueille
 css/decks.css       la page Decks, la liste d'achats, le mana du deck
 css/simulation.css  la section Simulation
-css/table.css       styles de la table interactive (avec tableFront.css, tableLecture.css et tableEffets.css)
+css/table.css       styles de la table interactive (avec tableFront.css, tableLecture.css, tableBilan.css et tableEffets.css)
 css/analyse.css     styles de l'onglet Analyse
 css/utilitaires.css l'échelle d'espacement en classes (`.mt-2`, `.gap-2`…), chargée la dernière
 outils/genDoc.js    écrit doc/fonctions.md à partir des sources
@@ -692,6 +692,7 @@ js/                 modules, chargés dans cet ordre :
   table/tableFaisceaux.js                les flèches du combat, réunies en faisceaux ; les blocages
   table/tableAttaque.js                  attaquer en tirant une créature vers sa cible
   table/tableEclairs.js                  les liens de la pile en arcs électriques : quand ils crépitent, quand ils se calment
+  table/tableBilanCourbe.js              la courbe de vie du bilan, en deux formats, et le tour qu'on y choisit
   table/tableBilan.js                    le bilan d'une partie finie : courbe de vie, tournants, ce que chacun a fait
   table/tableRendu.js                    la table, peinte depuis une vue, région par région
   table/tableQuestions.js                répondre à une question du moteur, à la main
@@ -1273,7 +1274,11 @@ sans son auteur ne disait pas de qui se garder (`degatsDe`, `js/jeu/jeuVue.js`).
 **Le bilan d'une partie** (`js/jeu/jeuBilan.js`, `js/table/tableBilan.js`). À la fin de chaque tour, une partie de la table relève la
 vie et les créatures de tous les joueurs dans `P.bilan`. La reprise et l'annulation le refont en rejouant la partie : rien de plus
 n'est rangé. Il ne part dans la vue qu'une fois la partie finie, l'invité l'a donc comme l'hôte. Les tournants — éliminations,
-grosses pertes de vie, créatures balayées — se déduisent du relevé au moment de l'affichage.
+grosses pertes de vie, créatures balayées — se déduisent du relevé au moment de l'affichage, et portent le même numéro sur la courbe et
+dans la liste. **La fenêtre est la seule à défiler** : une colonne flex de hauteur bornée écrase ceux de ses enfants qui savent
+défiler, et le tableau des joueurs n'était plus qu'une fente. `.tm > *` ne rétrécit donc plus, et le bilan n'a ni défilement intérieur ni
+tableau trop large — une fiche par joueur. La courbe est dessinée en deux formats dont la feuille de style montre un seul : rétrécir le même
+dessin en faisait une vignette. On y choisit un tour du doigt, et la légende donne la vie de chacun à ce tour.
 
 **La pile en profondeur** (`js/table/tablePile.js`). Au centre de la ligne de front, un tunnel : l'objet de
 devant en grand, ceux du dessous qui reculent et montent derrière lui, leur nom dépassant ; l'objet qu'on

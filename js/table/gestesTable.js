@@ -40,6 +40,8 @@ function gestesTable(act, b) {
     case 'tFaceLoupe': TABLE.loupeDos = TABLE.loupeDos === TABLE.loupe ? null : TABLE.loupe; renduTable(); return true;
     case 'tPanneau': ouvrePanneau(+b.dataset.j); return true;
     case 'tBilan': ouvreBilan(true); return true;
+    case 'tBilanTour': regleTourBilan(i); return true;
+    case 'tBilanChiffres': TABLE.bilanChiffres = !TABLE.bilanChiffres; renduTable(); return true;
     case 'tFermeBilan': ouvreBilan(false); return true;
     case 'tEtapes': ouvrePanneau('etapes'); return true;
     case 'tFermePanneau': ouvrePanneau(null); return true;
