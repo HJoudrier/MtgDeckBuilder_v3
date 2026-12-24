@@ -13,7 +13,7 @@ document.addEventListener('click', ev => {
   if (!b) return;
 
   const act = b.dataset.act;
-  [gestesDeckConfig, gestesDecks, gestesStats, gestesAcquisition, gestesVue, gestesReglages, gestesDeck, gestesDonnees, gestesNuage,
+  [gestesDeckConfig, gestesDecks, gestesTrouves, gestesStats, gestesAcquisition, gestesVue, gestesReglages, gestesDeck, gestesDonnees, gestesNuage,
     gestesSimulation, gestesAnalyse, gestesTable, gestesForge, gestesGraphe].some(g => g(act, b));
 });
 
@@ -81,6 +81,7 @@ document.addEventListener('input', ev => {
     majListeSets();
     return;
   }
+  if (el.dataset.precons) return filtrePrecons(el);
   if (el.dataset.filtre) {
     /* La frappe va au brouillon : rien n'est appliqué avant « Appliquer ».
        Seul le décompte de la fenêtre suit, il ne coûte que la collection. */

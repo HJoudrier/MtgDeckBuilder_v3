@@ -60,6 +60,8 @@ const CLES_ANNEXES = Object.keys(ANNEXES);
 const ONGLETS = {
   decks: {get label() { return t('ongletsNom.decks'); }, sections:['secI'], liste:null},
   externes: {get label() { return t('ongletsNom.externes'); }, sections:['secM'], liste:null},
+  precons: {get label() { return t('ongletsNom.precons'); }, sections:['secQ'], liste:null},
+  cedh: {get label() { return t('ongletsNom.cedh'); }, sections:['secR'], liste:null},
   wishlist: {get label() { return t('ongletsNom.wishlist'); }, sections:['secL','secJ'], liste:'achats'},
   collection: {get label() { return t('ongletsNom.collection'); }, sections:['secB'], liste:'collection'},
   statistiques: {get label() { return t('ongletsNom.statistiques'); }, sections:['secA','secC'], liste:null},

@@ -88,6 +88,11 @@ body{padding-bottom:calc(var(--h-barre) + env(safe-area-inset-bottom))}
   .onglets{padding:0 var(--sp-2) var(--sp-2)}
   .onglet{flex:1 1 0;padding:var(--sp-1) var(--sp-2)}
 }
+/* Quatre sous-onglets sur le plus étroit des téléphones : leur marge cède avant que la rangée ne défile. */
+@media (max-width:400px){
+  .onglets{padding-inline:var(--sp-1);gap:2px}
+  .onglet{flex:1 1 auto;padding-inline:3px;font-size:var(--fs-2)}
+}
 
 /* Le rail. */
 @media (min-width:641px){

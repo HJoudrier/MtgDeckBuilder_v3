@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2954 fonctions**, 702 modules, 4711 Ko de JavaScript.
+**2989 fonctions**, 708 modules, 4738 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -30,6 +30,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 240 |
 | [`versions/fr/tableLecture.js`](#jsversionsfrtablelecturejs) | Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 72 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
+| [`versions/fr/decksTrouves.js`](#jsversionsfrdeckstrouvesjs) | Le dictionnaire français : les préconstruits et le top cEDH | 0 | 46 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversionsenanalyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses3.js`](#jsversionsenanalyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 120 |
@@ -48,6 +49,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 240 |
 | [`versions/en/tableLecture.js`](#jsversionsentablelecturejs) | Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 72 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
+| [`versions/en/decksTrouves.js`](#jsversionsendeckstrouvesjs) | Le dictionnaire anglais : les préconstruits et le top cEDH | 0 | 46 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`graphe/effets.js`](#jsgrapheeffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
 | [`graphe/synergies.js`](#jsgraphesynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
@@ -63,7 +65,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/impressions.js`](#jscartesimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 9 | 96 |
 | [`cartes/cartes.js`](#jscartescartesjs) | La base de cartes et ses index | 20 | 231 |
 | [`graphe/liens.js`](#jsgrapheliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
-| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 226 |
+| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 228 |
 | [`collection/collectionDates.js`](#jscollectioncollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 156 |
 | [`decks/decks.js`](#jsdecksdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 204 |
 | [`decks/archetypesSets.js`](#jsdecksarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 175 |
@@ -572,6 +574,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`decks/decksIllustration.js`](#jsdecksdecksillustrationjs) | L'illustration d'un deck | 6 | 72 |
 | [`decks/decksResume.js`](#jsdecksdecksresumejs) | Ce qu'une vignette de deck montre par-dessus son image | 4 | 65 |
 | [`decks/decksSection.js`](#jsdecksdeckssectionjs) | Les sections « Mes decks » et « Decks externes » | 5 | 156 |
+| [`decks/decksTrouves.js`](#jsdecksdeckstrouvesjs) | Un deck trouvé ailleurs : le montrer, le lire, l'ajouter | 17 | 159 |
+| [`decks/precons.js`](#jsdeckspreconsjs) | Le sous-onglet « Préconstruits » | 11 | 125 |
+| [`decks/topCedh.js`](#jsdeckstopcedhjs) | Le sous-onglet « EDHREC » de l'espace Decks | 5 | 93 |
 | [`collection/wishlistSection.js`](#jscollectionwishlistsectionjs) | La section « Liste d'achats » | 5 | 119 |
 | [`collection/acquisitionSection.js`](#jscollectionacquisitionsectionjs) | La section « Acquisition en cours » | 2 | 48 |
 | [`collection/collection.js`](#jscollectioncollectionjs) | La section Collection | 12 | 193 |
@@ -633,9 +638,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`socle/differe.js`](#jssocledifferejs) | Les propositions ne se notent que sous les yeux | 4 | 76 |
 | [`socle/recalcul.js`](#jssoclerecalculjs) | Les recalculs annoncés | 8 | 200 |
 | [`interface/icones.js`](#jsinterfaceiconesjs) | Les icônes de l'atelier, dessinées sur place | 2 | 89 |
-| [`interface/entete.js`](#jsinterfaceentetejs) | L'en-tête et les onglets | 7 | 263 |
-| [`socle/espaces.js`](#jssocleespacesjs) | Les cinq espaces de l'atelier | 5 | 107 |
-| [`socle/rendu.js`](#jssoclerendujs) | Le rendu d'ensemble | 2 | 43 |
+| [`interface/entete.js`](#jsinterfaceentetejs) | L'en-tête et les onglets | 7 | 266 |
+| [`socle/espaces.js`](#jssocleespacesjs) | Les cinq espaces de l'atelier | 5 | 108 |
+| [`socle/rendu.js`](#jssoclerendujs) | Le rendu d'ensemble | 2 | 45 |
 | [`fenetres/fenFormat.js`](#jsfenetresfenformatjs) | Fenêtre « Format » | 5 | 63 |
 | [`fenetres/fenNuage.js`](#jsfenetresfennuagejs) | La section « Synchronisation » de la fenêtre des paramètres | 9 | 143 |
 | [`fenetres/fenVersions.js`](#jsfenetresfenversionsjs) | La fenêtre des versions synchronisées | 10 | 122 |
@@ -652,6 +657,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenetres/fenComportement.js`](#jsfenetresfencomportementjs) | Décrire à la main ce que fait une carte | 6 | 84 |
 | [`fenetres/fenJournal.js`](#jsfenetresfenjournaljs) | Revoir une partie d'un lot | 2 | 41 |
 | [`decks/gestesDecks.js`](#jsdecksgestesdecksjs) | Les gestes des decks | 3 | 188 |
+| [`decks/gestesTrouves.js`](#jsdecksgestestrouvesjs) | Les gestes des préconstruits et du top cEDH | 2 | 44 |
 | [`collection/gestesStats.js`](#jscollectiongestesstatsjs) | Les gestes de la page Statistiques et du générateur | 2 | 29 |
 | [`collection/gestesAcquisition.js`](#jscollectiongestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
 | [`decks/gestesVue.js`](#jsdecksgestesvuejs) | Les gestes qui règlent la vue | 1 | 118 |
@@ -712,7 +718,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`table/tableAnnuler.js`](#jstabletableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenetres/fenArrets.js`](#jsfenetresfenarretsjs) | Les arrêts de la table | 5 | 55 |
 | [`table/gestesTable.js`](#jstablegestestablejs) | Les gestes de la table interactive | 6 | 118 |
-| [`socle/app.js`](#jssocleappjs) | L'aiguillage et le démarrage | 1 | 363 |
+| [`socle/app.js`](#jssocleappjs) | L'aiguillage et le démarrage | 1 | 364 |
 
 ## js/socle/langue.js
 
@@ -815,6 +821,10 @@ Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, b
 
 Le dictionnaire français : le profil de la collection et le générateur de deck. *0 fonctions, 68 lignes, 4.1 Ko.*
 
+## js/versions/fr/decksTrouves.js
+
+Le dictionnaire français : les préconstruits et le top cEDH. *0 fonctions, 46 lignes, 2.5 Ko.*
+
 ## js/versions/en/analyses.js
 
 Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 14 Ko.*
@@ -886,6 +896,10 @@ Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bil
 ## js/versions/en/statsProfil.js
 
 The English dictionary: the collection profile and the deck generator. *0 fonctions, 68 lignes, 3.7 Ko.*
+
+## js/versions/en/decksTrouves.js
+
+Le dictionnaire anglais : les préconstruits et le top cEDH. *0 fonctions, 46 lignes, 2.3 Ko.*
 
 ## js/graphe/reglesEffets.js
 
@@ -1175,7 +1189,7 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 ## js/socle/etat.js
 
-État global de l'application & utilitaires. *1 fonctions, 226 lignes, 14 Ko.*
+État global de l'application & utilitaires. *1 fonctions, 228 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7359,6 +7373,76 @@ Les sections « Mes decks » et « Decks externes ». *5 fonctions, 156 lignes, 
 | `renderI()` | — |
 | `renderM(externes)` | La section « Decks externes » : les decks qu'on étudie sans les avoir montés. |
 
+## js/decks/decksTrouves.js
+
+Un deck trouvé ailleurs : le montrer, le lire, l'ajouter. *17 fonctions, 159 lignes, 8.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `totalPaires(l)` | — |
+| `tailleTrouve(d)` | — |
+| `bilanTrouve(d)` | « 12 cartes sur 100 dans votre collection », ou rien : zéro répété sur trente vignettes ne dirait rien. |
+| `possedeesTrouve(d)` | Combien de cartes de la liste sont dans la collection. |
+| `recTrouve(nom)` | Ce que l'archive sait d'une carte qu'on n'a pas dans l'atelier. |
+| `couleursTrouve(noms)` | Les couleurs des commandants, ou rien si l'un d'eux est inconnu : une identité à moitié lue serait fausse. |
+| `dejaAjoute(id)` | La clé du deck de l'atelier né de ce deck trouvé, s'il existe encore. |
+| `boutonAjoutTrouve(id)` | — |
+| `vignetteTrouve({id, nom, illu, rang, couleurs, lignes})` | La vignette : l'illustration à gauche, ce qu'est le deck à droite. |
+| `categorieTrouve(d, nom)` | La catégorie d'une carte : ce que la source en dit, sinon l'atelier, sinon l'archive. |
+| `groupesTrouve(d)` | Les cartes rangées par catégorie. Quand presque rien n'est connu — pas d'archive, pas de réseau —, une seule liste vaut mieux qu'un « Autre » de soixante cartes. |
+| `groupeTrouveHTML(titre, l)` | — |
+| `ouvreListeTrouve(d)` | La fenêtre qui montre la liste, et ce qu'on en possède déjà. |
+| `carteCitee(nom)` | La fiche d'une carte citée par une liste : celle de l'atelier, ou une inconnue que l'archive puis Scryfall compléteront, comme à l'import. |
+| `formatTrouve(d)` | Le format d'un deck trouvé : un commandant fait un deck Commander, sinon la taille décide. |
+| `completeTrouves()` | — |
+| `ajouteTrouve(d)` | Le deck trouvé entre dans l'atelier, parmi les externes. |
+
+| Donnée | Rôle |
+|---|---|
+| `TROUVES_AJOUTES` | Les decks ajoutés pendant la séance : leur bouton mène au deck plutôt que d'en faire un second. |
+| `minuterieTrouves` | Les cartes que l'archive ne connaît pas se demandent à Scryfall un peu après l'ajout, tous decks de la séance ensemble : la demande annonce ses progrès, et couvrirait sinon le message… |
+
+## js/decks/precons.js
+
+Le sous-onglet « Préconstruits ». *11 fonctions, 125 lignes, 6.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `adressePrecons()` | L'adresse du relevé porte le marqueur de version de la page : un relevé refait ne doit pas rester caché derrière un cache. |
+| `chargePrecons()` | — |
+| `indexePrecons()` | Ce que la recherche lit d'un deck — son nom, son extension, ses commandants —, écrit une fois pour toutes. |
+| `pairesPrecon(l)` | Une liste à plat du relevé, rendue en paires. |
+| `preconTrouve(i)` | Le deck de rang `i`, sous la forme commune (js/decks/decksTrouves.js). |
+| `preconsRetenus()` | Les rangs des decks que la recherche et le type laissent passer. |
+| `vignettePrecon(i)` | — |
+| `listePreconsHTML()` | La liste seule : la frappe la réécrit sans toucher au champ qu'on remplit. |
+| `majListePrecons()` | — |
+| `renderQ()` | La section, peinte seulement sous les yeux : trente illustrations se demanderaient sinon au réseau à chaque ouverture de l'atelier. |
+| `filtrePrecons(el)` | La frappe ou le type choisi : la liste repart du début. |
+
+| Donnée | Rôle |
+|---|---|
+| `PRECONS_PAGE` | — |
+| `PRECONS` | — |
+
+## js/decks/topCedh.js
+
+Le sous-onglet « EDHREC » de l'espace Decks. *5 fonctions, 93 lignes, 4.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `lisTopCedh(j)` | Le classement, réduit à ce que la page montre. |
+| `chargeTopCedh(force)` | Le classement gardé d'abord, puis le réseau s'il a vieilli ou si on le demande. |
+| `deckMoyenCedh(c)` | Le deck moyen d'un commandant, sous la forme commune (js/decks/decksTrouves.js) ; `null` si EDHREC ne répond pas. |
+| `vignetteCedh(c)` | — |
+| `renderR()` | La section, peinte seulement sous les yeux, comme les préconstruits. |
+
+| Donnée | Rôle |
+|---|---|
+| `CEDH_CLE_IDB` | — |
+| `CEDH_FRAICHEUR` | — |
+| `CEDH` | — |
+
 ## js/collection/wishlistSection.js
 
 La section « Liste d'achats ». *5 fonctions, 119 lignes, 6.3 Ko.*
@@ -8417,7 +8501,7 @@ Les icônes de l'atelier, dessinées sur place. *2 fonctions, 89 lignes, 6 Ko.*
 
 ## js/interface/entete.js
 
-L'en-tête et les onglets. *7 fonctions, 263 lignes, 14 Ko.*
+L'en-tête et les onglets. *7 fonctions, 266 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8438,7 +8522,7 @@ L'en-tête et les onglets. *7 fonctions, 263 lignes, 14 Ko.*
 
 ## js/socle/espaces.js
 
-Les cinq espaces de l'atelier. *5 fonctions, 107 lignes, 5.1 Ko.*
+Les cinq espaces de l'atelier. *5 fonctions, 108 lignes, 5.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8456,7 +8540,7 @@ Les cinq espaces de l'atelier. *5 fonctions, 107 lignes, 5.1 Ko.*
 
 ## js/socle/rendu.js
 
-Le rendu d'ensemble. *2 fonctions, 43 lignes, 1.4 Ko.*
+Le rendu d'ensemble. *2 fonctions, 45 lignes, 1.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8717,6 +8801,15 @@ Les gestes des decks. *3 fonctions, 188 lignes, 7.4 Ko.*
 | `gestesDecks(act, b)` | — |
 | `saisieDeck(t)` | La frappe et les cases de la fenêtre de configuration. |
 | `gestesDeckConfig(act, b)` | Les deux bascules de la fenêtre : une couleur, un rôle. |
+
+## js/decks/gestesTrouves.js
+
+Les gestes des préconstruits et du top cEDH. *2 fonctions, 44 lignes, 1.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `trouveDepuisId(id, b)` | Le deck qu'un identifiant désigne. Celui d'EDHREC se télécharge : le bouton pressé se fige pendant ce temps, pour qu'un second appui n'en demande pas deux. |
+| `gestesTrouves(act, b)` | — |
 
 ## js/collection/gestesStats.js
 
@@ -9801,7 +9894,7 @@ Les gestes de la table interactive. *6 fonctions, 118 lignes, 6.3 Ko.*
 
 ## js/socle/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 363 lignes, 15 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 364 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|

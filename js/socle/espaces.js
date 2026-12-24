@@ -7,7 +7,7 @@
    Suggestions, Jouer —, et un espace qui porte plusieurs vues les montre en
    sous-onglets sous l'entête.
 
-   Les neuf vues restent la seule vérité : `S.onglet` en nomme une,
+   Les vues restent la seule vérité : `S.onglet` en nomme une,
    `activerOnglet()` (js/interface/entete.js) l'ouvre, la sauvegarde la retient. Un
    espace n'est qu'un regroupement de vues, déduit de celle qui est ouverte :
    rien de neuf ne se sauvegarde, et une sauvegarde d'hier s'ouvre telle
@@ -18,14 +18,15 @@
    pour juger le deck qu'on bâtit. « Jouer » ne porte plus que la nouvelle
    partie, où l'on s'assoit soi-même à la table.
 
-   « Jouer » n'a qu'une vue. « Decks » en a deux, « Mes decks » et « Externes » :
-   un deck qu'on bascule de l'une à l'autre quitte l'écran, et le message qui
-   suit le geste dit où il est allé.
+   « Jouer » n'a qu'une vue. « Decks » en a quatre : « Mes decks » et « Externes »
+   — un deck qu'on bascule de l'une à l'autre quitte l'écran, et le message qui
+   suit le geste dit où il est allé —, puis deux listes où en trouver,
+   « Préconstruits » et « EDHREC ».
    ===================================================================== */
 
 const ESPACES = {
   collection:  {icone:'library',   vues:['collection', 'statistiques', 'wishlist']},
-  decks:       {icone:'layers',    vues:['decks', 'externes']},
+  decks:       {icone:'layers',    vues:['decks', 'externes', 'precons', 'cedh']},
   construire:  {icone:'hammer',    vues:['deck', 'analyse', 'simulation']},
   suggestions: {icone:'lightbulb', vues:['graphe', 'edhrec', 'catalogue']},
   jouer:       {icone:'swords',    vues:['jouer']}
