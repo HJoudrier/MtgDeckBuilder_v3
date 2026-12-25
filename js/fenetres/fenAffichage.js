@@ -77,7 +77,7 @@ function corpsAffichage() {
     <div class="field">
       <label class="lab" for="affGroupe">${t('aff.grouperPar')}</label>
       <select id="affGroupe" data-aff="groupe">
-        ${Object.keys(GROUPES).map(k =>
+        ${groupesDe(section).map(k =>
           `<option value="${k}" ${S.groupes[section] === k ? 'selected' : ''}>${esc(GROUPES[k].label)}</option>`).join('')}
       </select>
     </div>
@@ -131,8 +131,8 @@ function glisseColonnes(el) {
   if (dit) dit.textContent = t('aff.nParLigne', {n});
 }
 
-/* Le réglage choisi, recopié dans les six listes, le tri là où la liste
-   l'offre — le taux d'inclusion d'EDHREC n'a pas de
+/* Le réglage choisi, recopié dans les sept listes, le tri et le groupement
+   là où la liste les offre — le taux d'inclusion d'EDHREC n'a pas de
    sens pour la collection, la quantité n'en a pas pour une proposition, et
    `TRIS_SECTION` (js/decks/groupes.js) le dit déjà. Une liste qui n'offre pas ce tri garde
    le sien plutôt qu'un ordre qu'elle ne saurait pas nommer. */
@@ -140,7 +140,7 @@ function verseAffichagePartout(conf) {
   CLES_AFFICHAGE.forEach(sec => {
     S.vues[sec] = conf.vue;
     S.colonnes[sec] = conf.colonnes;
-    S.groupes[sec] = conf.groupe;
+    if (groupesDe(sec).includes(conf.groupe)) S.groupes[sec] = conf.groupe;
     if ((TRIS_SECTION[sec] || Object.keys(TRIS)).indexOf(conf.tri) >= 0) S.tris[sec] = conf.tri;
   });
 }
@@ -148,7 +148,7 @@ function verseAffichagePartout(conf) {
 /* « Appliquer » verse le réglage d'un coup. Le groupement et le tri changent
    l'ordre des cartes : la pagination de la collection repart de sa première
    page, sinon la fin d'une liste rangée autrement ne voudrait plus rien dire.
-   « Appliquer partout » le pose sur les six listes, et repeint tout. */
+   « Appliquer partout » le pose sur les sept listes, et repeint tout. */
 function appliquerAffichage(partout) {
   const section = sectionAffichage;
   const avant = `${S.groupes.collection}|${S.tris.collection}`;
@@ -169,6 +169,7 @@ function appliquerAffichage(partout) {
   if (section === 'collection') renderB();
   else if (section === 'deck') renderE();
   else if (section === 'achats') renderJ();
+  else if (section === 'cubes') renderS();
   else refreshSuggestions();
   scheduleSave();
 }

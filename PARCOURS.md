@@ -352,9 +352,9 @@ sequenceDiagram
 
 ### 3.7 Régler l'affichage d'une liste
 
-Les cinq listes de cartes — la collection, le deck, les pistes du graphe, les recommandations
-d'EDHREC, le catalogue — se règlent chacune dans sa fenêtre « Affichage », et rien ne bouge avant
-« Appliquer ». « Appliquer partout » pose le même réglage sur les cinq.
+Les sept listes de cartes — la collection, le deck, les pistes du graphe, les recommandations
+d'EDHREC, le catalogue, les achats, un cube ouvert — se règlent chacune dans sa fenêtre
+« Affichage », et rien ne bouge avant « Appliquer ». « Appliquer partout » pose le même réglage sur les sept.
 
 ```mermaid
 sequenceDiagram
@@ -370,7 +370,7 @@ sequenceDiagram
     Note over APP: le bouton vise la liste de l'onglet ouvert,<br/>et en change avec la page (majBoutonAffichage)
     APP->>AFF: openAffichageModal(liste)
     AFF->>BR: ouvreBrouillon(['vues','colonnes','groupes','tris'], majFenetreAffichage)
-    Note over AFF: les quatre mêmes réglages pour les cinq listes<br/>(LISTES_AFFICHAGE, js/socle/etat.js)
+    Note over AFF: les quatre mêmes réglages pour les sept listes<br/>(LISTES_AFFICHAGE, js/socle/etat.js)
     loop chaque réglage
         U->>APP: radio, case « Auto », curseur ou menu
         APP->>AFF: reglageAffichage(...) ou glisseColonnes(...)
@@ -385,7 +385,7 @@ sequenceDiagram
         opt le groupement ou le tri de la collection a changé
             AFF->>AFF: S.limitB = PAGE
         end
-        AFF->>SEC: renderB(), renderE() ou refreshSuggestions()
+        AFF->>SEC: renderB(), renderE(), renderJ(), renderS() ou refreshSuggestions()
         SEC->>GRP: groupeCartes(), rendGroupes() ou listesSug()
         AFF->>AFF: scheduleSave()
     else « Appliquer partout »

@@ -98,6 +98,7 @@ async function runScryQueue() {
     chunk.forEach(c => c.imgEnCours = false);
     renderB();
     renderE();
+    poseVisuelsCube();
     if (typeof rafraichirFiche === 'function') rafraichirFiche();
     if (typeof majApercu === 'function') majApercu();
     if (typeof scheduleSave === 'function') scheduleSave();

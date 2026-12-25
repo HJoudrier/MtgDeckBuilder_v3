@@ -59,6 +59,8 @@ Object.assign(VERSION_EN, {
   'affichage.suggestions.libelle': "the catalogue",
   'affichage.achats.titre': "Shopping list display",
   'affichage.achats.libelle': "the shopping list",
+  'affichage.cubes.titre': "Cube display",
+  'affichage.cubes.libelle': "the cubes",
   'entete.affichage': "Display",
   'entete.filtreCouleur': "Active colour filter (click to turn a colour on or off)",
   'entete.combinaison': "Active combination: {nom} (click to open the filters)",

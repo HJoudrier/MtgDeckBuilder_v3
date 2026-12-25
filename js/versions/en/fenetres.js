@@ -24,7 +24,7 @@ Object.assign(VERSION_EN, {
   'aff.trierPar': "Sort by",
   'aff.ordreAide': "The order applies within each group.",
   'aff.enVigueur': "In force for {liste}: {resume}",
-  'aff.partoutAide': "“Apply everywhere” sets this on the six lists of the workshop — {listes} — each keeping only what it can show.",
+  'aff.partoutAide': "“Apply everywhere” sets this on the seven lists of the workshop — {listes} — each keeping only what it can show.",
   'aff.partout': "Apply everywhere",
   'boite.aucun': "No loading in progress.",
   'boite.telechargement': "Download",

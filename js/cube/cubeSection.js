@@ -1,7 +1,8 @@
 /* =====================================================================
    js/cube/cubeSection.js — La page « Cubes » : la liste, puis un cube ouvert
 
-   Un seul sous-onglet, quatre vues : les cubes, un cube, le draft en cours
+   Un seul sous-onglet, quatre vues : les cubes, un cube (ses cartes viennent de
+   js/cube/cubeCartes.js, ses statistiques de js/cube/cubeStats.js), le draft en cours
    (js/cube/draftSection.js) et l'épreuve d'un cube (js/cube/epreuveSection.js). `S.cubeVue` dit laquelle ; elle se sauvegarde,
    pour qu'un rechargement au milieu d'un draft y ramène.
 
@@ -70,25 +71,6 @@ function archetypesCubeHTML(c, b) {
     <small class="muted">${esc(t('cube.archAide.' + CUBE_ARCHETYPES[p].id))}</small></span></li>`).join('')}</ul>`;
 }
 
-/* Une carte du cube : sa fiche, son coût, ce qu'elle coûterait, et les trois gestes. */
-function carteCubeHTML(c, f) {
-  const nom = esc(f.nom), verrou = c.verrous.includes(f.nom), a = quantiteCollection(f.nom) > 0, montre = nomAffiche(f.nom);
-  return `<li class="${a ? 'acquise' : 'cube-manque'}"><button type="button" class="cube-nom" data-act="fiche" data-name="${nom}">${esc(montre)}</button>
-    <span class="cube-cout">${f.card && f.section !== 'terrains' ? manaHTML(f.card, true) : ''}</span>
-    <small>${a ? '' : f.prix > 0 ? eur(estimeAchat(f.prix)) : t('commun.prixInconnu')}</small>
-    <span class="cube-gestes">
-      <button type="button" class="btn sm" data-act="cubeVerrou" data-nom="${nom}" aria-pressed="${verrou}" title="${t('cube.verrouInfo')}" aria-label="${esc(t('cube.verrouDe', {nom: montre}))}">${icone('lock')}</button>
-      <button type="button" class="btn sm" data-act="cubeRemplace" data-nom="${nom}" title="${t(compositionLibre(c) ? 'cubelet.remplaceInfo' : 'cube.remplaceInfo')}" aria-label="${esc(t('cube.remplaceDe', {nom: montre}))}">↻</button>
-      <button type="button" class="btn sm" data-act="cubeRetire" data-nom="${nom}" title="${t('cube.retireInfo')}" aria-label="${esc(t('cube.retireDe', {nom: montre}))}">✕</button>
-    </span></li>`;
-}
-
-function sectionCubeHTML(c, titre, fiches) {
-  if (!fiches.length) return '';
-  const tri = [...fiches].sort((a, b) => (a.paire || '').localeCompare(b.paire || '') || a.tranche - b.tranche || nomAffiche(a.nom).localeCompare(nomAffiche(b.nom)));
-  return `<section class="cube-section"><h4>${esc(titre)} <small class="muted">${fiches.length}</small></h4><ul>${tri.map(f => carteCubeHTML(c, f)).join('')}</ul></section>`;
-}
-
 /* Ce qu'on fait d'un cube : le drafter et le faire tester par des bots, ou, d'un cubelet, y jouer. */
 function jouerCubeHTML(c, cle) {
   const n = c.cartes.length, court = draftJoueursMax(n) < 2 ? ' disabled' : '';
@@ -100,7 +82,6 @@ function jouerCubeHTML(c, cle) {
 
 function cubeOuvertHTML(c) {
   const b = bilanCube(c), n = c.cartes.length, manque = c.taille - n;
-  const inconnues = b.inconnues.map(ficheDraft);
   return `${rappelDraftHTML()}${rappelEpreuveHTML()}
     <div class="cube-tete"><button type="button" class="btn sm" data-act="cubeListe">← ${t('cube.tous')}</button><h3>${esc(c.nom)}</h3></div>
     <div class="cube-actions">
@@ -119,8 +100,9 @@ function cubeOuvertHTML(c) {
     <h4>${t(compositionLibre(c) ? 'cubelet.repartition' : 'cube.equilibre')}</h4>${equilibreCubeHTML(b)}
     ${archetypesCubeHTML(c, b)}
     ${liensCubeHTML(c)}
-    <h4>${t('trouve.cartes')}</h4>
-    <div class="cube-cartes">${CUBE_SECTIONS.map(s => sectionCubeHTML(c, nomSectionCube(s), b.sections[s])).join('')}${sectionCubeHTML(c, t('cube.inconnues'), inconnues)}</div>`;
+    ${statsCubeHTML(b)}
+    <h4>${t('trouve.cartes')} <small class="muted">${t('commun.nCartes', {n})}${noteMultiple(S.groupes.cubes)}</small></h4>
+    ${cartesCubeHTML(c, b)}`;
 }
 
 /* Repeindre la page, si on la regarde. */
@@ -134,6 +116,10 @@ function renderS() {
   const indice = document.getElementById('hintS');
   if (indice) indice.textContent = S.cubeVue.page === 'liste' && clesCubes().length ? t('cube.nCubes', {n: clesCubes().length}) : '';
   majIllustrations(corps);
+  demandeVisuelsCube();
+  /* Le réglage d'affichage ne vaut que pour un cube ouvert : le bouton de
+     l'en-tête suit la vue, qui change ici sans que l'onglet change. */
+  majBoutonAffichage();
 }
 
 /* Repeindre après un geste sur une ligne, et rendre le focus au bouton pressé :

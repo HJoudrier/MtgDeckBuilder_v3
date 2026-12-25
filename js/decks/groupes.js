@@ -112,8 +112,23 @@ const GROUPES = {
       return nomme ? `${nomme.card.setName} (${id})` : id;
     },
     rang: id => id === SANS ? 1 : 0
+  },
+  /* Les sections d'un cube : ses couleurs, ses cartes multicolores, ses
+     incolores, ses terrains. Un deck ou une collection n'en a pas, d'où
+     `listes`, qui dit les seules à qui la fenêtre le propose. */
+  section: {
+    get label() { return t('groupes.mode.section'); },
+    listes: ['cubes'],
+    cles: c => [sectionCube(c)],
+    libelle: id => nomSectionCube(id),
+    rang: id => CUBE_SECTIONS.indexOf(id)
   }
 };
+
+/* Les regroupements qu'une liste offre, dans l'ordre de la fenêtre « Affichage ». */
+function groupesDe(section) {
+  return Object.keys(GROUPES).filter(k => !GROUPES[k].listes || GROUPES[k].listes.includes(section));
+}
 
 /* ---------------------------------------------------------------------
    Les tris, appliqués à l'intérieur de chaque groupe. Le nom départage
@@ -151,6 +166,11 @@ const TRIS = {
   score: {get label() { return t('tris.score'); }, cmp: (a, b) => scoreEntree(b) - scoreEntree(a) || a.card.name.localeCompare(b.card.name)},
   inclusion: {get label() { return t('tris.inclusion'); },
     cmp: (a, b) => tauxEdhrec(b, 'inclusion') - tauxEdhrec(a, 'inclusion') || a.card.name.localeCompare(b.card.name)},
+  /* Le tri d'un cube : les cartes d'une même paire de couleurs ensemble, puis
+     par coût. Ses entrées portent la fiche du cube, qui sait la paire. */
+  paire: {get label() { return t('tris.paire'); },
+    cmp: (a, b) => (a.fiche.paire || '').localeCompare(b.fiche.paire || '') || a.fiche.tranche - b.fiche.tranche
+      || nomAffiche(a.card.name).localeCompare(nomAffiche(b.card.name))},
   synergie: {get label() { return t('tris.synergie'); },
     cmp: (a, b) => tauxEdhrec(b, 'synergy') - tauxEdhrec(a, 'synergy') || a.card.name.localeCompare(b.card.name)}
 };
@@ -165,7 +185,8 @@ const TRIS_SECTION = {
   graphe:     ['score', 'cmc', 'alpha', 'price', 'type'],
   suggestions:['score', 'cmc', 'alpha', 'price', 'type'],
   edhrec:     ['inclusion', 'synergie', 'score', 'cmc', 'alpha', 'price', 'type'],
-  achats:     ['achat', 'alpha', 'price', 'cmc', 'type', 'qty']
+  achats:     ['achat', 'alpha', 'price', 'cmc', 'type', 'qty'],
+  cubes:      ['paire', 'cmc', 'alpha', 'price', 'type']
 };
 
 /* ---------------------------------------------------------------------

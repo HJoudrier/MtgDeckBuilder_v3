@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**3208 fonctions**, 735 modules, 4915 Ko de JavaScript.
+**3222 fonctions**, 737 modules, 4930 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -17,8 +17,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/analyses3.js`](#jsversionsfranalyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 120 |
 | [`versions/fr/simSeries.js`](#jsversionsfrsimseriesjs) | Le dictionnaire français : les courbes d'un lot, tour après tour | 0 | 42 |
 | [`versions/fr/simDetails.js`](#jsversionsfrsimdetailsjs) | Le dictionnaire français : la marge d'un gain, la durée d'un lot, les victoires selon le départ | 0 | 28 |
-| [`versions/fr/atelier.js`](#jsversionsfratelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 295 |
-| [`versions/fr/atelier2.js`](#jsversionsfratelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 275 |
+| [`versions/fr/atelier.js`](#jsversionsfratelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 297 |
+| [`versions/fr/atelier2.js`](#jsversionsfratelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 277 |
 | [`versions/fr/atelier3.js`](#jsversionsfratelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 174 |
 | [`versions/fr/commun.js`](#jsversionsfrcommunjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 67 |
 | [`versions/fr/fenetres.js`](#jsversionsfrfenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 280 |
@@ -31,15 +31,15 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/tableLecture.js`](#jsversionsfrtablelecturejs) | Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 73 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/fr/decksTrouves.js`](#jsversionsfrdeckstrouvesjs) | Le dictionnaire français : les préconstruits et le top cEDH | 0 | 46 |
-| [`versions/fr/cube.js`](#jsversionsfrcubejs) | Le dictionnaire français : les cubes et le draft | 0 | 185 |
+| [`versions/fr/cube.js`](#jsversionsfrcubejs) | Le dictionnaire français : les cubes et le draft | 0 | 202 |
 | [`versions/fr/epreuve.js`](#jsversionsfrepreuvejs) | Le dictionnaire français : le test d'un cube par des bots | 0 | 83 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversionsenanalyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses3.js`](#jsversionsenanalyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 120 |
 | [`versions/en/simSeries.js`](#jsversionsensimseriesjs) | Le dictionnaire anglais : les courbes d'un lot, tour après tour | 0 | 42 |
 | [`versions/en/simDetails.js`](#jsversionsensimdetailsjs) | Le dictionnaire anglais : la marge d'un gain, la durée d'un lot, les victoires selon le départ | 0 | 28 |
-| [`versions/en/atelier.js`](#jsversionsenatelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 295 |
-| [`versions/en/atelier2.js`](#jsversionsenatelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 275 |
+| [`versions/en/atelier.js`](#jsversionsenatelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 297 |
+| [`versions/en/atelier2.js`](#jsversionsenatelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 277 |
 | [`versions/en/atelier3.js`](#jsversionsenatelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 174 |
 | [`versions/en/commun.js`](#jsversionsencommunjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 67 |
 | [`versions/en/fenetres.js`](#jsversionsenfenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 280 |
@@ -52,7 +52,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/tableLecture.js`](#jsversionsentablelecturejs) | Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 73 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`versions/en/decksTrouves.js`](#jsversionsendeckstrouvesjs) | Le dictionnaire anglais : les préconstruits et le top cEDH | 0 | 46 |
-| [`versions/en/cube.js`](#jsversionsencubejs) | Le dictionnaire anglais : les cubes et le draft | 0 | 185 |
+| [`versions/en/cube.js`](#jsversionsencubejs) | Le dictionnaire anglais : les cubes et le draft | 0 | 202 |
 | [`versions/en/epreuve.js`](#jsversionsenepreuvejs) | Le dictionnaire anglais : le test d'un cube par des bots | 0 | 83 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`graphe/effets.js`](#jsgrapheeffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
@@ -70,7 +70,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/cartes.js`](#jscartescartesjs) | La base de cartes et ses index | 23 | 250 |
 | [`graphe/liens.js`](#jsgrapheliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
 | [`socle/formats.js`](#jssocleformatsjs) | Les formats de jeu, et ce que chacun impose | 9 | 113 |
-| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 227 |
+| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 233 |
 | [`collection/collectionDates.js`](#jscollectioncollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 156 |
 | [`decks/decks.js`](#jsdecksdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 204 |
 | [`decks/archetypesSets.js`](#jsdecksarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 175 |
@@ -79,7 +79,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`decks/restrictions.js`](#jsdecksrestrictionsjs) | La restriction d'un deck | 12 | 128 |
 | [`decks/retenue.js`](#jsdecksretenuejs) | Ce qui reste après les filtres | 11 | 132 |
 | [`cartes/catalogueEtat.js`](#jscartescatalogueetatjs) | L'archive en mémoire, et les nœuds qu'elle touche | 5 | 72 |
-| [`decks/groupes.js`](#jsdecksgroupesjs) | Grouper et trier les listes de cartes | 7 | 242 |
+| [`decks/groupes.js`](#jsdecksgroupesjs) | Grouper et trier les listes de cartes | 8 | 263 |
 | [`decks/barreGroupes.js`](#jsdecksbarregroupesjs) | L'enveloppe d'un groupe, et la mise en page d'une liste | 8 | 118 |
 | [`collection/marche.js`](#jscollectionmarchejs) | Marché Cardmarket, estimations & panier d'achat | 7 | 76 |
 | [`collection/achats.js`](#jscollectionachatsjs) | Ce qu'il reste à acheter | 12 | 177 |
@@ -545,7 +545,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`interface/symboles.js`](#jsinterfacesymbolesjs) | Les symboles de mana | 7 | 72 |
 | [`oracle/champsJeu.js`](#jsoraclechampsjeujs) | Ce que le moteur de jeu demande à une carte | 7 | 91 |
 | [`cartes/scryfallApplique.js`](#jscartesscryfallappliquejs) | Verser une réponse de Scryfall dans une carte | 2 | 150 |
-| [`cartes/scryfall.js`](#jscartesscryfalljs) | La file d'attente vers Scryfall | 7 | 182 |
+| [`cartes/scryfall.js`](#jscartesscryfalljs) | La file d'attente vers Scryfall | 7 | 183 |
 | [`suggestions/recherches.js`](#jssuggestionsrecherchesjs) | Les recherches nommées chez Scryfall | 10 | 210 |
 | [`decks/decksStockage.js`](#jsdecksdecksstockagejs) | Les dossiers de deck, rangés et relus | 4 | 128 |
 | [`socle/stockage.js`](#jssoclestockagejs) | La sauvegarde locale | 9 | 326 |
@@ -658,14 +658,16 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cube/cubePlan.js`](#jscubecubeplanjs) | Ce qu'un cube doit contenir | 6 | 92 |
 | [`cube/cubeCouleurs.js`](#jscubecubecouleursjs) | Les couleurs qu'un cube emploie | 8 | 61 |
 | [`cube/cubeVivier.js`](#jscubecubevivierjs) | Les cartes où un cube puise, et ce qu'elles valent | 8 | 128 |
-| [`cube/cubelet.js`](#jscubecubeletjs) | Le cubelet : un cube qui se joue sans draft | 15 | 93 |
+| [`cube/cubelet.js`](#jscubecubeletjs) | Le cubelet : un cube qui se joue sans draft | 15 | 94 |
 | [`cube/cubeSynergie.js`](#jscubecubesynergiejs) | Les liens entre les cartes d'un cube | 11 | 132 |
 | [`cube/cubeGenere.js`](#jscubecubegenerejs) | Composer un cube | 11 | 169 |
 | [`cube/cubes.js`](#jscubecubesjs) | Les cubes de l'atelier | 16 | 167 |
 | [`cube/draft.js`](#jscubedraftjs) | Le draft : les boosters, et leur passage de main en main | 8 | 79 |
 | [`cube/draftBots.js`](#jscubedraftbotsjs) | Ce qu'un bot prend dans un booster | 4 | 50 |
 | [`cube/draftDeck.js`](#jscubedraftdeckjs) | Des cartes draftées à un deck de quarante | 8 | 96 |
-| [`cube/cubeSection.js`](#jscubecubesectionjs) | La page « Cubes » : la liste, puis un cube ouvert | 14 | 146 |
+| [`cube/cubeCartes.js`](#jscubecubecartesjs) | Les cartes d'un cube, en lignes ou en vignettes | 8 | 85 |
+| [`cube/cubeStats.js`](#jscubecubestatsjs) | Les statistiques d'un cube, sur sa page | 7 | 108 |
+| [`cube/cubeSection.js`](#jscubecubesectionjs) | La page « Cubes » : la liste, puis un cube ouvert | 12 | 132 |
 | [`cube/draftSection.js`](#jscubedraftsectionjs) | Le draft à l'écran | 9 | 100 |
 | [`cube/epreuve.js`](#jscubeepreuvejs) | Mettre un cube à l'épreuve : des drafts de bots, puis des duels | 10 | 122 |
 | [`cube/epreuveBilan.js`](#jscubeepreuvebilanjs) | Ce qu'une épreuve retient, et ce qu'on en déduit | 14 | 133 |
@@ -675,7 +677,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenetres/fenCube.js`](#jsfenetresfencubejs) | Les fenêtres du cube | 13 | 176 |
 | [`fenetres/fenEpreuve.js`](#jsfenetresfenepreuvejs) | Préparer l'épreuve d'un cube | 3 | 40 |
 | [`fenetres/fenFiltres.js`](#jsfenetresfenfiltresjs) | Fenêtre « Filtres » | 10 | 215 |
-| [`fenetres/fenAffichage.js`](#jsfenetresfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 186 |
+| [`fenetres/fenAffichage.js`](#jsfenetresfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 187 |
 | [`fenetres/fenCibles.js`](#jsfenetresfenciblesjs) | Fenêtre « Objectifs par rôle » | 5 | 78 |
 | [`fenetres/fenListes.js`](#jsfenetresfenlistesjs) | Les deux listes déroulantes des filtres | 6 | 121 |
 | [`cartes/boiteCatalogue.js`](#jscartesboitecataloguejs) | Boîte de chargement de l'archive Scryfall | 6 | 72 |
@@ -798,11 +800,11 @@ Le dictionnaire français : la marge d'un gain, la durée d'un lot, les victoire
 
 ## js/versions/fr/atelier.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 295 lignes, 20 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 297 lignes, 20 Ko.*
 
 ## js/versions/fr/atelier2.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 275 lignes, 19 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 277 lignes, 19 Ko.*
 
 ## js/versions/fr/atelier3.js
 
@@ -854,7 +856,7 @@ Le dictionnaire français : les préconstruits et le top cEDH. *0 fonctions, 46 
 
 ## js/versions/fr/cube.js
 
-Le dictionnaire français : les cubes et le draft. *0 fonctions, 185 lignes, 12 Ko.*
+Le dictionnaire français : les cubes et le draft. *0 fonctions, 202 lignes, 13 Ko.*
 
 ## js/versions/fr/epreuve.js
 
@@ -882,11 +884,11 @@ Le dictionnaire anglais : la marge d'un gain, la durée d'un lot, les victoires 
 
 ## js/versions/en/atelier.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 295 lignes, 19 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 297 lignes, 19 Ko.*
 
 ## js/versions/en/atelier2.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 275 lignes, 18 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 277 lignes, 18 Ko.*
 
 ## js/versions/en/atelier3.js
 
@@ -938,7 +940,7 @@ Le dictionnaire anglais : les préconstruits et le top cEDH. *0 fonctions, 46 li
 
 ## js/versions/en/cube.js
 
-Le dictionnaire anglais : les cubes et le draft. *0 fonctions, 185 lignes, 11 Ko.*
+Le dictionnaire anglais : les cubes et le draft. *0 fonctions, 202 lignes, 12 Ko.*
 
 ## js/versions/en/epreuve.js
 
@@ -1257,7 +1259,7 @@ Les formats de jeu, et ce que chacun impose. *9 fonctions, 113 lignes, 7.5 Ko.*
 
 ## js/socle/etat.js
 
-État global de l'application & utilitaires. *1 fonctions, 227 lignes, 14 Ko.*
+État global de l'application & utilitaires. *1 fonctions, 233 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1272,7 +1274,7 @@ Les formats de jeu, et ce que chacun impose. *9 fonctions, 113 lignes, 7.5 Ko.*
 | `ONGLETS_ANCIENS` | L'onglet unique d'hier, tel qu'une sauvegarde le nomme encore : elle rouvrait sinon la collection, et l'on perdait la page qu'on regardait en quittant l'atelier. |
 | `SECTIONS_SUGGESTIONS` | Les trois sections que la notation alimente, dans l'ordre des onglets. |
 | `COLONNES` | Les nombres de colonnes offerts par les grilles, zéro valant « autant que la largeur en permet ». |
-| `LISTES_AFFICHAGE` | Les six listes de cartes de l'atelier, et ce que chacune sait montrer. |
+| `LISTES_AFFICHAGE` | Les sept listes de cartes de l'atelier, et ce que chacune sait montrer. |
 | `CLES_AFFICHAGE` | — |
 | `RETOURNEES` | — |
 | `apercuEl` | — |
@@ -1456,12 +1458,13 @@ L'archive en mémoire, et les nœuds qu'elle touche. *5 fonctions, 72 lignes, 3.
 
 ## js/decks/groupes.js
 
-Grouper et trier les listes de cartes. *7 fonctions, 242 lignes, 12 Ko.*
+Grouper et trier les listes de cartes. *8 fonctions, 263 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `sousTypesCarte(card)` | — |
 | `seauCmc(card)` | Le seau de coût, celui de la courbe de mana : au-delà de sept, tout ensemble — une carte à onze et une carte à huit se rangent côte à côte. |
+| `groupesDe(section)` | Les regroupements qu'une liste offre, dans l'ordre de la fenêtre « Affichage ». |
 | `tauxEdhrec(e, champ)` | — |
 | `scoreEntree(e)` | — |
 | `notesCollectionAJour()` | — |
@@ -6854,7 +6857,7 @@ Verser une réponse de Scryfall dans une carte. *2 fonctions, 150 lignes, 7 Ko.*
 
 ## js/cartes/scryfall.js
 
-La file d'attente vers Scryfall. *7 fonctions, 182 lignes, 7.6 Ko.*
+La file d'attente vers Scryfall. *7 fonctions, 183 lignes, 7.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8834,12 +8837,12 @@ Les cartes où un cube puise, et ce qu'elles valent. *8 fonctions, 128 lignes, 6
 
 ## js/cube/cubelet.js
 
-Le cubelet : un cube qui se joue sans draft. *15 fonctions, 93 lignes, 5 Ko.*
+Le cubelet : un cube qui se joue sans draft. *15 fonctions, 94 lignes, 5.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `estCubelet(c)` | — |
-| `cubeletAdmet(type, texte, sobre)` | Une carte admise dans un cubelet. `sobre` : sans rien d'autre à poser sur la table. |
+| `cubeletAdmet(type, texte, sobre)` | Une carte admise dans un cubelet. `sobre` : sans rien d'autre à poser sur la table, au verso non plus — une carte qui se retourne en planeswalker réclame ses marqueurs. |
 | `admissionCube(o)` | Ce qu'un cube admet, selon son genre. |
 | `jouerCubeletHTML(cle, n, classe = 'btn sm')` | Le bouton qui remplace le draft et son test. |
 | `reglesCubeletHTML()` | Les règles, dites sur la page : elles ne sont écrites dans aucun livret. |
@@ -8985,9 +8988,38 @@ Des cartes draftées à un deck de quarante. *8 fonctions, 96 lignes, 5 Ko.*
 | `DRAFT_SORTS` | — |
 | `DRAFT_COURBE` | Combien de sorts de chaque coût, au mieux : 0-1, 2, 3, 4, 5, 6 et plus. |
 
+## js/cube/cubeCartes.js
+
+Les cartes d'un cube, en lignes ou en vignettes. *8 fonctions, 85 lignes, 5.2 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `gestesCarteCube(c, f)` | Les trois gestes d'une carte du cube, communs à la ligne et à la vignette. |
+| `prixCarteCube(f)` | Ce que la carte coûterait à acheter, ou rien si on la possède. |
+| `carteCubeHTML(c, f)` | — |
+| `visuelCubeHTML(f)` | Le visuel d'une vignette, ou le cadre de texte qui le remplace quand personne n'en a l'image : le nom, le coût et le type disent encore la carte. |
+| `tuileCubeHTML(c, f)` | La vignette : le liseré rouge des cartes à acheter est celui de toutes les grilles, et le prix sous l'image le dit en mots. |
+| `cartesCubeHTML(c, b)` | Les cartes, rangées comme la fenêtre « Affichage » le demande. |
+| `demandeVisuelsCube()` | Demander les images qui manquent à la grille. |
+| `poseVisuelsCube()` | Poser les images arrivées, vignette par vignette : repeindre la page à chaque lot de Scryfall ferait perdre au lecteur son bouton et sa place. |
+
+## js/cube/cubeStats.js
+
+Les statistiques d'un cube, sur sa page. *7 fonctions, 108 lignes, 7.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `premiersCube(compte, max)` | Les entrées les plus nombreuses d'un compte, à égalité dans l'ordre des noms. |
+| `statsCube(b)` | Les chiffres d'un cube, tirés de son bilan (`bilanCube()`, js/cube/cubes.js). |
+| `tuilesStatsCube(x)` | — |
+| `courbeStatsCube(x)` | La courbe, coupée entre les créatures et le reste. |
+| `barresStatsCube(titre, lignes, note)` | Un groupe de barres sous son titre, à l'échelle de la plus longue ; rien si tout y est vide. |
+| `pucesStatsCube(titre, l)` | — |
+| `statsCubeHTML(b)` | — |
+
 ## js/cube/cubeSection.js
 
-La page « Cubes » : la liste, puis un cube ouvert. *14 fonctions, 146 lignes, 10 Ko.*
+La page « Cubes » : la liste, puis un cube ouvert. *12 fonctions, 132 lignes, 8.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8999,8 +9031,6 @@ La page « Cubes » : la liste, puis un cube ouvert. *14 fonctions, 146 lignes, 
 | `listeCubesHTML()` | — |
 | `equilibreCubeHTML(b)` | L'équilibre : ce que chaque section contient, ce qu'elle vise, sa courbe. |
 | `archetypesCubeHTML(c, b)` | — |
-| `carteCubeHTML(c, f)` | Une carte du cube : sa fiche, son coût, ce qu'elle coûterait, et les trois gestes. |
-| `sectionCubeHTML(c, titre, fiches)` | — |
 | `jouerCubeHTML(c, cle)` | Ce qu'on fait d'un cube : le drafter et le faire tester par des bots, ou, d'un cubelet, y jouer. |
 | `cubeOuvertHTML(c)` | — |
 | `renderS()` | Repeindre la page, si on la regarde. |
@@ -9200,7 +9230,7 @@ Fenêtre « Filtres ». *10 fonctions, 215 lignes, 11 Ko.*
 
 ## js/fenetres/fenAffichage.js
 
-Fenêtre « Affichage » d'une liste de cartes. *9 fonctions, 186 lignes, 9.1 Ko.*
+Fenêtre « Affichage » d'une liste de cartes. *9 fonctions, 187 lignes, 9.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9210,7 +9240,7 @@ Fenêtre « Affichage » d'une liste de cartes. *9 fonctions, 186 lignes, 9.1 Ko
 | `majFenetreAffichage()` | — |
 | `reglageAffichage(quoi, el)` | Les quatre réglages de la fenêtre, au brouillon : rien ne bouge dans la liste avant « Appliquer ». |
 | `glisseColonnes(el)` | Le curseur des colonnes décoche « Auto » du seul fait qu'on s'en serve : imposer un nombre, c'est cesser de s'en remettre à la largeur. |
-| `verseAffichagePartout(conf)` | Le réglage choisi, recopié dans les six listes, le tri là où la liste l'offre — le taux d'inclusion d'EDHREC n'a pas de sens pour la collection, la quantité n'en a pas pour une… |
+| `verseAffichagePartout(conf)` | Le réglage choisi, recopié dans les sept listes, le tri et le groupement là où la liste les offre — le taux d'inclusion d'EDHREC n'a pas de sens pour la collection, la quantité n'en a… |
 | `appliquerAffichage(partout)` | « Appliquer » verse le réglage d'un coup. Le groupement et le tri changent l'ordre des cartes : la pagination de la collection repart de sa première page, sinon la fin d'une liste rangée… |
 | `openAffichageModal(section)` | — |
 

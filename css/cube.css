@@ -44,6 +44,23 @@
 .cube-nom{flex:1 1 auto;min-width:0;padding:6px 0;text-align:left;background:none;border:0;color:var(--txt);font:inherit;cursor:pointer;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cube-nom:hover{color:var(--brass)}
+/* En lignes, les catégories coulent d'une colonne à l'autre : un cadre s'y couperait en deux. */
+.cube-cartes:not(.cube-grille) .partie.group{border:0;background:none;padding:0;margin-bottom:var(--sp-4)}
+.cube-cartes .partie-tete{break-after:avoid}
+/* En vignettes, la page prend toute la largeur, et une colonne loge les trois gestes. */
+.cube-cartes.cube-grille{columns:auto}
+.cube-grille .grid:not(.cols){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.cube-visuel{display:flex;flex-direction:column;gap:var(--sp-1);width:100%;padding:0;border:0;border-radius:var(--r-xs);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cube-visuel:not(:has(img)){flex:1;padding:var(--sp-1)}
+.cube-visuel small{font-size:var(--fs-1);color:var(--dim)}
+.cube-grille .foot .cube-gestes{margin-left:auto;flex-wrap:wrap}
+
+/* Les statistiques (js/cube/cubeStats.js). */
+.cube-stats{margin:var(--sp-4) 0}
+.cube-stats-blocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 var(--sp-5)}
+.cube-stats-blocs>div{min-width:0}
+.cube-cheres{list-style:none;margin:0;padding:0}
+.cube-cheres li{display:flex;align-items:center;gap:8px;font-size:var(--fs-3);border-bottom:1px solid var(--line)}
 .cube-cout{flex:0 0 auto;display:inline-flex;gap:2px}
 .cube-gestes{flex:0 0 auto;display:flex;gap:4px}
 .cube-gestes .btn{min-width:30px;padding:3px 6px;line-height:1}

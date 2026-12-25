@@ -53,7 +53,10 @@ const ONGLETS = {
   externes: {get label() { return t('ongletsNom.externes'); }, sections:['secM'], liste:null},
   precons: {get label() { return t('ongletsNom.precons'); }, sections:['secQ'], liste:null},
   cedh: {get label() { return t('ongletsNom.cedh'); }, sections:['secR'], liste:null},
-  cubes: {get label() { return t('ongletsNom.cubes'); }, sections:['secS'], liste:null},
+  cubes: {get label() { return t('ongletsNom.cubes'); }, sections:['secS'],
+    /* Un cube ouvert seul montre des cartes à ranger : ni la liste des cubes,
+       ni le draft, ni l'épreuve ne suivent ce réglage. */
+    get liste() { return S.cubeVue.page === 'cube' ? 'cubes' : null; }},
   wishlist: {get label() { return t('ongletsNom.wishlist'); }, sections:['secL','secJ'], liste:'achats'},
   collection: {get label() { return t('ongletsNom.collection'); }, sections:['secB'], liste:'collection'},
   statistiques: {get label() { return t('ongletsNom.statistiques'); }, sections:['secA','secC'], liste:null},
@@ -89,11 +92,11 @@ function ongletDeSection(id) {
    sur une vignette de timbre. */
 const COLONNES = [0, 1, 2, 3, 4, 5, 6, 8];
 
-/* Les six listes de cartes de l'atelier, et ce que chacune sait montrer. La
+/* Les sept listes de cartes de l'atelier, et ce que chacune sait montrer. La
    fenêtre « Affichage » (`js/fenetres/fenAffichage.js`) s'ouvre sur celle de l'onglet
    ouvert — `ONGLETS` ci-dessus dit laquelle —,
    et les quatre réglages — vue, colonnes, groupement, tri — valent pour les
-   six. C'est cette table que « Appliquer partout » parcourt.
+   sept. C'est cette table que « Appliquer partout » parcourt.
 
    `titre` nomme sa fenêtre, `libelle` la liste dans une phrase ; le catalogue
    garde la clé `suggestions`, comme partout où son rangement est en jeu. Les
@@ -105,7 +108,8 @@ const LISTES_AFFICHAGE = {
   graphe: {get titre() { return t('affichage.graphe.titre'); }, get libelle() { return t('affichage.graphe.libelle'); }},
   edhrec: {get titre() { return t('affichage.edhrec.titre'); }, get libelle() { return t('affichage.edhrec.libelle'); }},
   suggestions: {get titre() { return t('affichage.suggestions.titre'); }, get libelle() { return t('affichage.suggestions.libelle'); }},
-  achats: {get titre() { return t('affichage.achats.titre'); }, get libelle() { return t('affichage.achats.libelle'); }}
+  achats: {get titre() { return t('affichage.achats.titre'); }, get libelle() { return t('affichage.achats.libelle'); }},
+  cubes: {get titre() { return t('affichage.cubes.titre'); }, get libelle() { return t('affichage.cubes.libelle'); }}
 };
 const CLES_AFFICHAGE = Object.keys(LISTES_AFFICHAGE);
 
@@ -134,36 +138,38 @@ const S = {
   cubeVue: {page:'liste', cle:''},
   draft: null,
   deckPlie: new Set(),       // les parties repliées de la section Deck : 'liste', 'sideboard', 'considering'
-  /* Les catégories repliées des cinq listes, par clé « section|mode|groupe »
+  /* Les catégories repliées de chaque liste, par clé « section|mode|groupe »
      (js/decks/groupes.js) : le pli d'un groupement ne vaut que pour lui. */
   groupesPlies: new Set(),
   colors: new Set(['W','U','B','R','G','C']),
   colorMode: 'identity',
   custom: {deckSize:100, commander:true, maxCopies:1, colorLimits:{}},
   filtres: {nom:'', type:'', sets:'', texte:'', artiste:'', raretes:'', archetypes:'', roles:'', forceMin:'', forceMax:'', enduranceMin:'', enduranceMax:'', cmcMin:'', cmcMax:'', prixMin:'', prixMax:''},
-  /* Le rangement des six listes qui montrent des cartes : chacune garde
+  /* Le rangement des sept listes qui montrent des cartes : chacune garde
      son groupe et son tri. Les valeurs de départ reproduisent ce que les
      sections faisaient avant tout réglage — la collection triée par coût sans
      groupe, le deck et le catalogue groupés par type. Les recommandations
      d'EDHREC arrivent sans groupe et par taux d'inclusion décroissant :
-     c'est l'ordre dans lequel le site lui-même les présente. */
-  groupes: {collection:'aucun', deck:'type', suggestions:'type', edhrec:'aucun', graphe:'aucun', achats:'aucun'},
-  tris: {collection:'cmc', deck:'type', suggestions:'score', edhrec:'inclusion', graphe:'score', achats:'achat'},
+     c'est l'ordre dans lequel le site lui-même les présente. Un cube se range par section,
+     sa façon propre d'être équilibré. */
+  groupes: {collection:'aucun', deck:'type', suggestions:'type', edhrec:'aucun', graphe:'aucun', achats:'aucun', cubes:'section'},
+  tris: {collection:'cmc', deck:'type', suggestions:'score', edhrec:'inclusion', graphe:'score', achats:'achat', cubes:'paire'},
   /* Liste ou grille, par liste et non plus pour tout l'atelier : un seul
      champ obligeait la collection et le deck à la même vue, alors qu'on lit
      volontiers l'une en vignettes et l'autre en lignes. Les trois listes de
      propositions l'ont aussi : parcourir un classement de trois cents cartes
      en lignes tient dix fois plus de monde à l'écran que leurs vignettes. */
   /* La liste d'achats part en lignes : c'était sa seule forme, et un tableau
-     de prix et de decks demandeurs se lit mieux ainsi qu'en vignettes. */
-  vues: {collection:'grid', deck:'grid', graphe:'grid', edhrec:'grid', suggestions:'grid', achats:'list'},
+     de prix et de decks demandeurs se lit mieux ainsi qu'en vignettes. Un
+     cube aussi : cinq cents vignettes font une longue page. */
+  vues: {collection:'grid', deck:'grid', graphe:'grid', edhrec:'grid', suggestions:'grid', achats:'list', cubes:'list'},
   /* Le nombre de colonnes de chaque grille, chacune gardant le sien comme elle
      garde son groupement et son tri. Zéro laisse le navigateur en poser autant
      que la largeur en permet, ce qu'il a toujours fait ; une valeur choisie
      s'impose à toutes les largeurs, et c'est ainsi qu'on lit une carte par
      ligne sur un téléphone. Le catalogue est nommé « suggestions », comme
      partout où son rangement est en jeu. */
-  colonnes: {collection:0, deck:0, graphe:0, edhrec:0, suggestions:0, achats:0},
+  colonnes: {collection:0, deck:0, graphe:0, edhrec:0, suggestions:0, achats:0, cubes:0},
   /* Le thème sombre — le dessin d'origine de l'atelier — ou le papier clair.
      `null` tant que rien n'a été choisi : le démarrage suit alors la
      préférence du système (`js/socle/theme.js`). */

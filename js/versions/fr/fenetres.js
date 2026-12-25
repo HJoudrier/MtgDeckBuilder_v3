@@ -24,7 +24,7 @@ Object.assign(VERSION_FR, {
   'aff.trierPar': "Trier par",
   'aff.ordreAide': "L'ordre vaut à l'intérieur de chaque groupe.",
   'aff.enVigueur': "En vigueur pour {liste} : {resume}",
-  'aff.partoutAide': "« Appliquer partout » pose ce réglage sur les six listes de l'atelier — {listes} — chacune ne retenant que ce qu'elle sait montrer.",
+  'aff.partoutAide': "« Appliquer partout » pose ce réglage sur les sept listes de l'atelier — {listes} — chacune ne retenant que ce qu'elle sait montrer.",
   'aff.partout': "Appliquer partout",
   'boite.aucun': "Aucun chargement en cours.",
   'boite.telechargement': "Téléchargement",

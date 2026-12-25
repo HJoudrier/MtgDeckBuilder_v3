@@ -586,6 +586,8 @@ js/                 modules, chargés dans cet ordre :
   cube/draft.js                          le draft : boosters, passes, prises
   cube/draftBots.js                      ce que prend un bot
   cube/draftDeck.js                      des 45 cartes prises au deck de 40
+  cube/cubeCartes.js                     les cartes d'un cube, en lignes ou en vignettes, et leurs trois gestes
+  cube/cubeStats.js                      les statistiques d'un cube : courbe, types, couleurs, raretés, prix
   cube/cubeSection.js                    la page « Cubes » : la liste, un cube ouvert
   cube/draftSection.js                   le draft à l'écran : le booster, puis les decks de chacun
   cube/epreuve.js                        l'épreuve d'un cube : des drafts de bots, puis tous les duels
@@ -1043,6 +1045,11 @@ sauvegarde (`cartesDeCubesARanger()`).
   toujours dans un cubelet, et se mesure en **part** du cube. Une attente que le quart des cartes nourrit s'efface peu à peu, jusqu'à rien à la moitié : sans quoi
   « une créature arrive en jeu » reliait tout à tout. Le bonus est borné (`CUBE_SYN_POIDS`). Sur 360 cartes, celles qui ont au moins trois partenaires passent de 43 à 84 %, pour
   4 % de valeur en moins. Reprendre les cartes les moins reliées, le cube une fois fait, n'apportait rien de mesurable : ce n'est pas fait.
+- **Les statistiques** (`js/cube/cubeStats.js`) regardent le cube d'un bloc, avec les graphiques de l'onglet Analyse : courbe, types, couleurs, raretés, prix. Les
+  terrains sortent des moyennes de coût, et les cartes inconnues de tout le compte. Le bloc se replie, et son pli se retient (`enveloppeGroupe()`).
+- **Les cartes d'un cube** (`js/cube/cubeCartes.js`) suivent la fenêtre « Affichage » sous la clé `cubes` : en lignes par section au départ, en vignettes au choix.
+  Le bouton n'apparaît que sur un cube ouvert, d'où l'accesseur `liste` de `ONGLETS.cubes`. Une image qui arrive se pose dans sa vignette
+  (`poseVisuelsCube()`) sans repeindre la page.
 - **Les couleurs d'un cube** (`js/cube/cubeCouleurs.js`) se choisissent, d'une à cinq (`couleurs: 'WUB'`). Une carte entre si son identité y tient ; un terrain, si
   toutes ses couleurs en sont ou s'il les donne toutes. Moins de couleurs, moins de terrains pour les marier. L'épreuve ne juge que les couleurs en jeu, et se tait
   à deux ou moins : tous les decks jouent alors les mêmes.
@@ -3701,9 +3708,9 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
   ce qu'on possède.
 - La mise en page d'une liste de cartes — vue, nombre de colonnes, groupement, tri — se règle dans sa
   fenêtre « Affichage » (`js/fenetres/fenAffichage.js`), qu'ouvre le bouton du même nom, au coin haut-droit de
-  l'en-tête. Les cinq listes de l'atelier en ont une : la collection, le deck (avec ses listes
-  annexes), les pistes du graphe, les recommandations d'EDHREC, le catalogue —
-  `LISTES_AFFICHAGE` (`js/socle/etat.js`) les nomme. Les quatre réglages valent pour les cinq. Ces réglages
+  l'en-tête. Les sept listes de l'atelier en ont une : la collection, le deck (avec ses listes
+  annexes), les pistes du graphe, les recommandations d'EDHREC, le catalogue, les achats, un cube ouvert —
+  `LISTES_AFFICHAGE` (`js/socle/etat.js`) les nomme. Les quatre réglages valent pour les sept. Ces réglages
   occupaient les barres des sections en quatre ou cinq contrôles posés entre les boutons d'action, six
   dans celle du deck : les lignes débordaient sur un écran étroit, et chaque geste repeignait aussitôt
   des centaines de vignettes. La fenêtre les prend au brouillon et n'agit qu'à « Appliquer » — on
@@ -3716,10 +3723,12 @@ monde et six cents traits ne disent plus rien. Graphviz absent, les `.dot` sont 
   (`majBoutonAffichage()`, `js/interface/entete.js`). Son infobulle porte le résumé du réglage en vigueur, qui
   n'est plus visible nulle part ailleurs. Son libellé reste lisible à toutes les largeurs — une
   icône seule ne dit pas ce qu'on règle —, et c'est la réserve du coin qui s'élargit pour lui.
-- « Appliquer partout », dans la même fenêtre, pose le réglage choisi sur les cinq listes : c'est le
-  geste de qui veut tout l'atelier rangé de la même façon, au lieu d'ouvrir cinq fois la même
+- « Appliquer partout », dans la même fenêtre, pose le réglage choisi sur les sept listes : c'est le
+  geste de qui veut tout l'atelier rangé de la même façon, au lieu d'ouvrir sept fois la même
   fenêtre. Seul un tri qu'une liste n'offre pas (`TRIS_SECTION`, `js/decks/groupes.js` — le taux
   d'inclusion d'EDHREC pour la collection, la quantité pour une proposition) la laisse avec le sien.
+  Il en va de même d'un groupement réservé : `GROUPES.section.listes` ne propose les sections d'un
+  cube qu'aux cubes (`groupesDe()`).
 - La vue appartient à la liste (`S.vues`), non plus à l'atelier : un seul champ `view` obligeait la
   collection et le deck à la même, alors qu'on lit volontiers l'une en vignettes et l'autre en
   lignes. Les trois listes de propositions l'ont aussi : `sugLigne()` (`js/interface/tuiles.js`) donne à une
