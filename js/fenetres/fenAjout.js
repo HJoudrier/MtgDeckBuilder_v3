@@ -119,7 +119,7 @@ function openAdd(cible) {
          <input id="addQ" type="number" min="1" value="1" style="width:90px"></div>
      </div>
      ${versDeck ? `<label class="row small gap-2"><input type="checkbox" id="addStock"> ${t('ajout.aussiCollection')}</label>` : ''}
-     ${annexe ? `<div class="small muted">${esc(annexe.aide)} ${t('ajout.annexeAide')}</div>` : ''}
+     ${annexe ? `<div class="small muted">${esc(annexe.aide)} ${t('ajout.annexeAide.' + cible)}</div>` : ''}
      <div id="addRes">${resultatsAjoutHTML('', cible)}</div>`,
     `<button class="btn" value="cancel">${t('commun.fermer')}</button>`, true);
 }

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**3109 fonctions**, 723 modules, 4839 Ko de JavaScript.
+**3111 fonctions**, 723 modules, 4842 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -19,9 +19,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/simDetails.js`](#jsversionsfrsimdetailsjs) | Le dictionnaire français : la marge d'un gain, la durée d'un lot, les victoires selon le départ | 0 | 28 |
 | [`versions/fr/atelier.js`](#jsversionsfratelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 295 |
 | [`versions/fr/atelier2.js`](#jsversionsfratelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 275 |
-| [`versions/fr/atelier3.js`](#jsversionsfratelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 173 |
+| [`versions/fr/atelier3.js`](#jsversionsfratelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 174 |
 | [`versions/fr/commun.js`](#jsversionsfrcommunjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 67 |
-| [`versions/fr/fenetres.js`](#jsversionsfrfenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 279 |
+| [`versions/fr/fenetres.js`](#jsversionsfrfenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 280 |
 | [`versions/fr/fenetres2.js`](#jsversionsfrfenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversionsfrfenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversionsfrmagicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
@@ -39,9 +39,9 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/simDetails.js`](#jsversionsensimdetailsjs) | Le dictionnaire anglais : la marge d'un gain, la durée d'un lot, les victoires selon le départ | 0 | 28 |
 | [`versions/en/atelier.js`](#jsversionsenatelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 295 |
 | [`versions/en/atelier2.js`](#jsversionsenatelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 275 |
-| [`versions/en/atelier3.js`](#jsversionsenatelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 173 |
+| [`versions/en/atelier3.js`](#jsversionsenatelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 174 |
 | [`versions/en/commun.js`](#jsversionsencommunjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 67 |
-| [`versions/en/fenetres.js`](#jsversionsenfenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 279 |
+| [`versions/en/fenetres.js`](#jsversionsenfenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 280 |
 | [`versions/en/fenetres2.js`](#jsversionsenfenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversionsenfenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversionsenmagicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
@@ -543,7 +543,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/scryfallApplique.js`](#jscartesscryfallappliquejs) | Verser une réponse de Scryfall dans une carte | 2 | 150 |
 | [`cartes/scryfall.js`](#jscartesscryfalljs) | La file d'attente vers Scryfall | 7 | 182 |
 | [`suggestions/recherches.js`](#jssuggestionsrecherchesjs) | Les recherches nommées chez Scryfall | 10 | 210 |
-| [`decks/decksStockage.js`](#jsdecksdecksstockagejs) | Les dossiers de deck, rangés et relus | 4 | 127 |
+| [`decks/decksStockage.js`](#jsdecksdecksstockagejs) | Les dossiers de deck, rangés et relus | 4 | 128 |
 | [`socle/stockage.js`](#jssoclestockagejs) | La sauvegarde locale | 9 | 326 |
 | [`fenetres/fenSauvegarde.js`](#jsfenetresfensauvegardejs) | Les sections « Sauvegarde » et « Catalogue » des paramètres | 6 | 200 |
 | [`socle/idb.js`](#jssocleidbjs) | Le magasin IndexedDB | 6 | 76 |
@@ -577,17 +577,17 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`decks/decksIllustration.js`](#jsdecksdecksillustrationjs) | L'illustration d'un deck | 6 | 72 |
 | [`decks/decksResume.js`](#jsdecksdecksresumejs) | Ce qu'une vignette de deck montre par-dessus son image | 4 | 65 |
 | [`decks/decksSection.js`](#jsdecksdeckssectionjs) | Les sections « Mes decks » et « Decks externes » | 5 | 156 |
-| [`decks/decksTrouves.js`](#jsdecksdeckstrouvesjs) | Un deck trouvé ailleurs : le montrer, le lire, l'ajouter | 17 | 174 |
+| [`decks/decksTrouves.js`](#jsdecksdeckstrouvesjs) | Un deck trouvé ailleurs : le montrer, le lire, l'ajouter | 17 | 177 |
 | [`decks/precons.js`](#jsdeckspreconsjs) | Le sous-onglet « Préconstruits » | 11 | 125 |
 | [`decks/topCedh.js`](#jsdeckstopcedhjs) | Le sous-onglet « EDHREC » de l'espace Decks | 5 | 93 |
 | [`collection/wishlistSection.js`](#jscollectionwishlistsectionjs) | La section « Liste d'achats » | 5 | 119 |
 | [`collection/acquisitionSection.js`](#jscollectionacquisitionsectionjs) | La section « Acquisition en cours » | 2 | 48 |
 | [`collection/collection.js`](#jscollectioncollectionjs) | La section Collection | 12 | 193 |
-| [`fenetres/fenImport.js`](#jsfenetresfenimportjs) | Importer une liste de cartes | 4 | 229 |
+| [`fenetres/fenImport.js`](#jsfenetresfenimportjs) | Importer une liste de cartes | 4 | 234 |
 | [`fenetres/fenAjout.js`](#jsfenetresfenajoutjs) | Ajouter une carte à la main | 5 | 126 |
 | [`suggestions/rechercheSection.js`](#jssuggestionsrecherchesectionjs) | Le champ de recherche d'une section | 11 | 176 |
-| [`socle/annexes.js`](#jssocleannexesjs) | La réserve et l'étude | 9 | 114 |
-| [`decks/deck.js`](#jsdecksdeckjs) | Ce qu'il y a dans le deck, et les gestes qui l'y mettent | 9 | 116 |
+| [`socle/annexes.js`](#jssocleannexesjs) | La réserve et l'étude | 11 | 124 |
+| [`decks/deck.js`](#jsdecksdeckjs) | Ce qu'il y a dans le deck, et les gestes qui l'y mettent | 9 | 121 |
 | [`decks/legaliteFormat.js`](#jsdeckslegaliteformatjs) | Ce que le format reproche au deck | 8 | 81 |
 | [`decks/legalite.js`](#jsdeckslegalitejs) | Ce que le format exige, et l'équilibre des rôles | 13 | 158 |
 | [`decks/deckSection.js`](#jsdecksdecksectionjs) | La section Deck | 6 | 223 |
@@ -614,7 +614,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`interface/ficheVisuel.js`](#jsinterfacefichevisueljs) | Le visuel de la fiche, et la porte de ses éditions | 7 | 83 |
 | [`fenetres/fenEditions.js`](#jsfenetresfeneditionsjs) | La fenêtre des éditions d'une carte | 11 | 159 |
 | [`interface/fiche.js`](#jsinterfacefichejs) | La fiche détaillée d'une carte | 2 | 181 |
-| [`interface/ficheParcours.js`](#jsinterfaceficheparcoursjs) | Ouvrir une fiche, et feuilleter la liste d'où elle vient | 4 | 115 |
+| [`interface/ficheParcours.js`](#jsinterfaceficheparcoursjs) | Ouvrir une fiche, et feuilleter la liste d'où elle vient | 4 | 117 |
 | [`simulation/simCartes.js`](#jssimulationsimcartesjs) | D'un nom de carte à sa fiche de jeu | 10 | 132 |
 | [`simulation/simSources.js`](#jssimulationsimsourcesjs) | Ce qui peut s'asseoir à un siège de la simulation | 9 | 50 |
 | [`simulation/simPreparation.js`](#jssimulationsimpreparationjs) | D'un deck à un siège de table | 14 | 149 |
@@ -637,7 +637,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/couleurs.js`](#jscartescouleursjs) | Le vocabulaire des couleurs | 1 | 65 |
 | [`interface/apercu.js`](#jsinterfaceapercujs) | L'aperçu volant sous le curseur | 7 | 101 |
 | [`cloud/versions.js`](#jscloudversionsjs) | Les éditions d'une même carte | 5 | 79 |
-| [`interface/tuiles.js`](#jsinterfacetuilesjs) | Les rendus d'une carte dans une liste | 13 | 259 |
+| [`interface/tuiles.js`](#jsinterfacetuilesjs) | Les rendus d'une carte dans une liste | 13 | 260 |
 | [`interface/ancre.js`](#jsinterfaceancrejs) | L'ancre de défilement | 3 | 57 |
 | [`socle/differe.js`](#jssocledifferejs) | Les propositions ne se notent que sous les yeux | 4 | 76 |
 | [`socle/recalcul.js`](#jssoclerecalculjs) | Les recalculs annoncés | 8 | 200 |
@@ -794,7 +794,7 @@ Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collec
 
 ## js/versions/fr/atelier3.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 173 lignes, 15 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 174 lignes, 15 Ko.*
 
 ## js/versions/fr/commun.js
 
@@ -802,7 +802,7 @@ Le dictionnaire français : la page fixe, les onglets, les Paramètres. *0 fonct
 
 ## js/versions/fr/fenetres.js
 
-Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 279 lignes, 19 Ko.*
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 280 lignes, 19 Ko.*
 
 ## js/versions/fr/fenetres2.js
 
@@ -874,7 +874,7 @@ Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collecti
 
 ## js/versions/en/atelier3.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 173 lignes, 14 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 174 lignes, 14 Ko.*
 
 ## js/versions/en/commun.js
 
@@ -882,7 +882,7 @@ Le dictionnaire anglais : la page fixe, les onglets, les Paramètres. *0 fonctio
 
 ## js/versions/en/fenetres.js
 
-Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 279 lignes, 18 Ko.*
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 280 lignes, 18 Ko.*
 
 ## js/versions/en/fenetres2.js
 
@@ -6842,7 +6842,7 @@ Les recherches nommées chez Scryfall. *10 fonctions, 210 lignes, 8.8 Ko.*
 
 ## js/decks/decksStockage.js
 
-Les dossiers de deck, rangés et relus. *4 fonctions, 127 lignes, 6.5 Ko.*
+Les dossiers de deck, rangés et relus. *4 fonctions, 128 lignes, 6.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7424,7 +7424,7 @@ Les sections « Mes decks » et « Decks externes ». *5 fonctions, 156 lignes, 
 
 ## js/decks/decksTrouves.js
 
-Un deck trouvé ailleurs : le montrer, le lire, l'ajouter. *17 fonctions, 174 lignes, 9.1 Ko.*
+Un deck trouvé ailleurs : le montrer, le lire, l'ajouter. *17 fonctions, 177 lignes, 9.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7539,7 +7539,7 @@ La section Collection. *12 fonctions, 193 lignes, 9.5 Ko.*
 
 ## js/fenetres/fenImport.js
 
-Importer une liste de cartes. *4 fonctions, 229 lignes, 11 Ko.*
+Importer une liste de cartes. *4 fonctions, 234 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7591,7 +7591,7 @@ Le champ de recherche d'une section. *11 fonctions, 176 lignes, 8.2 Ko.*
 
 ## js/socle/annexes.js
 
-La réserve et l'étude. *9 fonctions, 114 lignes, 4.8 Ko.*
+La réserve et l'étude. *11 fonctions, 124 lignes, 5.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7599,7 +7599,9 @@ La réserve et l'étude. *9 fonctions, 114 lignes, 4.8 Ko.*
 | `annexeEntries(cle)` | Les mêmes entrées que `deckEntries()`, dans le même ordre : type, coût, nom. |
 | `annexeSize(cle)` | — |
 | `annexeDe(nom)` | Où vit cette carte hors du deck : la clé de la liste, ou rien. |
-| `deplacerCarte(nom, cible)` | Le déplacement emporte tous les exemplaires : les trois listes s'excluant, une carte partagée entre deux d'entre elles n'aurait pas de sens. |
+| `exemplaireLibre(card)` | Reste-t-il un exemplaire possédé que ni le deck ni la réserve n'ont pris, et que la limite du format laisse poser ? S'il y en a un, on l'ajoute ; sinon le geste déplace un de ceux qui… |
+| `placeEnReserve(card, n, dejaPoses, f)` | Combien d'exemplaires d'une liste lue ailleurs tiennent en réserve à côté de ceux du deck. |
+| `deplacerCarte(nom, source, cible)` | Passer une carte d'une liste à une autre. Entre le deck et la réserve, qu'elle peut partager, un exemplaire à la fois ; vers l'étude ou depuis elle, tous d'un coup : on hésite sur une… |
 | `versAnnexe(nom, cle, qty)` | Poser une carte dans une liste annexe, d'où qu'elle vienne : du deck, de l'autre liste, ou de nulle part — la collection, la recherche, une suggestion. |
 | `retirerAnnexe(nom, cle)` | Un exemplaire retiré d'une liste annexe ; le dernier retire la carte. |
 | `viderAnnexe(cle)` | — |
@@ -7607,7 +7609,7 @@ La réserve et l'étude. *9 fonctions, 114 lignes, 4.8 Ko.*
 
 ## js/decks/deck.js
 
-Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 116 lignes, 4.2 Ko.*
+Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 121 lignes, 4.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7616,7 +7618,7 @@ Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 116 lign
 | `cartesDuDeck()` | Les cartes du deck, une fois chacune. Deux clés de `S.deck` peuvent viser la même carte — un import l'a nommée autrement et `find()` la rattrape, avant que `mergeInto()` ne fusionne les… |
 | `deckSize()` | — |
 | `availableFor(card)` | — |
-| `addToDeck(name)` | — |
+| `addToDeck(name, source)` | Un exemplaire de plus au deck. `source` nomme la liste annexe dont on le remonte ; sans elle, une carte en réserve n'y est prise que s'il n'en reste pas d'autre, et une carte à l'étude… |
 | `deckAdd(card, qty, opts)` | — |
 | `removeFromDeck(name)` | — |
 | `buyCard(name)` | — |
@@ -8057,7 +8059,7 @@ La fiche détaillée d'une carte. *2 fonctions, 181 lignes, 12 Ko.*
 
 ## js/interface/ficheParcours.js
 
-Ouvrir une fiche, et feuilleter la liste d'où elle vient. *4 fonctions, 115 lignes, 6.5 Ko.*
+Ouvrir une fiche, et feuilleter la liste d'où elle vient. *4 fonctions, 117 lignes, 6.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8484,7 +8486,7 @@ Les éditions d'une même carte. *5 fonctions, 79 lignes, 3.1 Ko.*
 
 ## js/interface/tuiles.js
 
-Les rendus d'une carte dans une liste. *13 fonctions, 259 lignes, 17 Ko.*
+Les rendus d'une carte dans une liste. *13 fonctions, 260 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|

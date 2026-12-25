@@ -78,12 +78,13 @@ function restaureDecks(d) {
      synchronisation de fond. */
   S.deckActif = S.decks[d.deckActif] ? d.deckActif
               : (S.decks[S.deckActif] ? S.deckActif : clesDecks()[0]);
-  /* Un nom que la base ne connaît plus ne revient pas, et le deck l'emporte
-     sur ses annexes : une carte ne vit jamais dans deux des trois listes. */
+  /* Un nom que la base ne connaît plus ne revient pas. Le deck et la réserve
+     se partagent une carte ; l'étude, elle, cède devant l'un comme l'autre. */
   Object.values(S.decks).forEach(deck => {
     deck.deck = new Map([...deck.deck].filter(([n]) => find(n)));
     CLES_ANNEXES.forEach(cle => {
-      deck[cle] = new Map([...deck[cle]].filter(([n]) => find(n) && !deck.deck.has(n)));
+      deck[cle] = new Map([...deck[cle]].filter(([n]) => find(n)
+        && (cle !== 'considering' || !(deck.deck.has(n) || deck.sideboard.has(n)))));
     });
     if (!deck.commander || !find(deck.commander)) deck.commander = null;
     /* Un choix d'illustration dont la carte n'est plus connue ne revient pas ; celui d'une carte retirée du deck se tait seul. */

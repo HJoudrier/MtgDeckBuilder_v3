@@ -12,7 +12,7 @@ function gestesDeck(act, b) {
        section rafraîchie en place, pour ne pas renvoyer au début celui qui
        en parcourait le milieu. */
     if (b.closest('.sugT')) geleSuggestions();
-    addToDeck(b.dataset.name);
+    addToDeck(b.dataset.name, b.dataset.liste);
     if (document.getElementById('dlg') && document.getElementById('dlg').open) {
       openCardModal(b.dataset.name);
     }

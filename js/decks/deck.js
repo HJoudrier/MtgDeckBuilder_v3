@@ -42,18 +42,20 @@ function availableFor(card) {
   return (S.collection.get(card.name) || 0) - (S.deck.get(card.name) || 0);
 }
 
-function addToDeck(name) {
+/* Un exemplaire de plus au deck. `source` nomme la liste annexe dont on le
+   remonte ; sans elle, une carte en réserve n'y est prise que s'il n'en reste
+   pas d'autre, et une carte à l'étude quitte toujours l'étude. */
+function addToDeck(name, source) {
   const c = find(name); if (!c) return;
   const f = fmt();
-  /* La carte attendait dans une liste annexe : elle passe dans le deck avec
-     ses exemplaires, plutôt que d'y être ajoutée une seconde fois. */
-  const annexe = annexeDe(name);
-  if (annexe) {
-    const n = deplacerCarte(name, 'deck');
+  const annexe = source || annexeDe(name);
+  if (annexe && (source || annexe === 'considering' || !exemplaireLibre(c))) {
+    const n = deplacerCarte(name, annexe, 'deck');
     if (!n) return;
     if (f.commander && !S.commander && peutCommander(c)) S.commander = name;
     deckChange(t('deck.ajoutee', {nom: name}));
-    toast(t('deck.quitteAnnexe', {nom: name, n, lieu: ANNEXES[annexe].article}));
+    const reste = annexeListe(annexe).get(name) || 0, lieu = ANNEXES[annexe].article;
+    toast(reste ? t('annexes.partagee', {nom: name, deck: S.deck.get(name), n: reste, lieu}) : t('deck.quitteAnnexe', {nom: name, n, lieu}));
     return;
   }
   const cur = S.deck.get(name) || 0;
@@ -72,10 +74,8 @@ function addToDeck(name) {
 function deckAdd(card, qty, opts) {
   opts = opts || {};
   const max = maxExemplaires(card);
-  /* Le deck l'emporte sur les listes annexes : une carte qui y entre quitte
-     la réserve ou l'étude, les trois listes s'excluant. */
-  const annexe = annexeDe(card.name);
-  if (annexe) annexeListe(annexe).delete(card.name);
+  /* Une carte qui entre au deck n'est plus à l'étude. */
+  S.considering.delete(card.name);
   let n = 0, achetees = 0;
   for (let i = 0; i < qty; i++) {
     const cur = S.deck.get(card.name) || 0;
@@ -86,6 +86,11 @@ function deckAdd(card, qty, opts) {
     }
     S.deck.set(card.name, cur + 1);
     n++;
+  }
+  /* Le deck l'emporte sur la réserve : elle rend ce qui dépasse la limite. */
+  const enReserve = S.sideboard.get(card.name) || 0, trop = (S.deck.get(card.name) || 0) + enReserve - max;
+  if (enReserve && trop > 0) {
+    if (trop >= enReserve) S.sideboard.delete(card.name); else S.sideboard.set(card.name, enReserve - trop);
   }
   deckAdd.dernierAchat = achetees;
   return n;

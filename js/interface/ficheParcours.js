@@ -86,19 +86,21 @@ function openCardModal(name) {
   cacherApercu();
   const dispo = availableFor(card), offre = dispo > 0 ? null : bestOffer(card);
   /* Une carte garée dans une liste annexe remonte au deck telle quelle : elle
-     y est déjà, il n'y a rien à acheter pour l'y mettre. */
-  const annexe = annexeDe(card.name);
+     y est déjà, il n'y a rien à acheter pour l'y mettre. Une carte en réserve
+     dont il reste un exemplaire libre s'ajoute : le deck et la réserve se la
+     partagent. */
+  const annexe = annexeDe(card.name), libre = exemplaireLibre(card);
   const actions = [
-    annexe
+    annexe && !(annexe === 'sideboard' && libre)
       ? `<button type="button" class="btn pri" data-act="toDeck" data-name="${esc(card.name)}">${t('tuile.remonter')}</button>`
       : dispo > 0
       ? `<button type="button" class="btn pri" data-act="toDeck" data-name="${esc(card.name)}">${t('tuile.ajouterDeck')}</button>`
       : (offre ? `<button type="button" class="btn pri" data-act="buy" data-name="${esc(card.name)}">${t('parcours.acheterAjouter')}</button>` : ''),
     (S.deck.get(card.name) || 0) ? `<button type="button" class="btn" data-act="fromDeck" data-name="${esc(card.name)}">${t('deck.retirerDuDeck')}</button>` : '',
     /* Les deux listes annexes : y poser la carte, ou l'en retirer. */
-    ...CLES_ANNEXES.map(cle => annexeDe(card.name) === cle
-      ? `<button type="button" class="btn" data-act="dropAnnexe" data-liste="${cle}" data-name="${esc(card.name)}">${esc(ANNEXES[cle].retirer)}</button>`
-      : `<button type="button" class="btn" data-act="toAnnexe" data-liste="${cle}" data-name="${esc(card.name)}" title="${esc(ANNEXES[cle].aide)}">${esc(ANNEXES[cle].poser)}</button>`),
+    ...CLES_ANNEXES.flatMap(cle => [annexe === cle
+      ? `<button type="button" class="btn" data-act="dropAnnexe" data-liste="${cle}" data-name="${esc(card.name)}">${esc(ANNEXES[cle].retirer)}</button>` : '',
+      annexe !== cle || (cle === 'sideboard' && (libre || S.deck.has(card.name))) ? `<button type="button" class="btn" data-act="toAnnexe" data-liste="${cle}" data-name="${esc(card.name)}" title="${esc(ANNEXES[cle].aide)}">${esc(ANNEXES[cle].poser)}</button>` : '']),
     `<a class="btn" href="${esc(cmLink(card))}" target="_blank" rel="noopener">Cardmarket ↗</a>`,
     `<button type="button" class="btn" data-act="closeDialog">${t('commun.fermer')}</button>`
   ].filter(Boolean).join('');

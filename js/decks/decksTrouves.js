@@ -158,9 +158,12 @@ function completeTrouves() {
 function ajouteTrouve(d) {
   const paires = l => { const m = new Map(); (l || []).forEach(([nom, q]) => { const c = carteCitee(nom); m.set(c.name, (m.get(c.name) || 0) + q); }); return m; };
   const deck = paires([...d.commandants, ...d.cartes]), reserve = paires(d.reserve);
-  /* Le deck et la réserve s'excluent (ANNEXES, js/socle/etat.js) : la liste principale l'emporte. */
-  deck.forEach((q, nom) => reserve.delete(nom));
-  const cle = creerDeck(d.nom, {format: formatTrouve(d), externe: true, deck, sideboard: reserve,
+  const format = formatTrouve(d);
+  deck.forEach((q, nom) => {
+    const n = placeEnReserve(find(nom), reserve.get(nom) || 0, q, FORMATS[format]);
+    if (n) reserve.set(nom, n); else reserve.delete(nom);
+  });
+  const cle = creerDeck(d.nom, {format, externe: true, deck, sideboard: reserve,
     commander: d.commandants.length ? find(d.commandants[0][0]).name : null, illustration: d.illu && find(d.illu) ? find(d.illu).name : null});
   TROUVES_AJOUTES.set(d.id, cle);
   completeInconnuesDepuisArchive();

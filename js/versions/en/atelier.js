@@ -134,7 +134,7 @@ Object.assign(VERSION_EN, {
   'deck.vide': "The deck is empty. Add cards from the collection (▲) or from",
   'deck.videLien': "the catalogue suggestions",
   'deck.horsListeTitre': "Outside the main list",
-  'deck.horsListeAide': "Two lists kept beside the deck. What they hold counts neither in the deck size, nor its legality, nor its curve, roles or purchases. A card lives in only one of the three lists: sending it here removes it from the deck, moving it up (▲) brings it back. A card's details — opened by clicking it — offer the same actions, and move a card from one list to another.",
+  'deck.horsListeAide': "Two lists kept beside the deck. What they hold counts neither in the deck size, nor its curve, roles or purchases; only the sideboard of formats that have one counts in its legality. The same card can be in the deck and in the sideboard, and moves from one to the other one copy at a time (▲ to move it up). Under consideration, it leaves both other lists. A card's details — opened by clicking it — offer the same actions, and move a card from one list to another.",
   'legal.gcClassees': {un: "{n} card classed <b style=\"color:var(--gc-txt)\">Game Changer</b> by Wizards:", plusieurs: "{n} cards classed <b style=\"color:var(--gc-txt)\">Game Changer</b> by Wizards:"},
   'legal.gcAuDela': "Beyond three, the deck belongs to brackets 4 or 5.",
   'legal.gcPaliers': "Bracket 2 allows none, bracket 3 up to three.",

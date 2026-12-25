@@ -59,7 +59,7 @@ Object.assign(VERSION_FR, {
   'import.placees': "{n} carte(s) placées dans le deck",
   'import.enAnnexe': "{n} en {titre}",
   'import.jetons': "{n} jeton(s) ignorés",
-  'import.doublons': "{n} déjà dans la liste principale",
+  'import.doublons': "{n} non reprises, déjà dans une autre liste",
   'import.cmd': "commandant : {nom}",
   'import.manquants': "{n} à acheter pour {prix}",
   'import.creees': "{n} carte(s) créées",

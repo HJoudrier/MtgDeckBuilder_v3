@@ -18,6 +18,7 @@ Object.assign(VERSION_EN, {
   'annexes.placee': "{nom} put in {lieu}: the suggestions take the new deck into account.",
   'annexes.quitteDeck': "{nom} leaves the deck for {lieu} (×{n}).",
   'annexes.deplacee': "{nom} moved to {lieu} (×{n}).",
+  'annexes.partagee': "{nom}: {deck} in the deck, {n} in {lieu}.",
   'annexes.dans': "{nom} in {lieu}: ×{n}.",
   'annexes.retiree': "{nom} removed from {lieu}: the suggestions are redone.",
   'annexes.videeReprise': "{titre}: list cleared, the suggestions are redone.",

@@ -135,8 +135,8 @@ sequenceDiagram
     APP->>DECK: addToDeck(nom)
     DECK->>DECK: find(nom), fmt(), annexeDe(nom)
 
-    alt la carte attendait en réserve ou à l'étude
-        DECK->>DECK: deplacerCarte(nom, 'deck')
+    alt à l'étude, ou en réserve sans autre exemplaire libre
+        DECK->>DECK: deplacerCarte(nom, liste, 'deck')
     else carte ordinaire
         DECK->>DECK: availableFor(carte)
         DECK->>S: S.deck.set(nom, n + 1)

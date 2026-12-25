@@ -163,7 +163,9 @@ function openImport(cible) {
       CLES_ANNEXES.forEach(cle => annexeListe(cle).clear());
       S.commander = null;
     }
-    entries.forEach(e => {
+    /* La liste principale d'abord : la réserve ne prend que ce qu'elle laisse. */
+    const enAnnexe = e => !!ANNEXES[e.section];
+    [...entries.filter(e => !enAnnexe(e)), ...entries.filter(enAnnexe)].forEach(e => {
       let c = find(e.name);
       if (!c) {
         c = registerCard(buildCard(e.name, '—', 'Inconnu', 0, ''));
@@ -183,14 +185,17 @@ function openImport(cible) {
       }
       if (e.section === 'jetons') { jetons += e.qty; return; }
       /* La réserve et l'étude ont désormais leur place dans la section Deck :
-         ces lignes ne sont plus jetées, elles y vont. Une carte que la liste
-         principale porte déjà y reste — le deck l'emporte, et la ligne est
-         comptée à part plutôt que d'être perdue en silence. */
+         ces lignes ne sont plus jetées, elles y vont. Une carte peut être au
+         deck et en réserve, dans la limite du format ; à l'étude, le deck
+         l'emporte. Ce qui ne tient pas est compté à part plutôt que d'être
+         perdu en silence. */
       if (ANNEXES[e.section]) {
-        if (S.deck.get(c.name)) { doublons += e.qty; return; }
-        const l = annexeListe(e.section);
-        l.set(c.name, (l.get(c.name) || 0) + e.qty);
-        annexes[e.section] += e.qty;
+        const l = annexeListe(e.section), auDeck = S.deck.get(c.name) || 0;
+        const ailleurs = e.section === 'considering' ? auDeck || S.sideboard.has(c.name) : S.considering.has(c.name);
+        const n = ailleurs ? 0 : placeEnReserve(c, e.qty, auDeck && auDeck + (l.get(c.name) || 0));
+        doublons += e.qty - n;
+        if (n) l.set(c.name, (l.get(c.name) || 0) + n);
+        annexes[e.section] += n;
         return;
       }
       const pose = deckAdd(c, e.qty, {completer, force:true});

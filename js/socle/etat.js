@@ -4,9 +4,9 @@
 
 /* Les deux listes annexes de la section Deck : la réserve — le sideboard —
    et les cartes à l'étude — le considering des sites de decks. Elles tiennent
-   les cartes qu'on garde à côté sans les jouer, et le deck, la réserve et
-   l'étude s'excluent : une carte vit dans l'une des trois, jamais dans deux à
-   la fois, si bien que l'y poser l'en retire ailleurs. Rien de ce qu'elles
+   les cartes qu'on garde à côté sans les jouer. Le deck et la réserve peuvent se
+   partager une carte — trois exemplaires joués, un en réserve ; l'étude, non :
+   y poser une carte la retire des deux autres. Rien de ce qu'elles
    portent ne compte dans la taille du deck, sa courbe, ses rôles ni ses achats :
    ce sont des listes d'attente, pas le deck. Une exception : là où le format a
    une vraie réserve (`reserve`, js/socle/formats.js), `legality()` la contrôle. */

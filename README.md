@@ -1053,7 +1053,11 @@ de l'atelier lit ses champs par `fmt()` ; un format ne se nomme que là où une 
 - **Les exemplaires** passent tous par `maxExemplaires()` : la limite du format, un seul pour une carte restreinte, sans limite pour un terrain
   de base, et ce que la carte en dit (Relentless Rats, Seven Dwarves, Nazgûl).
 - **La réserve** se contrôle là où le format en a une (`reserve`) : quinze cartes, bannies et exemplaires comptés avec le deck. Ailleurs elle reste une
-  liste d'attente. Une carte vit toujours dans une seule liste : trois exemplaires au deck et un en réserve ne se posent pas.
+  liste d'attente.
+- **Le deck et la réserve se partagent une carte** (`js/socle/annexes.js`) : trois exemplaires joués, un en réserve. Entre les deux, chaque geste déplace
+  un exemplaire. « Ajouter au deck » et « Mettre en réserve » prennent un exemplaire libre s'il en reste un (`exemplaireLibre()`), et sinon déplacent
+  celui de l'autre liste : en Commander, où il n'y en a qu'un, la carte déménage donc toujours. L'étude reste exclusive et prend tous les exemplaires.
+  Une liste importée ou trouvée garde sa réserve dans la limite du format (`placeEnReserve()`) ; auparavant, tout ce que le deck portait déjà s'y perdait.
 - **Le commandant** : `peutCommander()` suit le `chef` du format. En Pauper Commander il est peu commun, et l'archive ne connaît la rareté que d'une
   édition : une autre rareté se signale sans interdire. Un deck qui quitte le Commander garde le sien en mémoire, sans plus suivre son identité (`commandantActif()`).
 - **À la table**, le siège porte les points de vie et le seuil des blessures de commandant de son format : vingt et une en Commander, seize en Pauper

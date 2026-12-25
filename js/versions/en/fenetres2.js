@@ -59,7 +59,7 @@ Object.assign(VERSION_EN, {
   'import.placees': "{n} card(s) put in the deck",
   'import.enAnnexe': "{n} in {titre}",
   'import.jetons': "{n} token(s) ignored",
-  'import.doublons': "{n} already in the main list",
+  'import.doublons': "{n} left out, already in another list",
   'import.cmd': "commander: {nom}",
   'import.manquants': "{n} to buy for {prix}",
   'import.creees': "{n} card(s) created",

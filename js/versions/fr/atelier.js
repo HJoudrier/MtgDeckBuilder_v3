@@ -134,7 +134,7 @@ Object.assign(VERSION_FR, {
   'deck.vide': "Le deck est vide. Ajoutez des cartes depuis la collection (▲) ou depuis",
   'deck.videLien': "les suggestions du catalogue",
   'deck.horsListeTitre': "Hors de la liste principale",
-  'deck.horsListeAide': "Deux listes tenues à côté du deck. Ce qu'elles portent ne compte ni dans la taille du deck, ni dans sa conformité, ni dans sa courbe, ses rôles ou ses achats. Une carte ne vit que dans l'une des trois listes : l'envoyer ici la retire du deck, la remonter (▲) l'y ramène. La fiche d'une carte — qu'ouvre un clic sur elle — porte les mêmes gestes, et fait passer une carte d'une liste à l'autre.",
+  'deck.horsListeAide': "Deux listes tenues à côté du deck. Ce qu'elles portent ne compte ni dans la taille du deck, ni dans sa courbe, ses rôles ou ses achats ; seule la réserve des formats qui en ont une compte dans sa conformité. Une même carte peut être au deck et en réserve, et passe de l'un à l'autre un exemplaire à la fois (▲ pour la remonter). À l'étude, elle quitte les deux autres listes. La fiche d'une carte — qu'ouvre un clic sur elle — porte les mêmes gestes, et fait passer une carte d'une liste à l'autre.",
   'legal.gcClassees': {un: "{n} carte classée <b style=\"color:var(--gc-txt)\">Game Changer</b> par Wizards :", plusieurs: "{n} cartes classées <b style=\"color:var(--gc-txt)\">Game Changer</b> par Wizards :"},
   'legal.gcAuDela': "Au-delà de trois, le deck relève des paliers 4 ou 5.",
   'legal.gcPaliers': "Le palier 2 n'en admet aucune, le palier 3 jusqu'à trois.",

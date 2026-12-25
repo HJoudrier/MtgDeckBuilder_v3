@@ -47,11 +47,12 @@ function tagDeck(card, ctx) {
    la passer à l'autre liste, ou l'en retirer. Le pied d'une tuile ne tient
    que trois boutons — un de plus déborde sur la tuile voisine, qui vole
    alors le clic —, donc la bascule d'une liste à l'autre n'y figure pas :
-   elle reste au mode liste, plus large, et à la fiche. */
+   elle reste au mode liste, plus large, et à la fiche. Elle se tait aussi pour
+   une carte que le deck partage : l'étude la lui reprendrait tout entière. */
 function actesAnnexe(c, cle, avecBascule) {
   const autre = CLES_ANNEXES.find(k => k !== cle);
-  return `<button class="btn sm" data-act="toDeck" data-name="${esc(c.name)}" title="${t('tuile.remonter')}">▲</button>
-    ${avecBascule && autre ? `<button class="btn sm" data-act="toAnnexe" data-liste="${autre}" data-name="${esc(c.name)}" title="${esc(ANNEXES[autre].poser)}">⇄</button>` : ''}
+  return `<button class="btn sm" data-act="toDeck" data-liste="${cle}" data-name="${esc(c.name)}" title="${t('tuile.remonter')}">▲</button>
+    ${avecBascule && autre && !S.deck.has(c.name) ? `<button class="btn sm" data-act="toAnnexe" data-liste="${autre}" data-name="${esc(c.name)}" title="${esc(ANNEXES[autre].poser)}">⇄</button>` : ''}
     <button class="btn sm" data-act="dropAnnexe" data-liste="${cle}" data-name="${esc(c.name)}" title="${esc(t('tuile.retirerDe', {lieu: ANNEXES[cle].article}))}">−</button>`;
 }
 
@@ -123,7 +124,7 @@ function cardRow(e, ctx) {
     <span class="cname" data-act="fiche" data-name="${esc(c.name)}"${titreNomAnglais(c.name)}>${esc(nomAffiche(c.name))}</span>
     <span class="costs">${manaHTML(c, true)}</span>
     <span class="small muted" style="max-width:200px;overflow:hidden;text-overflow:ellipsis">${esc(c.type)}</span>
-    ${tagIllegal(c)}${tagGameChanger(c)}${tagDeck(c, ctx)}
+    ${tagIllegal(c)}${tagGameChanger(c)}${tagDeck(c, ctx)}${ctx === 'deck' ? tagAnnexe(c) : ''}
     ${c.set ? `<span class="mono small muted" title="${esc(c.num ? t('tuile.editionNum', {set: c.setName || c.set, num: c.num}) : t('tuile.edition', {set: c.setName || c.set}))}">${esc(c.set)}${c.num?` ${esc(c.num)}`:''}</span>` : ''}
     <span class="mono small">${eur(c.price)}</span>
     ${ctx === 'collection' ? ligneDatesAjout(c.name, true) : ''}
