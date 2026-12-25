@@ -4,7 +4,8 @@
    Carte après carte, on sert la section la plus en retard sur son quota, et
    l'on y prend la carte dont le cube a le plus besoin : ce qu'elle vaut, plus
    ce qui manque à la courbe, aux créatures, aux réponses et aux archétypes des
-   paires de cette couleur. Servir les sections à tour de rôle, et non l'une
+   paires de cette couleur, plus ses liens avec les cartes déjà posées
+   (js/cube/cubeSynergie.js). Servir les sections à tour de rôle, et non l'une
    après l'autre, partage le budget entre elles : sans quoi le blanc prendrait
    les cartes chères et le vert les restes.
 
@@ -100,13 +101,16 @@ async function candidatesCube(plan, o, progres) {
    laisse, `places` : ce qu'il reste à remplir. Une carte ne prend pas plus de
    quatre parts du budget restant, et laisse toujours de quoi remplir les
    autres places au prix des moins chères (`plancher`). */
-function meilleureCube(liste, c, plan, {budget, reste, places, plancher, st, strict, cubelet}) {
+function meilleureCube(liste, c, plan, {budget, reste, places, plancher, st, strict, cubelet, liens}) {
   const plafond = budget > 0 ? Math.max(0, Math.min(reste - (places - 1) * plancher, Math.max(plancher, reste / Math.max(1, places) * 4))) : Infinity;
+  const voisines = new Map();
   let mieux = null, note = -Infinity;
   for (const e of liste) {
     if (e.pris || e.cout > plafond || (budget > 0 && !e.possedee && !(e.cout > 0))) continue;
     if (strict && paireComble(e.f, c, plan)) continue;
-    const n = besoinCube(e.f, c, plan, cubelet) + (e.possedee ? 0.6 : 0) + tireHasard(st) * 1.2;
+    const cle = e.f.couleurs.join('');
+    if (!voisines.has(cle)) voisines.set(cle, voisinesCube(liens, e.f));
+    const n = besoinCube(e.f, c, plan, cubelet) + noteLiensCube(liens, e.f, voisines.get(cle)) + (e.possedee ? 0.6 : 0) + tireHasard(st) * 1.2;
     if (n > note) { note = n; mieux = e; }
   }
   return mieux;
@@ -128,21 +132,25 @@ function plancherCube(par, plan) {
 async function composeCube(o, progres = () => {}) {
   o = {gardees: [], exclues: [], raretes: '', budget: 0, graine: 1, max: Infinity, ...o};
   const plan = planCube(o), c = comptesCube(), st = etatHasard(o.graine);
+  const gardees = [];
   let reste = o.budget;
   o.gardees.forEach(nom => {
     const card = carteCube(nom);
     if (!card || card.unknown) { c.total++; return; }
     const f = ficheCube(card);
+    gardees.push(f);
     compteCarteCube(c, f);
     reste -= coutCube(f);
   });
   const par = await candidatesCube(plan, o, progres);
+  const liens = indexLiensCube(Object.values(par).flat().map(e => e.f), estCubelet(o));
+  gardees.forEach(f => compteLiensCube(liens, f));
   const plancher = o.budget > 0 ? plancherCube(par, plan) : 0;
   const ouvertes = new Set(o.section ? [o.section] : Object.keys(par).filter(s => c.sections[s].n < plan[s]));
   const strict = {multi: true, terrains: true, tout: true}, noms = [];
   while (ouvertes.size && (o.section || c.total < o.taille) && noms.length < o.max) {
     const s = [...ouvertes].sort((a, b) => c.sections[a].n / plan[a] - c.sections[b].n / plan[b])[0];
-    const e = meilleureCube(par[s], c, plan, {budget: o.budget, reste, places: o.taille - c.total, plancher, st, strict: strict[s], cubelet: estCubelet(o)});
+    const e = meilleureCube(par[s], c, plan, {budget: o.budget, reste, places: o.taille - c.total, plancher, st, strict: strict[s], cubelet: estCubelet(o), liens});
     if (!e) {
       /* Une paire sans carte de plus : ses places vont aux autres paires plutôt que de rester vides. */
       if (strict[s]) strict[s] = false; else ouvertes.delete(s);
@@ -152,6 +160,7 @@ async function composeCube(o, progres = () => {}) {
     reste -= e.cout;
     noms.push(e.f.nom);
     compteCarteCube(c, e.f);
+    compteLiensCube(liens, e.f);
     if (!o.section && c.sections[s].n >= plan[s]) ouvertes.delete(s);
     if (noms.length % 60 === 0) { progres(t('cube.prog.compose'), c.total, o.taille); await genAttente(); }
   }

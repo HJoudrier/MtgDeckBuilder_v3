@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**3197 fonctions**, 734 modules, 4906 Ko de JavaScript.
+**3208 fonctions**, 735 modules, 4915 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -31,7 +31,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/tableLecture.js`](#jsversionsfrtablelecturejs) | Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 73 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/fr/decksTrouves.js`](#jsversionsfrdeckstrouvesjs) | Le dictionnaire français : les préconstruits et le top cEDH | 0 | 46 |
-| [`versions/fr/cube.js`](#jsversionsfrcubejs) | Le dictionnaire français : les cubes et le draft | 0 | 181 |
+| [`versions/fr/cube.js`](#jsversionsfrcubejs) | Le dictionnaire français : les cubes et le draft | 0 | 185 |
 | [`versions/fr/epreuve.js`](#jsversionsfrepreuvejs) | Le dictionnaire français : le test d'un cube par des bots | 0 | 83 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversionsenanalyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -52,7 +52,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/tableLecture.js`](#jsversionsentablelecturejs) | Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 73 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`versions/en/decksTrouves.js`](#jsversionsendeckstrouvesjs) | Le dictionnaire anglais : les préconstruits et le top cEDH | 0 | 46 |
-| [`versions/en/cube.js`](#jsversionsencubejs) | Le dictionnaire anglais : les cubes et le draft | 0 | 181 |
+| [`versions/en/cube.js`](#jsversionsencubejs) | Le dictionnaire anglais : les cubes et le draft | 0 | 185 |
 | [`versions/en/epreuve.js`](#jsversionsenepreuvejs) | Le dictionnaire anglais : le test d'un cube par des bots | 0 | 83 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`graphe/effets.js`](#jsgrapheeffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
@@ -659,12 +659,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cube/cubeCouleurs.js`](#jscubecubecouleursjs) | Les couleurs qu'un cube emploie | 8 | 61 |
 | [`cube/cubeVivier.js`](#jscubecubevivierjs) | Les cartes où un cube puise, et ce qu'elles valent | 8 | 128 |
 | [`cube/cubelet.js`](#jscubecubeletjs) | Le cubelet : un cube qui se joue sans draft | 15 | 93 |
-| [`cube/cubeGenere.js`](#jscubecubegenerejs) | Composer un cube | 11 | 160 |
+| [`cube/cubeSynergie.js`](#jscubecubesynergiejs) | Les liens entre les cartes d'un cube | 11 | 132 |
+| [`cube/cubeGenere.js`](#jscubecubegenerejs) | Composer un cube | 11 | 169 |
 | [`cube/cubes.js`](#jscubecubesjs) | Les cubes de l'atelier | 16 | 167 |
 | [`cube/draft.js`](#jscubedraftjs) | Le draft : les boosters, et leur passage de main en main | 8 | 79 |
 | [`cube/draftBots.js`](#jscubedraftbotsjs) | Ce qu'un bot prend dans un booster | 4 | 50 |
 | [`cube/draftDeck.js`](#jscubedraftdeckjs) | Des cartes draftées à un deck de quarante | 8 | 96 |
-| [`cube/cubeSection.js`](#jscubecubesectionjs) | La page « Cubes » : la liste, puis un cube ouvert | 14 | 145 |
+| [`cube/cubeSection.js`](#jscubecubesectionjs) | La page « Cubes » : la liste, puis un cube ouvert | 14 | 146 |
 | [`cube/draftSection.js`](#jscubedraftsectionjs) | Le draft à l'écran | 9 | 100 |
 | [`cube/epreuve.js`](#jscubeepreuvejs) | Mettre un cube à l'épreuve : des drafts de bots, puis des duels | 10 | 122 |
 | [`cube/epreuveBilan.js`](#jscubeepreuvebilanjs) | Ce qu'une épreuve retient, et ce qu'on en déduit | 14 | 133 |
@@ -853,7 +854,7 @@ Le dictionnaire français : les préconstruits et le top cEDH. *0 fonctions, 46 
 
 ## js/versions/fr/cube.js
 
-Le dictionnaire français : les cubes et le draft. *0 fonctions, 181 lignes, 11 Ko.*
+Le dictionnaire français : les cubes et le draft. *0 fonctions, 185 lignes, 12 Ko.*
 
 ## js/versions/fr/epreuve.js
 
@@ -937,7 +938,7 @@ Le dictionnaire anglais : les préconstruits et le top cEDH. *0 fonctions, 46 li
 
 ## js/versions/en/cube.js
 
-Le dictionnaire anglais : les cubes et le draft. *0 fonctions, 181 lignes, 10 Ko.*
+Le dictionnaire anglais : les cubes et le draft. *0 fonctions, 185 lignes, 11 Ko.*
 
 ## js/versions/en/epreuve.js
 
@@ -8861,9 +8862,35 @@ Le cubelet : un cube qui se joue sans draft. *15 fonctions, 93 lignes, 5 Ko.*
 | `CUBELET_HORS_TEXTE` | Ce qui ne sert à rien quand le paquet n'a pas un terrain et qu'il est à tous : chercher un terrain, punir les terrains non-base — ils le sont tous —, et refaire la partie. |
 | `CUBELET_MATERIEL` | Les rappels entre parenthèses comptent ici : c'est là qu'un mot-clé avoue son jeton ou son marqueur. |
 
+## js/cube/cubeSynergie.js
+
+Les liens entre les cartes d'un cube. *11 fonctions, 132 lignes, 7.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `compatiblesCube(a, b, cubelet)` | Deux cartes, se jouent-elles dans le même deck ? |
+| `produitsDe(card)` | Les capacités qui se relient : comme partout, celles de la carte pour elle-même, et ce qu'elle guette chez l'adversaire (js/graphe/synergies.js). |
+| `attentesDe(card)` | — |
+| `precisionAttente(sorts)` | De quoi juger une attente : 1 si peu de cartes la nourrissent, 0 si n'importe laquelle le fait. |
+| `attentesPrecises(L, f)` | Ce qu'une carte attend, chaque attente avec ce qu'elle vaut, sans celles que tout nourrit. |
+| `indexLiensCube(fiches, cubelet)` | L'index des liens d'un ensemble de cartes : pour chaque concept, qui le produit et qui l'attend. |
+| `compteLiensCube(L, f)` | Une carte entre dans le cube : ses liens avec toutes les autres, posées ou candidates, s'ajoutent aux leurs. |
+| `voisinesCube(L, f)` | Combien de cartes du cube peuvent se jouer avec celle-ci. |
+| `noteLiensCube(L, f, voisines)` | Ce que les liens d'une carte ajoutent à sa valeur. |
+| `bilanLiensCube(c)` | Les thèmes d'un cube : pour chaque concept, combien de cartes le fournissent et combien en profitent, les plus suivis d'abord ; et combien de cartes ont assez de partenaires. |
+| `liensCubeHTML(c)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `CUBE_SYN_POIDS` | Ce que les liens pèsent au plus face à la valeur d'une carte. |
+| `CUBE_SYN_ASSEZ` | La part du cube qui suffit à nourrir une capacité. |
+| `CUBE_SYN_LARGE` | Au-delà du quart des cartes, une capacité cesse de choisir ses partenaires ; à la moitié, elle ne dit plus rien : « quand vous lancez un sort » n'est pas une synergie. |
+| `CUBE_SYN_ELAN` | Tant que le cube est presque vide, deux liens ne prouvent rien. |
+| `CUBE_PARTENAIRES` | Sous trois partenaires, une carte ne tient à rien dans le cube. |
+
 ## js/cube/cubeGenere.js
 
-Composer un cube. *11 fonctions, 160 lignes, 8.3 Ko.*
+Composer un cube. *11 fonctions, 169 lignes, 8.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8875,7 +8902,7 @@ Composer un cube. *11 fonctions, 160 lignes, 8.3 Ko.*
 | `paireComble(f, c, plan)` | Une carte de plus dans sa paire en ferait-elle trop ? Ou, sans quotas, une incolore de plus ? |
 | `besoinCube(f, c, plan, cubelet)` | Le besoin que le cube a d'une carte. |
 | `candidatesCube(plan, o, progres)` | Les candidates, section par section, sans celles qu'on garde ou qu'on écarte. |
-| `meilleureCube(liste, c, plan, {budget, reste, places, plancher, st, strict, cubelet})` | La meilleure candidate d'une section, ou `null`. |
+| `meilleureCube(liste, c, plan, {budget, reste, places, plancher, st, strict, cubelet, liens})` | La meilleure candidate d'une section, ou `null`. |
 | `plancherCube(par, plan)` | Ce que coûte une place au plus juste : la moyenne des moins chères de chaque section, un peu relevée — toutes ne conviendront pas. |
 | `composeCube(o, progres = ()` | Composer. `o` : {genre ('cubelet' ou rien), sobre, couleurs (« WUB »), equilibre, taille, source ('collection' ou 'tout'), budget (0 : sans limite), raretes, gardees, exclues, graine,… |
 
@@ -8960,7 +8987,7 @@ Des cartes draftées à un deck de quarante. *8 fonctions, 96 lignes, 5 Ko.*
 
 ## js/cube/cubeSection.js
 
-La page « Cubes » : la liste, puis un cube ouvert. *14 fonctions, 145 lignes, 10 Ko.*
+La page « Cubes » : la liste, puis un cube ouvert. *14 fonctions, 146 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|

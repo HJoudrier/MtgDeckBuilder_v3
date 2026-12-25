@@ -118,6 +118,7 @@ function cubeOuvertHTML(c) {
     ${estCubelet(c) ? reglesCubeletHTML() : ''}
     <h4>${t(compositionLibre(c) ? 'cubelet.repartition' : 'cube.equilibre')}</h4>${equilibreCubeHTML(b)}
     ${archetypesCubeHTML(c, b)}
+    ${liensCubeHTML(c)}
     <h4>${t('trouve.cartes')}</h4>
     <div class="cube-cartes">${CUBE_SECTIONS.map(s => sectionCubeHTML(c, nomSectionCube(s), b.sections[s])).join('')}${sectionCubeHTML(c, t('cube.inconnues'), inconnues)}</div>`;
 }

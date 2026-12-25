@@ -174,6 +174,10 @@ Object.assign(VERSION_FR, {
   'cubelet.repartition': "Répartition",
   'cubelet.remplaceInfo': "Remplacer par une autre carte",
   'cubelet.courtCollection': {un: "Il manque {n} carte : votre collection n'en offre pas assez. « Refaire » permet d'ajouter des couleurs, ou de puiser dans toutes les cartes.", plusieurs: "Il manque {n} cartes : votre collection n'en offre pas assez. « Refaire » permet d'ajouter des couleurs, ou de puiser dans toutes les cartes."},
+  'cube.liens': "Synergies",
+  'cube.liensAide': {un: "{n} carte sur {total} a au moins {min} partenaires avec qui se jouer. Ce que les cartes fournissent, et combien en profitent :", plusieurs: "{n} cartes sur {total} ont au moins {min} partenaires avec qui se jouer. Ce que les cartes fournissent, et combien en profitent :"},
+  'cube.liensDonne': {un: "{n} carte le fournit", plusieurs: "{n} cartes le fournissent"},
+  'cube.liensRecoit': {un: "{n} en profite", plusieurs: "{n} en profitent"},
   'cube.fen.genre': "Genre",
   'cube.fen.genreDraft': "Cube à drafter",
   'cube.fen.genreAide': "Une réserve où l'on ouvre des boosters, pour jouer ensuite un deck de 40 cartes."

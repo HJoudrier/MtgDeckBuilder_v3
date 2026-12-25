@@ -579,6 +579,7 @@ js/                 modules, chargés dans cet ordre :
   cube/cubePlan.js                       le plan d'un cube : tailles, sections, courbe, archétype de chaque paire
   cube/cubeCouleurs.js                   les couleurs qu'un cube emploie, et la composition libre d'un cubelet
   cube/cubeVivier.js                     les cartes admissibles dans un cube, et le portrait de chacune
+  cube/cubeSynergie.js                   les liens du graphe entre les cartes d'un cube, à la composition et sur sa page
   cube/cubeGenere.js                     composer un cube, place par place
   cube/cubelet.js                        le cubelet : ce qu'il admet, ses règles, et son installation à la table
   cube/cubes.js                          les cubes rangés dans `S` : créer, refaire, verrouiller, remplacer, bilan
@@ -1037,6 +1038,11 @@ sauvegarde (`cartesDeCubesARanger()`).
   celle dont le cube a le plus **besoin** — courbe, créatures, réponses, soutien d'archétype — avant la meilleure : trente bonnes cartes à quatre manas
   ne font pas une couleur jouable. Chaque paire de couleurs porte un archétype (`CUBE_ARCHETYPES`), lu dans le texte des cartes : aucune note
   de carte par archétype n'existe hors ligne. La qualité, elle, est le rang EDHREC.
+- **Les synergies** (`js/cube/cubeSynergie.js`) viennent du graphe des capacités : ce qu'une carte produit contre ce qu'une autre attend, comme
+  `synergyBetween()`, mais par index, la comparaison deux à deux étant trop lente. Un lien ne compte qu'entre cartes qui tiennent dans deux couleurs, ou
+  toujours dans un cubelet, et se mesure en **part** du cube. Une attente que le quart des cartes nourrit s'efface peu à peu, jusqu'à rien à la moitié : sans quoi
+  « une créature arrive en jeu » reliait tout à tout. Le bonus est borné (`CUBE_SYN_POIDS`). Sur 360 cartes, celles qui ont au moins trois partenaires passent de 43 à 84 %, pour
+  4 % de valeur en moins. Reprendre les cartes les moins reliées, le cube une fois fait, n'apportait rien de mesurable : ce n'est pas fait.
 - **Les couleurs d'un cube** (`js/cube/cubeCouleurs.js`) se choisissent, d'une à cinq (`couleurs: 'WUB'`). Une carte entre si son identité y tient ; un terrain, si
   toutes ses couleurs en sont ou s'il les donne toutes. Moins de couleurs, moins de terrains pour les marier. L'épreuve ne juge que les couleurs en jeu, et se tait
   à deux ou moins : tous les decks jouent alors les mêmes.

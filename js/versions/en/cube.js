@@ -174,6 +174,10 @@ Object.assign(VERSION_EN, {
   'cubelet.repartition': "Breakdown",
   'cubelet.remplaceInfo': "Replace with another card",
   'cubelet.courtCollection': {un: "{n} card is missing: your collection does not hold enough. “Rebuild” lets you add colors, or draw from all cards.", plusieurs: "{n} cards are missing: your collection does not hold enough. “Rebuild” lets you add colors, or draw from all cards."},
+  'cube.liens': "Synergies",
+  'cube.liensAide': {un: "{n} card out of {total} has at least {min} partners to be played with. What the cards provide, and how many benefit:", plusieurs: "{n} cards out of {total} have at least {min} partners to be played with. What the cards provide, and how many benefit:"},
+  'cube.liensDonne': {un: "{n} card provides it", plusieurs: "{n} cards provide it"},
+  'cube.liensRecoit': {un: "{n} benefits", plusieurs: "{n} benefit"},
   'cube.fen.genre': "Kind",
   'cube.fen.genreDraft': "Draft cube",
   'cube.fen.genreAide': "A pool you open boosters from, then play a 40-card deck."
