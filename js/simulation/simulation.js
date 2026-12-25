@@ -70,6 +70,7 @@ function majProgressionSim() {
    figée sur « préparation » : elle est dite, et la table rendue. */
 async function lanceSimulation() {
   if (SIM.etat === 'encours' || SIM.etat === 'prepare') return;
+  if (epreuveEnCours()) { toast(t('epreuve.occupe')); return; }
   try { await joueLot(); } catch (e) {
     SIM.etat = 'erreur';
     signalerTravail('secK', false);

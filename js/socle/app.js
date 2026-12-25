@@ -164,6 +164,7 @@ document.addEventListener('change', ev => {
   if (gestesStatsChange(el)) return;
   /* Et ceux de la fenêtre d'un cube. */
   if (saisieCube(el)) return;
+  if (saisieEpreuve(el)) return;
   /* Les sélecteurs et les cases de la fenêtre d'un deck : ils ne lèvent pas
      d'évènement `input` sur tous les navigateurs. */
   if (saisieDeck(el)) return;

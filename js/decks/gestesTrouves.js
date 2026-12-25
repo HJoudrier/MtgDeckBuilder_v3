@@ -3,7 +3,8 @@
 
    Un maillon de la cascade de `js/socle/app.js`. L'identifiant d'un deck trouvé
    dit d'où il vient : `p:` et son rang dans le relevé, `c:` et son adresse chez
-   EDHREC, `b:` et son siège dans le draft en cours (js/cube/draftDeck.js).
+   EDHREC, `b:` et son siège dans le draft en cours (js/cube/draftDeck.js), `e:`
+   et son siège dans l'épreuve d'un cube (js/cube/epreuveStockage.js).
    ===================================================================== */
 
 /* Le deck qu'un identifiant désigne. Celui d'EDHREC se télécharge : le bouton
@@ -11,6 +12,7 @@
 async function trouveDepuisId(id, b) {
   if (id.startsWith('p:')) return preconTrouve(+id.slice(2));
   if (id.startsWith('b:')) return S.draft ? deckTrouveDraft(+id.split(':')[2]) : null;
+  if (id.startsWith('e:')) return deckTrouveEpreuve(id);
   const c = CEDH.liste.find(x => 'c:' + x.slug === id);
   if (!c) return null;
   b.disabled = true;

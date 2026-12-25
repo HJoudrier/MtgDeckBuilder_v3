@@ -583,6 +583,10 @@ js/                 modules, chargés dans cet ordre :
   cube/draftDeck.js                      des 45 cartes prises au deck de 40
   cube/cubeSection.js                    la page « Cubes » : la liste, un cube ouvert
   cube/draftSection.js                   le draft à l'écran : le booster, puis les decks de chacun
+  cube/epreuve.js                        l'épreuve d'un cube : des drafts de bots, puis tous les duels
+  cube/epreuveBilan.js                   ce qu'une épreuve retient, le taux de victoire d'un groupe de decks et sa marge
+  cube/epreuveStockage.js                les épreuves gardées dans IndexedDB, et les decks des bots
+  cube/epreuveSection.js                 l'épreuve à l'écran : l'avancement, puis le bilan
   suggestions/notation.js                la note d'une carte candidate
   suggestions/vivier.js                  le vivier des candidates, et son empreinte
   suggestions/sugOrdre.js                l'ordre gelé des propositions
@@ -661,6 +665,7 @@ js/                 modules, chargés dans cet ordre :
   fenetres/fenDeck.js                    la configuration d'un deck : nom, règles, budget, restrictions
   fenetres/fenGenere.js                  la fenêtre « Générer un deck » : format, archétype, commandant
   fenetres/fenCube.js                    les fenêtres du cube : créer, refaire, ajouter, exporter, préparer un draft
+  fenetres/fenEpreuve.js                 la fenêtre qui prépare l'épreuve d'un cube
   fenetres/fenFiltres.js                 filtres de la collection
   fenetres/fenAffichage.js               vue, colonnes, groupement et tri d'une liste de cartes
   fenetres/fenCibles.js                  les objectifs par rôle du deck
@@ -1039,6 +1044,12 @@ sauvegarde (`cartesDeCubesARanger()`).
 - **Le deck de 40 cartes** (`deckDraft()`) est proposé à chaque siège par la même fonction, le joueur compris. Ce sont des decks *trouvés*, comme les
   préconstruits : ils n'entrent dans l'atelier qu'à l'ajout ou à la mise en jeu, et parmi les **externes** — des cartes draftées n'ont rien à faire
   dans la liste d'achats.
+- **L'épreuve d'un cube** (`js/cube/epreuve.js`) fait drafter des bots à tous les sièges, puis chaque deck affronte tous les autres de sa table, plusieurs fois,
+  en commençant à son tour ; et cela sur plusieurs drafts. Elle se sert des mêmes bots, du même `deckDraft()` et du même moteur que le reste, sans toucher
+  au draft en cours ni aux decks. Une couleur se juge contre les decks qui ne la jouent **pas** : deux decks rouges face à face n'apprennent rien du rouge.
+  Les parties d'un même deck se ressemblent : la marge se mesure donc d'un deck à l'autre (`tauxGroupe()`), et le constat reste « pas d'écart net » tant qu'elle
+  touche la moitié. Compter les parties comme indépendantes ferait crier au déséquilibre dès le premier draft. Le bilan se calcule à la lecture, depuis
+  les duels gardés ; seule la dernière épreuve de chaque cube reste, dans IndexedDB (`cube-epreuves`).
 - **Entre deux appareils**, les cubes se fusionnent un par un (`fusionneCubes()`) ; changé des deux côtés, un cube ne se mêle pas carte à carte, le nôtre
   l'emporte et la fenêtre le nomme : deux équilibres mêlés n'en font pas un. Le draft en cours reste sur son appareil.
 

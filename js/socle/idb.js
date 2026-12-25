@@ -22,7 +22,7 @@ const IDB_NUAGE_BASE = 'nuage-base';
    les clés en `forge-` (js/forge/forgeDepot.js), et les visuels gardés des cartes
    (js/interface/visuelsLocaux.js), et les traductions françaises des cartes
    (js/cartes/cartesFr.js) : rien de cela n'est le catalogue. */
-const IDB_GARDES = [IDB_NUAGE_BASE, 'sim-cartes', 'sim-resultats', 'table-partie', 'traductions-fr'];
+const IDB_GARDES = [IDB_NUAGE_BASE, 'sim-cartes', 'sim-resultats', 'cube-epreuves', 'table-partie', 'traductions-fr'];
 function idbGardee(cle) { return IDB_GARDES.includes(cle) || /^(forge-|visuel)/.test(String(cle)); }
 
 function idb() {

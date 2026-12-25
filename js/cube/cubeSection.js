@@ -1,8 +1,8 @@
 /* =====================================================================
    js/cube/cubeSection.js — La page « Cubes » : la liste, puis un cube ouvert
 
-   Un seul sous-onglet, trois vues : les cubes, un cube, et le draft en cours
-   (js/cube/draftSection.js). `S.cubeVue` dit laquelle ; elle se sauvegarde,
+   Un seul sous-onglet, quatre vues : les cubes, un cube, le draft en cours
+   (js/cube/draftSection.js) et l'épreuve d'un cube (js/cube/epreuveSection.js). `S.cubeVue` dit laquelle ; elle se sauvegarde,
    pour qu'un rechargement au milieu d'un draft y ramène.
 
    La page ne se peint que sous les yeux : dresser le portrait de cinq cents
@@ -45,7 +45,7 @@ function vignetteCube(cle) {
 
 function listeCubesHTML() {
   const l = clesCubes();
-  return `${rappelDraftHTML()}<div class="cube-tete"><p class="small muted">${t('cube.aide')}</p>
+  return `${rappelDraftHTML()}${rappelEpreuveHTML()}<div class="cube-tete"><p class="small muted">${t('cube.aide')}</p>
       <button type="button" class="btn pri" data-act="cubeNouveau">${t('cube.nouveau')}</button></div>
     ${l.length ? `<div class="trouves-grille">${l.map(vignetteCube).join('')}</div>` : `<div class="empty">${t('cube.aucun')}</div>`}`;
 }
@@ -91,10 +91,12 @@ function sectionCubeHTML(c, titre, fiches) {
 function cubeOuvertHTML(c) {
   const b = bilanCube(c), n = c.cartes.length, manque = c.taille - n;
   const inconnues = b.inconnues.map(ficheDraft);
-  return `${rappelDraftHTML()}
+  return `${rappelDraftHTML()}${rappelEpreuveHTML()}
     <div class="cube-tete"><button type="button" class="btn sm" data-act="cubeListe">← ${t('cube.tous')}</button><h3>${esc(c.nom)}</h3></div>
     <div class="cube-actions">
       <button type="button" class="btn pri" data-act="draftPrepare" data-cube="${esc(S.cubeVue.cle)}"${draftJoueursMax(n) < 2 ? ' disabled' : ''}>${t('draft.lancer')}</button>
+      ${EPREUVES.par[S.cubeVue.cle] ? `<button type="button" class="btn" data-act="epreuveVoir" data-cube="${esc(S.cubeVue.cle)}">${t('epreuve.voirDernier')}</button>`
+    : `<button type="button" class="btn" data-act="epreuvePrepare" data-cube="${esc(S.cubeVue.cle)}"${draftJoueursMax(n) < 2 ? ' disabled' : ''}>${t('epreuve.lancer')}</button>`}
       ${manque > 0 ? `<button type="button" class="btn" data-act="cubeComplete">${t('cube.completer', {n: manque})}</button>` : ''}
       <button type="button" class="btn" data-act="cubeRefaire">${t('cube.refaire')}</button>
       <button type="button" class="btn" data-act="cubeAjoute">${t('cube.ajouter')}</button>
@@ -116,8 +118,9 @@ function renderS() {
   const corps = document.getElementById('bodyS');
   if (!corps || S.onglet !== 'cubes') return;
   if (S.cubeVue.page === 'draft' && !S.draft) S.cubeVue.page = cubeOuvert() ? 'cube' : 'liste';
-  if (S.cubeVue.page === 'cube' && !cubeOuvert()) S.cubeVue.page = 'liste';
-  corps.innerHTML = S.cubeVue.page === 'draft' ? draftHTML() : S.cubeVue.page === 'cube' ? cubeOuvertHTML(cubeOuvert()) : listeCubesHTML();
+  if (['cube', 'epreuve'].includes(S.cubeVue.page) && !cubeOuvert()) S.cubeVue.page = 'liste';
+  chargeEpreuves();
+  corps.innerHTML = S.cubeVue.page === 'draft' ? draftHTML() : S.cubeVue.page === 'epreuve' ? epreuveHTML(S.cubeVue.cle, cubeOuvert()) : S.cubeVue.page === 'cube' ? cubeOuvertHTML(cubeOuvert()) : listeCubesHTML();
   const indice = document.getElementById('hintS');
   if (indice) indice.textContent = S.cubeVue.page === 'liste' && clesCubes().length ? t('cube.nCubes', {n: clesCubes().length}) : '';
   majIllustrations(corps);

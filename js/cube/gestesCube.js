@@ -6,12 +6,13 @@
    ===================================================================== */
 
 function gestesCube(act, b) {
-  if (!act || !/^(?:cube|draft)/.test(act)) return false;
+  if (!act || !/^(?:cube|draft|epreuve)/.test(act)) return false;
   if (act === 'cubeListe') { vueCube('liste'); return true; }
   if (act === 'cubeOuvre') { vueCube('cube', b.dataset.cube); return true; }
   if (act === 'cubeNouveau') { ouvreFenCube(''); return true; }
   if (act === 'cubeLance') { lanceCube(); return true; }
   if (act.startsWith('draft')) return gestesDraft(act, b);
+  if (act.startsWith('epreuve')) return gestesEpreuve(act, b.dataset.cube);
 
   /* Les gestes qui suivent portent sur le cube ouvert. */
   const c = cubeOuvert(), nom = b.dataset.nom;
@@ -37,11 +38,21 @@ function gestesCube(act, b) {
   else if (act === 'cubeTelecharge') telechargeCube(c);
   else if (act === 'cubeSupprime') ouvreSuppressionCube(c);
   else if (act === 'cubeSupprimeOui') {
+    oublieEpreuve(S.cubeVue.cle);
     delete S.cubes[S.cubeVue.cle];
     closeDialog();
     vueCube('liste');
     toast(t('cube.supprime', {nom: c.nom}));
   }
+  return true;
+}
+
+function gestesEpreuve(act, cle) {
+  if (act === 'epreuveArrete') arreteEpreuve();
+  else if (!S.cubes[cle]) return true;
+  else if (act === 'epreuvePrepare') ouvreFenEpreuve(cle);
+  else if (act === 'epreuveVoir') vueCube('epreuve', cle);
+  else if (act === 'epreuveLance') { closeDialog(); lanceEpreuve(cle, {...EPREUVE_CHOIX}); }
   return true;
 }
 

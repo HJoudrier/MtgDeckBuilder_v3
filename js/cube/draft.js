@@ -28,14 +28,18 @@ function draftPropre(d) {
   return {...d, ajoutes: d.ajoutes && typeof d.ajoutes === 'object' ? d.ajoutes : {}};
 }
 
+/* Les boosters d'un draft : ceux de chaque manche, un par joueur, tirés du cube sans remise. */
+function boostersDraft(noms, joueurs, graine) {
+  const cartes = melangeHasard(etatHasard(graine), [...noms]);
+  return Array.from({length: DRAFT_BOOSTERS}, () => Array.from({length: joueurs}, () => cartes.splice(0, DRAFT_CARTES)));
+}
+
 /* Ouvrir un draft sur le cube `cle`, pour `joueurs` sièges. `false` si le cube n'y suffit pas. */
 function ouvreDraft(cle, joueurs, graine) {
   const c = S.cubes[cle];
   if (!c || joueurs < 2 || joueurs > draftJoueursMax(c.cartes.length)) return false;
   const g = (graine == null ? Date.now() : graine) >>> 0;
-  const cartes = melangeHasard(etatHasard(g), [...c.cartes]);
-  const boosters = Array.from({length: DRAFT_BOOSTERS}, () => Array.from({length: joueurs}, () => cartes.splice(0, DRAFT_CARTES)));
-  S.draft = {cube: cle, nom: c.nom, graine: g, manche: 0, boosters, fini: false, ajoutes: {},
+  S.draft = {cube: cle, nom: c.nom, graine: g, manche: 0, boosters: boostersDraft(c.cartes, joueurs, g), fini: false, ajoutes: {},
     sieges: Array.from({length: joueurs}, () => ({choix: []}))};
   scheduleSave();
   return true;
@@ -47,11 +51,11 @@ const boosterDraft = () => S.draft && !S.draft.fini ? S.draft.boosters[S.draft.m
 /* Le rang de la prise en cours dans le booster, à partir de un. */
 const priseDraft = () => DRAFT_CARTES - boosterDraft().length + 1;
 
-/* Un tour : on prend `nom`, chaque bot prend la sienne, les boosters passent. */
+/* Un tour : on prend `nom`, chaque bot prend la sienne, les boosters passent. Sans `nom`, le siège 0 est un bot comme les autres (js/cube/epreuve.js). */
 function tourDraft(d, nom) {
   const mains = d.boosters[d.manche];
   mains.forEach((b, i) => {
-    const choix = i === 0 ? nom : choixBot(b, d.sieges[i].choix, brasse(d.graine, i * 1000 + d.sieges[i].choix.length));
+    const choix = i === 0 && nom ? nom : choixBot(b, d.sieges[i].choix, brasse(d.graine, i * 1000 + d.sieges[i].choix.length));
     b.splice(b.indexOf(choix), 1);
     d.sieges[i].choix.push(choix);
   });

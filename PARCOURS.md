@@ -1345,6 +1345,39 @@ sequenceDiagram
     GC->>UI: activerOnglet('jouer')
 ```
 
+### 3.35 Éprouver un cube avec des bots
+
+De la page d'un cube. Tout se joue dans la page, par tranches ; `EPREUVE` porte l'avancement, et rien n'entre dans `S` hors de la vue ouverte.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant GC as gestesCube.js
+    participant EP as epreuve.js
+    participant DR as draft.js
+    participant BI as epreuveBilan.js
+    participant MO as jeuPilote.js
+    participant ST as epreuveStockage.js
+    participant UI as epreuveSection.js
+
+    U->>GC: « Tester avec des bots », puis « Lancer le test »
+    GC->>EP: lanceEpreuve(clé, réglages)
+    EP->>EP: prepareCartesEpreuve() — les textes manquants, demandés à Scryfall
+    loop chaque draft
+        EP->>DR: boostersDraft(), puis tourDraft() sans joueur
+        EP->>EP: deckDraft() pour chaque siège
+        EP->>BI: noteDraftEpreuve()
+        loop chaque duel, chaque partie
+            EP->>MO: creePartie(), avance() par tranches de 25 ms
+            EP->>BI: notePartieEpreuve()
+            EP->>UI: majProgresEpreuve() — la barre seule
+        end
+    end
+    EP->>ST: rangeEpreuve()
+    EP->>UI: renderS() — couleurs, paires, cartes, drafts
+```
+
 ## 4. Ce qui périme quoi
 
 Un même clic coûte parfois rien, parfois la notation de vingt mille cartes. Trois mémos l'expliquent,

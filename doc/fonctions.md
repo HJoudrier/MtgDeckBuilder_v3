@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**3111 fonctions**, 723 modules, 4842 Ko de JavaScript.
+**3161 fonctions**, 730 modules, 4880 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -32,6 +32,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/fr/decksTrouves.js`](#jsversionsfrdeckstrouvesjs) | Le dictionnaire français : les préconstruits et le top cEDH | 0 | 46 |
 | [`versions/fr/cube.js`](#jsversionsfrcubejs) | Le dictionnaire français : les cubes et le draft | 0 | 150 |
+| [`versions/fr/epreuve.js`](#jsversionsfrepreuvejs) | Le dictionnaire français : le test d'un cube par des bots | 0 | 83 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversionsenanalyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses3.js`](#jsversionsenanalyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 120 |
@@ -52,6 +53,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`versions/en/decksTrouves.js`](#jsversionsendeckstrouvesjs) | Le dictionnaire anglais : les préconstruits et le top cEDH | 0 | 46 |
 | [`versions/en/cube.js`](#jsversionsencubejs) | Le dictionnaire anglais : les cubes et le draft | 0 | 150 |
+| [`versions/en/epreuve.js`](#jsversionsenepreuvejs) | Le dictionnaire anglais : le test d'un cube par des bots | 0 | 83 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`graphe/effets.js`](#jsgrapheeffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
 | [`graphe/synergies.js`](#jsgraphesynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
@@ -622,7 +624,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`simulation/simIncertitude.js`](#jssimulationsimincertitudejs) | Ce qu'un chiffre d'un lot vaut vraiment | 6 | 55 |
 | [`simulation/simDetails.js`](#jssimulationsimdetailsjs) | La durée des parties, et ce qui les décide tôt | 5 | 74 |
 | [`simulation/simStockage.js`](#jssimulationsimstockagejs) | Les résultats des lots, gardés et comparés | 9 | 67 |
-| [`simulation/simulation.js`](#jssimulationsimulationjs) | Un lot de parties, par tranches | 11 | 155 |
+| [`simulation/simulation.js`](#jssimulationsimulationjs) | Un lot de parties, par tranches | 11 | 156 |
 | [`simulation/simSection.js`](#jssimulationsimsectionjs) | La section « Simulation », sous « Construire » | 9 | 146 |
 | [`simulation/simCollection.js`](#jssimulationsimcollectionjs) | Ce que le moteur comprend de la collection | 9 | 146 |
 | [`forge/forgeDepot.js`](#jsforgeforgedepotjs) | Les scripts de cartes de Forge, téléchargés et gardés | 15 | 215 |
@@ -655,13 +657,18 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cube/cubeVivier.js`](#jscubecubevivierjs) | Les cartes où un cube puise, et ce qu'elles valent | 8 | 123 |
 | [`cube/cubeGenere.js`](#jscubecubegenerejs) | Composer un cube | 11 | 151 |
 | [`cube/cubes.js`](#jscubecubesjs) | Les cubes de l'atelier | 16 | 160 |
-| [`cube/draft.js`](#jscubedraftjs) | Le draft : les boosters, et leur passage de main en main | 7 | 75 |
+| [`cube/draft.js`](#jscubedraftjs) | Le draft : les boosters, et leur passage de main en main | 8 | 79 |
 | [`cube/draftBots.js`](#jscubedraftbotsjs) | Ce qu'un bot prend dans un booster | 4 | 50 |
 | [`cube/draftDeck.js`](#jscubedraftdeckjs) | Des cartes draftées à un deck de quarante | 8 | 96 |
-| [`cube/cubeSection.js`](#jscubecubesectionjs) | La page « Cubes » : la liste, puis un cube ouvert | 13 | 133 |
+| [`cube/cubeSection.js`](#jscubecubesectionjs) | La page « Cubes » : la liste, puis un cube ouvert | 13 | 136 |
 | [`cube/draftSection.js`](#jscubedraftsectionjs) | Le draft à l'écran | 9 | 99 |
+| [`cube/epreuve.js`](#jscubeepreuvejs) | Mettre un cube à l'épreuve : des drafts de bots, puis des duels | 10 | 122 |
+| [`cube/epreuveBilan.js`](#jscubeepreuvebilanjs) | Ce qu'une épreuve retient, et ce qu'on en déduit | 13 | 126 |
+| [`cube/epreuveStockage.js`](#jscubeepreuvestockagejs) | Les épreuves gardées, une par cube | 7 | 45 |
+| [`cube/epreuveSection.js`](#jscubeepreuvesectionjs) | L'épreuve d'un cube à l'écran | 15 | 105 |
 | [`fenetres/fenGenere.js`](#jsfenetresfengenerejs) | Fenêtre « Générer un deck » | 6 | 109 |
 | [`fenetres/fenCube.js`](#jsfenetresfencubejs) | Les fenêtres du cube | 13 | 167 |
+| [`fenetres/fenEpreuve.js`](#jsfenetresfenepreuvejs) | Préparer l'épreuve d'un cube | 3 | 40 |
 | [`fenetres/fenFiltres.js`](#jsfenetresfenfiltresjs) | Fenêtre « Filtres » | 10 | 215 |
 | [`fenetres/fenAffichage.js`](#jsfenetresfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 186 |
 | [`fenetres/fenCibles.js`](#jsfenetresfenciblesjs) | Fenêtre « Objectifs par rôle » | 5 | 78 |
@@ -671,8 +678,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenetres/fenComportement.js`](#jsfenetresfencomportementjs) | Décrire à la main ce que fait une carte | 6 | 84 |
 | [`fenetres/fenJournal.js`](#jsfenetresfenjournaljs) | Revoir une partie d'un lot | 2 | 41 |
 | [`decks/gestesDecks.js`](#jsdecksgestesdecksjs) | Les gestes des decks | 3 | 188 |
-| [`decks/gestesTrouves.js`](#jsdecksgestestrouvesjs) | Les gestes des préconstruits et du top cEDH | 2 | 46 |
-| [`cube/gestesCube.js`](#jscubegestescubejs) | Les gestes du cube et du draft | 3 | 85 |
+| [`decks/gestesTrouves.js`](#jsdecksgestestrouvesjs) | Les gestes des préconstruits et du top cEDH | 2 | 48 |
+| [`cube/gestesCube.js`](#jscubegestescubejs) | Les gestes du cube et du draft | 4 | 96 |
 | [`collection/gestesStats.js`](#jscollectiongestesstatsjs) | Les gestes de la page Statistiques et du générateur | 2 | 29 |
 | [`collection/gestesAcquisition.js`](#jscollectiongestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
 | [`decks/gestesVue.js`](#jsdecksgestesvuejs) | Les gestes qui règlent la vue | 1 | 118 |
@@ -733,7 +740,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`table/tableAnnuler.js`](#jstabletableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenetres/fenArrets.js`](#jsfenetresfenarretsjs) | Les arrêts de la table | 5 | 55 |
 | [`table/gestesTable.js`](#jstablegestestablejs) | Les gestes de la table interactive | 6 | 118 |
-| [`socle/app.js`](#jssocleappjs) | L'aiguillage et le démarrage | 1 | 367 |
+| [`socle/app.js`](#jssocleappjs) | L'aiguillage et le démarrage | 1 | 368 |
 
 ## js/socle/langue.js
 
@@ -844,6 +851,10 @@ Le dictionnaire français : les préconstruits et le top cEDH. *0 fonctions, 46 
 
 Le dictionnaire français : les cubes et le draft. *0 fonctions, 150 lignes, 8.5 Ko.*
 
+## js/versions/fr/epreuve.js
+
+Le dictionnaire français : le test d'un cube par des bots. *0 fonctions, 83 lignes, 5.1 Ko.*
+
 ## js/versions/en/analyses.js
 
 Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 14 Ko.*
@@ -923,6 +934,10 @@ Le dictionnaire anglais : les préconstruits et le top cEDH. *0 fonctions, 46 li
 ## js/versions/en/cube.js
 
 Le dictionnaire anglais : les cubes et le draft. *0 fonctions, 150 lignes, 7.8 Ko.*
+
+## js/versions/en/epreuve.js
+
+Le dictionnaire anglais : le test d'un cube par des bots. *0 fonctions, 83 lignes, 4.9 Ko.*
 
 ## js/graphe/reglesEffets.js
 
@@ -8206,7 +8221,7 @@ Les résultats des lots, gardés et comparés. *9 fonctions, 67 lignes, 2.8 Ko.*
 
 ## js/simulation/simulation.js
 
-Un lot de parties, par tranches. *11 fonctions, 155 lignes, 7.2 Ko.*
+Un lot de parties, par tranches. *11 fonctions, 156 lignes, 7.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8804,12 +8819,13 @@ Les cubes de l'atelier. *16 fonctions, 160 lignes, 6.4 Ko.*
 
 ## js/cube/draft.js
 
-Le draft : les boosters, et leur passage de main en main. *7 fonctions, 75 lignes, 3.6 Ko.*
+Le draft : les boosters, et leur passage de main en main. *8 fonctions, 79 lignes, 3.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `draftJoueursMax(n)` | Combien de joueurs un cube peut asseoir. |
 | `draftPropre(d)` | Un draft remis d'aplomb à la lecture d'une sauvegarde, ou `null` s'il ne se reprend pas. |
+| `boostersDraft(noms, joueurs, graine)` | Les boosters d'un draft : ceux de chaque manche, un par joueur, tirés du cube sans remise. |
 | `ouvreDraft(cle, joueurs, graine)` | Ouvrir un draft sur le cube `cle`, pour `joueurs` sièges. |
 | `boosterDraft()` | Le booster qu'on a en main. |
 | `priseDraft()` | Le rang de la prise en cours dans le booster, à partir de un. |
@@ -8855,7 +8871,7 @@ Des cartes draftées à un deck de quarante. *8 fonctions, 96 lignes, 5 Ko.*
 
 ## js/cube/cubeSection.js
 
-La page « Cubes » : la liste, puis un cube ouvert. *13 fonctions, 133 lignes, 8.8 Ko.*
+La page « Cubes » : la liste, puis un cube ouvert. *13 fonctions, 136 lignes, 9.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8892,6 +8908,99 @@ Le draft à l'écran. *9 fonctions, 99 lignes, 6.6 Ko.*
 | Donnée | Rôle |
 |---|---|
 | `DRAFT_CHOISIE` | La carte choisie dans le booster, pas encore prise : le fil d'une lecture, rien n'en est gardé. |
+
+## js/cube/epreuve.js
+
+Mettre un cube à l'épreuve : des drafts de bots, puis des duels. *10 fonctions, 122 lignes, 5.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `epreuveEnCours()` | — |
+| `partiesEpreuve(r)` | Le nombre de parties d'une épreuve : chaque paire de decks de chaque table, `parties` fois. |
+| `draftDeBots(cartes, joueurs, graine)` | Un draft où tous les sièges sont des bots. |
+| `siegeEpreuve(x)` | Un deck prêt à jouer, et le nom que le cube donne à chacune de ses cartes : le moteur, lui, les nomme d'après leur fiche. |
+| `joueDuel(sieges, graine, niveau)` | Une partie entre deux sièges, le premier de la liste commençant. |
+| `dueleDraft(E, decks, graine)` | Les duels d'un draft : un tour complet de la table, puis un autre. |
+| `prepareCartesEpreuve(c)` | Les cartes dont ni l'atelier ni l'archive n'ont le texte se demandent d'abord : sans lui, le moteur ne les jouerait pas. |
+| `deroulEpreuve(cle, reglages, graine)` | — |
+| `lanceEpreuve(cle, reglages, graine)` | Lancer l'épreuve du cube `cle`. Une seule à la fois, et jamais en même temps qu'un lot de simulation : elles se partageraient le même temps. |
+| `arreteEpreuve()` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `EPREUVE` | — |
+| `EPREUVE_TOURS` | — |
+
+## js/cube/epreuveBilan.js
+
+Ce qu'une épreuve retient, et ce qu'on en déduit. *13 fonctions, 126 lignes, 6.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `epreuveNeuve(c, reglages, graine)` | — |
+| `compteCarteEpreuve(E, nom)` | Le décompte d'une carte : decks qui la jouent, prises, somme des rangs de prise, parties où elle a été en main, dont gagnées. |
+| `noteDraftEpreuve(E, d, decks)` | Un draft fini : ses decks, ses duels à jouer, et le rang auquel chaque carte est partie. |
+| `noteCouvertureEpreuve(E, {siege, noms})` | Ce que le moteur sait jouer d'un deck. Une carte qu'il joue à moitié fausse son propre chiffre : elle est nommée. |
+| `notePartieEpreuve(E, P, duel, ordre, noms)` | Une partie finie. `ordre` : les decks du duel dans l'ordre des sièges ; `noms` : pour chacun, le nom que le cube donne à ses cartes. |
+| `scoreDeckEpreuve(d, i)` | Ce qu'un deck a gagné et perdu dans son draft : {v, d, nul}. |
+| `student95(ddl)` | — |
+| `tauxGroupe(decks)` | Le taux de victoire d'un groupe de decks, et sa marge. |
+| `groupeEpreuve(E, dedans)` | Les decks qui remplissent une condition, jugés contre ceux qui ne la remplissent pas. |
+| `couleursEpreuve(E)` | — |
+| `pairesEpreuve(E)` | Les dix paires — une paire que personne n'a draftée est une nouvelle —, puis les decks d'une ou de trois couleurs, s'il y en a. |
+| `cartesEpreuve(E)` | Les cartes assez vues, de la meilleure à la pire. |
+| `delaisseesEpreuve(E)` | Les cartes qu'aucun deck n'a jouées, les dernières prises d'abord. |
+
+| Donnée | Rôle |
+|---|---|
+| `STUDENT_95` | Le coefficient de Student à 95 %, par degrés de liberté : avec quatre decks, la marge est large et doit se voir. |
+| `EPREUVE_DECKS_MIN` | En deçà, rien ne se dit d'un groupe de decks. |
+| `EPREUVE_MAINS_MIN` | Le nombre de parties en main sous lequel le chiffre d'une carte n'est que du bruit. |
+
+## js/cube/epreuveStockage.js
+
+Les épreuves gardées, une par cube. *7 fonctions, 45 lignes, 2.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `chargeEpreuves()` | Relire les épreuves, une fois, puis repeindre. |
+| `ecritEpreuves()` | — |
+| `rangeEpreuve(cle, E)` | — |
+| `oublieEpreuve(cle)` | — |
+| `cartesChangeesEpreuve(E, c)` | Combien de cartes le cube a changées depuis son épreuve. |
+| `idDeckEpreuve(cle, E, d, i)` | Le deck d'un bot, sous la forme commune des decks trouvés (js/decks/decksTrouves.js). |
+| `deckTrouveEpreuve(id)` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `IDB_EPREUVES` | — |
+| `EPREUVES` | — |
+
+## js/cube/epreuveSection.js
+
+L'épreuve d'un cube à l'écran. *15 fonctions, 105 lignes, 9.1 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `texteProgresEpreuve()` | — |
+| `majProgresEpreuve()` | L'avancement s'écrit sur place : repeindre la page à chaque partie ferait clignoter tout le reste. |
+| `progresEpreuveHTML()` | — |
+| `rappelEpreuveHTML()` | L'épreuve qui se joue, rappelée en tête de la liste et des cubes. |
+| `tauxEpreuveHTML(x)` | — |
+| `tableGroupesEpreuve(titre, lignes, nom)` | Le tableau d'un découpage des decks : par couleur, ou par paire. |
+| `nomCouleursEpreuve(l)` | — |
+| `nomPaireEpreuve(x)` | — |
+| `boutonCarteEpreuve(E, nom)` | — |
+| `tableCartesEpreuve(E, titre, l)` | — |
+| `cartesEpreuveHTML(E)` | — |
+| `draftEpreuveHTML(cle, E, d, k)` | Un draft : ses decks, du plus victorieux au moins, chacun ouvert d'un bouton. |
+| `tuileEpreuve(titre, valeur, aide)` | — |
+| `bilanEpreuveHTML(cle, c, E)` | — |
+| `epreuveHTML(cle, c)` | La page de l'épreuve du cube ouvert : en cours, faite, ou encore à lancer. |
+
+| Donnée | Rôle |
+|---|---|
+| `EPREUVE_CARTES` | Combien de cartes on montre à chaque bout du classement, et parmi les délaissées. |
 
 ## js/fenetres/fenGenere.js
 
@@ -8937,6 +9046,21 @@ Les fenêtres du cube. *13 fonctions, 167 lignes, 9.9 Ko.*
 | `CUBE_CHOIX` | — |
 | `CUBE_RARETES` | Les raretés offertes : un cube de communes est un genre à part entière. |
 | `CUBE_EN_COURS` | — |
+
+## js/fenetres/fenEpreuve.js
+
+Préparer l'épreuve d'un cube. *3 fonctions, 40 lignes, 2.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `totalEpreuve()` | — |
+| `ouvreFenEpreuve(cle)` | — |
+| `saisieEpreuve(el)` | Un réglage de la fenêtre : le total suit. |
+
+| Donnée | Rôle |
+|---|---|
+| `EPREUVE_CHOIX` | — |
+| `EPREUVE_DRAFTS` | — |
 
 ## js/fenetres/fenFiltres.js
 
@@ -9075,7 +9199,7 @@ Les gestes des decks. *3 fonctions, 188 lignes, 7.4 Ko.*
 
 ## js/decks/gestesTrouves.js
 
-Les gestes des préconstruits et du top cEDH. *2 fonctions, 46 lignes, 1.9 Ko.*
+Les gestes des préconstruits et du top cEDH. *2 fonctions, 48 lignes, 2.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9084,11 +9208,12 @@ Les gestes des préconstruits et du top cEDH. *2 fonctions, 46 lignes, 1.9 Ko.*
 
 ## js/cube/gestesCube.js
 
-Les gestes du cube et du draft. *3 fonctions, 85 lignes, 3.7 Ko.*
+Les gestes du cube et du draft. *4 fonctions, 96 lignes, 4.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `gestesCube(act, b)` | — |
+| `gestesEpreuve(act, cle)` | — |
 | `gestesDraft(act, b)` | — |
 | `prendEtMontre(nom)` | Prendre la carte, et montrer le booster suivant depuis le haut. |
 
@@ -10175,7 +10300,7 @@ Les gestes de la table interactive. *6 fonctions, 118 lignes, 6.3 Ko.*
 
 ## js/socle/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 367 lignes, 15 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 368 lignes, 16 Ko.*
 
 | Fonction | Rôle |
 |---|---|
