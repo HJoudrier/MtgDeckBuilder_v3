@@ -23,11 +23,12 @@ const CUBELET_HORS_TEXTE = /search (?:your|their|his or her) library for [^.]*\b
 /* Les rappels entre parenthèses comptent ici : c'est là qu'un mot-clé avoue son jeton ou son marqueur. */
 const CUBELET_MATERIEL = /\btokens?\b|\bcounters\b|[+-]\d\/[+-]\d counter|\bcounter (?:on|from|onto)\b|\{E\}|\bproliferate\b|\bget (?:an|two|x) emblem\b/i;
 
-/* Une carte admise dans un cubelet. `sobre` : sans rien d'autre à poser sur la table. */
+/* Une carte admise dans un cubelet. `sobre` : sans rien d'autre à poser sur la table, au verso non plus — une
+   carte qui se retourne en planeswalker réclame ses marqueurs. */
 function cubeletAdmet(type, texte, sobre) {
   const tf = String(type || '').split(' // ')[0], x = String(texte || '');
   return cubeAdmet(type, texte) && !/\bland\b/i.test(tf) && !CUBELET_HORS_TEXTE.test(x)
-    && !(sobre && (/\bplaneswalker\b|\bsaga\b|\bbattle\b|\bclass\b/i.test(tf) || CUBELET_MATERIEL.test(x)));
+    && !(sobre && (/\bplaneswalker\b|\bsaga\b|\bbattle\b|\bclass\b/i.test(type) || CUBELET_MATERIEL.test(x)));
 }
 
 /* Ce qu'un cube admet, selon son genre. */
