@@ -57,7 +57,7 @@ function collectionCards() {
 function filtered() {
   const list = collectionCards().filter(e => carteRetenue(e.card));
   const f = fmt();
-  list.forEach(e => e.usable = Math.min(e.qty, f.maxCopies));
+  list.forEach(e => e.usable = Math.min(e.qty, maxExemplaires(e.card, f)));
   /* Les comparateurs vivent maintenant dans `TRIS` (js/decks/groupes.js), partagés
      avec le deck et les suggestions. Le tri par score demande une notation de
      la collection : elle n'a lieu qu'ici, quand ce tri est choisi, et se

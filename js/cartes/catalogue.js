@@ -143,7 +143,7 @@ async function chargerCatalogueComplet(force) {
   try {
     if (!force) {
       const memo = await idbLire('cartes').catch(() => null);
-      if (memo && memo.v >= 1 && memo.v <= 4 && Array.isArray(memo.cartes) && memo.cartes.length && Array.isArray(memo.cartes[0])) {
+      if (memo && memo.v >= 1 && memo.v <= 5 && Array.isArray(memo.cartes) && memo.cartes.length && Array.isArray(memo.cartes[0])) {
         CAT.cartes = memo.cartes;
         CAT.maj = memo.maj;
         CAT.etat = 'ok';
@@ -156,6 +156,7 @@ async function chargerCatalogueComplet(force) {
         if (memo.v < 2) CAT.detail = t('cat.ancienneVisuels');
         else if (memo.v < 3) CAT.detail = t('cat.ancienneSets');
         else if (memo.v < 4) CAT.detail = t('cat.ancienneNumeriques');
+        else if (memo.v < 5) CAT.detail = t('cat.ancienneFormats');
         invaliderCandidats();
         recalculerAvecProgression(t('cat.relue', {n: CAT.cartes.length}));
         return;
@@ -216,7 +217,7 @@ async function majCatalogue() {
     rafraichirFenetreSauvegarde();
     return;
   }
-  if (catalogueAbsent() || catalogueObsolete()) {
+  if (catalogueAbsent() || catalogueObsolete() || archiveSansFormats()) {
     await telechargerCatalogue();
     return;
   }

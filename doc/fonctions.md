@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**3088 fonctions**, 721 modules, 4822 Ko de JavaScript.
+**3109 fonctions**, 723 modules, 4839 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -17,11 +17,11 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/analyses3.js`](#jsversionsfranalyses3js) | Le dictionnaire français : le graphe, l'analyse du deck, les simulations | 0 | 120 |
 | [`versions/fr/simSeries.js`](#jsversionsfrsimseriesjs) | Le dictionnaire français : les courbes d'un lot, tour après tour | 0 | 42 |
 | [`versions/fr/simDetails.js`](#jsversionsfrsimdetailsjs) | Le dictionnaire français : la marge d'un gain, la durée d'un lot, les victoires selon le départ | 0 | 28 |
-| [`versions/fr/atelier.js`](#jsversionsfratelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 271 |
+| [`versions/fr/atelier.js`](#jsversionsfratelierjs) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 295 |
 | [`versions/fr/atelier2.js`](#jsversionsfratelier2js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 275 |
-| [`versions/fr/atelier3.js`](#jsversionsfratelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 172 |
+| [`versions/fr/atelier3.js`](#jsversionsfratelier3js) | Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 173 |
 | [`versions/fr/commun.js`](#jsversionsfrcommunjs) | Le dictionnaire français : la page fixe, les onglets, les Paramètres | 0 | 67 |
-| [`versions/fr/fenetres.js`](#jsversionsfrfenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
+| [`versions/fr/fenetres.js`](#jsversionsfrfenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 279 |
 | [`versions/fr/fenetres2.js`](#jsversionsfrfenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversionsfrfenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/fr/magic.js`](#jsversionsfrmagicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
@@ -37,11 +37,11 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/analyses3.js`](#jsversionsenanalyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 120 |
 | [`versions/en/simSeries.js`](#jsversionsensimseriesjs) | Le dictionnaire anglais : les courbes d'un lot, tour après tour | 0 | 42 |
 | [`versions/en/simDetails.js`](#jsversionsensimdetailsjs) | Le dictionnaire anglais : la marge d'un gain, la durée d'un lot, les victoires selon le départ | 0 | 28 |
-| [`versions/en/atelier.js`](#jsversionsenatelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 271 |
+| [`versions/en/atelier.js`](#jsversionsenatelierjs) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 295 |
 | [`versions/en/atelier2.js`](#jsversionsenatelier2js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 275 |
-| [`versions/en/atelier3.js`](#jsversionsenatelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 172 |
+| [`versions/en/atelier3.js`](#jsversionsenatelier3js) | Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats | 0 | 173 |
 | [`versions/en/commun.js`](#jsversionsencommunjs) | Le dictionnaire anglais : la page fixe, les onglets, les Paramètres | 0 | 67 |
-| [`versions/en/fenetres.js`](#jsversionsenfenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 273 |
+| [`versions/en/fenetres.js`](#jsversionsenfenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 279 |
 | [`versions/en/fenetres2.js`](#jsversionsenfenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversionsenfenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
 | [`versions/en/magic.js`](#jsversionsenmagicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
@@ -65,16 +65,17 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/categories.js`](#jscartescategoriesjs) | Les rôles d'une carte | 2 | 131 |
 | [`cartes/mana.js`](#jscartesmanajs) | Ce qu'une carte demande en mana, et ce qu'elle en produit | 11 | 209 |
 | [`cartes/impressions.js`](#jscartesimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 9 | 96 |
-| [`cartes/cartes.js`](#jscartescartesjs) | La base de cartes et ses index | 20 | 231 |
+| [`cartes/cartes.js`](#jscartescartesjs) | La base de cartes et ses index | 23 | 250 |
 | [`graphe/liens.js`](#jsgrapheliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
-| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 234 |
+| [`socle/formats.js`](#jssocleformatsjs) | Les formats de jeu, et ce que chacun impose | 9 | 113 |
+| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 225 |
 | [`collection/collectionDates.js`](#jscollectioncollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 156 |
 | [`decks/decks.js`](#jsdecksdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 204 |
 | [`decks/archetypesSets.js`](#jsdecksarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 175 |
 | [`cartes/rarete.js`](#jscartesraretejs) | La rareté d'une carte, et son filtre | 5 | 46 |
 | [`decks/filtres.js`](#jsdecksfiltresjs) | Les critères de la fenêtre « Filtres » | 14 | 163 |
 | [`decks/restrictions.js`](#jsdecksrestrictionsjs) | La restriction d'un deck | 12 | 128 |
-| [`decks/retenue.js`](#jsdecksretenuejs) | Ce qui reste après les filtres | 11 | 137 |
+| [`decks/retenue.js`](#jsdecksretenuejs) | Ce qui reste après les filtres | 11 | 132 |
 | [`cartes/catalogueEtat.js`](#jscartescatalogueetatjs) | L'archive en mémoire, et les nœuds qu'elle touche | 5 | 72 |
 | [`decks/groupes.js`](#jsdecksgroupesjs) | Grouper et trier les listes de cartes | 7 | 242 |
 | [`decks/barreGroupes.js`](#jsdecksbarregroupesjs) | L'enveloppe d'un groupe, et la mise en page d'une liste | 8 | 118 |
@@ -103,7 +104,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuOpsA.js`](#jsjeujeuopsajs) | Exécuter les opérations : références, dégâts, vie, | 11 | 233 |
 | [`jeu/jeuOpsB.js`](#jsjeujeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 207 |
 | [`jeu/jeuDeclencheurs.js`](#jsjeujeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 152 |
-| [`jeu/jeuEtatsDeJeu.js`](#jsjeujeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 3 | 102 |
+| [`jeu/jeuEtatsDeJeu.js`](#jsjeujeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 4 | 109 |
 | [`jeu/jeuLancer.js`](#jsjeujeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 288 |
 | [`jeu/jeuActions.js`](#jsjeujeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 294 |
 | [`jeu/jeuEquipe.js`](#jsjeujeuequipejs) | Équiper | 1 | 28 |
@@ -558,15 +559,15 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/sets.js`](#jscartessetsjs) | Les sets publiés par Scryfall | 8 | 156 |
 | [`cartes/gameChangers.js`](#jscartesgamechangersjs) | La liste des « Game Changers » | 4 | 77 |
 | [`cartes/archive.js`](#jscartesarchivejs) | Lire l'archive Scryfall | 11 | 228 |
-| [`cartes/catalogue.js`](#jscartescataloguejs) | Tenir le catalogue à jour | 10 | 229 |
-| [`suggestions/candidats.js`](#jssuggestionscandidatsjs) | Des enregistrements de l'archive aux cartes candidates | 14 | 249 |
+| [`cartes/catalogue.js`](#jscartescataloguejs) | Tenir le catalogue à jour | 10 | 230 |
+| [`suggestions/candidats.js`](#jssuggestionscandidatsjs) | Des enregistrements de l'archive aux cartes candidates | 14 | 252 |
 | [`decks/inconnues.js`](#jsdecksinconnuesjs) | Les cartes importées sans fiche, complétées par l'archive | 3 | 77 |
 | [`graphe/graphe.js`](#jsgraphegraphejs) | Visualisation circulaire interactive des capacités | 4 | 168 |
 | [`collection/stats.js`](#jscollectionstatsjs) | Statistiques, répartitions & courbes de mana | 5 | 113 |
 | [`suggestions/notation.js`](#jssuggestionsnotationjs) | La note d'une carte candidate | 5 | 239 |
 | [`suggestions/vivier.js`](#jssuggestionsvivierjs) | Le vivier des candidates, et son empreinte | 9 | 207 |
 | [`suggestions/sugOrdre.js`](#jssuggestionssugordrejs) | L'ordre gelé des propositions | 6 | 80 |
-| [`suggestions/sugAttente.js`](#jssuggestionssugattentejs) | Un ajout au deck ne renote pas sans qu'on le demande | 6 | 75 |
+| [`suggestions/sugAttente.js`](#jssuggestionssugattentejs) | Un ajout au deck ne renote pas sans qu'on le demande | 6 | 74 |
 | [`suggestions/sugCommandants.js`](#jssuggestionssugcommandantsjs) | Les commandants du deck, en tête de l'onglet EDHREC | 4 | 138 |
 | [`suggestions/sugListes.js`](#jssuggestionssuglistesjs) | Le fond commun des trois listes de propositions | 11 | 141 |
 | [`suggestions/sugGraphe.js`](#jssuggestionssuggraphejs) | La section du graphe : ce qui se branche sur les nœuds | 1 | 40 |
@@ -576,7 +577,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`decks/decksIllustration.js`](#jsdecksdecksillustrationjs) | L'illustration d'un deck | 6 | 72 |
 | [`decks/decksResume.js`](#jsdecksdecksresumejs) | Ce qu'une vignette de deck montre par-dessus son image | 4 | 65 |
 | [`decks/decksSection.js`](#jsdecksdeckssectionjs) | Les sections « Mes decks » et « Decks externes » | 5 | 156 |
-| [`decks/decksTrouves.js`](#jsdecksdeckstrouvesjs) | Un deck trouvé ailleurs : le montrer, le lire, l'ajouter | 17 | 159 |
+| [`decks/decksTrouves.js`](#jsdecksdeckstrouvesjs) | Un deck trouvé ailleurs : le montrer, le lire, l'ajouter | 17 | 174 |
 | [`decks/precons.js`](#jsdeckspreconsjs) | Le sous-onglet « Préconstruits » | 11 | 125 |
 | [`decks/topCedh.js`](#jsdeckstopcedhjs) | Le sous-onglet « EDHREC » de l'espace Decks | 5 | 93 |
 | [`collection/wishlistSection.js`](#jscollectionwishlistsectionjs) | La section « Liste d'achats » | 5 | 119 |
@@ -585,10 +586,11 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenetres/fenImport.js`](#jsfenetresfenimportjs) | Importer une liste de cartes | 4 | 229 |
 | [`fenetres/fenAjout.js`](#jsfenetresfenajoutjs) | Ajouter une carte à la main | 5 | 126 |
 | [`suggestions/rechercheSection.js`](#jssuggestionsrecherchesectionjs) | Le champ de recherche d'une section | 11 | 176 |
-| [`socle/annexes.js`](#jssocleannexesjs) | La réserve et l'étude | 9 | 115 |
-| [`decks/deck.js`](#jsdecksdeckjs) | Ce qu'il y a dans le deck, et les gestes qui l'y mettent | 9 | 115 |
-| [`decks/legalite.js`](#jsdeckslegalitejs) | Ce que le format exige, et l'équilibre des rôles | 13 | 178 |
-| [`decks/deckSection.js`](#jsdecksdecksectionjs) | La section Deck | 6 | 222 |
+| [`socle/annexes.js`](#jssocleannexesjs) | La réserve et l'étude | 9 | 114 |
+| [`decks/deck.js`](#jsdecksdeckjs) | Ce qu'il y a dans le deck, et les gestes qui l'y mettent | 9 | 116 |
+| [`decks/legaliteFormat.js`](#jsdeckslegaliteformatjs) | Ce que le format reproche au deck | 8 | 81 |
+| [`decks/legalite.js`](#jsdeckslegalitejs) | Ce que le format exige, et l'équilibre des rôles | 13 | 158 |
+| [`decks/deckSection.js`](#jsdecksdecksectionjs) | La section Deck | 6 | 223 |
 | [`analyse/anaTirages.js`](#jsanalyseanatiragesjs) | Ce que le hasard réserve au deck : mains, pioches, mana | 16 | 244 |
 | [`analyse/anaCombos.js`](#jsanalyseanacombosjs) | Les combos infinis à deux cartes les plus connus | 1 | 92 |
 | [`analyse/anaPalier.js`](#jsanalyseanapalierjs) | Le palier du Commander qu'un deck peut revendiquer | 7 | 129 |
@@ -605,7 +607,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`collection/statsProfil.js`](#jscollectionstatsprofiljs) | Le profil de la collection | 7 | 97 |
 | [`collection/statsThemes.js`](#jscollectionstatsthemesjs) | Charger un lot de thèmes EDHREC, pour les statistiques | 2 | 65 |
 | [`collection/statsSection.js`](#jscollectionstatssectionjs) | La page « Statistiques » de la collection | 9 | 126 |
-| [`collection/genVivier.js`](#jscollectiongenvivierjs) | Le vivier du générateur de deck | 8 | 98 |
+| [`collection/genVivier.js`](#jscollectiongenvivierjs) | Le vivier du générateur de deck | 8 | 102 |
 | [`collection/genTerrains.js`](#jscollectiongenterrainsjs) | Le générateur de deck : les terrains | 3 | 75 |
 | [`collection/genDeck.js`](#jscollectiongendeckjs) | Le générateur de deck : les cartes à jouer | 6 | 123 |
 | [`decks/deckInconnues.js`](#jsdecksdeckinconnuesjs) | Les cartes du deck que l'atelier ne connaît que de nom | 5 | 87 |
@@ -615,7 +617,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`interface/ficheParcours.js`](#jsinterfaceficheparcoursjs) | Ouvrir une fiche, et feuilleter la liste d'où elle vient | 4 | 115 |
 | [`simulation/simCartes.js`](#jssimulationsimcartesjs) | D'un nom de carte à sa fiche de jeu | 10 | 132 |
 | [`simulation/simSources.js`](#jssimulationsimsourcesjs) | Ce qui peut s'asseoir à un siège de la simulation | 9 | 50 |
-| [`simulation/simPreparation.js`](#jssimulationsimpreparationjs) | D'un deck à un siège de table | 13 | 145 |
+| [`simulation/simPreparation.js`](#jssimulationsimpreparationjs) | D'un deck à un siège de table | 14 | 149 |
 | [`simulation/simStats.js`](#jssimulationsimstatsjs) | Ce qu'on retient d'une partie, et d'un lot | 8 | 130 |
 | [`simulation/simIncertitude.js`](#jssimulationsimincertitudejs) | Ce qu'un chiffre d'un lot vaut vraiment | 6 | 55 |
 | [`simulation/simDetails.js`](#jssimulationsimdetailsjs) | La durée des parties, et ce qui les décide tôt | 5 | 74 |
@@ -628,7 +630,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`graphe/lectureGraphe.js`](#jsgraphelecturegraphejs) | Quelle lecture pour le graphe : le script ou le texte | 8 | 115 |
 | [`simulation/simResultats.js`](#jssimulationsimresultatsjs) | Les résultats d'un lot, l'historique, le classement | 8 | 115 |
 | [`simulation/simSeries.js`](#jssimulationsimseriesjs) | Les courbes d'un lot : chaque mesure, tour après tour | 5 | 112 |
-| [`socle/outils.js`](#jssocleoutilsjs) | Menue monnaie de l'atelier | 5 | 53 |
+| [`socle/outils.js`](#jssocleoutilsjs) | Menue monnaie de l'atelier | 4 | 38 |
 | [`socle/theme.js`](#jssoclethemejs) | Le thème clair et le thème sombre | 4 | 59 |
 | [`fenetres/dialogue.js`](#jsfenetresdialoguejs) | La fenêtre modale, une à la fois | 2 | 42 |
 | [`fenetres/brouillon.js`](#jsfenetresbrouillonjs) | Le brouillon des fenêtres à « Appliquer » | 13 | 153 |
@@ -643,7 +645,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`interface/entete.js`](#jsinterfaceentetejs) | L'en-tête et les onglets | 7 | 267 |
 | [`socle/espaces.js`](#jssocleespacesjs) | Les cinq espaces de l'atelier | 5 | 108 |
 | [`socle/rendu.js`](#jssoclerendujs) | Le rendu d'ensemble | 2 | 46 |
-| [`fenetres/fenFormat.js`](#jsfenetresfenformatjs) | Fenêtre « Format » | 5 | 63 |
+| [`fenetres/fenFormat.js`](#jsfenetresfenformatjs) | Fenêtre « Format » | 5 | 69 |
 | [`fenetres/fenNuage.js`](#jsfenetresfennuagejs) | La section « Synchronisation » de la fenêtre des paramètres | 9 | 143 |
 | [`fenetres/fenVersions.js`](#jsfenetresfenversionsjs) | La fenêtre des versions synchronisées | 10 | 122 |
 | [`fenetres/fenParametres.js`](#jsfenetresfenparametresjs) | Fenêtre « Paramètres » | 10 | 139 |
@@ -784,7 +786,7 @@ Le dictionnaire français : la marge d'un gain, la durée d'un lot, les victoire
 
 ## js/versions/fr/atelier.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 271 lignes, 19 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 295 lignes, 20 Ko.*
 
 ## js/versions/fr/atelier2.js
 
@@ -792,7 +794,7 @@ Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collec
 
 ## js/versions/fr/atelier3.js
 
-Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 172 lignes, 15 Ko.*
+Le dictionnaire français : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 173 lignes, 15 Ko.*
 
 ## js/versions/fr/commun.js
 
@@ -800,7 +802,7 @@ Le dictionnaire français : la page fixe, les onglets, les Paramètres. *0 fonct
 
 ## js/versions/fr/fenetres.js
 
-Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 273 lignes, 18 Ko.*
+Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 279 lignes, 19 Ko.*
 
 ## js/versions/fr/fenetres2.js
 
@@ -864,7 +866,7 @@ Le dictionnaire anglais : la marge d'un gain, la durée d'un lot, les victoires 
 
 ## js/versions/en/atelier.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 271 lignes, 17 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 295 lignes, 19 Ko.*
 
 ## js/versions/en/atelier2.js
 
@@ -872,7 +874,7 @@ Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collecti
 
 ## js/versions/en/atelier3.js
 
-Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 172 lignes, 13 Ko.*
+Le dictionnaire anglais : l'atelier : decks, deck, listes, suggestions, collection, achats. *0 fonctions, 173 lignes, 14 Ko.*
 
 ## js/versions/en/commun.js
 
@@ -880,7 +882,7 @@ Le dictionnaire anglais : la page fixe, les onglets, les Paramètres. *0 fonctio
 
 ## js/versions/en/fenetres.js
 
-Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 273 lignes, 17 Ko.*
+Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation. *0 fonctions, 279 lignes, 18 Ko.*
 
 ## js/versions/en/fenetres2.js
 
@@ -1161,7 +1163,7 @@ Les éditions d'une carte, et celle qu'on possède. *9 fonctions, 96 lignes, 4 K
 
 ## js/cartes/cartes.js
 
-La base de cartes et ses index. *20 fonctions, 231 lignes, 9.3 Ko.*
+La base de cartes et ses index. *23 fonctions, 250 lignes, 10 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1173,7 +1175,10 @@ La base de cartes et ses index. *20 fonctions, 231 lignes, 9.3 Ko.*
 | `unindexCard(card)` | — |
 | `registerCard(card)` | — |
 | `find(name)` | — |
-| `peutCommander(c)` | Une créature légendaire, une carte qui le dit (« can be your commander »), ou — règle de 2025 — un Véhicule ou un Vaisseau légendaire qui a force et endurance. |
+| `peutCommander(c, f = fmt()` | Une créature légendaire, une carte qui le dit (« can be your commander »), ou — règle de 2025 — un Véhicule ou un Vaisseau légendaire qui a force et endurance. |
+| `typeChefPauper(c)` | En Pauper Commander : une créature, un Véhicule ou un Vaisseau peu commun, légendaire ou non. |
+| `peutEtreDesignee(c)` | Qu'on puisse la désigner, même si sa rareté reste à vérifier : l'étoile des tuiles. |
+| `commandantActif()` | Le commandant du deck, si le format en a un. |
 | `commandantsPossibles()` | — |
 | `commandantsPrincipaux()` | Les commandants principaux du deck. Un seul se désigne aujourd'hui — l'étoile de l'onglet Deck, `S.commander` —, mais la liste en attend plusieurs : deux cartes liées par « Partner »… |
 | `commandantsSecondairesPossibles()` | Toutes les cartes du deck qui pourraient commander, les commandants principaux mis à part : la liste que l'onglet EDHREC affiche, cochées ou non. |
@@ -1208,9 +1213,31 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 | `libelleFamillesLarges(familles)` | — |
 | `primeLiensLarges(familles)` | Ce qu'un déclencheur large vaut : une prime, non soixante interactions. |
 
+## js/socle/formats.js
+
+Les formats de jeu, et ce que chacun impose. *9 fonctions, 113 lignes, 7.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `fmt()` | Le format en vigueur : celui du deck ouvert, ou les réglages du format personnalisé. |
+| `optionsFormats(valeur, cles = Object.keys(FORMATS)` | Les options d'un choix de format, par famille ; `cles` en restreint la liste. |
+| `resumeFormat(f = fmt()` | Ce qu'un format impose, en une ligne. |
+| `codeLegalite(legalities)` | La légalité que Scryfall publie, réduite aux formats de l'atelier : trois suites de lettres — légale, restreinte à un exemplaire, bannie — séparées par des barres. |
+| `codeLegalAncien(code)` | Un code d'avant les barres ne parle que du Commander et du Standard. |
+| `statutLegal(code, cle)` | Ce qu'un code dit d'un format : 'legale', 'restreinte', 'bannie', 'non', ou `null` quand il n'en dit rien — un code d'hier devant un format d'aujourd'hui. |
+| `statutJouable(s)` | Jouable d'après ce qu'on en sait : l'ignorance n'écarte pas. |
+| `archiveSansFormats()` | L'archive de cet appareil date d'avant ces formats : elle ne sait juger que le Commander et le Standard. |
+| `maxExemplaires(card, f = fmt()` | Combien d'exemplaires d'une carte le format admet : tous pour un terrain de base, un pour une carte restreinte, et ce que la carte dit quand elle le dit. |
+
+| Donnée | Rôle |
+|---|---|
+| `FORMATS` | `exact` : la taille est un compte juste, et non un minimum. |
+| `FAMILLES_FORMATS` | — |
+| `EXEMPLAIRES_LETTRES` | Les cartes qui se dispensent de la limite d'exemplaires le disent elles-mêmes, comme les Nains et les Nazgûl. |
+
 ## js/socle/etat.js
 
-État global de l'application & utilitaires. *1 fonctions, 234 lignes, 14 Ko.*
+État global de l'application & utilitaires. *1 fonctions, 225 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1218,7 +1245,6 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 | Donnée | Rôle |
 |---|---|
-| `FORMATS` | `legal` : la lettre que `codeLegalite()` emploie pour ce format, et le nom que Scryfall lui donne dans ses recherches. |
 | `ANNEXES` | Les deux listes annexes de la section Deck : la réserve — le sideboard — et les cartes à l'étude — le considering des sites de decks. |
 | `CLES_ANNEXES` | — |
 | `ONGLETS` | `liste` : la liste de cartes que l'onglet montre, celle que règle le bouton « Affichage » de l'entête (`LISTES_AFFICHAGE` plus bas). |
@@ -1371,14 +1397,14 @@ La restriction d'un deck. *12 fonctions, 128 lignes, 5.4 Ko.*
 
 ## js/decks/retenue.js
 
-Ce qui reste après les filtres. *11 fonctions, 137 lignes, 5.7 Ko.*
+Ce qui reste après les filtres. *11 fonctions, 132 lignes, 5.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `gameChangersConnus()` | — |
 | `estGameChanger(card)` | Vrai, faux, ou `null` quand la liste n'est pas là : une carte qu'on ne sait pas juger n'est pas déclarée ordinaire pour autant. |
-| `codeLegalite(legalities)` | Légalité d'une carte telle que Scryfall la publie, réduite aux formats que l'atelier connaît : une chaîne de lettres — « c » pour Commander, « s » pour Standard. |
 | `carteLegale(card)` | Légalité d'une carte dans le format en cours. |
+| `chefPauper(card, f)` | En Pauper Commander, le deck est fait de communes et son commandant est peu commun : Scryfall ne le dit donc pas « légal ». |
 | `legaliteOK(card)` | Le filtre de légalité, tel que la case de la fenêtre Format le règle. |
 | `carteRetenue(card)` | Ce que la collection et les suggestions retiennent : les critères de la fenêtre, plus la légalité. |
 | `valeursCarte(card)` | Les valeurs d'une carte que les critères comparent. |
@@ -1918,12 +1944,13 @@ Des évènements aux capacités déclenchées. *7 fonctions, 152 lignes, 7.7 Ko.
 
 ## js/jeu/jeuEtatsDeJeu.js
 
-Les actions d'état, et un joueur qui perd. *3 fonctions, 102 lignes, 4.7 Ko.*
+Les actions d'état, et un joueur qui perd. *4 fonctions, 109 lignes, 5.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `elimine(P, j, raison)` | Un joueur perd : il quitte la partie avec tout ce qu'il possède (règle 800.4a). |
 | `enduranceLetale(P, o)` | Combien de blessures tuent une créature : son endurance, sauf Zilortha (js/forge/cartes/forgeRaresI.js). |
+| `mortParCommandant(J)` | Le seuil est celui du format du joueur : vingt et une blessures en Commander, seize en Pauper Commander, aucun en Duel ni en Brawl. |
 | `appliqueSBA(P)` | Les actions d'état, une passe. Rend vrai si quelque chose a changé. |
 
 ## js/jeu/jeuLancer.js
@@ -7137,7 +7164,7 @@ Lire l'archive Scryfall. *11 fonctions, 228 lignes, 10 Ko.*
 
 ## js/cartes/catalogue.js
 
-Tenir le catalogue à jour. *10 fonctions, 229 lignes, 9.7 Ko.*
+Tenir le catalogue à jour. *10 fonctions, 230 lignes, 9.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7154,7 +7181,7 @@ Tenir le catalogue à jour. *10 fonctions, 229 lignes, 9.7 Ko.*
 
 ## js/suggestions/candidats.js
 
-Des enregistrements de l'archive aux cartes candidates. *14 fonctions, 249 lignes, 11 Ko.*
+Des enregistrements de l'archive aux cartes candidates. *14 fonctions, 252 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7200,7 +7227,7 @@ Visualisation circulaire interactive des capacités. *4 fonctions, 168 lignes, 8
 
 ## js/collection/stats.js
 
-Statistiques, répartitions & courbes de mana. *5 fonctions, 113 lignes, 5.3 Ko.*
+Statistiques, répartitions & courbes de mana. *5 fonctions, 113 lignes, 5.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7224,7 +7251,7 @@ La note d'une carte candidate. *5 fonctions, 239 lignes, 10 Ko.*
 
 ## js/suggestions/vivier.js
 
-Le vivier des candidates, et son empreinte. *9 fonctions, 207 lignes, 9 Ko.*
+Le vivier des candidates, et son empreinte. *9 fonctions, 207 lignes, 9.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7261,7 +7288,7 @@ L'ordre gelé des propositions. *6 fonctions, 80 lignes, 3.6 Ko.*
 
 ## js/suggestions/sugAttente.js
 
-Un ajout au deck ne renote pas sans qu'on le demande. *6 fonctions, 75 lignes, 3.4 Ko.*
+Un ajout au deck ne renote pas sans qu'on le demande. *6 fonctions, 74 lignes, 3.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7397,7 +7424,7 @@ Les sections « Mes decks » et « Decks externes ». *5 fonctions, 156 lignes, 
 
 ## js/decks/decksTrouves.js
 
-Un deck trouvé ailleurs : le montrer, le lire, l'ajouter. *17 fonctions, 159 lignes, 8.3 Ko.*
+Un deck trouvé ailleurs : le montrer, le lire, l'ajouter. *17 fonctions, 174 lignes, 9.1 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7415,13 +7442,14 @@ Un deck trouvé ailleurs : le montrer, le lire, l'ajouter. *17 fonctions, 159 li
 | `groupeTrouveHTML(titre, l)` | — |
 | `ouvreListeTrouve(d)` | La fenêtre qui montre la liste, et ce qu'on en possède déjà. |
 | `carteCitee(nom)` | La fiche d'une carte citée par une liste : celle de l'atelier, ou une inconnue que l'archive puis Scryfall compléteront, comme à l'import. |
-| `formatTrouve(d)` | Le format d'un deck trouvé : un commandant fait un deck Commander, sinon la taille décide. |
+| `formatTrouve(d)` | Le format d'un deck trouvé. Un commandant fait un deck Commander, ou Standard Brawl à soixante cartes ; quarante cartes font un deck de limité. Sinon, le format le plus étroit qui… |
 | `completeTrouves()` | — |
 | `ajouteTrouve(d)` | Le deck trouvé entre dans l'atelier, parmi les externes. |
 
 | Donnée | Rôle |
 |---|---|
 | `TROUVES_AJOUTES` | Les decks ajoutés pendant la séance : leur bouton mène au deck plutôt que d'en faire un second. |
+| `FORMATS_TROUVES` | Du plus étroit au plus large : le premier qui admet toutes les cartes est celui que le deck visait. |
 | `minuterieTrouves` | Les cartes que l'archive ne connaît pas se demandent à Scryfall un peu après l'ajout, tous decks de la séance ensemble : la demande annonce ses progrès, et couvrirait sinon le message… |
 
 ## js/decks/precons.js
@@ -7563,7 +7591,7 @@ Le champ de recherche d'une section. *11 fonctions, 176 lignes, 8.2 Ko.*
 
 ## js/socle/annexes.js
 
-La réserve et l'étude. *9 fonctions, 115 lignes, 4.8 Ko.*
+La réserve et l'étude. *9 fonctions, 114 lignes, 4.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7579,7 +7607,7 @@ La réserve et l'étude. *9 fonctions, 115 lignes, 4.8 Ko.*
 
 ## js/decks/deck.js
 
-Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 115 lignes, 4.3 Ko.*
+Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 116 lignes, 4.2 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7593,9 +7621,24 @@ Ce qu'il y a dans le deck, et les gestes qui l'y mettent. *9 fonctions, 115 lign
 | `removeFromDeck(name)` | — |
 | `buyCard(name)` | — |
 
+## js/decks/legaliteFormat.js
+
+Ce que le format reproche au deck. *8 fonctions, 81 lignes, 4.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `troisNoms(l)` | Trois noms au plus, et des points de suspension : une liste qui déborde ne se lit pas. |
+| `reserveJouee(f)` | La réserve du deck, là où le format en a une vraie ; vide ailleurs, où elle n'est qu'une liste d'attente. |
+| `messagesTaille(f)` | — |
+| `messagesExemplaires(f, jouees)` | Le deck et la réserve se comptent ensemble : la limite vaut pour les deux réunis. |
+| `messagesCartes(f, jouees)` | Le deck ne masque jamais une carte illégale — elle doit rester retirable — donc c'est ici qu'elle se signale. |
+| `messagesCommandant(f)` | Le commandant : qu'il y en ait un, qu'il en ait le droit, et que le deck tienne dans son identité. |
+| `messagesFormat(f)` | Tout ce que le format reproche, le plus grave d'abord : la section n'en montre que six. |
+| `noteLegaliteInconnue()` | Les cartes qu'on ne sait pas juger se disent à part : ce n'est pas un reproche, mais « deck conforme » serait une promesse qu'on ne peut pas tenir. |
+
 ## js/decks/legalite.js
 
-Ce que le format exige, et l'équilibre des rôles. *13 fonctions, 178 lignes, 8.6 Ko.*
+Ce que le format exige, et l'équilibre des rôles. *13 fonctions, 158 lignes, 7.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7619,7 +7662,7 @@ Ce que le format exige, et l'équilibre des rôles. *13 fonctions, 178 lignes, 8
 
 ## js/decks/deckSection.js
 
-La section Deck. *6 fonctions, 222 lignes, 13 Ko.*
+La section Deck. *6 fonctions, 223 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -7895,7 +7938,7 @@ La page « Statistiques » de la collection. *9 fonctions, 126 lignes, 6 Ko.*
 
 ## js/collection/genVivier.js
 
-Le vivier du générateur de deck. *8 fonctions, 98 lignes, 4.1 Ko.*
+Le vivier du générateur de deck. *8 fonctions, 102 lignes, 4.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8069,11 +8112,12 @@ Ce qui peut s'asseoir à un siège de la simulation. *9 fonctions, 50 lignes, 2.
 
 ## js/simulation/simPreparation.js
 
-D'un deck à un siège de table. *13 fonctions, 145 lignes, 7.6 Ko.*
+D'un deck à un siège de table. *14 fonctions, 149 lignes, 7.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `vieDuFormat(format)` | — |
+| `seuilCommandant(format)` | Les blessures d'un même commandant qui font perdre, dans le format du deck ; zéro quand la règle n'y est pas. |
 | `comportementDe(nom)` | Le comportement écrit à la main pour une carte, s'il y en a un. |
 | `bilanCouverture(entrees, manquantes)` | Résumer la couverture d'un siège. Les terrains ne comptent pas dans le taux : ils sont presque toujours compris, et dilueraient ce qui ne l'est pas. |
 | `siegeDepuisListe(nom, format, liste, commandants, resout = ficheParNom, comportement = comportementDe, reserve = [])` | Un siège à partir d'une liste `[[nom, quantité]]` et de commandants. |
@@ -8340,14 +8384,13 @@ Les courbes d'un lot : chaque mesure, tour après tour. *5 fonctions, 112 lignes
 
 ## js/socle/outils.js
 
-Menue monnaie de l'atelier. *5 fonctions, 53 lignes, 1.9 Ko.*
+Menue monnaie de l'atelier. *4 fonctions, 38 lignes, 1.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `esc(s)` | — |
 | `eur(n)` | — |
 | `refCarte(nom)` | — |
-| `fmt()` | — |
 | `toast(msg)` | — |
 
 ## js/socle/theme.js
@@ -8571,14 +8614,14 @@ Le rendu d'ensemble. *2 fonctions, 46 lignes, 1.4 Ko.*
 
 ## js/fenetres/fenFormat.js
 
-Fenêtre « Format ». *5 fonctions, 63 lignes, 2.8 Ko.*
+Fenêtre « Format ». *5 fonctions, 69 lignes, 3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `resumeFormat()` | — |
 | `majResumeFormat()` | — |
 | `corpsFormat()` | — |
 | `majFenetreFormat()` | Réécrit la fenêtre si elle est ouverte : changement de format, apparition ou disparition du panneau « Personnalisé ». |
+| `noteArchiveFormats()` | Une archive tirée avant ces formats laisse leurs cartes non jugées : la fenêtre le dit et mène à la mise à jour, plutôt que de laisser croire que tout y est permis. |
 | `openFormatModal()` | — |
 
 ## js/fenetres/fenNuage.js

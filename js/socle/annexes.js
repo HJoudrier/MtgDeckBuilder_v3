@@ -45,10 +45,9 @@ function deplacerCarte(nom, cible) {
   let n = Math.max(1, dispo);
 
   if (cible === 'deck') {
-    const f = fmt();
-    const max = /^Basic Land/i.test(c.type) ? n : Math.max(0, f.maxCopies - (S.deck.get(nom) || 0));
-    n = Math.min(n, max);
-    if (n <= 0) { toast(t('annexes.limite', {nom, n: f.maxCopies})); return 0; }
+    const max = maxExemplaires(c);
+    n = Math.min(n, Math.max(0, max - (S.deck.get(nom) || 0)));
+    if (n <= 0) { toast(t('annexes.limite', {nom, n: max})); return 0; }
     S.deck.set(nom, (S.deck.get(nom) || 0) + n);
   } else {
     annexeListe(cible).set(nom, (annexeListe(cible).get(nom) || 0) + n);

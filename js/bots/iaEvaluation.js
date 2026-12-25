@@ -63,7 +63,7 @@ function noteJoueur(P, i, d) {
   const J = P.joueurs[i], W = POIDS_EVAL, b = baseEval(P), e = etatApres(P, b, i, d);
   if (e.mort) return -W.mort;
   const t = b.terrains[i];
-  return noteVie(e.vie) - e.poison * W.poison - Math.max(0, ...Object.values(J.degatsCmd || {})) * W.cmd +
+  return noteVie(e.vie) - e.poison * W.poison - (J.seuilCmd === 0 ? 0 : Math.max(0, ...Object.values(J.degatsCmd || {})) * W.cmd * 21 / (J.seuilCmd || 21)) +
     Math.min(J.main.length, 7) * W.main + e.plateau * W.plateau + Math.min(t, 6) * W.terrain + Math.max(0, t - 6) * W.terrainHaut;
 }
 

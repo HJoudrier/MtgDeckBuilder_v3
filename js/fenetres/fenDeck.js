@@ -97,9 +97,9 @@ function corpsDeck() {
     <div class="field">
       <label class="lab" for="dk_format">${t('format.titre')}</label>
       <select id="dk_format" data-deckchamp="format">
-        ${Object.entries(FORMATS).map(([k, v]) => `<option value="${k}" ${d.format === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}
+        ${optionsFormats(d.format)}
       </select>
-      <div class="small muted">${t('commun.nCartes', {n: f.size})} · ${t('format.max', {n: f.maxCopies >= 99 ? t('format.illimite') : f.maxCopies})} · ${f.commander ? t('format.cmdObligatoire') : t('format.sansCmd')}. ${t('fdeck.formatAide')}</div>
+      <div class="small muted">${resumeFormat(f)}. ${t('fdeck.formatAide')}</div>
     </div>
 
     <h4>${t('fdeck.budget')}</h4>

@@ -123,10 +123,25 @@ function carteCitee(nom) {
   return neuve;
 }
 
-/* Le format d'un deck trouvé : un commandant fait un deck Commander, sinon la
-   taille décide. Un vieux deck de soixante cartes se range en Standard, le seul
-   format construit de l'atelier, quitte à ce que ses cartes y soient signalées. */
-const formatTrouve = d => d.commandants.length ? 'edh' : tailleTrouve(d) <= 45 ? 'limite' : 'standard';
+/* Du plus étroit au plus large : le premier qui admet toutes les cartes est celui que le deck visait. */
+const FORMATS_TROUVES = ['standard', 'pioneer', 'modern', 'legacy', 'vintage'];
+
+/* Le format d'un deck trouvé. Un commandant fait un deck Commander, ou Standard
+   Brawl à soixante cartes ; quarante cartes font un deck de limité. Sinon, le
+   format le plus étroit qui admette les cartes dont on connaît la légalité ; sans
+   rien en savoir, Standard. */
+function formatTrouve(d) {
+  if (d.commandants.length) return tailleTrouve(d) <= 60 ? 'standardbrawl' : 'edh';
+  if (tailleTrouve(d) <= 45) return 'limite';
+  const cartes = [...d.cartes, ...(d.reserve || [])].map(([n, q]) => [find(n), q]).filter(([c]) => c && !estTerrainDeBase(c));
+  let juge = false;
+  const convient = FORMATS_TROUVES.find(k => {
+    const connus = cartes.map(([c, q]) => [statutLegal(c.legal, FORMATS[k].legal), q]).filter(([s]) => s !== null);
+    if (connus.length) juge = true;
+    return connus.length && connus.every(([s, q]) => s === 'legale' || (s === 'restreinte' && q <= 1));
+  });
+  return convient || (juge && !archiveSansFormats() ? 'vintage' : 'standard');
+}
 
 /* Les cartes que l'archive ne connaît pas se demandent à Scryfall un peu après
    l'ajout, tous decks de la séance ensemble : la demande annonce ses progrès, et

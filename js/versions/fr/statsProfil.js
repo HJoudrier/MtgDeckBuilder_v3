@@ -50,7 +50,7 @@ Object.assign(VERSION_FR, {
   'gen.commandant': "Commandant",
   'gen.cmdMeilleur': "Le meilleur : celui qui ouvre le plus de cartes",
   'gen.cmdOption': "{nom} ({n} cartes jouables)",
-  'gen.aucunCommandant': "Aucune créature légendaire de la collection ne peut commander ce deck.",
+  'gen.aucunCommandant': "Aucune carte de la collection ne peut commander un deck de ce format.",
   'gen.resume': "{n} cartes de la collection sont jouables ici. Le deck en comptera {taille} au plus ; rien n'est acheté, et les terrains de base sont ajoutés au besoin.",
   'gen.generer': "Générer",
   'gen.notation': "Notation des cartes…",

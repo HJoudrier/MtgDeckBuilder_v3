@@ -52,10 +52,9 @@ let SANS_DECK = {liste:null, cle:null, rendu:null};
 
 function sansCartesDuDeck(liste) {
   if (!suggestionsEnAttente()) return liste;
-  const max = fmt().maxCopies;
-  const cle = max + '|' + [...S.deck].join(';');
+  const f = fmt(), cle = S.format + f.maxCopies + '|' + [...S.deck].join(';');
   if (SANS_DECK.liste === liste && SANS_DECK.cle === cle) return SANS_DECK.rendu;
-  const rendu = liste.filter(s => (S.deck.get(s.card.name) || 0) < max);
+  const rendu = liste.filter(s => (S.deck.get(s.card.name) || 0) < maxExemplaires(s.card, f));
   SANS_DECK = {liste, cle, rendu};
   return rendu;
 }

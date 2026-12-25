@@ -106,7 +106,7 @@ function cardTile(e, ctx) {
           : ANNEXES[ctx]
           ? actesAnnexe(c, ctx)
           : `<button class="btn sm" data-act="fromDeck" data-name="${esc(c.name)}" title="${t('deck.retirerDuDeck')}">−</button>
-             ${fmt().commander && peutCommander(c) ? `<button class="btn sm ${isCmd?'pri':''}" data-act="${isCmd?'unsetCmd':'setCmd'}" data-name="${esc(c.name)}" title="${isCmd?t('tuile.cmdActuel'):t('tuile.designerCmd')}">★</button>` : ''}`}
+             ${fmt().commander && peutEtreDesignee(c) ? `<button class="btn sm ${isCmd?'pri':''}" data-act="${isCmd?'unsetCmd':'setCmd'}" data-name="${esc(c.name)}" title="${isCmd?t('tuile.cmdActuel'):t('tuile.designerCmd')}">★</button>` : ''}`}
       </div>
     </div>
   </div>`;
@@ -136,7 +136,7 @@ function cardRow(e, ctx) {
         : ANNEXES[ctx]
         ? actesAnnexe(c, ctx, true)
         : `<button class="btn sm" data-act="fromDeck" data-name="${esc(c.name)}" title="${t('commun.retirer')}">−</button>
-           ${fmt().commander && peutCommander(c) ? `<button class="btn sm ${isCmd?'pri':''}" data-act="${isCmd?'unsetCmd':'setCmd'}" data-name="${esc(c.name)}" title="${t('tuile.commandant')}">★</button>` : ''}`}
+           ${fmt().commander && peutEtreDesignee(c) ? `<button class="btn sm ${isCmd?'pri':''}" data-act="${isCmd?'unsetCmd':'setCmd'}" data-name="${esc(c.name)}" title="${t('tuile.commandant')}">★</button>` : ''}`}
     </div>
   </div>`;
 }

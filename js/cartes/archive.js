@@ -220,7 +220,7 @@ async function lireCatalogueFichier(source, nom, suivi) {
   if (suivi) { suivi.phase = 'fini'; suivi.cartes = CAT.cartes.length; suivi.avance(true); }
   invaliderCandidats();
   if (saveState !== 'desactive' && S.catalogueActif)
-    idbEcrire('cartes', {v:4, cartes:CAT.cartes, maj:CAT.maj, date:CAT.date, octets:CAT.octets, impressions}).catch(() => {});
+    idbEcrire('cartes', {v:5, cartes:CAT.cartes, maj:CAT.maj, date:CAT.date, octets:CAT.octets, impressions}).catch(() => {});
   recalculerAvecProgression(t('arch.chargee', {n: CAT.cartes.length}));
   toast(t(impressions > CAT.cartes.length ? 'arch.retenuesSur' : 'arch.retenues', {n: CAT.cartes.length, impressions}));
   return true;

@@ -98,7 +98,7 @@ function vivierArchive(plan, {raretes, budget, taille}) {
   for (const rec of CAT.cartes) {
     if (!rec || rec.length <= CH.LEGAL || rec[CH.NUMERIQUE] === 1) continue;
     /* Légale en Commander : ce qui écarte d'un coup les cartes pour rire et les mises. */
-    if (!String(rec[CH.LEGAL] || '').includes('c')) continue;
+    if (statutLegal(rec[CH.LEGAL] || '', 'c') !== 'legale') continue;
     if (!rareteCubeOK(rec[CH.RARETE], raretes) || !cubeAdmet(rec[CH.TYPE], rec[CH.TEXTE])) continue;
     const prix = rec[CH.PRIX] * multiplicateurAchat();
     if (budget > 0 && (!(prix > 0) || prix > plafond)) continue;

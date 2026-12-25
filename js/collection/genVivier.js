@@ -18,12 +18,10 @@ const GEN_COULEURS = ['W', 'U', 'B', 'R', 'G'];
 /* Les formats que le générateur sait monter : ceux dont la taille et les
    exemplaires sont fixés. Le format personnalisé dépend de réglages qu'une
    fenêtre de génération n'a pas à deviner. */
-const GEN_FORMATS = ['edh', 'standard', 'limite'];
+const GEN_FORMATS = Object.keys(FORMATS).filter(k => k !== 'perso');
 
 function genLegale(card, f) {
-  if (!f.legal) return true;
-  if (typeof card.legal !== 'string') return true;
-  return card.legal.includes(f.legal);
+  return statutJouable(statutLegal(card.legal, f.legal));
 }
 
 /* Les couleurs d'une carte en masque de bits : « dans l'identité du deck »
@@ -70,7 +68,13 @@ function genScoreCommandant(cmd, cartes, archetype) {
 /* Les commandants que la collection offre, du plus prometteur au moins. */
 function genCommandants(f, archetype, max) {
   const cartes = genCartes(f, archetype);
-  return cartes.filter(e => peutCommander(e.card))
+  /* Le commandant d'un Pauper Commander n'est pas de ses communes : on le
+     cherche dans toute la collection. Ailleurs, une carte restreinte est
+     justement celle qui n'a pas le droit de commander. */
+  const chefs = f.chef === 'peuCommune'
+    ? collectionCards().filter(e => e.qty > 0 && e.card.rarete && statutLegal(e.card.legal, f.legal) !== 'bannie').map(e => ({card: e.card}))
+    : cartes.filter(e => statutLegal(e.card.legal, f.legal) !== 'restreinte');
+  return chefs.filter(e => peutCommander(e.card, f))
     .map(e => ({card: e.card, ...genScoreCommandant(e.card, cartes, archetype)}))
     .sort((a, b) => b.score - a.score || a.card.name.localeCompare(b.card.name))
     .slice(0, max || 8);

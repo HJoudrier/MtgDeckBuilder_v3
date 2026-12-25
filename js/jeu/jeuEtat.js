@@ -35,7 +35,7 @@ function nouvellePartie(cfg) {
   };
   cfg.sieges.forEach((s, i) => {
     const J = {i, nom: s.nom || ('Joueur ' + (i + 1)), format: s.format || 'perso', vie: s.vie || 20, vieDepart: s.vie || 20, poison: 0, energie: 0,
-      pool: {W: 0, U: 0, B: 0, R: 0, G: 0, C: 0}, degatsCmd: {}, taxe: {}, commandants: [], terrainsJoues: 0,
+      pool: {W: 0, U: 0, B: 0, R: 0, G: 0, C: 0}, degatsCmd: {}, seuilCmd: s.seuilCmd === undefined ? 21 : s.seuilCmd, taxe: {}, commandants: [], terrainsJoues: 0,
       /* Le paiement manuel, et le droit d'en changer en cours de partie : des sièges humains
          seulement (js/jeu/jeuManaManuel.js). */
       manuel: !!s.manuel, reglable: !!s.reglable,

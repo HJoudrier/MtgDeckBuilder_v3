@@ -95,6 +95,7 @@ Object.assign(VERSION_EN, {
   'cat.echec': "Failed: {erreur}.",
   'cat.ancienneVisuels': "archive from an earlier version: reload the Scryfall file to get the card images.",
   'cat.ancienneSets': "archive from an earlier version: reload the Scryfall file to filter by set offline.",
+  'cat.ancienneFormats': "database from an earlier version: update it to know the legality in every format.",
   'cat.ancienneNumeriques': "archive from an earlier version: reload the Scryfall file to tell digital cards apart.",
   'cat.relue': "The Scryfall archive was read back from this browser ({n} cards): the candidates are built, then scored.",
   'cat.majTitre': "Existing cards: a more recent version",

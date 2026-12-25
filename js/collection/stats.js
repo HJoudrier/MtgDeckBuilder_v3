@@ -78,7 +78,7 @@ function histogram(dataByCmc, colorSplit) {
 function renderC() {
   const all = statsOf(collectionCards()), fl = statsOf(filtered());
   const f = fmt();
-  const usable = filtered().reduce((n, e) => n + Math.min(e.qty, f.maxCopies), 0);
+  const usable = filtered().reduce((n, e) => n + Math.min(e.qty, maxExemplaires(e.card, f)), 0);
   const cmcSplit = repartitionCmc(filtered());
 
   const bodyEl = document.getElementById('bodyC');

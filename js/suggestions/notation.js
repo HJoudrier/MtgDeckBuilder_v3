@@ -15,7 +15,7 @@ function contexteEvaluation() {
   deck.forEach(c => { if (!c.isLand) cmcCount[Math.min(c.cmc, 7)] = (cmcCount[Math.min(c.cmc, 7)] || 0) + 1; });
   const ideal = {0:0.04, 1:0.16, 2:0.22, 3:0.20, 4:0.15, 5:0.11, 6:0.07, 7:0.05};
   const nonlandTotal = Math.max(1, deck.filter(c => !c.isLand).length);
-  const cmdId = S.commander ? find(S.commander).identity : null;
+  const cmdId = commandantActif() ? commandantActif().identity : null;
 
   const IDX = {};
   NODES.forEach((n, i) => IDX[n[0]] = i);

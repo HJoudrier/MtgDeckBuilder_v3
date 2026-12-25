@@ -14,7 +14,7 @@ function ajouterCarte(c, q, cible, completer) {
   if (cible === 'deck') {
     const n = deckAdd(c, q, {completer});
     recalculerAvecProgression(t('deck.ajoutee', {nom: c.name}));
-    toast(n ? t('ajout.auDeck', {nom: c.name, n}) : t('deck.limite', {nom: c.name, n: fmt().maxCopies}));
+    toast(n ? t('ajout.auDeck', {nom: c.name, n}) : t('deck.limite', {nom: c.name, n: maxExemplaires(c)}));
   } else {
     ajouteACollection(c.name, q);
     recalculerAvecProgression(t('collection.ajoutee', {nom: c.name}));

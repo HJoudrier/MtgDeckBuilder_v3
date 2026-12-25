@@ -26,7 +26,7 @@ function vivierSuggestions() {
 
   filtered().forEach(e => {
     if (e.card.isToken) return;
-    if (availableFor(e.card) > 0 && (S.deck.get(e.card.name) || 0) < f.maxCopies)
+    if (availableFor(e.card) > 0 && !(S.deck.get(e.card.name) >= maxExemplaires(e.card, f)))
       ajoutePool({card:e.card, source:'collection'});
   });
 
@@ -34,7 +34,7 @@ function vivierSuggestions() {
   const noeuds = noeudsActifs();
   if (S.budget.total > 0 && S.budget.perCard > 0 && budgetLeft > 0) {
     (CAT.etat === 'ok' ? candidatsCatalogue() : []).forEach(c => {
-      if (c.isToken || (S.deck.get(c.name) || 0) >= f.maxCopies) return;
+      if (c.isToken || (S.deck.has(c.name) && S.deck.get(c.name) >= maxExemplaires(c, f))) return;
       const o = bestOffer(c);
       if (o && o.price > 0 && o.price <= budgetLeft && !dansPool.has(c.name))
         ajoutePool({card:c, source:'achat', offer:o});
@@ -45,7 +45,7 @@ function vivierSuggestions() {
       if (S.collection.has(c.name) && (S.collection.get(c.name) || 0) > 0) return;
       if (!colorOK(c)) return;
       if (noeuds.length && !carteTouche(c, noeuds)) return;
-      if ((S.deck.get(c.name) || 0) >= f.maxCopies) return;
+      if (S.deck.has(c.name) && S.deck.get(c.name) >= maxExemplaires(c, f)) return;
       const o = bestOffer(c);
       if (o && o.price > 0 && o.price <= budgetLeft && !dansPool.has(c.name))
         ajoutePool({card:c, source:'achat', offer:o});
@@ -55,7 +55,7 @@ function vivierSuggestions() {
   const addRecToPool = (rec) => {
     const c = find(rec.name);
     if (!c || c.isToken || !colorOK(c)) return;
-    if ((S.deck.get(c.name) || 0) >= f.maxCopies) return;
+    if (S.deck.has(c.name) && S.deck.get(c.name) >= maxExemplaires(c, f)) return;
     if (dansPool.has(c.name)) return;
     const inColl = (S.collection.get(c.name) || 0) > 0 && availableFor(c) > 0;
     if (inColl) {

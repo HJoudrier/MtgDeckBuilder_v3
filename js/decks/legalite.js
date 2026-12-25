@@ -1,8 +1,7 @@
 /* =====================================================================
    js/decks/legalite.js — Ce que le format exige, et l'équilibre des rôles
 
-   La taille du deck, le nombre d'exemplaires, le commandant et son identité
-   couleur, le palier que les « Game Changers » autorisent : `legality()` rend
+   Ce que le format reproche au deck (js/decks/legaliteFormat.js), le palier que les « Game Changers » autorisent : `legality()` rend
    la liste de ce qui cloche, phrase par phrase. À côté, les cibles par rôle et
    les jauges qui les montrent — des filtres à part entière, que cocher agit
    partout, et dont un pinceau ouvre les objectifs pour les régler à la main
@@ -19,7 +18,7 @@ function gameChangersDuDeck() {
 
 /* Ce que ce décompte dit du palier, en une phrase. */
 function ligneGameChangers() {
-  if (!fmt().commander || !gameChangersConnus()) return '';
+  if (!fmt().paliers || !gameChangersConnus()) return '';
   const gc = gameChangersDuDeck();
   const n = gc.reduce((x, e) => x + e.qty, 0);
   if (!n) return '';
@@ -35,7 +34,7 @@ function ligneGameChangers() {
 function ciblesParDefaut() {
   const f = fmt(), k = f.size / 100;
   if (S.format === 'limite') return {terrains:17, creatures:15, interaction:4, pioche:2, ramp:1, tuteurs:0, wipe:0, protection:1};
-  if (S.format === 'standard') return {terrains:24, creatures:18, interaction:8, pioche:6, ramp:2, tuteurs:1, wipe:2, protection:2};
+  if (S.format !== 'perso' && !f.commander) return {terrains:24, creatures:18, interaction:8, pioche:6, ramp:2, tuteurs:1, wipe:2, protection:2};
   return {
     terrains:Math.round(36*k), creatures:Math.round(25*k), interaction:Math.round(9*k), pioche:Math.round(10*k),
     ramp:Math.round(10*k), tuteurs:Math.round(3*k), wipe:Math.round(2*k), protection:Math.round(3*k)
@@ -129,22 +128,10 @@ function gauge(label, val, tgt, role) {
 }
 
 function legality() {
-  const f = fmt(), n = deckSize(), msgs = [];
-  if (n > f.size) msgs.push(t('legal.trop', {n: n-f.size, compte: `${n}/${f.size}`}));
-  if (n < f.size) msgs.push(t('legal.manque', {n: f.size-n, taille: f.size}));
-  deckEntries().forEach(e => {
-    if (e.qty > f.maxCopies && !/^Basic Land/i.test(e.card.type))
-      msgs.push(t('legal.copies', {nom: e.card.name, n: e.qty, max: f.maxCopies}));
-  });
-  if (f.commander && !S.commander) msgs.push(t('legal.sansCmd'));
+  const f = fmt(), msgs = messagesFormat(f);
   const jetons = deckEntries().filter(e => e.card.isToken);
   if (jetons.length) msgs.push(t('legal.jetons', {n: jetons.length, liste: jetons.slice(0,3).map(e=>e.card.name).join(', ')}));
-  /* Le deck ne masque jamais une carte illégale — elle doit rester retirable —
-     donc c'est ici qu'elle se signale. */
-  const illegales = deckEntries().filter(e => carteLegale(e.card) === false);
-  if (illegales.length) msgs.push(t('legal.illegales', {n: illegales.length, format: f.label,
-    liste: illegales.slice(0,3).map(e => e.card.name).join(', ') + (illegales.length > 3 ? '…' : '')}));
-  /* Pour la même raison, la restriction du deck ne masque pas ses propres
+  /* Comme le format, la restriction du deck ne masque pas ses propres
      cartes : elle les signale ici. */
   const hors = cartesHorsRestriction();
   if (hors.length) msgs.push(t('legal.horsRestrictions', {n: hors.length, restr: texteRestrictionsActives(', '),
@@ -157,13 +144,6 @@ function legality() {
   const panier = spent();
   if (panier > S.budget.total && S.budget.total > 0)
     msgs.push(t('legal.panier', {panier: eur(panier), budget: eur(S.budget.total)}));
-  if (S.commander) {
-    const cmd = find(S.commander);
-    deckEntries().forEach(e => {
-      const bad = e.card.identity.filter(c => !cmd.identity.includes(c));
-      if (bad.length) msgs.push(t('legal.horsIdentite', {nom: e.card.name, couleurs: bad.join('')}));
-    });
-  }
   if (S.format === 'perso') {
     'WUBRG'.split('').forEach(c => {
       if (!S.colors.has(c)) return;

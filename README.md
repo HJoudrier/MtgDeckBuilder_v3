@@ -55,6 +55,7 @@ js/                 modules, chargés dans cet ordre :
   cartes/impressions.js                  les éditions d'une carte, et celle qu'on possède
   cartes/cartes.js                       la base de cartes et ses index
   graphe/liens.js                        interaction précise ou déclencheur large
+  socle/formats.js                       les formats de jeu et ce que chacun impose, la légalité publiée par Scryfall
   socle/etat.js                          l'état : `S` et les tables de l'atelier
   decks/decks.js                         les decks, et celui sur lequel on travaille
   decks/archetypesSets.js                deux vocabulaires venus du dehors, et leurs filtres
@@ -599,7 +600,8 @@ js/                 modules, chargés dans cet ordre :
   suggestions/rechercheSection.js        le champ de recherche d'une section, et ses propositions
   socle/annexes.js                       la réserve et l'étude
   decks/deck.js                          ce qu'il y a dans le deck, et les gestes qui l'y mettent
-  decks/legalite.js                      ce que le format exige, et l'équilibre des rôles
+  decks/legaliteFormat.js                ce que le format reproche au deck : taille, exemplaires, cartes bannies, commandant, réserve
+  decks/legalite.js                      ces reproches, ceux du budget et des restrictions, et l'équilibre des rôles
   decks/deckSection.js                   la section Deck
   decks/deckInconnues.js                 les cartes connues de nom seulement : complétées d'elles-mêmes (archive, fiches de simulation, puis Scryfall), annoncées sinon
   interface/ficheVisuel.js               le visuel de la fiche, et le bouton qui ouvre ses éditions
@@ -1040,6 +1042,25 @@ sauvegarde (`cartesDeCubesARanger()`).
 - **Entre deux appareils**, les cubes se fusionnent un par un (`fusionneCubes()`) ; changé des deux côtés, un cube ne se mêle pas carte à carte, le nôtre
   l'emporte et la fenêtre le nomme : deux équilibres mêlés n'en font pas un. Le draft en cours reste sur son appareil.
 
+**Les formats** (`js/socle/formats.js`). Un format est une ligne de `FORMATS` : taille, exemplaires, commandant, réserve, points de vie. Le reste
+de l'atelier lit ses champs par `fmt()` ; un format ne se nomme que là où une règle n'appartient qu'à lui.
+
+- **La légalité vient de Scryfall**, carte par carte, jamais d'une liste recopiée : `codeLegalite()` la réduit à trois suites de lettres — légale,
+  restreinte, bannie. `statutLegal()` la lit et répond aussi `null` : « nous l'ignorons ». Un code sans barre date d'avant ces formats et ne sait
+  juger que le Commander et le Standard. L'ignorance n'écarte aucune carte, mais elle se dit (`noteLegaliteInconnue()`, `noteArchiveFormats()`), et
+  « Mettre à jour » reprend alors l'archive même quand Scryfall n'en publie pas de plus récente.
+- **La taille est exacte** avec un commandant, et un **minimum** en construit et en limité (`exact`) : un deck Modern de soixante et une cartes est en règle.
+- **Les exemplaires** passent tous par `maxExemplaires()` : la limite du format, un seul pour une carte restreinte, sans limite pour un terrain
+  de base, et ce que la carte en dit (Relentless Rats, Seven Dwarves, Nazgûl).
+- **La réserve** se contrôle là où le format en a une (`reserve`) : quinze cartes, bannies et exemplaires comptés avec le deck. Ailleurs elle reste une
+  liste d'attente. Une carte vit toujours dans une seule liste : trois exemplaires au deck et un en réserve ne se posent pas.
+- **Le commandant** : `peutCommander()` suit le `chef` du format. En Pauper Commander il est peu commun, et l'archive ne connaît la rareté que d'une
+  édition : une autre rareté se signale sans interdire. Un deck qui quitte le Commander garde le sien en mémoire, sans plus suivre son identité (`commandantActif()`).
+- **À la table**, le siège porte les points de vie et le seuil des blessures de commandant de son format : vingt et une en Commander, seize en Pauper
+  Commander, aucune en Duel ni en Brawl. Chacun garde le sien, même quand la table mêle les formats.
+- **Un deck trouvé** se range dans le format construit le plus étroit qui admette ses cartes (`formatTrouve()`).
+- **Laissés de côté** : Oathbreaker, dont le sort attitré demande une seconde place de commandement, et Alchemy, dont les cartes n'existent pas sur papier.
+
 **L'illustration d'un deck** (`js/decks/decksIllustration.js`). Chaque deck a une image : le cadrage `art_crop` d'une de ses cartes.
 `d.illustration` (le nom d'une carte, rangé, synchronisé — `DECK_CHAMPS_SIMPLES` — et réglé dans la fenêtre de configuration) l'emporte ; sans choix, c'est
 le **commandant**, et à défaut la **carte phare** — la plus chère des cartes qui ne sont pas des terrains, à égalité la première par ordre alphabétique,
@@ -1108,7 +1129,7 @@ n'est plus choisi dans la section : c'est celui qu'on bâtit, et la simulation e
 nombre de joueurs ne se règle plus d'abord — il se déduit des adversaires —, et une sauvegarde d'hier, qui
 portait ce nombre et un sélecteur par siège, garde les sièges qu'il retenait, sans les vides. Les champs
 numériques ne repeignent rien pendant la frappe : la section réécrite recréait le champ à chaque chiffre, et
-l'on ne pouvait en taper qu'un ; la valeur bornée reparaît quand on quitte le champ. Chaque siège garde le format de son deck : un deck Commander joue à 40 points
+l'on ne pouvait en taper qu'un ; la valeur bornée reparaît quand on quitte le champ. Chaque siège garde le format de son deck : un deck Commander joue à 40 points (`vie`, `js/socle/formats.js`)
 de vie avec sa zone de commandement, sa taxe et ses dégâts de commandant, un deck de soixante à 20.
 **Les courbes, tour après tour** (`js/jeu/jeuSeries.js`, `js/simulation/simStats.js`, `js/simulation/simSeries.js`). À la fin du tour de chaque joueur
 (`suiteDuTour()`), une partie de simulation (`cfg.series`, que les parties de la table n'activent pas) relève une ligne de onze mesures

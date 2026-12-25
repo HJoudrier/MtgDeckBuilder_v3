@@ -39,10 +39,13 @@ function completeDepuisRec(c, rec) {
   return c;
 }
 
-/* Ce que l'archive sait de la légalité d'une carte. L'archive n'en publie que
-   pour Commander et Standard : ailleurs, la carte reste « non jugée ». */
+/* Ce que l'archive sait de la légalité d'une carte. Une archive d'avant les
+   formats ne parle que du Commander et du Standard : elle n'efface pas ce que
+   Scryfall a déjà dit de plus. */
 function noterLegalArchive(c, rec) {
-  if (c && rec.length > CH.LEGAL) c.legal = String(rec[CH.LEGAL] || '');
+  if (!c || rec.length <= CH.LEGAL) return;
+  const code = String(rec[CH.LEGAL] || '');
+  if (typeof c.legal !== 'string' || !codeLegalAncien(code) || codeLegalAncien(c.legal)) c.legal = code;
 }
 
 /* Ce que l'archive sait des éditions d'une carte, gardé sur la carte pour que
@@ -117,7 +120,7 @@ function appliqueCatalogueAuxCartes() {
    catalogue, et non parmi les seules cartes les mieux classées. */
 function selectionCandidats() {
   const legal = S.filtreLegal ? (fmt().legal || '') : '';
-  const cmd = S.commander ? find(S.commander) : null;
+  const cmd = commandantActif();
   const ident = cmd ? cmd.identity : null;
   const noeuds = noeudsActifs();
   const st = {total:CAT.cartes.length, legalite:0, identite:0, couleurs:0, possedees:0,
@@ -132,7 +135,7 @@ function selectionCandidats() {
     /* Une archive d'avant la colonne ne porte pas l'information : la carte
        est alors « non jugée » et reste candidate, comme pour la légalité. */
     if (!S.catalogueNumeriques && rec[CH.NUMERIQUE] === 1) { st.numeriques++; continue; }
-    if (legal && String(rec[CH.LEGAL] || '').indexOf(legal) < 0) { st.legalite++; continue; }
+    if (legal && !statutJouable(statutLegal(rec[CH.LEGAL] || '', legal))) { st.legalite++; continue; }
     const id = rec[CH.ID_COUL] ? String(rec[CH.ID_COUL]).split('') : [];
     if (ident && id.some(x => !ident.includes(x))) { st.identite++; continue; }
     if (!colorOK({identity:id})) { st.couleurs++; continue; }
@@ -201,11 +204,11 @@ function statsCandidats() {
 }
 
 function requeteCatalogue() {
-  const cmd = S.commander ? find(S.commander) : null;
+  const cmd = commandantActif();
   const ident = (cmd ? cmd.identity : [...S.colors].filter(c => c !== 'C'));
   const id = ident.length ? ident.join('').toLowerCase() : 'c';
   const legal = S.filtreLegal ? (fmt().scry || '') : '';
-  return [legal ? `legal:${legal}` : '', S.catalogueNumeriques ? '' : 'game:paper',
+  return [legal ? `(legal:${legal} or restricted:${legal})` : '', S.catalogueNumeriques ? '' : 'game:paper',
           `id<=${id}`, '-is:token', '-t:basic'].filter(Boolean).join(' ');
 }
 

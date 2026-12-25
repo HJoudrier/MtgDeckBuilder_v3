@@ -29,7 +29,7 @@ function anaLignePlancher(c) {
 }
 
 function anaPalierVue(P) {
-  if (!fmt().commander) {
+  if (!fmt().paliers) {
     return `<div class="small muted">${t('palier.horsCommander')}</div>`;
   }
   const raison = P.raisons.length

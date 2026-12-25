@@ -2,23 +2,14 @@
    js/socle/etat.js — État global de l'application & utilitaires
    ===================================================================== */
 
-/* `legal` : la lettre que `codeLegalite()` emploie pour ce format, et le nom
-   que Scryfall lui donne dans ses recherches. Limité et Personnalisé
-   n'imposent aucune légalité — leur `legal` est vide. */
-const FORMATS = {
-  edh: {get label() { return t('formats.edh'); }, size:100, commander:true,  maxCopies:1,  lands:36, legal:'c', scry:'commander'},
-  standard: {get label() { return t('formats.standard'); }, size:60,  commander:false, maxCopies:4,  lands:24, legal:'s', scry:'standard'},
-  limite: {get label() { return t('formats.limite'); }, size:40,  commander:false, maxCopies:99, lands:17, legal:'',  scry:''},
-  perso: {get label() { return t('formats.perso'); }, size:100, commander:false, maxCopies:1,  lands:36, legal:'',  scry:''}
-};
-
 /* Les deux listes annexes de la section Deck : la réserve — le sideboard —
    et les cartes à l'étude — le considering des sites de decks. Elles tiennent
    les cartes qu'on garde à côté sans les jouer, et le deck, la réserve et
    l'étude s'excluent : une carte vit dans l'une des trois, jamais dans deux à
    la fois, si bien que l'y poser l'en retire ailleurs. Rien de ce qu'elles
-   portent ne compte dans la taille du deck, sa légalité, sa courbe, ses rôles
-   ni ses achats : ce sont des listes d'attente, pas le deck. */
+   portent ne compte dans la taille du deck, sa courbe, ses rôles ni ses achats :
+   ce sont des listes d'attente, pas le deck. Une exception : là où le format a
+   une vraie réserve (`reserve`, js/socle/formats.js), `legality()` la contrôle. */
 const ANNEXES = {
   sideboard: {
     get titre() { return t('annexes.sideboard.titre'); }, anglais: 'sideboard', get article() { return t('annexes.sideboard.article'); },

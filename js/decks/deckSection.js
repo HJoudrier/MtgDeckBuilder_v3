@@ -169,7 +169,7 @@ function renderE() {
         <span class="pill" title="${masquees ? t('deck.affichees') : t('deck.entier')}">${t('deck.cmcMoyen')} <b>${formatNombre(avg, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</b></span>
         <span class="pill" title="${masquees ? t('deck.affichees') : t('deck.entier')}">${t('commun.valeur')} <b>${eur(price)}</b></span>
         ${(() => {
-          if (!fmt().commander || !gameChangersConnus()) return '';
+          if (!fmt().paliers || !gameChangersConnus()) return '';
           const gc = gameChangersDuDeck();
           const q = gc.reduce((x, e) => x + e.qty, 0);
           return `<span class="pill" style="${q ? 'border-color:var(--gc);color:var(--gc-txt)' : ''}" title="${q
@@ -189,6 +189,7 @@ function renderE() {
       </div>
       ${champRecherche('deck')}
       ${msgs.length ? `<div class="warnbox"><b>${t('deck.aCorriger')}</b><ul style="margin:5px 0 0 16px;padding:0">${msgs.slice(0,6).map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>` : `<div class="warnbox" style="border-color:var(--ok-d);background:var(--ok-bg)">${t('deck.conforme')}</div>`}
+      ${noteLegaliteInconnue()}
       ${blocInconnues()}
       ${ligneGameChangers()}
       ${f.commander ? zoneCommandant() : ''}

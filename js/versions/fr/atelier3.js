@@ -95,6 +95,7 @@ Object.assign(VERSION_FR, {
   'cat.echec': "Échec : {erreur}.",
   'cat.ancienneVisuels': "archive d'une version antérieure : rechargez le fichier Scryfall pour obtenir les visuels des cartes.",
   'cat.ancienneSets': "archive d'une version antérieure : rechargez le fichier Scryfall pour filtrer par set sans réseau.",
+  'cat.ancienneFormats': "base d'une version antérieure : mettez-la à jour pour connaître la légalité dans tous les formats.",
   'cat.ancienneNumeriques': "archive d'une version antérieure : rechargez le fichier Scryfall pour distinguer les cartes numériques.",
   'cat.relue': "L'archive Scryfall a été relue depuis ce navigateur ({n} cartes) : les candidates sont bâties, puis notées.",
   'cat.majTitre': "Cartes existantes : une version plus récente",

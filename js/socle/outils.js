@@ -20,21 +20,6 @@ function refCarte(nom) {
   return `<button type="button" class="cref" data-act="fiche" data-name="${esc(nom)}">${esc(nom)}</button>`;
 }
 
-function fmt() {
-  if (S.format === 'perso') {
-    return {
-      label: t('formats.perso'),
-      size: S.custom.deckSize,
-      maxCopies: S.custom.maxCopies,
-      commander: S.custom.commander,
-      lands: Math.round(S.custom.deckSize * 0.36),
-      legal: '', scry: '',
-      legalities: ['custom']
-    };
-  }
-  return FORMATS[S.format];
-}
-
 function toast(msg) {
   const t = document.getElementById('toast');
   if (!t) return;

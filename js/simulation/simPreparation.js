@@ -8,8 +8,12 @@
    ===================================================================== */
 
 function vieDuFormat(format) {
-  const f = FORMATS[format] || FORMATS.perso;
-  return f.commander ? 40 : 20;
+  return (FORMATS[format] || FORMATS.perso).vie;
+}
+
+/* Les blessures d'un même commandant qui font perdre, dans le format du deck ; zéro quand la règle n'y est pas. */
+function seuilCommandant(format) {
+  return (FORMATS[format] || FORMATS.perso).degatsCmd || 0;
 }
 
 /* Le comportement écrit à la main pour une carte, s'il y en a un. */
@@ -58,7 +62,7 @@ function siegeDepuisListe(nom, format, liste, commandants, resout = ficheParNom,
     const f = resout(n);
     if (f) res.push({def: definitionDe(f, comportement(f.nom)), n: q}); else sansFiche.push(n);
   }
-  return {nom, format, vie: vieDuFormat(format), cartes, commandants: cmds, reserve: res, reserveManquante: sansFiche, manquantes,
+  return {nom, format, vie: vieDuFormat(format), seuilCmd: seuilCommandant(format), cartes, commandants: cmds, reserve: res, reserveManquante: sansFiche, manquantes,
     couverture: bilanCouverture(entrees, manquantes)};
 }
 

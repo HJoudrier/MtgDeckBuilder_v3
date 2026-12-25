@@ -57,7 +57,8 @@ function addToDeck(name) {
     return;
   }
   const cur = S.deck.get(name) || 0;
-  if (!/^Basic Land/i.test(c.type) && cur >= f.maxCopies) { toast(t('deck.limite', {nom: name, n: f.maxCopies})); return; }
+  const max = maxExemplaires(c, f);
+  if (cur >= max) { toast(t('deck.limite', {nom: name, n: max})); return; }
   const aPayer = availableFor(c) <= 0;
   S.deck.set(name, cur + 1);
   if (aPayer) {
@@ -70,7 +71,7 @@ function addToDeck(name) {
 
 function deckAdd(card, qty, opts) {
   opts = opts || {};
-  const f = fmt();
+  const max = maxExemplaires(card);
   /* Le deck l'emporte sur les listes annexes : une carte qui y entre quitte
      la réserve ou l'étude, les trois listes s'excluant. */
   const annexe = annexeDe(card.name);
@@ -78,7 +79,7 @@ function deckAdd(card, qty, opts) {
   let n = 0, achetees = 0;
   for (let i = 0; i < qty; i++) {
     const cur = S.deck.get(card.name) || 0;
-    if (!opts.force && !/^Basic Land/i.test(card.type) && cur >= f.maxCopies) break;
+    if (!opts.force && cur >= max) break;
     if (availableFor(card) <= 0) {
       if (opts.completer) ajouteACollection(card.name, 1);
       else achetees++;

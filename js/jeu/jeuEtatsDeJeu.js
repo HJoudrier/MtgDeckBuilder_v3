@@ -37,6 +37,13 @@ function elimine(P, j, raison) {
 /* Combien de blessures tuent une créature : son endurance, sauf Zilortha (js/forge/cartes/forgeRaresI.js). */
 function enduranceLetale(P, o) { return car(P, o).endurance; }
 
+/* Le seuil est celui du format du joueur : vingt et une blessures en Commander, seize en Pauper Commander, aucun en Duel ni en Brawl. Une
+   partie sauvegardée avant ce champ garde vingt et une. */
+function mortParCommandant(J) {
+  const seuil = J.seuilCmd === undefined ? 21 : J.seuilCmd;
+  return seuil > 0 && Object.keys(J.degatsCmd).some(k => J.degatsCmd[k] >= seuil);
+}
+
 /* Les actions d'état, une passe. Rend vrai si quelque chose a changé. */
 function appliqueSBA(P) {
   let change = false;
@@ -46,7 +53,7 @@ function appliqueSBA(P) {
     if (J.vie <= 0) raison = 'vie';
     else if (J.poison >= 10) raison = 'poison';
     else if (J.piocheVide) raison = 'bibliotheque';
-    else if (Object.keys(J.degatsCmd).some(k => J.degatsCmd[k] >= 21)) raison = 'commandant';
+    else if (mortParCommandant(J)) raison = 'commandant';
     if (raison && nePeutPerdre(P, J.i, raison)) raison = null;
     if (raison) { elimine(P, J.i, raison); change = true; }
   }

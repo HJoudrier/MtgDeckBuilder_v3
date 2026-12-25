@@ -5,14 +5,9 @@
    Commander et la légalité. Les couleurs, elles, se règlent dans les filtres.
    ===================================================================== */
 
-function resumeFormat() {
-  const f = fmt();
-  return `${t('commun.nCartes', {n: f.size})} · ${t('format.max', {n: f.maxCopies >= 99 ? t('format.illimite') : f.maxCopies})} · ${f.commander ? t('format.cmdObligatoire') : t('format.sansCmd')}`;
-}
-
 function majResumeFormat() {
   const el = document.getElementById('formatResume');
-  if (el) el.textContent = avecBrouillon(resumeFormat);
+  if (el) el.textContent = avecBrouillon(() => resumeFormat());
 }
 
 function corpsFormat() {
@@ -21,9 +16,10 @@ function corpsFormat() {
   return avecBrouillon(() => `<div class="field">
       <label class="lab" for="fmtSel">${t('format.titre')}</label>
       <select id="fmtSel" data-act="format">
-        ${Object.entries(FORMATS).map(([k, v]) => `<option value="${k}" ${S.format === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}
+        ${optionsFormats(S.format)}
       </select>
       <div class="small muted" id="formatResume">${resumeFormat()}</div>
+      ${noteArchiveFormats()}
     </div>
     <div class="field">
       <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--txt);cursor:${fmt().legal ? 'pointer' : 'default'};opacity:${fmt().legal ? 1 : .5}">
@@ -49,6 +45,16 @@ function majFenetreFormat() {
   const y = corps.scrollTop;
   corps.innerHTML = corpsFormat();
   corps.scrollTop = y;
+}
+
+/* Une archive tirée avant ces formats laisse leurs cartes non jugées : la
+   fenêtre le dit et mène à la mise à jour, plutôt que de laisser croire que
+   tout y est permis. */
+function noteArchiveFormats() {
+  const f = fmt();
+  if (!f.legal || 'cs'.includes(f.legal) || !archiveSansFormats()) return '';
+  return `<div class="warnbox">${esc(t('format.archiveAncienne', {format: f.label}))}
+    <button type="button" class="btn sm" data-act="catalogueMaj">${t('cat.mettreAJour')}</button></div>`;
 }
 
 function openFormatModal() {

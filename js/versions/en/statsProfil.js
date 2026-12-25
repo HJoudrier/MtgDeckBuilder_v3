@@ -50,7 +50,7 @@ Object.assign(VERSION_EN, {
   'gen.commandant': "Commander",
   'gen.cmdMeilleur': "The best: the one that opens the most cards",
   'gen.cmdOption': "{nom} ({n} playable cards)",
-  'gen.aucunCommandant': "No legendary creature in the collection can command this deck.",
+  'gen.aucunCommandant': "No card in the collection can command a deck of this format.",
   'gen.resume': "{n} collection cards are playable here. The deck will have {taille} at most; nothing is bought, and basic lands are added as needed.",
   'gen.generer': "Generate",
   'gen.notation': "Scoring cards…",

@@ -63,11 +63,11 @@ async function genSorts(entrees, visees, f, progres) {
     let lot = 0;
     for (const [en] of classes) {
       if (lot >= GEN_LOT || posees >= visees) break;
-      const n = deckAdd(en.e.card, Math.min(visees - posees, GEN_COPIES, f.maxCopies, en.e.qty));
+      const n = deckAdd(en.e.card, Math.min(visees - posees, GEN_COPIES, maxExemplaires(en.e.card, f), en.e.qty));
       lot += n; posees += n;
     }
     pool = classes.map(([en]) => en).filter(en =>
-      (S.deck.get(en.e.card.name) || 0) < Math.min(GEN_COPIES, f.maxCopies, en.e.qty));
+      (S.deck.get(en.e.card.name) || 0) < Math.min(GEN_COPIES, maxExemplaires(en.e.card, f), en.e.qty));
     progres(t('gen.composition'), posees, visees);
     await genAttente();
   }

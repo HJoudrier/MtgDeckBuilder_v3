@@ -37,7 +37,7 @@ function panneauJoueur(J, v) {
   const autres = Object.entries(J.marqueurs || {}).filter(([, n]) => n > 0);
   return `${J.elimine ? `<div class="small tp-elimine">${esc(t('tj.elimine', {raison: CAUSES[J.raison] || J.raison || ''}))}</div>` : ''}
     ${lignePanneau(t('panneau.vie'), J.vie)}
-    ${degatsParCommandant(J, v).map(d => ligneSeuil(t('panneau.cmd'), d.n, 21, t('panneau.cmdDe', {carte: nomAffiche(d.nom), nom: d.qui}))).join('')}
+    ${J.seuilCmd === 0 ? '' : degatsParCommandant(J, v).map(d => ligneSeuil(t('panneau.cmd'), d.n, J.seuilCmd || 21, t('panneau.cmdDe', {carte: nomAffiche(d.nom), nom: d.qui}))).join('')}
     ${J.poison ? ligneSeuil(t('panneau.poison'), J.poison, 10) : ''}
     ${lignePanneau(t('panneau.main'), J.main)}
     ${lignePanneau(t('panneau.bib'), J.bib)}

@@ -48,7 +48,7 @@ function corpsGenere() {
 
   return `<div class="field">
       <label class="lab" for="gen_format">${t('gen.format')}</label>
-      <select id="gen_format" data-gen="format">${genOptions(GEN_CHOIX.format, GEN_FORMATS.map(k => [k, FORMATS[k].label]))}</select>
+      <select id="gen_format" data-gen="format">${optionsFormats(GEN_CHOIX.format, GEN_FORMATS)}</select>
     </div>
     <div class="field">
       <label class="lab" for="gen_archetype">${t('gen.archetype')}</label>

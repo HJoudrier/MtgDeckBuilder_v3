@@ -41,7 +41,7 @@ function contexteAnalyse() {
     nbAAcheter: achats.reduce((a, l) => a + l.qty, 0),
     sim: miseEnPlaceDuDeck(lib, cmd),
     mains: analyseMains(lib),
-    palier: fmt().commander ? estimePalier() : null,
+    palier: fmt().paliers ? estimePalier() : null,
     syn: analyseSynergie(),
     interaction: profilInteraction()
   };
@@ -49,7 +49,7 @@ function contexteAnalyse() {
 
 function anaSommaire() {
   return `<nav class="ana-sommaire" aria-label="${t('ana.sommaire')}">${ANA_BLOCS
-    .filter(([id]) => id !== 'palier' || fmt().commander)
+    .filter(([id]) => id !== 'palier' || fmt().paliers)
     .map(([id, lib]) => `<button type="button" class="pill" data-act="anaAller" data-cible="ana-${id}">${lib}</button>`).join('')}</nav>`;
 }
 
@@ -57,7 +57,7 @@ function anaPage(A) {
   const f = fmt();
   return `${anaSommaire()}
     ${anaBloc('synthese', t('ana.synthese'), esc(t('ana.syntheseAide', {format: f.label})), anaSynthese(A))}
-    ${f.commander ? anaBloc('palier', t('ana.palier'), t('ana.palierAide'), anaPalierVue(A.palier)) : ''}
+    ${f.paliers ? anaBloc('palier', t('ana.palier'), t('ana.palierAide'), anaPalierVue(A.palier)) : ''}
     ${anaBloc('courbe', t('ana.courbe'), t('ana.courbeAide'), anaCourbe(A))}
     ${anaBloc('couleurs', t('ana.couleurs'), t('ana.couleursAide'), anaCouleurs(A))}
     ${anaBloc('mains', t('ana.mains'), t('ana.mainsAide'), anaMains(A))}

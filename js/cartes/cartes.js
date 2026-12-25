@@ -104,16 +104,35 @@ function find(name) {
    — règle de 2025 — un Véhicule ou un Vaisseau légendaire qui a force et
    endurance. La force se lit à l'appel : l'archive la pose après la création
    de la carte. */
-function peutCommander(c) {
+function peutCommander(c, f = fmt()) {
   if (!c) return false;
+  if (f.chef === 'peuCommune') return typeChefPauper(c) && (!c.rarete || c.rarete === 'u');
+  if (f.chef === 'brawl' && !c.isToken && /^legendary\b.*\bplaneswalker\b/i.test(String(c.type || '').split(' // ')[0])) return true;
   if (c.isLegendaryCreature || /can be your commander/i.test(c.text || '')) return true;
   const tf = String(c.type || '').split(' // ')[0];
   return !c.isToken && /\blegendary\b/i.test(tf.split('—')[0]) && /\b(?:vehicle|spacecraft)\b/i.test(tf)
     && c.force != null && c.endurance != null;
 }
 
+/* En Pauper Commander : une créature, un Véhicule ou un Vaisseau peu commun,
+   légendaire ou non. L'archive ne connaît la rareté que d'une édition, et c'est
+   assez d'avoir été peu commune une fois : le type seul empêche de désigner, la
+   rareté se signale (`legality()`). */
+function typeChefPauper(c) {
+  return !c.isToken && !c.isLand && /\b(?:creature|vehicle|spacecraft)\b/i.test(String(c.type || '').split(' // ')[0]);
+}
+
+/* Qu'on puisse la désigner, même si sa rareté reste à vérifier : l'étoile des tuiles. */
+const peutEtreDesignee = c => peutCommander(c) || (fmt().chef === 'peuCommune' && typeChefPauper(c));
+
+/* Le commandant du deck, si le format en a un. Un deck passé du Commander au
+   Modern garde le sien en mémoire, mais n'a plus à suivre son identité. */
+function commandantActif() {
+  return fmt().commander && S.commander ? find(S.commander) : null;
+}
+
 function commandantsPossibles() {
-  return deckEntries().map(e => e.card).filter(peutCommander);
+  return deckEntries().map(e => e.card).filter(c => peutCommander(c));
 }
 
 /* Les commandants principaux du deck. Un seul se désigne aujourd'hui — l'étoile

@@ -35,26 +35,21 @@ function estGameChanger(card) {
   return GC_BASE.noms.has(norm(card.name)) || GC_BASE.noms.has(norm(frontFace(card.name)));
 }
 
-/* Légalité d'une carte telle que Scryfall la publie, réduite aux formats que
-   l'atelier connaît : une chaîne de lettres — « c » pour Commander, « s » pour
-   Standard. La chaîne vide dit « légale dans aucun des deux » ; `undefined`
-   dit « nous l'ignorons », ce qui n'est pas la même chose et ne doit jamais
-   faire écarter une carte. */
-function codeLegalite(legalities) {
-  if (!legalities || typeof legalities !== 'object') return undefined;
-  return (legalities.commander === 'legal' ? 'c' : '')
-       + (legalities.standard === 'legal' ? 's' : '');
-}
-
 /* Légalité d'une carte dans le format en cours. Trois réponses, pas deux :
    `true`, `false`, ou `null` quand nous l'ignorons — carte que ni l'archive ni
    Scryfall n'ont renseignée. Une carte qu'on ne sait pas juger n'est ni
    masquée ni accusée. Limité et Personnalisé n'imposent rien : tout y passe. */
 function carteLegale(card) {
-  const cle = fmt().legal;
-  if (!cle) return true;
-  if (!card || typeof card.legal !== 'string') return null;
-  return card.legal.includes(cle);
+  const f = fmt(), statut = card ? statutLegal(card.legal, f.legal) : null;
+  if (statut === null) return null;
+  return statutJouable(statut) || (statut === 'non' && chefPauper(card, f));
+}
+
+/* En Pauper Commander, le deck est fait de communes et son commandant est peu
+   commun : Scryfall ne le dit donc pas « légal ». Tant que la place est libre,
+   celles qui peuvent la prendre restent en vue ; ensuite, une seule y a droit. */
+function chefPauper(card, f) {
+  return f.chef === 'peuCommune' && (S.commander ? S.commander === card.name : peutCommander(card, f));
 }
 
 /* Le filtre de légalité, tel que la case de la fenêtre Format le règle. */

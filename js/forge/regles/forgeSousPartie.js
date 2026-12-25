@@ -24,7 +24,7 @@ function changeEtatPartie(P, etat) {
 }
 /* Les sièges de la petite partie : chacun y joue sa bibliothèque, et son commandant s'il est dans la zone de commandement. */
 function siegesDeSousPartie(P, vie) {
-  return P.joueurs.map(J => ({nom: J.nom, format: J.format, vie: vie || J.vieDepart, manuel: J.manuel, reglable: J.reglable,
+  return P.joueurs.map(J => ({nom: J.nom, format: J.format, seuilCmd: J.seuilCmd, vie: vie || J.vieDepart, manuel: J.manuel, reglable: J.reglable,
     cartes: J.elimine ? [] : J.bibliotheque.map(id => ({def: P.cartes[obj(P, id).cid].def, n: 1})),
     commandants: J.elimine ? [] : J.commandement.map(id => P.cartes[obj(P, id).cid]).filter(k => k.cmd).map(k => k.def)}));
 }
