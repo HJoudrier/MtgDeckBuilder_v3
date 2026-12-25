@@ -33,7 +33,7 @@ function statiquesEnJeu(P) {
   }
   if (P.effets) P.effets.forEach(e => e.def.statiques.forEach(s => r.push({src: e, s})));
   /* Les statiques qui agissent depuis le cimetière (les Incarnations). */
-  for (const J of P.joueurs) for (const id of J.cimetiere) {
+  for (const J of porteurs(P, 'cimetiere')) for (const id of J.cimetiere) {
     const o = obj(P, id);
     if (o && o.def.statiques.length) o.def.statiques.forEach(s => { if (s.s === 'forge' && s.t.EffectZone === 'Graveyard' && s.t.Mode === 'Continuous' && !s.t.MayPlay) r.push({src: o, s}); });
   }

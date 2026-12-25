@@ -58,11 +58,12 @@ function* nettoyage(P) {
 /* Une étape. */
 function* etape(P, e) {
   if (etapeSautee(P, e)) return;
+  tientCommun(P, P.actif);
   switch (e) {
     case 'degagement': degagement(P); return;
     case 'entretien': suspensionsEntretien(P); yield* rebondsEntretien(P); emet(P, {t: 'etape', etape: 'entretien', actif: P.actif, rang: P.entretiensTour = (P.entretiensTour || 0) + 1}); break;
     case 'pioche':
-      if (!(P.nb === 2 && P.tour === 1)) yield* pioche(P, P.actif, 1);
+      if (!((P.nb === 2 || P.commun) && P.tour === 1)) yield* pioche(P, P.actif, 1);
       emet(P, {t: 'etape', etape: 'pioche', actif: P.actif});
       break;
     case 'principale1':

@@ -91,6 +91,7 @@ function joueContreDraft(i) {
   const adversaires = i === 'tous' ? S.draft.sieges.slice(1, 6).map((_, k) => k + 1) : [+i];
   const moi = rangeDeckDraft(0), autres = adversaires.map(rangeDeckDraft);
   S.table.deck = 'd:' + moi;
+  S.table.cubelet = '';
   S.table.sieges = autres.map(cle => ({mode: 'ia', deck: 'd:' + cle}));
   scheduleSave();
   activerOnglet('jouer');

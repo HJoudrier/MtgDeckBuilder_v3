@@ -39,6 +39,11 @@ async function chercheTableSauvee() {
   if (TABLE_SAUVEE && typeof renderK === 'function') renderK();
 }
 
+/* Les sièges de la partie, rebâtis des fiches gardées avec eux. */
+function siegesRanges(commun) {
+  return siegesCommuns(TABLE.sieges.map(s => ({...siegeDepuisFiches(s.nom, s.fiches.format, s.fiches.cartes, s.fiches.commandants, s.fiches.comportements, s.fiches.reserve), nom: s.nom})), commun);
+}
+
 /* Rejouer la partie rangée jusqu'au coup en attente, puis rendre la main. */
 function reprendTable() {
   const d = TABLE_SAUVEE;
@@ -50,12 +55,12 @@ function reprendTable() {
     return x;
   });
   prechargeVisuelsTable(TABLE.sieges);
-  const sieges = TABLE.sieges.map(s => ({...siegeDepuisFiches(s.nom, s.fiches.format, s.fiches.cartes, s.fiches.commandants, s.fiches.comportements, s.fiches.reserve), nom: s.nom}));
+  const sieges = siegesRanges(d.commun);
   /* Une partie rangée avant les questions « voir » — celles de la pile, puis celles du combat — se rejoue sans elles. */
   /* Une partie rangée avant le paiement manuel n'en connaît aucun. */
   const mana = d.mana || sieges.map(() => ({}));
-  TABLE.config = {graine: d.graine, premier: d.premier, montre: !!d.montre, montreCombat: !!d.montreCombat, mana: d.mana};
-  TABLE.h = creePartie({graine: d.graine, premier: d.premier, plafondTours: 60, journal: true, consigne: true, montre: !!d.montre, montreCombat: !!d.montreCombat,
+  TABLE.config = {graine: d.graine, premier: d.premier, montre: !!d.montre, montreCombat: !!d.montreCombat, mana: d.mana, commun: d.commun};
+  TABLE.h = creePartie({graine: d.graine, premier: d.premier, plafondTours: 60, journal: true, consigne: true, montre: !!d.montre, montreCombat: !!d.montreCombat, commun: d.commun,
     sieges: sieges.map((x, i) => ({...x, ...mana[i]}))});
   TABLE.agents = sieges.map(() => ({humain: true}));
   avance(TABLE.h, TABLE.agents, Infinity, null);

@@ -84,6 +84,7 @@ js/                 modules, chargés dans cet ordre :
   forge/forgeCouverture.js               ce qu'un script demande au moteur, ce que le moteur sait
   jeu/jeuHasard.js                       le hasard semé
   jeu/jeuEtat.js                         une partie : joueurs, objets, zones, déplacements, questions
+  jeu/jeuCommun.js                       un seul paquet pour toute la table : zones partagées, propriétaire, terrain face cachée
   jeu/jeuGestes.js                       les gestes qui font un évènement : engager, dégager, poser des marqueurs, cibler
   jeu/jeuHistorique.js                   ce qui s'est passé ce tour : entrées, blessures, vie perdue, mana dépensé, résolutions
   jeu/jeuCaracteristiques.js             force, endurance, mots-clés du moment
@@ -521,6 +522,7 @@ js/                 modules, chargés dans cet ordre :
   bots/iaValeur.js                       ce que vaut une carte, un permanent, un adversaire
   bots/iaChoix.js                        garder sa main, cibler, chercher, défausser
   bots/iaPriorite.js                     ce que le joueur automatique fait de sa priorité — jamais perdre de la vie ou activer du mana de pile sans un sort que ce mana rend payable
+  bots/iaCubelet.js                      quelle carte de sa main un joueur automatique pose en terrain, au cubelet
   bots/iaActiveurs.js                    l'IA et les capacités que tout joueur peut activer (lot F148)
   bots/iaCombat.js                       attaquer et bloquer
   bots/iaEvaluation.js                   ce que vaut une position : la note commune que le combat calculé et la recherche comparent
@@ -577,6 +579,7 @@ js/                 modules, chargés dans cet ordre :
   cube/cubePlan.js                       le plan d'un cube : tailles, sections, courbe, archétype de chaque paire
   cube/cubeVivier.js                     les cartes admissibles dans un cube, et le portrait de chacune
   cube/cubeGenere.js                     composer un cube, place par place
+  cube/cubelet.js                        le cubelet : ce qu'il admet, ses règles, et son installation à la table
   cube/cubes.js                          les cubes rangés dans `S` : créer, refaire, verrouiller, remplacer, bilan
   cube/draft.js                          le draft : boosters, passes, prises
   cube/draftBots.js                      ce que prend un bot
@@ -1050,6 +1053,19 @@ sauvegarde (`cartesDeCubesARanger()`).
   Les parties d'un même deck se ressemblent : la marge se mesure donc d'un deck à l'autre (`tauxGroupe()`), et le constat reste « pas d'écart net » tant qu'elle
   touche la moitié. Compter les parties comme indépendantes ferait crier au déséquilibre dès le premier draft. Le bilan se calcule à la lecture, depuis
   les duels gardés ; seule la dernière épreuve de chaque cube reste, dans IndexedDB (`cube-epreuves`).
+- **Le cubelet** (`js/cube/cubelet.js`) est l'autre genre de cube (`genre: 'cubelet'`), né chez LoadingReadyRun : cent cartes, aucun terrain, et tout le monde
+  pioche dans le même paquet. On ne le drafte pas, on y joue. Il partage la composition des cubes, avec un plan sans terrain et sans archétypes : personne n'y choisit
+  ses couleurs. Il écarte ce qu'un paquet sans terrain rend muet (chercher un terrain) et, sauf demande contraire (`sobre`), ce qui réclame des jetons ou des
+  marqueurs, pour que la boîte se suffise.
+- **Le paquet commun** (`js/jeu/jeuCommun.js`) tient en une idée : les joueurs portent **le même tableau** pour bibliothèque et pour cimetière. Les effets
+  qui lisent ces zones n'ont rien à savoir. Seules deux choses ont dû l'apprendre : les boucles « pour chaque joueur », qui compteraient chaque carte plusieurs fois
+  (`porteurs()`), et la propriété. Une carte commune est à **qui agit** (`tientCommun()`, appelé à chaque action, résolution et étape) ; piochée, elle est à qui l'a
+  prise. L'**exil** reste rangé par joueur, là où la règle le dit commun : une créature exilée « until ~ leaves the battlefield » doit savoir chez qui revenir.
+- **Le terrain face cachée** est une action `terrain` de variante `cache`, sur le chemin des cartes modales : le champ porte une autre définition que la carte
+  (`defTerrainCache()`), et la carte se retrouve en quittant le champ. Ni la vue ni le journal d'un adversaire ne la nomment. Chaque terrain coûtant une carte, le joueur automatique
+  donne la moins utile et sait s'arrêter (`js/bots/iaCubelet.js`).
+- **À la table**, le premier siège apporte le paquet et les autres viennent les mains vides (`siegesCommuns()`) ; `TABLE.config.commun` le range avec la partie, sans quoi
+  « Annuler » et la reprise la rejoueraient avec d'autres règles. `S.table.cubelet` dit au salon ce qu'on joue ; préparer une table de draft le vide.
 - **Entre deux appareils**, les cubes se fusionnent un par un (`fusionneCubes()`) ; changé des deux côtés, un cube ne se mêle pas carte à carte, le nôtre
   l'emporte et la fenêtre le nomme : deux équilibres mêlés n'en font pas un. Le draft en cours reste sur son appareil.
 

@@ -85,7 +85,7 @@ function vue(P, j) {
   /* L'élément qu'on est en train de résoudre : plus sur la pile, mais ce dont parlent les questions. */
   const resolvant = resolvantDe(P) ? descriptionPile(P, resolvantDe(P)) : null;
   P.pile.forEach(it => { if (it.sort && !cartes[it.def.nom]) cartes[it.def.nom] = ficheVue(it.def); });
-  return {moi: j, tour: P.tour, etape: P.etape, actif: P.actif, joueurs, pile, resolvant,
+  return {moi: j, commun: !!P.commun, tour: P.tour, etape: P.etape, actif: P.actif, joueurs, pile, resolvant,
     champ: P.champ.map(id => objetVue(P, obj(P, id), cartes)),
     main: P.joueurs[j].main.map(id => carteVue(P, id, cartes)),
     fin: P.fin ? {gagnant: P.fin.gagnant, nulle: !!P.fin.nulle, raison: P.fin.raison} : null, bilan: bilanDe(P), cartes};
@@ -126,7 +126,7 @@ function libelleAction(P, a) {
   if (a.k === 'passer') return msg('act.passer');
   const o = obj(P, a.id), nom = o ? o.def.nom : '?';
   if (a.k === 'terrain') return msg('act.jouer', {nom: a.variante === 'dos' && o ? o.def.dos.nom : nom,
-    suffixe: a.depuis ? msg('act.suffixe', {z: msg('act.depuis', {zone: msg('zone.depuis.' + a.depuis)})}) : ''});
+    suffixe: a.variante === 'cache' ? msg('act.suffixe', {z: msg('act.enTerrain')}) : a.depuis ? msg('act.suffixe', {z: msg('act.depuis', {zone: msg('zone.depuis.' + a.depuis)})}) : ''});
   if (a.k === 'mana') return msg(a.sac ? 'act.sacrifierMana' : 'act.engagerMana', {nom, mana: msg('jn.mana', {o: a.option})});
   if (a.k === 'manaFiltre') { const k = o && capacitesDe(P, o)[a.i]; return msg('act.engagerFiltre', {nom, cout: (k && k.cout.mana && k.cout.mana.sym.join('')) || ''}); }
   if (a.k === 'manaAutre') { const k = o && capacitesDe(P, o)[a.i]; return msg('act.manaAutre', {nom, texte: (k && k.texte) || msg('act.capaciteMana')}); }

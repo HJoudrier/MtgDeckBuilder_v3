@@ -49,7 +49,7 @@ function paireComble(f, c, plan) {
 }
 
 /* Le besoin que le cube a d'une carte. */
-function besoinCube(f, c, plan) {
+function besoinCube(f, c, plan, cubelet) {
   const s = c.sections[f.section], quota = plan[f.section];
   if (f.section === 'terrains')
     return f.valeur + (f.paire ? 5 * manqueCube(placesPaire(plan, 'terrains'), c.terrains[f.paire]) : f.couleurs.length > 2 ? 1 : -3);
@@ -58,7 +58,7 @@ function besoinCube(f, c, plan) {
   n += f.creature ? 3 * mc : -3 * mc;
   if (f.reponse) n += 2 * manqueCube(CUBE_REPONSES[f.section] * quota, s.reponses);
   if (f.section === 'multi') n += (f.paire ? 5 * manqueCube(placesPaire(plan, 'multi'), c.paires[f.paire]) : -4) + (f.archetypes.length ? 2 : 0);
-  else if (f.section !== 'C') f.archetypes.forEach(p => { n += 2.2 * Math.max(0, manqueCube(CUBE_SOUTIEN * quota, c.soutien[p + f.section])); });
+  else if (f.section !== 'C' && !cubelet) f.archetypes.forEach(p => { n += 2.2 * Math.max(0, manqueCube(CUBE_SOUTIEN * quota, c.soutien[p + f.section])); });
   return n;
 }
 
@@ -76,7 +76,7 @@ async function candidatesCube(plan, o, progres) {
     /* Une carte possédée passe devant sa pareille à acheter. */
     par[f.section].push({f, cout: coutCube(f), possedee: quantiteCollection(card.name) > 0});
   };
-  vivierCollection(o.raretes).forEach(range);
+  vivierCollection(o.raretes, admissionCube(o)).forEach(range);
   if (o.source === 'tout') {
     const recs = vivierArchive(plan, o);
     for (let i = 0; i < recs.length; i++) {
@@ -91,13 +91,13 @@ async function candidatesCube(plan, o, progres) {
    laisse, `places` : ce qu'il reste à remplir. Une carte ne prend pas plus de
    quatre parts du budget restant, et laisse toujours de quoi remplir les
    autres places au prix des moins chères (`plancher`). */
-function meilleureCube(liste, c, plan, {budget, reste, places, plancher, st, strict}) {
+function meilleureCube(liste, c, plan, {budget, reste, places, plancher, st, strict, cubelet}) {
   const plafond = budget > 0 ? Math.max(0, Math.min(reste - (places - 1) * plancher, Math.max(plancher, reste / Math.max(1, places) * 4))) : Infinity;
   let mieux = null, note = -Infinity;
   for (const e of liste) {
     if (e.pris || e.cout > plafond || (budget > 0 && !e.possedee && !(e.cout > 0))) continue;
     if (strict && paireComble(e.f, c, plan)) continue;
-    const n = besoinCube(e.f, c, plan) + (e.possedee ? 0.6 : 0) + tireHasard(st) * 1.2;
+    const n = besoinCube(e.f, c, plan, cubelet) + (e.possedee ? 0.6 : 0) + tireHasard(st) * 1.2;
     if (n > note) { note = n; mieux = e; }
   }
   return mieux;
@@ -112,13 +112,13 @@ function plancherCube(par, plan) {
   return n ? somme / n * 1.4 : 0;
 }
 
-/* Composer. `o` : {taille, source ('collection' ou 'tout'), budget (0 : sans
+/* Composer. `o` : {genre ('cubelet' ou rien), sobre, taille, source ('collection' ou 'tout'), budget (0 : sans
    limite), raretes, gardees, exclues, graine, section, max}. `section` et `max`
    ne remplissent que là, et pas plus : c'est ainsi qu'une carte se remplace.
    Rend les noms posés et ce que chaque section attend encore. */
 async function composeCube(o, progres = () => {}) {
   o = {gardees: [], exclues: [], raretes: '', budget: 0, graine: 1, max: Infinity, ...o};
-  const plan = planCube(o.taille), c = comptesCube(), st = etatHasard(o.graine);
+  const plan = planCube(o.taille, o.genre), c = comptesCube(), st = etatHasard(o.graine);
   let reste = o.budget;
   o.gardees.forEach(nom => {
     const card = carteCube(nom);
@@ -133,7 +133,7 @@ async function composeCube(o, progres = () => {}) {
   const strict = {multi: true, terrains: true}, noms = [];
   while (ouvertes.size && (o.section || c.total < o.taille) && noms.length < o.max) {
     const s = [...ouvertes].sort((a, b) => c.sections[a].n / plan[a] - c.sections[b].n / plan[b])[0];
-    const e = meilleureCube(par[s], c, plan, {budget: o.budget, reste, places: o.taille - c.total, plancher, st, strict: strict[s]});
+    const e = meilleureCube(par[s], c, plan, {budget: o.budget, reste, places: o.taille - c.total, plancher, st, strict: strict[s], cubelet: estCubelet(o)});
     if (!e) {
       /* Une paire sans carte de plus : ses places vont aux autres paires plutôt que de rester vides. */
       if (strict[s]) strict[s] = false; else ouvertes.delete(s);

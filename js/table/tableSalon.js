@@ -35,9 +35,10 @@ function cleDeckDeMoi() {
 
 /* Les sièges du salon, tels que `commenceTable()` les attend. */
 function siegesDuSalon() {
-  const tb = S.table;
-  const moi = {mode: 'moi', nom: tb.nom || t('salon.moi'), deck: sourceDeMoi()};
-  const autres = tb.sieges.map(s => s.mode === 'distant' ? (TABLE.distants && TABLE.distants[s.cle]) || {mode: 'distant', nom: t('salon.invite'), attendu: true}
+  const tb = S.table, cub = cubeletDuSalon();
+  const moi = {mode: 'moi', nom: tb.nom || t('salon.moi'), ...(cub ? {cubelet: tb.cubelet} : {deck: sourceDeMoi()})};
+  const autres = tb.sieges.map((s, i) => s.mode === 'distant' ? (TABLE.distants && TABLE.distants[s.cle]) || {mode: 'distant', nom: t('salon.invite'), attendu: true}
+    : cub ? {mode: 'ia', nom: t('salon.automateN', {n: i + 1}), fiches: fichesSansCarte()}
     : {mode: 'ia', nom: nomDeSource(s.deck) || t('salon.automate'), deck: s.deck});
   return [moi, ...autres];
 }
@@ -46,34 +47,35 @@ function siegesDuSalon() {
    toujours, un invité une fois qu'il a envoyé le sien. */
 function salonPret() {
   const tb = S.table;
-  return tb.sieges.length >= 1 && tb.sieges.length <= 5 && tb.sieges.every(s => s.mode !== 'distant' || (TABLE.distants && TABLE.distants[s.cle] && TABLE.distants[s.cle].fiches));
+  return tb.sieges.length >= 1 && tb.sieges.length <= siegesEnPlusMax() && tb.sieges.every(s => s.mode !== 'distant' || (TABLE.distants && TABLE.distants[s.cle] && TABLE.distants[s.cle].fiches));
 }
 
 /* Soi-même : son nom et son deck. */
 function salonMoiHTML(sources) {
-  const tb = S.table;
+  const tb = S.table, cub = cubeletDuSalon();
   return `<div class="row">
       <label class="sim-champ">${t('salon.votreNom')} <input type="text" data-tsalon="nom" value="${esc(tb.nom || '')}" placeholder="${t('salon.moi')}"></label>
-      <label class="sim-champ">${t('salon.votreDeck')} <select data-tsalon="monDeck">${optionsHTML(sources, sourceDeMoi())}</select></label>
-    </div>`;
+      ${cub ? '' : `<label class="sim-champ">${t('salon.votreDeck')} <select data-tsalon="monDeck">${optionsHTML(sources, sourceDeMoi())}</select></label>`}
+    </div>${cub ? salonCubeletHTML(cub) : ''}`;
 }
 
 /* Les autres sièges : des automates avec un deck de l'atelier, ou des
    invités qui rejoignent par QR code. */
 function salonSiegesHTML(sources) {
-  const tb = S.table;
+  const tb = S.table, cub = cubeletDuSalon(), plein = tb.sieges.length >= siegesEnPlusMax() ? 'disabled' : '';
   const siegeHTML = (s, i) => {
     if (s.mode === 'distant') return typeof siegeDistantHTML === 'function' ? siegeDistantHTML(s, i) : '';
     return `<div class="sim-ligne"><span class="pill">${t('salon.joueurAuto')}</span>
-      <select data-tsalon="deck" data-i="${i}">${optionsHTML(sources, s.deck)}</select>
+      ${cub ? `<b>${t('salon.automateN', {n: i + 1})}</b>` : `<select data-tsalon="deck" data-i="${i}">${optionsHTML(sources, s.deck)}</select>`}
       <span class="sim-gestes"><button type="button" class="btn sm" data-act="tSupprSiege" data-i="${i}">${t('commun.retirer')}</button></span></div>`;
   };
   return `<h3>${t('salon.autresSieges')}</h3>
       <div class="sim-liste">${tb.sieges.map(siegeHTML).join('') || `<div class="small muted">${t('salon.personne')}</div>`}</div>
       <div class="row mt-2">
-        <button type="button" class="btn sm" data-act="tAjoutIA" ${tb.sieges.length >= 5 ? 'disabled' : ''}>+ ${t('salon.joueurAutoMaj')}</button>
-        ${typeof siegeDistantHTML === 'function' ? `<button type="button" class="btn sm" data-act="tAjoutInvite" ${tb.sieges.length >= 5 ? 'disabled' : ''}>+ ${t('salon.inviteQR')}</button>` : ''}
+        <button type="button" class="btn sm" data-act="tAjoutIA" ${plein}>+ ${t('salon.joueurAutoMaj')}</button>
+        ${typeof siegeDistantHTML === 'function' ? `<button type="button" class="btn sm" data-act="tAjoutInvite" ${plein}>+ ${t('salon.inviteQR')}</button>` : ''}
       </div>
+    ${cub && tb.sieges.some(s => s.mode === 'distant') ? `<div class="small muted mt-2">${t('cubelet.inviteAide')}</div>` : ''}
     ${tb.sieges.some(s => s.mode === 'distant') && !adressePublique() ? `<div class="small mt-2">${t('salon.fichier')}
       <input type="url" data-tsalon="adresse" value="${esc(tb.adresse || '')}" placeholder="https://…github.io/MtgDeckBuilder_v3/" class="tb-code"></div>` : ''}`;
 }
@@ -86,7 +88,7 @@ function siegeDistantHTML(e, i) {
   const s = TABLE.distants[e.cle];
   if (!s) return '';
   const qr = s.etat === 'attente' && s.paquet ? qrSVG(qrEcrit(texteOffre(s)), t('salon.qrInvite')) : '';
-  const deck = s.fiches ? ` · ${esc(s.fiches.nom)} (${t('commun.nCartes', {n: s.fiches.cartes.reduce((n0, [, n]) => n0 + n, 0) + s.fiches.commandants.length})})` : '';
+  const deck = s.fiches && !cubeletDuSalon() ? ` · ${esc(s.fiches.nom)} (${t('commun.nCartes', {n: s.fiches.cartes.reduce((n0, [, n]) => n0 + n, 0) + s.fiches.commandants.length})})` : '';
   return `<div class="sim-ligne tb-invite"><span class="pill">${t('salon.inviteMin')}</span> <b>${esc(s.nom)}</b>
     <span class="small muted">${esc(ETATS_INVITE[s.etat] || s.etat)}${deck}</span>
     <span class="sim-gestes"><button type="button" class="btn sm" data-act="tSupprSiege" data-i="${i}">${t('commun.retirer')}</button></span>
@@ -130,6 +132,7 @@ function reglageSalon(el) {
   if (c === 'adresse') { S.table.adresse = el.value.trim(); scheduleSave(); return; }
   if (c === 'monDeck') S.table.deck = el.value;
   else if (c === 'deck') S.table.sieges[+el.dataset.i].deck = el.value;
+  else if (c === 'vieCubelet') S.table.cubeletVie = +el.value;
   else if (c === 'code') return;
   else if (typeof reglageInvite === 'function' && reglageInvite(c, el)) return;
   scheduleSave();
@@ -137,7 +140,7 @@ function reglageSalon(el) {
 }
 
 function ajouteSiegeIA() {
-  if (S.table.sieges.length >= 5) return;
+  if (S.table.sieges.length >= siegesEnPlusMax()) return;
   S.table.sieges.push({mode: 'ia', deck: sourcesDeDecks()[0][0]});
   scheduleSave();
   renduTable();

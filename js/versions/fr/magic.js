@@ -87,6 +87,7 @@ Object.assign(VERSION_FR, {
   'act.exilantBleues': {un: "en exilant {n} carte bleue", plusieurs: "en exilant {n} cartes bleues"},
   'act.emerge': "emerge, en sacrifiant {nom}",
   'act.passer': "Passer",
+  'act.enTerrain': "face cachée, en terrain",
   'act.jouer': "Jouer {nom}{suffixe}",
   'act.sacrifierMana': "Sacrifier {nom} : mana {mana}",
   'act.engagerMana': "Engager {nom} : mana {mana}",
@@ -141,6 +142,7 @@ Object.assign(VERSION_FR, {
   'cap.chiffrement': "Chiffrement",
   'cap.demonstration': "Démonstration",
   'carte.faceCachee': "Face cachée",
+  'carte.terrainCache': "Terrain face cachée",
   'carte.effet': "Effet",
   'carte.embleme': "Emblème",
 });

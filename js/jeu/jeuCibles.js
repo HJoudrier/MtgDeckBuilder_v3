@@ -47,10 +47,12 @@ function correspondObjet(P, o, d, src, ctrl, base) {
   if (d.non.length && d.non.some(t => c.types.includes(t))) return false;
   if (d.sousTypes.length && !d.sousTypes.some(s => c.sousTypes.includes(s))) return false;
   const tient = zone === 'champ' || zone === 'pile' ? o.ctrl : o.prop;
-  if (d.ctrl === 'vous' && tient !== ctrl) return false;
-  if (d.ctrl === 'adv' && tient === ctrl) return false;
-  if (d.proprio === 'vous' && o.prop !== ctrl) return false;
-  if (d.proprio === 'adv' && o.prop === ctrl) return false;
+  if (!estCommune(P, o)) {
+    if (d.ctrl === 'vous' && tient !== ctrl) return false;
+    if (d.ctrl === 'adv' && tient === ctrl) return false;
+    if (d.proprio === 'vous' && o.prop !== ctrl) return false;
+    if (d.proprio === 'adv' && o.prop === ctrl) return false;
+  }
   if (d.autre && src && o.id === src.id) return false;
   if (d.couleurs.length && !d.couleurs.some(k => c.couleurs.includes(k))) return false;
   if (d.nonCouleurs && d.nonCouleurs.some(k => c.couleurs.includes(k))) return false;

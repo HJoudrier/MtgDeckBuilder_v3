@@ -23,8 +23,8 @@ forgeEffet('RestartGame', ['RestrictFromZone', 'RestrictFromValid'], function* (
   /* Rien ne reste de la partie d'avant. */
   P.pile.length = 0; P.champ.length = 0; P.enAttente.length = 0; P.evts.length = 0; P.partis.length = 0; P.objets.clear();
   P.combat = null; P.effets = []; P.retardes = []; P.retours = []; P.horsPhase = []; P.monarque = null; P.entresTour = [];
-  P.joueurs.forEach(J => {
-    ZONES_JOUEUR.forEach(z => { J[z] = []; });
+  P.joueurs.forEach((J, i) => {
+    ZONES_JOUEUR.forEach(z => { J[z] = i && zoneCommune(P, z) ? P.joueurs[0][z] : []; });
     Object.assign(J, {vie: J.vieDepart, poison: 0, energie: 0, marqueurs: {}, pool: {W: 0, U: 0, B: 0, R: 0, G: 0, C: 0}, degatsCmd: {}, sortsTour: [], tours: 0,
       terrainsJoues: 0, piocheVide: false, elimine: false, raison: null});
     J.commandants.forEach(cid => { J.taxe[cid] = 0; });

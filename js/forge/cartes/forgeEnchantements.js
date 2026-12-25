@@ -93,7 +93,7 @@ FORGE_API.Mill.gen = (g => function* (P, t, env) {
   const avant = P.joueurs.map(J => new Set(J.cimetiere));
   yield* g(P, t, env);
   const l = empreinteDe(P, env.ctx, env.src);
-  P.joueurs.forEach((J, i) => J.cimetiere.filter(id => !avant[i].has(id)).forEach(id => retiensEmpreinte(l, id)));
+  porteurs(P, 'cimetiere').forEach(J => J.cimetiere.filter(id => !avant[J.i].has(id)).forEach(id => retiensEmpreinte(l, id)));
 })(FORGE_API.Mill.gen);
 
 /* —— Arcane Bombardment ————————————————————————————————————————— */

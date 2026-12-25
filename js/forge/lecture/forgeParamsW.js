@@ -58,7 +58,7 @@ proprieteJoueurEtendue = (g => function (P, j, p, ctrl, env) {
   /* Ramses : un joueur qu'une créature répondant au filtre a attaqué ce tour. */
   if ((m = /^wasAttackedThisTurnBy (.+)$/.exec(p))) {
     const src = env && env.src;
-    return [...P.champ, ...P.joueurs.flatMap(J => J.cimetiere)].map(id => obj(P, id))
+    return [...P.champ, ...porteurs(P, 'cimetiere').flatMap(J => J.cimetiere)].map(id => obj(P, id))
       .some(o => o && o.cibleTour && o.cibleTour.tour === P.tour && o.cibleTour.l.includes(j) && forgeValideObjet(P, o, m[1], src, ctrl, env, true));
   }
   /* Raphael : combien de fois la source a blessé ce joueur au combat ce tour. */

@@ -110,7 +110,7 @@ function couchesHorsChamp(P) {
   for (const x of L) {
     const t = x.s.t, mots = String(t.AddKeyword).split('&').map(k => k.trim());
     const zones = [...new Set(String(t.AffectedZone).split(',').flatMap(z => ZONES_ACCORD[z.trim()] || []))];
-    for (const J of P.joueurs) for (const z of zones) for (const id of J[z]) {
+    for (const z of zones) for (const J of porteurs(P, z)) for (const id of J[z]) {
       const o = obj(P, id);
       if (o && viseForge(P, x.src, statiquePourLancer(x.s), o)) voulu.set(id, [...(voulu.get(id) || []), ...mots]);
     }

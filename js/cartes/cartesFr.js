@@ -108,7 +108,7 @@ function traductionFr(nom, face) {
 }
 
 /* Les noms que le moteur donne lui-même à ce qui n'est pas une carte. */
-const NOMS_SPECIAUX = {'Face cachée': 'faceCachee', 'Effect': 'effet', 'Emblème': 'embleme'};
+const NOMS_SPECIAUX = {'Face cachée': 'faceCachee', 'Terrain caché': 'terrainCache', 'Effect': 'effet', 'Emblème': 'embleme'};
 
 /* Le nom à montrer : le français si on le connaît, l'anglais sinon. */
 function nomAffiche(nom) {

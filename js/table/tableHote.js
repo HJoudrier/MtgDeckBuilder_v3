@@ -98,6 +98,7 @@ function signePublic(P) {
 
 /* Le siège moteur d'une source choisie au salon : un deck de l'atelier, ou les fiches reçues d'un invité. */
 function siegeDeSource(s) {
+  if (s.cubelet && !s.fiches) return siegeCubelet(S.cubes[s.cubelet]);
   if (s.fiches) return siegeDepuisFiches(s.nom, s.fiches.format, s.fiches.cartes, s.fiches.commandants, s.fiches.comportements, s.fiches.reserve);
   const siege = siegeDeck(cleDeSource(s.deck));
   if (siege) siege.nom = s.nom || siege.nom;
@@ -121,13 +122,15 @@ async function commenceTable() {
   sources.forEach(s => { s.fiches = fichesDeSource(s); });
   /* Les visuels de toute la table, jetons et emblèmes compris, dès le début (js/interface/visuelsLocaux.js). */
   prechargeVisuelsTable(sources);
-  const sieges = sources.map(siegeDeSource);
-  if (sieges.some(x => !x || !x.cartes.length)) { toast(t('hote.siegeVide')); return; }
+  /* Au cubelet, le premier siège apporte le paquet de tous (js/jeu/jeuCommun.js). */
+  const commun = sources[0].cubelet ? {vie: vieCubelet()} : null;
+  const sieges = siegesCommuns(sources.map(siegeDeSource), commun);
+  if ((commun ? sieges.slice(0, 1) : sieges).some(x => !x || !x.cartes.length)) { toast(t('hote.siegeVide')); return; }
   const graine = (Date.now() ^ (Math.random() * 4294967296)) >>> 0;
   /* Le paiement du mana de chaque siège, rangé avec la partie : la reprise le rejoue à l'identique. */
   const mana = sources.map(s => reglageMana(s.mode));
-  TABLE.config = {graine, premier: graine % sieges.length, montre: true, montreCombat: true, mana};
-  TABLE.h = creePartie({graine, premier: graine % sieges.length, plafondTours: 60, journal: true, consigne: true, montre: true, montreCombat: true,
+  TABLE.config = {graine, premier: graine % sieges.length, montre: true, montreCombat: true, mana, commun};
+  TABLE.h = creePartie({graine, premier: graine % sieges.length, plafondTours: 60, journal: true, consigne: true, montre: true, montreCombat: true, commun,
     sieges: sieges.map((x, i) => ({...x, nom: sources[i].nom, ...mana[i]}))});
   TABLE.agents = sieges.map(() => ({humain: true}));
   sources.forEach((s, i) => {

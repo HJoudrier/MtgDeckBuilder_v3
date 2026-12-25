@@ -22,6 +22,7 @@ function retireDeLaPile(P, id) {
    modes, ses cibles. `null` si elle n'a pas de cible légale. */
 function* prepareDeclencheur(P, t) {
   const src = obj(P, t.src) || t.lki || null;
+  tientCommun(P, t.ctrl);
   const effets = yield* prepareEffets(P, t.ctrl, src, t.cap.effet, src ? src.def.couleurs : [], {declencheur: true, evt: t.evt});
   /* Sans cible légale, la capacité est retirée de la pile : on le dit, sinon on croit qu'elle ne s'est pas déclenchée. */
   if (!effets) { jn(P, 'jn.sansCibleLegale', {carte: src ? src.def.nom : msg('jn.uneCapacite')}); return null; }
@@ -60,6 +61,7 @@ function* resoudre(P, item) {
   P.suivi = new Map();
   P.lkis = new Map();
   noteResolution(P, item);
+  tientCommun(P, item.ctrl);
   const src = item.sort ? obj(P, item.id) : (obj(P, item.source) || item.lki);
   const couleurs = src ? (src.lki ? src.couleurs : src.def.couleurs) : [];
   let avait = false, reste = false;

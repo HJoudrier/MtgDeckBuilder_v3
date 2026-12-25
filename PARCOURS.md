@@ -1378,6 +1378,36 @@ sequenceDiagram
     EP->>UI: renderS() — couleurs, paires, cartes, drafts
 ```
 
+### 3.36 Jouer un cubelet
+
+De la page d'un cubelet. Il ne se drafte pas : son bouton installe le paquet commun dans le salon de « Jouer », à la place des decks.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant GC as gestesCube.js
+    participant CU as cubelet.js
+    participant SA as tableSalon.js
+    participant TH as tableHote.js
+    participant JC as jeuCommun.js
+    participant MO as moteur (js/jeu)
+
+    U->>GC: « Jouer » (cubeletJoue)
+    GC->>CU: joueCubelet(clé) — S.table.cubelet, quatre joueurs au plus
+    CU->>SA: la page « Jouer », sans choix de deck
+    U->>SA: « Commencer la partie »
+    SA->>TH: commenceTable()
+    TH->>CU: siegeCubelet(), fichesCubelet()
+    TH->>JC: siegesCommuns() — le premier siège apporte tout
+    TH->>MO: creePartie({commun})
+    loop chaque action, résolution, étape
+        MO->>JC: tientCommun(joueur) — les cartes communes sont à qui agit
+    end
+    U->>MO: poser une carte face cachée
+    MO->>JC: defTerrainCache()
+```
+
 ## 4. Ce qui périme quoi
 
 Un même clic coûte parfois rien, parfois la notation de vingt mille cartes. Trois mémos l'expliquent,

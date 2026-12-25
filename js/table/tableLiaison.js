@@ -36,7 +36,7 @@ function montreVideo(oui) { videoTable().classList.toggle('visible', !!oui); }
 
 /* Ajouter un siège d'invité : la caméra, puis l'offre et son QR. */
 async function ajouteInvite() {
-  if (S.table.sieges.length >= 5) return;
+  if (S.table.sieges.length >= siegesEnPlusMax()) return;
   const cle = 'i-' + Math.random().toString(36).slice(2, 8);
   S.table.sieges.push({mode: 'distant', cle});
   const s = {mode: 'distant', cle, nom: t('salon.invite'), jeton: jetonNeuf(), etat: 'preparation', arrets: arretsParDefaut()};

@@ -99,9 +99,10 @@ function fichesDeListe(nom, format, liste, commandants, res = []) {
   return {nom, format, cartes, commandants: cmds, reserve, comportements, manquantes};
 }
 
-/* Les fiches d'une source du salon : un deck, ou ce qu'un invité a envoyé. */
+/* Les fiches d'une source du salon : un deck, un cubelet, ou ce qu'un invité a envoyé. */
 function fichesDeSource(s) {
   if (s.fiches) return s.fiches;
+  if (s.cubelet) return fichesCubelet(S.cubes[s.cubelet]);
   return fichesDeDeck(cleDeSource(s.deck));
 }
 

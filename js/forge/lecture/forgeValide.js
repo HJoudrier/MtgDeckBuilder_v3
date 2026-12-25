@@ -144,10 +144,10 @@ function propObjet(P, o, c, p, src, ctrl, env) {
   /* Un effet (la zone de commandement) n'a pas de propriétaire : son contrôleur le tient. */
   const tient = o.zone === 'champ' || o.zone === 'pile' || o.zone === 'effet' || o.lki ? o.ctrl : o.prop;
   switch (p) {
-    case 'YouCtrl': return tient === ctrl;
-    case 'OppCtrl': case 'YouDontCtrl': return tient !== ctrl;
-    case 'YouOwn': return o.prop === ctrl;
-    case 'OppOwn': return o.prop !== ctrl;
+    case 'YouCtrl': return tient === ctrl || estCommune(P, o);
+    case 'OppCtrl': case 'YouDontCtrl': return tient !== ctrl || estCommune(P, o);
+    case 'YouOwn': return o.prop === ctrl || estCommune(P, o);
+    case 'OppOwn': return o.prop !== ctrl || estCommune(P, o);
     case 'Other': case 'StrictlyOther': return !src || o.id !== src.id;
     /* Une source partie (dernier état connu) reste la même carte : elle se reconnaît à son identifiant de carte, où qu'elle soit allée. */
     case 'Self': case 'StrictlySelf': return !!src && (o.id === src.id || (P && suit(P, src.id) === o.id) || (!!src.lki && src.cid != null && o.cid === src.cid));
@@ -196,7 +196,7 @@ function propObjet(P, o, c, p, src, ctrl, env) {
     case 'DefenderCtrl': return !!P && !!P.combat && !!src && P.combat.attaquants.has(src.id) && defenseurDe(P, P.combat.attaquants.get(src.id)) === tient;
     case 'faceDown': return !!o.faceCachee;
     case 'faceUp': return !o.faceCachee;
-    case 'YouDontOwn': return o.prop !== ctrl;
+    case 'YouDontOwn': return o.prop !== ctrl || estCommune(P, o);
     case 'RememberedPlayerCtrl': return !!(env && env.ctx && (env.ctx.memoJ || []).includes(tient));
     /* L'historique du tour (js/jeu/jeuHistorique.js). */
     case 'ThisTurnEntered': return !!P && o.entreTour === P.tour;

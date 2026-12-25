@@ -52,7 +52,7 @@ function objetsZone(P, zone) {
   if (zone === 'champ') return P.champ.map(id => obj(P, id)).filter(Boolean);
   if (zone === 'pile') return P.pile.filter(it => it.sort).map(it => obj(P, it.id)).filter(Boolean);
   const r = [];
-  P.joueurs.forEach(J => (J[zone] || []).forEach(id => { const o = obj(P, id); if (o) r.push(o); }));
+  porteurs(P, zone).forEach(J => (J[zone] || []).forEach(id => { const o = obj(P, id); if (o) r.push(o); }));
   return r;
 }
 

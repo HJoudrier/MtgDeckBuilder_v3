@@ -77,6 +77,8 @@ function apresDessous(main, k) {
 
 /* Garder (0) ou rendre (1) sa main. */
 function iaMulligan(P, q, ag) {
+  /* Au cubelet, toute carte fait un terrain : aucune main ne manque de mana. */
+  if (P.commun) return 0;
   const j = q.joueur, J = P.joueurs[j], n = q.extra.n;
   const def = id => obj(P, id).def, main = J.main.map(def), biblio = J.bibliotheque.map(def);
   const cmd = J.commandement.map(def).filter(d => !d.types.includes('land'));

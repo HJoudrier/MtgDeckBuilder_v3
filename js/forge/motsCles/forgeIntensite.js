@@ -32,7 +32,7 @@ function intensiteDe(P, o) {
 /* Tous les objets d'un joueur ou d'une table, où qu'ils soient : le champ, la pile et chaque zone de joueur. */
 function objetsPartout(P) {
   const ids = [...P.champ, ...P.pile.filter(it => it.sort).map(it => it.id)];
-  P.joueurs.forEach(J => ['main', 'bibliotheque', 'cimetiere', 'exil', 'commandement'].forEach(z => ids.push(...(J[z] || []))));
+  ['main', 'bibliotheque', 'cimetiere', 'exil', 'commandement'].forEach(z => porteurs(P, z).forEach(J => ids.push(...(J[z] || []))));
   return ids.map(id => obj(P, id)).filter(Boolean);
 }
 

@@ -30,7 +30,7 @@ function coutAutrePossibleB(P, j, o, c) {
   const J = P.joueurs[j];
   if (c.meule && J.bibliotheque.length < c.meule) return false;
   if (c.exileDessus && J.bibliotheque.length < c.exileDessus) return false;
-  if (c.exileTousCim && P.joueurs.reduce((s, K) => s + K.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.exileTousCim.desc, o, j)).length, 0) < c.exileTousCim.n) return false;
+  if (c.exileTousCim && porteurs(P, 'cimetiere').reduce((s, K) => s + K.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), c.exileTousCim.desc, o, j)).length, 0) < c.exileTousCim.n) return false;
   if (c.retireAny && marqueursRetirables(P, j, o, c) < c.retireAny.n) return false;
   if (c.exerce && (o.zone !== 'champ' || o.exerce)) return false;
   if (c.fletrit && !champDe(P, j).some(estCreature)) return false;
@@ -58,7 +58,7 @@ function* paieAutreB(P, j, o, c) {
     P.coutPaye = {...(P.coutPaye || {}), exiles: [...((P.coutPaye || {}).exiles || []), ...partis]};
   }
   if (c.exileTousCim) {
-    const ids = [].concat(...P.joueurs.map(K => K.cimetiere)).filter(id => id !== o.id && correspond(P, obj(P, id), c.exileTousCim.desc, o, j));
+    const ids = [].concat(...porteurs(P, 'cimetiere').map(K => K.cimetiere)).filter(id => id !== o.id && correspond(P, obj(P, id), c.exileTousCim.desc, o, j));
     (yield* choisitCartes(P, j, ids, c.exileTousCim.n, msg('qv.exilerUnCimetiere'))).forEach(id => deplace(P, id, 'exil'));
   }
   if (c.retireAny) {

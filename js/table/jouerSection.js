@@ -18,11 +18,11 @@ let COUV_JOUER = {cle: null, val: null};
 /* Ce que le moteur comprend du deck choisi, gardé sous la signature du deck,
    des comportements écrits à la main et des sources de cartes. */
 function couvertureDeMoi() {
-  const src = sourceDeMoi();
-  const cle = [src, signatureSource(src), signatureComportements(), CAT.date, CAT.cartes.length, SIM_CARTES.size,
+  const src = sourceDeMoi(), cub = cubeletDuSalon();
+  const cle = [...(cub ? [S.table.cubelet, cub.maj] : [src, signatureSource(src)]), signatureComportements(), CAT.date, CAT.cartes.length, SIM_CARTES.size,
     typeof FORGE !== 'undefined' ? FORGE.textes.size : 0].join('|');
   if (COUV_JOUER.cle !== cle) {
-    const siege = siegeSource(src);
+    const siege = cub ? siegeCubelet(cub) : siegeSource(src);
     COUV_JOUER = {cle, val: siege ? siege.couverture : null};
   }
   return COUV_JOUER.val;
@@ -38,7 +38,7 @@ function couvertureJouerHTML() {
       <span class="sim-gestes"><button type="button" class="btn sm" data-act="simComportement" data-carte="${esc(x.nom)}">${t('simSec.decrire')}</button></span>
     </div>`).join('');
   return `<div class="sim-bloc">
-    <h3>${t('jouer.couverture')}</h3>
+    <h3>${t(cubeletDuSalon() ? 'cubelet.couverture' : 'jouer.couverture')}</h3>
     <div class="row mb-2">${badgeCouverture(c.taux)}
       <span class="small">${t('simSec.bilan', {c: c.complete, p: c.partielle, i: c.injouable})}${c.manquantes.length ? ' · ' + t('simSec.inconnues', {n: c.manquantes.length}) : ''}</span></div>
     ${c.cartes.length ? `<details class="sim-couv"><summary class="small">${t('jouer.voirCartes', {n: c.cartes.length})}</summary>
@@ -51,7 +51,7 @@ function actionsJouerHTML() {
   const pret = salonPret();
   return `<div class="row">
       <button type="button" class="btn pri" data-act="tCommencer" ${pret ? '' : 'disabled'}>${t('salon.commencer')}</button>
-      <span class="small muted">${t('salon.commencerAide')}</span>
+      <span class="small muted">${t(cubeletDuSalon() ? 'cubelet.commencerAide' : 'salon.commencerAide')}</span>
     </div>
     <div class="row mt-3">
       <button type="button" class="btn" data-act="tRejoindre" title="${t('simSec.rejoindreAide')}">${t('simSec.rejoindre')}</button>

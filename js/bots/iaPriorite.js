@@ -174,6 +174,7 @@ function iaPriorite(P, q, ag) {
    pas. La recherche (js/bots/iaRecherche.js) y prend ses candidats. */
 function notesPriorite(P, j, actions, ag) {
   return actions.map((a, i) => {
+    if (a.k === 'terrain' && a.variante === 'cache') return [i, noteTerrainCache(P, j, a.id)];
     if (a.k === 'terrain') {
       const t = obj(P, a.id);
       return [i, 100 + scoreTerrain(P, j, a.variante === 'dos' ? {...t, def: t.def.dos} : t) - (a.variante === 'dos' ? 0.5 : 0)];

@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**3161 fonctions**, 730 modules, 4880 Ko de JavaScript.
+**3187 fonctions**, 733 modules, 4898 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -24,14 +24,14 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/fenetres.js`](#jsversionsfrfenetresjs) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 280 |
 | [`versions/fr/fenetres2.js`](#jsversionsfrfenetres2js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/fr/fenetres3.js`](#jsversionsfrfenetres3js) | Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
-| [`versions/fr/magic.js`](#jsversionsfrmagicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
+| [`versions/fr/magic.js`](#jsversionsfrmagicjs) | Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 149 |
 | [`versions/fr/moteur.js`](#jsversionsfrmoteurjs) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 338 |
 | [`versions/fr/moteur2.js`](#jsversionsfrmoteur2js) | Le dictionnaire français : les messages du moteur : journal, libellés, questions | 0 | 172 |
-| [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 240 |
-| [`versions/fr/tableLecture.js`](#jsversionsfrtablelecturejs) | Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 72 |
+| [`versions/fr/table.js`](#jsversionsfrtablejs) | Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu | 0 | 242 |
+| [`versions/fr/tableLecture.js`](#jsversionsfrtablelecturejs) | Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 73 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/fr/decksTrouves.js`](#jsversionsfrdeckstrouvesjs) | Le dictionnaire français : les préconstruits et le top cEDH | 0 | 46 |
-| [`versions/fr/cube.js`](#jsversionsfrcubejs) | Le dictionnaire français : les cubes et le draft | 0 | 150 |
+| [`versions/fr/cube.js`](#jsversionsfrcubejs) | Le dictionnaire français : les cubes et le draft | 0 | 174 |
 | [`versions/fr/epreuve.js`](#jsversionsfrepreuvejs) | Le dictionnaire français : le test d'un cube par des bots | 0 | 83 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversionsenanalyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
@@ -45,14 +45,14 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/fenetres.js`](#jsversionsenfenetresjs) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 280 |
 | [`versions/en/fenetres2.js`](#jsversionsenfenetres2js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 268 |
 | [`versions/en/fenetres3.js`](#jsversionsenfenetres3js) | Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, export, sauvegarde, synchronisation | 0 | 176 |
-| [`versions/en/magic.js`](#jsversionsenmagicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 147 |
+| [`versions/en/magic.js`](#jsversionsenmagicjs) | Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones | 0 | 149 |
 | [`versions/en/moteur.js`](#jsversionsenmoteurjs) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 338 |
 | [`versions/en/moteur2.js`](#jsversionsenmoteur2js) | Le dictionnaire anglais : les messages du moteur : journal, libellés, questions | 0 | 172 |
-| [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 240 |
-| [`versions/en/tableLecture.js`](#jsversionsentablelecturejs) | Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 72 |
+| [`versions/en/table.js`](#jsversionsentablejs) | Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu | 0 | 242 |
+| [`versions/en/tableLecture.js`](#jsversionsentablelecturejs) | Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 73 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`versions/en/decksTrouves.js`](#jsversionsendeckstrouvesjs) | Le dictionnaire anglais : les préconstruits et le top cEDH | 0 | 46 |
-| [`versions/en/cube.js`](#jsversionsencubejs) | Le dictionnaire anglais : les cubes et le draft | 0 | 150 |
+| [`versions/en/cube.js`](#jsversionsencubejs) | Le dictionnaire anglais : les cubes et le draft | 0 | 174 |
 | [`versions/en/epreuve.js`](#jsversionsenepreuvejs) | Le dictionnaire anglais : le test d'un cube par des bots | 0 | 83 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`graphe/effets.js`](#jsgrapheeffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
@@ -70,7 +70,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/cartes.js`](#jscartescartesjs) | La base de cartes et ses index | 23 | 250 |
 | [`graphe/liens.js`](#jsgrapheliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
 | [`socle/formats.js`](#jssocleformatsjs) | Les formats de jeu, et ce que chacun impose | 9 | 113 |
-| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 225 |
+| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 227 |
 | [`collection/collectionDates.js`](#jscollectioncollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 156 |
 | [`decks/decks.js`](#jsdecksdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 204 |
 | [`decks/archetypesSets.js`](#jsdecksarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 175 |
@@ -96,19 +96,20 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/forgeScript.js`](#jsforgeforgescriptjs) | Lire un script de carte de Forge | 9 | 133 |
 | [`forge/forgeCouverture.js`](#jsforgeforgecouverturejs) | Ce qu'une carte de Forge demande au moteur | 9 | 206 |
 | [`jeu/jeuHasard.js`](#jsjeujeuhasardjs) | Le hasard semé du moteur | 5 | 52 |
-| [`jeu/jeuEtat.js`](#jsjeujeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 255 |
+| [`jeu/jeuEtat.js`](#jsjeujeuetatjs) | Une partie : ses joueurs, ses objets, ses zones | 20 | 258 |
+| [`jeu/jeuCommun.js`](#jsjeujeucommunjs) | Un seul paquet pour toute la table : le cubelet | 8 | 71 |
 | [`jeu/jeuGestes.js`](#jsjeujeugestesjs) | Les gestes qui font un évènement : engager, dégager, | 4 | 55 |
 | [`jeu/jeuHistorique.js`](#jsjeujeuhistoriquejs) | Ce qui s'est passé ce tour | 5 | 80 |
 | [`jeu/jeuCaracteristiques.js`](#jsjeujeucaracteristiquesjs) | Ce qu'un permanent est en ce moment | 14 | 215 |
-| [`jeu/jeuCibles.js`](#jsjeujeuciblesjs) | Juger un objet contre un descripteur | 13 | 175 |
+| [`jeu/jeuCibles.js`](#jsjeujeuciblesjs) | Juger un objet contre un descripteur | 13 | 177 |
 | [`jeu/jeuMana.js`](#jsjeujeumanajs) | La réserve de mana, et le paiement automatique | 13 | 286 |
 | [`jeu/jeuManaChoix.js`](#jsjeujeumanachoixjs) | Choisir quel mana de la réserve paie le générique | 2 | 48 |
 | [`jeu/jeuOpsA.js`](#jsjeujeuopsajs) | Exécuter les opérations : références, dégâts, vie, | 11 | 233 |
 | [`jeu/jeuOpsB.js`](#jsjeujeuopsbjs) | Exécuter les opérations : jetons, marqueurs, pompes, | 4 | 207 |
 | [`jeu/jeuDeclencheurs.js`](#jsjeujeudeclencheursjs) | Des évènements aux capacités déclenchées | 7 | 152 |
 | [`jeu/jeuEtatsDeJeu.js`](#jsjeujeuetatsdejeujs) | Les actions d'état, et un joueur qui perd | 4 | 109 |
-| [`jeu/jeuLancer.js`](#jsjeujeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 288 |
-| [`jeu/jeuActions.js`](#jsjeujeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 294 |
+| [`jeu/jeuLancer.js`](#jsjeujeulancerjs) | Ce qu'un joueur peut faire de sa priorité, et le faire | 13 | 291 |
+| [`jeu/jeuActions.js`](#jsjeujeuactionsjs) | Exécuter une action choisie à la priorité | 7 | 296 |
 | [`jeu/jeuEquipe.js`](#jsjeujeuequipejs) | Équiper | 1 | 28 |
 | [`jeu/jeuVariantes.js`](#jsjeujeuvariantesjs) | Les autres façons de lancer et de payer | 12 | 234 |
 | [`jeu/jeuConvocation.js`](#jsjeujeuconvocationjs) | Payer autrement qu'en mana | 6 | 89 |
@@ -123,12 +124,12 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`jeu/jeuFacesB.js`](#jsjeujeufacesbjs) | Les faces, suite : jour et nuit, loups-garous, | 7 | 75 |
 | [`jeu/jeuPermis.js`](#jsjeujeupermisjs) | Jouer une carte depuis une autre zone | 9 | 103 |
 | [`jeu/jeuPrepare.js`](#jsjeujeupreparejs) | Lancer le sort d'une créature préparée | 2 | 38 |
-| [`jeu/jeuPile.js`](#jsjeujeupilejs) | La priorité, la pile, la résolution | 5 | 160 |
+| [`jeu/jeuPile.js`](#jsjeujeupilejs) | La priorité, la pile, la résolution | 5 | 162 |
 | [`jeu/jeuCombat.js`](#jsjeujeucombatjs) | Attaquants, bloqueurs, dégâts de combat | 16 | 283 |
 | [`jeu/jeuRepartition.js`](#jsjeujeurepartitionjs) | Répartir des blessures : celui qui les inflige décide | 2 | 46 |
 | [`jeu/jeuSeries.js`](#jsjeujeuseriesjs) | Chaque joueur, à la fin de son tour | 2 | 42 |
 | [`jeu/jeuBilan.js`](#jsjeujeubilanjs) | Ce qu'une partie de la table retient d'elle-même | 3 | 41 |
-| [`jeu/jeuTour.js`](#jsjeujeutourjs) | Les étapes d'un tour | 6 | 137 |
+| [`jeu/jeuTour.js`](#jsjeujeutourjs) | Les étapes d'un tour | 6 | 138 |
 | [`jeu/jeuPartie.js`](#jsjeujeupartiejs) | Une partie, du mélange à la fin | 4 | 79 |
 | [`jeu/jeuPilote.js`](#jsjeujeupilotejs) | Dérouler une partie, question après question | 6 | 99 |
 | [`jeu/jeuCopie.js`](#jsjeujeucopiejs) | Copier une partie, et la reprendre | 7 | 118 |
@@ -142,7 +143,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/lecture/forgeDefini.js`](#jsforgelectureforgedefinijs) | Ce que `Defined$` désigne | 8 | 183 |
 | [`forge/lecture/forgeDesignations.js`](#jsforgelectureforgedesignationsjs) | Ce que Forge désigne encore : des joueurs | 5 | 117 |
 | [`forge/regles/forgeCout.js`](#jsforgereglesforgecoutjs) | Lire un coût de Forge | 3 | 156 |
-| [`forge/regles/forgeEffetsA.js`](#jsforgereglesforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 260 |
+| [`forge/regles/forgeEffetsA.js`](#jsforgereglesforgeeffetsajs) | Exécuter une capacité de Forge : le registre, et les | 8 | 261 |
 | [`forge/regles/forgeChaque.js`](#jsforgereglesforgechaquejs) | « Search for a Forest card and a Plains card » | 2 | 26 |
 | [`forge/forgeExecute.js`](#jsforgeforgeexecutejs) | La porte des effets de Forge : `executeForge()` | 6 | 173 |
 | [`forge/regles/forgeEffetsB.js`](#jsforgereglesforgeeffetsbjs) | Les effets de Forge : regarder la bibliothèque, | 7 | 268 |
@@ -532,12 +533,13 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`forge/regles/forgeSousPartie.js`](#jsforgereglesforgesouspartiejs) | Une partie dans la partie | 3 | 58 |
 | [`bots/iaValeur.js`](#jsbotsiavaleurjs) | Ce que vaut une carte, un permanent, un adversaire | 8 | 85 |
 | [`bots/iaChoix.js`](#jsbotsiachoixjs) | Les choix du joueur automatique hors de la priorité | 7 | 132 |
-| [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 229 |
+| [`bots/iaPriorite.js`](#jsbotsiaprioritejs) | Ce que le joueur automatique fait de sa priorité | 12 | 230 |
+| [`bots/iaCubelet.js`](#jsbotsiacubeletjs) | Quelle carte poser en terrain, au cubelet | 1 | 23 |
 | [`bots/iaActiveurs.js`](#jsbotsiaactiveursjs) | L'IA et les capacités que tout joueur peut activer | 0 | 12 |
 | [`bots/iaCombat.js`](#jsbotsiacombatjs) | Attaquer et bloquer, pour le joueur automatique | 6 | 95 |
 | [`bots/iaEvaluation.js`](#jsbotsiaevaluationjs) | Ce que vaut une position | 6 | 92 |
 | [`bots/iaCombatCalcul.js`](#jsbotsiacombatcalculjs) | Le combat calculé | 10 | 208 |
-| [`bots/iaMulligan.js`](#jsbotsiamulliganjs) | Garder sa main, ou non, par tirages | 5 | 95 |
+| [`bots/iaMulligan.js`](#jsbotsiamulliganjs) | Garder sa main, ou non, par tirages | 5 | 97 |
 | [`bots/iaAgent.js`](#jsbotsiaagentjs) | Un joueur automatique | 2 | 51 |
 | [`bots/iaRecherche.js`](#jsbotsiarecherchejs) | Essayer ses coups avant de les jouer | 4 | 95 |
 | [`interface/symboles.js`](#jsinterfacesymbolesjs) | Les symboles de mana | 7 | 72 |
@@ -619,7 +621,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`interface/ficheParcours.js`](#jsinterfaceficheparcoursjs) | Ouvrir une fiche, et feuilleter la liste d'où elle vient | 4 | 117 |
 | [`simulation/simCartes.js`](#jssimulationsimcartesjs) | D'un nom de carte à sa fiche de jeu | 10 | 132 |
 | [`simulation/simSources.js`](#jssimulationsimsourcesjs) | Ce qui peut s'asseoir à un siège de la simulation | 9 | 50 |
-| [`simulation/simPreparation.js`](#jssimulationsimpreparationjs) | D'un deck à un siège de table | 14 | 149 |
+| [`simulation/simPreparation.js`](#jssimulationsimpreparationjs) | D'un deck à un siège de table | 14 | 150 |
 | [`simulation/simStats.js`](#jssimulationsimstatsjs) | Ce qu'on retient d'une partie, et d'un lot | 8 | 130 |
 | [`simulation/simIncertitude.js`](#jssimulationsimincertitudejs) | Ce qu'un chiffre d'un lot vaut vraiment | 6 | 55 |
 | [`simulation/simDetails.js`](#jssimulationsimdetailsjs) | La durée des parties, et ce qui les décide tôt | 5 | 74 |
@@ -653,21 +655,22 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenetres/fenParametres.js`](#jsfenetresfenparametresjs) | Fenêtre « Paramètres » | 10 | 139 |
 | [`fenetres/fenBudget.js`](#jsfenetresfenbudgetjs) | Fenêtre « Budget » | 6 | 105 |
 | [`fenetres/fenDeck.js`](#jsfenetresfendeckjs) | Fenêtre « Configuration du deck » | 10 | 238 |
-| [`cube/cubePlan.js`](#jscubecubeplanjs) | Ce qu'un cube doit contenir | 6 | 86 |
-| [`cube/cubeVivier.js`](#jscubecubevivierjs) | Les cartes où un cube puise, et ce qu'elles valent | 8 | 123 |
+| [`cube/cubePlan.js`](#jscubecubeplanjs) | Ce qu'un cube doit contenir | 6 | 88 |
+| [`cube/cubeVivier.js`](#jscubecubevivierjs) | Les cartes où un cube puise, et ce qu'elles valent | 8 | 124 |
+| [`cube/cubelet.js`](#jscubecubeletjs) | Le cubelet : un cube qui se joue sans draft | 15 | 93 |
 | [`cube/cubeGenere.js`](#jscubecubegenerejs) | Composer un cube | 11 | 151 |
-| [`cube/cubes.js`](#jscubecubesjs) | Les cubes de l'atelier | 16 | 160 |
+| [`cube/cubes.js`](#jscubecubesjs) | Les cubes de l'atelier | 16 | 164 |
 | [`cube/draft.js`](#jscubedraftjs) | Le draft : les boosters, et leur passage de main en main | 8 | 79 |
 | [`cube/draftBots.js`](#jscubedraftbotsjs) | Ce qu'un bot prend dans un booster | 4 | 50 |
 | [`cube/draftDeck.js`](#jscubedraftdeckjs) | Des cartes draftées à un deck de quarante | 8 | 96 |
-| [`cube/cubeSection.js`](#jscubecubesectionjs) | La page « Cubes » : la liste, puis un cube ouvert | 13 | 136 |
-| [`cube/draftSection.js`](#jscubedraftsectionjs) | Le draft à l'écran | 9 | 99 |
+| [`cube/cubeSection.js`](#jscubecubesectionjs) | La page « Cubes » : la liste, puis un cube ouvert | 14 | 144 |
+| [`cube/draftSection.js`](#jscubedraftsectionjs) | Le draft à l'écran | 9 | 100 |
 | [`cube/epreuve.js`](#jscubeepreuvejs) | Mettre un cube à l'épreuve : des drafts de bots, puis des duels | 10 | 122 |
 | [`cube/epreuveBilan.js`](#jscubeepreuvebilanjs) | Ce qu'une épreuve retient, et ce qu'on en déduit | 13 | 126 |
 | [`cube/epreuveStockage.js`](#jscubeepreuvestockagejs) | Les épreuves gardées, une par cube | 7 | 45 |
 | [`cube/epreuveSection.js`](#jscubeepreuvesectionjs) | L'épreuve d'un cube à l'écran | 15 | 105 |
 | [`fenetres/fenGenere.js`](#jsfenetresfengenerejs) | Fenêtre « Générer un deck » | 6 | 109 |
-| [`fenetres/fenCube.js`](#jsfenetresfencubejs) | Les fenêtres du cube | 13 | 167 |
+| [`fenetres/fenCube.js`](#jsfenetresfencubejs) | Les fenêtres du cube | 13 | 172 |
 | [`fenetres/fenEpreuve.js`](#jsfenetresfenepreuvejs) | Préparer l'épreuve d'un cube | 3 | 40 |
 | [`fenetres/fenFiltres.js`](#jsfenetresfenfiltresjs) | Fenêtre « Filtres » | 10 | 215 |
 | [`fenetres/fenAffichage.js`](#jsfenetresfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 186 |
@@ -679,7 +682,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenetres/fenJournal.js`](#jsfenetresfenjournaljs) | Revoir une partie d'un lot | 2 | 41 |
 | [`decks/gestesDecks.js`](#jsdecksgestesdecksjs) | Les gestes des decks | 3 | 188 |
 | [`decks/gestesTrouves.js`](#jsdecksgestestrouvesjs) | Les gestes des préconstruits et du top cEDH | 2 | 48 |
-| [`cube/gestesCube.js`](#jscubegestescubejs) | Les gestes du cube et du draft | 4 | 96 |
+| [`cube/gestesCube.js`](#jscubegestescubejs) | Les gestes du cube et du draft | 4 | 99 |
 | [`collection/gestesStats.js`](#jscollectiongestesstatsjs) | Les gestes de la page Statistiques et du générateur | 2 | 29 |
 | [`collection/gestesAcquisition.js`](#jscollectiongestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
 | [`decks/gestesVue.js`](#jsdecksgestesvuejs) | Les gestes qui règlent la vue | 1 | 118 |
@@ -700,7 +703,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`table/liaisonCode.js`](#jstableliaisoncodejs) | Ce que les deux QR codes transportent, au plus court | 10 | 127 |
 | [`table/liaisonSdp.js`](#jstableliaisonsdpjs) | Lire une description WebRTC, en rebâtir une | 5 | 75 |
 | [`table/liaison.js`](#jstableliaisonjs) | Deux navigateurs reliés sans serveur | 7 | 114 |
-| [`table/tableHote.js`](#jstabletablehotejs) | La partie que ce navigateur héberge | 20 | 267 |
+| [`table/tableHote.js`](#jstabletablehotejs) | La partie que ce navigateur héberge | 20 | 270 |
 | [`interface/visuels.js`](#jsinterfacevisuelsjs) | Le visuel de chaque face, par son nom | 12 | 143 |
 | [`interface/visuelsLocaux.js`](#jsinterfacevisuelslocauxjs) | Les visuels gardés sur l'appareil, et chargés d'avance | 12 | 167 |
 | [`cartes/cartesFr.js`](#jscartescartesfrjs) | Les cartes en français : nom, type et texte imprimés | 15 | 193 |
@@ -732,11 +735,11 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`table/tableSons.js`](#jstabletablesonsjs) | Les sons et les vibrations de la table | 7 | 128 |
 | [`table/tableRessenti.js`](#jstabletableressentijs) | Ce qu'on entend et ce qu'on sent, d'une vue à la | 3 | 66 |
 | [`table/tableMouvements.js`](#jstabletablemouvementsjs) | Les cartes voyagent | 11 | 138 |
-| [`table/tableSalon.js`](#jstabletablesalonjs) | Le salon : qui s'assoit à la table, avec quel deck | 16 | 164 |
+| [`table/tableSalon.js`](#jstabletablesalonjs) | Le salon : qui s'assoit à la table, avec quel deck | 16 | 167 |
 | [`table/jouerSection.js`](#jstablejouersectionjs) | La page « Jouer » : une nouvelle partie | 4 | 82 |
 | [`table/tableLiaison.js`](#jstabletableliaisonjs) | Les invités de l'hôte | 23 | 188 |
 | [`table/tableInvite.js`](#jstabletableinvitejs) | Rejoindre la table d'un autre | 14 | 139 |
-| [`table/tableReprise.js`](#jstabletablereprisejs) | Reprendre une partie après un rechargement | 4 | 71 |
+| [`table/tableReprise.js`](#jstabletablereprisejs) | Reprendre une partie après un rechargement | 5 | 76 |
 | [`table/tableAnnuler.js`](#jstabletableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenetres/fenArrets.js`](#jsfenetresfenarretsjs) | Les arrêts de la table | 5 | 55 |
 | [`table/gestesTable.js`](#jstablegestestablejs) | Les gestes de la table interactive | 6 | 118 |
@@ -821,7 +824,7 @@ Le dictionnaire français : les fenêtres : affichage, filtres, fiche, import, e
 
 ## js/versions/fr/magic.js
 
-Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 147 lignes, 5.6 Ko.*
+Le dictionnaire français : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 149 lignes, 5.7 Ko.*
 
 ## js/versions/fr/moteur.js
 
@@ -833,11 +836,11 @@ Le dictionnaire français : les messages du moteur : journal, libellés, questio
 
 ## js/versions/fr/table.js
 
-Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 240 lignes, 11 Ko.*
+Le dictionnaire français : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 242 lignes, 11 Ko.*
 
 ## js/versions/fr/tableLecture.js
 
-Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 72 lignes, 3.1 Ko.*
+Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 73 lignes, 3.1 Ko.*
 
 ## js/versions/fr/statsProfil.js
 
@@ -849,7 +852,7 @@ Le dictionnaire français : les préconstruits et le top cEDH. *0 fonctions, 46 
 
 ## js/versions/fr/cube.js
 
-Le dictionnaire français : les cubes et le draft. *0 fonctions, 150 lignes, 8.5 Ko.*
+Le dictionnaire français : les cubes et le draft. *0 fonctions, 174 lignes, 10 Ko.*
 
 ## js/versions/fr/epreuve.js
 
@@ -905,7 +908,7 @@ Le dictionnaire anglais : les fenêtres : affichage, filtres, fiche, import, exp
 
 ## js/versions/en/magic.js
 
-Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 147 lignes, 5.3 Ko.*
+Le dictionnaire anglais : le vocabulaire de Magic : mots-clés, types, étapes, zones. *0 fonctions, 149 lignes, 5.4 Ko.*
 
 ## js/versions/en/moteur.js
 
@@ -917,11 +920,11 @@ Le dictionnaire anglais : les messages du moteur : journal, libellés, questions
 
 ## js/versions/en/table.js
 
-Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 240 lignes, 10 Ko.*
+Le dictionnaire anglais : la table de jeu : salon, ligne de front, questions, menu. *0 fonctions, 242 lignes, 10 Ko.*
 
 ## js/versions/en/tableLecture.js
 
-Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 72 lignes, 2.9 Ko.*
+Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan. *0 fonctions, 73 lignes, 2.9 Ko.*
 
 ## js/versions/en/statsProfil.js
 
@@ -933,7 +936,7 @@ Le dictionnaire anglais : les préconstruits et le top cEDH. *0 fonctions, 46 li
 
 ## js/versions/en/cube.js
 
-Le dictionnaire anglais : les cubes et le draft. *0 fonctions, 150 lignes, 7.8 Ko.*
+Le dictionnaire anglais : les cubes et le draft. *0 fonctions, 174 lignes, 9.5 Ko.*
 
 ## js/versions/en/epreuve.js
 
@@ -1252,7 +1255,7 @@ Les formats de jeu, et ce que chacun impose. *9 fonctions, 113 lignes, 7.5 Ko.*
 
 ## js/socle/etat.js
 
-État global de l'application & utilitaires. *1 fonctions, 225 lignes, 14 Ko.*
+État global de l'application & utilitaires. *1 fonctions, 227 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1770,7 +1773,7 @@ Le hasard semé du moteur. *5 fonctions, 52 lignes, 1.8 Ko.*
 
 ## js/jeu/jeuEtat.js
 
-Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 255 lignes, 13 Ko.*
+Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 258 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1798,6 +1801,26 @@ Une partie : ses joueurs, ses objets, ses zones. *20 fonctions, 255 lignes, 13 K
 | Donnée | Rôle |
 |---|---|
 | `ZONES_JOUEUR` | — |
+
+## js/jeu/jeuCommun.js
+
+Un seul paquet pour toute la table : le cubelet. *8 fonctions, 71 lignes, 3.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `zoneCommune(P, z)` | Cette zone est-elle la même pour tous ? |
+| `estCommune(P, o)` | Une carte qui n'est à personne en particulier : « a card in your graveyard » et « in an opponent's graveyard » la désignent aussi bien l'un que l'autre. |
+| `porteurs(P, z)` | Les joueurs chez qui lire une zone quand on les parcourt tous : un seul quand elle est commune, sinon chaque carte y compterait autant de fois qu'il y a de joueurs. |
+| `tientCommun(P, j)` | Les cartes communes passent à qui agit : il pioche, lance ou ressort les siennes. |
+| `proprietaireApres(P, o, depuis)` | À qui est une carte qui change de zone : à qui agit quand elle sort d'une zone commune, au même que devant sinon. |
+| `defTerrainCache()` | — |
+| `terrainsCaches(P, j)` | Les cartes de la main que `j` peut poser en terrain. |
+| `siegesCommuns(sieges, commun)` | Les sièges d'une partie à paquet commun : le premier apporte les cartes, les autres viennent les mains vides, et tous partent des mêmes points de vie. |
+
+| Donnée | Rôle |
+|---|---|
+| `ZONES_COMMUNES` | — |
+| `TERRAIN_CACHE` | Le terrain qu'est n'importe quelle carte posée face cachée : non de base, les cinq types, un mana au choix. |
 
 ## js/jeu/jeuGestes.js
 
@@ -1845,7 +1868,7 @@ Ce qu'un permanent est en ce moment. *14 fonctions, 215 lignes, 12 Ko.*
 
 ## js/jeu/jeuCibles.js
 
-Juger un objet contre un descripteur. *13 fonctions, 175 lignes, 8.8 Ko.*
+Juger un objet contre un descripteur. *13 fonctions, 177 lignes, 8.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1970,7 +1993,7 @@ Les actions d'état, et un joueur qui perd. *4 fonctions, 109 lignes, 5.1 Ko.*
 
 ## js/jeu/jeuLancer.js
 
-Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 288 lignes, 19 Ko.*
+Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 291 lignes, 19 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -1994,7 +2017,7 @@ Ce qu'un joueur peut faire de sa priorité, et le faire. *13 fonctions, 288 lign
 
 ## js/jeu/jeuActions.js
 
-Exécuter une action choisie à la priorité. *7 fonctions, 294 lignes, 17 Ko.*
+Exécuter une action choisie à la priorité. *7 fonctions, 296 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2241,7 +2264,7 @@ Lancer le sort d'une créature préparée. *2 fonctions, 38 lignes, 1.8 Ko.*
 
 ## js/jeu/jeuPile.js
 
-La priorité, la pile, la résolution. *5 fonctions, 160 lignes, 9.4 Ko.*
+La priorité, la pile, la résolution. *5 fonctions, 162 lignes, 9.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2314,7 +2337,7 @@ Ce qu'une partie de la table retient d'elle-même. *3 fonctions, 41 lignes, 2.1 
 
 ## js/jeu/jeuTour.js
 
-Les étapes d'un tour. *6 fonctions, 137 lignes, 5.9 Ko.*
+Les étapes d'un tour. *6 fonctions, 138 lignes, 5.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -2556,7 +2579,7 @@ Lire un coût de Forge. *3 fonctions, 156 lignes, 9.5 Ko.*
 
 ## js/forge/regles/forgeEffetsA.js
 
-Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 260 lignes, 17 Ko.*
+Exécuter une capacité de Forge : le registre, et les. *8 fonctions, 261 lignes, 17 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6652,7 +6675,7 @@ Les choix du joueur automatique hors de la priorité. *7 fonctions, 132 lignes, 
 
 ## js/bots/iaPriorite.js
 
-Ce que le joueur automatique fait de sa priorité. *12 fonctions, 229 lignes, 11 Ko.*
+Ce que le joueur automatique fait de sa priorité. *12 fonctions, 230 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6668,6 +6691,18 @@ Ce que le joueur automatique fait de sa priorité. *12 fonctions, 229 lignes, 11
 | `regenUtile(P, j, o)` | Une régénération sert-elle maintenant : la créature est au combat, ou un sort adverse au sommet de la pile pourrait la détruire ? |
 | `scoreLancer(P, j, a)` | Ce que vaut une façon de lancer : le kicker seulement s'il change l'effet, le rachat parce qu'il rend la carte, l'évocation faute de mieux. |
 | `noteActivation(P, a, ag, i)` | Compter les activations d'une capacité dans le tour, pour qu'une capacité gratuite ne soit pas activée sans fin. |
+
+## js/bots/iaCubelet.js
+
+Quelle carte poser en terrain, au cubelet. *1 fonctions, 23 lignes, 1.3 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `noteTerrainCache(P, j, id)` | Ce que vaut de poser cette carte face cachée. |
+
+| Donnée | Rôle |
+|---|---|
+| `TERRAINS_CUBELET_MIN` | En dessous, on pose toujours : une main qui ne lance rien ne vaut rien. |
 
 ## js/bots/iaActiveurs.js
 
@@ -6728,7 +6763,7 @@ Le combat calculé. *10 fonctions, 208 lignes, 11 Ko.*
 
 ## js/bots/iaMulligan.js
 
-Garder sa main, ou non, par tirages. *5 fonctions, 95 lignes, 4.6 Ko.*
+Garder sa main, ou non, par tirages. *5 fonctions, 97 lignes, 4.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8129,7 +8164,7 @@ Ce qui peut s'asseoir à un siège de la simulation. *9 fonctions, 50 lignes, 2.
 
 ## js/simulation/simPreparation.js
 
-D'un deck à un siège de table. *14 fonctions, 149 lignes, 7.8 Ko.*
+D'un deck à un siège de table. *14 fonctions, 150 lignes, 7.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8141,7 +8176,7 @@ D'un deck à un siège de table. *14 fonctions, 149 lignes, 7.8 Ko.*
 | `siegeDepuisFiches(nom, format, cartes, commandants, comportements, reserve = [])` | Un siège bâti sur les fiches qu'un invité a envoyées : l'hôte ne lit ni son `S` ni son archive, il joue les cartes telles que l'invité les connaît, avec les comportements que l'invité a… |
 | `fichesDeDeck(cle)` | Les fiches d'un deck de l'atelier, telles qu'un invité les envoie à l'hôte : la liste, le commandant, et les comportements écrits à la main pour ces cartes-là seulement. |
 | `fichesDeListe(nom, format, liste, commandants, res = [])` | Les fiches d'une liste `[[nom, quantité]]` et de ses commandants. |
-| `fichesDeSource(s)` | Les fiches d'une source du salon : un deck, ou ce qu'un invité a envoyé. |
+| `fichesDeSource(s)` | Les fiches d'une source du salon : un deck, un cubelet, ou ce qu'un invité a envoyé. |
 | `reserveDuDeck(d)` | — |
 | `siegeDeck(cle)` | Le siège d'un deck de l'atelier. Son commandant ne joue comme tel que si le format en a un. |
 | `nomsManquants(cfg)` | Les noms qu'aucune source ne connaît encore, pour toute une table. |
@@ -8732,11 +8767,11 @@ Fenêtre « Configuration du deck ». *10 fonctions, 238 lignes, 12 Ko.*
 
 ## js/cube/cubePlan.js
 
-Ce qu'un cube doit contenir. *6 fonctions, 86 lignes, 4.8 Ko.*
+Ce qu'un cube doit contenir. *6 fonctions, 88 lignes, 5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
-| `planCube(taille)` | Le nombre de cartes de chaque section. Ce qui ne se divise pas par cinq va aux incolores, que toutes les couleurs jouent. |
+| `planCube(taille, genre)` | Le nombre de cartes de chaque section. Ce qui ne se divise pas par cinq va aux incolores, que toutes les couleurs jouent. |
 | `cubeTexte(card)` | Les rappels entre parenthèses expliquent un mot-clé : les lire ferait passer toute carte à lien de vie pour une carte de plus, et le vol pour ses bloqueurs. |
 | `pairePour(a, b)` | La paire de deux couleurs, sous le nom qu'elle porte dans `CUBE_PAIRES`. |
 | `sectionCube(card)` | La section où une carte se range : son identité plutôt que son coût, car un artefact qui ne sert qu'au rouge n'est pas une carte pour tous. |
@@ -8757,7 +8792,7 @@ Ce qu'un cube doit contenir. *6 fonctions, 86 lignes, 4.8 Ko.*
 
 ## js/cube/cubeVivier.js
 
-Les cartes où un cube puise, et ce qu'elles valent. *8 fonctions, 123 lignes, 6.4 Ko.*
+Les cartes où un cube puise, et ce qu'elles valent. *8 fonctions, 124 lignes, 6.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8767,8 +8802,8 @@ Les cartes où un cube puise, et ce qu'elles valent. *8 fonctions, 123 lignes, 6
 | `ficheCube(card)` | — |
 | `rareteCube(card)` | L'initiale de rareté d'une carte, ou rien si personne ne la connaît. |
 | `rareteCubeOK(r, raretes)` | `raretes` : les initiales admises, collées (« cu ») ; vide, toutes. |
-| `vivierCollection(raretes)` | Les cartes de la collection qui peuvent entrer dans le cube. |
-| `vivierArchive(plan, {raretes, budget, taille})` | Les cartes de l'archive : analyser les trente mille prendrait une minute, et la plupart n'ont aucune chance. |
+| `vivierCollection(raretes, admet = cubeAdmet)` | Les cartes de la collection qui peuvent entrer dans le cube. |
+| `vivierArchive(plan, o)` | Les cartes de l'archive : analyser les trente mille prendrait une minute, et la plupart n'ont aucune chance. |
 
 | Donnée | Rôle |
 |---|---|
@@ -8776,9 +8811,39 @@ Les cartes où un cube puise, et ce qu'elles valent. *8 fonctions, 123 lignes, 6
 | `CUBE_HORS_TYPE` | — |
 | `CUBE_FICHES` | Le portrait d'une carte tel que le cube et le draft la lisent : sa section, sa paire, sa courbe, les archétypes qu'elle sert, sa valeur. |
 
+## js/cube/cubelet.js
+
+Le cubelet : un cube qui se joue sans draft. *15 fonctions, 93 lignes, 5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `estCubelet(c)` | — |
+| `cubeletAdmet(type, texte, sobre)` | Une carte admise dans un cubelet. `sobre` : sans rien d'autre à poser sur la table. |
+| `admissionCube(o)` | Ce qu'un cube admet, selon son genre. |
+| `jouerCubeletHTML(cle, n, classe = 'btn sm')` | Le bouton qui remplace le draft et son test. |
+| `reglesCubeletHTML()` | Les règles, dites sur la page : elles ne sont écrites dans aucun livret. |
+| `cubeletDuSalon()` | Le cubelet installé dans le salon, ou `null` : la table joue alors des decks. |
+| `siegesEnPlusMax()` | Combien de sièges la table offre en plus du sien. |
+| `vieCubelet()` | — |
+| `joueCubelet(cle)` | Installer un cubelet à la table. Les sièges de la dernière partie restent, à concurrence de quatre joueurs. |
+| `quitteCubelet()` | Rendre la table aux decks. |
+| `listeCubelet(c)` | — |
+| `siegeCubelet(c)` | Le siège qui apporte le paquet commun, et ce que le moteur en comprend. |
+| `fichesCubelet(c)` | Les fiches du paquet, qu'une partie rangée garde pour se rejouer sans le cube. |
+| `fichesSansCarte()` | Un siège automatique n'apporte rien. |
+| `salonCubeletHTML(c)` | La place du deck, au salon : le cubelet, les points de vie, et la sortie. |
+
+| Donnée | Rôle |
+|---|---|
+| `CUBELET_TAILLE` | — |
+| `CUBELET_VIES` | — |
+| `CUBELET_JOUEURS` | — |
+| `CUBELET_HORS_TEXTE` | Ce qui ne sert à rien quand le paquet n'a pas un terrain et qu'il est à tous : chercher un terrain, punir les terrains non-base — ils le sont tous —, et refaire la partie. |
+| `CUBELET_MATERIEL` | Les rappels entre parenthèses comptent ici : c'est là qu'un mot-clé avoue son jeton ou son marqueur. |
+
 ## js/cube/cubeGenere.js
 
-Composer un cube. *11 fonctions, 151 lignes, 7.5 Ko.*
+Composer un cube. *11 fonctions, 151 lignes, 7.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8788,15 +8853,15 @@ Composer un cube. *11 fonctions, 151 lignes, 7.5 Ko.*
 | `compteCarteCube(c, f)` | — |
 | `placesPaire(plan, section)` | Combien de cartes une paire peut prendre dans sa section. |
 | `paireComble(f, c, plan)` | Une carte de plus dans sa paire en ferait-elle trop ? |
-| `besoinCube(f, c, plan)` | Le besoin que le cube a d'une carte. |
+| `besoinCube(f, c, plan, cubelet)` | Le besoin que le cube a d'une carte. |
 | `candidatesCube(plan, o, progres)` | Les candidates, section par section, sans celles qu'on garde ou qu'on écarte. |
-| `meilleureCube(liste, c, plan, {budget, reste, places, plancher, st, strict})` | La meilleure candidate d'une section, ou `null`. |
+| `meilleureCube(liste, c, plan, {budget, reste, places, plancher, st, strict, cubelet})` | La meilleure candidate d'une section, ou `null`. |
 | `plancherCube(par, plan)` | Ce que coûte une place au plus juste : la moyenne des moins chères de chaque section, un peu relevée — toutes ne conviendront pas. |
-| `composeCube(o, progres = ()` | Composer. `o` : {taille, source ('collection' ou 'tout'), budget (0 : sans limite), raretes, gardees, exclues, graine, section, max}. `section` et `max` ne remplissent que là, et pas… |
+| `composeCube(o, progres = ()` | Composer. `o` : {genre ('cubelet' ou rien), sobre, taille, source ('collection' ou 'tout'), budget (0 : sans limite), raretes, gardees, exclues, graine, section, max}. `section` et `max`… |
 
 ## js/cube/cubes.js
 
-Les cubes de l'atelier. *16 fonctions, 160 lignes, 6.4 Ko.*
+Les cubes de l'atelier. *16 fonctions, 164 lignes, 6.7 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8871,7 +8936,7 @@ Des cartes draftées à un deck de quarante. *8 fonctions, 96 lignes, 5 Ko.*
 
 ## js/cube/cubeSection.js
 
-La page « Cubes » : la liste, puis un cube ouvert. *13 fonctions, 136 lignes, 9.3 Ko.*
+La page « Cubes » : la liste, puis un cube ouvert. *14 fonctions, 144 lignes, 9.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8885,13 +8950,14 @@ La page « Cubes » : la liste, puis un cube ouvert. *13 fonctions, 136 lignes, 
 | `archetypesCubeHTML(b)` | — |
 | `carteCubeHTML(c, f)` | Une carte du cube : sa fiche, son coût, ce qu'elle coûterait, et les trois gestes. |
 | `sectionCubeHTML(c, titre, fiches)` | — |
+| `jouerCubeHTML(c, cle)` | Ce qu'on fait d'un cube : le drafter et le faire tester par des bots, ou, d'un cubelet, y jouer. |
 | `cubeOuvertHTML(c)` | — |
 | `renderS()` | Repeindre la page, si on la regarde. |
 | `repeintCube(act, nom)` | Repeindre après un geste sur une ligne, et rendre le focus au bouton pressé : au clavier, on enchaîne les cartes sans repartir du haut. |
 
 ## js/cube/draftSection.js
 
-Le draft à l'écran. *9 fonctions, 99 lignes, 6.6 Ko.*
+Le draft à l'écran. *9 fonctions, 100 lignes, 6.6 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9023,13 +9089,13 @@ Fenêtre « Générer un deck ». *6 fonctions, 109 lignes, 5 Ko.*
 
 ## js/fenetres/fenCube.js
 
-Les fenêtres du cube. *13 fonctions, 167 lignes, 9.9 Ko.*
+Les fenêtres du cube. *13 fonctions, 172 lignes, 11 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `corpsCube()` | — |
 | `ouvreFenCube(cle)` | La fenêtre d'un cube neuf, ou celle qui refait le cube `cle`. |
-| `saisieCube(el)` | Un champ de la fenêtre. Seuls les sélecteurs la réécrivent : la frappe y perdrait son curseur. |
+| `saisieCube(el)` | Un champ de la fenêtre. Seuls les sélecteurs et les cases la réécrivent : la frappe y perdrait son curseur. |
 | `travailCube(f)` | Un travail long lancé d'une fenêtre : un seul à la fois, son bouton figé, un échec dit. |
 | `lanceCube()` | Créer ou refaire. Un cube où pas une carte n'entre n'est pas créé. |
 | `ouvreAjoutCube()` | Ajouter des cartes par leur nom, une liste collée comprise. |
@@ -9208,7 +9274,7 @@ Les gestes des préconstruits et du top cEDH. *2 fonctions, 48 lignes, 2.1 Ko.*
 
 ## js/cube/gestesCube.js
 
-Les gestes du cube et du draft. *4 fonctions, 96 lignes, 4.1 Ko.*
+Les gestes du cube et du draft. *4 fonctions, 99 lignes, 4.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -9475,7 +9541,7 @@ Deux navigateurs reliés sans serveur. *7 fonctions, 114 lignes, 5 Ko.*
 
 ## js/table/tableHote.js
 
-La partie que ce navigateur héberge. *20 fonctions, 267 lignes, 13 Ko.*
+La partie que ce navigateur héberge. *20 fonctions, 270 lignes, 13 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -10151,7 +10217,7 @@ Les cartes voyagent. *11 fonctions, 138 lignes, 6.9 Ko.*
 
 ## js/table/tableSalon.js
 
-Le salon : qui s'assoit à la table, avec quel deck. *16 fonctions, 164 lignes, 8.4 Ko.*
+Le salon : qui s'assoit à la table, avec quel deck. *16 fonctions, 167 lignes, 8.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -10178,7 +10244,7 @@ Le salon : qui s'assoit à la table, avec quel deck. *16 fonctions, 164 lignes, 
 
 ## js/table/jouerSection.js
 
-La page « Jouer » : une nouvelle partie. *4 fonctions, 82 lignes, 4.3 Ko.*
+La page « Jouer » : une nouvelle partie. *4 fonctions, 82 lignes, 4.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -10193,7 +10259,7 @@ La page « Jouer » : une nouvelle partie. *4 fonctions, 82 lignes, 4.3 Ko.*
 
 ## js/table/tableLiaison.js
 
-Les invités de l'hôte. *23 fonctions, 188 lignes, 6.7 Ko.*
+Les invités de l'hôte. *23 fonctions, 188 lignes, 6.8 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -10244,13 +10310,14 @@ Rejoindre la table d'un autre. *14 fonctions, 139 lignes, 6.7 Ko.*
 
 ## js/table/tableReprise.js
 
-Reprendre une partie après un rechargement. *4 fonctions, 71 lignes, 3.3 Ko.*
+Reprendre une partie après un rechargement. *5 fonctions, 76 lignes, 3.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `sauveTable()` | Ranger la partie, au plus une fois par seconde. |
 | `oublieTableSauvee()` | — |
 | `chercheTableSauvee()` | Y a-t-il une partie interrompue ? Lu une fois au démarrage, pour que la section Simulation propose de la reprendre. |
+| `siegesRanges(commun)` | Les sièges de la partie, rebâtis des fiches gardées avec eux. |
 | `reprendTable()` | Rejouer la partie rangée jusqu'au coup en attente, puis rendre la main. |
 
 | Donnée | Rôle |
@@ -10261,7 +10328,7 @@ Reprendre une partie après un rechargement. *4 fonctions, 71 lignes, 3.3 Ko.*
 
 ## js/table/tableAnnuler.js
 
-Revenir en arrière d'une réponse. *3 fonctions, 47 lignes, 2.6 Ko.*
+Revenir en arrière d'une réponse. *3 fonctions, 47 lignes, 2.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|

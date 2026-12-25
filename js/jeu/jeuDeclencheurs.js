@@ -128,7 +128,7 @@ function collecteDeclencheurs(P) {
    commandement (« eminence ») ou l'exil. */
 function sourcesHorsChamp(P) {
   const r = [];
-  for (const J of P.joueurs) for (const z of ['cimetiere', 'commandement', 'exil']) for (const id of J[z]) {
+  for (const z of ['cimetiere', 'commandement', 'exil']) for (const J of porteurs(P, z)) for (const id of J[z]) {
     const o = obj(P, id), d = o && o.def;
     if (!d) continue;
     if (d._hors === undefined) d._hors = d.capacites.some(k => k.zones && k.zones.some(x => x !== 'champ'));

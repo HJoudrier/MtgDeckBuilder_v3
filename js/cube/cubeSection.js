@@ -36,10 +36,10 @@ function vignetteCube(cle) {
   return `<article class="trouve" aria-label="${esc(c.nom)}">
     <div class="trouve-illu" data-illu="${esc(illuCube(c))}" aria-hidden="true"></div>
     <div class="trouve-corps"><h4>${esc(c.nom)}</h4>
-      <div class="small muted">${t('cube.surTaille', {n, taille: c.taille})}</div>
+      <div class="small muted">${estCubelet(c) ? t('cubelet.nom') + ' · ' : ''}${t('cube.surTaille', {n, taille: c.taille})}</div>
       <div class="small muted">${t('cube.possedees', {n: a, total: n})}</div></div>
     <div class="trouve-gestes"><button type="button" class="btn sm pri" data-act="cubeOuvre" data-cube="${esc(cle)}">${t('cube.ouvrir')}</button>
-      <button type="button" class="btn sm" data-act="draftPrepare" data-cube="${esc(cle)}"${draftJoueursMax(n) < 2 ? ' disabled' : ''}>${t('draft.lancer')}</button></div>
+      ${estCubelet(c) ? jouerCubeletHTML(cle, n) : `<button type="button" class="btn sm" data-act="draftPrepare" data-cube="${esc(cle)}"${draftJoueursMax(n) < 2 ? ' disabled' : ''}>${t('draft.lancer')}</button>`}</div>
   </article>`;
 }
 
@@ -55,7 +55,7 @@ function equilibreCubeHTML(b) {
   return `<div class="cube-defile"><table class="cube-table"><caption class="sr-seul">${t('cube.equilibre')}</caption>
     <thead><tr><th scope="col">${t('cube.col.section')}</th><th scope="col">${t('cube.col.cartes')}</th><th scope="col">${t('cube.col.creatures')}</th>
       ${['0–1', '2', '3', '4', '5', '6+'].map(x => `<th scope="col" title="${esc(t('cube.col.cout', {n: x}))}">${x}</th>`).join('')}</tr></thead>
-    <tbody>${CUBE_SECTIONS.map(s => {
+    <tbody>${CUBE_SECTIONS.filter(s => b.plan[s] || b.comptes.sections[s].n).map(s => {
     const x = b.comptes.sections[s], court = x.n < b.plan[s], terrain = s === 'terrains';
     return `<tr><th scope="row">${CUBE_COULEURS.includes(s) ? symIcon(s) + ' ' : ''}${esc(nomSectionCube(s))}</th>
       <td class="${court ? 'cube-court' : ''}">${x.n} / ${b.plan[s]}</td><td>${terrain ? '—' : x.creatures}</td>
@@ -88,15 +88,22 @@ function sectionCubeHTML(c, titre, fiches) {
   return `<section class="cube-section"><h4>${esc(titre)} <small class="muted">${fiches.length}</small></h4><ul>${tri.map(f => carteCubeHTML(c, f)).join('')}</ul></section>`;
 }
 
+/* Ce qu'on fait d'un cube : le drafter et le faire tester par des bots, ou, d'un cubelet, y jouer. */
+function jouerCubeHTML(c, cle) {
+  const n = c.cartes.length, court = draftJoueursMax(n) < 2 ? ' disabled' : '';
+  if (estCubelet(c)) return jouerCubeletHTML(cle, n, 'btn pri');
+  return `<button type="button" class="btn pri" data-act="draftPrepare" data-cube="${esc(cle)}"${court}>${t('draft.lancer')}</button>
+      ${EPREUVES.par[cle] ? `<button type="button" class="btn" data-act="epreuveVoir" data-cube="${esc(cle)}">${t('epreuve.voirDernier')}</button>`
+    : `<button type="button" class="btn" data-act="epreuvePrepare" data-cube="${esc(cle)}"${court}>${t('epreuve.lancer')}</button>`}`;
+}
+
 function cubeOuvertHTML(c) {
   const b = bilanCube(c), n = c.cartes.length, manque = c.taille - n;
   const inconnues = b.inconnues.map(ficheDraft);
   return `${rappelDraftHTML()}${rappelEpreuveHTML()}
     <div class="cube-tete"><button type="button" class="btn sm" data-act="cubeListe">← ${t('cube.tous')}</button><h3>${esc(c.nom)}</h3></div>
     <div class="cube-actions">
-      <button type="button" class="btn pri" data-act="draftPrepare" data-cube="${esc(S.cubeVue.cle)}"${draftJoueursMax(n) < 2 ? ' disabled' : ''}>${t('draft.lancer')}</button>
-      ${EPREUVES.par[S.cubeVue.cle] ? `<button type="button" class="btn" data-act="epreuveVoir" data-cube="${esc(S.cubeVue.cle)}">${t('epreuve.voirDernier')}</button>`
-    : `<button type="button" class="btn" data-act="epreuvePrepare" data-cube="${esc(S.cubeVue.cle)}"${draftJoueursMax(n) < 2 ? ' disabled' : ''}>${t('epreuve.lancer')}</button>`}
+      ${jouerCubeHTML(c, S.cubeVue.cle)}
       ${manque > 0 ? `<button type="button" class="btn" data-act="cubeComplete">${t('cube.completer', {n: manque})}</button>` : ''}
       <button type="button" class="btn" data-act="cubeRefaire">${t('cube.refaire')}</button>
       <button type="button" class="btn" data-act="cubeAjoute">${t('cube.ajouter')}</button>
@@ -107,8 +114,9 @@ function cubeOuvertHTML(c) {
       <span class="pill"><b>${n - b.manquantes.length}</b> ${t('cube.pill.possedees')}</span>
       ${b.manquantes.length ? `<span class="pill"><b>${b.manquantes.length}</b> ${t('cube.pill.aAcheter')} · ${eur(b.cout)}${b.sansPrix ? ' ' + t('cube.pill.sansPrix', {n: b.sansPrix}) : ''}</span>` : ''}</div>
     ${manque > 0 ? `<div class="warnbox">${t(c.source === 'collection' ? 'cube.courtCollection' : 'cube.court', {n: manque})}</div>` : ''}
+    ${estCubelet(c) ? reglesCubeletHTML() : ''}
     <h4>${t('cube.equilibre')}</h4>${equilibreCubeHTML(b)}
-    <h4>${t('cube.archetypes')}</h4>${archetypesCubeHTML(b)}
+    ${estCubelet(c) ? '' : `<h4>${t('cube.archetypes')}</h4>${archetypesCubeHTML(b)}`}
     <h4>${t('trouve.cartes')}</h4>
     <div class="cube-cartes">${CUBE_SECTIONS.map(s => sectionCubeHTML(c, nomSectionCube(s), b.sections[s])).join('')}${sectionCubeHTML(c, t('cube.inconnues'), inconnues)}</div>`;
 }

@@ -24,7 +24,7 @@ Object.assign(COUTS_B, {
 forgeSait('cout', 'ExileSameGrave', 'RollDice');
 
 /* Les cimetières qui ont à eux seuls de quoi payer. */
-const cimetieresQuiSuffisent = (P, j, o, m) => P.joueurs.map(K => K.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), m.desc, o, j))).filter(l => l.length >= m.n);
+const cimetieresQuiSuffisent = (P, j, o, m) => porteurs(P, 'cimetiere').map(K => K.cimetiere.filter(id => id !== o.id && correspond(P, obj(P, id), m.desc, o, j))).filter(l => l.length >= m.n);
 
 coutAutrePossibleX = (g => function (P, j, o, c) {
   if (c.marqueSur && !champDe(P, j).some(x => correspond(P, x, c.marqueSur.desc, o, j))) return false;

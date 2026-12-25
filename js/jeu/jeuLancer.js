@@ -93,6 +93,7 @@ function coutAutrePossible(P, j, o, c) {
    dernière. */
 function actionsLegales(P, j) {
   if (secondeFendue(P)) return [PASSE];
+  tientCommun(P, j);
   const J = P.joueurs[j], r = [];
   const rituel = enPhasePrincipale(P, j);
   const terrains = rituel && J.terrainsJoues < terrainsParTour(P, j);
@@ -102,6 +103,7 @@ function actionsLegales(P, j) {
     if (estType(obj(P, id), 'land')) r.push({k: 'terrain', id});
     if (d.dos && d.modeFaces === 'Modal' && d.dos.types.includes('land')) r.push({k: 'terrain', id, variante: 'dos'});
   });
+  if (terrains) r.push(...terrainsCaches(P, j));
   champDe(P, j).forEach(o => { if (retournable(P, j, o)) r.push({k: 'retourner', id: o.id}); });
   /* Chaque façon de lancer se juge sur la face qu'elle joue : la face
      arrière d'une carte modale peut être un éphémère, l'avant un terrain. */
@@ -178,6 +180,7 @@ function actionsLegales(P, j) {
    se joue la vitesse d'un lot. */
 function actionsPossibles(P, j) {
   if (enPhasePrincipale(P, j)) return actionsLegales(P, j);
+  tientCommun(P, j);
   const J = P.joueurs[j];
   const horsChamp = (ids, zone) => ids.some(id => capacitesDe(P, obj(P, id)).some(k => k.zone === zone && k.vitesse !== 'rituel'));
   const peut = J.main.some(id => estEphemere(obj(P, id).def)) ||

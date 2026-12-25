@@ -7,19 +7,24 @@
    rien n'agit avant son bouton.
    ===================================================================== */
 
-const CUBE_CHOIX = {cle: '', nom: '', taille: 360, source: 'collection', raretes: '', budget: '', oublie: false};
+const CUBE_CHOIX = {cle: '', genre: 'draft', sobre: true, nom: '', taille: 360, source: 'collection', raretes: '', budget: '', oublie: false};
 /* Les raretés offertes : un cube de communes est un genre à part entière. */
 const CUBE_RARETES = ['', 'c', 'cu'];
 let CUBE_EN_COURS = false;
 
 function corpsCube() {
   const x = CUBE_CHOIX, sansArchive = catalogueAbsent(), c = S.cubes[x.cle];
-  const n = vivierCollection(x.raretes).length;
+  const cubelet = estCubelet(x), n = vivierCollection(x.raretes, admissionCube(x)).length;
   const choix = (cle, options) => `<select id="cub_${cle}" data-cub="${cle}">${genOptions(String(x[cle]), options)}</select>`;
-  return `<div class="field"><label class="lab" for="cub_nom">${t('cube.fen.nom')}</label>
-      <input id="cub_nom" type="text" data-cub="nom" maxlength="80" autocomplete="off" value="${esc(x.nom)}" placeholder="${t('cube.nomDefaut')}" style="width:100%"></div>
-    <div class="field"><label class="lab" for="cub_taille">${t('cube.fen.taille')}</label>
-      ${choix('taille', CUBE_TAILLES.map(k => [String(k), t('cube.fen.tailleOption', {n: k, joueurs: draftJoueursMax(k)})]))}</div>
+  return `${c ? '' : `<div class="field"><label class="lab" for="cub_genre">${t('cube.fen.genre')}</label>
+      ${choix('genre', [['draft', t('cube.fen.genreDraft')], ['cubelet', t('cubelet.nom')]])}
+      <div class="small muted">${t(cubelet ? 'cubelet.aide' : 'cube.fen.genreAide')}</div></div>`}
+    <div class="field"><label class="lab" for="cub_nom">${t('cube.fen.nom')}</label>
+      <input id="cub_nom" type="text" data-cub="nom" maxlength="80" autocomplete="off" value="${esc(x.nom)}" placeholder="${t(cubelet ? 'cubelet.nomDefaut' : 'cube.nomDefaut')}" style="width:100%"></div>
+    ${cubelet ? `<div class="field"><label class="row small gap-2"><input type="checkbox" data-cub="sobre"${x.sobre ? ' checked' : ''}> ${t('cubelet.sobre')}</label>
+      <div class="small muted">${t('cubelet.sobreAide')}</div></div>`
+    : `<div class="field"><label class="lab" for="cub_taille">${t('cube.fen.taille')}</label>
+      ${choix('taille', CUBE_TAILLES.map(k => [String(k), t('cube.fen.tailleOption', {n: k, joueurs: draftJoueursMax(k)})]))}</div>`}
     <div class="field"><label class="lab" for="cub_source">${t('cube.fen.source')}</label>
       ${choix('source', [['collection', t('cube.fen.sourceCollection')], ...(sansArchive ? [] : [['tout', t('cube.fen.sourceTout')]])])}
       <div class="small muted">${sansArchive ? t('cube.fen.sansArchive') : t(x.source === 'tout' ? 'cube.fen.toutAide' : 'cube.fen.collectionAide')}</div></div>
@@ -35,8 +40,8 @@ function corpsCube() {
 /* La fenêtre d'un cube neuf, ou celle qui refait le cube `cle`. */
 function ouvreFenCube(cle) {
   const c = S.cubes[cle];
-  Object.assign(CUBE_CHOIX, c ? {cle, nom: c.nom, taille: c.taille, source: c.source, raretes: c.raretes, budget: c.budget || '', oublie: false}
-    : {cle: '', nom: '', taille: 360, source: S.collection.size || catalogueAbsent() ? 'collection' : 'tout', raretes: '', budget: '', oublie: false});
+  Object.assign(CUBE_CHOIX, c ? {cle, genre: c.genre, sobre: c.sobre, nom: c.nom, taille: c.taille, source: c.source, raretes: c.raretes, budget: c.budget || '', oublie: false}
+    : {cle: '', genre: 'draft', sobre: true, nom: '', taille: 360, source: S.collection.size || catalogueAbsent() ? 'collection' : 'tout', raretes: '', budget: '', oublie: false});
   if (catalogueAbsent()) CUBE_CHOIX.source = 'collection';
   openDialog(t(c ? 'cube.fen.refaireTitre' : 'cube.nouveau'), corpsCube(),
     `<button type="button" class="btn" data-act="closeDialog">${t('commun.annuler')}</button>
@@ -44,16 +49,16 @@ function ouvreFenCube(cle) {
      ${zoneProgression()}`);
 }
 
-/* Un champ de la fenêtre. Seuls les sélecteurs la réécrivent : la frappe y perdrait son curseur. */
+/* Un champ de la fenêtre. Seuls les sélecteurs et les cases la réécrivent : la frappe y perdrait son curseur. */
 function saisieCube(el) {
   const k = el.dataset.cub;
   if (!k) return false;
   if (CUBE_EN_COURS) return true;
   CUBE_CHOIX[k] = el.type === 'checkbox' ? el.checked : k === 'taille' ? +el.value : el.value;
   const corps = document.getElementById('dlgBody');
-  if (el.tagName === 'SELECT' && corps) {
+  if ((el.tagName === 'SELECT' || k === 'sobre') && corps) {
     corps.innerHTML = corpsCube();
-    const neuf = document.getElementById(el.id);
+    const neuf = el.id ? document.getElementById(el.id) : corps.querySelector(`[data-cub="${k}"]`);
     if (neuf) neuf.focus();
   }
   return true;
@@ -76,7 +81,7 @@ async function travailCube(f) {
 function lanceCube() {
   return travailCube(async () => {
     const x = CUBE_CHOIX, budget = x.source === 'tout' ? Math.max(0, parseFloat(String(x.budget).replace(',', '.')) || 0) : 0;
-    const reglages = {taille: x.taille, source: x.source, raretes: x.raretes, budget};
+    const reglages = {genre: x.genre, sobre: x.sobre, taille: estCubelet(x) ? CUBELET_TAILLE : x.taille, source: x.source, raretes: x.raretes, budget};
     const progres = (txt, fait, total) => majProgression(txt, fait, total);
     let c = S.cubes[x.cle], cle = x.cle;
     if (c) {
@@ -88,7 +93,7 @@ function lanceCube() {
     } else {
       const r = await composeCube({...reglages, graine: Date.now() >>> 0}, progres);
       if (!r.noms.length) { toast(t('cube.vide')); return; }
-      cle = creerCube({...reglages, nom: x.nom, cartes: r.noms});
+      cle = creerCube({...reglages, nom: x.nom.trim() || (estCubelet(x) ? t('cubelet.nomDefaut') : ''), cartes: r.noms});
       c = S.cubes[cle];
     }
     closeDialog();

@@ -236,4 +236,6 @@ Object.assign(VERSION_FR, {
   'pile.revenir': "Revenir devant",
   'pile.glissez': "Glissez la pile vers le bas : dessous",
   'pile.entre': "Entre sur le champ de bataille en se résolvant.",
+  'salon.automateN': "Automate {n}",
+  'tj.cimCommun': "Cimetière commun"
 });

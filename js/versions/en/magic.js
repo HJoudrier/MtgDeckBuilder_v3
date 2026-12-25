@@ -87,6 +87,7 @@ Object.assign(VERSION_EN, {
   'act.exilantBleues': {un: "exiling {n} blue card", plusieurs: "exiling {n} blue cards"},
   'act.emerge': "emerge, sacrificing {nom}",
   'act.passer': "Pass",
+  'act.enTerrain': "face down, as a land",
   'act.jouer': "Play {nom}{suffixe}",
   'act.sacrifierMana': "Sacrifice {nom}: {mana} mana",
   'act.engagerMana': "Tap {nom}: {mana} mana",
@@ -141,6 +142,7 @@ Object.assign(VERSION_EN, {
   'cap.chiffrement': "Cipher",
   'cap.demonstration': "Demonstrate",
   'carte.faceCachee': "Face-down card",
+  'carte.terrainCache': "Face-down land",
   'carte.effet': "Effect",
   'carte.embleme': "Emblem",
 });

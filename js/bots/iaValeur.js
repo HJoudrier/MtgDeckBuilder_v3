@@ -56,7 +56,7 @@ function menace(P, j) {
 function estAMoi(P, c, j) {
   if (c && typeof c === 'object' && c.j != null) return c.j === j;
   const o = typeof c === 'number' ? obj(P, c) : c;
-  return !!o && (o.zone === 'champ' || o.zone === 'pile' ? o.ctrl === j : o.prop === j);
+  return !!o && (o.zone === 'champ' || o.zone === 'pile' ? o.ctrl === j : o.prop === j || estCommune(P, o));
 }
 
 /* Les opérations qui nuisent à ce qu'elles visent. */

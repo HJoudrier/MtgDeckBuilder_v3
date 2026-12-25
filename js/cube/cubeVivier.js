@@ -83,15 +83,16 @@ function rareteCube(card) {
 const rareteCubeOK = (r, raretes) => !raretes || (!!r && raretes.includes(r));
 
 /* Les cartes de la collection qui peuvent entrer dans le cube. */
-function vivierCollection(raretes) {
+function vivierCollection(raretes, admet = cubeAdmet) {
   return collectionCards().filter(({card, qty}) => qty > 0 && !card.unknown && !card.isToken
-    && cubeAdmet(card.type, card.text) && rareteCubeOK(rareteCube(card), raretes)).map(({card}) => card);
+    && admet(card.type, card.text) && rareteCubeOK(rareteCube(card), raretes)).map(({card}) => card);
 }
 
 /* Les cartes de l'archive : analyser les trente mille prendrait une minute, et
    la plupart n'ont aucune chance. On ne bâtit que les mieux classées de chaque
    section, et de chaque paire pour les multicolores et les terrains. */
-function vivierArchive(plan, {raretes, budget, taille}) {
+function vivierArchive(plan, o) {
+  const {raretes, budget, taille} = o, admet = admissionCube(o);
   const paquets = new Map();
   /* Un plafond large : la composition, elle, tient le budget au centime. */
   const plafond = budget > 0 ? Math.max(0.5, budget / taille * 8) : Infinity;
@@ -99,7 +100,7 @@ function vivierArchive(plan, {raretes, budget, taille}) {
     if (!rec || rec.length <= CH.LEGAL || rec[CH.NUMERIQUE] === 1) continue;
     /* Légale en Commander : ce qui écarte d'un coup les cartes pour rire et les mises. */
     if (statutLegal(rec[CH.LEGAL] || '', 'c') !== 'legale') continue;
-    if (!rareteCubeOK(rec[CH.RARETE], raretes) || !cubeAdmet(rec[CH.TYPE], rec[CH.TEXTE])) continue;
+    if (!rareteCubeOK(rec[CH.RARETE], raretes) || !admet(rec[CH.TYPE], rec[CH.TEXTE])) continue;
     const prix = rec[CH.PRIX] * multiplicateurAchat();
     if (budget > 0 && (!(prix > 0) || prix > plafond)) continue;
     const terrain = /\bland\b/i.test(String(rec[CH.TYPE]).split(' // ')[0]);

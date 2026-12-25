@@ -236,4 +236,6 @@ Object.assign(VERSION_EN, {
   'pile.revenir': "Back to the front",
   'pile.glissez': "Swipe the stack down: below",
   'pile.entre': "Enters the battlefield as it resolves.",
+  'salon.automateN': "Bot {n}",
+  'tj.cimCommun': "Shared graveyard"
 });

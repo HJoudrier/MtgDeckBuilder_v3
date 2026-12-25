@@ -68,4 +68,5 @@ Object.assign(VERSION_EN, {
   'menu.liens.calme': "Calm",
   'menu.liens.trait': "Plain line",
   'menu.liensAide': "Gold: your spells. Purple with a point: what targets you or your cards. Silver: the rest.",
+  'panneau.bibCommune': "Cards in the shared library"
 });

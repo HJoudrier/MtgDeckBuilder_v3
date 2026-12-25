@@ -60,7 +60,7 @@ const MEMOIRE_SEULE = new Set(['Bookkeeping', 'Cleanup']);
 const ZONES_MEMOIRE = ['champ', 'main', 'bibliotheque', 'cimetiere', 'exil', 'commandement'];
 sourcesHorsChamp = (g => function (P) {
   const r = g(P);
-  for (const J of P.joueurs) for (const z of ['main', 'bibliotheque']) for (const id of J[z]) {
+  for (const z of ['main', 'bibliotheque']) for (const J of porteurs(P, z)) for (const id of J[z]) {
     const d = obj(P, id) && obj(P, id).def;
     if (!d) continue;
     if (d._partout === undefined) d._partout = d.capacites.some(k => k.zones === ZONES_MEMOIRE);

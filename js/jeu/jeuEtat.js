@@ -21,7 +21,7 @@ function nouvellePartie(cfg) {
     cartes: [], tour: 0, actif: cfg.premier || 0, premier: cfg.premier || 0, etape: '', prochainId: 1, ver: 0,
     ts: 0, enAttente: [], evts: [], partis: [], suivi: new Map(), lkis: new Map(), journal: cfg.journal ? [] : null, fin: null,
     reponses: cfg.consigne ? [] : null, nq: 0, plafondTours: cfg.plafondTours || 25, actionsTour: 0,
-    nb: cfg.sieges.length, combat: null, sansCombat: false, finTour: false,
+    nb: cfg.sieges.length, commun: !!cfg.commun, combat: null, sansCombat: false, finTour: false,
     /* À la table interactive, un temps pour voir chaque objet de la pile
        avant qu'il se résolve (question « voir », js/jeu/jeuPile.js), et les
        attaquants et leurs bloqueurs avant que les blessures tombent
@@ -41,7 +41,8 @@ function nouvellePartie(cfg) {
       manuel: !!s.manuel, reglable: !!s.reglable,
       sortsTour: [], elimine: false, raison: null, piocheVide: false, mulligans: 0, tours: 0,
       stats: {terrainsT4: null, cmdTour: null, manaDepense: 0, manaDispo: 0, sorts: 0, degats: 0, degatsCreat: 0, recus: 0}};
-    ZONES_JOUEUR.forEach(z => { J[z] = []; });
+    /* Au cubelet, tous tiennent la même bibliothèque et le même cimetière (js/jeu/jeuCommun.js). */
+    ZONES_JOUEUR.forEach(z => { J[z] = i && zoneCommune(P, z) ? P.joueurs[0][z] : []; });
     P.joueurs.push(J);
     s.cartes.forEach(({def, n}) => {
       for (let k = 0; k < n; k++) J.bibliotheque.push(creeObjet(P, nouvelleCarte(P, def, i), i, 'bibliotheque').id);
@@ -143,7 +144,8 @@ function deplace(P, id, vers, opts = {}) {
     if (depuis === 'champ' && P.effets) hotePart(P, id);
     return null;
   }
-  const n = creeObjet(P, o.cid, o.prop, zone, zone === 'champ' ? (opts.ctrl != null ? opts.ctrl : o.prop) : o.prop);
+  const prop = proprietaireApres(P, o, depuis);
+  const n = creeObjet(P, o.cid, prop, zone, zone === 'champ' && opts.ctrl != null ? opts.ctrl : prop);
   /* Meulée ce tour : « target creature in a graveyard that was milled this turn ». */
   if (opts.meule) n.meuleTour = P.tour;
   /* D'où elle vient ce tour, quelle que soit la zone d'arrivée : « put into a graveyard from the battlefield this turn ». */
@@ -158,8 +160,8 @@ function deplace(P, id, vers, opts = {}) {
   } else if (zone === 'pile') {
     /* Un sort sur la pile : l'élément de pile qui le porte est posé par
        l'appelant (js/jeu/jeuLancer.js). */
-  } else if (vers === 'dessous') P.joueurs[o.prop].bibliotheque.unshift(n.id);
-  else P.joueurs[o.prop][zone].push(n.id);
+  } else if (vers === 'dessous') P.joueurs[prop].bibliotheque.unshift(n.id);
+  else P.joueurs[prop][zone].push(n.id);
   emet(P, {t: 'zone', de: depuis, vers: zone, ancien: id, id: n.id, lki, ...(opts.meule ? {meule: true} : {})});
   noteEntree(P, depuis, zone, depuis === 'champ' ? lki : n);
   if (zone === 'champ') emet(P, {t: 'entre', id: n.id, ctrl: n.ctrl});
@@ -229,6 +231,7 @@ function piocheN(P, j, n) {
     const id = J.bibliotheque.pop();
     const o = obj(P, id);
     o.zone = 'main';
+    if (P.commun) o.prop = o.ctrl = P.cartes[o.cid].prop = j;
     /* « Drawn this turn » (Sylvan Library) : la carte se souvient du tour de sa pioche. */
     o.piocheTour = P.tour;
     J.main.push(id);

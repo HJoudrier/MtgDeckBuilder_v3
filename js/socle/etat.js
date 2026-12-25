@@ -212,7 +212,9 @@ const S = {
      De la vue, propre à l'appareil : ni l'une ni les autres ne voyagent.
      Les effets (son, vibrations, mouvements) aussi : un téléphone vibre, un
      ordinateur non. Le son est coupé au départ. */
-  table: {nom: '', deck: '', sieges: [], adresse: '', disposition: 'arene', vitesse: 'normale', paiementManuel: false,
+  table: {nom: '', deck: '',
+    /* Le cubelet installé à la place des decks, et les points de vie qu'on y joue (js/cube/cubelet.js). */
+    cubelet: '', cubeletVie: 20, sieges: [], adresse: '', disposition: 'arene', vitesse: 'normale', paiementManuel: false,
     son: false, vibre: true, mouvements: true,
     /* Les liens de la pile : `vif`, `calme` ou `trait` (js/table/tableEclairs.js). */
     liens: 'calme',

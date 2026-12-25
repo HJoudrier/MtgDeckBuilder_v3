@@ -70,7 +70,7 @@ function zoneHTML(v) {
   const J = v.joueurs[z.j], cartes = z.z === 'exil' ? J.exil : J.cim;
   return `<div class="tl-voile" data-act="tFermeZone"></div>
     <div class="tz" role="dialog" aria-label="${esc(NOMS_ZONES[z.z])}">
-      <div class="tz-tete"><b>${esc(t('tj.zoneDe', {zone: NOMS_ZONES[z.z], nom: J.nom}))}</b> <span class="muted">${cartes.length}</span>
+      <div class="tz-tete"><b>${esc(v.commun && z.z === 'cim' ? t('tj.cimCommun') : t('tj.zoneDe', {zone: NOMS_ZONES[z.z], nom: J.nom}))}</b> <span class="muted">${cartes.length}</span>
         <button type="button" class="btn sm" data-act="tFermeZone">✕</button></div>
       <div class="tz-cartes">${cartes.slice().reverse().map(c => tuile(c, v)).join('') || `<span class="small muted">${t('tj.vide')}</span>`}</div>
     </div>`;

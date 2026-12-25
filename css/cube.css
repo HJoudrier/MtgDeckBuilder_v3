@@ -25,6 +25,11 @@
 .cube-archetypes li{display:flex;gap:var(--sp-2);align-items:flex-start;font-size:var(--fs-3);line-height:1.4}
 .cube-archetypes small{font-size:var(--fs-1)}
 
+.cubelet-regles{margin:0;padding-left:1.2em;max-width:70ch;font-size:var(--fs-3);line-height:1.5}
+.cubelet-regles li+li{margin-top:var(--sp-1)}
+.cubelet-salon{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3)}
+.cubelet-salon>div{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+
 .cube-cartes{columns:360px;column-gap:var(--sp-5)}
 .cube-section{margin-bottom:var(--sp-4)}
 .cube-section h4{margin:0 0 4px;font-size:var(--fs-3)}

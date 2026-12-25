@@ -268,14 +268,16 @@ function* joueTerrain(P, j, a) {
   P.joueurs[j].terrainsJoues++;
   if (a.depuis) permisUtilise(P, j, obj(P, a.id));
   P.terrainPermis = a.depuis ? a.id : null;
-  jn(P, 'jn.joue', {jo: P.joueurs[j].nom, carte: nomObj(P, a.id)});
-  const n = yield* metEnJeu(P, a.id, j, a.variante === 'dos' ? {face: obj(P, a.id).def.dos, terrainJoue: true} : {terrainJoue: true});
+  const cache = a.variante === 'cache', face = cache ? defTerrainCache() : a.variante === 'dos' ? obj(P, a.id).def.dos : null;
+  jn(P, 'jn.joue', {jo: P.joueurs[j].nom, carte: cache ? face.nom : nomObj(P, a.id)});
+  const n = yield* metEnJeu(P, a.id, j, face ? {face, terrainJoue: true} : {terrainJoue: true});
   emet(P, {t: 'terrainJoue', id: n, joueur: j, depuis: a.depuis || 'main'});
   return true;
 }
 
 /* Exécuter une action choisie. */
 function* executeAction(P, j, a) {
+  tientCommun(P, j);
   if (a.k === 'terrain') return yield* joueTerrain(P, j, a);
   if (a.k === 'lancer' && a.variante === 'prepare') return yield* lancePrepare(P, j, a);
   if (a.k === 'lancer') return yield* lanceSort(P, j, a);

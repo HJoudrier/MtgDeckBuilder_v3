@@ -34,7 +34,7 @@ FORGE_API.MakeCard.gen = (g => function* (P, t, env) {
     if (t.RememberMade === 'True' && id != null) retiensForge(env.ctx, id);
   }
   /* « Shuffle them into your deck » : la bibliothèque se mélange une fois les cartes posées. */
-  if (t.Zone === 'Library') joueursForge(P, t, env).forEach(j => { P.joueurs[j].bibliotheque = melangeHasard(P.rng, P.joueurs[j].bibliotheque.slice()); P.ver++; });
+  if (t.Zone === 'Library') joueursForge(P, t, env).forEach(j => { melangeHasard(P.rng, P.joueurs[j].bibliotheque); P.ver++; });
 })(FORGE_API.MakeCard.gen);
 
 forgeSait('param', 'MakeCard.TokenCard', 'MakeCard.Amount');

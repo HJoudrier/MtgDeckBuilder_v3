@@ -68,4 +68,5 @@ Object.assign(VERSION_FR, {
   'menu.liens.calme': "Calmes",
   'menu.liens.trait': "Simple trait",
   'menu.liensAide': "Or : vos sorts. Violet avec une pointe : ce qui vise vous ou vos cartes. Argent : le reste.",
+  'panneau.bibCommune': "Cartes dans la bibliothèque commune"
 });

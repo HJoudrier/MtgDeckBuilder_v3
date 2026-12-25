@@ -16,9 +16,13 @@
 function cubeNeuf(m) {
   m = m || {};
   const cartes = [...new Set((Array.isArray(m.cartes) ? m.cartes : []).filter(n => typeof n === 'string' && n))];
+  const cubelet = m.genre === 'cubelet';
   return {
     nom: String(m.nom || 'Cube').slice(0, 80),
-    taille: CUBE_TAILLES.includes(m.taille) ? m.taille : 360,
+    /* À drafter, ou un cubelet (js/cube/cubelet.js), dont la taille est la règle. */
+    genre: cubelet ? 'cubelet' : 'draft',
+    sobre: m.sobre !== false,
+    taille: cubelet ? CUBELET_TAILLE : CUBE_TAILLES.includes(m.taille) ? m.taille : 360,
     source: m.source === 'tout' ? 'tout' : 'collection',
     budget: m.budget > 0 ? +m.budget : 0,
     raretes: String(m.raretes || '').replace(/[^curm]/g, ''),
@@ -101,7 +105,7 @@ function cartesDeCubesARanger() {
 }
 
 /* Composer un cube avec ses propres réglages, en gardant `gardees`. */
-const composeAvec = (c, gardees, progres, plus) => composeCube({taille: c.taille, source: c.source, budget: c.budget, raretes: c.raretes,
+const composeAvec = (c, gardees, progres, plus) => composeCube({genre: c.genre, sobre: c.sobre, taille: c.taille, source: c.source, budget: c.budget, raretes: c.raretes,
   gardees, exclues: c.exclues, graine: Date.now() >>> 0, ...plus}, progres);
 
 /* Tout refaire, sauf les cartes verrouillées. */
@@ -140,7 +144,7 @@ async function remplaceDansCube(c, nom) {
 /* Ce qu'un cube contient : ses cartes par section, ce qu'on en possède, ce
    que le reste coûterait, et combien de cartes servent chaque archétype. */
 function bilanCube(c) {
-  const b = {sections: {}, comptes: comptesCube(), plan: planCube(c.taille), manquantes: [], cout: 0, sansPrix: 0, inconnues: [], archetypes: {}};
+  const b = {sections: {}, comptes: comptesCube(), plan: planCube(c.taille, c.genre), manquantes: [], cout: 0, sansPrix: 0, inconnues: [], archetypes: {}};
   CUBE_SECTIONS.forEach(s => { b.sections[s] = []; });
   CUBE_PAIRES.forEach(p => { b.archetypes[p] = 0; });
   c.cartes.forEach(nom => {

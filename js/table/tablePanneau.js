@@ -40,7 +40,7 @@ function panneauJoueur(J, v) {
     ${J.seuilCmd === 0 ? '' : degatsParCommandant(J, v).map(d => ligneSeuil(t('panneau.cmd'), d.n, J.seuilCmd || 21, t('panneau.cmdDe', {carte: nomAffiche(d.nom), nom: d.qui}))).join('')}
     ${J.poison ? ligneSeuil(t('panneau.poison'), J.poison, 10) : ''}
     ${lignePanneau(t('panneau.main'), J.main)}
-    ${lignePanneau(t('panneau.bib'), J.bib)}
+    ${lignePanneau(t(v.commun ? 'panneau.bibCommune' : 'panneau.bib'), J.bib)}
     ${ligneZone(J, 'cim', J.cim.length)}${ligneZone(J, 'exil', J.exil.length)}
     ${J.energie ? lignePanneau(t('panneau.energie'), J.energie) : ''}
     ${autres.map(([k, n]) => lignePanneau(t('panneau.marqueurs', {quoi: NOMS_MARQUEURS[k] || k}), n)).join('')}

@@ -97,7 +97,7 @@ entreeForgeMotCle = (g => function (def, face, jetons, reste) {
 })(entreeForgeMotCle);
 entreesAutres = (g => function* (P, no) {
   yield* g(P, no);
-  for (const J of P.joueurs) for (const id of J.cimetiere.slice()) {
+  for (const J of porteurs(P, 'cimetiere')) for (const id of J.cimetiere.slice()) {
     const o = obj(P, id);
     for (const e of (o && o.def.entreeTombe) || []) if (obj(P, no.id) && forgeValideObjet(P, no, e.valid, o, o.prop, null, true))
       yield* executeOps(P, e.effet.ops, {source: o.id, ctrl: o.prop, cibles: [], trouves: [], x: 0, evt: {t: 'entre', id: no.id}});

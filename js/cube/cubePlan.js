@@ -29,7 +29,9 @@ const CUBE_SOUTIEN = 0.2;
 
 /* Le nombre de cartes de chaque section. Ce qui ne se divise pas par cinq va
    aux incolores, que toutes les couleurs jouent. */
-function planCube(taille) {
+function planCube(taille, genre) {
+  /* Un cubelet n'a pas de terrain, et une carte par paire suffit : on y pioche, on n'y drafte rien. */
+  if (genre === 'cubelet') return {multi: 10, terrains: 0, C: 15, ...Object.fromEntries(CUBE_COULEURS.map(c => [c, 15]))};
   const multi = 10 * Math.max(1, Math.round(taille / 90));
   const dixieme = Math.round(taille / 10);
   const couleur = Math.floor((taille - multi - 2 * dixieme) / 5);
