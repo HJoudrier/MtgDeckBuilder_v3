@@ -18,15 +18,15 @@
    pour juger le deck qu'on bâtit. « Jouer » ne porte plus que la nouvelle
    partie, où l'on s'assoit soi-même à la table.
 
-   « Jouer » n'a qu'une vue. « Decks » en a quatre : « Mes decks » et « Externes »
+   « Jouer » n'a qu'une vue. « Decks » en a cinq : « Mes decks » et « Externes »
    — un deck qu'on bascule de l'une à l'autre quitte l'écran, et le message qui
    suit le geste dit où il est allé —, puis deux listes où en trouver,
-   « Préconstruits » et « EDHREC ».
+   « Préconstruits » et « EDHREC », enfin les cubes, qu'on drafte (js/cube/).
    ===================================================================== */
 
 const ESPACES = {
   collection:  {icone:'library',   vues:['collection', 'statistiques', 'wishlist']},
-  decks:       {icone:'layers',    vues:['decks', 'externes', 'precons', 'cedh']},
+  decks:       {icone:'layers',    vues:['decks', 'externes', 'precons', 'cedh', 'cubes']},
   construire:  {icone:'hammer',    vues:['deck', 'analyse', 'simulation']},
   suggestions: {icone:'lightbulb', vues:['graphe', 'edhrec', 'catalogue']},
   jouer:       {icone:'swords',    vues:['jouer']}

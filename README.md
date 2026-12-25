@@ -21,6 +21,7 @@ css/cartes.css      vignettes, lignes de liste, recherche d'une section
 css/fenetres.css    la fenêtre modale commune et ce qu'elle accueille
 css/decks.css       la page Decks, la liste d'achats, le mana du deck
 css/decksTrouves.css  les préconstruits et le top cEDH
+css/cube.css       les cubes et le draft
 css/simulation.css  la section Simulation
 css/table.css       styles de la table interactive (avec tableFront.css, tableLecture.css, tableBilan.css et tableEffets.css)
 css/analyse.css     styles de l'onglet Analyse
@@ -572,6 +573,15 @@ js/                 modules, chargés dans cet ordre :
   collection/genVivier.js                générateur de deck : les cartes jouables, le commandant et les couleurs possibles
   collection/genDeck.js                  générateur de deck : les sorts, notés par lots avec `noteCarte()`
   collection/genTerrains.js              générateur de deck : terrains non basiques puis terrains de base
+  cube/cubePlan.js                       le plan d'un cube : tailles, sections, courbe, archétype de chaque paire
+  cube/cubeVivier.js                     les cartes admissibles dans un cube, et le portrait de chacune
+  cube/cubeGenere.js                     composer un cube, place par place
+  cube/cubes.js                          les cubes rangés dans `S` : créer, refaire, verrouiller, remplacer, bilan
+  cube/draft.js                          le draft : boosters, passes, prises
+  cube/draftBots.js                      ce que prend un bot
+  cube/draftDeck.js                      des 45 cartes prises au deck de 40
+  cube/cubeSection.js                    la page « Cubes » : la liste, un cube ouvert
+  cube/draftSection.js                   le draft à l'écran : le booster, puis les decks de chacun
   suggestions/notation.js                la note d'une carte candidate
   suggestions/vivier.js                  le vivier des candidates, et son empreinte
   suggestions/sugOrdre.js                l'ordre gelé des propositions
@@ -648,6 +658,7 @@ js/                 modules, chargés dans cet ordre :
   fenetres/fenBudget.js                  budget du deck et préférences d'achat
   fenetres/fenDeck.js                    la configuration d'un deck : nom, règles, budget, restrictions
   fenetres/fenGenere.js                  la fenêtre « Générer un deck » : format, archétype, commandant
+  fenetres/fenCube.js                    les fenêtres du cube : créer, refaire, ajouter, exporter, préparer un draft
   fenetres/fenFiltres.js                 filtres de la collection
   fenetres/fenAffichage.js               vue, colonnes, groupement et tri d'une liste de cartes
   fenetres/fenCibles.js                  les objectifs par rôle du deck
@@ -660,6 +671,7 @@ js/                 modules, chargés dans cet ordre :
   — les gestes —
   decks/gestesDecks.js                   créer, ouvrir, configurer, dupliquer, supprimer un deck
   decks/gestesTrouves.js                 les gestes des préconstruits et du top cEDH
+  cube/gestesCube.js                     les gestes du cube et du draft
   collection/gestesStats.js              charger les thèmes, déplier un bloc, ouvrir et lancer le générateur
   collection/gestesAcquisition.js        commander, recevoir, annuler une acquisition
   decks/gestesVue.js                     fermer, cocher une couleur, changer d'onglet
@@ -725,8 +737,8 @@ js/                 modules, chargés dans cet ordre :
   socle/app.js                           l'aiguillage et le démarrage
 ```
 
-Les quinze sections de la page se répartissent en quatorze onglets, et les quatorze onglets en cinq **espaces**
-(`ESPACES`, `js/socle/espaces.js`) : **Collection** (Cartes, Statistiques, Achats), **Decks** (Mes decks, Externes, Préconstruits, EDHREC), **Construire** (Liste,
+Les seize sections de la page se répartissent en quinze onglets, et les quinze onglets en cinq **espaces**
+(`ESPACES`, `js/socle/espaces.js`) : **Collection** (Cartes, Statistiques, Achats), **Decks** (Mes decks, Externes, Préconstruits, EDHREC, Cubes), **Construire** (Liste,
 Analyse), **Suggestions** (Graphe, EDHREC, Catalogue) et **Jouer**. Neuf onglets à plat ne tenaient
 pas dans une barre : sur un téléphone, quatre restaient cachés derrière un défilement que rien ne
 signalait. La barre des espaces est fixe en bas jusqu'à 640 px, devient un rail à gauche au-delà, et
@@ -1003,6 +1015,30 @@ ouverture — `fetch()` ne lit pas un fichier voisin quand l'atelier est ouvert 
 les produits qui sont des decks à jouer, par une liste blanche. **EDHREC ne classe pas des decks mais des commandants** : le top cEDH ouvre
 donc le *deck moyen* que le site publie pour chacun. Le classement se garde une semaine (`top-cedh`), un deck moyen ne se demande qu'au
 moment où on le regarde.
+
+**Le cube et le draft** (`js/cube/`). Un cube est une réserve de cartes, une de chaque, qu'on drafte. Il vit dans `S.cubes`, à côté des decks et
+non parmi eux : il n'a ni quantités, ni légalité, ni analyse. Il ne garde que des **noms** ; la fiche vient de la base ou de l'archive
+(`carteCube()`), sans quoi cinq cents cartes par cube rempliraient le stockage du navigateur. Seules celles que l'archive ignore voyagent dans la
+sauvegarde (`cartesDeCubesARanger()`).
+
+- **La composition** (`composeCube()`, `js/cube/cubeGenere.js`) remplit un plan (`planCube()`) : cinq couleurs à égalité, une part de multicolores
+  répartie entre les dix paires, des incolores, des terrains bicolores. Elle pose une carte à la fois, dans la section la plus en retard, et choisit
+  celle dont le cube a le plus **besoin** — courbe, créatures, réponses, soutien d'archétype — avant la meilleure : trente bonnes cartes à quatre manas
+  ne font pas une couleur jouable. Chaque paire de couleurs porte un archétype (`CUBE_ARCHETYPES`), lu dans le texte des cartes : aucune note
+  de carte par archétype n'existe hors ligne. La qualité, elle, est le rang EDHREC.
+- **Une collection trop courte** donne un cube incomplet, dit comme tel. Combler avec la couleur la plus fournie en ferait un de la bonne taille, et
+  impossible à drafter.
+- **Le budget** vaut pour l'ensemble des cartes qu'on n'a pas, frais d'achat compris. Chaque place garde de quoi remplir les suivantes au prix des moins chères
+  (`plancherCube()`) : sans cette réserve, les premières cartes prennent tout et les dernières places restent vides.
+- **Refaire** garde les cartes verrouillées. Une carte retirée ou remplacée ne revient pas d'elle-même (`exclues`) ; la fenêtre propose de lever ce refus.
+- **Le draft** (`js/cube/draft.js`) distribue tout au départ, à graine fixe, et se sauvegarde à chaque prise : un rechargement le reprend où il en était. Un seul
+  à la fois. Une carte se choisit d'un toucher et se prend d'un second : une prise ne se défait pas. Les bots prennent d'abord la meilleure carte, puis suivent
+  leurs couleurs à mesure qu'elles s'affirment (`noteBot()`).
+- **Le deck de 40 cartes** (`deckDraft()`) est proposé à chaque siège par la même fonction, le joueur compris. Ce sont des decks *trouvés*, comme les
+  préconstruits : ils n'entrent dans l'atelier qu'à l'ajout ou à la mise en jeu, et parmi les **externes** — des cartes draftées n'ont rien à faire
+  dans la liste d'achats.
+- **Entre deux appareils**, les cubes se fusionnent un par un (`fusionneCubes()`) ; changé des deux côtés, un cube ne se mêle pas carte à carte, le nôtre
+  l'emporte et la fenêtre le nomme : deux équilibres mêlés n'en font pas un. Le draft en cours reste sur son appareil.
 
 **L'illustration d'un deck** (`js/decks/decksIllustration.js`). Chaque deck a une image : le cadrage `art_crop` d'une de ses cartes.
 `d.illustration` (le nom d'une carte, rangé, synchronisé — `DECK_CHAMPS_SIMPLES` — et réglé dans la fenêtre de configuration) l'emporte ; sans choix, c'est
@@ -3291,7 +3327,7 @@ n'est en jeu, les données vont de ce navigateur au nuage et en reviennent. Troi
 gouvernent.
 
 **Trois étages, fusionnés différemment** (`js/cloud/nuagePaquet.js`). Le **fond** — la collection, les
-acquisitions en cours, les decks avec tout ce qu'ils portent, le format personnalisé, les préférences d'achat — est l'intention
+acquisitions en cours, les decks avec tout ce qu'ils portent, les cubes, le format personnalisé, les préférences d'achat — est l'intention
 du joueur, et se fusionne carte par carte. Les decks y forment un étage à eux, fusionné **dossier par
 dossier puis carte par carte** (`fusionneDecks()`, `js/cloud/nuageFusion.js`) ; **aucun marqueur de
 suppression n'est nécessaire**, la base à trois côtés tranchant seule les deux cas qui comptent — un
@@ -3416,6 +3452,7 @@ Ces fichiers se rangent par catégorie dans les sous-répertoires de `js/` :
 | `cartes/` | la base de cartes, le catalogue, Scryfall, les éditions |
 | `graphe/`, `oracle/` | le graphe et ses synergies ; le texte des cartes, compilé pour le jeu |
 | `decks/`, `collection/`, `suggestions/`, `analyse/`, `simulation/` | une page de l'atelier chacun, avec ses gestes |
+| `cube/` | les cubes, leur composition, le draft et ses bots |
 | `table/` | la table interactive, la liaison entre navigateurs, les QR codes |
 | `interface/`, `fenetres/` | les tuiles, l'aperçu, les icônes ; les fenêtres modales |
 | `cloud/` | Dropbox, les versions, les réglages |

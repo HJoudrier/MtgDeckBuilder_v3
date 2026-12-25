@@ -62,6 +62,7 @@ const ONGLETS = {
   externes: {get label() { return t('ongletsNom.externes'); }, sections:['secM'], liste:null},
   precons: {get label() { return t('ongletsNom.precons'); }, sections:['secQ'], liste:null},
   cedh: {get label() { return t('ongletsNom.cedh'); }, sections:['secR'], liste:null},
+  cubes: {get label() { return t('ongletsNom.cubes'); }, sections:['secS'], liste:null},
   wishlist: {get label() { return t('ongletsNom.wishlist'); }, sections:['secL','secJ'], liste:'achats'},
   collection: {get label() { return t('ongletsNom.collection'); }, sections:['secB'], liste:'collection'},
   statistiques: {get label() { return t('ongletsNom.statistiques'); }, sections:['secA','secC'], liste:null},
@@ -136,6 +137,11 @@ const S = {
      n'a pas à savoir qu'il y en a plusieurs. */
   decks: {},
   deckActif: '',
+  /* Les cubes, par clé (js/cube/cubes.js). Ce qu'on regarde de leur page, et le
+     draft en cours (js/cube/draft.js), se sauvegardent mais restent sur l'appareil. */
+  cubes: {},
+  cubeVue: {page:'liste', cle:''},
+  draft: null,
   deckPlie: new Set(),       // les parties repliées de la section Deck : 'liste', 'sideboard', 'considering'
   /* Les catégories repliées des cinq listes, par clé « section|mode|groupe »
      (js/decks/groupes.js) : le pli d'un groupement ne vaut que pour lui. */

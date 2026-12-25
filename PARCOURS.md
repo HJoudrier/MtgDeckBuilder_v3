@@ -1303,6 +1303,48 @@ sequenceDiagram
 Trois évènements, parce que les cartes comptent de trois façons : par créature (« whenever ~ attacks »),
 par déclaration (« whenever you attack »), par joueur attaqué (« whenever you attack a player »).
 
+### 3.34 Drafter un cube
+
+Du sous-onglet « Cubes ». Le draft vit dans `S.draft` ; la carte choisie mais pas encore prise (`DRAFT_CHOISIE`), non.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant GC as gestesCube.js
+    participant FC as fenCube.js
+    participant CG as cubeGenere.js
+    participant DR as draft.js
+    participant BO as draftBots.js
+    participant DD as draftDeck.js
+    participant S as S (état)
+    participant UI as cubeSection.js, draftSection.js
+
+    U->>GC: « Créer le cube »
+    GC->>FC: lanceCube()
+    FC->>CG: composeCube(réglages, progres)
+    CG-->>FC: noms
+    FC->>S: creerCube()
+    FC->>UI: vueCube('cube')
+    U->>GC: « Drafter », puis « Ouvrir les boosters »
+    GC->>DR: ouvreDraft(clé, joueurs) — tout est distribué ici
+    GC->>UI: vueCube('draft')
+    loop 45 prises
+        U->>GC: touche une carte
+        GC->>UI: choisitCarteDraft() — le cadre et la barre seuls
+        U->>GC: « Prendre »
+        GC->>DR: prendDraft(nom)
+        DR->>BO: choixBot() pour chaque autre siège
+        DR->>S: les boosters passent, scheduleSave()
+        GC->>UI: renderS()
+    end
+    UI->>DD: deckTrouveDraft(siège) — quarante cartes chacun
+    U->>GC: « Jouer contre lui »
+    GC->>DD: rangeDeckDraft() — les deux decks entrent parmi les externes
+    GC->>S: S.table.deck, S.table.sieges
+    GC->>UI: activerOnglet('jouer')
+```
+
 ## 4. Ce qui périme quoi
 
 Un même clic coûte parfois rien, parfois la notation de vingt mille cartes. Trois mémos l'expliquent,

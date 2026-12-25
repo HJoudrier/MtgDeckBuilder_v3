@@ -51,12 +51,12 @@ function impressionRestore(card, o) {
 }
 
 function snapshot() {
-  const cartes = [], enrich = [];
+  const cartes = [], enrich = [], deCubes = cartesDeCubesARanger();
   DB.forEach(c => {
     const base = BUILTIN.has(norm(c.name));
     if (base) {
       if (c.img || c.cmUrl || c.artist || c.rarete || c.textFull || c.set || c.manaProduit || c.motsCles) enrich.push({n:c.name, p:c.price, g:c.img||'', G:c.imgN||'', L:c.imgL||'', u:c.cmUrl||'', a:c.artist||'', ...(c.rarete ? {ra:c.rarete} : {}), x:c.textFull ? c.text : '', ...(c.manaProduit ? {mp:c.manaProduit} : {}), ...impressionSnap(c), ...jeuSnap(c)});
-    } else if (c.externe && !(S.collection.get(c.name) > 0) && !carteDansUnDeck(c.name)) {
+    } else if (c.externe && !(S.collection.get(c.name) > 0) && !carteDansUnDeck(c.name) && !deCubes.has(norm(c.name))) {
       // vivier d'exploration : non conservé
     } else {
       cartes.push({
@@ -80,6 +80,9 @@ function snapshot() {
     decks: clesDecks().map(deckSnap),
     deckActif: S.deckActif,
     achats: S.achats,
+    cubes: S.cubes,
+    cubeVue: S.cubeVue,
+    draft: S.draft,
     /* Le temps d'une version, le deck ouvert est aussi recopié sous les
        anciennes clés. Le marqueur `v` reste à 1 — le passer à 2 ferait qu'un
        atelier resté sur le code d'hier rejetterait la sauvegarde, puis
@@ -225,6 +228,10 @@ function restore(d) {
      `S.budget` sont des vues sur le deck ouvert, et une écriture faite avant
      qu'il y en ait un irait dans un dossier créé pour rien. */
   restaureDecks(d);
+  /* Une sauvegarde d'hier n'a pas de cube, et un paquet du nuage ni vue ni draft : leur absence laisse les nôtres. */
+  if (d.cubes && typeof d.cubes === 'object') restaureCubes(d.cubes);
+  if (d.cubeVue && typeof d.cubeVue === 'object') S.cubeVue = {page: String(d.cubeVue.page || 'liste'), cle: String(d.cubeVue.cle || '')};
+  if ('draft' in d) S.draft = draftPropre(d.draft);
   if (d.colors && d.colors.length !== undefined) S.colors = new Set(d.colors);
   ['colorMode','graphSource'].forEach(k => { if (d[k]) S[k] = d[k]; });
   if (d.achats) S.achats = {...S.achats, ...d.achats};

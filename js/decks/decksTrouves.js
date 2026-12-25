@@ -47,7 +47,7 @@ function couleursTrouve(noms) {
 
 /* La clé du deck de l'atelier né de ce deck trouvé, s'il existe encore. */
 function dejaAjoute(id) {
-  const cle = TROUVES_AJOUTES.get(id);
+  const cle = TROUVES_AJOUTES.get(id) || cleDeckDraft(id);
   return cle && S.decks[cle] ? cle : null;
 }
 

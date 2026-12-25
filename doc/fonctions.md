@@ -7,7 +7,7 @@ fichier est un index, la source reste la référence. Pour l'ordre dans lequel c
 fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 [README.md](../README.md).
 
-**2989 fonctions**, 708 modules, 4738 Ko de JavaScript.
+**3088 fonctions**, 721 modules, 4822 Ko de JavaScript.
 
 | Module | Rôle | Fonctions | Lignes |
 |---|---|--:|--:|
@@ -31,6 +31,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/fr/tableLecture.js`](#jsversionsfrtablelecturejs) | Le dictionnaire français : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 72 |
 | [`versions/fr/statsProfil.js`](#jsversionsfrstatsprofiljs) | Le dictionnaire français : le profil de la collection et le générateur de deck | 0 | 68 |
 | [`versions/fr/decksTrouves.js`](#jsversionsfrdeckstrouvesjs) | Le dictionnaire français : les préconstruits et le top cEDH | 0 | 46 |
+| [`versions/fr/cube.js`](#jsversionsfrcubejs) | Le dictionnaire français : les cubes et le draft | 0 | 150 |
 | [`versions/en/analyses.js`](#jsversionsenanalysesjs) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses2.js`](#jsversionsenanalyses2js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 268 |
 | [`versions/en/analyses3.js`](#jsversionsenanalyses3js) | Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations | 0 | 120 |
@@ -50,6 +51,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`versions/en/tableLecture.js`](#jsversionsentablelecturejs) | Le dictionnaire anglais : lire la table — mots-clés, panneau d'un joueur, bilan | 0 | 72 |
 | [`versions/en/statsProfil.js`](#jsversionsenstatsprofiljs) | The English dictionary: the collection profile and the deck generator | 0 | 68 |
 | [`versions/en/decksTrouves.js`](#jsversionsendeckstrouvesjs) | Le dictionnaire anglais : les préconstruits et le top cEDH | 0 | 46 |
+| [`versions/en/cube.js`](#jsversionsencubejs) | Le dictionnaire anglais : les cubes et le draft | 0 | 150 |
 | [`graphe/reglesEffets.js`](#jsgrapheregleseffetsjs) | Le vocabulaire du graphe : nœuds, effets, déclencheurs | 0 | 276 |
 | [`graphe/effets.js`](#jsgrapheeffetsjs) | Qualifier un déclencheur, un effet, et les accorder | 11 | 264 |
 | [`graphe/synergies.js`](#jsgraphesynergiesjs) | Ce qu'une carte apporte à une autre | 5 | 61 |
@@ -65,7 +67,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/impressions.js`](#jscartesimpressionsjs) | Les éditions d'une carte, et celle qu'on possède | 9 | 96 |
 | [`cartes/cartes.js`](#jscartescartesjs) | La base de cartes et ses index | 20 | 231 |
 | [`graphe/liens.js`](#jsgrapheliensjs) | Le tri des liens : interaction précise ou déclencheur large | 6 | 74 |
-| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 228 |
+| [`socle/etat.js`](#jssocleetatjs) | État global de l'application & utilitaires | 1 | 234 |
 | [`collection/collectionDates.js`](#jscollectioncollectiondatesjs) | Les dates d'ajout des cartes de la collection | 15 | 156 |
 | [`decks/decks.js`](#jsdecksdecksjs) | Les decks, et celui sur lequel on travaille | 12 | 204 |
 | [`decks/archetypesSets.js`](#jsdecksarchetypessetsjs) | Deux vocabulaires venus du dehors | 12 | 175 |
@@ -541,11 +543,11 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`cartes/scryfall.js`](#jscartesscryfalljs) | La file d'attente vers Scryfall | 7 | 182 |
 | [`suggestions/recherches.js`](#jssuggestionsrecherchesjs) | Les recherches nommées chez Scryfall | 10 | 210 |
 | [`decks/decksStockage.js`](#jsdecksdecksstockagejs) | Les dossiers de deck, rangés et relus | 4 | 127 |
-| [`socle/stockage.js`](#jssoclestockagejs) | La sauvegarde locale | 9 | 319 |
+| [`socle/stockage.js`](#jssoclestockagejs) | La sauvegarde locale | 9 | 326 |
 | [`fenetres/fenSauvegarde.js`](#jsfenetresfensauvegardejs) | Les sections « Sauvegarde » et « Catalogue » des paramètres | 6 | 200 |
 | [`socle/idb.js`](#jssocleidbjs) | Le magasin IndexedDB | 6 | 76 |
-| [`cloud/nuagePaquet.js`](#jscloudnuagepaquetjs) | Ce qui voyage d'un appareil à l'autre | 7 | 126 |
-| [`cloud/nuageFusion.js`](#jscloudnuagefusionjs) | Fusionner deux appareils sans rien perdre | 11 | 238 |
+| [`cloud/nuagePaquet.js`](#jscloudnuagepaquetjs) | Ce qui voyage d'un appareil à l'autre | 7 | 127 |
+| [`cloud/nuageFusion.js`](#jscloudnuagefusionjs) | Fusionner deux appareils sans rien perdre | 12 | 256 |
 | [`cloud/nuageDropbox.js`](#jscloudnuagedropboxjs) | L'adaptateur Dropbox | 18 | 262 |
 | [`cloud/nuage.js`](#jscloudnuagejs) | La synchronisation : sa configuration, et son calendrier | 11 | 245 |
 | [`cloud/nuageDiagnostic.js`](#jscloudnuagediagnosticjs) | Éprouver la connexion, étape par étape | 3 | 93 |
@@ -638,16 +640,26 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`socle/differe.js`](#jssocledifferejs) | Les propositions ne se notent que sous les yeux | 4 | 76 |
 | [`socle/recalcul.js`](#jssoclerecalculjs) | Les recalculs annoncés | 8 | 200 |
 | [`interface/icones.js`](#jsinterfaceiconesjs) | Les icônes de l'atelier, dessinées sur place | 2 | 89 |
-| [`interface/entete.js`](#jsinterfaceentetejs) | L'en-tête et les onglets | 7 | 266 |
+| [`interface/entete.js`](#jsinterfaceentetejs) | L'en-tête et les onglets | 7 | 267 |
 | [`socle/espaces.js`](#jssocleespacesjs) | Les cinq espaces de l'atelier | 5 | 108 |
-| [`socle/rendu.js`](#jssoclerendujs) | Le rendu d'ensemble | 2 | 45 |
+| [`socle/rendu.js`](#jssoclerendujs) | Le rendu d'ensemble | 2 | 46 |
 | [`fenetres/fenFormat.js`](#jsfenetresfenformatjs) | Fenêtre « Format » | 5 | 63 |
 | [`fenetres/fenNuage.js`](#jsfenetresfennuagejs) | La section « Synchronisation » de la fenêtre des paramètres | 9 | 143 |
 | [`fenetres/fenVersions.js`](#jsfenetresfenversionsjs) | La fenêtre des versions synchronisées | 10 | 122 |
 | [`fenetres/fenParametres.js`](#jsfenetresfenparametresjs) | Fenêtre « Paramètres » | 10 | 139 |
 | [`fenetres/fenBudget.js`](#jsfenetresfenbudgetjs) | Fenêtre « Budget » | 6 | 105 |
 | [`fenetres/fenDeck.js`](#jsfenetresfendeckjs) | Fenêtre « Configuration du deck » | 10 | 238 |
+| [`cube/cubePlan.js`](#jscubecubeplanjs) | Ce qu'un cube doit contenir | 6 | 86 |
+| [`cube/cubeVivier.js`](#jscubecubevivierjs) | Les cartes où un cube puise, et ce qu'elles valent | 8 | 123 |
+| [`cube/cubeGenere.js`](#jscubecubegenerejs) | Composer un cube | 11 | 151 |
+| [`cube/cubes.js`](#jscubecubesjs) | Les cubes de l'atelier | 16 | 160 |
+| [`cube/draft.js`](#jscubedraftjs) | Le draft : les boosters, et leur passage de main en main | 7 | 75 |
+| [`cube/draftBots.js`](#jscubedraftbotsjs) | Ce qu'un bot prend dans un booster | 4 | 50 |
+| [`cube/draftDeck.js`](#jscubedraftdeckjs) | Des cartes draftées à un deck de quarante | 8 | 96 |
+| [`cube/cubeSection.js`](#jscubecubesectionjs) | La page « Cubes » : la liste, puis un cube ouvert | 13 | 133 |
+| [`cube/draftSection.js`](#jscubedraftsectionjs) | Le draft à l'écran | 9 | 99 |
 | [`fenetres/fenGenere.js`](#jsfenetresfengenerejs) | Fenêtre « Générer un deck » | 6 | 109 |
+| [`fenetres/fenCube.js`](#jsfenetresfencubejs) | Les fenêtres du cube | 13 | 167 |
 | [`fenetres/fenFiltres.js`](#jsfenetresfenfiltresjs) | Fenêtre « Filtres » | 10 | 215 |
 | [`fenetres/fenAffichage.js`](#jsfenetresfenaffichagejs) | Fenêtre « Affichage » d'une liste de cartes | 9 | 186 |
 | [`fenetres/fenCibles.js`](#jsfenetresfenciblesjs) | Fenêtre « Objectifs par rôle » | 5 | 78 |
@@ -657,7 +669,8 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`fenetres/fenComportement.js`](#jsfenetresfencomportementjs) | Décrire à la main ce que fait une carte | 6 | 84 |
 | [`fenetres/fenJournal.js`](#jsfenetresfenjournaljs) | Revoir une partie d'un lot | 2 | 41 |
 | [`decks/gestesDecks.js`](#jsdecksgestesdecksjs) | Les gestes des decks | 3 | 188 |
-| [`decks/gestesTrouves.js`](#jsdecksgestestrouvesjs) | Les gestes des préconstruits et du top cEDH | 2 | 44 |
+| [`decks/gestesTrouves.js`](#jsdecksgestestrouvesjs) | Les gestes des préconstruits et du top cEDH | 2 | 46 |
+| [`cube/gestesCube.js`](#jscubegestescubejs) | Les gestes du cube et du draft | 3 | 85 |
 | [`collection/gestesStats.js`](#jscollectiongestesstatsjs) | Les gestes de la page Statistiques et du générateur | 2 | 29 |
 | [`collection/gestesAcquisition.js`](#jscollectiongestesacquisitionjs) | Les gestes de l'acquisition en cours | 2 | 59 |
 | [`decks/gestesVue.js`](#jsdecksgestesvuejs) | Les gestes qui règlent la vue | 1 | 118 |
@@ -718,7 +731,7 @@ fonctions s'appellent, voir [PARCOURS.md](../PARCOURS.md) ; pour l'architecture,
 | [`table/tableAnnuler.js`](#jstabletableannulerjs) | Revenir en arrière d'une réponse | 3 | 47 |
 | [`fenetres/fenArrets.js`](#jsfenetresfenarretsjs) | Les arrêts de la table | 5 | 55 |
 | [`table/gestesTable.js`](#jstablegestestablejs) | Les gestes de la table interactive | 6 | 118 |
-| [`socle/app.js`](#jssocleappjs) | L'aiguillage et le démarrage | 1 | 364 |
+| [`socle/app.js`](#jssocleappjs) | L'aiguillage et le démarrage | 1 | 367 |
 
 ## js/socle/langue.js
 
@@ -825,6 +838,10 @@ Le dictionnaire français : le profil de la collection et le générateur de dec
 
 Le dictionnaire français : les préconstruits et le top cEDH. *0 fonctions, 46 lignes, 2.5 Ko.*
 
+## js/versions/fr/cube.js
+
+Le dictionnaire français : les cubes et le draft. *0 fonctions, 150 lignes, 8.5 Ko.*
+
 ## js/versions/en/analyses.js
 
 Le dictionnaire anglais : le graphe, l'analyse du deck, les simulations. *0 fonctions, 268 lignes, 14 Ko.*
@@ -900,6 +917,10 @@ The English dictionary: the collection profile and the deck generator. *0 foncti
 ## js/versions/en/decksTrouves.js
 
 Le dictionnaire anglais : les préconstruits et le top cEDH. *0 fonctions, 46 lignes, 2.3 Ko.*
+
+## js/versions/en/cube.js
+
+Le dictionnaire anglais : les cubes et le draft. *0 fonctions, 150 lignes, 7.8 Ko.*
 
 ## js/graphe/reglesEffets.js
 
@@ -1189,7 +1210,7 @@ Le tri des liens : interaction précise ou déclencheur large. *6 fonctions, 74 
 
 ## js/socle/etat.js
 
-État global de l'application & utilitaires. *1 fonctions, 228 lignes, 14 Ko.*
+État global de l'application & utilitaires. *1 fonctions, 234 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6805,7 +6826,7 @@ Les dossiers de deck, rangés et relus. *4 fonctions, 127 lignes, 6.5 Ko.*
 
 ## js/socle/stockage.js
 
-La sauvegarde locale. *9 fonctions, 319 lignes, 14 Ko.*
+La sauvegarde locale. *9 fonctions, 326 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6862,7 +6883,7 @@ Le magasin IndexedDB. *6 fonctions, 76 lignes, 3.3 Ko.*
 
 ## js/cloud/nuagePaquet.js
 
-Ce qui voyage d'un appareil à l'autre. *7 fonctions, 126 lignes, 5.5 Ko.*
+Ce qui voyage d'un appareil à l'autre. *7 fonctions, 127 lignes, 5.5 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6884,7 +6905,7 @@ Ce qui voyage d'un appareil à l'autre. *7 fonctions, 126 lignes, 5.5 Ko.*
 
 ## js/cloud/nuageFusion.js
 
-Fusionner deux appareils sans rien perdre. *11 fonctions, 238 lignes, 11 Ko.*
+Fusionner deux appareils sans rien perdre. *12 fonctions, 256 lignes, 12 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -6896,6 +6917,7 @@ Fusionner deux appareils sans rien perdre. *11 fonctions, 238 lignes, 11 Ko.*
 | `fusionneCache(local, distant)` | Le cache des cartes : une union, jamais un conflit. |
 | `indexDecks(liste)` | — |
 | `fusionneDecks(base, local, distant)` | — |
+| `fusionneCubes(base, local, distant)` | Les cubes, un par un : créé ou supprimé se lit dans la base, comme pour un deck. |
 | `empreinteDeck(o)` | L'empreinte d'un dossier, aux listes ordonnées : sans quoi deux dossiers identiques aux paires rangées autrement passeraient pour différents, et chaque tour pousserait pour rien. |
 | `empreinteFond(fond)` | L'empreinte du fond, ordonnée : deux fonds égaux la partagent, quel que soit l'ordre où leurs tables ont été bâties. |
 | `fusionnePaquets(base, local, distant, distantDejaVu)` | La fusion entière. `base` est le fond du dernier accord, et peut manquer : au premier accord, ou après un effacement des données locales. On retombe alors sur une fusion à deux côtés —… |
@@ -8501,7 +8523,7 @@ Les icônes de l'atelier, dessinées sur place. *2 fonctions, 89 lignes, 6 Ko.*
 
 ## js/interface/entete.js
 
-L'en-tête et les onglets. *7 fonctions, 266 lignes, 14 Ko.*
+L'en-tête et les onglets. *7 fonctions, 267 lignes, 14 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8522,7 +8544,7 @@ L'en-tête et les onglets. *7 fonctions, 266 lignes, 14 Ko.*
 
 ## js/socle/espaces.js
 
-Les cinq espaces de l'atelier. *5 fonctions, 108 lignes, 5.2 Ko.*
+Les cinq espaces de l'atelier. *5 fonctions, 108 lignes, 5.3 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8540,7 +8562,7 @@ Les cinq espaces de l'atelier. *5 fonctions, 108 lignes, 5.2 Ko.*
 
 ## js/socle/rendu.js
 
-Le rendu d'ensemble. *2 fonctions, 45 lignes, 1.4 Ko.*
+Le rendu d'ensemble. *2 fonctions, 46 lignes, 1.4 Ko.*
 
 | Fonction | Rôle |
 |---|---|
@@ -8648,6 +8670,184 @@ Fenêtre « Configuration du deck ». *10 fonctions, 238 lignes, 12 Ko.*
 |---|---|
 | `deckEnConfig` | Le deck que la fenêtre règle. Ouverte depuis une vignette, elle porte sa clé ; ouverte depuis une puce de restriction, c'est le deck ouvert. |
 
+## js/cube/cubePlan.js
+
+Ce qu'un cube doit contenir. *6 fonctions, 86 lignes, 4.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `planCube(taille)` | Le nombre de cartes de chaque section. Ce qui ne se divise pas par cinq va aux incolores, que toutes les couleurs jouent. |
+| `cubeTexte(card)` | Les rappels entre parenthèses expliquent un mot-clé : les lire ferait passer toute carte à lien de vie pour une carte de plus, et le vol pour ses bloqueurs. |
+| `pairePour(a, b)` | La paire de deux couleurs, sous le nom qu'elle porte dans `CUBE_PAIRES`. |
+| `sectionCube(card)` | La section où une carte se range : son identité plutôt que son coût, car un artefact qui ne sert qu'au rouge n'est pas une carte pour tous. |
+| `couleursTerrainCube(card)` | Les couleurs qu'un terrain donne. Un terrain qui va en chercher un autre ne produit rien lui-même : ce sont les types nommés par son texte qui comptent. |
+| `trancheCube(cmc)` | Le rang d'un coût dans la courbe. |
+
+| Donnée | Rôle |
+|---|---|
+| `CUBE_TAILLES` | — |
+| `CUBE_COULEURS` | — |
+| `CUBE_SECTIONS` | — |
+| `CUBE_PAIRES` | — |
+| `CUBE_COURBE` | La part de chaque coût, terrains mis à part : 0-1, 2, 3, 4, 5, 6 et plus. |
+| `CUBE_CREATURES` | La part de créatures et de réponses que chaque section vise. |
+| `CUBE_REPONSES` | — |
+| `CUBE_SOUTIEN` | La part d'une couleur que chacune de ses quatre paires réclame. |
+| `CUBE_ARCHETYPES` | L'archétype de chaque paire : ce qu'on y vise en draftant, et les cartes qui le servent. |
+
+## js/cube/cubeVivier.js
+
+Les cartes où un cube puise, et ce qu'elles valent. *8 fonctions, 123 lignes, 6.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `carteCube(nom)` | La carte que porte un nom du cube : celle de l'atelier, sinon celle de l'archive, inscrite au passage pour que sa fiche s'ouvre. |
+| `cubeAdmet(type, texte)` | Une carte admise dans un cube. |
+| `qualiteCube(card, rang, texte)` | Ce qu'une carte vaut dans un draft, de 0 à une dizaine. |
+| `ficheCube(card)` | — |
+| `rareteCube(card)` | L'initiale de rareté d'une carte, ou rien si personne ne la connaît. |
+| `rareteCubeOK(r, raretes)` | `raretes` : les initiales admises, collées (« cu ») ; vide, toutes. |
+| `vivierCollection(raretes)` | Les cartes de la collection qui peuvent entrer dans le cube. |
+| `vivierArchive(plan, {raretes, budget, taille})` | Les cartes de l'archive : analyser les trente mille prendrait une minute, et la plupart n'ont aucune chance. |
+
+| Donnée | Rôle |
+|---|---|
+| `CUBE_HORS_TEXTE` | Ce qui n'a rien à faire dans un booster : les cartes qui parlent du commandant, celles qu'on ne met pas dans un deck, et les formats à part. |
+| `CUBE_HORS_TYPE` | — |
+| `CUBE_FICHES` | Le portrait d'une carte tel que le cube et le draft la lisent : sa section, sa paire, sa courbe, les archétypes qu'elle sert, sa valeur. |
+
+## js/cube/cubeGenere.js
+
+Composer un cube. *11 fonctions, 151 lignes, 7.5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `manqueCube(cible, compte)` | Ce qui manque à une cible, de -1 (deux fois trop) à 1 (tout). |
+| `coutCube(f)` | Ce qu'une carte coûterait à acheter : rien si on l'a, zéro aussi si personne n'en sait le prix. |
+| `comptesCube()` | L'état d'un cube qu'on remplit : ce que chaque section contient déjà. |
+| `compteCarteCube(c, f)` | — |
+| `placesPaire(plan, section)` | Combien de cartes une paire peut prendre dans sa section. |
+| `paireComble(f, c, plan)` | Une carte de plus dans sa paire en ferait-elle trop ? |
+| `besoinCube(f, c, plan)` | Le besoin que le cube a d'une carte. |
+| `candidatesCube(plan, o, progres)` | Les candidates, section par section, sans celles qu'on garde ou qu'on écarte. |
+| `meilleureCube(liste, c, plan, {budget, reste, places, plancher, st, strict})` | La meilleure candidate d'une section, ou `null`. |
+| `plancherCube(par, plan)` | Ce que coûte une place au plus juste : la moyenne des moins chères de chaque section, un peu relevée — toutes ne conviendront pas. |
+| `composeCube(o, progres = ()` | Composer. `o` : {taille, source ('collection' ou 'tout'), budget (0 : sans limite), raretes, gardees, exclues, graine, section, max}. `section` et `max` ne remplissent que là, et pas… |
+
+## js/cube/cubes.js
+
+Les cubes de l'atelier. *16 fonctions, 160 lignes, 6.4 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `cubeNeuf(m)` | Un cube, remis d'aplomb : une sauvegarde abîmée ou d'hier n'en porte pas tous les champs. |
+| `restaureCubes(o)` | — |
+| `clesCubes()` | — |
+| `cubeOuvert()` | — |
+| `nomCubeLibre(base)` | — |
+| `creerCube(m)` | — |
+| `toucheCube(c)` | Un changement du cube : daté, sauvegardé. |
+| `basculeVerrouCube(c, nom)` | Verrouiller une carte, ou la rendre : refaire le cube ne touche pas aux verrouillées. |
+| `retireDuCube(c, nom)` | Retirer une carte, et ne plus la proposer : la voir revenir au prochain remplacement serait défaire le geste. |
+| `ajouteAuCube(c, noms)` | Ajouter des cartes à la main : elles sont choisies, donc verrouillées. |
+| `cartesDeCubesARanger()` | Les cartes des cubes que l'archive ne connaît pas : elles seules entrent dans la sauvegarde (`snapshot()`), les autres se relisent dans l'archive. |
+| `composeAvec(c, gardees, progres, plus)` | Composer un cube avec ses propres réglages, en gardant `gardees`. |
+| `refaitCube(c, progres)` | Tout refaire, sauf les cartes verrouillées. |
+| `completeCube(c, progres)` | Remplir les places vides, sans rien ôter. |
+| `remplaceDansCube(c, nom)` | Remplacer une carte par une autre de la même section. |
+| `bilanCube(c)` | Ce qu'un cube contient : ses cartes par section, ce qu'on en possède, ce que le reste coûterait, et combien de cartes servent chaque archétype. |
+
+## js/cube/draft.js
+
+Le draft : les boosters, et leur passage de main en main. *7 fonctions, 75 lignes, 3.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `draftJoueursMax(n)` | Combien de joueurs un cube peut asseoir. |
+| `draftPropre(d)` | Un draft remis d'aplomb à la lecture d'une sauvegarde, ou `null` s'il ne se reprend pas. |
+| `ouvreDraft(cle, joueurs, graine)` | Ouvrir un draft sur le cube `cle`, pour `joueurs` sièges. |
+| `boosterDraft()` | Le booster qu'on a en main. |
+| `priseDraft()` | Le rang de la prise en cours dans le booster, à partir de un. |
+| `tourDraft(d, nom)` | Un tour : on prend `nom`, chaque bot prend la sienne, les boosters passent. |
+| `prendDraft(nom)` | Prendre une carte du booster. La dernière d'un booster ne se choisit pas : elle vient avec l'avant-dernière. |
+
+| Donnée | Rôle |
+|---|---|
+| `DRAFT_BOOSTERS` | — |
+| `DRAFT_CARTES` | — |
+| `DRAFT_JOUEURS_MAX` | — |
+
+## js/cube/draftBots.js
+
+Ce qu'un bot prend dans un booster. *4 fonctions, 50 lignes, 2.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `couleursBot(fiches)` | Le poids de chaque couleur dans les cartes déjà prises, et les deux premières. |
+| `noteBot(f, C, n, creatures)` | Ce qu'une carte vaut pour un bot, selon ce qu'il a déjà. |
+| `ficheDraft(nom)` | La fiche d'une carte par son nom. Une carte que l'appareil ne connaît pas — un cube venu d'un autre — se lit comme une incolore quelconque. |
+| `choixBot(booster, choix, graine)` | La carte qu'un bot prend dans `booster`. Un rien de hasard semé départage les cartes voisines, pour que deux bots aux mêmes couleurs ne jouent pas pareil. |
+
+## js/cube/draftDeck.js
+
+Des cartes draftées à un deck de quarante. *8 fonctions, 96 lignes, 5 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `sortsDraft(fiches)` | Les meilleurs sorts d'une liste, posés un à un selon ce qui manque encore. |
+| `basesDraft(sorts, couleurs, n)` | Les terrains de base, au prorata des symboles des sorts ; chaque couleur jouée en a au moins un. |
+| `deckDraft(noms)` | Le deck que donnent des cartes draftées : {couleurs, cartes, reserve}, en paires [nom, quantité]. |
+| `idDeckDraft(i)` | L'identifiant du deck d'un siège parmi les decks trouvés (js/decks/decksTrouves.js) : la graine distingue deux drafts de la même séance. |
+| `cleDeckDraft(id)` | La clé déjà rangée du deck que cet identifiant désigne : le draft s'en souvient d'une séance à l'autre. |
+| `nomSiegeDraft(i)` | — |
+| `deckTrouveDraft(i)` | Le deck du siège `i`, sous la forme commune des decks trouvés : il se montre, s'ajoute et se joue comme un préconstruit. |
+| `rangeDeckDraft(i)` | La clé du deck d'un siège, ajouté à l'atelier s'il n'y est pas encore. |
+
+| Donnée | Rôle |
+|---|---|
+| `DRAFT_SORTS` | — |
+| `DRAFT_COURBE` | Combien de sorts de chaque coût, au mieux : 0-1, 2, 3, 4, 5, 6 et plus. |
+
+## js/cube/cubeSection.js
+
+La page « Cubes » : la liste, puis un cube ouvert. *13 fonctions, 133 lignes, 8.8 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `nomSectionCube(s)` | — |
+| `vueCube(page, cle)` | Changer de vue, et revenir en haut : une autre vue est une autre lecture. |
+| `rappelDraftHTML()` | Le draft laissé en route, rappelé en tête de la liste et du cube. |
+| `illuCube(c)` | La carte qui illustre un cube : la première qu'on ait mise de côté, sinon la première tout court. |
+| `vignetteCube(cle)` | — |
+| `listeCubesHTML()` | — |
+| `equilibreCubeHTML(b)` | L'équilibre : ce que chaque section contient, ce qu'elle vise, sa courbe. |
+| `archetypesCubeHTML(b)` | — |
+| `carteCubeHTML(c, f)` | Une carte du cube : sa fiche, son coût, ce qu'elle coûterait, et les trois gestes. |
+| `sectionCubeHTML(c, titre, fiches)` | — |
+| `cubeOuvertHTML(c)` | — |
+| `renderS()` | Repeindre la page, si on la regarde. |
+| `repeintCube(act, nom)` | Repeindre après un geste sur une ligne, et rendre le focus au bouton pressé : au clavier, on enchaîne les cartes sans repartir du haut. |
+
+## js/cube/draftSection.js
+
+Le draft à l'écran. *9 fonctions, 99 lignes, 6.6 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `carteDraftHTML(nom)` | Une carte du booster. Le cadre de texte est dessous : sans réseau, ou le temps que l'image vienne, on lit la carte quand même. |
+| `choixDraftHTML(noms)` | Ce qu'on a pris, par section, et la courbe. |
+| `barreDraftHTML()` | La barre qui reste sous le pouce : la carte choisie, sa fiche, et la prendre. |
+| `draftEnCoursHTML(d)` | — |
+| `siegeDraftHTML(i)` | Un siège, une fois le draft fini : ses couleurs, son deck, et s'asseoir contre lui. |
+| `draftFiniHTML(d)` | — |
+| `draftHTML()` | — |
+| `choisitCarteDraft(nom)` | Choisir une carte ne réécrit pas les quinze images : le cadre change de carte, la barre suit. |
+| `joueContreDraft(i)` | S'asseoir contre un siège, ou contre tous : les decks entrent parmi les externes, et la table se dresse avec eux. |
+
+| Donnée | Rôle |
+|---|---|
+| `DRAFT_CHOISIE` | La carte choisie dans le booster, pas encore prise : le fil d'une lecture, rien n'en est gardé. |
+
 ## js/fenetres/fenGenere.js
 
 Fenêtre « Générer un deck ». *6 fonctions, 109 lignes, 5 Ko.*
@@ -8666,6 +8866,32 @@ Fenêtre « Générer un deck ». *6 fonctions, 109 lignes, 5 Ko.*
 | `GEN_CHOIX` | — |
 | `GEN_EN_COURS` | — |
 | `GEN_CMD_MEMO` | — |
+
+## js/fenetres/fenCube.js
+
+Les fenêtres du cube. *13 fonctions, 167 lignes, 9.9 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `corpsCube()` | — |
+| `ouvreFenCube(cle)` | La fenêtre d'un cube neuf, ou celle qui refait le cube `cle`. |
+| `saisieCube(el)` | Un champ de la fenêtre. Seuls les sélecteurs la réécrivent : la frappe y perdrait son curseur. |
+| `travailCube(f)` | Un travail long lancé d'une fenêtre : un seul à la fois, son bouton figé, un échec dit. |
+| `lanceCube()` | Créer ou refaire. Un cube où pas une carte n'entre n'est pas créé. |
+| `ouvreAjoutCube()` | Ajouter des cartes par leur nom, une liste collée comprise. |
+| `verseAjoutCube(c)` | Verser la liste collée. Les noms qu'on n'a pas su lire restent dans le champ, pour être corrigés. |
+| `texteExportCube(c, manquantes)` | La liste du cube, ou ce qu'il en reste à acheter : une carte par ligne, que les sites de cubes et Cardmarket relisent. |
+| `ouvreExportCube(c, manquantes)` | — |
+| `telechargeCube(c)` | — |
+| `ouvreSuppressionCube(c)` | — |
+| `ouvrePrepareDraft(cle)` | Combien s'assoient au draft. Un draft en cours serait remplacé : la fenêtre le dit. |
+| `ouvreAbandonDraft()` | — |
+
+| Donnée | Rôle |
+|---|---|
+| `CUBE_CHOIX` | — |
+| `CUBE_RARETES` | Les raretés offertes : un cube de communes est un genre à part entière. |
+| `CUBE_EN_COURS` | — |
 
 ## js/fenetres/fenFiltres.js
 
@@ -8804,12 +9030,22 @@ Les gestes des decks. *3 fonctions, 188 lignes, 7.4 Ko.*
 
 ## js/decks/gestesTrouves.js
 
-Les gestes des préconstruits et du top cEDH. *2 fonctions, 44 lignes, 1.7 Ko.*
+Les gestes des préconstruits et du top cEDH. *2 fonctions, 46 lignes, 1.9 Ko.*
 
 | Fonction | Rôle |
 |---|---|
 | `trouveDepuisId(id, b)` | Le deck qu'un identifiant désigne. Celui d'EDHREC se télécharge : le bouton pressé se fige pendant ce temps, pour qu'un second appui n'en demande pas deux. |
 | `gestesTrouves(act, b)` | — |
+
+## js/cube/gestesCube.js
+
+Les gestes du cube et du draft. *3 fonctions, 85 lignes, 3.7 Ko.*
+
+| Fonction | Rôle |
+|---|---|
+| `gestesCube(act, b)` | — |
+| `gestesDraft(act, b)` | — |
+| `prendEtMontre(nom)` | Prendre la carte, et montrer le booster suivant depuis le haut. |
 
 ## js/collection/gestesStats.js
 
@@ -9894,7 +10130,7 @@ Les gestes de la table interactive. *6 fonctions, 118 lignes, 6.3 Ko.*
 
 ## js/socle/app.js
 
-L'aiguillage et le démarrage. *1 fonctions, 364 lignes, 15 Ko.*
+L'aiguillage et le démarrage. *1 fonctions, 367 lignes, 15 Ko.*
 
 | Fonction | Rôle |
 |---|---|

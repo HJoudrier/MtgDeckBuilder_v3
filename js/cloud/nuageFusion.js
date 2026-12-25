@@ -158,6 +158,20 @@ function fusionneDecks(base, local, distant) {
   return {decks: decks.sort((x, y) => (x.cree || 0) - (y.cree || 0)), conflits};
 }
 
+/* Les cubes, un par un : créé ou supprimé se lit dans la base, comme pour un
+   deck. Un cube changé des deux côtés ne se coupe pas en deux — mêler deux
+   équilibres n'en fait pas un — : le nôtre l'emporte, et la fenêtre le nomme. */
+function fusionneCubes(base, local, distant) {
+  const b = base || {}, l = local || {}, d = distant || {}, cubes = {}, conflits = [];
+  new Set([...Object.keys(l), ...Object.keys(d)]).forEach(cle => {
+    if (!l[cle] || !d[cle]) { if (!b[cle] || !distant) cubes[cle] = l[cle] || d[cle]; return; }
+    const r = fusionneValeur(b[cle], l[cle], d[cle], 'cube');
+    cubes[cle] = r.valeur;
+    if (r.conflit) conflits.push({...r.conflit, deck: l[cle].nom});
+  });
+  return {cubes, conflits};
+}
+
 /* L'empreinte d'un dossier, aux listes ordonnées : sans quoi deux dossiers
    identiques aux paires rangées autrement passeraient pour différents, et
    chaque tour pousserait pour rien. */
@@ -182,6 +196,7 @@ function empreinteFond(fond) {
   NUAGE_ENSEMBLES.forEach(k => parts.push(k + ':' + [...(fond[k] || [])].sort().join(',')));
   [...NUAGE_SCALAIRES, ...NUAGE_OBJETS].forEach(k => parts.push(k + ':' + nuageStable(fond[k])));
   parts.push('dates:' + nuageStable([...(fond.collectionDates || [])].sort((a, b) => a[0] < b[0] ? -1 : 1)));
+  parts.push('cubes:' + nuageStable(fond.cubes || {}));
   parts.push('decks:' + (fond.decks || []).map(empreinteDeck).sort().join(';'));
   return parts.join('|');
 }
@@ -210,6 +225,9 @@ function fusionnePaquets(base, local, distant, distantDejaVu) {
   const rd = fusionneDecks(base && base.decks, local.fond.decks, distant.fond.decks);
   fond.decks = rd.decks;
   rd.conflits.forEach(c => conflits.push(c));
+  const rc = fusionneCubes(base && base.cubes, local.fond.cubes, distant.fond.cubes);
+  fond.cubes = rc.cubes;
+  rc.conflits.forEach(c => conflits.push(c));
 
   const lc = local.cache || {}, dc = distant.cache || {};
   const cartes = fusionneCache(lc.cartes, dc.cartes);

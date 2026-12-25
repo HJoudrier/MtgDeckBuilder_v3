@@ -38,6 +38,7 @@ function renderAll() {
   renderP();
   renderQ();
   renderR();
+  renderS();
   renduTable();
   scheduleSave();
 }

@@ -1,0 +1,64 @@
+/* =====================================================================
+   css/cube.css — Les cubes et le draft (js/cube/)
+
+   Les vignettes et les listes sont celles des decks trouvés
+   (css/decksTrouves.css). Aucune couleur en dur, jamais de texte sous douze
+   pixels, et des cibles de quarante-quatre au doigt.
+   ===================================================================== */
+
+/* La classe .sm des petites courbes (css/simulation.css) donne cent vingt pixels de large à tout ce qui la porte, petits boutons compris. */
+#secS .btn.sm{display:inline-block;width:auto;height:auto}
+
+.cube-tete{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin:var(--sp-3) 0}
+.cube-tete>h3,.cube-tete>h4,.cube-tete>p{margin:0;flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.cube-tete>h3{font-family:var(--display);font-size:var(--fs-5)}
+.cube-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-3)}
+.cube-rappel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);padding:var(--sp-3);margin-bottom:var(--sp-3);
+  border:1px solid var(--brass-d);border-radius:var(--r-lg);background:var(--brass-a1)}
+.cube-rappel>span{flex:1 1 200px}
+
+.cube-defile{overflow-x:auto}
+.cube-table{width:100%;max-width:720px;border-collapse:collapse;font-size:var(--fs-3);font-variant-numeric:tabular-nums}
+.cube-table th,.cube-table td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.cube-table thead th{color:var(--dim);font-weight:400;font-size:var(--fs-2)}
+.cube-table th:first-child{text-align:left;font-weight:500}
+.cube-court{color:var(--warn);font-weight:600}
+
+.cube-archetypes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:var(--sp-2) var(--sp-4)}
+.cube-archetypes li{display:flex;gap:var(--sp-2);align-items:flex-start;font-size:var(--fs-3);line-height:1.4}
+.cube-archetypes small{font-size:var(--fs-1)}
+
+.cube-cartes{columns:360px;column-gap:var(--sp-5)}
+.cube-section{margin-bottom:var(--sp-4)}
+.cube-section h4{margin:0 0 4px;font-size:var(--fs-3)}
+.cube-section ul{list-style:none;margin:0;padding:0}
+.cube-section li{display:flex;align-items:center;gap:8px;min-height:34px;font-size:var(--fs-3);border-bottom:1px solid var(--line);break-inside:avoid}
+.cube-section li small{font-size:var(--fs-1);color:var(--dim);white-space:nowrap}
+.cube-manque .cube-nom{color:var(--dim)}
+.cube-nom{flex:1 1 auto;min-width:0;padding:6px 0;text-align:left;background:none;border:0;color:var(--txt);font:inherit;cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cube-nom:hover{color:var(--brass)}
+.cube-cout{flex:0 0 auto;display:inline-flex;gap:2px}
+.cube-gestes{flex:0 0 auto;display:flex;gap:4px}
+.cube-gestes .btn{min-width:30px;padding:3px 6px;line-height:1}
+.cube-gestes .btn svg{width:13px;height:13px}
+@media (pointer:coarse){
+  .cube-section li{min-height:46px}
+  .cube-gestes .btn{min-width:44px;min-height:44px}
+  .cube-actions .btn,.cube-tete .btn,.cube-rappel .btn,.draft-barre .btn{min-height:44px}
+}
+
+/* Le booster. Le cadre de texte porte la place de la carte ; l'image le recouvre quand elle vient. */
+.draft-booster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-3)}
+.draft-carte{position:relative;aspect-ratio:488/680;padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:var(--txt);
+  border:0;border-radius:4.75%/3.5%;background:var(--panel2);outline:3px solid transparent;outline-offset:2px}
+.draft-carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.draft-carte[aria-pressed=true]{outline-color:var(--brass)}
+.draft-carte:focus-visible{outline-color:var(--brass-d)}
+.draft-cadre{position:absolute;inset:0;display:flex;flex-direction:column;gap:4px;padding:10px;font-size:var(--fs-2);line-height:1.3;border:1px solid var(--line2);border-radius:inherit}
+.draft-cadre small{font-size:var(--fs-1);color:var(--dim)}
+.draft-texte{flex:1;overflow:hidden}
+.draft-barre{position:sticky;bottom:calc(var(--h-barre) + env(safe-area-inset-bottom) + 6px);z-index:5;display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-3) 0;padding:var(--sp-3);
+  border:1px solid var(--line2);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--elev-2)}
+.draft-choisie{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:480px){.draft-booster{grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}.draft-cadre{padding:6px}}

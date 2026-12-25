@@ -249,6 +249,7 @@ function activerOnglet(cle, opts) {
   /* Les deux listes de decks à trouver ne se chargent qu'à leur ouverture. */
   if (cle === 'precons' && typeof renderQ === 'function') renderQ();
   if (cle === 'cedh' && typeof renderR === 'function') renderR();
+  if (cle === 'cubes' && typeof renderS === 'function') renderS();
 }
 
 /* Aller à une section, d'où qu'on parte : l'onglet qui la porte s'ouvre, et

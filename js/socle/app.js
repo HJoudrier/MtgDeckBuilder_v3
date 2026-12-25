@@ -13,7 +13,7 @@ document.addEventListener('click', ev => {
   if (!b) return;
 
   const act = b.dataset.act;
-  [gestesDeckConfig, gestesDecks, gestesTrouves, gestesStats, gestesAcquisition, gestesVue, gestesReglages, gestesDeck, gestesDonnees, gestesNuage,
+  [gestesDeckConfig, gestesDecks, gestesTrouves, gestesCube, gestesStats, gestesAcquisition, gestesVue, gestesReglages, gestesDeck, gestesDonnees, gestesNuage,
     gestesSimulation, gestesAnalyse, gestesTable, gestesForge, gestesGraphe].some(g => g(act, b));
 });
 
@@ -145,6 +145,7 @@ document.addEventListener('input', ev => {
   }
   /* Les deux fenêtres d'achat : celle du budget, celle d'un deck. Leur saisie
      vit avec elles, comme celle de la synchronisation. */
+  if (saisieCube(el)) return;
   if (saisieBudget(el)) return;
   if (saisieDeck(el)) return;
   if (el.dataset.sim) return reglageSimulation(el);
@@ -161,6 +162,8 @@ document.addEventListener('change', ev => {
   if (gestesNuageChange(el)) return;
   /* Les sélecteurs de la fenêtre du générateur de deck. */
   if (gestesStatsChange(el)) return;
+  /* Et ceux de la fenêtre d'un cube. */
+  if (saisieCube(el)) return;
   /* Les sélecteurs et les cases de la fenêtre d'un deck : ils ne lèvent pas
      d'évènement `input` sur tous les navigateurs. */
   if (saisieDeck(el)) return;

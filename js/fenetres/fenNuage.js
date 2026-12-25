@@ -25,7 +25,7 @@ function nuageQuand(quand) {
 }
 
 const NUAGE_LISTES = tableTraduite(['collection', 'enCours', 'deck', 'sideboard', 'considering'], 'nuage.liste.');
-const NUAGE_CHAMPS = tableTraduite(['commander', 'format', 'custom', 'budget', 'ciblesRoles', 'achats', 'nom', 'statut', 'restrictions', 'exemplairesPropres'], 'nuage.champ.');
+const NUAGE_CHAMPS = tableTraduite(['commander', 'format', 'custom', 'budget', 'ciblesRoles', 'achats', 'nom', 'statut', 'restrictions', 'exemplairesPropres', 'cube'], 'nuage.champ.');
 
 /* Un désaccord porte le deck où il a eu lieu : « Sol Ring » ne dit rien si
    l'on en joue dans trois decks. */
