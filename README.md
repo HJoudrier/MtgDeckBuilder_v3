@@ -577,6 +577,7 @@ js/                 modules, chargés dans cet ordre :
   collection/genDeck.js                  générateur de deck : les sorts, notés par lots avec `noteCarte()`
   collection/genTerrains.js              générateur de deck : terrains non basiques puis terrains de base
   cube/cubePlan.js                       le plan d'un cube : tailles, sections, courbe, archétype de chaque paire
+  cube/cubeCouleurs.js                   les couleurs qu'un cube emploie, et la composition libre d'un cubelet
   cube/cubeVivier.js                     les cartes admissibles dans un cube, et le portrait de chacune
   cube/cubeGenere.js                     composer un cube, place par place
   cube/cubelet.js                        le cubelet : ce qu'il admet, ses règles, et son installation à la table
@@ -1031,11 +1032,14 @@ non parmi eux : il n'a ni quantités, ni légalité, ni analyse. Il ne garde que
 (`carteCube()`), sans quoi cinq cents cartes par cube rempliraient le stockage du navigateur. Seules celles que l'archive ignore voyagent dans la
 sauvegarde (`cartesDeCubesARanger()`).
 
-- **La composition** (`composeCube()`, `js/cube/cubeGenere.js`) remplit un plan (`planCube()`) : cinq couleurs à égalité, une part de multicolores
-  répartie entre les dix paires, des incolores, des terrains bicolores. Elle pose une carte à la fois, dans la section la plus en retard, et choisit
+- **La composition** (`composeCube()`, `js/cube/cubeGenere.js`) remplit un plan (`planCube()`) : les couleurs du cube à égalité, une part de multicolores
+  répartie entre leurs paires, des incolores, des terrains bicolores. Elle pose une carte à la fois, dans la section la plus en retard, et choisit
   celle dont le cube a le plus **besoin** — courbe, créatures, réponses, soutien d'archétype — avant la meilleure : trente bonnes cartes à quatre manas
   ne font pas une couleur jouable. Chaque paire de couleurs porte un archétype (`CUBE_ARCHETYPES`), lu dans le texte des cartes : aucune note
   de carte par archétype n'existe hors ligne. La qualité, elle, est le rang EDHREC.
+- **Les couleurs d'un cube** (`js/cube/cubeCouleurs.js`) se choisissent, d'une à cinq (`couleurs: 'WUB'`). Une carte entre si son identité y tient ; un terrain, si
+  toutes ses couleurs en sont ou s'il les donne toutes. Moins de couleurs, moins de terrains pour les marier. L'épreuve ne juge que les couleurs en jeu, et se tait
+  à deux ou moins : tous les decks jouent alors les mêmes.
 - **Une collection trop courte** donne un cube incomplet, dit comme tel. Combler avec la couleur la plus fournie en ferait un de la bonne taille, et
   impossible à drafter.
 - **Le budget** vaut pour l'ensemble des cartes qu'on n'a pas, frais d'achat compris. Chaque place garde de quoi remplir les suivantes au prix des moins chères
@@ -1055,7 +1059,8 @@ sauvegarde (`cartesDeCubesARanger()`).
   les duels gardés ; seule la dernière épreuve de chaque cube reste, dans IndexedDB (`cube-epreuves`).
 - **Le cubelet** (`js/cube/cubelet.js`) est l'autre genre de cube (`genre: 'cubelet'`), né chez LoadingReadyRun : cent cartes, aucun terrain, et tout le monde
   pioche dans le même paquet. On ne le drafte pas, on y joue. Il partage la composition des cubes, avec un plan sans terrain et sans archétypes : personne n'y choisit
-  ses couleurs. Il écarte ce qu'un paquet sans terrain rend muet (chercher un terrain) et, sauf demande contraire (`sobre`), ce qui réclame des jetons ou des
+  ses couleurs. Elles n'ont pas à s'équilibrer non plus, puisqu'une carte face cachée donne n'importe quel mana : la composition est alors **libre**
+  (`compositionLibre()`), une seule section où la meilleure carte entre, un cinquième d'incolores au plus ; la case `equilibre` rend l'égalité. Il écarte ce qu'un paquet sans terrain rend muet (chercher un terrain) et, sauf demande contraire (`sobre`), ce qui réclame des jetons ou des
   marqueurs, pour que la boîte se suffise.
 - **Le paquet commun** (`js/jeu/jeuCommun.js`) tient en une idée : les joueurs portent **le même tableau** pour bibliothèque et pour cimetière. Les effets
   qui lisent ces zones n'ont rien à savoir. Seules deux choses ont dû l'apprendre : les boucles « pour chaque joueur », qui compteraient chaque carte plusieurs fois

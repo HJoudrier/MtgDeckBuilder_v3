@@ -25,6 +25,10 @@
 .cube-archetypes li{display:flex;gap:var(--sp-2);align-items:flex-start;font-size:var(--fs-3);line-height:1.4}
 .cube-archetypes small{font-size:var(--fs-1)}
 
+.cube-couleurs{border:0;margin-inline:0;padding:0;min-width:0}
+.cube-couleurs>div:first-of-type{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4)}
+.cube-couleurs label{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:var(--fs-3);cursor:pointer}
+
 .cubelet-regles{margin:0;padding-left:1.2em;max-width:70ch;font-size:var(--fs-3);line-height:1.5}
 .cubelet-regles li+li{margin-top:var(--sp-1)}
 .cubelet-salon{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3)}
@@ -45,6 +49,7 @@
 .cube-gestes .btn{min-width:30px;padding:3px 6px;line-height:1}
 .cube-gestes .btn svg{width:13px;height:13px}
 @media (pointer:coarse){
+  .cube-couleurs label{min-height:44px}
   .cube-section li{min-height:46px}
   .cube-gestes .btn{min-width:44px;min-height:44px}
   .cube-actions .btn,.cube-tete .btn,.cube-rappel .btn,.draft-barre .btn{min-height:44px}

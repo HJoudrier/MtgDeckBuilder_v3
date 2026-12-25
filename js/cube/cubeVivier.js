@@ -83,16 +83,17 @@ function rareteCube(card) {
 const rareteCubeOK = (r, raretes) => !raretes || (!!r && raretes.includes(r));
 
 /* Les cartes de la collection qui peuvent entrer dans le cube. */
-function vivierCollection(raretes, admet = cubeAdmet) {
+function vivierCollection(o) {
+  const admet = admissionCube(o), couleurs = couleursCube(o);
   return collectionCards().filter(({card, qty}) => qty > 0 && !card.unknown && !card.isToken
-    && admet(card.type, card.text) && rareteCubeOK(rareteCube(card), raretes)).map(({card}) => card);
+    && admet(card.type, card.text) && rareteCubeOK(rareteCube(card), o.raretes) && carteDansCouleurs(card, couleurs)).map(({card}) => card);
 }
 
 /* Les cartes de l'archive : analyser les trente mille prendrait une minute, et
    la plupart n'ont aucune chance. On ne bâtit que les mieux classées de chaque
    section, et de chaque paire pour les multicolores et les terrains. */
 function vivierArchive(plan, o) {
-  const {raretes, budget, taille} = o, admet = admissionCube(o);
+  const {raretes, budget, taille} = o, admet = admissionCube(o), couleurs = couleursCube(o);
   const paquets = new Map();
   /* Un plafond large : la composition, elle, tient le budget au centime. */
   const plafond = budget > 0 ? Math.max(0.5, budget / taille * 8) : Infinity;
@@ -106,14 +107,17 @@ function vivierArchive(plan, o) {
     const terrain = /\bland\b/i.test(String(rec[CH.TYPE]).split(' // ')[0]);
     const id = String(rec[CH.ID_COUL] || ''), prod = String(rec[CH.MANA_PROD] || '').replace('C', '');
     if (terrain && prod.length < 2 && !/search your library for an? [^.]*(?:plains|island|swamp|mountain|forest|basic)/i.test(rec[CH.TEXTE])) continue;
-    if (!terrain && id.length > 2) continue;
-    const cle = terrain ? 'terrains' + prod : id.length === 2 ? 'multi' + id : id || 'C';
+    /* Trois couleurs ne se draftent pas ; elles se jouent très bien quand toute carte est un terrain de n'importe laquelle. */
+    if (!terrain && id.length > 2 && !plan.tout) continue;
+    if (couleurs.length < 5 && !dansCouleurs((terrain ? prod : id).split(''), couleurs, terrain)) continue;
+    const cle = terrain ? 'terrains' + prod : id.length > 1 ? 'multi' + id : id || 'C';
     if (!paquets.has(cle)) paquets.set(cle, []);
     paquets.get(cle).push(rec);
   }
   const out = new Set(), part = budget / taille / multiplicateurAchat();
   paquets.forEach((l, cle) => {
-    const quota = plan[cle] || Math.ceil(plan[cle.startsWith('multi') ? 'multi' : 'terrains'] / 10), n = Math.max(40, quota * 8);
+    const quota = plan.tout ? (cle.startsWith('multi') ? 0 : plan.tout / 5) : plan[cle] || Math.ceil((plan[cle.startsWith('multi') ? 'multi' : 'terrains'] || 0) / Math.max(1, plan.paires));
+    const n = Math.max(40, quota * 8);
     l.sort((a, b) => a[CH.RANG] - b[CH.RANG]);
     l.slice(0, n).forEach(r => out.add(r));
     /* Sous un budget serré, les mieux classées sont trop chères : il en faut autant qui coûtent moins que leur part. */

@@ -167,6 +167,13 @@ Object.assign(VERSION_EN, {
   'cubelet.inviteAide': "A guest picks a deck to connect: it is not used, the cubelet replaces it.",
   'cubelet.couverture': "What the engine understands of the cubelet",
   'cubelet.commencerAide': "Two to four players.",
+  'cube.fen.couleurs': "Colors",
+  'cube.fen.couleursAide': "Only cards of these colors get in, plus colorless ones.",
+  'cubelet.equilibre': "As many cards of each color",
+  'cubelet.equilibreAide': "Not required: a face-down card gives one mana of any color. With this unticked, the workshop takes the best cards, whatever their color.",
+  'cubelet.repartition': "Breakdown",
+  'cubelet.remplaceInfo': "Replace with another card",
+  'cubelet.courtCollection': {un: "{n} card is missing: your collection does not hold enough. “Rebuild” lets you add colors, or draw from all cards.", plusieurs: "{n} cards are missing: your collection does not hold enough. “Rebuild” lets you add colors, or draw from all cards."},
   'cube.fen.genre': "Kind",
   'cube.fen.genreDraft': "Draft cube",
   'cube.fen.genreAide': "A pool you open boosters from, then play a 40-card deck."

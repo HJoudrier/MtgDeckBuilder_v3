@@ -167,6 +167,13 @@ Object.assign(VERSION_FR, {
   'cubelet.inviteAide': "Un invité choisit un deck pour se relier : il ne sert pas, le cubelet le remplace.",
   'cubelet.couverture': "Ce que le moteur comprend du cubelet",
   'cubelet.commencerAide': "De deux à quatre joueurs.",
+  'cube.fen.couleurs': "Couleurs",
+  'cube.fen.couleursAide': "Seules les cartes de ces couleurs entrent, et les incolores.",
+  'cubelet.equilibre': "Autant de cartes de chaque couleur",
+  'cubelet.equilibreAide': "Rien n'y oblige : une carte face cachée donne un mana de n'importe quelle couleur. Sans cette case, l'atelier prend les meilleures cartes, quelle que soit leur couleur.",
+  'cubelet.repartition': "Répartition",
+  'cubelet.remplaceInfo': "Remplacer par une autre carte",
+  'cubelet.courtCollection': {un: "Il manque {n} carte : votre collection n'en offre pas assez. « Refaire » permet d'ajouter des couleurs, ou de puiser dans toutes les cartes.", plusieurs: "Il manque {n} cartes : votre collection n'en offre pas assez. « Refaire » permet d'ajouter des couleurs, ou de puiser dans toutes les cartes."},
   'cube.fen.genre': "Genre",
   'cube.fen.genreDraft': "Cube à drafter",
   'cube.fen.genreAide': "Une réserve où l'on ouvre des boosters, pour jouer ensuite un deck de 40 cartes."

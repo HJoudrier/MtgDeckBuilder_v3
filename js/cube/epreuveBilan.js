@@ -12,7 +12,7 @@
    ===================================================================== */
 
 function epreuveNeuve(c, reglages, graine) {
-  return {date: Date.now(), graine, reglages, liste: c.cartes.slice(), arrete: false, drafts: [], cartes: {}, incompletes: {},
+  return {date: Date.now(), graine, reglages, couleurs: c.couleurs, liste: c.cartes.slice(), arrete: false, drafts: [], cartes: {}, incompletes: {},
     parties: 0, nulles: 0, erreurs: 0, rondes: 0, premier: [0, 0], couverture: [0, 0]};
 }
 
@@ -100,13 +100,20 @@ function groupeEpreuve(E, dedans) {
   return {decks, ...tauxGroupe(scores)};
 }
 
-const couleursEpreuve = E => CUBE_COULEURS.map(c => ({cle: c, couleurs: [c], ...groupeEpreuve(E, x => x.couleurs.includes(c))}));
+/* Les couleurs en jeu : celles du cube, et celles d'une carte ajoutée à la main qu'un deck aurait suivie. */
+function couleursEnJeuEpreuve(E) {
+  const cube = couleursCube(E);
+  return CUBE_COULEURS.filter(c => cube.includes(c) || E.drafts.some(d => d.decks.some(x => x.couleurs.includes(c))));
+}
 
-/* Les dix paires — une paire que personne n'a draftée est une nouvelle —, puis les decks d'une ou de trois couleurs, s'il y en a. */
+const couleursEpreuve = E => couleursEnJeuEpreuve(E).map(c => ({cle: c, couleurs: [c], ...groupeEpreuve(E, x => x.couleurs.includes(c))}));
+
+/* Les paires du cube — une paire que personne n'a draftée est une nouvelle —, puis les decks d'une ou de trois couleurs, s'il y en a. */
 function pairesEpreuve(E) {
   const cle = x => (x.couleurs.length === 2 && pairePour(...x.couleurs)) || x.couleurs.join('');
-  const autres = [...new Set(E.drafts.flatMap(d => d.decks.map(cle)))].filter(k => !CUBE_PAIRES.includes(k)).sort((a, b) => a.length - b.length);
-  return [...CUBE_PAIRES, ...autres].map(k => ({cle: k, couleurs: k.split(''), ...groupeEpreuve(E, x => cle(x) === k)}));
+  const paires = pairesCube(couleursEnJeuEpreuve(E));
+  const autres = [...new Set(E.drafts.flatMap(d => d.decks.map(cle)))].filter(k => !paires.includes(k)).sort((a, b) => a.length - b.length);
+  return [...paires, ...autres].map(k => ({cle: k, couleurs: k.split(''), ...groupeEpreuve(E, x => cle(x) === k)}));
 }
 
 /* Le nombre de parties en main sous lequel le chiffre d'une carte n'est que du bruit. */

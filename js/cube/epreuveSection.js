@@ -79,6 +79,14 @@ function draftEpreuveHTML(cle, E, d, k) {
 
 const tuileEpreuve = (titre, valeur, aide) => `<div class="sim-tuile"><span class="small muted">${titre}</span><b>${valeur}</b><span class="small">${aide}</span></div>`;
 
+/* Les couleurs et leurs paires. À deux couleurs ou moins, tous les decks jouent les mêmes : il n'y a rien à comparer. */
+function groupesEpreuveHTML(E) {
+  if (couleursEnJeuEpreuve(E).length < 3) return '';
+  return `<h4>${t('epreuve.couleurs')}</h4><p class="small muted">${t('epreuve.couleursAide')}</p>
+    ${tableGroupesEpreuve(t('epreuve.col.couleur'), couleursEpreuve(E), x => nomSectionCube(x.cle))}
+    <h4>${t('epreuve.paires')}</h4>${tableGroupesEpreuve(t('epreuve.col.archetype'), pairesEpreuve(E), nomPaireEpreuve)}`;
+}
+
 function bilanEpreuveHTML(cle, c, E) {
   const r = E.reglages, joue = E.parties - E.erreurs, change = cartesChangeesEpreuve(E, c), incompletes = Object.keys(E.incompletes).length;
   return `<p class="small muted">${esc(t('epreuve.resume', {drafts: E.drafts.length, joueurs: r.joueurs, parties: E.parties, date: new Date(E.date).toLocaleDateString(langue())}))}${E.arrete ? ' ' + t('epreuve.arretee') : ''}</p>
@@ -88,9 +96,7 @@ function bilanEpreuveHTML(cle, c, E) {
       ${E.nulles ? tuileEpreuve(t('epreuve.nulles'), E.nulles, t('epreuve.nullesAide', {n: EPREUVE_TOURS})) : ''}
       ${E.erreurs ? tuileEpreuve(t('epreuve.erreurs'), E.erreurs, t('epreuve.erreursAide')) : ''}
       ${tuileEpreuve(t('epreuve.comprises'), E.couverture[1] ? pctAna(E.couverture[0] / E.couverture[1]) : '—', incompletes ? t('epreuve.comprisesAide', {n: incompletes}) : t('epreuve.comprisesTout'))}</div>
-    <h4>${t('epreuve.couleurs')}</h4><p class="small muted">${t('epreuve.couleursAide')}</p>
-    ${tableGroupesEpreuve(t('epreuve.col.couleur'), couleursEpreuve(E), x => nomSectionCube(x.cle))}
-    <h4>${t('epreuve.paires')}</h4>${tableGroupesEpreuve(t('epreuve.col.archetype'), pairesEpreuve(E), nomPaireEpreuve)}
+    ${groupesEpreuveHTML(E)}
     ${cartesEpreuveHTML(E)}
     <h4>${t('epreuve.drafts')}</h4>${E.drafts.map((d, k) => draftEpreuveHTML(cle, E, d, k)).join('')}`;
 }

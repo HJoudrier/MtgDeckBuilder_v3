@@ -21,16 +21,19 @@ const coutCube = f => quantiteCollection(f.nom) > 0 ? 0 : estimeAchat(f.prix) ||
 /* L'état d'un cube qu'on remplit : ce que chaque section contient déjà. */
 function comptesCube() {
   const c = {total: 0, sections: {}, paires: {}, terrains: {}, soutien: {}};
-  CUBE_SECTIONS.forEach(s => { c.sections[s] = {n: 0, creatures: 0, reponses: 0, courbe: [0, 0, 0, 0, 0, 0]}; });
+  /* `tout` : l'ensemble, qu'une composition libre regarde seul. */
+  [...CUBE_SECTIONS, 'tout'].forEach(s => { c.sections[s] = {n: 0, creatures: 0, reponses: 0, courbe: [0, 0, 0, 0, 0, 0]}; });
   CUBE_PAIRES.forEach(p => { c.paires[p] = 0; c.terrains[p] = 0; CUBE_COULEURS.forEach(k => { if (p.includes(k)) c.soutien[p + k] = 0; }); });
   return c;
 }
 
 function compteCarteCube(c, f) {
-  const s = c.sections[f.section];
-  c.total++; s.n++; s.courbe[f.tranche]++;
-  if (f.creature) s.creatures++;
-  if (f.reponse) s.reponses++;
+  c.total++;
+  [c.sections[f.section], c.sections.tout].forEach(s => {
+    s.n++; s.courbe[f.tranche]++;
+    if (f.creature) s.creatures++;
+    if (f.reponse) s.reponses++;
+  });
   if (f.paire) (f.section === 'terrains' ? c.terrains : c.paires)[f.paire]++;
   if (f.couleurs.length === 1 && f.section !== 'terrains') f.archetypes.forEach(p => { c.soutien[p + f.couleurs[0]]++; });
 }
@@ -38,11 +41,16 @@ function compteCarteCube(c, f) {
 /* Combien de cartes une paire peut prendre dans sa section. Les terrains
    gardent quelques places à ceux qui donnent trois couleurs ou plus. */
 function placesPaire(plan, section) {
-  return section === 'multi' ? plan.multi / 10 : Math.max(1, Math.floor(plan.terrains * 0.85 / 10));
+  const paires = Math.max(1, plan.paires);
+  return section === 'multi' ? plan.multi / paires : Math.max(1, Math.floor(plan.terrains * 0.85 / paires));
 }
 
-/* Une carte de plus dans sa paire en ferait-elle trop ? */
+/* La part d'incolores d'une composition libre : ce sont les mieux classées de toutes, et un cubelet rouge en serait fait aux deux tiers. */
+const CUBELET_INCOLORES = 0.2;
+
+/* Une carte de plus dans sa paire en ferait-elle trop ? Ou, sans quotas, une incolore de plus ? */
 function paireComble(f, c, plan) {
+  if (plan.tout) return f.section === 'C' && c.sections.C.n >= plan.tout * CUBELET_INCOLORES;
   if (f.section !== 'multi' && f.section !== 'terrains') return false;
   if (!f.paire) return f.section === 'multi' || f.couleurs.length < 2;
   return (f.section === 'terrains' ? c.terrains : c.paires)[f.paire] >= placesPaire(plan, f.section);
@@ -50,13 +58,14 @@ function paireComble(f, c, plan) {
 
 /* Le besoin que le cube a d'une carte. */
 function besoinCube(f, c, plan, cubelet) {
-  const s = c.sections[f.section], quota = plan[f.section];
+  const cle = plan.tout ? 'tout' : f.section, s = c.sections[cle], quota = plan[cle];
   if (f.section === 'terrains')
     return f.valeur + (f.paire ? 5 * manqueCube(placesPaire(plan, 'terrains'), c.terrains[f.paire]) : f.couleurs.length > 2 ? 1 : -3);
   let n = f.valeur + 3 * manqueCube(CUBE_COURBE[f.tranche] * quota, s.courbe[f.tranche]);
-  const mc = manqueCube(CUBE_CREATURES[f.section] * quota, s.creatures);
+  const mc = manqueCube(CUBE_CREATURES[cle] * quota, s.creatures);
   n += f.creature ? 3 * mc : -3 * mc;
-  if (f.reponse) n += 2 * manqueCube(CUBE_REPONSES[f.section] * quota, s.reponses);
+  if (f.reponse) n += 2 * manqueCube(CUBE_REPONSES[cle] * quota, s.reponses);
+  if (plan.tout) return n;
   if (f.section === 'multi') n += (f.paire ? 5 * manqueCube(placesPaire(plan, 'multi'), c.paires[f.paire]) : -4) + (f.archetypes.length ? 2 : 0);
   else if (f.section !== 'C' && !cubelet) f.archetypes.forEach(p => { n += 2.2 * Math.max(0, manqueCube(CUBE_SOUTIEN * quota, c.soutien[p + f.section])); });
   return n;
@@ -66,17 +75,17 @@ function besoinCube(f, c, plan, cubelet) {
    écarte. L'archive se bâtit par lots, pour que la progression se peigne. */
 async function candidatesCube(plan, o, progres) {
   const hors = new Set([...o.gardees, ...o.exclues].map(norm));
-  const vues = new Set(), par = {};
-  CUBE_SECTIONS.forEach(s => { par[s] = []; });
+  const vues = new Set(), par = {}, couleurs = couleursCube(o);
+  (plan.tout ? ['tout'] : CUBE_SECTIONS).forEach(s => { par[s] = []; });
   const range = card => {
     const k = norm(card.name);
-    if (hors.has(k) || vues.has(k) || !card.cats) return;
+    if (hors.has(k) || vues.has(k) || !card.cats || !carteDansCouleurs(card, couleurs)) return;
     vues.add(k);
     const f = ficheCube(card);
     /* Une carte possédée passe devant sa pareille à acheter. */
-    par[f.section].push({f, cout: coutCube(f), possedee: quantiteCollection(card.name) > 0});
+    par[plan.tout ? 'tout' : f.section].push({f, cout: coutCube(f), possedee: quantiteCollection(card.name) > 0});
   };
-  vivierCollection(o.raretes, admissionCube(o)).forEach(range);
+  vivierCollection(o).forEach(range);
   if (o.source === 'tout') {
     const recs = vivierArchive(plan, o);
     for (let i = 0; i < recs.length; i++) {
@@ -107,18 +116,18 @@ function meilleureCube(liste, c, plan, {budget, reste, places, plancher, st, str
    section, un peu relevée — toutes ne conviendront pas. */
 function plancherCube(par, plan) {
   let somme = 0, n = 0;
-  CUBE_SECTIONS.forEach(s => par[s].map(e => e.cout).filter((x, i) => x > 0 || par[s][i].possedee).sort((a, b) => a - b)
-    .slice(0, plan[s]).forEach(x => { somme += x; n++; }));
+  Object.keys(par).forEach(s => par[s].map(e => e.cout).filter((x, i) => x > 0 || par[s][i].possedee).sort((a, b) => a - b)
+    .slice(0, plan[s] || 0).forEach(x => { somme += x; n++; }));
   return n ? somme / n * 1.4 : 0;
 }
 
-/* Composer. `o` : {genre ('cubelet' ou rien), sobre, taille, source ('collection' ou 'tout'), budget (0 : sans
+/* Composer. `o` : {genre ('cubelet' ou rien), sobre, couleurs (« WUB »), equilibre, taille, source ('collection' ou 'tout'), budget (0 : sans
    limite), raretes, gardees, exclues, graine, section, max}. `section` et `max`
    ne remplissent que là, et pas plus : c'est ainsi qu'une carte se remplace.
    Rend les noms posés et ce que chaque section attend encore. */
 async function composeCube(o, progres = () => {}) {
   o = {gardees: [], exclues: [], raretes: '', budget: 0, graine: 1, max: Infinity, ...o};
-  const plan = planCube(o.taille, o.genre), c = comptesCube(), st = etatHasard(o.graine);
+  const plan = planCube(o), c = comptesCube(), st = etatHasard(o.graine);
   let reste = o.budget;
   o.gardees.forEach(nom => {
     const card = carteCube(nom);
@@ -129,8 +138,8 @@ async function composeCube(o, progres = () => {}) {
   });
   const par = await candidatesCube(plan, o, progres);
   const plancher = o.budget > 0 ? plancherCube(par, plan) : 0;
-  const ouvertes = new Set(o.section ? [o.section] : CUBE_SECTIONS.filter(s => c.sections[s].n < plan[s]));
-  const strict = {multi: true, terrains: true}, noms = [];
+  const ouvertes = new Set(o.section ? [o.section] : Object.keys(par).filter(s => c.sections[s].n < plan[s]));
+  const strict = {multi: true, terrains: true, tout: true}, noms = [];
   while (ouvertes.size && (o.section || c.total < o.taille) && noms.length < o.max) {
     const s = [...ouvertes].sort((a, b) => c.sections[a].n / plan[a] - c.sections[b].n / plan[b])[0];
     const e = meilleureCube(par[s], c, plan, {budget: o.budget, reste, places: o.taille - c.total, plancher, st, strict: strict[s], cubelet: estCubelet(o)});

@@ -52,19 +52,20 @@ function listeCubesHTML() {
 
 /* L'équilibre : ce que chaque section contient, ce qu'elle vise, sa courbe. */
 function equilibreCubeHTML(b) {
-  return `<div class="cube-defile"><table class="cube-table"><caption class="sr-seul">${t('cube.equilibre')}</caption>
+  return `<div class="cube-defile"><table class="cube-table"><caption class="sr-seul">${t(b.plan.tout ? 'cubelet.repartition' : 'cube.equilibre')}</caption>
     <thead><tr><th scope="col">${t('cube.col.section')}</th><th scope="col">${t('cube.col.cartes')}</th><th scope="col">${t('cube.col.creatures')}</th>
       ${['0–1', '2', '3', '4', '5', '6+'].map(x => `<th scope="col" title="${esc(t('cube.col.cout', {n: x}))}">${x}</th>`).join('')}</tr></thead>
-    <tbody>${CUBE_SECTIONS.filter(s => b.plan[s] || b.comptes.sections[s].n).map(s => {
-    const x = b.comptes.sections[s], court = x.n < b.plan[s], terrain = s === 'terrains';
+    <tbody>${CUBE_SECTIONS.filter(s => (!b.plan.tout && b.plan[s]) || b.comptes.sections[s].n).map(s => {
+    const x = b.comptes.sections[s], vise = b.plan.tout ? null : b.plan[s] || 0, court = vise != null && x.n < vise, terrain = s === 'terrains';
     return `<tr><th scope="row">${CUBE_COULEURS.includes(s) ? symIcon(s) + ' ' : ''}${esc(nomSectionCube(s))}</th>
-      <td class="${court ? 'cube-court' : ''}">${x.n} / ${b.plan[s]}</td><td>${terrain ? '—' : x.creatures}</td>
+      <td class="${court ? 'cube-court' : ''}">${x.n}${vise == null ? '' : ' / ' + vise}</td><td>${terrain ? '—' : x.creatures}</td>
       ${x.courbe.map(n => `<td>${terrain ? '—' : n || '·'}</td>`).join('')}</tr>`;
   }).join('')}</tbody></table></div>`;
 }
 
-function archetypesCubeHTML(b) {
-  return `<ul class="cube-archetypes">${CUBE_PAIRES.map(p => `<li><span class="trouve-mana" aria-hidden="true">${p.split('').map(c => symIcon(c)).join('')}</span>
+function archetypesCubeHTML(c, b) {
+  const paires = pairesCube(couleursCube(c));
+  return estCubelet(c) || !paires.length ? '' : `<h4>${t('cube.archetypes')}</h4><ul class="cube-archetypes">${paires.map(p => `<li><span class="trouve-mana" aria-hidden="true">${p.split('').map(c => symIcon(c)).join('')}</span>
     <span><b>${esc(t('cube.arch.' + CUBE_ARCHETYPES[p].id))}</b> <small class="muted">${t('commun.nCartes', {n: b.archetypes[p]})}</small><br>
     <small class="muted">${esc(t('cube.archAide.' + CUBE_ARCHETYPES[p].id))}</small></span></li>`).join('')}</ul>`;
 }
@@ -77,7 +78,7 @@ function carteCubeHTML(c, f) {
     <small>${a ? '' : f.prix > 0 ? eur(estimeAchat(f.prix)) : t('commun.prixInconnu')}</small>
     <span class="cube-gestes">
       <button type="button" class="btn sm" data-act="cubeVerrou" data-nom="${nom}" aria-pressed="${verrou}" title="${t('cube.verrouInfo')}" aria-label="${esc(t('cube.verrouDe', {nom: montre}))}">${icone('lock')}</button>
-      <button type="button" class="btn sm" data-act="cubeRemplace" data-nom="${nom}" title="${t('cube.remplaceInfo')}" aria-label="${esc(t('cube.remplaceDe', {nom: montre}))}">↻</button>
+      <button type="button" class="btn sm" data-act="cubeRemplace" data-nom="${nom}" title="${t(compositionLibre(c) ? 'cubelet.remplaceInfo' : 'cube.remplaceInfo')}" aria-label="${esc(t('cube.remplaceDe', {nom: montre}))}">↻</button>
       <button type="button" class="btn sm" data-act="cubeRetire" data-nom="${nom}" title="${t('cube.retireInfo')}" aria-label="${esc(t('cube.retireDe', {nom: montre}))}">✕</button>
     </span></li>`;
 }
@@ -110,13 +111,13 @@ function cubeOuvertHTML(c) {
       <button type="button" class="btn" data-act="cubeExporte">${t('commun.exporter')}</button>
       <button type="button" class="btn danger" data-act="cubeSupprime">${t('commun.supprimer')}</button>
     </div>
-    <div class="row"><span class="pill"><b>${n} / ${c.taille}</b> ${t('cube.pill.cartes')}</span>
+    <div class="row"><span class="pill"><b>${n} / ${c.taille}</b> ${t('cube.pill.cartes')}</span>${pilluleCouleursCube(c)}
       <span class="pill"><b>${n - b.manquantes.length}</b> ${t('cube.pill.possedees')}</span>
       ${b.manquantes.length ? `<span class="pill"><b>${b.manquantes.length}</b> ${t('cube.pill.aAcheter')} · ${eur(b.cout)}${b.sansPrix ? ' ' + t('cube.pill.sansPrix', {n: b.sansPrix}) : ''}</span>` : ''}</div>
-    ${manque > 0 ? `<div class="warnbox">${t(c.source === 'collection' ? 'cube.courtCollection' : 'cube.court', {n: manque})}</div>` : ''}
+    ${manque > 0 ? `<div class="warnbox">${t(c.source !== 'collection' ? 'cube.court' : compositionLibre(c) ? 'cubelet.courtCollection' : 'cube.courtCollection', {n: manque})}</div>` : ''}
     ${estCubelet(c) ? reglesCubeletHTML() : ''}
-    <h4>${t('cube.equilibre')}</h4>${equilibreCubeHTML(b)}
-    ${estCubelet(c) ? '' : `<h4>${t('cube.archetypes')}</h4>${archetypesCubeHTML(b)}`}
+    <h4>${t(compositionLibre(c) ? 'cubelet.repartition' : 'cube.equilibre')}</h4>${equilibreCubeHTML(b)}
+    ${archetypesCubeHTML(c, b)}
     <h4>${t('trouve.cartes')}</h4>
     <div class="cube-cartes">${CUBE_SECTIONS.map(s => sectionCubeHTML(c, nomSectionCube(s), b.sections[s])).join('')}${sectionCubeHTML(c, t('cube.inconnues'), inconnues)}</div>`;
 }

@@ -4,7 +4,7 @@
    Un cube est une réserve de cartes, une de chaque, où l'on ouvre des boosters
    pour les drafter. Il ne vaut que par son équilibre : si le bleu est deux fois
    plus fourni que le vert, tout le monde joue bleu. Le plan dit donc combien de
-   cartes chaque section reçoit — les cinq couleurs à égalité stricte, les dix
+   cartes chaque section reçoit — les couleurs du cube à égalité stricte, leurs
    paires de même —, quelle courbe elle vise et quel archétype chaque paire de
    couleurs porte.
 
@@ -21,22 +21,26 @@ const CUBE_PAIRES = ['WU', 'UB', 'BR', 'RG', 'WG', 'WB', 'UR', 'BG', 'WR', 'UG']
    draft se joue plus bas qu'une partie de Commander. */
 const CUBE_COURBE = [0.16, 0.26, 0.23, 0.17, 0.11, 0.07];
 /* La part de créatures et de réponses que chaque section vise. */
-const CUBE_CREATURES = {W: 0.58, U: 0.44, B: 0.5, R: 0.5, G: 0.62, multi: 0.55, C: 0.35};
-const CUBE_REPONSES = {W: 0.18, U: 0.18, B: 0.24, R: 0.26, G: 0.12, multi: 0.2, C: 0.1};
+const CUBE_CREATURES = {W: 0.58, U: 0.44, B: 0.5, R: 0.5, G: 0.62, multi: 0.55, C: 0.35, tout: 0.5};
+const CUBE_REPONSES = {W: 0.18, U: 0.18, B: 0.24, R: 0.26, G: 0.12, multi: 0.2, C: 0.1, tout: 0.22};
 /* La part d'une couleur que chacune de ses quatre paires réclame. Une même
    carte en sert souvent deux : les parts se recouvrent. */
 const CUBE_SOUTIEN = 0.2;
 
-/* Le nombre de cartes de chaque section. Ce qui ne se divise pas par cinq va
-   aux incolores, que toutes les couleurs jouent. */
-function planCube(taille, genre) {
-  /* Un cubelet n'a pas de terrain, et une carte par paire suffit : on y pioche, on n'y drafte rien. */
-  if (genre === 'cubelet') return {multi: 10, terrains: 0, C: 15, ...Object.fromEntries(CUBE_COULEURS.map(c => [c, 15]))};
-  const multi = 10 * Math.max(1, Math.round(taille / 90));
-  const dixieme = Math.round(taille / 10);
-  const couleur = Math.floor((taille - multi - 2 * dixieme) / 5);
-  const plan = {multi, terrains: dixieme, C: taille - multi - dixieme - 5 * couleur};
-  CUBE_COULEURS.forEach(c => { plan[c] = couleur; });
+/* Le nombre de cartes de chaque section, pour un réglage {taille, genre, couleurs, equilibre}. Ce qui ne se
+   divise pas entre les couleurs va aux incolores, que toutes jouent. `paires` : combien se partagent les multicolores et les terrains.
+   Une composition libre n'a qu'une section, `tout`. */
+function planCube(o) {
+  const taille = o.taille, couleurs = couleursCube(o), k = couleurs.length, paires = k * (k - 1) / 2, plan = {paires};
+  if (compositionLibre(o)) return {paires, tout: taille};
+  const cubelet = estCubelet(o), dixieme = Math.round(taille / 10);
+  /* La part des multicolores ne dépend pas du nombre de paires : à deux couleurs, une seule les reçoit toutes. */
+  plan.multi = paires * Math.max(1, Math.round((cubelet ? 10 : 10 * Math.max(1, Math.round(taille / 90))) / Math.max(1, paires)));
+  /* Moins de couleurs, moins de terrains pour les marier ; un cubelet n'en a pas. */
+  plan.terrains = cubelet || k < 2 ? 0 : Math.round(dixieme * k / 5);
+  const incolores = cubelet ? 15 : dixieme, parCouleur = Math.floor((taille - plan.multi - plan.terrains - incolores) / k);
+  couleurs.forEach(c => { plan[c] = parCouleur; });
+  plan.C = taille - plan.multi - plan.terrains - k * parCouleur;
   return plan;
 }
 
