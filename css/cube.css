@@ -6,9 +6,6 @@
    pixels, et des cibles de quarante-quatre au doigt.
    ===================================================================== */
 
-/* La classe .sm des petites courbes (css/simulation.css) donne cent vingt pixels de large à tout ce qui la porte, petits boutons compris. */
-#secS .btn.sm{display:inline-block;width:auto;height:auto}
-
 .cube-tete{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin:var(--sp-3) 0}
 .cube-tete>h3,.cube-tete>h4,.cube-tete>p{margin:0;flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
 .cube-tete>h3{font-family:var(--display);font-size:var(--fs-5)}

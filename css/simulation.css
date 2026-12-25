@@ -73,9 +73,11 @@ tr.sim-maigre td{color:var(--dim2)}
 .ss-bande,.ss-point{fill:var(--c)}
 
 /* Une mesure et sa marge (js/simulation/simIncertitude.js) : le repère dit
-   « aucun effet », ou la moyenne du lot. La teinte double le verdict écrit. */
-.sm{display:block;width:120px;height:16px;--c:var(--dim2)}
-.sm.favorable{--c:var(--ok)} .sm.defavorable{--c:var(--bad)}
+   « aucun effet », ou la moyenne du lot. La teinte double le verdict écrit.
+   La règle vise le seul dessin : `.sm` veut aussi dire « petit », pour un bouton
+   ou un symbole de mana, qui prendraient sinon cent vingt pixels de large. */
+svg.sm{display:block;width:120px;height:16px;--c:var(--dim2)}
+svg.sm.favorable{--c:var(--ok)} svg.sm.defavorable{--c:var(--bad)}
 .sm-repere{stroke:var(--line-champ);stroke-width:1}
 .sm-marge{stroke:var(--c);stroke-width:3;stroke-linecap:round;opacity:.55}
 .sm-point{fill:var(--c)}
